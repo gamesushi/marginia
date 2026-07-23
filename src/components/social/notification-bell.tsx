@@ -104,27 +104,27 @@ export function NotificationBell() {
     <Popover open={isOpen} onOpenChange={handleOpenChange}>
       <PopoverTrigger
         render={
-          <button className="relative rounded-lg p-2 text-zinc-400 transition-colors hover:bg-white/5 hover:text-white" />
+          <button className="relative rounded-lg p-2 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground" />
         }
       >
         <Bell className="h-5 w-5" />
         {unreadCount > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">
+          <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-bold text-destructive-foreground">
             {unreadCount > 99 ? '99+' : unreadCount}
           </span>
         )}
       </PopoverTrigger>
       <PopoverContent
         align="end"
-        className="w-80 border-white/10 bg-zinc-900 p-0 shadow-2xl"
+        className="w-80 border-border bg-popover p-0 shadow-2xl"
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-white/5 px-4 py-3">
-          <h3 className="text-sm font-semibold text-white">通知</h3>
+        <div className="flex items-center justify-between border-b border-border px-4 py-3">
+          <h3 className="text-sm font-semibold text-popover-foreground">通知</h3>
           {notifications.length > 0 && (
             <button
               onClick={markAllAsRead}
-              className="text-xs text-zinc-500 transition-colors hover:text-amber-500"
+              className="text-xs text-muted-foreground transition-colors hover:text-primary"
             >
               全部已读
             </button>
@@ -134,8 +134,8 @@ export function NotificationBell() {
         {/* Notification list */}
         <div className="max-h-96 overflow-y-auto">
           {notifications.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-12 text-zinc-500">
-              <Bell className="mb-2 h-8 w-8 text-zinc-700" />
+            <div className="flex flex-col items-center justify-center py-12 text-muted-foreground">
+              <Bell className="mb-2 h-8 w-8 text-muted-foreground/50" />
               <p className="text-sm">暂无通知</p>
             </div>
           ) : (
@@ -151,8 +151,8 @@ export function NotificationBell() {
                 <div
                   key={notification.id}
                   className={cn(
-                    'flex gap-3 border-b border-white/5 px-4 py-3 transition-colors hover:bg-white/[0.03]',
-                    !notification.is_read && 'bg-amber-500/[0.03]'
+                    'flex gap-3 border-b border-border px-4 py-3 transition-colors hover:bg-muted/50',
+                    !notification.is_read && 'bg-primary/[0.05]'
                   )}
                 >
                   {/* Actor avatar */}
@@ -168,7 +168,7 @@ export function NotificationBell() {
                         className="h-8 w-8 rounded-full object-cover"
                       />
                     ) : (
-                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-500/10 text-amber-500">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary">
                         <span className="text-xs font-bold">
                           {(actor?.display_name ?? actor?.username ?? '?')
                             .charAt(0)
@@ -180,18 +180,18 @@ export function NotificationBell() {
 
                   {/* Content */}
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm text-zinc-300">
-                      <span className="font-medium text-white">
+                    <p className="text-sm text-popover-foreground">
+                      <span className="font-medium text-foreground">
                         {actor?.display_name ?? actor?.username ?? '用户'}
                       </span>{' '}
                       {verb}
                     </p>
                     {data.highlighted_text && (
-                      <p className="mt-1 truncate text-xs text-zinc-500">
+                      <p className="mt-1 truncate text-xs text-muted-foreground">
                         &ldquo;{data.highlighted_text}&rdquo;
                       </p>
                     )}
-                    <div className="mt-1 flex items-center gap-1 text-xs text-zinc-600">
+                    <div className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
                       <Icon className="h-3 w-3" />
                       <span>
                         {formatDistanceToNow(
@@ -204,7 +204,7 @@ export function NotificationBell() {
 
                   {/* Unread indicator */}
                   {!notification.is_read && (
-                    <div className="mt-2 h-2 w-2 shrink-0 rounded-full bg-amber-500" />
+                    <div className="mt-2 h-2 w-2 shrink-0 rounded-full bg-primary" />
                   )}
                 </div>
               );

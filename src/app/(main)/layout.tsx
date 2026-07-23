@@ -12,8 +12,8 @@ export default function MainLayout({
       <Navbar />
       <div className="flex pt-14">
         <Sidebar />
-        <main className="flex-1 md:ml-60 pb-mobile-nav">
-          <div className="container mx-auto px-4 py-6 max-w-6xl">
+        <main className="flex-1 pb-mobile-nav">
+          <div className="px-4 py-6">
             {children}
           </div>
         </main>

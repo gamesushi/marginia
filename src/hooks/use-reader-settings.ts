@@ -8,7 +8,7 @@ const STORAGE_KEY = 'margin-reader-settings';
 
 const DEFAULT_SETTINGS: ReaderSettings = {
   fontSize: 18,
-  theme: 'dark',
+  sepiaReading: false,
   lineHeight: 1.8,
   fontFamily: 'serif',
 };

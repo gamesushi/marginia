@@ -51,7 +51,7 @@ export function Sidebar() {
   return (
     <aside
       className={cn(
-        'hidden flex-col border-r border-white/[0.06] bg-[#0e0e14] transition-all duration-300 md:flex',
+        'hidden flex-col border-r border-border bg-background transition-all duration-300 md:flex',
         collapsed ? 'w-[68px]' : 'w-[220px]',
       )}
     >
@@ -69,16 +69,16 @@ export function Sidebar() {
               className={cn(
                 'group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200',
                 isActive
-                  ? 'bg-amber-400/10 text-amber-400'
-                  : 'text-neutral-400 hover:bg-white/[0.04] hover:text-white',
+                  ? 'bg-primary/10 text-primary'
+                  : 'text-muted-foreground hover:bg-accent hover:text-foreground',
               )}
             >
               <Icon
                 className={cn(
                   'h-5 w-5 shrink-0 transition-colors',
                   isActive
-                    ? 'text-amber-400'
-                    : 'text-neutral-500 group-hover:text-white',
+                    ? 'text-primary'
+                    : 'text-muted-foreground group-hover:text-foreground',
                 )}
               />
               {!collapsed && <span>{item.label}</span>}
@@ -89,7 +89,7 @@ export function Sidebar() {
             return (
               <Tooltip key={item.href}>
                 <TooltipTrigger>{linkContent}</TooltipTrigger>
-                <TooltipContent side="right" className="border-white/[0.08] bg-[#1a1a24]">
+                <TooltipContent side="right" className="border-border bg-popover">
                   {item.label}
                 </TooltipContent>
               </Tooltip>
@@ -106,7 +106,7 @@ export function Sidebar() {
           variant="ghost"
           size="icon"
           onClick={() => setCollapsed(!collapsed)}
-          className="mb-2 h-8 w-8 text-neutral-500 hover:bg-white/[0.04] hover:text-white"
+          className="mb-2 h-8 w-8 text-muted-foreground hover:bg-accent hover:text-foreground"
         >
           {collapsed ? (
             <ChevronRight className="h-4 w-4" />
@@ -116,32 +116,32 @@ export function Sidebar() {
         </Button>
       </div>
 
-      <Separator className="bg-white/[0.06]" />
+      <Separator className="bg-border" />
 
       {/* User mini-profile */}
       <div className="p-3">
         <Link
           href={`/user/${profile?.id ?? ''}`}
           className={cn(
-            'flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-white/[0.04]',
+            'flex items-center gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-accent',
             collapsed && 'justify-center px-0',
           )}
         >
-          <Avatar className="h-8 w-8 shrink-0 ring-1 ring-white/[0.08]">
+          <Avatar className="h-8 w-8 shrink-0 ring-1 ring-border">
             <AvatarImage
               src={profile?.avatar_url ?? undefined}
               alt={profile?.display_name ?? profile?.username ?? 'User'}
             />
-            <AvatarFallback className="bg-amber-400/10 text-xs font-medium text-amber-400">
+            <AvatarFallback className="bg-primary/10 text-xs font-medium text-primary">
               {initials}
             </AvatarFallback>
           </Avatar>
           {!collapsed && (
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-white">
+              <p className="truncate text-sm font-medium text-foreground">
                 {profile?.display_name || profile?.username}
               </p>
-              <p className="truncate text-xs text-neutral-500">
+              <p className="truncate text-xs text-muted-foreground">
                 @{profile?.username}
               </p>
             </div>

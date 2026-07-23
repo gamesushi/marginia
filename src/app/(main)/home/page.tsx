@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/components/providers/auth-provider';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -12,6 +13,7 @@ import { Sparkles, TrendingUp, Clock } from 'lucide-react';
 import type { Document, Annotation, ActivityFeed } from '@/lib/types';
 
 export default function HomePage() {
+  const router = useRouter();
   const { user } = useAuth();
   const [feeds, setFeeds] = useState<ActivityFeed[]>([]);
   const [hotAnnotations, setHotAnnotations] = useState<Annotation[]>([]);
@@ -46,7 +48,7 @@ export default function HomePage() {
       // Hot annotations
       const { data: hotAnns } = await supabase
         .from('annotations')
-        .select('*, profile:profiles(*)')
+        .select('*, profile:profiles(*), wiki_page:wiki_pages(slug, wiki_spaces:wiki_spaces(slug))')
         .eq('visibility', 'public')
         .order('likes_count', { ascending: false })
         .limit(10);
@@ -67,6 +69,30 @@ export default function HomePage() {
 
     fetchData();
   }, [user]);
+
+  // Delete an annotation from the "热门批注" board (only shown to its owner
+  // inside AnnotationCard). AnnotationCard's trash button calls onDelete?.(),
+  // which is a no-op if we don't pass a handler.
+  const handleDeleteAnnotation = async (id: string) => {
+    const supabase = createClient();
+    const { error } = await supabase.from('annotations').delete().eq('id', id);
+    if (error) {
+      console.error('Failed to delete annotation:', error);
+      return;
+    }
+    setHotAnnotations((prev) => prev.filter((a) => a.id !== id));
+  };
+
+  // Click a card in the "热门批注" board to jump to where the annotation lives.
+  const handleAnnotationClick = (ann: Annotation) => {
+    if (ann.wiki_page?.wiki_spaces?.slug && ann.wiki_page?.slug) {
+      router.push(
+        `/wiki/${ann.wiki_page.wiki_spaces.slug}/${ann.wiki_page.slug}?annotation=${ann.id}`
+      );
+    } else if (ann.document_id) {
+      router.push(`/document/${ann.document_id}?annotation=${ann.id}`);
+    }
+  };
 
   if (loading) {
     return (
@@ -125,6 +151,8 @@ export default function HomePage() {
               <AnnotationCard
                 key={ann.id}
                 annotation={ann}
+                onClick={() => handleAnnotationClick(ann)}
+                onDelete={() => handleDeleteAnnotation(ann.id)}
               />
             ))}
           </div>

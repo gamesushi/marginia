@@ -7,79 +7,176 @@ import {
   useEffect,
   useState,
 } from 'react';
-import { useHydrated } from '@/hooks/use-hydrated';
 
-export type Theme = 'light' | 'dark' | 'sepia';
+export type ThemeMode = 'light' | 'dark';
+export type ThemeAccent =
+  | 'neutral'
+  | 'amber'
+  | 'ocean'
+  | 'violet'
+  | 'rose'
+  | 'forest'
+  | 'sepia';
+
+export const THEME_MODES: ThemeMode[] = ['light', 'dark'];
+export const THEME_ACCENTS: ThemeAccent[] = [
+  'neutral',
+  'amber',
+  'ocean',
+  'violet',
+  'rose',
+  'forest',
+  'sepia',
+];
+
+export const ACCENT_LABELS: Record<ThemeAccent, string> = {
+  neutral: '中性',
+  amber: '暖金',
+  ocean: '海洋',
+  violet: '紫罗兰',
+  rose: '玫红',
+  forest: '森林',
+  sepia: '护眼',
+};
+
+// Representative color for the swatch dot in the picker UI.
+export const ACCENT_SWATCH: Record<ThemeAccent, string> = {
+  neutral: '#737373',
+  amber: '#d97706',
+  ocean: '#0ea5e9',
+  violet: '#8b5cf6',
+  rose: '#ec4899',
+  forest: '#059669',
+  sepia: '#a16207',
+};
+
+const MODE_KEY = 'margin-theme-mode';
+const ACCENT_KEY = 'margin-theme-accent';
+const LEGACY_KEY = 'margin-theme';
+
+interface ThemeState {
+  mode: ThemeMode;
+  accent: ThemeAccent;
+}
+
+function readStored(fallbackMode: ThemeMode): ThemeState {
+  if (typeof window === 'undefined') {
+    return { mode: fallbackMode, accent: 'neutral' };
+  }
+  // Backward compatibility: old single-string theme in localStorage.
+  try {
+    const legacy = localStorage.getItem(LEGACY_KEY);
+    if (legacy === 'light' || legacy === 'dark') {
+      return { mode: legacy, accent: 'neutral' };
+    }
+    if (legacy === 'sepia') {
+      return { mode: 'light', accent: 'sepia' };
+    }
+  } catch {
+    /* ignore */
+  }
+  const m = localStorage.getItem(MODE_KEY);
+  const a = localStorage.getItem(ACCENT_KEY);
+  return {
+    mode: m === 'light' || m === 'dark' ? m : fallbackMode,
+    accent: THEME_ACCENTS.includes(a as ThemeAccent)
+      ? (a as ThemeAccent)
+      : 'neutral',
+  };
+}
+
+function applyTheme(mode: ThemeMode, accent: ThemeAccent) {
+  const root = document.documentElement;
+  root.classList.remove(
+    ...THEME_MODES,
+    ...THEME_ACCENTS.map((a) => `accent-${a}`)
+  );
+  root.classList.add(mode, `accent-${accent}`);
+  root.style.colorScheme = mode === 'dark' ? 'dark' : 'light';
+}
 
 interface ThemeContextValue {
-  theme: Theme;
-  setTheme: (theme: Theme) => void;
+  mode: ThemeMode;
+  accent: ThemeAccent;
+  setMode: (mode: ThemeMode) => void;
+  setAccent: (accent: ThemeAccent) => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
-const STORAGE_KEY = 'margin-theme';
-
-function readStoredTheme(fallback: Theme): Theme {
-  if (typeof window === 'undefined') return fallback;
-  const stored = localStorage.getItem(STORAGE_KEY) as Theme | null;
-  return stored && ['light', 'dark', 'sepia'].includes(stored) ? stored : fallback;
-}
-
-function applyTheme(theme: Theme) {
-  const root = document.documentElement;
-  root.classList.remove('light', 'dark', 'sepia');
-  root.classList.add(theme);
-
-  // Set color-scheme for native UI elements
-  if (theme === 'dark') {
-    root.style.colorScheme = 'dark';
-  } else {
-    root.style.colorScheme = 'light';
-  }
-}
-
 export function ThemeProvider({
   children,
-  defaultTheme = 'dark',
+  defaultMode = 'dark',
 }: {
   children: React.ReactNode;
-  defaultTheme?: Theme;
+  defaultMode?: ThemeMode;
 }) {
-  const [theme, setThemeState] = useState<Theme>(() => readStoredTheme(defaultTheme));
-  const mounted = useHydrated();
+  // Start with defaults so SSR and the first client render agree — this avoids
+  // a hydration mismatch. The real persisted choice is read in an effect after
+  // mount, and the inline script below applies it before first paint anyway.
+  const [state, setState] = useState<ThemeState>({
+    mode: defaultMode,
+    accent: 'neutral',
+  });
 
-  // Reflect the theme onto <html> whenever it changes (DOM side effect only)
+  // After mount: load the persisted theme and reflect it in state.
   useEffect(() => {
-    applyTheme(theme);
-  }, [theme]);
+    setState(readStored(defaultMode));
+  }, [defaultMode]);
 
-  const setTheme = useCallback((newTheme: Theme) => {
-    setThemeState(newTheme);
-    localStorage.setItem(STORAGE_KEY, newTheme);
+  // Keep <html> in sync with the current state (runs on mount + on change).
+  useEffect(() => {
+    applyTheme(state.mode, state.accent);
+  }, [state.mode, state.accent]);
+
+  const setMode = useCallback((mode: ThemeMode) => {
+    setState((s) => ({ ...s, mode }));
+    try {
+      localStorage.setItem(MODE_KEY, mode);
+    } catch {
+      /* ignore */
+    }
   }, []);
 
-  // Prevent flash by not rendering until theme is resolved
-  if (!mounted) {
-    return (
-      <script
-        dangerouslySetInnerHTML={{
-          __html: `
-            (function() {
-              try {
-                var theme = localStorage.getItem('${STORAGE_KEY}') || '${defaultTheme}';
-                document.documentElement.classList.add(theme);
-                document.documentElement.style.colorScheme = theme === 'dark' ? 'dark' : 'light';
-              } catch(e) {}
-            })();
-          `,
-        }}
-      />
-    );
-  }
+  const setAccent = useCallback((accent: ThemeAccent) => {
+    setState((s) => ({ ...s, accent }));
+    try {
+      localStorage.setItem(ACCENT_KEY, accent);
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  // No-flash script: applied synchronously during HTML parse, before React
+  // paints, so the correct theme class is on <html> from the very first frame.
+  const noFlashScript = `(function() {
+    try {
+      var allowed = ['neutral','amber','ocean','violet','rose','forest','sepia'];
+      var legacy = localStorage.getItem('${LEGACY_KEY}');
+      var m = localStorage.getItem('${MODE_KEY}');
+      var a = localStorage.getItem('${ACCENT_KEY}');
+      if (legacy === 'light' || legacy === 'dark') { m = legacy; a = 'neutral'; }
+      else if (legacy === 'sepia') { m = 'light'; a = 'sepia'; }
+      else {
+        if (m !== 'light' && m !== 'dark') m = '${defaultMode}';
+        if (!allowed.includes(a)) a = 'neutral';
+      }
+      var r = document.documentElement;
+      r.classList.add(m, 'accent-' + (a || 'neutral'));
+      r.style.colorScheme = m === 'dark' ? 'dark' : 'light';
+    } catch (e) {}
+  })();`;
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme }}>
+    <ThemeContext.Provider
+      value={{
+        mode: state.mode,
+        accent: state.accent,
+        setMode,
+        setAccent,
+      }}
+    >
+      <script dangerouslySetInnerHTML={{ __html: noFlashScript }} />
       {children}
     </ThemeContext.Provider>
   );

@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { SearchCommand } from '@/components/layout/search-command';
 import { NotificationBell } from '@/components/social/notification-bell';
+import { ThemeSwitcher } from '@/components/layout/theme-switcher';
 import { LogOut, User, Settings, BookOpen } from 'lucide-react';
 
 export function Navbar() {
@@ -30,14 +31,14 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-[#0a0a0f]/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-t-2 border-primary border-b border-border bg-background/80 backdrop-blur-xl">
       <div className="flex h-14 items-center gap-4 px-4 md:px-6">
         {/* Logo — left */}
         <Link href="/home" className="flex shrink-0 items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-400/10 ring-1 ring-amber-400/20">
-            <BookOpen className="h-4 w-4 text-amber-400" />
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 ring-1 ring-primary/20">
+            <BookOpen className="h-4 w-4 text-primary" />
           </div>
-          <span className="hidden text-lg font-bold tracking-tight text-white sm:block">
+          <span className="hidden text-lg font-bold tracking-tight text-foreground sm:block">
             Margin
           </span>
         </Link>
@@ -47,8 +48,9 @@ export function Navbar() {
           <SearchCommand />
         </div>
 
-        {/* Right side — notifications + user */}
+        {/* Right side — theme, notifications + user */}
         <div className="flex shrink-0 items-center gap-1">
+          <ThemeSwitcher />
           <NotificationBell />
 
           <DropdownMenu>
@@ -56,49 +58,49 @@ export function Navbar() {
               render={
                 <Button
                   variant="ghost"
-                  className="h-9 w-9 rounded-full p-0 hover:bg-white/[0.05]"
+                  className="h-9 w-9 rounded-full p-0 hover:bg-accent"
                 />
               }
             >
-              <Avatar className="h-8 w-8 ring-1 ring-white/[0.08]">
+              <Avatar className="h-8 w-8 ring-1 ring-border">
                 <AvatarImage
                   src={profile?.avatar_url ?? undefined}
                   alt={profile?.display_name ?? profile?.username ?? 'User'}
                 />
-                <AvatarFallback className="bg-amber-400/10 text-xs font-medium text-amber-400">
+                <AvatarFallback className="bg-primary/10 text-xs font-medium text-primary">
                   {initials}
                 </AvatarFallback>
               </Avatar>
             </DropdownMenuTrigger>
             <DropdownMenuContent
               align="end"
-              className="w-56 border-white/[0.08] bg-[#141419]"
+              className="w-56 border-border bg-popover"
             >
               <div className="px-3 py-2">
-                <p className="text-sm font-medium text-white">
+                <p className="text-sm font-medium text-foreground">
                   {profile?.display_name || profile?.username}
                 </p>
-                <p className="text-xs text-neutral-500">{user?.email}</p>
+                <p className="text-xs text-muted-foreground">{user?.email}</p>
               </div>
-              <DropdownMenuSeparator className="bg-white/[0.06]" />
+              <DropdownMenuSeparator className="bg-border" />
               <DropdownMenuItem
-                className="cursor-pointer gap-2 text-neutral-300 focus:bg-white/[0.05] focus:text-white"
+                className="cursor-pointer gap-2 text-muted-foreground focus:bg-accent focus:text-foreground"
                 onClick={() => { window.location.href = `/user/${profile?.id ?? ''}`; }}
               >
                 <User className="h-4 w-4" />
                 个人主页
               </DropdownMenuItem>
               <DropdownMenuItem
-                className="cursor-pointer gap-2 text-neutral-300 focus:bg-white/[0.05] focus:text-white"
+                className="cursor-pointer gap-2 text-muted-foreground focus:bg-accent focus:text-foreground"
                 onClick={() => { window.location.href = '/settings'; }}
               >
                 <Settings className="h-4 w-4" />
                 设置
               </DropdownMenuItem>
-              <DropdownMenuSeparator className="bg-white/[0.06]" />
+              <DropdownMenuSeparator className="bg-border" />
               <DropdownMenuItem
                 onClick={handleSignOut}
-                className="cursor-pointer gap-2 text-red-400 focus:bg-red-400/10 focus:text-red-400"
+                className="cursor-pointer gap-2 text-destructive focus:bg-destructive/10 focus:text-destructive"
               >
                 <LogOut className="h-4 w-4" />
                 退出登录

@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
-import { Plus, BookOpen, Filter, Globe, Lock, TrendingUp, Users, Clock } from 'lucide-react';
+import { useState, useEffect, useCallback, Fragment, type ReactNode, type ComponentType } from 'react';
+import { Plus, BookOpen, Filter, Globe, Lock, TrendingUp, Users, Clock, User, ChevronRight, Calendar } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/components/providers/auth-provider';
 import { DocumentCard } from '@/components/documents/document-card';
@@ -9,14 +9,16 @@ import { UploadDialog } from '@/components/documents/upload-dialog';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
-import type { Annotation, Document } from '@/lib/types';
+import type { Annotation, Document, VisibilityType } from '@/lib/types';
+import { VisibilityMenu } from '@/components/documents/visibility-menu';
 
 type LibraryTab = 'public' | 'mine';
-type PublicSort = 'annotations' | 'readers' | 'recent';
+type PublicSort = 'annotations' | 'readers' | 'recent' | 'time';
 
 const PUBLIC_SORTS: Array<{ key: PublicSort; label: string; icon: typeof TrendingUp; column: string }> = [
   { key: 'annotations', label: '讨论最热', icon: TrendingUp, column: 'annotation_count' },
   { key: 'readers', label: '读者最多', icon: Users, column: 'reader_count' },
+  { key: 'time', label: '按时间', icon: Calendar, column: '__time' },
   { key: 'recent', label: '最新加入', icon: Clock, column: 'created_at' },
 ];
 
@@ -50,7 +52,7 @@ export default function LibraryPage() {
             className={cn(
               'flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all',
               tab === t.key
-                ? 'bg-amber-500 text-black shadow-sm'
+                ? 'bg-primary text-primary-foreground shadow-sm'
                 : 'text-muted-foreground hover:text-foreground'
             )}
           >
@@ -66,47 +68,314 @@ export default function LibraryPage() {
 }
 
 // ============================================================
+// Insight folder helpers — group insight docs by author (person)
+// then by TYPE, derived from the bookhub folder each doc came from.
+//
+// Every insight doc carries a file_url like:
+//   bookhub://bookhub/insights/<Person>/<Category>/.../<file>.md
+// The <Category> path segment mirrors the original bookhub folder
+// structure (谈公司 / 理念 / Berkshire_Hathaway_Letters …) — that is
+// the "type". A loose .md directly under <Person> has no category
+// segment and falls back to 「其他」.
+// ============================================================
+const PERSON_ORDER = ['查理·芒格', '段永平', '沃伦·巴菲特'];
+
+// Preferred display order + Chinese labels for the English folder slugs.
+const CATEGORY_LABELS: Record<string, string> = {
+  // Warren Buffett
+  Berkshire_Hathaway_Letters: '伯克希尔致股东信',
+  Buffett_Partnership_Letters: '巴菲特合伙公司信',
+  Berkshire_Hathaway_Annual_Meeting: '伯克希尔股东大会',
+  // Charlie Munger
+  Wesco_Letter_to_Shareholders: 'Wesco 致股东信',
+};
+const MISC_CATEGORY = '其他';
+
+function categoryLabel(slug: string): string {
+  if (slug === MISC_CATEGORY) return MISC_CATEGORY;
+  return CATEGORY_LABELS[slug] ?? slug;
+}
+
+// Extract the bookhub category (type) folder from a doc's file_url.
+function categoryOf(doc: Document): string {
+  const fu = doc.file_url || '';
+  const m = fu.match(/\/insights\/[^/]+\/(.*)$/);
+  if (!m) return MISC_CATEGORY;
+  const rest = m[1].split('/');
+  // Only a filename left → the doc sits loose under the person folder.
+  return rest.length <= 1 ? MISC_CATEGORY : rest[0];
+}
+
+// Derive a sortable timestamp from the title / file_url so users can
+// order items chronologically. Handles 8-digit YYYYMMDD (e.g.
+// "19620706 Letter RR") and bare 4-digit years ("1965 Letter …").
+// Returns { key: sortable number, label: human string } or null.
+function timestampOf(doc: Document): { key: number; label: string } | null {
+  const hay = `${doc.title} ${doc.file_url || ''}`;
+  const ymd = hay.match(/\b(19|20)\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])\b/);
+  if (ymd) {
+    const s = ymd[0];
+    return { key: Number(s), label: `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}` };
+  }
+  const ym = hay.match(/\d{4}/);
+  if (ym) {
+    const y = Number(ym[0]);
+    if (y >= 1900 && y <= 2030) return { key: y * 10000, label: String(y) };
+  }
+  return null;
+}
+
+interface CategoryGroup {
+  slug: string;
+  label: string;
+  docs: Document[];
+}
+
+function groupInsightsByPerson(
+  insights: Document[],
+  sortDocs: (list: Document[]) => Document[]
+): Array<{ person: string; docs: Document[]; categories: CategoryGroup[] }> {
+  const knownSet = new Set(PERSON_ORDER);
+  const persons = PERSON_ORDER.filter((p) => insights.some((d) => d.author === p));
+  const extra = Array.from(
+    new Set(insights.map((d) => d.author).filter((a) => !knownSet.has(a)))
+  );
+  const all = [...persons, ...extra];
+
+  return all.map((person) => {
+    const pdocs = insights.filter((d) => d.author === person);
+    const byCat = new Map<string, Document[]>();
+    for (const d of pdocs) {
+      const key = categoryOf(d);
+      if (!byCat.has(key)) byCat.set(key, []);
+      byCat.get(key)!.push(d);
+    }
+    const categories: CategoryGroup[] = Array.from(byCat.keys())
+      .sort((a, b) => {
+        // 其他 last; otherwise larger buckets first, then by label.
+        if (a === MISC_CATEGORY) return 1;
+        if (b === MISC_CATEGORY) return -1;
+        const diff = byCat.get(b)!.length - byCat.get(a)!.length;
+        return diff !== 0 ? diff : categoryLabel(a).localeCompare(categoryLabel(b));
+      })
+      .map((slug) => ({ slug, label: categoryLabel(slug), docs: sortDocs(byCat.get(slug)!) }));
+    return { person, docs: pdocs, categories };
+  });
+}
+
+// Collapsible folder (used for the insight tree).
+function Folder({
+  title,
+  icon: Icon,
+  count,
+  defaultOpen = false,
+  children,
+}: {
+  title: string;
+  icon?: ComponentType<{ className?: string }>;
+  count: number;
+  defaultOpen?: boolean;
+  children: ReactNode;
+}) {
+  const [open, setOpen] = useState(defaultOpen);
+  return (
+    <div className="rounded-lg border border-border/40 bg-card/30">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm transition-colors hover:bg-foreground/5"
+      >
+        <ChevronRight
+          className={cn(
+            'h-4 w-4 shrink-0 text-muted-foreground transition-transform',
+            open && 'rotate-90'
+          )}
+        />
+        {Icon && <Icon className="h-4 w-4 shrink-0 text-primary" />}
+        <span className="font-medium">{title}</span>
+        <span className="ml-auto text-xs text-muted-foreground">{count} 篇</span>
+      </button>
+      {open && <div className="px-3 pb-3">{children}</div>}
+    </div>
+  );
+}
+
+// ============================================================
+// Generic folder grouping — group any document list by its `folder`
+// column into collapsible sections. Used by both the public library
+// (non-insight docs) and "my library". Insight docs keep their own
+// richer person → category tree and are handled separately.
+// ============================================================
+const UNGROUPED = '未分组';
+
+function groupByFolder(docs: Document[]): Array<{ folder: string; docs: Document[] }> {
+  const map = new Map<string, Document[]>();
+  for (const d of docs) {
+    const key = d.folder && d.folder.trim() ? d.folder : UNGROUPED;
+    if (!map.has(key)) map.set(key, []);
+    map.get(key)!.push(d);
+  }
+  return Array.from(map.entries())
+    // Largest buckets first; 未分组 sinks to the bottom.
+    .sort((a, b) => {
+      if (a[0] === UNGROUPED) return 1;
+      if (b[0] === UNGROUPED) return -1;
+      return b[1].length - a[1].length;
+    })
+    .map(([folder, ds]) => ({ folder, docs: ds }));
+}
+
+// Collapsible folder header + a responsive 3-column document grid.
+function FolderGroup({
+  title,
+  docs,
+  snippets,
+  sortDocs,
+  defaultOpen = true,
+  renderCard,
+}: {
+  title: string;
+  docs: Document[];
+  snippets?: Map<string, Annotation>;
+  sortDocs: (list: Document[]) => Document[];
+  defaultOpen?: boolean;
+  /** Optional custom card renderer (e.g. owner-only actions). Falls back to
+   *  the default DocumentCard when not provided. */
+  renderCard?: (doc: Document) => ReactNode;
+}) {
+  if (docs.length === 0) return null;
+  return (
+    <Folder title={title} count={docs.length} defaultOpen={defaultOpen}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
+        {sortDocs(docs).map((doc) =>
+          renderCard ? (
+            <Fragment key={doc.id}>{renderCard(doc)}</Fragment>
+          ) : (
+            <DocumentCard
+              key={doc.id}
+              document={doc}
+              recentAnnotation={snippets?.get(doc.id)}
+              timestamp={timestampOf(doc)?.label}
+            />
+          )
+        )}
+      </div>
+    </Folder>
+  );
+}
+
+// Insight section: person → type (bookhub category) two-level folders.
+function InsightFolders({
+  insights,
+  snippets,
+  sortDocs,
+}: {
+  insights: Document[];
+  snippets: Map<string, Annotation>;
+  sortDocs: (list: Document[]) => Document[];
+}) {
+  const groups = groupInsightsByPerson(insights, sortDocs);
+  return (
+    <section className="space-y-3">
+      <div className="flex items-center gap-2 border-b border-border/40 pb-2">
+        <TrendingUp className="h-4 w-4 text-primary" />
+        <h2 className="font-semibold text-lg">洞察</h2>
+        <span className="text-xs text-muted-foreground">{insights.length} 篇 · 按类型归档</span>
+      </div>
+      <div className="space-y-2">
+        {groups.map((g) => (
+          <Folder
+            key={g.person}
+            title={`${g.person} 的洞察`}
+            icon={User}
+            count={g.docs.length}
+            defaultOpen
+          >
+            <div className="space-y-2 pt-1">
+              {g.categories.map((cat) => (
+                <Folder key={cat.slug} title={cat.label} count={cat.docs.length}>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
+                    {cat.docs.map((doc) => (
+                      <DocumentCard
+                        key={doc.id}
+                        document={doc}
+                        recentAnnotation={snippets.get(doc.id)}
+                        timestamp={timestampOf(doc)?.label}
+                      />
+                    ))}
+                  </div>
+                </Folder>
+              ))}
+            </div>
+          </Folder>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+// ============================================================
 // Public library — community bookshelf of all public documents
 // ============================================================
 function PublicLibrary() {
   const [documents, setDocuments] = useState<Document[]>([]);
   const [snippets, setSnippets] = useState<Map<string, Annotation>>(new Map());
   const [loading, setLoading] = useState(true);
-  const [sort, setSort] = useState<PublicSort>('annotations');
+  const [sort, setSort] = useState<PublicSort>('recent');
 
   useEffect(() => {
     let cancelled = false;
     async function fetchPublicDocs() {
       setLoading(true);
       const supabase = createClient();
-      const column = PUBLIC_SORTS.find((s) => s.key === sort)?.column ?? 'annotation_count';
 
+      // Fetch all public docs (no hard cap) — folder groups below.
       const { data: docs } = await supabase
         .from('documents')
         .select('*, profile:profiles(*)')
         .eq('visibility', 'public')
-        .order(column, { ascending: false })
-        .limit(60);
+        .order('created_at', { ascending: false })
+        .limit(500);
 
       if (cancelled) return;
       const documents = (docs || []) as Document[];
       setDocuments(documents);
       setLoading(false);
 
-      // Latest public annotation per document = discussion snapshot
+      // Latest public annotation per document = discussion snapshot.
+      // Chunk the .in() so each query URL stays under Kong's URI limit:
+      // 320 doc ids in a single .in() built a ~12KB URL → HTTP 414 → the
+      // browser's fetch rejected → supabase-js threw "Failed to fetch".
+      // 50 ids/chunk keeps each URL well under the 8KB ceiling.
       const ids = documents.map((d) => d.id);
       if (ids.length > 0) {
-        const { data: anns } = await supabase
-          .from('annotations')
-          .select('*, profile:profiles(*)')
-          .in('document_id', ids)
-          .eq('visibility', 'public')
-          .order('created_at', { ascending: false })
-          .limit(120);
+        const CHUNK = 50;
+        const anns: Annotation[] = [];
+        await Promise.all(
+          Array.from({ length: Math.ceil(ids.length / CHUNK) }, async (_, i) => {
+            const slice = ids.slice(i * CHUNK, (i + 1) * CHUNK);
+            try {
+              const { data } = await supabase
+                .from('annotations')
+                .select('*, profile:profiles(*)')
+                .in('document_id', slice)
+                .eq('visibility', 'public')
+                .order('created_at', { ascending: false })
+                .limit(200);
+              if (data) anns.push(...(data as Annotation[]));
+            } catch {
+              /* a single chunk failing shouldn't break the whole board */
+            }
+          })
+        );
 
         if (cancelled) return;
+        // Merge with "latest per document" (chunks may interleave by date).
+        anns.sort((a, b) =>
+          String(b.created_at).localeCompare(String(a.created_at))
+        );
         const map = new Map<string, Annotation>();
-        for (const ann of (anns || []) as Annotation[]) {
+        for (const ann of anns) {
           if (!map.has(ann.document_id)) map.set(ann.document_id, ann);
         }
         setSnippets(map);
@@ -116,18 +385,48 @@ function PublicLibrary() {
     return () => {
       cancelled = true;
     };
-  }, [sort]);
+  }, []);
+
+  // Sort within a board by the chosen metric.
+  const sortDocs = (list: Document[]): Document[] => {
+    const col = PUBLIC_SORTS.find((s) => s.key === sort)?.column ?? 'created_at';
+    return [...list].sort((a, b) => {
+      // Chronological sort by the timestamp parsed from title / file_url.
+      // Newest first; items with no parseable date sink to the bottom.
+      if (col === '__time') {
+        const at = timestampOf(a)?.key ?? -1;
+        const bt = timestampOf(b)?.key ?? -1;
+        if (bt !== at) return bt - at;
+        return String(b.created_at).localeCompare(String(a.created_at));
+      }
+      const av = (a as unknown as Record<string, unknown>)[col];
+      const bv = (b as unknown as Record<string, unknown>)[col];
+      if (col === 'created_at') {
+        const as = String(av ?? '');
+        const bs = String(bv ?? '');
+        return bs < as ? -1 : bs > as ? 1 : 0;
+      }
+      return (Number(bv) || 0) - (Number(av) || 0);
+    });
+  };
+
+  // Insight docs keep their own person→category tree; everything else
+  // is grouped by its `folder` column into collapsible sections.
+  const tagsOf = (d: Document) => d.tags || [];
+  const insights = documents.filter((d) => tagsOf(d).includes('insight'));
+  const nonInsight = documents.filter((d) => !tagsOf(d).includes('insight'));
+  const folderGroups = groupByFolder(nonInsight);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
           <h1 className="text-2xl font-bold">公共书库</h1>
           <p className="text-sm text-muted-foreground mt-1">
-            社区共享的 {documents.length} 本书 · 任何人都可以阅读、批注、参与讨论
+            社区共享的 {documents.length} 篇内容 · 按板块分类，点击任意卡片即可阅读、批注、参与讨论
           </p>
         </div>
-        {/* Sort */}
+        {/* Sort (applied within each board / folder) */}
         <div className="flex items-center gap-1">
           {PUBLIC_SORTS.map((s) => (
             <Button
@@ -136,7 +435,7 @@ function PublicLibrary() {
               size="sm"
               onClick={() => setSort(s.key)}
               className={cn(
-                sort === s.key && 'bg-amber-500/20 text-amber-500 hover:bg-amber-500/30'
+                sort === s.key && 'bg-primary/20 text-primary hover:bg-primary/30'
               )}
             >
               <s.icon className="h-4 w-4 mr-1.5" />
@@ -161,15 +460,27 @@ function PublicLibrary() {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {documents.map((doc) => (
-            <DocumentCard
-              key={doc.id}
-              document={doc}
-              recentAnnotation={snippets.get(doc.id)}
+        <>
+          <div className="space-y-2">
+            {folderGroups.map((g) => (
+              <FolderGroup
+                key={g.folder}
+                title={g.folder}
+                docs={g.docs}
+                snippets={snippets}
+                sortDocs={sortDocs}
+              />
+            ))}
+          </div>
+
+          {insights.length > 0 && (
+            <InsightFolders
+              insights={insights}
+              snippets={snippets}
+              sortDocs={sortDocs}
             />
-          ))}
-        </div>
+          )}
+        </>
       )}
     </div>
   );
@@ -205,6 +516,13 @@ function MyLibrary() {
     setLoading(false);
   }, [user, filter]);
 
+  // Reflect an owner's visibility change on the card without a refetch.
+  const handleVisibilityChange = (id: string, v: VisibilityType) => {
+    setDocuments((prev) =>
+      prev.map((d) => (d.id === id ? { ...d, visibility: v } : d))
+    );
+  };
+
   useEffect(() => {
     void (async () => { await fetchDocuments(); })();
   }, [fetchDocuments]);
@@ -221,7 +539,7 @@ function MyLibrary() {
         </div>
         <Button
           onClick={() => setUploadOpen(true)}
-          className="bg-amber-500 hover:bg-amber-600 text-black"
+          className="bg-primary hover:bg-primary/90 text-primary-foreground"
         >
           <Plus className="h-4 w-4 mr-2" />
           上传文档
@@ -237,7 +555,7 @@ function MyLibrary() {
             variant={filter === f ? 'default' : 'ghost'}
             size="sm"
             onClick={() => setFilter(f)}
-            className={filter === f ? 'bg-amber-500/20 text-amber-500 hover:bg-amber-500/30' : ''}
+            className={filter === f ? 'bg-primary/20 text-primary hover:bg-primary/30' : ''}
           >
             {f === 'all' ? '全部' : f.toUpperCase()}
           </Button>
@@ -260,16 +578,32 @@ function MyLibrary() {
           </p>
           <Button
             onClick={() => setUploadOpen(true)}
-            className="bg-amber-500 hover:bg-amber-600 text-black"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground"
           >
             <Plus className="h-4 w-4 mr-2" />
             上传文档
           </Button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {documents.map((doc) => (
-            <DocumentCard key={doc.id} document={doc} />
+        <div className="space-y-2">
+          {groupByFolder(documents).map((g) => (
+            <FolderGroup
+              key={g.folder}
+              title={g.folder}
+              docs={g.docs}
+              sortDocs={(list) => list}
+              renderCard={(doc) => (
+                <DocumentCard
+                  document={doc}
+                  actions={
+                    <VisibilityMenu
+                      document={doc}
+                      onChanged={(v) => handleVisibilityChange(doc.id, v)}
+                    />
+                  }
+                />
+              )}
+            />
           ))}
         </div>
       )}

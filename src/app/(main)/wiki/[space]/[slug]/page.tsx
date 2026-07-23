@@ -139,7 +139,7 @@ export default function WikiPageView() {
         <div className="sticky top-4">
           <Link
             href={`/wiki/${space.slug}`}
-            className="flex items-center gap-2 text-sm font-medium mb-3 hover:text-amber-500 transition-colors"
+            className="flex items-center gap-2 text-sm font-medium mb-3 hover:text-primary transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             <span className="truncate">{space.title}</span>
@@ -173,7 +173,7 @@ export default function WikiPageView() {
             <Button
               variant="ghost"
               size="sm"
-              className={cn(mode === 'history' && 'bg-amber-500/20 text-amber-500')}
+              className={cn(mode === 'history' && 'bg-primary/20 text-primary')}
               onClick={() => setMode(mode === 'history' ? 'read' : 'history')}
             >
               <History className="h-4 w-4 mr-1.5" />
@@ -182,7 +182,7 @@ export default function WikiPageView() {
             <Button
               variant="ghost"
               size="sm"
-              className={cn(showDiscussion && 'bg-amber-500/20 text-amber-500')}
+              className={cn(showDiscussion && 'bg-primary/20 text-primary')}
               onClick={() => setShowDiscussion((v) => !v)}
             >
               <MessageSquare className="h-4 w-4 mr-1.5" />
@@ -287,12 +287,12 @@ function PageContent({ page, discussionOpen }: { page: WikiPage; discussionOpen:
         >
           <button
             className={cn(
-              'flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs text-zinc-200',
-              'bg-zinc-800 border border-zinc-700 shadow-2xl hover:bg-zinc-700 transition-colors'
+              'flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs text-popover-foreground',
+              'bg-popover border border-border shadow-2xl hover:bg-muted transition-colors'
             )}
             onClick={() => setShowForm(true)}
           >
-            <MessageCircle className="h-3.5 w-3.5 text-amber-400" />
+            <MessageCircle className="h-3.5 w-3.5 text-primary" />
             讨论这段
           </button>
         </div>
@@ -384,7 +384,7 @@ function PageEditor({
         <Button
           onClick={() => void handleSave()}
           disabled={!title.trim() || saving}
-          className="bg-amber-500 hover:bg-amber-600 text-black"
+          className="bg-primary hover:bg-primary/90 text-primary-foreground"
         >
           {saving ? (
             <>
@@ -478,7 +478,7 @@ function RevisionHistory({
                 <p className="text-sm truncate">
                   {rev.summary || '（无摘要）'}
                   {i === 0 && (
-                    <span className="ml-2 text-[10px] text-amber-500 font-medium">当前版本</span>
+                    <span className="ml-2 text-[10px] text-primary font-medium">当前版本</span>
                   )}
                 </p>
                 <p className="text-xs text-muted-foreground mt-0.5">
@@ -501,7 +501,7 @@ function RevisionHistory({
                   variant="ghost"
                   size="sm"
                   onClick={() => void handleRollback(rev)}
-                  className="text-amber-500 hover:text-amber-600"
+                  className="text-primary hover:text-primary/90"
                 >
                   <RotateCcw className="h-3.5 w-3.5 mr-1" />
                   回滚

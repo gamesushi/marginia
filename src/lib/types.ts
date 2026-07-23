@@ -50,6 +50,8 @@ export interface Document {
   author: string;
   cover_url: string | null;
   file_url: string;
+  /** Source folder for library grouping (e.g. 天涯神贴). Null = ungrouped. */
+  folder: string | null;
   format: DocumentFormat;
   visibility: VisibilityType;
   file_size: number;
@@ -86,6 +88,9 @@ export interface Paragraph {
   created_at: string;
 }
 
+/** Language view mode for `:::lang` fenced blocks in the reader. */
+export type LangMode = 'chs' | 'eng' | 'both';
+
 // Normalized rectangle: fractions (0–1) of the rendered PDF page size
 export interface PdfRect {
   x: number;
@@ -109,6 +114,8 @@ export interface Annotation {
   rect_json: PdfRect | null;
   pdf_text: string | null;
   wiki_page_id: string | null;
+  // Joined field used for navigation from boards (discover/home/user)
+  wiki_page?: { slug: string; wiki_spaces: { slug: string } } | null;
   highlighted_text: string;
   comment: string;
   type: AnnotationType;
@@ -217,11 +224,13 @@ export interface WikiSpace {
   document_id: string | null;
   is_community: boolean;
   visibility: VisibilityType;
+  parent_space_id: string | null;
   created_at: string;
   updated_at: string;
   // Joined fields
   owner?: Profile;
   document?: Document;
+  children?: WikiSpace[];
 }
 
 export interface WikiPage {
@@ -273,17 +282,24 @@ export interface ParsedParagraph {
 }
 
 // ---- Reader Types ----
-export interface TextSelection {
+export interface SelectionRange {
   paragraphId: string;
   startOffset: number;
   endOffset: number;
+  text: string;
+}
+export interface TextSelection {
+  /** One range per paragraph the selection covers (a drag across
+   *  short paragraphs, e.g. bookhub docs, yields several). */
+  ranges: SelectionRange[];
   selectedText: string;
   rect: DOMRect;
 }
 
 export interface ReaderSettings {
   fontSize: number;
-  theme: 'light' | 'dark' | 'sepia';
+  /** Warm "eye-care" reading surface (reader-local comfort toggle, independent of the global theme). */
+  sepiaReading: boolean;
   lineHeight: number;
   fontFamily: string;
 }

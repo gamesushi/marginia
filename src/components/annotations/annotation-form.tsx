@@ -72,7 +72,7 @@ export function AnnotationForm({
                 'h-5 w-5 rounded-full transition-all',
                 color.class,
                 selectedColor === color.value
-                  ? 'ring-2 ring-white ring-offset-2 ring-offset-background scale-110'
+                  ? 'ring-2 ring-foreground ring-offset-2 ring-offset-background scale-110'
                   : 'hover:scale-110'
               )}
               onClick={() => onColorChange(color.value)}
@@ -94,7 +94,7 @@ export function AnnotationForm({
               size="sm"
               className={cn(
                 'h-7 text-xs',
-                visibility === opt.value && 'bg-amber-500/20 text-amber-500 hover:bg-amber-500/30'
+                visibility === opt.value && 'bg-primary/20 text-primary hover:bg-primary/30'
               )}
               onClick={() => setVisibility(opt.value)}
             >
@@ -111,7 +111,7 @@ export function AnnotationForm({
           <Button
             size="sm"
             onClick={() => onSubmit(comment, visibility)}
-            className="bg-amber-500 hover:bg-amber-600 text-black"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground"
           >
             发布批注
           </Button>

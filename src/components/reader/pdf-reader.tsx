@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import {
@@ -23,6 +23,8 @@ import { AnnotationForm } from '@/components/annotations/annotation-form';
 import { PdfPageView, type NormRect } from './pdf-page';
 import { useAnnotations } from '@/hooks/use-annotations';
 import { useWikiSpace } from '@/hooks/use-wiki-space';
+import { useAuth } from '@/components/providers/auth-provider';
+import { toast } from 'sonner';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import type { Annotation, AnnotationVisibility, Document } from '@/lib/types';
 
@@ -48,6 +50,8 @@ interface PdfReaderProps {
 
 export function PdfReader({ document: doc }: PdfReaderProps) {
   const router = useRouter();
+  const pathname = usePathname();
+  const { user } = useAuth();
   const containerRef = useRef<HTMLDivElement>(null);
 
   const [pdf, setPdf] = useState<PDFDocumentProxy | null>(null);
@@ -64,6 +68,11 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
   const [selectedColor, setSelectedColor] = useState('#FBBF24');
   const [activeAnnotationId, setActiveAnnotationId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  const requireLogin = useCallback(() => {
+    toast.error('请先登录后再批注');
+    router.push(`/login?redirect=${encodeURIComponent(pathname)}`);
+  }, [router, pathname]);
 
   const {
     annotationsByPage,
@@ -357,7 +366,7 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
           <Button
             variant="ghost"
             size="icon"
-            className={cn('h-8 w-8', boxSelectMode && 'bg-amber-500/20 text-amber-500')}
+            className={cn('h-8 w-8', boxSelectMode && 'bg-primary/20 text-primary')}
             onClick={() => setBoxSelectMode((v) => !v)}
             title="框选批注"
           >
@@ -369,7 +378,7 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
             <Button
               variant="ghost"
               size="icon"
-              className="h-8 w-8 text-amber-500"
+              className="h-8 w-8 text-primary"
               title={`共笔 Wiki：${wikiSpace.title}`}
               nativeButton={false}
               render={<Link href={`/wiki/${wikiSpace.slug}`} />}
@@ -383,7 +392,7 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
             <Button
               variant="ghost"
               size="icon"
-              className={cn('h-8 w-8', showOutline && 'bg-amber-500/20 text-amber-500')}
+              className={cn('h-8 w-8', showOutline && 'bg-primary/20 text-primary')}
               onClick={() => setShowOutline((v) => !v)}
             >
               <List className="h-4 w-4" />
@@ -441,7 +450,7 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
         <div ref={containerRef} className="flex-1 overflow-y-auto bg-muted/40">
           {!pdf || !baseSize ? (
             <div className="flex items-center justify-center h-full">
-              <Loader2 className="h-8 w-8 animate-spin text-amber-500" />
+              <Loader2 className="h-8 w-8 animate-spin text-primary" />
             </div>
           ) : (
             <div className="py-6 px-4">
@@ -475,7 +484,8 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
             onAnnotationClick={handleSidebarClick}
             onToggleLike={toggleLike}
             onDeleteAnnotation={deleteAnnotation}
-            onClose={() => setShowSidebar(false)}
+            collapsed={!showSidebar}
+            onToggle={() => setShowSidebar((v) => !v)}
           />
         )}
       </div>
@@ -484,6 +494,8 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
       {selection && !showForm && (
         <TextSelectionMenu
           rect={selection.anchor}
+          isLoggedIn={!!user}
+          onRequireLogin={requireLogin}
           onHighlight={handleHighlight}
           onComment={() => setShowForm(true)}
           onColorChange={setSelectedColor}

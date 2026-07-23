@@ -117,25 +117,154 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
-/* Sepia theme */
-.sepia {
-  --background: oklch(0.95 0.02 80);
-  --foreground: oklch(0.3 0.05 50);
-  --card: oklch(0.93 0.02 80);
-  --card-foreground: oklch(0.3 0.05 50);
-  --popover: oklch(0.93 0.02 80);
-  --popover-foreground: oklch(0.3 0.05 50);
-  --primary: oklch(0.75 0.15 75);
-  --primary-foreground: oklch(0.2 0.05 50);
-  --secondary: oklch(0.9 0.02 80);
-  --secondary-foreground: oklch(0.3 0.05 50);
-  --muted: oklch(0.9 0.02 80);
-  --muted-foreground: oklch(0.5 0.03 50);
-  --accent: oklch(0.9 0.02 80);
-  --accent-foreground: oklch(0.3 0.05 50);
+/* ============================================================
+   Accent themes — color identity applied on top of the
+   light/dark base above. Works in BOTH light and dark mode
+   by combining the mode class with an `.accent-*` class on <html>.
+   ============================================================ */
+.accent-neutral { /* base is already neutral — no override needed */ }
+.dark.accent-neutral { /* base is already neutral — no override needed */ }
+
+/* 暖金 (warm gold) */
+.accent-amber {
+  --primary: oklch(0.70 0.14 70);
+  --primary-foreground: oklch(0.20 0.04 60);
+  --ring: oklch(0.70 0.14 70);
+  --sidebar-primary: oklch(0.70 0.14 70);
+  --sidebar-primary-foreground: oklch(0.20 0.04 60);
+  --chart-1: oklch(0.70 0.14 70);
+}
+.dark.accent-amber {
+  --primary: oklch(0.78 0.15 75);
+  --primary-foreground: oklch(0.20 0.04 60);
+  --ring: oklch(0.78 0.15 75);
+  --sidebar-primary: oklch(0.78 0.15 75);
+  --sidebar-primary-foreground: oklch(0.20 0.04 60);
+  --chart-1: oklch(0.78 0.15 75);
+}
+
+/* 海洋 (ocean blue) */
+.accent-ocean {
+  --primary: oklch(0.55 0.13 230);
+  --primary-foreground: oklch(0.98 0.01 230);
+  --ring: oklch(0.55 0.13 230);
+  --sidebar-primary: oklch(0.55 0.13 230);
+  --sidebar-primary-foreground: oklch(0.98 0.01 230);
+  --chart-1: oklch(0.55 0.13 230);
+}
+.dark.accent-ocean {
+  --primary: oklch(0.65 0.15 230);
+  --primary-foreground: oklch(0.99 0.01 230);
+  --ring: oklch(0.65 0.15 230);
+  --sidebar-primary: oklch(0.65 0.15 230);
+  --sidebar-primary-foreground: oklch(0.99 0.01 230);
+  --chart-1: oklch(0.65 0.15 230);
+}
+
+/* 紫罗兰 (violet) */
+.accent-violet {
+  --primary: oklch(0.58 0.16 290);
+  --primary-foreground: oklch(0.98 0.01 290);
+  --ring: oklch(0.58 0.16 290);
+  --sidebar-primary: oklch(0.58 0.16 290);
+  --sidebar-primary-foreground: oklch(0.98 0.01 290);
+  --chart-1: oklch(0.58 0.16 290);
+}
+.dark.accent-violet {
+  --primary: oklch(0.68 0.17 290);
+  --primary-foreground: oklch(0.99 0.01 290);
+  --ring: oklch(0.68 0.17 290);
+  --sidebar-primary: oklch(0.68 0.17 290);
+  --sidebar-primary-foreground: oklch(0.99 0.01 290);
+  --chart-1: oklch(0.68 0.17 290);
+}
+
+/* 玫红 (rose) */
+.accent-rose {
+  --primary: oklch(0.62 0.17 350);
+  --primary-foreground: oklch(0.98 0.01 350);
+  --ring: oklch(0.62 0.17 350);
+  --sidebar-primary: oklch(0.62 0.17 350);
+  --sidebar-primary-foreground: oklch(0.98 0.01 350);
+  --chart-1: oklch(0.62 0.17 350);
+}
+.dark.accent-rose {
+  --primary: oklch(0.70 0.17 350);
+  --primary-foreground: oklch(0.99 0.01 350);
+  --ring: oklch(0.70 0.17 350);
+  --sidebar-primary: oklch(0.70 0.17 350);
+  --sidebar-primary-foreground: oklch(0.99 0.01 350);
+  --chart-1: oklch(0.70 0.17 350);
+}
+
+/* 森林 (forest green) */
+.accent-forest {
+  --primary: oklch(0.60 0.12 150);
+  --primary-foreground: oklch(0.98 0.01 150);
+  --ring: oklch(0.60 0.12 150);
+  --sidebar-primary: oklch(0.60 0.12 150);
+  --sidebar-primary-foreground: oklch(0.98 0.01 150);
+  --chart-1: oklch(0.60 0.12 150);
+}
+.dark.accent-forest {
+  --primary: oklch(0.68 0.13 150);
+  --primary-foreground: oklch(0.20 0.05 150);
+  --ring: oklch(0.68 0.13 150);
+  --sidebar-primary: oklch(0.68 0.13 150);
+  --sidebar-primary-foreground: oklch(0.20 0.05 150);
+  --chart-1: oklch(0.68 0.13 150);
+}
+
+/* 护眼 (sepia) — warm reading tint, full palette in light & dark */
+.accent-sepia {
+  --background: oklch(0.96 0.02 85);
+  --foreground: oklch(0.30 0.05 60);
+  --card: oklch(0.94 0.02 85);
+  --card-foreground: oklch(0.30 0.05 60);
+  --popover: oklch(0.94 0.02 85);
+  --popover-foreground: oklch(0.30 0.05 60);
+  --primary: oklch(0.55 0.10 70);
+  --primary-foreground: oklch(0.20 0.04 60);
+  --secondary: oklch(0.90 0.02 85);
+  --secondary-foreground: oklch(0.30 0.05 60);
+  --muted: oklch(0.90 0.02 85);
+  --muted-foreground: oklch(0.50 0.03 60);
+  --accent: oklch(0.90 0.02 85);
+  --accent-foreground: oklch(0.30 0.05 60);
   --border: oklch(0.85 0.03 80);
   --input: oklch(0.85 0.03 80);
-  --ring: oklch(0.75 0.15 75);
+  --ring: oklch(0.55 0.10 70);
+  --sidebar: oklch(0.94 0.02 85);
+  --sidebar-foreground: oklch(0.30 0.05 60);
+  --sidebar-primary: oklch(0.55 0.10 70);
+  --sidebar-primary-foreground: oklch(0.20 0.04 60);
+  --sidebar-accent: oklch(0.90 0.02 85);
+  --sidebar-border: oklch(0.85 0.03 80);
+}
+.dark.accent-sepia {
+  --background: oklch(0.22 0.02 70);
+  --foreground: oklch(0.92 0.02 85);
+  --card: oklch(0.26 0.02 70);
+  --card-foreground: oklch(0.92 0.02 85);
+  --popover: oklch(0.26 0.02 70);
+  --popover-foreground: oklch(0.92 0.02 85);
+  --primary: oklch(0.75 0.12 75);
+  --primary-foreground: oklch(0.20 0.05 60);
+  --secondary: oklch(0.30 0.02 70);
+  --secondary-foreground: oklch(0.92 0.02 85);
+  --muted: oklch(0.30 0.02 70);
+  --muted-foreground: oklch(0.72 0.02 75);
+  --accent: oklch(0.30 0.02 70);
+  --accent-foreground: oklch(0.92 0.02 85);
+  --border: oklch(0.92 0.02 85 / 12%);
+  --input: oklch(0.92 0.02 85 / 15%);
+  --ring: oklch(0.75 0.12 75);
+  --sidebar: oklch(0.26 0.02 70);
+  --sidebar-foreground: oklch(0.92 0.02 85);
+  --sidebar-primary: oklch(0.75 0.12 75);
+  --sidebar-primary-foreground: oklch(0.20 0.05 60);
+  --sidebar-accent: oklch(0.30 0.02 70);
+  --sidebar-border: oklch(0.92 0.02 85 / 12%);
 }
 
 @layer base {
@@ -196,18 +325,95 @@
   text-indent: 2em;
 }
 
-/* Highlight colors */
-.highlight-amber { background-color: rgba(251, 191, 36, 0.3); }
-.highlight-green { background-color: rgba(52, 211, 153, 0.3); }
-.highlight-blue { background-color: rgba(96, 165, 250, 0.3); }
-.highlight-pink { background-color: rgba(244, 114, 182, 0.3); }
-.highlight-purple { background-color: rgba(167, 139, 250, 0.3); }
+/* Reader markdown (bookhub docs render raw markdown) */
+.reader-content h1,
+.reader-content h2,
+.reader-content h3,
+.reader-content h4 {
+  text-indent: 0;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.reader-content h1 { font-size: 1.6em; margin: 1.4em 0 0.6em; }
+.reader-content h2 { font-size: 1.35em; margin: 1.3em 0 0.55em; }
+.reader-content h3 { font-size: 1.15em; margin: 1.2em 0 0.5em; }
+.reader-content h4 { font-size: 1.03em; margin: 1.1em 0 0.45em; }
+.reader-content strong { font-weight: 700; }
+.reader-content em { font-style: italic; }
+.reader-content del { text-decoration: line-through; opacity: 0.7; }
+.reader-content a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.reader-content ul,
+.reader-content ol {
+  margin: 0 0 1.2em;
+  padding-left: 2em;
+  text-indent: 0;
+}
+.reader-content ul { list-style: disc; }
+.reader-content ol { list-style: decimal; }
+.reader-content li { margin: 0.3em 0; text-indent: 0; }
+.reader-content li p { text-indent: 0; margin: 0.2em 0; }
+.reader-content blockquote {
+  margin: 1.2em 0;
+  padding: 0.4em 1em;
+  border-left: 3px solid var(--border, rgba(0, 0, 0, 0.15));
+  color: inherit;
+  opacity: 0.85;
+}
+.reader-content blockquote p { text-indent: 0; }
+.reader-content code {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.9em;
+  background: rgba(120, 120, 120, 0.15);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+.reader-content pre {
+  margin: 1.2em 0;
+  padding: 1em;
+  border-radius: 8px;
+  background: rgba(120, 120, 120, 0.12);
+  overflow-x: auto;
+  text-indent: 0;
+}
+.reader-content pre code { background: none; padding: 0; }
+.reader-content hr {
+  border: 0;
+  border-top: 1px solid var(--border, rgba(0, 0, 0, 0.15));
+  margin: 1.6em 0;
+}
+.reader-content table {
+  border-collapse: collapse;
+  margin: 1.2em 0;
+  width: 100%;
+  font-size: 0.95em;
+}
+.reader-content th,
+.reader-content td {
+  border: 1px solid var(--border, rgba(0, 0, 0, 0.15));
+  padding: 0.45em 0.7em;
+  text-align: left;
+  text-indent: 0;
+}
+.reader-content th { font-weight: 700; background: rgba(120, 120, 120, 0.08); }
 
-.highlight-amber:hover { background-color: rgba(251, 191, 36, 0.5); }
-.highlight-green:hover { background-color: rgba(52, 211, 153, 0.5); }
-.highlight-blue:hover { background-color: rgba(96, 165, 250, 0.5); }
-.highlight-pink:hover { background-color: rgba(244, 114, 182, 0.5); }
-.highlight-purple:hover { background-color: rgba(167, 139, 250, 0.5); }
+/* Highlight colors — solid bright colors (no opacity) so they look the SAME
+   on all themes (light/sepia/dark). Forced dark text ensures readability.
+   Colors are maximally distinct: yellow / green / blue / pink / purple. */
+.highlight-amber  { background-color: #FFEB3B; color: #1a1a1a; }
+.highlight-green  { background-color: #69F0AE; color: #1a1a1a; }
+.highlight-blue   { background-color: #82B1FF; color: #1a1a1a; }
+.highlight-pink   { background-color: #FF80AB; color: #1a1a1a; }
+.highlight-purple { background-color: #B388FF; color: #1a1a1a; }
+
+.highlight-amber:hover  { background-color: #FFF176; }
+.highlight-green:hover  { background-color: #B9F6CA; }
+.highlight-blue:hover   { background-color: #B3D4FF; }
+.highlight-pink:hover   { background-color: #FFB3C7; }
+.highlight-purple:hover { background-color: #D1B3FF; }
 
 /* Smooth theme transition */
 html {
@@ -268,7 +474,7 @@ mark {
 }
 /* PDF reader text layer (transparent selectable text over the canvas) */
 .pdf-text-layer ::selection {
-  background: rgba(251, 191, 36, 0.4); /* amber-400 */
+  background: color-mix(in srgb, var(--primary) 40%, transparent);
 }
 
 /* Wiki markdown content */
@@ -285,7 +491,7 @@ mark {
 .wiki-prose ol { list-style: decimal; }
 .wiki-prose li { margin: 0.25rem 0; }
 .wiki-prose blockquote {
-  border-left: 3px solid #fbbf24;
+  border-left: 3px solid var(--primary);
   padding-left: 1rem;
   margin: 0.75rem 0;
   color: var(--muted-foreground, #71717a);
@@ -310,6 +516,6 @@ mark {
   padding: 0.4rem 0.75rem;
   text-align: left;
 }
-.wiki-prose a { color: #f59e0b; text-decoration: underline; }
+.wiki-prose a { color: var(--primary); text-decoration: underline; }
 .wiki-prose hr { border-color: rgba(127, 127, 127, 0.25); margin: 1.5rem 0; }
 .wiki-prose img { max-width: 100%; border-radius: 8px; }

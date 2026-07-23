@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/components/providers/auth-provider';
 import { FollowButton } from '@/components/social/follow-button';
@@ -18,6 +18,7 @@ import Link from 'next/link';
 export default function UserProfilePage() {
   const params = useParams();
   const userId = params.id as string;
+  const router = useRouter();
   const { user } = useAuth();
 
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -80,6 +81,30 @@ export default function UserProfilePage() {
     fetchProfile();
   }, [userId, user, isOwnProfile]);
 
+  // Delete an annotation from the user's "批注" tab (only shown to its owner
+  // inside AnnotationCard). AnnotationCard's trash button calls onDelete?.(),
+  // which is a no-op if we don't pass a handler.
+  const handleDeleteAnnotation = async (id: string) => {
+    const supabase = createClient();
+    const { error } = await supabase.from('annotations').delete().eq('id', id);
+    if (error) {
+      console.error('Failed to delete annotation:', error);
+      return;
+    }
+    setAnnotations((prev) => prev.filter((a) => a.id !== id));
+  };
+
+  // Click a card in the user's "批注" tab to jump to where the annotation lives.
+  const handleAnnotationClick = (ann: Annotation) => {
+    if (ann.wiki_page?.wiki_spaces?.slug && ann.wiki_page?.slug) {
+      router.push(
+        `/wiki/${ann.wiki_page.wiki_spaces.slug}/${ann.wiki_page.slug}?annotation=${ann.id}`
+      );
+    } else if (ann.document_id) {
+      router.push(`/document/${ann.document_id}?annotation=${ann.id}`);
+    }
+  };
+
   if (loading) {
     return (
       <div className="space-y-6">
@@ -106,7 +131,7 @@ export default function UserProfilePage() {
     <div className="space-y-6">
       {/* Profile header */}
       <div className="flex flex-col sm:flex-row items-start gap-5">
-        <Avatar className="h-20 w-20 ring-2 ring-amber-500/30 ring-offset-2 ring-offset-background">
+        <Avatar className="h-20 w-20 ring-2 ring-primary/30 ring-offset-2 ring-offset-background">
           <AvatarImage src={profile.avatar_url || ''} />
           <AvatarFallback className="text-2xl">
             {profile.display_name?.[0] || profile.username[0]}
@@ -194,7 +219,12 @@ export default function UserProfilePage() {
           ) : (
             <div className="space-y-3">
               {annotations.map((ann) => (
-                <AnnotationCard key={ann.id} annotation={ann} />
+                <AnnotationCard
+                  key={ann.id}
+                  annotation={ann}
+                  onClick={() => handleAnnotationClick(ann)}
+                  onDelete={() => handleDeleteAnnotation(ann.id)}
+                />
               ))}
             </div>
           )}

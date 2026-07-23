@@ -27,8 +27,34 @@ export default function LoginPage() {
     setLoading(true);
 
     const supabase = createClient();
+    let loginEmail = email;
+
+    // If the input isn't an email, treat it as a user ID or username and
+    // resolve it to the underlying auth email via the server endpoint.
+    const looksLikeEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!looksLikeEmail) {
+      try {
+        const res = await fetch('/api/auth/resolve-email', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: email, username: email }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.email) {
+          toast.error(data.error || '用户不存在');
+          setLoading(false);
+          return;
+        }
+        loginEmail = data.email;
+      } catch {
+        toast.error('无法解析用户，请使用邮箱登录');
+        setLoading(false);
+        return;
+      }
+    }
+
     const { error } = await supabase.auth.signInWithPassword({
-      email,
+      email: loginEmail,
       password,
     });
 
@@ -46,46 +72,46 @@ export default function LoginPage() {
   return (
     <div className="w-full">
       {/* Glass card */}
-      <div className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-8 shadow-2xl shadow-black/20 backdrop-blur-xl">
+      <div className="rounded-2xl border border-border/50 bg-card/80 p-8 shadow-2xl backdrop-blur-xl">
         <div className="mb-6 text-center">
-          <h2 className="text-xl font-semibold text-white">欢迎回来</h2>
-          <p className="mt-1 text-sm text-neutral-400">
+          <h2 className="text-xl font-semibold text-foreground">欢迎回来</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
             登录以继续使用 Margin
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="email" className="text-neutral-300">
-              邮箱
+            <Label htmlFor="email" className="text-foreground/80">
+              邮箱 / 用户名 / ID
             </Label>
             <div className="relative">
-              <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
+              <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 id="email"
-                type="email"
-                placeholder="you@example.com"
+                type="text"
+                placeholder="you@example.com 或 用户名 或 用户ID"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="border-white/[0.08] bg-white/[0.04] pl-10 text-white placeholder:text-neutral-500 focus-visible:ring-amber-400/40"
-                autoComplete="email"
+                className="border-border bg-muted/50 pl-10 text-foreground placeholder:text-muted-foreground focus-visible:ring-primary/40"
+                autoComplete="username"
               />
             </div>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="password" className="text-neutral-300">
+            <Label htmlFor="password" className="text-foreground/80">
               密码
             </Label>
             <div className="relative">
-              <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
+              <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 id="password"
                 type="password"
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="border-white/[0.08] bg-white/[0.04] pl-10 text-white placeholder:text-neutral-500 focus-visible:ring-amber-400/40"
+                className="border-border bg-muted/50 pl-10 text-foreground placeholder:text-muted-foreground focus-visible:ring-primary/40"
                 autoComplete="current-password"
               />
             </div>
@@ -94,7 +120,7 @@ export default function LoginPage() {
           <Button
             type="submit"
             disabled={loading}
-            className="w-full bg-amber-400 font-medium text-black transition-all hover:bg-amber-300 disabled:opacity-60"
+            className="w-full bg-primary font-medium text-primary-foreground transition-all hover:bg-primary/90 disabled:opacity-60"
           >
             {loading ? (
               <>
@@ -109,11 +135,11 @@ export default function LoginPage() {
       </div>
 
       {/* Register link */}
-      <p className="mt-6 text-center text-sm text-neutral-400">
+      <p className="mt-6 text-center text-sm text-muted-foreground">
         还没有账户？{' '}
         <Link
           href="/register"
-          className="font-medium text-amber-400 transition-colors hover:text-amber-300"
+          className="font-medium text-primary transition-colors hover:text-primary/90"
         >
           注册
         </Link>

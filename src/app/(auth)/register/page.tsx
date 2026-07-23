@@ -68,82 +68,82 @@ export default function RegisterPage() {
   return (
     <div className="w-full">
       {/* Glass card */}
-      <div className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-8 shadow-2xl shadow-black/20 backdrop-blur-xl">
+      <div className="rounded-2xl border border-border/50 bg-card/80 p-8 shadow-2xl backdrop-blur-xl">
         <div className="mb-6 text-center">
-          <h2 className="text-xl font-semibold text-white">创建账户</h2>
-          <p className="mt-1 text-sm text-neutral-400">
+          <h2 className="text-xl font-semibold text-foreground">创建账户</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
             加入 Margin，开启知识社交之旅
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="email" className="text-neutral-300">
+            <Label htmlFor="email" className="text-foreground/80">
               邮箱
             </Label>
             <div className="relative">
-              <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
+              <Mail className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 id="email"
                 type="email"
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="border-white/[0.08] bg-white/[0.04] pl-10 text-white placeholder:text-neutral-500 focus-visible:ring-amber-400/40"
+                className="border-border bg-muted/50 pl-10 text-foreground placeholder:text-muted-foreground focus-visible:ring-primary/40"
                 autoComplete="email"
               />
             </div>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="username" className="text-neutral-300">
+            <Label htmlFor="username" className="text-foreground/80">
               用户名
             </Label>
             <div className="relative">
-              <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
+              <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 id="username"
                 type="text"
                 placeholder="your_username"
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                className="border-white/[0.08] bg-white/[0.04] pl-10 text-white placeholder:text-neutral-500 focus-visible:ring-amber-400/40"
+                className="border-border bg-muted/50 pl-10 text-foreground placeholder:text-muted-foreground focus-visible:ring-primary/40"
                 autoComplete="username"
               />
             </div>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="password" className="text-neutral-300">
+            <Label htmlFor="password" className="text-foreground/80">
               密码
             </Label>
             <div className="relative">
-              <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
+              <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 id="password"
                 type="password"
                 placeholder="至少 6 个字符"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="border-white/[0.08] bg-white/[0.04] pl-10 text-white placeholder:text-neutral-500 focus-visible:ring-amber-400/40"
+                className="border-border bg-muted/50 pl-10 text-foreground placeholder:text-muted-foreground focus-visible:ring-primary/40"
                 autoComplete="new-password"
               />
             </div>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="confirm-password" className="text-neutral-300">
+            <Label htmlFor="confirm-password" className="text-foreground/80">
               确认密码
             </Label>
             <div className="relative">
-              <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
+              <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 id="confirm-password"
                 type="password"
                 placeholder="再次输入密码"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="border-white/[0.08] bg-white/[0.04] pl-10 text-white placeholder:text-neutral-500 focus-visible:ring-amber-400/40"
+                className="border-border bg-muted/50 pl-10 text-foreground placeholder:text-muted-foreground focus-visible:ring-primary/40"
                 autoComplete="new-password"
               />
             </div>
@@ -152,7 +152,7 @@ export default function RegisterPage() {
           <Button
             type="submit"
             disabled={loading}
-            className="w-full bg-amber-400 font-medium text-black transition-all hover:bg-amber-300 disabled:opacity-60"
+            className="w-full bg-primary font-medium text-primary-foreground transition-all hover:bg-primary/90 disabled:opacity-60"
           >
             {loading ? (
               <>
@@ -167,11 +167,11 @@ export default function RegisterPage() {
       </div>
 
       {/* Login link */}
-      <p className="mt-6 text-center text-sm text-neutral-400">
+      <p className="mt-6 text-center text-sm text-muted-foreground">
         已有账户？{' '}
         <Link
           href="/login"
-          className="font-medium text-amber-400 transition-colors hover:text-amber-300"
+          className="font-medium text-primary transition-colors hover:text-primary/90"
         >
           登录
         </Link>

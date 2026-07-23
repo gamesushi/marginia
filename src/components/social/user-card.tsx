@@ -16,7 +16,7 @@ export function UserCard({
   isFollowing = false,
 }: UserCardProps) {
   return (
-    <div className="group rounded-xl border border-white/5 bg-white/[0.02] p-4 transition-all duration-200 hover:border-white/10 hover:bg-white/[0.04]">
+    <div className="group rounded-xl border border-border/50 bg-card p-4 transition-all duration-200 hover:border-border hover:bg-muted/50">
       <div className="flex items-start gap-3">
         {/* Avatar */}
         <Link href={`/user/${user.id}`} className="shrink-0">
@@ -25,10 +25,10 @@ export function UserCard({
             <img
               src={user.avatar_url}
               alt={user.display_name ?? user.username}
-              className="h-12 w-12 rounded-full object-cover ring-2 ring-white/10 transition-all group-hover:ring-amber-500/30"
+              className="h-12 w-12 rounded-full object-cover ring-2 ring-border transition-all group-hover:ring-primary/30"
             />
           ) : (
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-amber-500/10 text-amber-500 ring-2 ring-white/10 transition-all group-hover:ring-amber-500/30">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary ring-2 ring-border transition-all group-hover:ring-primary/30">
               <span className="text-lg font-bold">
                 {(user.display_name ?? user.username ?? '?').charAt(0).toUpperCase()}
               </span>
@@ -42,11 +42,11 @@ export function UserCard({
             <div className="min-w-0">
               <Link
                 href={`/user/${user.id}`}
-                className="block truncate text-sm font-semibold text-white hover:text-amber-400 transition-colors"
+                className="block truncate text-sm font-semibold text-foreground hover:text-primary transition-colors"
               >
                 {user.display_name ?? user.username}
               </Link>
-              <p className="truncate text-xs text-zinc-500">
+              <p className="truncate text-xs text-muted-foreground">
                 @{user.username}
               </p>
             </div>
@@ -58,11 +58,11 @@ export function UserCard({
             />
           </div>
           {user.bio && (
-            <p className="mt-2 text-xs leading-relaxed text-zinc-400 line-clamp-2">
+            <p className="mt-2 text-xs leading-relaxed text-muted-foreground line-clamp-2">
               {user.bio}
             </p>
           )}
-          <div className="mt-2 flex items-center gap-3 text-xs text-zinc-600">
+          <div className="mt-2 flex items-center gap-3 text-xs text-muted-foreground">
             <span>{user.followers_count} 关注者</span>
             <span>{user.annotations_count} 批注</span>
           </div>

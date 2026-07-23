@@ -1,10 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useRef, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { cn } from '@/lib/utils';
 import { useHydrated } from '@/hooks/use-hydrated';
-import { Highlighter, MessageCircle, Bookmark } from 'lucide-react';
+import { Highlighter, MessageCircle, Lock } from 'lucide-react';
 
 const COLORS = [
   { value: '#FBBF24', label: '琥珀', class: 'bg-amber-400' },
@@ -17,6 +17,12 @@ const COLORS = [
 interface TextSelectionMenuProps {
   /** Viewport rect of the selection the menu should anchor to */
   rect: DOMRect;
+  /** Whether the current user is logged in. When false the menu shows a
+   *  login prompt instead of the annotate actions (anonymous users can read
+   *  public docs but not create annotations — surfacing this avoids the
+   *  silent "nothing happens" behaviour). */
+  isLoggedIn: boolean;
+  onRequireLogin: () => void;
   onHighlight: (color: string) => void;
   onComment: () => void;
   onColorChange: (color: string) => void;
@@ -24,59 +30,116 @@ interface TextSelectionMenuProps {
 
 export function TextSelectionMenu({
   rect,
+  isLoggedIn,
+  onRequireLogin,
   onHighlight,
   onComment,
   onColorChange,
 }: TextSelectionMenuProps) {
   const [showColors, setShowColors] = useState(false);
   const mounted = useHydrated();
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  // Attach a NATIVE mousedown listener (not React synthetic) that calls
+  // preventDefault(). This prevents the browser from collapsing the text
+  // selection when the user clicks any button inside the menu. Without this,
+  // mousedown collapses the selection → selectionchange debounce fires 250ms
+  // later → setSelection(null) → the annotation form disappears.
+  // Native listener is used (not React onMouseDown) because it fires earlier
+  // in the event chain and is not affected by portal event delegation quirks.
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const prevent = (e: MouseEvent) => e.preventDefault();
+    el.addEventListener('mousedown', prevent);
+    return () => el.removeEventListener('mousedown', prevent);
+  }, []);
 
   if (!mounted) return null;
 
-  const left = rect.left + rect.width / 2;
+  // Clamp inside the viewport so the menu is always fully visible & clickable
+  // (the persistent side rails narrow the reading column, pushing selections
+  // toward the edges where an un-clamped menu would overflow).
+  const MENU_W = 224;
+  const vw = typeof window !== 'undefined' ? window.innerWidth : 1024;
+  const vh = typeof window !== 'undefined' ? window.innerHeight : 768;
+  const left = Math.min(
+    Math.max(rect.left + rect.width / 2, MENU_W / 2 + 8),
+    vw - MENU_W / 2 - 8
+  );
+  const top = Math.min(Math.max(rect.top - 52, 56), vh - 64);
+
+  const portalStyle: CSSProperties = {
+    top: `${top}px`,
+    left: `${left}px`,
+    maxWidth: `calc(100vw - 16px)`,
+    transform: 'translateX(-50%)',
+  };
+
+  // Also add React onMouseDown as a belt-and-suspenders backup.
+  const preventSel = (e: React.MouseEvent) => e.preventDefault();
+
+  // Not logged in → show a clear, actionable prompt instead of dead buttons.
+  if (!isLoggedIn) {
+    const loginMenu = (
+      <div
+        ref={containerRef}
+        className="animate-fade-in-up fixed z-[9999]"
+        style={portalStyle}
+        onMouseDown={preventSel}
+      >
+        <div className={cn(
+          'flex items-center gap-2 px-3 py-2 rounded-xl',
+          'bg-popover border border-border shadow-2xl'
+        )}>
+          <Lock className="h-4 w-4 text-primary shrink-0" />
+          <span className="text-xs text-popover-foreground whitespace-nowrap">
+            登录后可使用划线 / 批注 / 留言
+          </span>
+          <button
+            className="text-xs font-medium px-2.5 py-1 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shrink-0"
+            onMouseDown={preventSel}
+            onClick={onRequireLogin}
+          >
+            登录
+          </button>
+        </div>
+      </div>
+    );
+    return createPortal(loginMenu, window.document.body);
+  }
 
   const menu = (
     <div
-      className="animate-fade-in-up fixed z-50"
-      style={{
-        top: `${rect.top - 52}px`,
-        left: `${left}px`,
-        transform: 'translateX(-50%)',
-      }}
+      ref={containerRef}
+      className="animate-fade-in-up fixed z-[9999]"
+      style={portalStyle}
+      onMouseDown={preventSel}
     >
       <div className={cn(
         'flex items-center gap-1 px-2 py-1.5 rounded-xl',
-        'bg-zinc-800 border border-zinc-700 shadow-2xl'
+        'bg-popover border border-border shadow-2xl'
       )}>
-        {/* Highlight button */}
+        {/* Highlight button — opens color picker */}
         <button
-          className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-zinc-700 transition-colors text-zinc-200"
+          className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-muted transition-colors text-popover-foreground"
+          onMouseDown={preventSel}
           onClick={() => setShowColors(!showColors)}
         >
-          <Highlighter className="h-4 w-4 text-amber-400" />
-          <span className="text-xs">高亮</span>
+          <Highlighter className="h-4 w-4 text-amber-300" />
+          <span className="text-xs font-medium">高亮</span>
         </button>
 
-        <div className="w-px h-5 bg-zinc-600" />
+        <div className="w-px h-5 bg-border" />
 
-        {/* Comment button */}
+        {/* Comment button — opens annotation form */}
         <button
-          className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-zinc-700 transition-colors text-zinc-200"
+          className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-muted transition-colors text-popover-foreground"
+          onMouseDown={preventSel}
           onClick={onComment}
         >
-          <MessageCircle className="h-4 w-4 text-blue-400" />
-          <span className="text-xs">评论</span>
-        </button>
-
-        <div className="w-px h-5 bg-zinc-600" />
-
-        {/* Bookmark button */}
-        <button
-          className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-zinc-700 transition-colors text-zinc-200"
-          onClick={() => onHighlight('#FBBF24')}
-        >
-          <Bookmark className="h-4 w-4 text-emerald-400" />
-          <span className="text-xs">收藏</span>
+          <MessageCircle className="h-4 w-4 text-blue-300" />
+          <span className="text-xs font-medium">评论</span>
         </button>
       </div>
 
@@ -84,7 +147,7 @@ export function TextSelectionMenu({
       {showColors && (
         <div className={cn(
           'flex items-center gap-1.5 mt-1.5 px-3 py-2 rounded-xl',
-          'bg-zinc-800 border border-zinc-700 shadow-2xl',
+          'bg-popover border border-border shadow-2xl',
           'justify-center'
         )}>
           {COLORS.map((color) => (
@@ -95,6 +158,7 @@ export function TextSelectionMenu({
                 color.class,
                 'hover:scale-110 hover:ring-2 hover:ring-white/30'
               )}
+              onMouseDown={preventSel}
               onClick={() => {
                 onColorChange(color.value);
                 onHighlight(color.value);

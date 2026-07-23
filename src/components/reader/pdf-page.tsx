@@ -241,7 +241,7 @@ export function PdfPageView({
         >
           {drag && (
             <div
-              className="absolute border-2 border-amber-500 bg-amber-400/20 rounded-sm"
+              className="absolute border-2 border-primary bg-primary/20 rounded-sm"
               style={{
                 left: Math.min(drag.x0, drag.x1),
                 top: Math.min(drag.y0, drag.y1),

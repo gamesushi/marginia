@@ -3,21 +3,21 @@
 import { useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/components/providers/auth-provider';
-import { useTheme } from '@/components/providers/theme-provider';
+import { useTheme, THEME_ACCENTS, ACCENT_LABELS, ACCENT_SWATCH } from '@/components/providers/theme-provider';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Separator } from '@/components/ui/separator';
 import { Switch } from '@/components/ui/switch';
-import { Save, LogOut, Sun, Moon, BookOpen } from 'lucide-react';
+import { Save, LogOut, Sun, Moon } from 'lucide-react';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
 
 export default function SettingsPage() {
   const { user, profile, signOut } = useAuth();
-  const { theme, setTheme } = useTheme();
+  const { mode, accent, setMode, setAccent } = useTheme();
   const router = useRouter();
 
   const [displayName, setDisplayName] = useState('');
@@ -119,7 +119,7 @@ export default function SettingsPage() {
         <Button
           onClick={handleSave}
           disabled={saving}
-          className="bg-amber-500 hover:bg-amber-600 text-black"
+          className="bg-primary text-primary-foreground hover:bg-primary/90"
         >
           <Save className="h-4 w-4 mr-2" />
           {saving ? '保存中...' : '保存更改'}
@@ -130,28 +130,56 @@ export default function SettingsPage() {
 
       {/* Theme section */}
       <div className="space-y-4">
-        <h2 className="text-lg font-medium">阅读偏好</h2>
+        <h2 className="text-lg font-medium">外观与主题</h2>
 
         <div className="space-y-3">
-          <Label>主题</Label>
+          <Label>外观</Label>
           <div className="flex gap-3">
             {[
               { value: 'light' as const, icon: Sun, label: '浅色' },
               { value: 'dark' as const, icon: Moon, label: '深色' },
-              { value: 'sepia' as const, icon: BookOpen, label: '护眼' },
             ].map((t) => (
               <Button
                 key={t.value}
-                variant={theme === t.value ? 'default' : 'outline'}
+                variant={mode === t.value ? 'default' : 'outline'}
                 size="sm"
-                onClick={() => setTheme(t.value)}
-                className={cn(
-                  theme === t.value && 'bg-amber-500 hover:bg-amber-600 text-black'
-                )}
+                onClick={() => setMode(t.value)}
               >
                 <t.icon className="h-4 w-4 mr-1.5" />
                 {t.label}
               </Button>
+            ))}
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          <Label>主题色</Label>
+          <div className="grid grid-cols-4 gap-2 sm:grid-cols-7">
+            {THEME_ACCENTS.map((a) => (
+              <button
+                key={a}
+                type="button"
+                onClick={() => setAccent(a)}
+                className={cn(
+                  'flex flex-col items-center gap-1.5 rounded-lg border p-2 transition-colors',
+                  accent === a
+                    ? 'border-primary bg-accent'
+                    : 'border-border hover:bg-accent'
+                )}
+              >
+                <span
+                  className="h-6 w-6 rounded-full ring-1 ring-black/10"
+                  style={{ backgroundColor: ACCENT_SWATCH[a] }}
+                />
+                <span
+                  className={cn(
+                    'text-[10px]',
+                    accent === a ? 'text-primary' : 'text-muted-foreground'
+                  )}
+                >
+                  {ACCENT_LABELS[a]}
+                </span>
+              </button>
             ))}
           </div>
         </div>

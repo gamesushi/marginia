@@ -1,8 +1,9 @@
 'use client';
 
-import { useState, useRef, useCallback } from 'react';
-import { Upload, FileText, X, Loader2 } from 'lucide-react';
+import { useState, useRef, useCallback, useEffect } from 'react';
+import { Upload, FileText, X, Loader2, FolderTree } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { createClient } from '@/lib/supabase/client';
 import {
   Dialog,
   DialogContent,
@@ -17,7 +18,15 @@ import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
 import { parseDocument, getUploadPipeline } from '@/lib/parsers/unified-parser';
 
-const ACCEPTED_FORMATS = ['.epub', '.md', '.txt', '.markdown', '.pdf', '.azw3', '.mobi'];
+// Kindle (AZW3/MOBI) needs server-side Calibre, which isn't available on
+// Vercel. Set NEXT_PUBLIC_DISABLE_KINDLE=true there to hide those formats.
+const KINDLE_ENABLED = process.env.NEXT_PUBLIC_DISABLE_KINDLE !== 'true';
+const ACCEPTED_FORMATS = KINDLE_ENABLED
+  ? ['.epub', '.md', '.txt', '.markdown', '.pdf', '.azw3', '.mobi']
+  : ['.epub', '.md', '.txt', '.markdown', '.pdf'];
+const FORMAT_HINT = KINDLE_ENABLED
+  ? 'EPUB · Markdown · TXT · PDF · AZW3 · MOBI'
+  : 'EPUB · Markdown · TXT · PDF';
 
 interface UploadDialogProps {
   open: boolean;
@@ -29,11 +38,30 @@ export function UploadDialog({ open, onOpenChange, onUploadComplete }: UploadDia
   const [file, setFile] = useState<File | null>(null);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
+  const [folder, setFolder] = useState('');
+  const [existingFolders, setExistingFolders] = useState<string[]>([]);
   const [visibility, setVisibility] = useState('public');
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [dragOver, setDragOver] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  // Pull existing folder names so the user can pick from a datalist.
+  useEffect(() => {
+    if (!open) return;
+    const supabase = createClient();
+    void supabase
+      .from('documents')
+      .select('folder')
+      .not('folder', 'is', null)
+      .then(({ data }) => {
+        const set = new Set<string>();
+        (data || []).forEach((r: { folder: string | null }) => {
+          if (r.folder) set.add(r.folder);
+        });
+        setExistingFolders(Array.from(set).sort());
+      });
+  }, [open]);
 
   const handleFile = useCallback((selectedFile: File) => {
     const ext = '.' + selectedFile.name.split('.').pop()?.toLowerCase();
@@ -72,24 +100,86 @@ export function UploadDialog({ open, onOpenChange, onUploadComplete }: UploadDia
       let parsed = pipeline === 'text' ? await parseDocument(file) : null;
       setProgress(30);
 
-      const formData = new FormData();
-      formData.append('file', file);
-      formData.append('title', title || parsed?.title || file.name.replace(/\.[^.]+$/, ''));
-      formData.append('description', description);
-      formData.append('visibility', visibility);
+      // Kindle (AZW3/MOBI) still goes through the server route, which runs
+      // Calibre locally. Everything else is uploaded straight to Supabase
+      // Storage from the browser to dodge Vercel's 4.5MB function body cap.
+      let id: string;
+      let uploaded: { file_url: string };
 
-      const uploadRes = await fetch('/api/documents/upload', {
-        method: 'POST',
-        body: formData,
-      });
+      if (pipeline === 'kindle') {
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('title', title || parsed?.title || file.name.replace(/\.[^.]+$/, ''));
+        formData.append('description', description);
+        formData.append('visibility', visibility);
+        if (folder.trim()) formData.append('folder', folder.trim());
 
-      if (!uploadRes.ok) {
-        const err = await uploadRes.json();
-        throw new Error(err.error || 'Upload failed');
+        const uploadRes = await fetch('/api/documents/upload', {
+          method: 'POST',
+          body: formData,
+        });
+        if (!uploadRes.ok) {
+          const err = await uploadRes.json().catch(() => ({}));
+          throw new Error(err.error || 'Upload failed');
+        }
+        const res = await uploadRes.json();
+        id = res.id;
+        uploaded = res.document;
+        setProgress(60);
+      } else {
+        const supabase = createClient();
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) throw new Error('请先登录');
+
+        const ext = file.name.split('.').pop()?.toLowerCase() || '';
+        const format = ext === 'markdown' ? 'markdown' : ext;
+        const fileName = `${user.id}/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
+
+        const contentTypes: Record<string, string> = {
+          epub: 'application/epub+zip',
+          pdf: 'application/pdf',
+          md: 'text/markdown',
+          markdown: 'text/markdown',
+          txt: 'text/plain',
+        };
+
+        setProgress(40);
+        const { error: uploadError } = await supabase.storage
+          .from('documents')
+          .upload(fileName, file, {
+            contentType: contentTypes[ext] || file.type || 'application/octet-stream',
+            upsert: false,
+          });
+        if (uploadError) {
+          console.error(uploadError);
+          throw new Error('文件上传失败：' + uploadError.message);
+        }
+
+        const { data: urlData } = supabase.storage.from('documents').getPublicUrl(fileName);
+        setProgress(60);
+
+        const metaRes = await fetch('/api/documents/upload', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            fileName,
+            fileUrl: urlData.publicUrl,
+            title: title || parsed?.title || file.name.replace(/\.[^.]+$/, ''),
+            description,
+            visibility,
+            folder: folder.trim(),
+            format,
+            fileSize: file.size,
+          }),
+        });
+        if (!metaRes.ok) {
+          const err = await metaRes.json().catch(() => ({}));
+          throw new Error(err.error || '文档创建失败');
+        }
+        const res = await metaRes.json();
+        id = res.id;
+        uploaded = res.document;
       }
-
-      const { id, document: uploaded } = await uploadRes.json();
-      setProgress(60);
 
       if (pipeline === 'kindle') {
         // The server converted the file to EPUB — download the converted
@@ -120,11 +210,12 @@ export function UploadDialog({ open, onOpenChange, onUploadComplete }: UploadDia
 
       setProgress(100);
       toast.success('文档上传成功！');
-      
+
       // Reset form
       setFile(null);
       setTitle('');
       setDescription('');
+      setFolder('');
       setVisibility('public');
       setProgress(0);
       onOpenChange(false);
@@ -152,7 +243,7 @@ export function UploadDialog({ open, onOpenChange, onUploadComplete }: UploadDia
         <DialogHeader>
           <DialogTitle>上传文档</DialogTitle>
           <DialogDescription>
-            支持 EPUB、Markdown、TXT、PDF、AZW3、MOBI 格式
+            {FORMAT_HINT}
           </DialogDescription>
         </DialogHeader>
 
@@ -169,26 +260,26 @@ export function UploadDialog({ open, onOpenChange, onUploadComplete }: UploadDia
                 'border-2 border-dashed rounded-xl cursor-pointer',
                 'transition-all duration-200',
                 dragOver
-                  ? 'border-amber-500 bg-amber-500/10'
-                  : 'border-border hover:border-amber-500/50 hover:bg-muted/30'
+                  ? 'border-primary bg-primary/10'
+                  : 'border-border hover:border-primary/50 hover:bg-muted/30'
               )}
             >
               <Upload className={cn(
                 'h-10 w-10 transition-colors',
-                dragOver ? 'text-amber-500' : 'text-muted-foreground'
+                dragOver ? 'text-primary' : 'text-muted-foreground'
               )} />
               <div className="text-center">
                 <p className="text-sm font-medium">
                   拖拽文件到此处，或点击选择
                 </p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  EPUB · Markdown · TXT · PDF · AZW3 · MOBI
+                  {FORMAT_HINT}
                 </p>
               </div>
               <input
                 ref={inputRef}
                 type="file"
-                accept=".epub,.md,.markdown,.txt,.pdf,.azw3,.mobi"
+                accept={ACCEPTED_FORMATS.join(',')}
                 className="hidden"
                 onChange={(e) => {
                   const f = e.target.files?.[0];
@@ -198,7 +289,7 @@ export function UploadDialog({ open, onOpenChange, onUploadComplete }: UploadDia
             </div>
           ) : (
             <div className="flex items-center gap-3 p-3 rounded-lg bg-muted/30 border border-border/50">
-              <FileText className="h-8 w-8 text-amber-500 shrink-0" />
+              <FileText className="h-8 w-8 text-primary shrink-0" />
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-medium truncate">{file.name}</p>
                 <p className="text-xs text-muted-foreground">
@@ -239,6 +330,27 @@ export function UploadDialog({ open, onOpenChange, onUploadComplete }: UploadDia
             />
           </div>
 
+          {/* Folder */}
+          <div className="space-y-2">
+            <Label htmlFor="folder">文件夹（可选）</Label>
+            <div className="relative">
+              <FolderTree className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Input
+                id="folder"
+                value={folder}
+                onChange={(e) => setFolder(e.target.value)}
+                placeholder="归入哪个文件夹，如 天涯神贴"
+                className="pl-9"
+                list="existing-folders"
+              />
+            </div>
+            <datalist id="existing-folders">
+              {existingFolders.map((f) => (
+                <option key={f} value={f} />
+              ))}
+            </datalist>
+          </div>
+
           {/* Visibility */}
           <div className="space-y-2">
             <Label>可见性</Label>
@@ -254,7 +366,7 @@ export function UploadDialog({ open, onOpenChange, onUploadComplete }: UploadDia
                   size="sm"
                   onClick={() => setVisibility(opt.value)}
                   className={cn(
-                    visibility === opt.value && 'bg-amber-500 hover:bg-amber-600 text-black'
+                    visibility === opt.value && 'bg-primary hover:bg-primary/90 text-primary-foreground'
                   )}
                 >
                   {opt.label}
@@ -267,7 +379,7 @@ export function UploadDialog({ open, onOpenChange, onUploadComplete }: UploadDia
           {uploading && (
             <div className="w-full bg-muted rounded-full h-1.5 overflow-hidden">
               <div
-                className="h-full bg-amber-500 transition-all duration-500 ease-out rounded-full"
+                className="h-full bg-primary transition-all duration-500 ease-out rounded-full"
                 style={{ width: `${progress}%` }}
               />
             </div>
@@ -285,7 +397,7 @@ export function UploadDialog({ open, onOpenChange, onUploadComplete }: UploadDia
             <Button
               onClick={handleUpload}
               disabled={!file || uploading}
-              className="bg-amber-500 hover:bg-amber-600 text-black"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground"
             >
               {uploading ? (
                 <>

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useCallback, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { ChapterNav } from './chapter-nav';
 import { ReaderToolbar } from './reader-toolbar';
@@ -13,7 +13,9 @@ import { useAnnotations } from '@/hooks/use-annotations';
 import { useChapterParagraphs } from '@/hooks/use-chapter-paragraphs';
 import { useTextSelection } from '@/hooks/use-text-selection';
 import { useReaderSettings } from '@/hooks/use-reader-settings';
-import type { Document, Chapter, AnnotationVisibility } from '@/lib/types';
+import { useAuth } from '@/components/providers/auth-provider';
+import { toast } from 'sonner';
+import type { Document, Chapter, AnnotationVisibility, LangMode, TextSelection } from '@/lib/types';
 
 interface ReaderViewProps {
   document: Document;
@@ -22,6 +24,8 @@ interface ReaderViewProps {
 
 export function ReaderView({ document, chapters }: ReaderViewProps) {
   const router = useRouter();
+  const pathname = usePathname();
+  const { user } = useAuth();
   const contentRef = useRef<HTMLDivElement>(null);
   const { settings, updateSettings } = useReaderSettings();
   const { selection, clearSelection } = useTextSelection();
@@ -35,52 +39,114 @@ export function ReaderView({ document, chapters }: ReaderViewProps) {
   const { paragraphsByChapter, loadingChapters, loadChapter } =
     useChapterParagraphs(chapters);
 
-  const [showChapterNav, setShowChapterNav] = useState(false);
-  // Public-library books open with the community discussion visible
-  const [showAnnotationSidebar, setShowAnnotationSidebar] = useState(
-    document.visibility === 'public'
-  );
+  // bookhub-imported docs store raw Markdown in paragraph content → render it.
+  const renderMarkdown = (document.tags || []).includes('bookhub');
+
+  // The table of contents lives in a persistent left sidebar (shown by default).
+  const [showChapterNav, setShowChapterNav] = useState(true);
+  // The annotation sidebar shows by default as a floating overlay (it never
+  // reflows the reading column, so the article stays put for comparison).
+  // Individual note cards render compressed; only the card matching the clicked
+  // highlight expands, so the rest stay compact and the text/note stay aligned.
+  const [showAnnotationSidebar, setShowAnnotationSidebar] = useState(true);
+  // Keep the annotation sidebar mounted (as a collapsed rail) instead of
+  // fully unmounting it, so re-opening is always one click away.
+  const annotationSidebarMounted =
+    document.visibility === 'public' || annotations.length > 0 || showAnnotationSidebar;
   const [showAnnotationForm, setShowAnnotationForm] = useState(false);
+  // Snapshot of the selection taken when the user clicks "评论". The annotation
+  // form uses THIS, not the live `selection`, because the form's textarea
+  // autoFocus collapses the text selection → selectionchange debounce clears
+  // `selection` 250ms later. Without a snapshot the form would flash and
+  // disappear. The snapshot is cleared on submit/cancel.
+  const [savedSelection, setSavedSelection] = useState<TextSelection | null>(null);
   const [selectedColor, setSelectedColor] = useState('#FBBF24');
   const [activeAnnotationId, setActiveAnnotationId] = useState<string | null>(null);
+  // Language view mode for `:::lang` fenced blocks (persisted)
+  const [langMode, setLangMode] = useState<LangMode>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = window.localStorage.getItem('margin:langMode');
+      if (saved === 'chs' || saved === 'eng' || saved === 'both') return saved;
+    }
+    return 'both';
+  });
+  useEffect(() => {
+    window.localStorage.setItem('margin:langMode', langMode);
+  }, [langMode]);
+
+  const requireLogin = useCallback(() => {
+    toast.error('请先登录后再批注');
+    router.push(`/login?redirect=${encodeURIComponent(pathname)}`);
+  }, [router, pathname]);
 
   const handleHighlight = useCallback(async (color: string) => {
     if (!selection) return;
-    await createAnnotation({
-      paragraph_id: selection.paragraphId,
-      document_id: document.id,
-      start_offset: selection.startOffset,
-      end_offset: selection.endOffset,
-      highlighted_text: selection.selectedText,
-      comment: '',
-      type: 'highlight',
-      visibility: 'public' as AnnotationVisibility,
-      color,
-    });
-    clearSelection();
-  }, [selection, createAnnotation, document.id, clearSelection]);
+    if (!user) {
+      requireLogin();
+      return;
+    }
+    try {
+      for (const r of selection.ranges) {
+        await createAnnotation({
+          paragraph_id: r.paragraphId,
+          document_id: document.id,
+          start_offset: r.startOffset,
+          end_offset: r.endOffset,
+          highlighted_text: r.text,
+          comment: '',
+          type: 'highlight',
+          visibility: 'public' as AnnotationVisibility,
+          color,
+        });
+      }
+      clearSelection();
+    } catch {
+      toast.error('批注保存失败，请重试');
+    }
+  }, [selection, user, requireLogin, createAnnotation, document.id, clearSelection]);
 
   const handleComment = useCallback(() => {
     if (!selection) return;
+    if (!user) {
+      requireLogin();
+      return;
+    }
+    // Snapshot the selection BEFORE opening the form. The form's textarea
+    // autoFocus will collapse the live selection, so we can't rely on it.
+    setSavedSelection(selection);
     setShowAnnotationForm(true);
-  }, [selection]);
+  }, [selection, user, requireLogin]);
 
   const handleSubmitComment = useCallback(async (comment: string, visibility: AnnotationVisibility) => {
-    if (!selection) return;
-    await createAnnotation({
-      paragraph_id: selection.paragraphId,
-      document_id: document.id,
-      start_offset: selection.startOffset,
-      end_offset: selection.endOffset,
-      highlighted_text: selection.selectedText,
-      comment,
-      type: 'comment',
-      visibility,
-      color: selectedColor,
-    });
-    setShowAnnotationForm(false);
-    clearSelection();
-  }, [selection, createAnnotation, document.id, selectedColor, clearSelection]);
+    // Use the saved snapshot, not the live selection (which was collapsed
+    // by the form's autoFocus).
+    const sel = savedSelection;
+    if (!sel) return;
+    if (!user) {
+      requireLogin();
+      return;
+    }
+    try {
+      for (const r of sel.ranges) {
+        await createAnnotation({
+          paragraph_id: r.paragraphId,
+          document_id: document.id,
+          start_offset: r.startOffset,
+          end_offset: r.endOffset,
+          highlighted_text: r.text,
+          comment,
+          type: 'comment',
+          visibility,
+          color: selectedColor,
+        });
+      }
+      setShowAnnotationForm(false);
+      setSavedSelection(null);
+      clearSelection();
+    } catch {
+      toast.error('批注保存失败，请重试');
+    }
+  }, [savedSelection, user, requireLogin, createAnnotation, document.id, selectedColor, clearSelection]);
 
   // Load any chapter whose section is within PRELOAD_MARGIN of the visible
   // area. Scroll-position based (not IntersectionObserver) so it also works
@@ -105,6 +171,11 @@ export function ReaderView({ document, chapters }: ReaderViewProps) {
   useEffect(() => {
     const scroller = contentRef.current;
     if (!scroller) return;
+    // Eagerly kick off loads for EVERY chapter on mount. For small docs (a
+    // handful of chapters) this is cheaper than dealing with multi-screen
+    // "loading…" placeholders when the user scrolls; for large docs the
+    // hook's own in-flight tracking still de-duplicates.
+    for (const ch of chapters) loadChapter(ch.id);
     // setTimeout (not rAF) so loading also works when the document is
     // hidden/backgrounded, where rAF callbacks are suspended
     let pending: ReturnType<typeof setTimeout> | null = null;
@@ -121,7 +192,7 @@ export function ReaderView({ document, chapters }: ReaderViewProps) {
       scroller.removeEventListener('scroll', onScroll);
       if (pending) clearTimeout(pending);
     };
-  }, [checkVisibleChapters]);
+  }, [checkVisibleChapters, chapters, loadChapter]);
 
   // A finished load can shrink/grow layout and pull the next chapter into
   // range (e.g. a run of very short chapters) — re-check after each change.
@@ -135,7 +206,7 @@ export function ReaderView({ document, chapters }: ReaderViewProps) {
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    setShowChapterNav(false);
+    // The TOC is a persistent sidebar — keep it open after picking a chapter.
   }, [loadChapter]);
 
   // Retry until the paragraph exists in the DOM (its chapter may still be rendering)
@@ -152,6 +223,16 @@ export function ReaderView({ document, chapters }: ReaderViewProps) {
     tryScroll();
   }, []);
 
+  // Back: prefer SPA history; if the doc was opened directly (no history
+  // e.g. pasted URL / preview link) fall back to the library.
+  const handleBack = useCallback(() => {
+    if (typeof window !== 'undefined' && window.history.length > 1) {
+      router.back();
+    } else {
+      router.push(document.visibility === 'public' ? '/library' : '/library?tab=mine');
+    }
+  }, [router, document.visibility]);
+
   const handleSidebarAnnotationClick = useCallback(
     async (id: string, paragraphId: string) => {
       setActiveAnnotationId(id);
@@ -165,36 +246,50 @@ export function ReaderView({ document, chapters }: ReaderViewProps) {
     [annotations, loadChapter, scrollToParagraph]
   );
 
-  const themeClasses = {
-    light: 'bg-white text-zinc-900',
-    dark: 'bg-[#111111] text-[#E5E5E5]',
-    sepia: 'bg-[#F5E6D3] text-[#5C4033]',
-  };
+  // The reading surface follows the global theme (mode + accent) by default.
+  // An optional "护眼" toggle swaps in a warm sepia surface for reading comfort,
+  // independent of the app-wide accent.
+  const readerSurface = settings.sepiaReading
+    ? 'bg-[#F5E6D3] text-[#5C4033]'
+    : 'bg-background text-foreground';
 
   return (
-    <div className={cn('h-screen flex flex-col', themeClasses[settings.theme])}>
+    <div className={cn('h-screen flex flex-col', readerSurface)}>
       {/* Toolbar */}
       <ReaderToolbar
         document={document}
         settings={settings}
+        langMode={langMode}
+        onLangModeChange={setLangMode}
         onUpdateSettings={updateSettings}
-        onToggleChapterNav={() => setShowChapterNav(!showChapterNav)}
-        onToggleAnnotations={() => setShowAnnotationSidebar(!showAnnotationSidebar)}
-        onBack={() => router.back()}
+        onToggleChapterNav={() => setShowChapterNav((v) => !v)}
+        onToggleAnnotations={() => setShowAnnotationSidebar((v) => !v)}
+        onBack={handleBack}
+        showChapterNav={showChapterNav}
+        showAnnotationSidebar={showAnnotationSidebar}
       />
 
-      <div className="flex-1 flex overflow-hidden">
-        {/* Chapter Nav */}
-        {showChapterNav && (
+      <div className="flex-1 flex overflow-hidden relative">
+        {/* Chapter Nav — persistent left sidebar, collapses to a thin rail */}
+        {chapters.length > 0 && (
           <ChapterNav
             chapters={chapters}
+            collapsed={!showChapterNav}
+            onToggle={() => setShowChapterNav((v) => !v)}
             onSelectChapter={handleScrollToChapter}
-            onClose={() => setShowChapterNav(false)}
           />
         )}
 
-        {/* Main reading area */}
-        <div className="flex-1 overflow-y-auto" ref={contentRef}>
+        {/* Main reading area. The annotation sidebar is an absolute overlay; we
+            pad the right side by its width so the centered content column shifts
+            left and never sits underneath the panel. */}
+        <div
+          className={cn(
+            'flex-1 overflow-y-auto',
+            annotationSidebarMounted && (showAnnotationSidebar ? 'pr-80' : 'pr-9')
+          )}
+          ref={contentRef}
+        >
           <div
             className="reader-content max-w-3xl mx-auto px-6 py-8"
             style={{
@@ -211,6 +306,8 @@ export function ReaderView({ document, chapters }: ReaderViewProps) {
                 chapter={chapter}
                 paragraphs={paragraphsByChapter.get(chapter.id)}
                 loading={loadingChapters.has(chapter.id)}
+                langMode={langMode}
+                markdown={renderMarkdown}
                 annotationsByParagraph={annotationsByParagraph}
                 activeAnnotationId={activeAnnotationId}
                 onAnnotationClick={(id) => {
@@ -225,16 +322,21 @@ export function ReaderView({ document, chapters }: ReaderViewProps) {
           </div>
         </div>
 
-        {/* Annotation sidebar */}
-        {showAnnotationSidebar && (
-          <AnnotationSidebar
-            annotationsByParagraph={annotationsByParagraph}
-            activeAnnotationId={activeAnnotationId}
-            onAnnotationClick={handleSidebarAnnotationClick}
-            onToggleLike={toggleLike}
-            onDeleteAnnotation={deleteAnnotation}
-            onClose={() => setShowAnnotationSidebar(false)}
-          />
+        {/* Annotation sidebar — floats over the right edge as an overlay. The
+            reading column is padded by the sidebar width so it stays clear and
+            shifts left when the panel is open. */}
+        {annotationSidebarMounted && (
+          <div className="absolute top-0 right-0 bottom-0 z-20 flex">
+            <AnnotationSidebar
+              annotationsByParagraph={annotationsByParagraph}
+              activeAnnotationId={activeAnnotationId}
+              onAnnotationClick={handleSidebarAnnotationClick}
+              onToggleLike={toggleLike}
+              onDeleteAnnotation={deleteAnnotation}
+              collapsed={!showAnnotationSidebar}
+              onToggle={() => setShowAnnotationSidebar((v) => !v)}
+            />
+          </div>
         )}
       </div>
 
@@ -242,19 +344,24 @@ export function ReaderView({ document, chapters }: ReaderViewProps) {
       {selection && !showAnnotationForm && (
         <TextSelectionMenu
           rect={selection.rect}
+          isLoggedIn={!!user}
+          onRequireLogin={requireLogin}
           onHighlight={handleHighlight}
           onComment={handleComment}
           onColorChange={setSelectedColor}
         />
       )}
 
-      {/* Annotation form modal */}
-      {showAnnotationForm && selection && (
+      {/* Annotation form modal — uses savedSelection (snapshot taken when
+          "评论" was clicked), NOT the live selection, because the form's
+          textarea autoFocus collapses the text selection. */}
+      {showAnnotationForm && savedSelection && (
         <AnnotationForm
-          highlightedText={selection.selectedText}
+          highlightedText={savedSelection.selectedText}
           onSubmit={handleSubmitComment}
           onCancel={() => {
             setShowAnnotationForm(false);
+            setSavedSelection(null);
             clearSelection();
           }}
           selectedColor={selectedColor}

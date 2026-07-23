@@ -8,46 +8,47 @@ import {
   MessageSquare,
   Minus,
   Plus,
-  Sun,
-  Moon,
   BookOpen,
   BookMarked,
+  Languages,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { ThemeSwitcher } from '@/components/layout/theme-switcher';
 import { useWikiSpace } from '@/hooks/use-wiki-space';
-import type { Document, ReaderSettings } from '@/lib/types';
+import type { Document, ReaderSettings, LangMode } from '@/lib/types';
 
 interface ReaderToolbarProps {
   document: Document;
   settings: ReaderSettings;
+  langMode: LangMode;
+  onLangModeChange: (mode: LangMode) => void;
   onUpdateSettings: (updates: Partial<ReaderSettings>) => void;
   onToggleChapterNav: () => void;
   onToggleAnnotations: () => void;
   onBack: () => void;
+  showChapterNav: boolean;
+  showAnnotationSidebar: boolean;
 }
+
+const LANG_OPTIONS: Array<{ key: LangMode; label: string }> = [
+  { key: 'chs', label: '中' },
+  { key: 'eng', label: 'EN' },
+  { key: 'both', label: '双语' },
+];
 
 export function ReaderToolbar({
   document,
   settings,
+  langMode,
+  onLangModeChange,
   onUpdateSettings,
   onToggleChapterNav,
   onToggleAnnotations,
   onBack,
+  showChapterNav,
+  showAnnotationSidebar,
 }: ReaderToolbarProps) {
   const wikiSpace = useWikiSpace(document.id);
-  const themeIcons: Record<string, typeof Sun> = {
-    light: Sun,
-    dark: Moon,
-    sepia: BookOpen,
-  };
-  const ThemeIcon = themeIcons[settings.theme] || Sun;
-
-  const cycleTheme = () => {
-    const themes: Array<'light' | 'dark' | 'sepia'> = ['light', 'dark', 'sepia'];
-    const currentIndex = themes.indexOf(settings.theme);
-    const next = themes[(currentIndex + 1) % themes.length];
-    onUpdateSettings({ theme: next });
-  };
 
   return (
     <div className={cn(
@@ -89,23 +90,51 @@ export function ReaderToolbar({
 
         <div className="w-px h-4 bg-border/50 mx-1" />
 
-        {/* Theme */}
+        {/* Language switch (bilingual `:::lang` docs only) */}
+        {document.tags?.includes('bookhub') && (
+          <div
+            className="flex items-center rounded-md border border-border/40 overflow-hidden text-xs"
+            title="语言切换"
+          >
+            <Languages className="h-3 w-3 ml-1.5 mr-0.5 text-muted-foreground" />
+            {LANG_OPTIONS.map((opt) => (
+              <button
+                key={opt.key}
+                type="button"
+                onClick={() => onLangModeChange(opt.key)}
+                className={cn(
+                  'px-2 py-1 transition-colors',
+                  langMode === opt.key
+                    ? 'bg-primary text-primary-foreground'
+                    : 'text-muted-foreground hover:bg-muted'
+                )}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* 护眼 reading surface toggle */}
         <Button
           variant="ghost"
           size="icon"
-          className="h-8 w-8"
-          onClick={cycleTheme}
-          title={`当前: ${settings.theme}`}
+          className={cn('h-8 w-8', settings.sepiaReading && 'text-primary bg-primary/10')}
+          onClick={() => onUpdateSettings({ sepiaReading: !settings.sepiaReading })}
+          title={settings.sepiaReading ? '关闭护眼模式' : '护眼模式（暖色背景）'}
         >
-          <ThemeIcon className="h-4 w-4" />
+          <BookOpen className="h-4 w-4" />
         </Button>
+
+        {/* Global theme (appearance + accent) — same control as the navbar */}
+        <ThemeSwitcher />
 
         {/* Bound wiki space */}
         {wikiSpace && (
           <Button
             variant="ghost"
             size="icon"
-            className="h-8 w-8 text-amber-500"
+            className="h-8 w-8 text-primary"
             title={`共笔 Wiki：${wikiSpace.title}`}
             nativeButton={false}
             render={<Link href={`/wiki/${wikiSpace.slug}`} />}
@@ -118,8 +147,9 @@ export function ReaderToolbar({
         <Button
           variant="ghost"
           size="icon"
-          className="h-8 w-8"
+          className={cn('h-8 w-8', showChapterNav && 'text-primary bg-primary/10')}
           onClick={onToggleChapterNav}
+          title="目录（左栏）"
         >
           <List className="h-4 w-4" />
         </Button>
@@ -128,8 +158,9 @@ export function ReaderToolbar({
         <Button
           variant="ghost"
           size="icon"
-          className="h-8 w-8"
+          className={cn('h-8 w-8', showAnnotationSidebar && 'text-primary bg-primary/10')}
           onClick={onToggleAnnotations}
+          title="批注（右栏）"
         >
           <MessageSquare className="h-4 w-4" />
         </Button>

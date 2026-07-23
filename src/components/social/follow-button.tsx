@@ -74,9 +74,9 @@ export function FollowButton({
         sizeClasses,
         isFollowing
           ? isHovered
-            ? 'border border-red-500/50 bg-red-500/10 text-red-400'
-            : 'border border-amber-500/50 text-amber-500'
-          : 'bg-amber-500 text-black hover:bg-amber-400 hover:shadow-lg hover:shadow-amber-500/25',
+            ? 'border border-destructive/50 bg-destructive/10 text-destructive'
+            : 'border border-primary/50 text-primary'
+          : 'bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25',
         className
       )}
     >

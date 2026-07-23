@@ -151,7 +151,7 @@ export default function WikiSpacePage() {
           </Button>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <BookMarked className="h-5 w-5 text-amber-500 shrink-0" />
+              <BookMarked className="h-5 w-5 text-primary shrink-0" />
               <h1 className="text-2xl font-bold truncate">{space.title}</h1>
               {space.is_community && (
                 <Badge variant="secondary" className="gap-1">
@@ -166,7 +166,7 @@ export default function WikiSpacePage() {
             {space.document && (
               <Link
                 href={`/document/${space.document.id}`}
-                className="inline-flex items-center gap-1.5 mt-2 text-sm text-amber-500 hover:underline"
+                className="inline-flex items-center gap-1.5 mt-2 text-sm text-primary hover:underline"
               >
                 <BookOpen className="h-4 w-4" />
                 关联图书：{space.document.title}
@@ -177,7 +177,7 @@ export default function WikiSpacePage() {
         {user && (
           <Button
             onClick={() => setCreateOpen(true)}
-            className="bg-amber-500 hover:bg-amber-600 text-black shrink-0"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground shrink-0"
           >
             <Plus className="h-4 w-4 mr-2" />
             新建页面
@@ -220,7 +220,7 @@ export default function WikiSpacePage() {
               <Button
                 onClick={() => void handleCreatePage()}
                 disabled={!newTitle.trim() || creating}
-                className="bg-amber-500 hover:bg-amber-600 text-black"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground"
               >
                 {creating ? '创建中...' : '创建'}
               </Button>

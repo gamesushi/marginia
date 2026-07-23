@@ -26,7 +26,7 @@ export function MobileNav() {
   const profileHref = `/user/${profile?.id ?? ''}`;
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-white/[0.06] bg-[#0a0a0f]/90 backdrop-blur-xl md:hidden">
+    <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/90 backdrop-blur-xl md:hidden">
       <div className="mx-auto flex h-16 max-w-md items-center justify-around px-2">
         {navItems.map((item) => {
           const isActive =
@@ -39,7 +39,7 @@ export function MobileNav() {
               href={item.href}
               className={cn(
                 'flex flex-1 flex-col items-center gap-1 py-1 transition-colors',
-                isActive ? 'text-amber-400' : 'text-neutral-500',
+                isActive ? 'text-primary' : 'text-muted-foreground',
               )}
             >
               <Icon
@@ -59,8 +59,8 @@ export function MobileNav() {
           className={cn(
             'flex flex-1 flex-col items-center gap-1 py-1 transition-colors',
             pathname.startsWith('/profile')
-              ? 'text-amber-400'
-              : 'text-neutral-500',
+              ? 'text-primary'
+              : 'text-muted-foreground',
           )}
         >
           <User

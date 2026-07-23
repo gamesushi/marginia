@@ -20,7 +20,7 @@ import {
 } from '@/components/ui/dialog';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
-import { Plus, BookMarked, Users, BookOpen } from 'lucide-react';
+import { Plus, BookMarked, Users, BookOpen, FolderOpen } from 'lucide-react';
 import type { Document, WikiSpace } from '@/lib/types';
 
 export default function WikiIndexPage() {
@@ -35,8 +35,8 @@ export default function WikiIndexPage() {
     const { data } = await supabase
       .from('wiki_spaces')
       .select('*, document:documents(id, title)')
-      .order('updated_at', { ascending: false })
-      .limit(60);
+      .order('created_at', { ascending: true })
+      .limit(100);
     setSpaces((data || []) as WikiSpace[]);
     setLoading(false);
   }, []);
@@ -57,7 +57,7 @@ export default function WikiIndexPage() {
         {user && (
           <Button
             onClick={() => setCreateOpen(true)}
-            className="bg-amber-500 hover:bg-amber-600 text-black"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground"
           >
             <Plus className="h-4 w-4 mr-2" />
             新建书架
@@ -81,7 +81,7 @@ export default function WikiIndexPage() {
           {user && (
             <Button
               onClick={() => setCreateOpen(true)}
-              className="bg-amber-500 hover:bg-amber-600 text-black"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground"
             >
               <Plus className="h-4 w-4 mr-2" />
               新建书架
@@ -89,49 +89,7 @@ export default function WikiIndexPage() {
           )}
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {spaces.map((space) => (
-            <div
-              key={space.id}
-              onClick={() => router.push(`/wiki/${space.slug}`)}
-              className={cn(
-                'group cursor-pointer rounded-xl border border-border/50 bg-card p-4',
-                'transition-all duration-300 hover:border-amber-500/30',
-                'hover:shadow-lg hover:shadow-amber-500/5 hover:-translate-y-0.5'
-              )}
-            >
-              <div className="flex items-start gap-3 mb-3">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-amber-500/10">
-                  <BookMarked className="h-6 w-6 text-amber-500" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <h3 className="font-medium text-sm leading-tight line-clamp-2 group-hover:text-amber-400 transition-colors">
-                    {space.title}
-                  </h3>
-                  {space.document && (
-                    <p className="text-xs text-muted-foreground mt-1 truncate flex items-center gap-1">
-                      <BookOpen className="h-3 w-3 shrink-0" />
-                      {space.document.title}
-                    </p>
-                  )}
-                </div>
-              </div>
-              {space.description && (
-                <p className="text-xs text-muted-foreground line-clamp-2 mb-3">
-                  {space.description}
-                </p>
-              )}
-              <div className="flex items-center gap-2">
-                {space.is_community && (
-                  <Badge variant="secondary" className="text-[10px] px-1.5 py-0 gap-1">
-                    <Users className="h-2.5 w-2.5" />
-                    社区共笔
-                  </Badge>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
+        <WikiSpaceTree spaces={spaces} onNavigate={(slug) => router.push(`/wiki/${slug}`)} />
       )}
 
       <CreateSpaceDialog
@@ -139,6 +97,157 @@ export default function WikiIndexPage() {
         onOpenChange={setCreateOpen}
         onCreated={fetchSpaces}
       />
+    </div>
+  );
+}
+
+function WikiSpaceTree({
+  spaces,
+  onNavigate,
+}: {
+  spaces: WikiSpace[];
+  onNavigate: (slug: string) => void;
+}) {
+  // Build tree: top-level spaces (no parent) with their children
+  const topLevel = spaces.filter((s) => !s.parent_space_id);
+  const childrenByParent = new Map<string, WikiSpace[]>();
+  for (const s of spaces) {
+    if (s.parent_space_id) {
+      const list = childrenByParent.get(s.parent_space_id) || [];
+      list.push(s);
+      childrenByParent.set(s.parent_space_id, list);
+    }
+  }
+
+  // Orphan spaces that have a parent_id pointing to a non-existent space (shouldn't happen, but safe)
+  const orphans = spaces.filter(
+    (s) => s.parent_space_id && !spaces.find((p) => p.id === s.parent_space_id)
+  );
+
+  return (
+    <div className="space-y-8">
+      {topLevel.map((space) => {
+        const children = childrenByParent.get(space.id) || [];
+        const hasChildren = children.length > 0;
+
+        return (
+          <section key={space.id}>
+            {/* Folder header — clickable */}
+            <div
+              onClick={() => onNavigate(space.slug)}
+              className="group flex items-center gap-3 mb-4 cursor-pointer"
+            >
+              <div
+                className={cn(
+                  'flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-colors',
+                  hasChildren ? 'bg-primary/10' : 'bg-card border border-border/50'
+                )}
+              >
+                {hasChildren ? (
+                  <FolderOpen className="h-5 w-5 text-primary" />
+                ) : (
+                  <BookMarked className="h-5 w-5 text-muted-foreground" />
+                )}
+              </div>
+              <div>
+                <h2
+                  className={cn(
+                    'text-base font-semibold group-hover:text-primary transition-colors',
+                    hasChildren && 'flex items-center gap-2'
+                  )}
+                >
+                  {space.title}
+                  {hasChildren && (
+                    <span className="text-xs font-normal text-muted-foreground">
+                      ({children.length})
+                    </span>
+                  )}
+                </h2>
+                {space.description && !space.description.includes('bookhub-import') && (
+                  <p className="text-xs text-muted-foreground line-clamp-1">
+                    {space.description}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {/* Children grid */}
+            {hasChildren ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 ml-[52px]">
+                {children.map((child) => (
+                  <SpaceCard key={child.id} space={child} onNavigate={onNavigate} />
+                ))}
+              </div>
+            ) : (
+              /* Standalone space rendered as card */
+              <div className="ml-[52px] max-w-sm">
+                <SpaceCard space={space} onNavigate={onNavigate} />
+              </div>
+            )}
+          </section>
+        );
+      })}
+
+      {/* Orphan fallback (shouldn't happen) */}
+      {orphans.length > 0 && (
+        <section>
+          <h2 className="text-sm font-medium text-muted-foreground mb-3">其他</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {orphans.map((s) => (
+              <SpaceCard key={s.id} space={s} onNavigate={onNavigate} />
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}
+
+function SpaceCard({
+  space,
+  onNavigate,
+}: {
+  space: WikiSpace;
+  onNavigate: (slug: string) => void;
+}) {
+  return (
+    <div
+      onClick={(e) => { e.stopPropagation(); onNavigate(space.slug); }}
+      className={cn(
+        'group cursor-pointer rounded-xl border border-border/50 bg-card p-4',
+        'transition-all duration-300 hover:border-primary/30',
+        'hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-0.5'
+      )}
+    >
+      <div className="flex items-start gap-3 mb-3">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+          <BookMarked className="h-6 w-6 text-primary" />
+        </div>
+        <div className="min-w-0 flex-1">
+          <h3 className="font-medium text-sm leading-tight line-clamp-2 group-hover:text-primary transition-colors">
+            {space.title}
+          </h3>
+          {space.document && (
+            <p className="text-xs text-muted-foreground mt-1 truncate flex items-center gap-1">
+              <BookOpen className="h-3 w-3 shrink-0" />
+              {space.document.title}
+            </p>
+          )}
+        </div>
+      </div>
+      {space.description && (
+        <p className="text-xs text-muted-foreground line-clamp-2 mb-3">
+          {space.description}
+        </p>
+      )}
+      <div className="flex items-center gap-2">
+        {space.is_community && (
+          <Badge variant="secondary" className="text-[10px] px-1.5 py-0 gap-1">
+            <Users className="h-2.5 w-2.5" />
+            社区共笔
+          </Badge>
+        )}
+      </div>
     </div>
   );
 }
@@ -265,7 +374,7 @@ function CreateSpaceDialog({
             <Button
               onClick={handleCreate}
               disabled={!title.trim() || saving}
-              className="bg-amber-500 hover:bg-amber-600 text-black"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground"
             >
               {saving ? '创建中...' : '创建'}
             </Button>

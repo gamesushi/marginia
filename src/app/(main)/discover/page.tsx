@@ -39,7 +39,7 @@ export default function DiscoverPage() {
       // Popular annotations
       const { data: popular } = await supabase
         .from('annotations')
-        .select('*, profile:profiles(*)')
+        .select('*, profile:profiles(*), wiki_page:wiki_pages(slug, wiki_spaces:wiki_spaces(slug))')
         .eq('visibility', 'public')
         .order('likes_count', { ascending: false })
         .limit(6);
@@ -86,6 +86,31 @@ export default function DiscoverPage() {
 
     return () => clearTimeout(timer);
   }, [searchQuery]);
+
+  // Delete an annotation from the "精选批注" board (only shown to its owner
+  // inside AnnotationCard). Must be wired here — AnnotationCard's trash
+  // button calls onDelete?.(), which is a no-op if we don't pass a handler.
+  const handleDeleteAnnotation = async (id: string) => {
+    const supabase = createClient();
+    const { error } = await supabase.from('annotations').delete().eq('id', id);
+    if (error) {
+      console.error('Failed to delete annotation:', error);
+      return;
+    }
+    setPopularAnnotations((prev) => prev.filter((a) => a.id !== id));
+  };
+
+  // Click a card in the "精选批注" board to jump to where the annotation lives.
+  // Wiki annotations go to the wiki page; everything else goes to the document reader.
+  const handleAnnotationClick = (ann: Annotation) => {
+    if (ann.wiki_page?.wiki_spaces?.slug && ann.wiki_page?.slug) {
+      router.push(
+        `/wiki/${ann.wiki_page.wiki_spaces.slug}/${ann.wiki_page.slug}?annotation=${ann.id}`
+      );
+    } else if (ann.document_id) {
+      router.push(`/document/${ann.document_id}?annotation=${ann.id}`);
+    }
+  };
 
   if (loading) {
     return (
@@ -154,7 +179,7 @@ export default function DiscoverPage() {
           {/* Trending */}
           <TrendingSection
             title="热门文档"
-            icon={<TrendingUp className="h-5 w-5 text-amber-500" />}
+            icon={<TrendingUp className="h-5 w-5 text-primary" />}
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {trendingDocs.map((doc) => (
@@ -166,11 +191,16 @@ export default function DiscoverPage() {
           {/* Popular annotations */}
           <TrendingSection
             title="精选批注"
-            icon={<Sparkles className="h-5 w-5 text-amber-500" />}
+            icon={<Sparkles className="h-5 w-5 text-primary" />}
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {popularAnnotations.map((ann) => (
-                <AnnotationCard key={ann.id} annotation={ann} />
+                <AnnotationCard
+                  key={ann.id}
+                  annotation={ann}
+                  onClick={() => handleAnnotationClick(ann)}
+                  onDelete={() => handleDeleteAnnotation(ann.id)}
+                />
               ))}
             </div>
           </TrendingSection>
@@ -178,7 +208,7 @@ export default function DiscoverPage() {
           {/* Recent */}
           <TrendingSection
             title="最新上传"
-            icon={<Clock className="h-5 w-5 text-amber-500" />}
+            icon={<Clock className="h-5 w-5 text-primary" />}
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {recentDocs.map((doc) => (

@@ -139,7 +139,7 @@ export function ReplyThread({ annotationId }: ReplyThreadProps) {
           />
           <Button
             size="icon"
-            className="h-7 w-7 shrink-0 bg-amber-500 hover:bg-amber-600 text-black"
+            className="h-7 w-7 shrink-0 bg-primary hover:bg-primary/90 text-primary-foreground"
             onClick={handleSubmit}
             disabled={!replyText.trim() || submitting}
           >

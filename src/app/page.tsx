@@ -9,6 +9,7 @@ import {
   MessageCircle,
   Share2,
 } from 'lucide-react';
+import { ThemeSwitcher } from '@/components/layout/theme-switcher';
 
 export const metadata = {
   title: 'Margin — 万物皆可批注',
@@ -62,7 +63,7 @@ const steps = [
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-black text-white overflow-hidden">
+    <div className="min-h-screen bg-background text-foreground overflow-hidden">
       {/* Inline keyframes for gradient text animation */}
       <style
         dangerouslySetInnerHTML={{
@@ -125,22 +126,23 @@ export default function LandingPage() {
       />
 
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-black/60 backdrop-blur-xl">
+      <nav className="fixed top-0 left-0 right-0 z-50 border-t-2 border-primary border-b border-border bg-background/70 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
           <Link href="/" className="flex items-center gap-2">
-            <BookOpen className="h-6 w-6 text-amber-500" />
+            <BookOpen className="h-6 w-6 text-primary" />
             <span className="text-lg font-bold tracking-tight">Margin</span>
           </Link>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
+            <ThemeSwitcher />
             <Link
               href="/login"
-              className="text-sm text-zinc-400 transition-colors hover:text-white"
+              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               登录
             </Link>
             <Link
               href="/register"
-              className="rounded-full bg-amber-500 px-4 py-2 text-sm font-medium text-black transition-all hover:bg-amber-400 hover:shadow-lg hover:shadow-amber-500/25"
+              className="rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25"
             >
               注册
             </Link>
@@ -149,14 +151,14 @@ export default function LandingPage() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-black via-zinc-950 to-zinc-950 px-6 pt-16">
-        {/* Background glow effects */}
+      <section className="relative flex min-h-screen flex-col items-center justify-center bg-gradient-to-b from-background via-background to-muted/60 px-6 pt-16">
+        {/* Background glow effects — tinted with the active theme color */}
         <div
-          className="pointer-events-none absolute left-1/2 top-1/4 h-96 w-96 -translate-x-1/2 rounded-full bg-purple-500/20 blur-[128px]"
+          className="pointer-events-none absolute left-1/2 top-1/4 h-96 w-96 -translate-x-1/2 rounded-full bg-primary/20 blur-[128px]"
           style={{ animation: 'pulse-glow 4s ease-in-out infinite' }}
         />
         <div
-          className="pointer-events-none absolute right-1/4 top-1/3 h-64 w-64 rounded-full bg-amber-500/15 blur-[100px]"
+          className="pointer-events-none absolute right-1/4 top-1/3 h-64 w-64 rounded-full bg-primary/15 blur-[100px]"
           style={{ animation: 'pulse-glow 5s ease-in-out infinite 1s' }}
         />
 
@@ -164,20 +166,20 @@ export default function LandingPage() {
           <h1 className="gradient-text animate-float-up mb-6 text-5xl font-extrabold tracking-tight sm:text-6xl md:text-7xl lg:text-8xl">
             万物皆可批注
           </h1>
-          <p className="animate-float-up-delay-1 mx-auto mb-10 max-w-2xl text-lg text-zinc-400 sm:text-xl">
+          <p className="animate-float-up-delay-1 mx-auto mb-10 max-w-2xl text-lg text-muted-foreground sm:text-xl">
             阅读、高亮、批注、讨论 — 让知识流动起来
           </p>
           <div className="animate-float-up-delay-2 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link
               href="/discover"
-              className="group flex items-center gap-2 rounded-full bg-amber-500 px-8 py-3.5 text-base font-semibold text-black transition-all hover:bg-amber-400 hover:shadow-xl hover:shadow-amber-500/25"
+              className="group flex items-center gap-2 rounded-full bg-primary px-8 py-3.5 text-base font-semibold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/25"
             >
               开始探索
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <Link
               href="/register"
-              className="flex items-center gap-2 rounded-full border border-white/15 px-8 py-3.5 text-base font-semibold text-white transition-all hover:border-white/30 hover:bg-white/5"
+              className="flex items-center gap-2 rounded-full border border-border px-8 py-3.5 text-base font-semibold text-foreground transition-all hover:border-primary/40 hover:bg-accent"
             >
               加入我们
             </Link>
@@ -186,16 +188,16 @@ export default function LandingPage() {
 
         {/* Scroll indicator */}
         <div className="animate-float-up-delay-3 absolute bottom-10 flex flex-col items-center gap-2">
-          <span className="text-xs text-zinc-600">向下滚动</span>
-          <div className="h-8 w-[1px] bg-gradient-to-b from-zinc-600 to-transparent" />
+          <span className="text-xs text-muted-foreground">向下滚动</span>
+          <div className="h-8 w-[1px] bg-gradient-to-b from-border to-transparent" />
         </div>
       </section>
 
       {/* Features Section */}
-      <section className="relative border-t border-white/5 bg-zinc-950 px-6 py-28">
+      <section className="relative border-t border-border bg-muted/30 px-6 py-28">
         <div className="mx-auto max-w-6xl">
           <div className="mb-16 text-center">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-amber-500">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-primary">
               核心功能
             </p>
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
@@ -206,13 +208,13 @@ export default function LandingPage() {
             {features.map((feature) => (
               <div
                 key={feature.title}
-                className="group rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl transition-all duration-300 hover:border-amber-500/30 hover:bg-white/[0.07] hover:shadow-lg hover:shadow-amber-500/5"
+                className="group rounded-2xl border border-border bg-card p-6 backdrop-blur-xl transition-all duration-300 hover:border-primary/40 hover:bg-accent hover:shadow-lg hover:shadow-primary/5"
               >
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-amber-500/10 text-amber-500 transition-colors group-hover:bg-amber-500/20">
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors group-hover:bg-primary/20">
                   <feature.icon className="h-6 w-6" />
                 </div>
                 <h3 className="mb-2 text-lg font-semibold">{feature.title}</h3>
-                <p className="text-sm leading-relaxed text-zinc-400">
+                <p className="text-sm leading-relaxed text-muted-foreground">
                   {feature.description}
                 </p>
               </div>
@@ -222,10 +224,10 @@ export default function LandingPage() {
       </section>
 
       {/* How It Works Section */}
-      <section className="relative border-t border-white/5 bg-black px-6 py-28">
+      <section className="relative border-t border-border bg-background px-6 py-28">
         <div className="mx-auto max-w-4xl">
           <div className="mb-16 text-center">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-amber-500">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-primary">
               使用流程
             </p>
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
@@ -237,16 +239,16 @@ export default function LandingPage() {
               <div key={s.step} className="relative text-center">
                 {/* Connector line */}
                 {i < steps.length - 1 && (
-                  <div className="pointer-events-none absolute right-0 top-10 hidden h-[1px] w-full translate-x-1/2 bg-gradient-to-r from-amber-500/40 to-transparent md:block" />
+                  <div className="pointer-events-none absolute right-0 top-10 hidden h-[1px] w-full translate-x-1/2 bg-gradient-to-r from-primary/40 to-transparent md:block" />
                 )}
-                <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-2xl border border-white/10 bg-white/5">
-                  <s.icon className="h-8 w-8 text-amber-500" />
+                <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-2xl border border-border bg-card">
+                  <s.icon className="h-8 w-8 text-primary" />
                 </div>
-                <span className="mb-2 block text-xs font-bold uppercase tracking-widest text-amber-500/60">
+                <span className="mb-2 block text-xs font-bold uppercase tracking-widest text-primary/60">
                   Step {s.step}
                 </span>
                 <h3 className="mb-2 text-xl font-semibold">{s.title}</h3>
-                <p className="text-sm text-zinc-400">{s.description}</p>
+                <p className="text-sm text-muted-foreground">{s.description}</p>
               </div>
             ))}
           </div>
@@ -254,20 +256,20 @@ export default function LandingPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="relative border-t border-white/5 bg-zinc-950 px-6 py-28">
+      <section className="relative border-t border-border bg-muted/30 px-6 py-28">
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute bottom-0 left-1/2 h-64 w-[600px] -translate-x-1/2 rounded-full bg-amber-500/10 blur-[120px]" />
+          <div className="absolute bottom-0 left-1/2 h-64 w-[600px] -translate-x-1/2 rounded-full bg-primary/10 blur-[120px]" />
         </div>
         <div className="relative mx-auto max-w-2xl text-center">
           <h2 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl">
             准备好了吗？
           </h2>
-          <p className="mb-8 text-lg text-zinc-400">
+          <p className="mb-8 text-lg text-muted-foreground">
             加入 Margin，与数千名读者一起探索知识的边界。
           </p>
           <Link
             href="/register"
-            className="group inline-flex items-center gap-2 rounded-full bg-amber-500 px-10 py-4 text-lg font-semibold text-black transition-all hover:bg-amber-400 hover:shadow-xl hover:shadow-amber-500/25"
+            className="group inline-flex items-center gap-2 rounded-full bg-primary px-10 py-4 text-lg font-semibold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/25"
           >
             免费注册
             <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
@@ -276,27 +278,27 @@ export default function LandingPage() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-white/5 bg-black px-6 py-12">
+      <footer className="border-t border-border bg-background px-6 py-12">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 md:flex-row">
           <div className="flex items-center gap-2">
-            <BookOpen className="h-5 w-5 text-amber-500" />
+            <BookOpen className="h-5 w-5 text-primary" />
             <span className="font-bold">Margin</span>
           </div>
-          <div className="flex gap-8 text-sm text-zinc-500">
-            <Link href="/discover" className="transition-colors hover:text-zinc-300">
+          <div className="flex gap-8 text-sm text-muted-foreground">
+            <Link href="/discover" className="transition-colors hover:text-foreground">
               发现
             </Link>
-            <Link href="/about" className="transition-colors hover:text-zinc-300">
+            <Link href="/about" className="transition-colors hover:text-foreground">
               关于
             </Link>
-            <Link href="/privacy" className="transition-colors hover:text-zinc-300">
+            <Link href="/privacy" className="transition-colors hover:text-foreground">
               隐私政策
             </Link>
-            <Link href="/terms" className="transition-colors hover:text-zinc-300">
+            <Link href="/terms" className="transition-colors hover:text-foreground">
               服务条款
             </Link>
           </div>
-          <p className="text-xs text-zinc-600">
+          <p className="text-xs text-muted-foreground">
             © {new Date().getFullYear()} Margin. All rights reserved.
           </p>
         </div>

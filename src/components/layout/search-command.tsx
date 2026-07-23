@@ -160,11 +160,11 @@ export function SearchCommand() {
       {/* Prominent centered trigger, matching the navbar */}
       <button
         onClick={() => setOpen(true)}
-        className="flex h-9 w-full max-w-sm items-center gap-2 rounded-xl border border-white/[0.06] bg-white/[0.03] px-3 text-sm text-neutral-400 transition-colors hover:border-white/[0.1] hover:bg-white/[0.05] hover:text-neutral-300"
+        className="flex h-9 w-full max-w-sm items-center gap-2 rounded-xl border border-border bg-muted/40 px-3 text-sm text-muted-foreground transition-colors hover:border-primary/30 hover:bg-muted hover:text-foreground"
       >
         <Search className="h-4 w-4" />
         <span>搜索文档、批注、用户...</span>
-        <kbd className="ml-auto hidden rounded border border-white/[0.08] bg-white/[0.04] px-1.5 py-0.5 text-[10px] font-medium text-neutral-500 sm:inline-block">
+        <kbd className="ml-auto hidden rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground sm:inline-block">
           ⌘K
         </kbd>
       </button>
@@ -179,7 +179,7 @@ export function SearchCommand() {
           />
           <CommandList>
             {isSearching ? (
-              <div className="flex items-center justify-center py-8 text-sm text-zinc-500">
+              <div className="flex items-center justify-center py-8 text-sm text-muted-foreground">
                 搜索中...
               </div>
             ) : (
@@ -198,11 +198,11 @@ export function SearchCommand() {
                           onSelect={() => handleSelect(result)}
                           className="flex items-center gap-3"
                         >
-                          <Icon className="h-4 w-4 shrink-0 text-zinc-500" />
+                          <Icon className="h-4 w-4 shrink-0 text-muted-foreground" />
                           <div className="min-w-0 flex-1">
                             <p className="truncate text-sm">{result.title}</p>
                             {result.subtitle && (
-                              <p className="truncate text-xs text-zinc-500">
+                              <p className="truncate text-xs text-muted-foreground">
                                 {result.subtitle}
                               </p>
                             )}

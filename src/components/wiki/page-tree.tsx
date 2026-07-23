@@ -31,7 +31,7 @@ export function PageTree({ pages, spaceSlug, activePageId }: PageTreeProps) {
           className={cn(
             'flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm transition-colors truncate',
             page.id === activePageId
-              ? 'bg-amber-500/15 text-amber-500 font-medium'
+              ? 'bg-primary/15 text-primary font-medium'
               : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
           )}
           style={{ paddingLeft: `${8 + depth * 16}px` }}
