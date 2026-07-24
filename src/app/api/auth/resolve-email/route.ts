@@ -1,10 +1,14 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 
-// Server-only: resolves a user ID (or username) to their auth email so the
-// login page can support "login with ID". Uses the service_role key, which is
-// never exposed to the browser. Requires SUPABASE_SERVICE_ROLE_KEY in env
-// (Vercel: add it as a server-only variable; do NOT prefix NEXT_PUBLIC_).
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// Server-only: resolves a user ID (UUID), username, or handle to their auth
+// email so the login page can support "login with ID/username". Uses the
+// service_role key, which is never exposed to the browser. Requires
+// SUPABASE_SERVICE_ROLE_KEY in env (Vercel: add it as a server-only variable;
+// do NOT prefix NEXT_PUBLIC_).
 export async function POST(request: Request) {
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -20,8 +24,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
   }
 
-  const { id, username } = body;
-  if (!id && !username) {
+  // The login page sends the raw input as both `id` and `username`.
+  const identifier = (body.id || body.username || '').trim();
+  if (!identifier) {
     return NextResponse.json({ error: 'Missing id or username' }, { status: 400 });
   }
 
@@ -30,33 +35,42 @@ export async function POST(request: Request) {
     auth: { autoRefreshToken: false, persistSession: false },
   });
 
-  try {
-    if (id) {
-      const { data, error } = await admin.auth.admin.getUserById(id);
-      if (error || !data.user?.email) {
-        return NextResponse.json({ error: '用户不存在' }, { status: 404 });
-      }
-      return NextResponse.json({ email: data.user.email });
-    }
+  const resolveByUuid = async (uuid: string) => {
+    const { data, error } = await admin.auth.admin.getUserById(uuid);
+    return error || !data.user?.email ? null : (data.user.email as string);
+  };
 
-    // username → look up the profile row, then the auth user
+  const resolveByUsername = async (handle: string) => {
     const { data: profile, error: pErr } = await admin
       .from('profiles')
       .select('id')
-      .eq('username', username!)
-      .single();
+      .eq('username', handle)
+      .maybeSingle();
+    if (pErr || !profile?.id) return null;
+    return resolveByUuid(profile.id);
+  };
 
-    if (pErr || !profile) {
-      return NextResponse.json({ error: '用户不存在' }, { status: 404 });
+  try {
+    const isUuid = UUID_RE.test(identifier);
+
+    // 1) If it looks like a UUID, resolve directly.
+    if (isUuid) {
+      const email = await resolveByUuid(identifier);
+      if (email) return NextResponse.json({ email });
     }
 
-    const { data: userData, error: uErr } = await admin.auth.admin.getUserById(
-      profile.id
-    );
-    if (uErr || !userData.user?.email) {
-      return NextResponse.json({ error: '用户不存在' }, { status: 404 });
+    // 2) Otherwise (or if the UUID lookup missed) treat it as a username/handle.
+    const byName = await resolveByUsername(identifier);
+    if (byName) return NextResponse.json({ email: byName });
+
+    // 3) Last resort: try the raw value as a UUID even if it didn't match the
+    //    strict pattern (e.g. mixed-case or odd formatting).
+    if (!isUuid) {
+      const byId = await resolveByUuid(identifier);
+      if (byId) return NextResponse.json({ email: byId });
     }
-    return NextResponse.json({ email: userData.user.email });
+
+    return NextResponse.json({ error: '用户不存在' }, { status: 404 });
   } catch (err) {
     console.error('resolve-email error:', err);
     return NextResponse.json({ error: '查询失败' }, { status: 500 });
