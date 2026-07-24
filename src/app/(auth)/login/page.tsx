@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { PasswordInput } from '@/components/ui/password-input';
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import { Loader2, Mail, Lock } from 'lucide-react';
@@ -100,21 +101,26 @@ export default function LoginPage() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="password" className="text-foreground/80">
-              密码
-            </Label>
-            <div className="relative">
-              <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                id="password"
-                type="password"
-                placeholder="••••••••"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="border-border bg-muted/50 pl-10 text-foreground placeholder:text-muted-foreground focus-visible:ring-primary/40"
-                autoComplete="current-password"
-              />
+            <div className="flex items-center justify-between">
+              <Label htmlFor="password" className="text-foreground/80">
+                密码
+              </Label>
+              <Link
+                href="/forgot-password"
+                className="text-xs font-medium text-primary transition-colors hover:text-primary/90"
+              >
+                忘记密码？
+              </Link>
             </div>
+            <PasswordInput
+              id="password"
+              icon={<Lock className="h-4 w-4" />}
+              placeholder="••••••••"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="border-border bg-muted/50 text-foreground placeholder:text-muted-foreground focus-visible:ring-primary/40"
+              autoComplete="current-password"
+            />
           </div>
 
           <Button

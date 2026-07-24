@@ -6,11 +6,12 @@ import { useAuth } from '@/components/providers/auth-provider';
 import { useTheme, THEME_ACCENTS, ACCENT_LABELS, ACCENT_SWATCH } from '@/components/providers/theme-provider';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { PasswordInput } from '@/components/ui/password-input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Separator } from '@/components/ui/separator';
 import { Switch } from '@/components/ui/switch';
-import { Save, LogOut, Sun, Moon } from 'lucide-react';
+import { Save, LogOut, Sun, Moon, Lock } from 'lucide-react';
 import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
@@ -25,6 +26,9 @@ export default function SettingsPage() {
   const [bio, setBio] = useState('');
   const [avatarUrl, setAvatarUrl] = useState('');
   const [saving, setSaving] = useState(false);
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmNew, setConfirmNew] = useState('');
+  const [changing, setChanging] = useState(false);
 
   // Seed the form from the profile once it loads (and when switching account),
   // adjusting state during render rather than in an effect
@@ -63,6 +67,28 @@ export default function SettingsPage() {
   const handleSignOut = async () => {
     await signOut();
     router.push('/');
+  };
+
+  const handleChangePassword = async () => {
+    if (newPassword.length < 6) {
+      toast.error('密码至少 6 个字符');
+      return;
+    }
+    if (newPassword !== confirmNew) {
+      toast.error('两次输入的密码不一致');
+      return;
+    }
+    setChanging(true);
+    const supabase = createClient();
+    const { error } = await supabase.auth.updateUser({ password: newPassword });
+    setChanging(false);
+    if (error) {
+      toast.error('修改失败', { description: error.message });
+      return;
+    }
+    toast.success('密码已修改');
+    setNewPassword('');
+    setConfirmNew('');
   };
 
   return (
@@ -204,6 +230,44 @@ export default function SettingsPage() {
             </div>
           ))}
         </div>
+      </div>
+
+      <Separator />
+
+      {/* Change password section */}
+      <div className="space-y-4">
+        <h2 className="text-lg font-medium">修改密码</h2>
+        <div className="grid gap-4">
+          <div className="space-y-2">
+            <Label htmlFor="newPassword">新密码</Label>
+            <PasswordInput
+              id="newPassword"
+              icon={<Lock className="h-4 w-4" />}
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              placeholder="至少 6 个字符"
+              autoComplete="new-password"
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="confirmNew">确认新密码</Label>
+            <PasswordInput
+              id="confirmNew"
+              icon={<Lock className="h-4 w-4" />}
+              value={confirmNew}
+              onChange={(e) => setConfirmNew(e.target.value)}
+              placeholder="再次输入密码"
+              autoComplete="new-password"
+            />
+          </div>
+        </div>
+        <Button
+          onClick={handleChangePassword}
+          disabled={changing}
+          className="bg-primary text-primary-foreground hover:bg-primary/90"
+        >
+          {changing ? '修改中...' : '修改密码'}
+        </Button>
       </div>
 
       <Separator />

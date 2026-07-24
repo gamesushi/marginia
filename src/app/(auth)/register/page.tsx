@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { PasswordInput } from '@/components/ui/password-input';
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import { Loader2, Mail, Lock, User } from 'lucide-react';
@@ -117,36 +118,30 @@ export default function RegisterPage() {
             <Label htmlFor="password" className="text-foreground/80">
               密码
             </Label>
-            <div className="relative">
-              <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                id="password"
-                type="password"
-                placeholder="至少 6 个字符"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="border-border bg-muted/50 pl-10 text-foreground placeholder:text-muted-foreground focus-visible:ring-primary/40"
-                autoComplete="new-password"
-              />
-            </div>
+            <PasswordInput
+              id="password"
+              icon={<Lock className="h-4 w-4" />}
+              placeholder="至少 6 个字符"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="border-border bg-muted/50 text-foreground placeholder:text-muted-foreground focus-visible:ring-primary/40"
+              autoComplete="new-password"
+            />
           </div>
 
           <div className="space-y-2">
             <Label htmlFor="confirm-password" className="text-foreground/80">
               确认密码
             </Label>
-            <div className="relative">
-              <Lock className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                id="confirm-password"
-                type="password"
-                placeholder="再次输入密码"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                className="border-border bg-muted/50 pl-10 text-foreground placeholder:text-muted-foreground focus-visible:ring-primary/40"
-                autoComplete="new-password"
-              />
-            </div>
+            <PasswordInput
+              id="confirm-password"
+              icon={<Lock className="h-4 w-4" />}
+              placeholder="再次输入密码"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              className="border-border bg-muted/50 text-foreground placeholder:text-muted-foreground focus-visible:ring-primary/40"
+              autoComplete="new-password"
+            />
           </div>
 
           <Button
