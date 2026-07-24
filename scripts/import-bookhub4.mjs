@@ -67,127 +67,140 @@ function* walk(dir) {
   }
 }
 
-// ---- markdown splitter (mirror parse-existing) ----
+// ---- markdown splitter ----
+// Insight docs use `:::lang chs` / `:::lang eng` fenced blocks for bilingual
+// text. The reader (chapter-section.buildRenderUnits) re-groups consecutive
+// `:::lang … :::` paragraphs back into a single language unit and toggles them
+// via langMode. To preserve those markers we must NOT split on `## ` headings
+// (they live *inside* the lang blocks — e.g. Duan Yongping essays). Instead we
+// emit one "正文" chapter and split the body by blank lines, so every
+// `:::lang`, its content and the closing `:::` survive as their own paragraph.
 function splitMarkdown(text) {
   const { body } = parseFrontmatter(text);
-  let b = body;
-  const parts = b.split(/^##\s+(.+)$/m).slice(1);
-  const chapters = [];
-  let order = 0;
-  for (let i = 0; i < parts.length; i += 2) {
-    const title = parts[i].trim() || `章节 ${order + 1}`;
-    const content = (parts[i + 1] || '').trim();
-    const paras = content
-      .split(/\n{2,}/)
-      .map((p) => p.trim())
-      .filter(Boolean)
-      .map((c, idx) => ({ content: c, order_index: idx }));
-    if (paras.length === 0) paras.push({ content: content || ' ', order_index: 0 });
-    chapters.push({ title, order_index: order++, paragraphs: paras });
-  }
-  if (chapters.length === 0) {
-    chapters.push({ title: '正文', order_index: 0, paragraphs: [{ content: b.trim() || ' ', order_index: 0 }] });
-  }
-  return chapters;
+  const raw = body.trim();
+  const paras = raw
+    .split(/\n{2,}/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .map((c, idx) => ({ content: c, order_index: idx }));
+  if (paras.length === 0) paras.push({ content: ' ', order_index: 0 });
+  return [{ title: '正文', order_index: 0, paragraphs: paras }];
 }
 
 // ---- import insights ----
+//
+// Each insight doc becomes a `documents` row with:
+//   author  = Chinese person name (what the library groups by / PERSON_ORDER)
+//   tags    = ['insight', 'bookhub']
+//             → 'insight' makes it show in the 洞察 section;
+//             → 'bookhub' makes the reader render its raw Markdown (incl.
+//               the `:::lang` bilingual blocks).
+//   folder  = NULL (insight docs keep their own person→category tree, derived
+//             from file_url, not the generic `folder` column)
+//   file_url = synthetic `bookhub://bookhub/insights/<Person>/<Category>/…`
+//              URI. The reader does NOT fetch this (body lives in paragraphs);
+//              it only exists so library/page.tsx `categoryOf()` can extract
+//              the <Category> segment for the sub-folder grouping.
+//
+// English person-folder slug → Chinese display name (must match PERSON_ORDER
+// in src/app/(main)/library/page.tsx exactly).
+const PERSON_CN = {
+  Warren_Buffett: '沃伦·巴菲特',
+  Charles_Munger: '查理·芒格',
+  Duan_Yongping: '段永平',
+};
+
 async function importInsights() {
   console.log('\n=== INSIGHTS ===');
-  const persons = readdirSync(INSIGHTS_DIR).filter(
-    (d) => d !== '.DS_Store' && statSync(join(INSIGHTS_DIR, d)).isDirectory()
-  );
   let total = 0,
     ok = 0,
     skip = 0,
     fail = 0;
 
-  for (const person of persons) {
-    const personDir = join(INSIGHTS_DIR, person);
-    for (const file of walk(personDir)) {
-      total++;
-      const text = readFileSync(file, 'utf8');
-      const { meta } = parseFrontmatter(text);
-      const uuid = meta.uuid;
-      const title = meta.title_chs || meta.title || basename(file, '.md');
+  for (const file of walk(INSIGHTS_DIR)) {
+    total++;
+    const text = readFileSync(file, 'utf8');
+    const { meta } = parseFrontmatter(text);
+    const title = meta.title_chs || meta.title || basename(file, '.md');
 
-      // skip if already imported (match by metadata uuid if present, else by title+folder)
-      let existing = null;
-      if (uuid) {
-        const { data } = await sb.from('documents').select('id').eq('title', title).eq('folder', person).limit(1);
-        existing = data?.[0];
-      }
-      if (existing) {
-        skip++;
-        continue;
-      }
+    // person = first path segment under insights/  (e.g. Warren_Buffett)
+    const rel = relative(INSIGHTS_DIR, file); // Warren_Buffett/Buffett_Partnership_Letters/RanRan/xxx.md
+    const person = rel.split('/')[0];
+    const cnName = PERSON_CN[person] || person;
+    // Unique per source file — encodes the full path, so distinct files that
+    // happen to share a title (e.g. Buffett's yearly "上半年的表现" letters)
+    // are NOT merged. Used as the idempotent re-run key.
+    const fileUrl = `bookhub://bookhub/insights/${rel}`;
 
-      if (statSync(file).size > MAX_BYTES) {
-        console.warn(`SKIP >45MB: ${file}`);
-        fail++;
-        continue;
-      }
+    // idempotent re-run: match by file_url (NOT title — titles collide)
+    const { data: ex } = await sb
+      .from('documents')
+      .select('id')
+      .eq('file_url', fileUrl)
+      .limit(1);
+    if (ex?.[0]) {
+      skip++;
+      continue;
+    }
 
-      const storagePath = `${SEED_USER_ID}/${Date.now()}-${crypto.randomUUID().slice(0, 8)}${extname(file)}`;
-      const { error: upErr } = await sb.storage
-        .from(BUCKET)
-        .upload(storagePath, readFileSync(file), { contentType: 'text/markdown', upsert: false });
-      if (upErr) {
-        console.error(`UPLOAD FAIL ${file}: ${upErr.message}`);
-        fail++;
-        continue;
-      }
-      const { data: urlData } = sb.storage.from(BUCKET).getPublicUrl(storagePath);
+    if (statSync(file).size > MAX_BYTES) {
+      console.warn(`SKIP >45MB: ${file}`);
+      fail++;
+      continue;
+    }
 
-      const { data: docRow, error: dbErr } = await sb
-        .from('documents')
+    const { data: docRow, error: dbErr } = await sb
+      .from('documents')
+      .insert({
+        user_id: SEED_USER_ID,
+        title,
+        description: '',
+        author: cnName,
+        format: 'markdown',
+        visibility: 'public',
+        folder: null,
+        tags: ['insight', 'bookhub'],
+        file_url: fileUrl,
+        file_size: statSync(file).size,
+        language: 'zh',
+        is_parsed: true,
+        chapter_count: 1,
+      })
+      .select('id')
+      .single();
+    if (dbErr) {
+      console.error(`DB FAIL ${title}: ${dbErr.message}`);
+      fail++;
+      continue;
+    }
+
+    // parse + write chapters/paragraphs (keeps :::lang markers intact)
+    const chapters = splitMarkdown(text);
+    for (const ch of chapters) {
+      const { data: chRow, error: chErr } = await sb
+        .from('chapters')
         .insert({
-          user_id: SEED_USER_ID,
-          title,
-          description: '',
-          format: 'markdown',
-          visibility: 'public',
-          folder: person,
-          file_url: urlData.publicUrl,
-          file_size: statSync(file).size,
-          language: 'zh',
+          document_id: docRow.id,
+          order_index: ch.order_index,
+          title: ch.title,
+          paragraph_count: ch.paragraphs.length,
         })
         .select('id')
         .single();
-      if (dbErr) {
-        console.error(`DB FAIL ${title}: ${dbErr.message}`);
-        fail++;
-        continue;
-      }
-
-      // parse + write chapters/paragraphs
-      const chapters = splitMarkdown(text);
-      for (const ch of chapters) {
-        const { data: chRow, error: chErr } = await sb
-          .from('chapters')
-          .insert({
-            document_id: docRow.id,
-            order_index: ch.order_index,
-            title: ch.title,
-            paragraph_count: ch.paragraphs.length,
-          })
-          .select('id')
-          .single();
-        if (chErr) continue;
-        const paraRows = ch.paragraphs.map((p) => ({
-          chapter_id: chRow.id,
-          document_id: docRow.id,
-          order_index: p.order_index,
-          content: p.content,
-          content_hash: sha256(p.content),
-          word_count: p.content.length,
-        }));
-        await sb.from('paragraphs').insert(paraRows);
-      }
-      ok++;
-      maybeGC();
-      if (ok % 25 === 0) console.log(`  ...insights imported ${ok}`);
+      if (chErr) continue;
+      const paraRows = ch.paragraphs.map((p) => ({
+        chapter_id: chRow.id,
+        document_id: docRow.id,
+        order_index: p.order_index,
+        content: p.content,
+        content_hash: sha256(p.content),
+        word_count: p.content.length,
+      }));
+      await sb.from('paragraphs').insert(paraRows);
     }
+    ok++;
+    maybeGC();
+    if (ok % 25 === 0) console.log(`  ...insights imported ${ok}`);
   }
   console.log(`INSIGHTS total=${total} ok=${ok} skip=${skip} fail=${fail}`);
 }
@@ -259,7 +272,9 @@ async function importWiki() {
 
 async function main() {
   await importInsights();
-  await importWiki();
+  // Wiki already imported (185 pages) and importWiki is idempotent; re-enable
+  // by passing WIKI=1 if you ever need to top it up.
+  if (process.env.WIKI === '1') await importWiki();
   console.log('\nALL DONE');
 }
 main().catch((e) => {
