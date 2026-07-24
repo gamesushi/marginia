@@ -298,8 +298,7 @@ export interface TextSelection {
 
 export interface ReaderSettings {
   fontSize: number;
-  /** Warm "eye-care" reading surface (reader-local comfort toggle, independent of the global theme). */
-  sepiaReading: boolean;
+  /** Reading surface follows the global theme's `accent` — no per-doc override. */
   lineHeight: number;
   fontFamily: string;
 }

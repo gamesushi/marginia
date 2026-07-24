@@ -32,7 +32,7 @@ export function ThemeSwitcher() {
           <Button
             variant="ghost"
             size="icon"
-            className="h-9 w-9 rounded-full hover:bg-accent"
+            className="h-8 w-8 hover:bg-accent"
             aria-label="切换主题"
           />
         }

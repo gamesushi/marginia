@@ -246,12 +246,9 @@ export function ReaderView({ document, chapters }: ReaderViewProps) {
     [annotations, loadChapter, scrollToParagraph]
   );
 
-  // The reading surface follows the global theme (mode + accent) by default.
-  // An optional "护眼" toggle swaps in a warm sepia surface for reading comfort,
-  // independent of the app-wide accent.
-  const readerSurface = settings.sepiaReading
-    ? 'bg-[#F5E6D3] text-[#5C4033]'
-    : 'bg-background text-foreground';
+  // Reading surface follows the global theme (mode + accent) — picked up via
+  // CSS variables (e.g. .accent-sepia tints --background). No per-doc override.
+  const readerSurface = 'bg-background text-foreground';
 
   return (
     <div className={cn('h-screen flex flex-col', readerSurface)}>

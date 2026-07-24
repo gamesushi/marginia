@@ -8,7 +8,6 @@ import {
   MessageSquare,
   Minus,
   Plus,
-  BookOpen,
   BookMarked,
   Languages,
 } from 'lucide-react';
@@ -115,18 +114,7 @@ export function ReaderToolbar({
           </div>
         )}
 
-        {/* 护眼 reading surface toggle */}
-        <Button
-          variant="ghost"
-          size="icon"
-          className={cn('h-8 w-8', settings.sepiaReading && 'text-primary bg-primary/10')}
-          onClick={() => onUpdateSettings({ sepiaReading: !settings.sepiaReading })}
-          title={settings.sepiaReading ? '关闭护眼模式' : '护眼模式（暖色背景）'}
-        >
-          <BookOpen className="h-4 w-4" />
-        </Button>
-
-        {/* Global theme (appearance + accent) — same control as the navbar */}
+        {/* Global theme (appearance + accent, incl. 护眼) — sole theme control */}
         <ThemeSwitcher />
 
         {/* Bound wiki space */}
