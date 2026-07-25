@@ -14,10 +14,40 @@ import {
 import { SearchCommand } from '@/components/layout/search-command';
 import { NotificationBell } from '@/components/social/notification-bell';
 import { ThemeSwitcher } from '@/components/layout/theme-switcher';
-import { LogOut, User, Settings, BookOpen } from 'lucide-react';
+import { LogOut, User, Settings, BookOpen, ShieldCheck } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { createClient } from '@/lib/supabase/client';
 
 export function Navbar() {
   const { user, profile, signOut } = useAuth();
+  const [pendingCount, setPendingCount] = useState(0);
+
+  // Moderators see a live count of submissions awaiting review.
+  useEffect(() => {
+    if (!profile?.is_moderator || !user) return;
+    const supabase = createClient();
+    let active = true;
+    const run = async () => {
+      const { count } = await supabase
+        .from('documents')
+        .select('*', { count: 'exact', head: true })
+        .eq('status', 'pending_review');
+      if (active && count != null) setPendingCount(count);
+    };
+    void run();
+    const channel = supabase
+      .channel('review-pending')
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'documents', filter: 'status=eq.pending_review' },
+        () => void run()
+      )
+      .subscribe();
+    return () => {
+      active = false;
+      supabase.removeChannel(channel);
+    };
+  }, [profile?.is_moderator, user]);
 
   const initials = profile?.display_name
     ? profile.display_name.slice(0, 2).toUpperCase()
@@ -51,6 +81,21 @@ export function Navbar() {
         {/* Right side — theme, notifications + user */}
         <div className="flex shrink-0 items-center gap-1">
           <ThemeSwitcher />
+          {profile?.is_moderator && (
+            <Link
+              href="/review"
+              className="relative flex h-9 items-center gap-1.5 rounded-md px-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              title="公共文档审核"
+            >
+              <ShieldCheck className="h-4 w-4" />
+              <span className="hidden sm:inline">审核</span>
+              {pendingCount > 0 && (
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-semibold text-destructive-foreground">
+                  {pendingCount > 99 ? '99+' : pendingCount}
+                </span>
+              )}
+            </Link>
+          )}
           <NotificationBell />
 
           <DropdownMenu>

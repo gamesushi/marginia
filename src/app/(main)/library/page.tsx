@@ -9,8 +9,9 @@ import { UploadDialog } from '@/components/documents/upload-dialog';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
-import type { Annotation, Document, VisibilityType } from '@/lib/types';
+import type { Annotation, Document, VisibilityType, DocumentStatus } from '@/lib/types';
 import { VisibilityMenu } from '@/components/documents/visibility-menu';
+import { categoryLabel } from '@/lib/categories';
 
 type LibraryTab = 'public' | 'mine';
 type PublicSort = 'annotations' | 'readers' | 'recent' | 'time';
@@ -91,7 +92,7 @@ const CATEGORY_LABELS: Record<string, string> = {
 };
 const MISC_CATEGORY = '其他';
 
-function categoryLabel(slug: string): string {
+function bookhubCategoryLabel(slug: string): string {
   if (slug === MISC_CATEGORY) return MISC_CATEGORY;
   return CATEGORY_LABELS[slug] ?? slug;
 }
@@ -156,9 +157,9 @@ function groupInsightsByPerson(
         if (a === MISC_CATEGORY) return 1;
         if (b === MISC_CATEGORY) return -1;
         const diff = byCat.get(b)!.length - byCat.get(a)!.length;
-        return diff !== 0 ? diff : categoryLabel(a).localeCompare(categoryLabel(b));
+        return diff !== 0 ? diff : bookhubCategoryLabel(a).localeCompare(bookhubCategoryLabel(b));
       })
-      .map((slug) => ({ slug, label: categoryLabel(slug), docs: sortDocs(byCat.get(slug)!) }));
+      .map((slug) => ({ slug, label: bookhubCategoryLabel(slug), docs: sortDocs(byCat.get(slug)!) }));
     return { person, docs: pdocs, categories };
   });
 }
@@ -225,6 +226,25 @@ function groupByFolder(docs: Document[]): Array<{ folder: string; docs: Document
     .map(([folder, ds]) => ({ folder, docs: ds }));
 }
 
+// Public-library grouping — by the preset `category` chosen at submission.
+// Docs without a category fall into 未分类.
+const UNCATEGORIZED = '未分类';
+function groupByCategory(docs: Document[]): Array<{ category: string; label: string; docs: Document[] }> {
+  const map = new Map<string, Document[]>();
+  for (const d of docs) {
+    const key = d.category && d.category.trim() ? d.category : UNCATEGORIZED;
+    if (!map.has(key)) map.set(key, []);
+    map.get(key)!.push(d);
+  }
+  return Array.from(map.entries())
+    .sort((a, b) => {
+      if (a[0] === UNCATEGORIZED) return 1;
+      if (b[0] === UNCATEGORIZED) return -1;
+      return b[1].length - a[1].length;
+    })
+    .map(([category, ds]) => ({ category, label: categoryLabel(category), docs: ds }));
+}
+
 // Collapsible folder header + a responsive 3-column document grid.
 function FolderGroup({
   title,
@@ -264,6 +284,21 @@ function FolderGroup({
   );
 }
 
+// Review-status badge shown on the owner's own public documents.
+const STATUS_BADGE: Record<DocumentStatus, { label: string; cls: string }> = {
+  pending_review: { label: '审核中', cls: 'bg-amber-500/15 text-amber-600 border-amber-500/30' },
+  published: { label: '已通过', cls: 'bg-emerald-500/15 text-emerald-600 border-emerald-500/30' },
+  rejected: { label: '已拒绝', cls: 'bg-rose-500/15 text-rose-600 border-rose-500/30' },
+};
+function StatusBadge({ status }: { status: DocumentStatus }) {
+  const s = STATUS_BADGE[status] ?? STATUS_BADGE.published;
+  return (
+    <span className={cn('rounded-full border px-2 py-0.5 text-[11px] font-medium', s.cls)}>
+      {s.label}
+    </span>
+  );
+}
+
 // Insight section: person → type (bookhub category) two-level folders.
 function InsightFolders({
   insights,
@@ -292,9 +327,31 @@ function InsightFolders({
             defaultOpen
           >
             <div className="space-y-2 pt-1">
-              {g.categories.map((cat) => (
-                <Folder key={cat.slug} title={cat.label} count={cat.docs.length}>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
+              {/* Named category folders (keep the sub-folder layer). */}
+              {g.categories
+                .filter((cat) => cat.slug !== MISC_CATEGORY)
+                .map((cat) => (
+                  <Folder key={cat.slug} title={cat.label} count={cat.docs.length}>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
+                      {cat.docs.map((doc) => (
+                        <DocumentCard
+                          key={doc.id}
+                          document={doc}
+                          recentAnnotation={snippets.get(doc.id)}
+                          timestamp={timestampOf(doc)?.label}
+                        />
+                      ))}
+                    </div>
+                  </Folder>
+                ))}
+              {/* Loose docs (no sub-folder) render directly under the person. */}
+              {g.categories
+                .filter((cat) => cat.slug === MISC_CATEGORY)
+                .map((cat) => (
+                  <div
+                    key={cat.slug}
+                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+                  >
                     {cat.docs.map((doc) => (
                       <DocumentCard
                         key={doc.id}
@@ -304,8 +361,7 @@ function InsightFolders({
                       />
                     ))}
                   </div>
-                </Folder>
-              ))}
+                ))}
             </div>
           </Folder>
         ))}
@@ -330,10 +386,12 @@ function PublicLibrary() {
       const supabase = createClient();
 
       // Fetch all public docs (no hard cap) — folder groups below.
+      // Only approved submissions are visible in the public library.
       const { data: docs } = await supabase
         .from('documents')
         .select('*, profile:profiles(*)')
         .eq('visibility', 'public')
+        .eq('status', 'published')
         .order('created_at', { ascending: false })
         .limit(500);
 
@@ -415,7 +473,7 @@ function PublicLibrary() {
   const tagsOf = (d: Document) => d.tags || [];
   const insights = documents.filter((d) => tagsOf(d).includes('insight'));
   const nonInsight = documents.filter((d) => !tagsOf(d).includes('insight'));
-  const folderGroups = groupByFolder(nonInsight);
+  const categoryGroups = groupByCategory(nonInsight);
 
   return (
     <div className="space-y-8">
@@ -462,10 +520,10 @@ function PublicLibrary() {
       ) : (
         <>
           <div className="space-y-2">
-            {folderGroups.map((g) => (
+            {categoryGroups.map((g) => (
               <FolderGroup
-                key={g.folder}
-                title={g.folder}
+                key={g.category}
+                title={g.label}
                 docs={g.docs}
                 snippets={snippets}
                 sortDocs={sortDocs}
@@ -596,10 +654,20 @@ function MyLibrary() {
                 <DocumentCard
                   document={doc}
                   actions={
-                    <VisibilityMenu
-                      document={doc}
-                      onChanged={(v) => handleVisibilityChange(doc.id, v)}
-                    />
+                    doc.visibility === 'public' ? (
+                      <div className="flex items-center gap-1.5">
+                        <StatusBadge status={doc.status} />
+                        <VisibilityMenu
+                          document={doc}
+                          onChanged={(v) => handleVisibilityChange(doc.id, v)}
+                        />
+                      </div>
+                    ) : (
+                      <VisibilityMenu
+                        document={doc}
+                        onChanged={(v) => handleVisibilityChange(doc.id, v)}
+                      />
+                    )
                   }
                 />
               )}

@@ -60,6 +60,7 @@ export default function UserProfilePage() {
         .select('*')
         .eq('user_id', userId)
         .eq('visibility', 'public')
+        .eq('status', 'published')
         .order('created_at', { ascending: false })
         .limit(20);
 

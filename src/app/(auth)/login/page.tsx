@@ -54,13 +54,26 @@ export default function LoginPage() {
       }
     }
 
-    const { error } = await supabase.auth.signInWithPassword({
-      email: loginEmail,
-      password,
-    });
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: loginEmail,
+        password,
+      });
 
-    if (error) {
-      toast.error(error.message);
+      if (error) {
+        toast.error(error.message || '登录失败，请检查账号和密码');
+        setLoading(false);
+        return;
+      }
+    } catch (err) {
+      // Network / Supabase unreachable (e.g. wrong host on LAN). Surface it
+      // instead of failing silently so the user knows what went wrong.
+      console.error('signInWithPassword failed:', err);
+      const msg =
+        err instanceof Error && /fetch|network|connection/i.test(err.message)
+          ? '无法连接认证服务，请确认本机 Supabase 已启动，且使用 Mac 局域网 IP 访问'
+          : '登录出错，请稍后重试';
+      toast.error(msg);
       setLoading(false);
       return;
     }

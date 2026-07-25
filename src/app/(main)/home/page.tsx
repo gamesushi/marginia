@@ -60,6 +60,7 @@ export default function HomePage() {
         .from('documents')
         .select('*')
         .eq('visibility', 'public')
+        .eq('status', 'published')
         .order('created_at', { ascending: false })
         .limit(12);
 

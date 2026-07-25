@@ -1,12 +1,19 @@
 'use client';
 
-import { useMemo, useCallback, useState } from 'react';
+import { useMemo, useCallback, useState, useEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import type { Components } from 'react-markdown';
+import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { MessageSquare } from 'lucide-react';
 import type { Paragraph, Annotation } from '@/lib/types';
+import {
+  getWikiLinkIndex,
+  getCachedWikiLinkIndex,
+  resolveWikiHref,
+  type WikiLinkIndex,
+} from '@/lib/wiki-links';
 
 // Unified highlight style: a single translucent primary tint + underline.
 // Per-role colours used to live here but made the reading column noisy once
@@ -135,9 +142,13 @@ function rehypeAnnotate(ranges: AnnRange[]) {
 /**
  * Normalise Obsidian-only syntax that standard markdown/gfm can't render:
  * `[[target|display]]` / `[[target]]` wikilinks and `![[embed]]` embeds.
- * There is no cross-doc resolver here, so they degrade to their display text.
+ *
+ * When a wiki-link index is available, resolvable wikilinks become standard
+ * markdown links to the in-app wiki page (`/wiki/<space>/<slug>`); unresolved
+ * targets degrade to their display text. The rendered *visible* text is
+ * identical either way, so annotation offsets are unaffected.
  */
-function normalizeObsidian(md: string): string {
+function normalizeObsidian(md: string, index: WikiLinkIndex | null): string {
   return md
     .replace(/!\[\[([^\]]+)\]\]/g, (_m, inner: string) => {
       const name = inner.split('|')[0].split('/').pop() || inner;
@@ -145,10 +156,30 @@ function normalizeObsidian(md: string): string {
     })
     .replace(/\[\[([^\]]+)\]\]/g, (_m, inner: string) => {
       const parts = inner.split('|');
-      return parts.length > 1
-        ? parts[1]
-        : parts[0].split('/').pop() || parts[0];
+      const target = parts[0];
+      const display =
+        parts.length > 1 ? parts[1] : target.split('/').pop() || target;
+      const href = resolveWikiHref(index, target.split('/').pop() || target);
+      return href ? `[${display}](${href})` : display;
     });
+}
+
+/** Load (once per session) the wiki-link resolution index. */
+function useWikiLinkIndex(enabled: boolean): WikiLinkIndex | null {
+  const [index, setIndex] = useState<WikiLinkIndex | null>(
+    getCachedWikiLinkIndex()
+  );
+  useEffect(() => {
+    if (!enabled || index) return;
+    let alive = true;
+    getWikiLinkIndex().then((idx) => {
+      if (alive && idx) setIndex(idx);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [enabled, index]);
+  return index;
 }
 
 export function ParagraphBlock({
@@ -165,9 +196,15 @@ export function ParagraphBlock({
   const dense = annotationCount >= DENSITY_THRESHOLD && !densityExpanded;
 
   // -------- Markdown rendering path (bookhub docs) --------
+  const wikiIndex = useWikiLinkIndex(
+    markdown && paragraph.content.includes('[[')
+  );
   const mdSource = useMemo(
-    () => (markdown ? normalizeObsidian(paragraph.content) : paragraph.content),
-    [markdown, paragraph.content]
+    () =>
+      markdown
+        ? normalizeObsidian(paragraph.content, wikiIndex)
+        : paragraph.content,
+    [markdown, paragraph.content, wikiIndex]
   );
 
   const annRanges = useMemo<AnnRange[]>(() => {
@@ -194,9 +231,23 @@ export function ParagraphBlock({
           loading="lazy"
         />
       ),
-      a: ({ node: _node, ...props }) => (
-        <a {...props} target="_blank" rel="noopener noreferrer" />
-      ),
+      a: ({ node: _node, href, ...props }) => {
+        // Internal wiki links navigate in-app and get a subtle term style;
+        // external links keep opening in a new tab.
+        if (href && href.startsWith('/wiki/')) {
+          return (
+            <Link
+              href={href}
+              {...props}
+              className="text-primary/90 underline decoration-dotted underline-offset-2 hover:text-primary hover:decoration-solid"
+              onClick={(e) => e.stopPropagation()}
+            />
+          );
+        }
+        return (
+          <a {...props} href={href} target="_blank" rel="noopener noreferrer" />
+        );
+      },
       mark: ({ node, children }) => {
         const props = (node?.properties || {}) as Record<string, unknown>;
         const ids = String(props.dataAnnIds ?? '')

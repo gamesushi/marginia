@@ -8,6 +8,11 @@ export type DocumentFormat = 'epub' | 'markdown' | 'txt' | 'pdf' | 'html';
 // so they never appear as a stored DocumentFormat.
 export type AnnotationLocatorType = 'text_offset' | 'pdf_rect' | 'wiki_text';
 export type VisibilityType = 'public' | 'unlisted' | 'private';
+// Public-submission review lifecycle:
+//  published      → live in the public library
+//  pending_review → submitted as public, awaiting moderator approval
+//  rejected       → declined by a moderator
+export type DocumentStatus = 'published' | 'pending_review' | 'rejected';
 export type AnnotationVisibility = 'public' | 'followers' | 'private';
 export type AnnotationType = 'highlight' | 'comment' | 'bookmark';
 export type LikeableType = 'annotation' | 'reply' | 'document';
@@ -38,6 +43,8 @@ export interface Profile {
   following_count: number;
   annotations_count: number;
   documents_count: number;
+  /** True for users allowed to review public submissions. */
+  is_moderator: boolean;
   created_at: string;
   updated_at: string;
 }
@@ -61,6 +68,15 @@ export interface Document {
   is_parsed: boolean;
   language: string;
   tags: string[];
+  /** Review lifecycle for public submissions. */
+  status: DocumentStatus;
+  /** Preset public-library category slug chosen at submission. */
+  category: string | null;
+  /** Moderator note: rejection reason or review remark. */
+  review_note: string | null;
+  reviewed_by: string | null;
+  reviewed_at: string | null;
+  submitted_at: string | null;
   created_at: string;
   updated_at: string;
   // Joined fields

@@ -17,6 +17,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
 import { parseDocument, getUploadPipeline } from '@/lib/parsers/unified-parser';
+import { PUBLIC_CATEGORIES, DEFAULT_CATEGORY } from '@/lib/categories';
 
 // Kindle (AZW3/MOBI) needs server-side Calibre, which isn't available on
 // Vercel. Set NEXT_PUBLIC_DISABLE_KINDLE=true there to hide those formats.
@@ -41,6 +42,7 @@ export function UploadDialog({ open, onOpenChange, onUploadComplete }: UploadDia
   const [folder, setFolder] = useState('');
   const [existingFolders, setExistingFolders] = useState<string[]>([]);
   const [visibility, setVisibility] = useState('public');
+  const [category, setCategory] = useState(DEFAULT_CATEGORY);
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [dragOver, setDragOver] = useState(false);
@@ -112,6 +114,7 @@ export function UploadDialog({ open, onOpenChange, onUploadComplete }: UploadDia
         formData.append('title', title || parsed?.title || file.name.replace(/\.[^.]+$/, ''));
         formData.append('description', description);
         formData.append('visibility', visibility);
+        formData.append('category', category);
         if (folder.trim()) formData.append('folder', folder.trim());
 
         const uploadRes = await fetch('/api/documents/upload', {
@@ -132,7 +135,9 @@ export function UploadDialog({ open, onOpenChange, onUploadComplete }: UploadDia
         if (!user) throw new Error('请先登录');
 
         const ext = file.name.split('.').pop()?.toLowerCase() || '';
-        const format = ext === 'markdown' ? 'markdown' : ext;
+        // The DB enum is `document_format` ('markdown'), but files use the
+        // '.md' extension — normalize both spellings to 'markdown'.
+        const format = ext === 'md' || ext === 'markdown' ? 'markdown' : ext;
         const fileName = `${user.id}/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
 
         const contentTypes: Record<string, string> = {
@@ -168,6 +173,7 @@ export function UploadDialog({ open, onOpenChange, onUploadComplete }: UploadDia
             description,
             visibility,
             folder: folder.trim(),
+            category,
             format,
             fileSize: file.size,
           }),
@@ -209,7 +215,11 @@ export function UploadDialog({ open, onOpenChange, onUploadComplete }: UploadDia
       }
 
       setProgress(100);
-      toast.success('文档上传成功！');
+      toast.success(
+        visibility === 'public'
+          ? '已提交，等待审核通过后将在公共书库上架'
+          : '文档上传成功！'
+      );
 
       // Reset form
       setFile(null);
@@ -217,6 +227,7 @@ export function UploadDialog({ open, onOpenChange, onUploadComplete }: UploadDia
       setDescription('');
       setFolder('');
       setVisibility('public');
+      setCategory(DEFAULT_CATEGORY);
       setProgress(0);
       onOpenChange(false);
       onUploadComplete?.();
@@ -374,6 +385,35 @@ export function UploadDialog({ open, onOpenChange, onUploadComplete }: UploadDia
               ))}
             </div>
           </div>
+
+          {/* Category — required for public submissions (drives review + grouping) */}
+          {visibility === 'public' && (
+            <div className="space-y-2">
+              <Label>
+                分类 <span className="text-destructive">*</span>
+              </Label>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                {PUBLIC_CATEGORIES.map((c) => (
+                  <Button
+                    key={c.slug}
+                    type="button"
+                    variant={category === c.slug ? 'default' : 'outline'}
+                    size="sm"
+                    title={c.description}
+                    onClick={() => setCategory(c.slug)}
+                    className={cn(
+                      category === c.slug && 'bg-primary hover:bg-primary/90 text-primary-foreground'
+                    )}
+                  >
+                    {c.label}
+                  </Button>
+                ))}
+              </div>
+              <p className="text-xs text-muted-foreground">
+                公开文档需选择分类，提交后进入审核队列，通过后才在公共书库展示
+              </p>
+            </div>
+          )}
 
           {/* Progress bar */}
           {uploading && (

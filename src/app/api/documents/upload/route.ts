@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { convertKindleToEpub, CalibreNotInstalledError } from '@/lib/converters/kindle';
+import { normalizeCategory } from '@/lib/categories';
 
 // Two upload modes:
 //  1) Multipart (legacy, used for Kindle AZW3/MOBI): the server receives the
@@ -32,6 +33,7 @@ export async function POST(request: Request) {
         folder,
         format,
         fileSize,
+        category,
       } = body as {
         fileName?: string;
         fileUrl?: string;
@@ -41,6 +43,7 @@ export async function POST(request: Request) {
         folder?: string;
         format?: string;
         fileSize?: number;
+        category?: string;
       };
 
       if (!fileName || !fileUrl || !format) {
@@ -56,18 +59,27 @@ export async function POST(request: Request) {
       if (!validFormats.includes(format)) {
         return NextResponse.json({ error: 'Unsupported file format' }, { status: 400 });
       }
+      // Normalize '.md' → 'markdown' to match the document_format enum.
+      const dbFormat = format === 'md' ? 'markdown' : format;
 
+      const isPublic = (visibility || 'public') === 'public';
       const { data: document, error: dbError } = await supabase
         .from('documents')
         .insert({
           user_id: user.id,
           title: title || fileName,
           description: description || '',
-          format,
+          format: dbFormat,
           visibility: visibility || 'public',
           folder: (folder || '').trim() || null,
           file_url: fileUrl,
           file_size: fileSize || 0,
+          // Public submissions enter the review queue; everything else is
+          // published immediately (private/unlisted aren't in the library).
+          category: isPublic ? normalizeCategory(category) : null,
+          ...(isPublic
+            ? { status: 'pending_review', submitted_at: new Date().toISOString() }
+            : {}),
           // PDFs skip the chapter/paragraph parse step — the PDF reader
           // renders straight from the stored file
           ...(format === 'pdf' ? { is_parsed: true } : {}),
@@ -90,6 +102,7 @@ export async function POST(request: Request) {
     const description = (formData.get('description') as string) || '';
     const visibility = (formData.get('visibility') as string) || 'public';
     const folder = ((formData.get('folder') as string) || '').trim() || null;
+    const category = (formData.get('category') as string) || undefined;
 
     if (!file) {
       return NextResponse.json({ error: 'No file provided' }, { status: 400 });
@@ -122,7 +135,7 @@ export async function POST(request: Request) {
       }
     }
 
-    const format = extension === 'markdown' ? 'markdown' : extension;
+    const format = extension === 'md' || extension === 'markdown' ? 'markdown' : extension;
 
     // Upload to Supabase Storage (storage keys only allow a limited charset,
     // so never embed the original filename — it may contain CJK etc.)
@@ -152,6 +165,7 @@ export async function POST(request: Request) {
     const { data: urlData } = supabase.storage.from('documents').getPublicUrl(fileName);
 
     // Create document record
+    const isPublic = visibility === 'public';
     const { data: document, error: dbError } = await supabase
       .from('documents')
       .insert({
@@ -163,6 +177,10 @@ export async function POST(request: Request) {
         folder,
         file_url: urlData.publicUrl,
         file_size: fileBuffer.byteLength,
+        category: isPublic ? normalizeCategory(category) : null,
+        ...(isPublic
+          ? { status: 'pending_review', submitted_at: new Date().toISOString() }
+          : {}),
         // PDFs skip the chapter/paragraph parse step — the PDF reader
         // renders straight from the stored file
         ...(format === 'pdf' ? { is_parsed: true } : {}),

@@ -1,18 +1,22 @@
 'use client';
 
-import { useState, useRef, useCallback, useEffect } from 'react';
+import { useState, useRef, useCallback, useEffect, type MouseEvent as ReactMouseEvent } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { ChapterNav } from './chapter-nav';
 import { ReaderToolbar } from './reader-toolbar';
 import { ChapterSection } from './chapter-section';
 import { TextSelectionMenu } from './text-selection-menu';
+import { MobileDrawer } from './mobile-drawer';
+import { MobileReaderBar } from './mobile-reader-bar';
+import { MobileSearchOverlay } from './mobile-search';
 import { AnnotationSidebar } from './annotation-sidebar';
 import { AnnotationForm } from '@/components/annotations/annotation-form';
 import { useAnnotations } from '@/hooks/use-annotations';
 import { useChapterParagraphs } from '@/hooks/use-chapter-paragraphs';
 import { useTextSelection } from '@/hooks/use-text-selection';
 import { useReaderSettings } from '@/hooks/use-reader-settings';
+import { useIsMobile } from '@/hooks/use-is-mobile';
 import { useAuth } from '@/components/providers/auth-provider';
 import { toast } from 'sonner';
 import type { Document, Chapter, AnnotationVisibility, LangMode, TextSelection } from '@/lib/types';
@@ -62,6 +66,23 @@ export function ReaderView({ document, chapters }: ReaderViewProps) {
   const [savedSelection, setSavedSelection] = useState<TextSelection | null>(null);
   const [selectedColor, setSelectedColor] = useState('#FBBF24');
   const [activeAnnotationId, setActiveAnnotationId] = useState<string | null>(null);
+  // Mobile WeChat-Reading-style chrome: top toolbar + side panels collapse on
+  // phones and tapping the reading surface toggles them. The bottom bar stays
+  // visible so reading controls are always one tap away.
+  const isMobile = useIsMobile();
+  const [chromeVisible, setChromeVisible] = useState(true);
+  const [showSearch, setShowSearch] = useState(false);
+  const showTopBar = !isMobile || chromeVisible;
+
+  // Desktop defaults both panels open; on mobile that would spawn two
+  // overlapping drawers that bury the reading surface.  Auto-close them
+  // once the mobile breakpoint resolves so the user lands on a clean view.
+  useEffect(() => {
+    if (isMobile) {
+      setShowChapterNav(false);
+      setShowAnnotationSidebar(false);
+    }
+  }, [isMobile]);
   // Language view mode for `:::lang` fenced blocks (persisted)
   const [langMode, setLangMode] = useState<LangMode>(() => {
     if (typeof window !== 'undefined') {
@@ -233,6 +254,27 @@ export function ReaderView({ document, chapters }: ReaderViewProps) {
     }
   }, [router, document.visibility]);
 
+  // Tap-to-toggle chrome (mobile WeChat-reading mode). Ignore taps that are
+  // really active text selections or interactions with links / buttons /
+  // highlights, so the selection menu and controls keep working.
+  const handleContentTap = useCallback(
+    (e: ReactMouseEvent<HTMLDivElement>) => {
+      if (selection) return;
+      const sel = window.getSelection();
+      if (sel && !sel.isCollapsed) return;
+      const target = e.target as HTMLElement;
+      if (
+        target.closest(
+          'a, button, input, textarea, select, mark, [role="button"], [data-annotation-id]'
+        )
+      ) {
+        return;
+      }
+      setChromeVisible((v) => !v);
+    },
+    [selection]
+  );
+
   const handleSidebarAnnotationClick = useCallback(
     async (id: string, paragraphId: string) => {
       setActiveAnnotationId(id);
@@ -252,23 +294,25 @@ export function ReaderView({ document, chapters }: ReaderViewProps) {
 
   return (
     <div className={cn('h-screen flex flex-col', readerSurface)}>
-      {/* Toolbar */}
-      <ReaderToolbar
-        document={document}
-        settings={settings}
-        langMode={langMode}
-        onLangModeChange={setLangMode}
-        onUpdateSettings={updateSettings}
-        onToggleChapterNav={() => setShowChapterNav((v) => !v)}
-        onToggleAnnotations={() => setShowAnnotationSidebar((v) => !v)}
-        onBack={handleBack}
-        showChapterNav={showChapterNav}
-        showAnnotationSidebar={showAnnotationSidebar}
-      />
+      {/* Toolbar — hidden on mobile until the reading surface is tapped */}
+      {showTopBar && (
+        <ReaderToolbar
+          document={document}
+          settings={settings}
+          langMode={langMode}
+          onLangModeChange={setLangMode}
+          onUpdateSettings={updateSettings}
+          onToggleChapterNav={() => setShowChapterNav((v) => !v)}
+          onToggleAnnotations={() => setShowAnnotationSidebar((v) => !v)}
+          onBack={handleBack}
+          showChapterNav={showChapterNav}
+          showAnnotationSidebar={showAnnotationSidebar}
+        />
+      )}
 
       <div className="flex-1 flex overflow-hidden relative">
         {/* Chapter Nav — persistent left sidebar, collapses to a thin rail */}
-        {chapters.length > 0 && (
+        {!isMobile && chapters.length > 0 && (
           <ChapterNav
             chapters={chapters}
             collapsed={!showChapterNav}
@@ -283,9 +327,11 @@ export function ReaderView({ document, chapters }: ReaderViewProps) {
         <div
           className={cn(
             'flex-1 overflow-y-auto',
-            annotationSidebarMounted && (showAnnotationSidebar ? 'pr-80' : 'pr-9')
+            !isMobile && annotationSidebarMounted && (showAnnotationSidebar ? 'pr-80' : 'pr-9'),
+            isMobile && 'pb-16'
           )}
           ref={contentRef}
+          onClick={isMobile ? handleContentTap : undefined}
         >
           <div
             className="reader-content max-w-3xl mx-auto px-6 py-8"
@@ -322,7 +368,7 @@ export function ReaderView({ document, chapters }: ReaderViewProps) {
         {/* Annotation sidebar — floats over the right edge as an overlay. The
             reading column is padded by the sidebar width so it stays clear and
             shifts left when the panel is open. */}
-        {annotationSidebarMounted && (
+        {!isMobile && annotationSidebarMounted && (
           <div className="absolute top-0 right-0 bottom-0 z-20 flex">
             <AnnotationSidebar
               annotationsByParagraph={annotationsByParagraph}
@@ -336,6 +382,51 @@ export function ReaderView({ document, chapters }: ReaderViewProps) {
           </div>
         )}
       </div>
+
+      {/* Mobile WeChat-style chrome: TOC + annotations become drawers, a
+          persistent bottom bar carries the reading controls, and an in-page
+          search overlay opens on demand. Desktop keeps its inline side panels
+          (rendered above), so these only meaningfully mount on mobile. */}
+      <MobileDrawer
+        open={showChapterNav}
+        side="left"
+        widthClass="w-64"
+        onClose={() => setShowChapterNav(false)}
+      >
+        <ChapterNav
+          chapters={chapters}
+          collapsed={false}
+          onToggle={() => setShowChapterNav(false)}
+          onSelectChapter={handleScrollToChapter}
+        />
+      </MobileDrawer>
+
+      <MobileDrawer
+        open={showAnnotationSidebar}
+        side="right"
+        widthClass="w-80"
+        onClose={() => setShowAnnotationSidebar(false)}
+      >
+        <AnnotationSidebar
+          annotationsByParagraph={annotationsByParagraph}
+          activeAnnotationId={activeAnnotationId}
+          onAnnotationClick={handleSidebarAnnotationClick}
+          onToggleLike={toggleLike}
+          onDeleteAnnotation={deleteAnnotation}
+          collapsed={false}
+          onToggle={() => setShowAnnotationSidebar(false)}
+        />
+      </MobileDrawer>
+
+      <MobileReaderBar
+        onCatalog={() => setShowChapterNav((v) => !v)}
+        onSearch={() => setShowSearch(true)}
+        onFontDec={() => updateSettings({ fontSize: Math.max(14, settings.fontSize - 1) })}
+        onFontInc={() => updateSettings({ fontSize: Math.min(24, settings.fontSize + 1) })}
+        onAnnotations={() => setShowAnnotationSidebar((v) => !v)}
+      />
+
+      <MobileSearchOverlay open={showSearch} onClose={() => setShowSearch(false)} />
 
       {/* Text selection menu */}
       {selection && !showAnnotationForm && (

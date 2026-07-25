@@ -31,6 +31,7 @@ export default function DiscoverPage() {
         .from('documents')
         .select('*')
         .eq('visibility', 'public')
+        .eq('status', 'published')
         .order('annotation_count', { ascending: false })
         .limit(8);
 
@@ -51,6 +52,7 @@ export default function DiscoverPage() {
         .from('documents')
         .select('*')
         .eq('visibility', 'public')
+        .eq('status', 'published')
         .order('created_at', { ascending: false })
         .limit(12);
 
@@ -77,6 +79,7 @@ export default function DiscoverPage() {
         .from('documents')
         .select('*')
         .eq('visibility', 'public')
+        .eq('status', 'published')
         .ilike('title', `%${q}%`)
         .limit(20);
 

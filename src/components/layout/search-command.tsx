@@ -65,6 +65,7 @@ export function SearchCommand() {
         .select('id, title, author')
         .ilike('title', `%${searchQuery}%`)
         .eq('visibility', 'public')
+        .eq('status', 'published')
         .limit(5);
 
       docs?.forEach((doc) => {

@@ -23,6 +23,11 @@ const nextConfig: NextConfig = {
     ],
   },
   turbopack: {},
+  // Allow the dev server to be reached from the Mac's LAN IP (e.g. when testing
+  // on a phone via http://192.168.43.237:3000). Without this, Next.js 16 blocks
+  // cross-origin access to dev-only resources like /_next/webpack-hmr, breaking
+  // HMR on the phone. Update the IP if the Mac's LAN address changes (DHCP).
+  allowedDevOrigins: ['192.168.43.237', '127.0.0.1', 'localhost'],
   // Dev-only: force the browser to re-fetch CSS on every request. Turbopack's
   // HMR only refreshes JS bundles; globals.css changes (color tokens, etc.)
   // often need a hard refresh because the browser reuses the cached file.

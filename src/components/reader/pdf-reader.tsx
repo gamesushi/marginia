@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
+import { useState, useRef, useCallback, useEffect, useMemo, type MouseEvent as ReactMouseEvent } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
@@ -19,6 +19,10 @@ import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { AnnotationSidebar } from './annotation-sidebar';
 import { TextSelectionMenu } from './text-selection-menu';
+import { MobileDrawer } from './mobile-drawer';
+import { MobileReaderBar } from './mobile-reader-bar';
+import { MobileSearchOverlay } from './mobile-search';
+import { useIsMobile } from '@/hooks/use-is-mobile';
 import { AnnotationForm } from '@/components/annotations/annotation-form';
 import { PdfPageView, type NormRect } from './pdf-page';
 import { useAnnotations } from '@/hooks/use-annotations';
@@ -68,6 +72,14 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
   const [selectedColor, setSelectedColor] = useState('#FBBF24');
   const [activeAnnotationId, setActiveAnnotationId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  // Mobile WeChat-Reading-style chrome: top toolbar + side panels collapse on
+  // phones and tapping the page area toggles them. The bottom bar stays
+  // visible so reading controls are always one tap away.
+  const isMobile = useIsMobile();
+  const [chromeVisible, setChromeVisible] = useState(true);
+  const [showSearch, setShowSearch] = useState(false);
+  const showTopBar = !isMobile || chromeVisible;
 
   const requireLogin = useCallback(() => {
     toast.error('请先登录后再批注');
@@ -221,6 +233,25 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
     window.getSelection()?.removeAllRanges();
   }, []);
 
+  // Tap-to-toggle chrome (mobile WeChat-reading mode). Ignore taps that are
+  // really active text selections or interactions with links / buttons, so the
+  // selection menu and controls keep working.
+  const handlePdfTap = useCallback(
+    (e: ReactMouseEvent<HTMLDivElement>) => {
+      if (selection) return;
+      const sel = window.getSelection();
+      if (sel && !sel.isCollapsed) return;
+      const target = e.target as HTMLElement;
+      if (
+        target.closest('a, button, input, textarea, select, mark, [role="button"], [data-annotation-id]')
+      ) {
+        return;
+      }
+      setChromeVisible((v) => !v);
+    },
+    [selection]
+  );
+
   // ---- Create annotations ----
   const submitPdfAnnotation = useCallback(
     async (
@@ -327,7 +358,8 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
 
   return (
     <div className="h-screen flex flex-col bg-background">
-      {/* Toolbar */}
+      {/* Toolbar — hidden on mobile until the page area is tapped */}
+      {showTopBar && (
       <div
         className={cn(
           'h-12 border-b border-border/30 flex items-center justify-between px-4',
@@ -410,10 +442,11 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
           </Button>
         </div>
       </div>
+      )}
 
       <div className="flex-1 flex overflow-hidden">
         {/* Outline nav */}
-        {showOutline && (
+        {!isMobile && showOutline && (
           <div className="w-64 border-r border-border/50 shrink-0 bg-background/95 flex flex-col">
             <div className="flex items-center justify-between p-3 border-b border-border/50">
               <span className="text-sm font-medium">目录</span>
@@ -447,7 +480,11 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
         )}
 
         {/* Pages */}
-        <div ref={containerRef} className="flex-1 overflow-y-auto bg-muted/40">
+        <div
+          ref={containerRef}
+          className={cn('flex-1 overflow-y-auto bg-muted/40', isMobile && 'pb-16')}
+          onClick={isMobile ? handlePdfTap : undefined}
+        >
           {!pdf || !baseSize ? (
             <div className="flex items-center justify-center h-full">
               <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -477,7 +514,7 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
         </div>
 
         {/* Annotation sidebar (shared with the text reader) */}
-        {showSidebar && (
+        {!isMobile && showSidebar && (
           <AnnotationSidebar
             annotationsByParagraph={sidebarMap}
             activeAnnotationId={activeAnnotationId}
@@ -489,6 +526,62 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
           />
         )}
       </div>
+
+      {/* Mobile WeChat-style chrome: outline + annotations become drawers, a
+          persistent bottom bar carries the controls, in-page search opens on
+          demand. Desktop keeps its inline panels (rendered above). */}
+      <MobileDrawer
+        open={showOutline}
+        side="left"
+        widthClass="w-72"
+        title="目录"
+        onClose={() => setShowOutline(false)}
+      >
+        <ScrollArea className="flex-1">
+          <div className="p-2">
+            {outline.map((item, i) => (
+              <button
+                key={i}
+                onClick={() => void goToDest(item.dest)}
+                className={cn(
+                  'block w-full text-left text-sm py-1.5 px-2 rounded-lg',
+                  'hover:bg-muted/60 transition-colors truncate'
+                )}
+                style={{ paddingLeft: `${8 + item.depth * 16}px` }}
+              >
+                {item.title}
+              </button>
+            ))}
+          </div>
+        </ScrollArea>
+      </MobileDrawer>
+
+      <MobileDrawer
+        open={showSidebar}
+        side="right"
+        widthClass="w-80"
+        onClose={() => setShowSidebar(false)}
+      >
+        <AnnotationSidebar
+          annotationsByParagraph={sidebarMap}
+          activeAnnotationId={activeAnnotationId}
+          onAnnotationClick={handleSidebarClick}
+          onToggleLike={toggleLike}
+          onDeleteAnnotation={deleteAnnotation}
+          collapsed={false}
+          onToggle={() => setShowSidebar(false)}
+        />
+      </MobileDrawer>
+
+      <MobileReaderBar
+        onCatalog={() => setShowOutline((v) => !v)}
+        onSearch={() => setShowSearch(true)}
+        onFontDec={() => zoom(-0.2)}
+        onFontInc={() => zoom(0.2)}
+        onAnnotations={() => setShowSidebar((v) => !v)}
+      />
+
+      <MobileSearchOverlay open={showSearch} onClose={() => setShowSearch(false)} />
 
       {/* Selection action menu */}
       {selection && !showForm && (
