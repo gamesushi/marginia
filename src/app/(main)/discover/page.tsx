@@ -8,7 +8,7 @@ import { TrendingSection } from '@/components/discover/trending-section';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Search, TrendingUp, Clock, Sparkles, Globe } from 'lucide-react';
+import { Search, TrendingUp, Clock, Flame, Globe } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import type { Document, Annotation } from '@/lib/types';
 
@@ -17,6 +17,7 @@ export default function DiscoverPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [trendingDocs, setTrendingDocs] = useState<Document[]>([]);
   const [popularAnnotations, setPopularAnnotations] = useState<Annotation[]>([]);
+  const [popularReadCount, setPopularReadCount] = useState<Record<string, number>>({});
   const [recentDocs, setRecentDocs] = useState<Document[]>([]);
   const [searchResults, setSearchResults] = useState<Document[]>([]);
   const [loading, setLoading] = useState(true);
@@ -37,15 +38,30 @@ export default function DiscoverPage() {
 
       setTrendingDocs((trending || []) as Document[]);
 
-      // Popular annotations
+      // Hot annotations: combined "reads + likes" score.
+      // "reads" is now a real per-annotation counter (views_count), bumped in
+      // the reader when someone opens the doc with ?annotation=<id>. Pull a
+      // wide candidate pool by likes, then re-rank by score client-side.
       const { data: popular } = await supabase
         .from('annotations')
         .select('*, profile:profiles(*), wiki_page:wiki_pages(slug, wiki_spaces:wiki_spaces(slug))')
         .eq('visibility', 'public')
         .order('likes_count', { ascending: false })
-        .limit(6);
+        .limit(80);
 
-      setPopularAnnotations((popular || []) as Annotation[]);
+      const ranked = (popular || [])
+        .map((a) => {
+          const ann = a as Annotation;
+          const views = ann.views_count || 0;
+          // likes weigh 2x, views 1x, replies 1.5x as an extra engagement signal.
+          const score = (ann.likes_count || 0) * 2 + (ann.replies_count || 0) * 1.5 + views;
+          return { ann, score, views };
+        })
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 6);
+
+      setPopularAnnotations(ranked.map((r) => r.ann) as Annotation[]);
+      setPopularReadCount(Object.fromEntries(ranked.map((r) => [r.ann.id, r.views])));
 
       // Recent uploads
       const { data: recent } = await supabase
@@ -90,7 +106,7 @@ export default function DiscoverPage() {
     return () => clearTimeout(timer);
   }, [searchQuery]);
 
-  // Delete an annotation from the "精选批注" board (only shown to its owner
+  // Delete an annotation from the "热门批注" board (only shown to its owner
   // inside AnnotationCard). Must be wired here — AnnotationCard's trash
   // button calls onDelete?.(), which is a no-op if we don't pass a handler.
   const handleDeleteAnnotation = async (id: string) => {
@@ -103,7 +119,7 @@ export default function DiscoverPage() {
     setPopularAnnotations((prev) => prev.filter((a) => a.id !== id));
   };
 
-  // Click a card in the "精选批注" board to jump to where the annotation lives.
+  // Click a card in the "热门批注" board to jump to where the annotation lives.
   // Wiki annotations go to the wiki page; everything else goes to the document reader.
   const handleAnnotationClick = (ann: Annotation) => {
     if (ann.wiki_page?.wiki_spaces?.slug && ann.wiki_page?.slug) {
@@ -191,16 +207,17 @@ export default function DiscoverPage() {
             </div>
           </TrendingSection>
 
-          {/* Popular annotations */}
+          {/* Hot annotations (reads + likes) */}
           <TrendingSection
-            title="精选批注"
-            icon={<Sparkles className="h-5 w-5 text-primary" />}
+            title="热门批注"
+            icon={<Flame className="h-5 w-5 text-primary" />}
           >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {popularAnnotations.map((ann) => (
                 <AnnotationCard
                   key={ann.id}
                   annotation={ann}
+                  readCount={popularReadCount[ann.id]}
                   onClick={() => handleAnnotationClick(ann)}
                   onDelete={() => handleDeleteAnnotation(ann.id)}
                 />

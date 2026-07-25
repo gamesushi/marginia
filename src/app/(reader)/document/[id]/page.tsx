@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { ReaderView } from '@/components/reader/reader-view';
@@ -19,6 +19,7 @@ export default function DocumentPage() {
   const [chapters, setChapters] = useState<Chapter[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const viewedRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
     async function fetchDocument() {
@@ -61,6 +62,16 @@ export default function DocumentPage() {
             { user_id: user.id, document_id: documentId, last_read_at: new Date().toISOString() },
             { onConflict: 'user_id,document_id' }
           );
+      }
+
+      // Count a "view" on the deep-linked annotation (the ?annotation=<id> link
+      // from discover / user boards). This is what powers the real per-annotation
+      // read counter used by the 热门批注 ranking. Guarded so React strict-mode's
+      // double-invoked effect in dev doesn't double-count.
+      const annId = new URLSearchParams(window.location.search).get('annotation');
+      if (annId && !viewedRef.current.has(annId)) {
+        viewedRef.current.add(annId);
+        await supabase.rpc('increment_annotation_view', { ann_id: annId });
       }
 
       setLoading(false);

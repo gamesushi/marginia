@@ -2,7 +2,7 @@
 
 import { useState, type Ref } from 'react';
 import { cn } from '@/lib/utils';
-import { Heart, MessageCircle, Trash2, ChevronRight } from 'lucide-react';
+import { Heart, MessageCircle, Trash2, ChevronRight, Eye } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ReplyThread } from './reply-thread';
 import { useAuth } from '@/components/providers/auth-provider';
@@ -16,6 +16,8 @@ interface AnnotationCardProps {
   onClick?: () => void;
   onToggleLike?: () => void;
   onDelete?: () => void;
+  /** Parent document's reader_count — shown as a "阅读" badge on discovery boards. */
+  readCount?: number;
   compact?: boolean;
   collapsed?: boolean;
   innerRef?: Ref<HTMLDivElement>;
@@ -27,6 +29,7 @@ export function AnnotationCard({
   onClick,
   onToggleLike,
   onDelete,
+  readCount,
   compact,
   collapsed,
   innerRef,
@@ -131,6 +134,13 @@ export function AnnotationCard({
           <MessageCircle className="h-3 w-3" />
           <span>{annotation.replies_count || ''}</span>
         </button>
+
+        {typeof readCount === 'number' && (
+          <span className="flex items-center gap-1 text-xs text-muted-foreground" title="这条批注被阅读的次数">
+            <Eye className="h-3 w-3" />
+            <span>{readCount}</span>
+          </span>
+        )}
 
         {isOwner && (
           <button

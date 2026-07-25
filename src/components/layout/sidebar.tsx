@@ -17,6 +17,7 @@ import {
   Compass,
   Library,
   BookMarked,
+  Users,
   Settings,
   ChevronLeft,
   ChevronRight,
@@ -33,6 +34,7 @@ const navItems: NavItem[] = [
   { label: '首页', href: '/home', icon: Home },
   { label: '发现', href: '/discover', icon: Compass },
   { label: '书库', href: '/library', icon: Library },
+  { label: '活跃', href: '/active', icon: Users },
   { label: 'Wiki', href: '/wiki', icon: BookMarked },
   { label: '设置', href: '/settings', icon: Settings },
 ];

@@ -139,6 +139,8 @@ export interface Annotation {
   color: string;
   likes_count: number;
   replies_count: number;
+  /** Per-annotation view counter — bumped when a reader opens it via ?annotation=<id>. */
+  views_count: number;
   created_at: string;
   updated_at: string;
   // Joined fields
