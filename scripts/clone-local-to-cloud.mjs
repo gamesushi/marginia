@@ -3,7 +3,7 @@
 // Usage: node scripts/clone-local-to-cloud.mjs <mode>
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const pg = require('/Users/hebeihang/.workbuddy/binaries/node/workspace/node_modules/pg');
+import pg from 'pg';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -21,6 +21,7 @@ const BACKUP_DIR = '/tmp/cloud_backup';
 // FK-safe ordering. DELETE children first; INSERT parents first.
 const TABLES = [
   'auth.users', 'auth.identities',
+  'storage.buckets', 'storage.objects',
   'public.profiles', 'public.documents', 'public.chapters', 'public.paragraphs',
   'public.annotations', 'public.annotation_replies',
   'public.wiki_spaces', 'public.wiki_revisions', 'public.wiki_pages',
@@ -34,7 +35,7 @@ const DELETE_ORDER = [
   'public.follows', 'public.likes', 'public.activity_feeds', 'public.notifications',
   'public.paragraphs', 'public.chapters', 'public.wiki_revisions',
   'public.wiki_pages', 'public.wiki_spaces', 'public.documents',
-  'public.profiles', 'auth.users',
+  'public.profiles', 'storage.objects', 'storage.buckets', 'auth.users',
 ];
 const INSERT_ORDER = [...TABLES]; // parents first already
 
@@ -78,7 +79,7 @@ async function copyTable(local, cloud, t) {
   if (rows.length === 0) { console.log(`COPY ${t}: 0 rows (skip)`); return; }
   const colNames = cs.map(c => c.column_name);
   const colList = colNames.map(c => `"${c}"`).join(',');
-  const onConflict = t === 'public.profiles' ? ' on conflict ("id") do nothing' : '';
+  const onConflict = (t === 'public.profiles' || t === 'storage.buckets' || t === 'storage.objects') ? ' on conflict ("id") do nothing' : '';
   const nCols = colNames.length;
   // Multi-row VALUES batches; stay well below the 65535-parameter limit.
   const BATCH = Math.max(1, Math.min(500, Math.floor(30000 / nCols)));
@@ -148,8 +149,8 @@ async function clone(local, cloud, { resume = false } = {}) {
 
 async function verify(local, cloud) {
   for (const t of TABLES) {
-    const [a] = await local.query(`select count(*)::int as n from ${t}`);
-    const [b] = await cloud.query(`select count(*)::int as n from ${t}`);
+    const a = await local.query(`select count(*)::int as n from ${t}`);
+    const b = await cloud.query(`select count(*)::int as n from ${t}`);
     const ok = a.rows[0].n === b.rows[0].n;
     console.log(`${ok ? 'OK ' : 'DIFF'} ${t}: local=${a.rows[0].n} cloud=${b.rows[0].n}`);
   }
