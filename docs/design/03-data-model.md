@@ -1,4 +1,4 @@
-# 3. Margin 数据库设计（PostgreSQL 16 + pgvector）
+# 3. Marginia 数据库设计（PostgreSQL 16 + pgvector）
 
 > 原则（继承 BestBlogs）：PostgreSQL 是业务真相；Meilisearch 是可重建的读模型；Redis 只放缓存/锁/限流/队列，不放长期状态。
 > 内容状态机字段 `pipeline_status` 一物两用：既是流水线进度，也是公共可见性边界。

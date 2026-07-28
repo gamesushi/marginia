@@ -1,5 +1,5 @@
 -- ============================================================
--- Margin — Public document review & categorization
+-- Marginia — Public document review & categorization
 -- ============================================================
 -- Adds a moderator role and a submission-review lifecycle so that
 -- every document submitted as "public" must be approved before it

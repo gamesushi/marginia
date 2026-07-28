@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Margin — 万物皆可批注",
+  title: "Marginia — 万物皆可批注",
   description: "阅读、高亮、批注、讨论 — 让知识流动起来",
 };
 

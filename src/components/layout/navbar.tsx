@@ -69,7 +69,7 @@ export function Navbar() {
             <BookOpen className="h-4 w-4 text-primary" />
           </div>
           <span className="hidden text-lg font-bold tracking-tight text-foreground sm:block">
-            Margin
+            Marginia
           </span>
         </Link>
 

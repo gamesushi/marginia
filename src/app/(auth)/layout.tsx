@@ -31,7 +31,7 @@ export default function AuthLayout({
             <BookOpen className="h-5 w-5 text-primary" />
           </div>
           <h1 className="text-2xl font-bold tracking-tight text-foreground">
-            Margin
+            Marginia
           </h1>
         </div>
 

@@ -90,7 +90,7 @@ export default function LoginPage() {
         <div className="mb-6 text-center">
           <h2 className="text-xl font-semibold text-foreground">欢迎回来</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            登录以继续使用 Margin
+            登录以继续使用 Marginia
           </p>
         </div>
 

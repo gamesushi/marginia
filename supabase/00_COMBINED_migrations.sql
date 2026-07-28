@@ -1,5 +1,5 @@
 -- =============================================================================
--- Margin — Combined Migrations (single-file, paste-safe for Supabase SQL Editor)
+-- Marginia — Combined Migrations (single-file, paste-safe for Supabase SQL Editor)
 -- Generated: 2026-07-23T14:05:28Z
 -- Order: as listed. Run ONCE in a fresh project's SQL Editor.
 -- No psql-only commands, no explicit transactions — safe to paste as one script.
@@ -10,7 +10,7 @@
 -- ----------------------------------------------------------------------------
 
 -- ============================================================
--- Margin — Knowledge Social Network
+-- Marginia — Knowledge Social Network
 -- PostgreSQL Schema
 -- ============================================================
 
@@ -452,7 +452,7 @@ CREATE TRIGGER set_updated_at BEFORE UPDATE ON reading_progress FOR EACH ROW EXE
 -- ----------------------------------------------------------------------------
 
 -- ============================================================
--- Margin — Row Level Security Policies
+-- Marginia — Row Level Security Policies
 -- ============================================================
 
 -- Enable RLS on all tables
@@ -690,7 +690,7 @@ CREATE POLICY "System can create activity feeds"
 -- ----------------------------------------------------------------------------
 
 -- ============================================================
--- Margin — Storage Buckets & Policies
+-- Marginia — Storage Buckets & Policies
 -- ============================================================
 
 INSERT INTO storage.buckets (id, name, public)
@@ -744,7 +744,7 @@ CREATE POLICY "Avatars are readable"
 -- ----------------------------------------------------------------------------
 
 -- ============================================================
--- Margin — Role Grants
+-- Marginia — Role Grants
 -- RLS policies control row access; these grants control table access.
 -- ============================================================
 
@@ -773,7 +773,7 @@ ALTER DEFAULT PRIVILEGES IN SCHEMA public
 -- ----------------------------------------------------------------------------
 
 -- ============================================================
--- Margin — Notification triggers
+-- Marginia — Notification triggers
 -- Auto-create notifications on social events. SECURITY DEFINER so they
 -- bypass RLS (the "System can create notifications" policy also allows this).
 -- Every function skips self-directed notifications.

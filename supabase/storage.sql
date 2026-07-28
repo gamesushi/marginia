@@ -1,5 +1,5 @@
 -- ============================================================
--- Margin — Storage Buckets & Policies
+-- Marginia — Storage Buckets & Policies
 -- ============================================================
 
 INSERT INTO storage.buckets (id, name, public)

@@ -1,5 +1,5 @@
 -- ============================================================
--- Margin — Knowledge Social Network
+-- Marginia — Knowledge Social Network
 -- PostgreSQL Schema
 -- ============================================================
 

@@ -73,7 +73,7 @@ export default function RegisterPage() {
         <div className="mb-6 text-center">
           <h2 className="text-xl font-semibold text-foreground">创建账户</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            加入 Margin，开启知识社交之旅
+            加入 Marginia，开启知识社交之旅
           </p>
         </div>
 

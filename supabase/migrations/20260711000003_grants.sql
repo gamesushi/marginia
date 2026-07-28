@@ -1,5 +1,5 @@
 -- ============================================================
--- Margin — Role Grants
+-- Marginia — Role Grants
 -- RLS policies control row access; these grants control table access.
 -- ============================================================
 

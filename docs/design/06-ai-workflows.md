@@ -1,6 +1,6 @@
-# 6. Margin AI Workflow / Topic 系统 / 推荐系统设计
+# 6. Marginia AI Workflow / Topic 系统 / 推荐系统设计
 
-> 与 BestBlogs 的实现差异：BestBlogs 用 Dify 可视化编排；Margin 用 **代码内工作流**（NestJS + BullMQ + AI Provider Layer），提示词作为版本化文件存放于 `packages/prompts/`。理由：全 TS 栈、可单测、可 diff review、免维护额外平台。其「分段→综合→反思→改进」「初评-深析两级」「反思必附 updateReason」的设计思想全部继承。
+> 与 BestBlogs 的实现差异：BestBlogs 用 Dify 可视化编排；Marginia 用 **代码内工作流**（NestJS + BullMQ + AI Provider Layer），提示词作为版本化文件存放于 `packages/prompts/`。理由：全 TS 栈、可单测、可 diff review、免维护额外平台。其「分段→综合→反思→改进」「初评-深析两级」「反思必附 updateReason」的设计思想全部继承。
 
 ## 1. 内容流水线总览（状态机驱动）
 

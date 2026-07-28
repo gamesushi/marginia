@@ -1,4 +1,4 @@
-# 4. Margin API 设计（OpenAPI + MCP）
+# 4. Marginia API 设计（OpenAPI + MCP）
 
 > 借鉴 BestBlogs OpenAPI v2 的三个核心决策：
 > ① 按**用户旅程**组织模块（Auth → Intake → Discover → Read → Library → …），不按数据库表组织；

@@ -1,5 +1,5 @@
 // ============================================================
-// Margin — TypeScript Type Definitions
+// Marginia — TypeScript Type Definitions
 // ============================================================
 
 // ---- Database Enums ----

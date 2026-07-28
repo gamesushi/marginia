@@ -1,4 +1,4 @@
-# 7. Margin 工程计划：目录结构 / MVP 拆分 / 路线图 / Sprint / 初始化方案
+# 7. Marginia 工程计划：目录结构 / MVP 拆分 / 路线图 / Sprint / 初始化方案
 
 ## 1. 项目目录结构（pnpm monorepo + Turborepo）
 

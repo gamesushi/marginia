@@ -12,9 +12,9 @@ import {
 import { ThemeSwitcher } from '@/components/layout/theme-switcher';
 
 export const metadata = {
-  title: 'Margin — 万物皆可批注',
+  title: 'Marginia — 万物皆可批注',
   description:
-    '阅读、高亮、批注、讨论 — 让知识流动起来。Margin 是一个知识社交平台，让你的阅读笔记与世界连接。',
+    '阅读、高亮、批注、讨论 — 让知识流动起来。Marginia 是一个知识社交平台，让你的阅读笔记与世界连接。',
 };
 
 const features = [
@@ -130,7 +130,7 @@ export default function LandingPage() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
           <Link href="/" className="flex items-center gap-2">
             <BookOpen className="h-6 w-6 text-primary" />
-            <span className="text-lg font-bold tracking-tight">Margin</span>
+            <span className="text-lg font-bold tracking-tight">Marginia</span>
           </Link>
           <div className="flex items-center gap-3">
             <ThemeSwitcher />
@@ -265,7 +265,7 @@ export default function LandingPage() {
             准备好了吗？
           </h2>
           <p className="mb-8 text-lg text-muted-foreground">
-            加入 Margin，与数千名读者一起探索知识的边界。
+            加入 Marginia，与数千名读者一起探索知识的边界。
           </p>
           <Link
             href="/register"
@@ -282,7 +282,7 @@ export default function LandingPage() {
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 md:flex-row">
           <div className="flex items-center gap-2">
             <BookOpen className="h-5 w-5 text-primary" />
-            <span className="font-bold">Margin</span>
+            <span className="font-bold">Marginia</span>
           </div>
           <div className="flex gap-8 text-sm text-muted-foreground">
             <Link href="/discover" className="transition-colors hover:text-foreground">
@@ -299,7 +299,7 @@ export default function LandingPage() {
             </Link>
           </div>
           <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} Margin. All rights reserved.
+            © {new Date().getFullYear()} Marginia. All rights reserved.
           </p>
         </div>
       </footer>

@@ -1,5 +1,5 @@
 -- ============================================================
--- Margin — Notification triggers
+-- Marginia — Notification triggers
 -- Auto-create notifications on social events. SECURITY DEFINER so they
 -- bypass RLS (the "System can create notifications" policy also allows this).
 -- Every function skips self-directed notifications.

@@ -1,4 +1,4 @@
-# 5. Margin 页面结构 & 权限系统设计
+# 5. Marginia 页面结构 & 权限系统设计
 
 ## 1. 页面结构（Next.js App Router）
 

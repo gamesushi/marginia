@@ -36,16 +36,49 @@ const sb = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY);
 
 const sha256 = (s) => createHash('sha256').update(s, 'utf8').digest('hex');
 
+// --- wall splitter: break an over-long paragraph into readable chunks at
+// Chinese sentence boundaries (never mid-sentence). Concatenation is lossless. ---
+function splitWall(text, { threshold = 300, target = 200, max = 320 } = {}) {
+  const chars = [...text];
+  if (chars.length <= threshold) return [text];
+  // 1. split into sentences, keeping trailing closers with the sentence
+  const sents = [];
+  let cur = '';
+  for (let i = 0; i < chars.length; i++) {
+    cur += chars[i];
+    if (/[。！？!?…]/.test(chars[i])) {
+      while (i + 1 < chars.length && /[”』」）)】\s]/.test(chars[i + 1])) { cur += chars[i + 1]; i++; }
+      sents.push(cur); cur = '';
+    }
+  }
+  if (cur) sents.push(cur);
+  // 2. greedily group sentences to ~target, flushing before exceeding max
+  const chunks = [];
+  let buf = '';
+  for (const s of sents) {
+    if (buf && [...buf].length + [...s].length > max) { chunks.push(buf); buf = s; }
+    else { buf += s; if ([...buf].length >= target) { chunks.push(buf); buf = ''; } }
+  }
+  if (buf) chunks.push(buf);
+  return chunks.length ? chunks : [text];
+}
+
 // --- markdown splitter (mirrors import-bookhub4.mjs) ---
 function splitMarkdown(text) {
   const body = text.replace(/^---\n[\s\S]*?\n---\n?/, '').trim();
-  const paras = body
+  const blocks = body
     .split(/\n{2,}/)
     .map((p) => p.trim())
-    .filter(Boolean)
-    .map((c, idx) => ({ content: c, order_index: idx }));
-  if (paras.length === 0) paras.push({ content: ' ', order_index: 0 });
-  return [{ title: '正文', order_index: 0, paragraphs: paras }];
+    .filter(Boolean);
+  const paras = [];
+  for (const b of blocks) {
+    // keep headings/short blocks intact; split only long walls
+    if (b.startsWith('#')) { paras.push(b); continue; }
+    for (const chunk of splitWall(b)) paras.push(chunk);
+  }
+  const out = paras.map((c, idx) => ({ content: c, order_index: idx }));
+  if (out.length === 0) out.push({ content: ' ', order_index: 0 });
+  return [{ title: '正文', order_index: 0, paragraphs: out }];
 }
 
 // ----- curated insights -----

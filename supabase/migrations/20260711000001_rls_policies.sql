@@ -1,5 +1,5 @@
 -- ============================================================
--- Margin — Row Level Security Policies
+-- Marginia — Row Level Security Policies
 -- ============================================================
 
 -- Enable RLS on all tables
