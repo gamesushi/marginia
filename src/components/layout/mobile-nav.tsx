@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/components/providers/auth-provider';
-import { Home, Compass, Library, Users, BookMarked, User } from 'lucide-react';
+import { Home, Compass, Library, Users, BookMarked, LineChart, User } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface NavItem {
@@ -16,6 +16,7 @@ const navItems: NavItem[] = [
   { label: '首页', href: '/home', icon: Home },
   { label: '发现', href: '/discover', icon: Compass },
   { label: '书库', href: '/library', icon: Library },
+  { label: '洞见', href: '/insights', icon: LineChart },
   { label: '活跃', href: '/active', icon: Users },
   { label: 'Wiki', href: '/wiki', icon: BookMarked },
 ];
