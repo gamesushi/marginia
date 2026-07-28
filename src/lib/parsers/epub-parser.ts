@@ -33,19 +33,26 @@ export async function parseEpub(file: File): Promise<ParsedDocument> {
     }
   }
 
-  // Process spine items (ordered reading sections)
-  const spine = book.spine as unknown as { items: Section[] };
+  // Process spine items (ordered reading sections).
+  // NOTE: `book.spine.items` is the *raw* spine array (href objects from the
+  // OPF); the real Section instances — which carry the `.load()` method — live
+  // in `book.spine.spineItems`. Iterating `items` throws "load is not a
+  // function" on every entry and silently skips the whole book.
+  const spine = book.spine as unknown as { spineItems: Section[] };
   const chapters: ParsedChapter[] = [];
   let chapterIndex = 0;
 
-  for (const section of spine.items) {
+  for (const section of spine.spineItems) {
     try {
       // Load the section's document
       const doc = await section.load(book.load.bind(book));
       if (!doc) continue;
 
-      // Extract text from the loaded document
-      const body = (doc as Document).body || (doc as Document).documentElement;
+      // epubjs 0.3.x resolves Section.load() with the <html> *Element*
+      // (xml.documentElement), not a Document — so `.body` / `.documentElement`
+      // are undefined on it. Grab the <body> off that element instead.
+      const root = doc as unknown as Element;
+      const body = (root.querySelector('body') as Element | null) ?? root;
       if (!body) continue;
 
       const textContent = extractTextFromElement(body);
@@ -135,8 +142,11 @@ function splitIntoParagraphs(body: Element): ParsedParagraph[] {
   const paragraphs: ParsedParagraph[] = [];
   let paraIndex = 0;
 
-  // Collect all block-level elements that could be paragraphs
-  const blockElements = body.querySelectorAll('p, div:not(:has(p)), h1, h2, h3, h4, h5, h6, blockquote, li');
+  // Collect all block-level elements that could be paragraphs.
+  // NOTE: avoid the `:has()` pseudo-class — it isn't supported by every
+  // browser engine and would throw on querySelectorAll for the whole chapter.
+  // The div-with-child-<p> case is already filtered out in JS just below.
+  const blockElements = body.querySelectorAll('p, div, h1, h2, h3, h4, h5, h6, blockquote, li');
 
   if (blockElements.length > 0) {
     for (const el of blockElements) {
