@@ -328,7 +328,7 @@ export function ReaderView({ document, chapters }: ReaderViewProps) {
             left and never sits underneath the panel. */}
         <div
           className={cn(
-            'flex-1 overflow-y-auto',
+            'flex-1 overflow-y-auto min-w-0 overflow-x-hidden',
             !isMobile && annotationSidebarMounted && (showAnnotationSidebar ? 'pr-80' : 'pr-9'),
             isMobile && 'pb-16'
           )}
@@ -336,7 +336,7 @@ export function ReaderView({ document, chapters }: ReaderViewProps) {
           onClick={isMobile ? handleContentTap : undefined}
         >
           <div
-            className="reader-content max-w-3xl mx-auto px-6 py-8"
+            className="reader-content max-w-3xl mx-auto px-6 py-8 min-w-0 break-words"
             style={{
               fontSize: `${settings.fontSize}px`,
               lineHeight: settings.lineHeight,
