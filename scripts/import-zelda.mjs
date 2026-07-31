@@ -28,6 +28,12 @@ const sb = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY);
 
 const sha256 = (s) => createHash('sha256').update(s, 'utf8').digest('hex');
 
+// Rewrite local relative image refs (images/01/...) to public web paths
+// (/zelda/images/01/...). The repo md keeps relative refs for local VS Code
+// viewing; only the copy stored in the DB is rewritten so marginia renders
+// images from its own static `public/` dir (no Storage bucket needed).
+const IMAGE_REWRITE = (text) => text.replace(/\]\(images\//g, '](/zelda/images/');
+
 // --- wall splitter (mirrors import-huangzheng.mjs) ---
 function splitWall(text, { threshold = 300, target = 200, max = 320 } = {}) {
   const chars = [...text];
@@ -72,7 +78,7 @@ async function importDocs() {
   console.log('\n=== IMPORT ZELDA (游戏寿司 CEDEC 译文) ===');
   let ok = 0, skip = 0, fail = 0;
   for (const file of readdirSync(SOURCE).filter((f) => f.endsWith('.md')).sort()) {
-    const text = readFileSync(join(SOURCE, file), 'utf8');
+    const text = IMAGE_REWRITE(readFileSync(join(SOURCE, file), 'utf8'));
     const title = text.match(/^#\s*(.+)$/m)?.[1]?.trim() || file;
     const fileUrl = (text.match(/原文链接：(\S+)/) || [null, `zelda://${file}`])[1];
     const size = Buffer.byteLength(text, 'utf8');
