@@ -378,7 +378,8 @@ export function ParagraphBlock({
 
   // ================= Plain text =================
   // Standalone image paragraphs (legacy path; e.g. imported book images).
-  const imageMatch = /^\s*!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)\s*$/.exec(
+  // Supports absolute http(s) URLs and root-relative paths used by local static assets.
+  const imageMatch = /^\s*!\[([^\]]*)\]\((https?:\/\/[^)\s"]+|\/[^)\s"]+)\)\s*$/.exec(
     paragraph.content
   );
   if (imageMatch) {

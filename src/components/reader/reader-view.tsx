@@ -44,7 +44,9 @@ export function ReaderView({ document, chapters }: ReaderViewProps) {
     useChapterParagraphs(chapters);
 
   // bookhub-imported docs store raw Markdown in paragraph content → render it.
-  const renderMarkdown = (document.tags || []).includes('bookhub');
+  // Also render any document whose format is 'markdown' (e.g. zelda imports) as Markdown.
+  const renderMarkdown =
+    (document.tags || []).includes('bookhub') || document.format === 'markdown';
 
   // The table of contents lives in a persistent left sidebar (shown by default).
   const [showChapterNav, setShowChapterNav] = useState(true);
