@@ -59,20 +59,40 @@ function splitWall(text, { threshold = 300, target = 200, max = 320 } = {}) {
   return chunks.length ? chunks : [text];
 }
 
+// Split a document into chapters at `##` headings so the reader's TOC sidebar
+// mirrors the original article's section structure. Everything before the
+// first `##` (title, source link, hero image, intro) becomes a 导读 chapter.
+// The `#` H1 is dropped — it is already the document title.
 function splitMarkdown(text) {
   const body = text.replace(/^---\n[\s\S]*?\n---\n?/, '').trim();
   const blocks = body
     .split(/\n{2,}/)
     .map((p) => p.trim())
     .filter(Boolean);
-  const paras = [];
+
+  const chapters = [];
+  let current = null;
+  const push = (title) => {
+    current = { title, order_index: chapters.length, paragraphs: [] };
+    chapters.push(current);
+  };
+  const add = (content) => {
+    if (!current) push('导读');
+    current.paragraphs.push({ content, order_index: current.paragraphs.length });
+  };
+
   for (const b of blocks) {
-    if (b.startsWith('#')) { paras.push(b); continue; }
-    for (const chunk of splitWall(b)) paras.push(chunk);
+    const h2 = b.match(/^##\s+(.+)$/);
+    if (h2) { push(h2[1].trim()); continue; }
+    if (/^#\s+/.test(b)) continue; // H1 == document title
+    if (b.startsWith('!') || b.startsWith('>')) { add(b); continue; }
+    for (const chunk of splitWall(b)) add(chunk);
   }
-  const out = paras.map((c, idx) => ({ content: c, order_index: idx }));
-  if (out.length === 0) out.push({ content: ' ', order_index: 0 });
-  return [{ title: '正文', order_index: 0, paragraphs: out }];
+
+  const out = chapters.filter((c) => c.paragraphs.length > 0);
+  out.forEach((c, i) => { c.order_index = i; });
+  if (out.length === 0) return [{ title: '正文', order_index: 0, paragraphs: [{ content: ' ', order_index: 0 }] }];
+  return out;
 }
 
 async function importDocs() {
@@ -86,6 +106,8 @@ async function importDocs() {
 
     const { data: ex } = await sb.from('documents').select('id').eq('file_url', fileUrl).limit(1);
     if (ex?.[0]) { console.log(`  ~ skip (exists): ${title}`); skip++; continue; }
+
+    const parsedChapters = splitMarkdown(text);
 
     const { data: docRow, error } = await sb
       .from('documents')
@@ -103,13 +125,13 @@ async function importDocs() {
         file_size: size,
         language: 'zh',
         is_parsed: true,
-        chapter_count: 1,
+        chapter_count: parsedChapters.length,
       })
       .select('id')
       .single();
     if (error) { console.error(`DOC FAIL ${title}: ${error.message}`); fail++; continue; }
 
-    for (const ch of splitMarkdown(text)) {
+    for (const ch of parsedChapters) {
       const { data: chRow, error: chErr } = await sb
         .from('chapters')
         .insert({ document_id: docRow.id, order_index: ch.order_index, title: ch.title, paragraph_count: ch.paragraphs.length })
@@ -128,7 +150,8 @@ async function importDocs() {
       if (pErr) console.error(`PARA FAIL ${title}: ${pErr.message}`);
     }
     ok++;
-    console.log(`  + ${title}  (${fileUrl.slice(0, 48)}…)`);
+    console.log(`  + ${title}  [${parsedChapters.length} chapters]  (${fileUrl.slice(0, 40)}…)`);
+    for (const ch of parsedChapters) console.log(`      · ${ch.title} (${ch.paragraphs.length}p)`);
   }
   console.log(`DOCS ok=${ok} skip=${skip} fail=${fail}`);
 }
