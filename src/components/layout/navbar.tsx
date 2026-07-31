@@ -14,7 +14,7 @@ import {
 import { SearchCommand } from '@/components/layout/search-command';
 import { NotificationBell } from '@/components/social/notification-bell';
 import { ThemeSwitcher } from '@/components/layout/theme-switcher';
-import { LogOut, User, Settings, BookOpen, ShieldCheck } from 'lucide-react';
+import { LogOut, User, Settings, BookOpen, ShieldCheck, LayoutDashboard } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 
@@ -94,6 +94,16 @@ export function Navbar() {
                   {pendingCount > 99 ? '99+' : pendingCount}
                 </span>
               )}
+            </Link>
+          )}
+          {profile?.is_moderator && (
+            <Link
+              href="/admin"
+              className="relative flex h-9 items-center gap-1.5 rounded-md px-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+              title="管理后台"
+            >
+              <LayoutDashboard className="h-4 w-4" />
+              <span className="hidden sm:inline">后台</span>
             </Link>
           )}
           <NotificationBell />

@@ -9,7 +9,7 @@ import { UploadDialog } from '@/components/documents/upload-dialog';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
-import type { Annotation, Document, VisibilityType, DocumentStatus } from '@/lib/types';
+import type { Annotation, Document, VisibilityType, DocumentStatus, Category } from '@/lib/types';
 import { VisibilityMenu } from '@/components/documents/visibility-menu';
 import { categoryLabel } from '@/lib/categories';
 
@@ -229,7 +229,10 @@ function groupByFolder(docs: Document[]): Array<{ folder: string; docs: Document
 // Public-library grouping — by the preset `category` chosen at submission.
 // Docs without a category fall into 未分类.
 const UNCATEGORIZED = '未分类';
-function groupByCategory(docs: Document[]): Array<{ category: string; label: string; docs: Document[] }> {
+function groupByCategory(
+  docs: Document[],
+  categories: Category[] = []
+): Array<{ category: string; label: string; docs: Document[] }> {
   const map = new Map<string, Document[]>();
   for (const d of docs) {
     const key = d.category && d.category.trim() ? d.category : UNCATEGORIZED;
@@ -242,7 +245,7 @@ function groupByCategory(docs: Document[]): Array<{ category: string; label: str
       if (b[0] === UNCATEGORIZED) return -1;
       return b[1].length - a[1].length;
     })
-    .map(([category, ds]) => ({ category, label: categoryLabel(category), docs: ds }));
+    .map(([category, ds]) => ({ category, label: categoryLabel(category, categories), docs: ds }));
 }
 
 // Collapsible folder header + a responsive 3-column document grid.
@@ -378,6 +381,14 @@ function PublicLibrary() {
   const [snippets, setSnippets] = useState<Map<string, Annotation>>(new Map());
   const [loading, setLoading] = useState(true);
   const [sort, setSort] = useState<PublicSort>('recent');
+  const [categories, setCategories] = useState<Category[]>([]);
+
+  useEffect(() => {
+    fetch('/api/categories')
+      .then((r) => r.json())
+      .then((j) => setCategories((j.categories as Category[]) || []))
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -473,7 +484,7 @@ function PublicLibrary() {
   const tagsOf = (d: Document) => d.tags || [];
   const insights = documents.filter((d) => tagsOf(d).includes('insight'));
   const nonInsight = documents.filter((d) => !tagsOf(d).includes('insight'));
-  const categoryGroups = groupByCategory(nonInsight);
+  const categoryGroups = groupByCategory(nonInsight, categories);
 
   return (
     <div className="space-y-8">

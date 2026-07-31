@@ -18,6 +18,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
 import { parseDocument, getUploadPipeline } from '@/lib/parsers/unified-parser';
 import { PUBLIC_CATEGORIES, DEFAULT_CATEGORY } from '@/lib/categories';
+import type { Category } from '@/lib/types';
 
 // Kindle (AZW3/MOBI) needs server-side Calibre, which isn't available on
 // Vercel. Set NEXT_PUBLIC_DISABLE_KINDLE=true there to hide those formats.
@@ -43,6 +44,16 @@ export function UploadDialog({ open, onOpenChange, onUploadComplete }: UploadDia
   const [existingFolders, setExistingFolders] = useState<string[]>([]);
   const [visibility, setVisibility] = useState('public');
   const [category, setCategory] = useState(DEFAULT_CATEGORY);
+  const [categories, setCategories] = useState<Category[]>([]);
+
+  // Load the editable category list from the database (falls back to the
+  // static PUBLIC_CATEGORIES until the request resolves).
+  useEffect(() => {
+    fetch('/api/categories')
+      .then((r) => r.json())
+      .then((j) => setCategories((j.categories as Category[]) || []))
+      .catch(() => {});
+  }, []);
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState(0);
   const [dragOver, setDragOver] = useState(false);
@@ -393,7 +404,7 @@ export function UploadDialog({ open, onOpenChange, onUploadComplete }: UploadDia
                 分类 <span className="text-destructive">*</span>
               </Label>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                {PUBLIC_CATEGORIES.map((c) => (
+                {(categories.length ? categories : PUBLIC_CATEGORIES).map((c) => (
                   <Button
                     key={c.slug}
                     type="button"

@@ -232,6 +232,38 @@ CREATE POLICY "System can create activity feeds"
 -- Policy: Public read for public documents
 
 -- ============================================================
+-- CATEGORIES（同步自 migrations/20260731000000_admin_categories.sql）
+-- ============================================================
+CREATE TABLE IF NOT EXISTS public.categories (
+  slug        TEXT PRIMARY KEY,
+  label       TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  position    INT  NOT NULL DEFAULT 0,
+  active      BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE POLICY "Categories are readable by everyone"
+  ON categories FOR SELECT USING (true);
+
+CREATE POLICY "Moderators can manage categories"
+  ON categories FOR ALL
+  USING (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = auth.uid() AND p.is_moderator))
+  WITH CHECK (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = auth.uid() AND p.is_moderator));
+
+-- ============================================================
+-- MODERATOR TAKEDOWN（同步自 migrations/20260731000000_admin_categories.sql）
+-- ============================================================
+CREATE POLICY "Moderators can delete any document"
+  ON documents FOR DELETE
+  USING (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = auth.uid() AND p.is_moderator));
+
+CREATE POLICY "Moderators can delete any annotation"
+  ON annotations FOR DELETE
+  USING (EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = auth.uid() AND p.is_moderator));
+
+-- ============================================================
 -- WIKI（同步自 migrations/20260712110000_wiki.sql）
 -- wiki_spaces: 公开可读；社区空间登录用户可改，私有空间仅 owner；owner 可删
 -- wiki_pages: 空间可访问且已发布则可读（作者可见草稿）；社区/自有空间可建可改

@@ -5,6 +5,8 @@
 // public document. Stored as a `category` slug on `documents`; the
 // public library groups by it.
 
+import type { Category } from './types';
+
 export interface PublicCategory {
   slug: string;
   label: string;
@@ -32,7 +34,11 @@ export function normalizeCategory(slug?: string | null): string {
 }
 
 /** Human-readable label for a category slug. */
-export function categoryLabel(slug?: string | null): string {
+export function categoryLabel(slug?: string | null, categories?: Category[]): string {
   if (!slug) return '未分类';
+  if (categories && categories.length) {
+    const found = categories.find((c) => c.slug === slug);
+    if (found) return found.label;
+  }
   return BY_SLUG.get(slug)?.label ?? slug;
 }

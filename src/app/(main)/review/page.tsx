@@ -10,7 +10,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { PUBLIC_CATEGORIES, categoryLabel } from '@/lib/categories';
-import type { Document, DocumentStatus } from '@/lib/types';
+import type { Document, DocumentStatus, Category } from '@/lib/types';
 
 type Queue = 'pending' | 'rejected';
 
@@ -21,6 +21,14 @@ export default function ReviewPage() {
   const [loading, setLoading] = useState(true);
   const [queue, setQueue] = useState<Queue>('pending');
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [categories, setCategories] = useState<Category[]>([]);
+
+  useEffect(() => {
+    fetch('/api/categories')
+      .then((r) => r.json())
+      .then((j) => setCategories((j.categories as Category[]) || []))
+      .catch(() => {});
+  }, []);
 
   const load = useCallback(async () => {
     if (!user) return;
@@ -163,6 +171,7 @@ export default function ReviewPage() {
             <ReviewCard
               key={doc.id}
               doc={doc}
+              categories={categories}
               busy={busyId === doc.id}
               onApprove={(cat) => review(doc.id, 'approve', cat ? { category: cat } : {})}
               onReject={(note) => review(doc.id, 'reject', { review_note: note })}
@@ -176,17 +185,19 @@ export default function ReviewPage() {
 
 function ReviewCard({
   doc,
+  categories,
   busy,
   onApprove,
   onReject,
 }: {
   doc: Document;
+  categories: Category[];
   busy: boolean;
   onApprove: (category?: string) => void;
   onReject: (note: string) => void;
 }) {
   const [note, setNote] = useState('');
-  const [cat, setCat] = useState(doc.category || PUBLIC_CATEGORIES[0].slug);
+  const [cat, setCat] = useState(doc.category || categories[0]?.slug || PUBLIC_CATEGORIES[0].slug);
   const submitter = (doc.profile as { username?: string; display_name?: string } | undefined);
   const name = submitter?.display_name || submitter?.username || '未知用户';
 
@@ -220,7 +231,7 @@ function ReviewCard({
           onChange={(e) => setCat(e.target.value)}
           className="w-full rounded-md border border-border bg-background px-2 py-1.5 text-sm"
         >
-          {PUBLIC_CATEGORIES.map((c) => (
+          {(categories.length ? categories : PUBLIC_CATEGORIES).map((c) => (
             <option key={c.slug} value={c.slug}>
               {c.label}
             </option>

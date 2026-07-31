@@ -31,6 +31,18 @@ export type ActivityType =
   | 'follow_user'
   | 'reply_annotation';
 
+// Editable category taxonomy (backed by the `categories` table; replaces the
+// hard-coded PUBLIC_CATEGORIES array so moderators can manage it from /admin).
+export interface Category {
+  slug: string;
+  label: string;
+  description: string;
+  position: number;
+  active: boolean;
+  created_at?: string;
+  updated_at?: string;
+}
+
 // ---- Core Models ----
 export interface Profile {
   id: string;
