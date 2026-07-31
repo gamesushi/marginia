@@ -23,8 +23,15 @@ export default function ForgotPasswordPage() {
 
     setLoading(true);
     const supabase = createClient();
+    // Always point the reset email back to the production site, never the
+    // current origin. Otherwise triggering "forgot password" from a local dev
+    // server (localhost:3000) bakes localhost into the email link and the
+    // recipient can never reach the live app. NEXT_PUBLIC_SITE_URL is set to
+    // the production domain in the deploy environment; falls back to the
+    // current origin for local testing.
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || window.location.origin;
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: `${window.location.origin}/reset-password`,
+      redirectTo: `${siteUrl}/reset-password`,
     });
     setLoading(false);
 

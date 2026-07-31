@@ -21,6 +21,7 @@ import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { formatDistanceToNow } from 'date-fns';
 import { zhCN } from 'date-fns/locale';
+import { filterLangMarkdown, hasLangBlocks } from '@/lib/lang-blocks';
 import {
   ArrowLeft,
   Pencil,
@@ -30,6 +31,7 @@ import {
   RotateCcw,
   X,
   Loader2,
+  Languages,
 } from 'lucide-react';
 import type {
   Annotation,
@@ -37,6 +39,7 @@ import type {
   WikiPage,
   WikiRevision,
   WikiSpace,
+  LangMode,
 } from '@/lib/types';
 
 type Mode = 'read' | 'edit' | 'history';
@@ -55,6 +58,20 @@ export default function WikiPageView() {
   const [error, setError] = useState<string | null>(null);
   const [mode, setMode] = useState<Mode>('read');
   const [showDiscussion, setShowDiscussion] = useState(false);
+
+  // Active language for `:::lang chs` / `:::lang eng` bilingual wiki pages.
+  // Persisted so the choice sticks across pages. Defaults to 双语 (both) so no
+  // content is hidden and the raw `:::lang` markers never reach the reader.
+  const [langMode, setLangMode] = useState<LangMode>('both');
+  useEffect(() => {
+    const saved = window.localStorage.getItem('marginia.wiki.lang');
+    if (saved === 'chs' || saved === 'eng' || saved === 'both') {
+      setLangMode(saved);
+    }
+  }, []);
+  useEffect(() => {
+    window.localStorage.setItem('marginia.wiki.lang', langMode);
+  }, [langMode]);
 
   const fetchPage = useCallback(async () => {
     const supabase = createClient();
@@ -188,6 +205,35 @@ export default function WikiPageView() {
               <MessageSquare className="h-4 w-4 mr-1.5" />
               讨论
             </Button>
+            {mode === 'read' && page && hasLangBlocks(page.body_markdown) && (
+              <div
+                className="flex items-center rounded-md border border-border/40 overflow-hidden text-xs ml-1"
+                title="语言切换"
+              >
+                <Languages className="h-3 w-3 ml-1.5 mr-0.5 text-muted-foreground" />
+                {(
+                  [
+                    { key: 'chs', label: '中' },
+                    { key: 'eng', label: 'EN' },
+                    { key: 'both', label: '双语' },
+                  ] as const
+                ).map((opt) => (
+                  <button
+                    key={opt.key}
+                    type="button"
+                    onClick={() => setLangMode(opt.key)}
+                    className={cn(
+                      'px-2 py-1 transition-colors',
+                      langMode === opt.key
+                        ? 'bg-primary text-primary-foreground'
+                        : 'text-muted-foreground hover:bg-muted'
+                    )}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
@@ -203,6 +249,7 @@ export default function WikiPageView() {
         ) : mode === 'history' ? (
           <RevisionHistory
             page={page}
+            langMode={langMode}
             canRollback={!!user}
             onRollback={() => {
               setMode('read');
@@ -210,7 +257,7 @@ export default function WikiPageView() {
             }}
           />
         ) : (
-          <PageContent page={page} discussionOpen={showDiscussion} />
+          <PageContent page={page} discussionOpen={showDiscussion} langMode={langMode} />
         )}
       </div>
 
@@ -225,7 +272,15 @@ export default function WikiPageView() {
 // ============================================================
 // Read mode — markdown + text selection → discussion
 // ============================================================
-function PageContent({ page, discussionOpen }: { page: WikiPage; discussionOpen: boolean }) {
+function PageContent({
+  page,
+  discussionOpen,
+  langMode,
+}: {
+  page: WikiPage;
+  discussionOpen: boolean;
+  langMode: LangMode;
+}) {
   const articleRef = useRef<HTMLDivElement>(null);
   const [selection, setSelection] = useState<{ text: string; rect: DOMRect } | null>(null);
   const [showForm, setShowForm] = useState(false);
@@ -272,7 +327,9 @@ function PageContent({ page, discussionOpen }: { page: WikiPage; discussionOpen:
   return (
     <>
       <div ref={articleRef} className="wiki-prose">
-        <ReactMarkdown remarkPlugins={[remarkGfm]}>{page.body_markdown}</ReactMarkdown>
+        <ReactMarkdown remarkPlugins={[remarkGfm]}>
+          {filterLangMarkdown(page.body_markdown, langMode)}
+        </ReactMarkdown>
       </div>
 
       {/* Floating "discuss this quote" button */}
@@ -405,10 +462,12 @@ function PageEditor({
 // ============================================================
 function RevisionHistory({
   page,
+  langMode,
   canRollback,
   onRollback,
 }: {
   page: WikiPage;
+  langMode: LangMode;
   canRollback: boolean;
   onRollback: () => void;
 }) {
@@ -512,7 +571,7 @@ function RevisionHistory({
               <div className="border-t border-border/30 bg-muted/20 p-4 max-h-96 overflow-y-auto">
                 <div className="wiki-prose text-sm">
                   <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                    {rev.body_markdown}
+                    {filterLangMarkdown(rev.body_markdown, langMode)}
                   </ReactMarkdown>
                 </div>
               </div>

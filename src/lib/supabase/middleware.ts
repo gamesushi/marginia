@@ -6,6 +6,11 @@ export async function updateSession(request: NextRequest) {
     request,
   });
 
+  // Cookies set during the PKCE code exchange (e.g. the new session cookie) must be
+  // copied onto the redirect response we return, since NextResponse.redirect creates
+  // a fresh response object that would otherwise drop them.
+  const pendingCookies: { name: string; value: string; options?: any }[] = [];
+
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
@@ -24,10 +29,36 @@ export async function updateSession(request: NextRequest) {
           cookiesToSet.forEach(({ name, value, options }) =>
             supabaseResponse.cookies.set(name, value, options)
           );
+          pendingCookies.push(...cookiesToSet);
         },
       },
     }
   );
+
+  // PKCE email-link code exchange (password reset, email confirmation, magic link).
+  // The reset email lands here as /reset-password?code=... ; the PKCE code verifier
+  // lives in a cookie written by the browser client when resetPasswordForEmail was
+  // called. Exchanging here on the server (instead of inside the client component)
+  // reliably reads that same-browser verifier cookie and sets the session cookie
+  // before the page renders — which is exactly what avoids the
+  // "PKCE code verifier not found in storage" error.
+  const { searchParams } = new URL(request.url);
+  const code = searchParams.get('code');
+  if (code) {
+    const { error } = await supabase.auth.exchangeCodeForSession(code);
+
+    const url = new URL(request.url);
+    url.searchParams.delete('code');
+    if (error) {
+      url.searchParams.set('error', 'invalid_link');
+    }
+
+    const response = NextResponse.redirect(url.toString());
+    pendingCookies.forEach(({ name, value, options }) =>
+      response.cookies.set(name, value, options)
+    );
+    return response;
+  }
 
   // Refresh session if expired
   const {

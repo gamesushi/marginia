@@ -22,39 +22,28 @@ export default function ResetPasswordPage() {
 
   useEffect(() => {
     const supabase = createClient();
-    (async () => {
-      // PKCE flow: the reset link lands here with ?code=...
-      const code = new URL(window.location.href).searchParams.get('code');
-      if (code) {
-        const { error } = await supabase.auth.exchangeCodeForSession(code);
-        if (error) {
-          setStatus('error');
-          setErrorMsg(error.message || '重置链接无效或已过期，请重新申请。');
-          return;
-        }
-        setStatus('ready');
-        return;
-      }
-      // Legacy implicit flow: tokens arrive in the URL hash fragment.
-      const hash = new URLSearchParams(window.location.hash.substring(1));
-      const access_token = hash.get('access_token');
-      const refresh_token = hash.get('refresh_token');
-      if (access_token && refresh_token) {
-        const { error } = await supabase.auth.setSession({
-          access_token,
-          refresh_token,
-        });
-        if (error) {
-          setStatus('error');
-          setErrorMsg(error.message || '重置链接无效或已过期，请重新申请。');
-          return;
-        }
-        setStatus('ready');
-        return;
-      }
+    const params = new URL(window.location.href).searchParams;
+
+    // The PKCE ?code= exchange is performed in the middleware (src/proxy.ts) on the
+    // server: it reads the code verifier cookie, sets the session cookie, then
+    // redirects here without the code. If the exchange failed (e.g. the link was
+    // opened on a different device/browser so the verifier cookie is missing, or the
+    // code already expired), the middleware redirects with ?error=invalid_link.
+    if (params.get('error') === 'invalid_link') {
       setStatus('error');
       setErrorMsg('重置链接无效或已过期，请重新申请。');
-    })();
+      return;
+    }
+
+    // By now the session cookie should be present; just verify it before showing the form.
+    supabase.auth.getSession().then(({ data }) => {
+      if (data.session) {
+        setStatus('ready');
+      } else {
+        setStatus('error');
+        setErrorMsg('重置链接无效或已过期，请重新申请。');
+      }
+    });
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
