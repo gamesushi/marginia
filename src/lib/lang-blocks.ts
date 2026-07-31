@@ -1,10 +1,12 @@
 import type { LangMode } from './types';
 
-// Language codes we treat as Chinese / English. The wiki import pipeline writes
-// `:::lang chs` / `:::lang eng` (see scripts/import-bookhub4.mjs), but we accept a
-// few common aliases so hand-edited pages don't fall through the cracks.
+// Language codes we treat as Chinese / English / Japanese. The wiki import
+// pipeline writes `:::lang chs` / `:::lang eng` / `:::lang jpn`
+// (see scripts/import-bookhub4.mjs), but we accept a few common aliases so
+// hand-edited pages don't fall through the cracks.
 const CHINESE = new Set(['chs', 'ch', 'cn', 'zh', 'zho', 'chi', 'chinese', '中文']);
 const ENGLISH = new Set(['eng', 'en', 'english']);
+const JAPANESE = new Set(['jpn', 'ja', 'jp', 'japanese', '日本語', '日文']);
 
 const OPEN_RE = /^:::lang\s+(\w+)\s*$/;
 const OPEN_INLINE_RE = /^:::lang\s+(\w+)\s+(.*)$/;
@@ -15,6 +17,7 @@ function langMatches(lang: string, mode: LangMode): boolean {
   if (mode === 'both') return true;
   if (mode === 'chs') return CHINESE.has(l);
   if (mode === 'eng') return ENGLISH.has(l);
+  if (mode === 'jpn') return JAPANESE.has(l);
   return false;
 }
 

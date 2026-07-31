@@ -32,6 +32,7 @@ interface ReaderToolbarProps {
 const LANG_OPTIONS: Array<{ key: LangMode; label: string }> = [
   { key: 'chs', label: '中' },
   { key: 'eng', label: 'EN' },
+  { key: 'jpn', label: '日' },
   { key: 'both', label: '双语' },
 ];
 

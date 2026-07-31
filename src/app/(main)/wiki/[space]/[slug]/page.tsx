@@ -59,13 +59,14 @@ export default function WikiPageView() {
   const [mode, setMode] = useState<Mode>('read');
   const [showDiscussion, setShowDiscussion] = useState(false);
 
-  // Active language for `:::lang chs` / `:::lang eng` bilingual wiki pages.
-  // Persisted so the choice sticks across pages. Defaults to 双语 (both) so no
-  // content is hidden and the raw `:::lang` markers never reach the reader.
+  // Active language for `:::lang chs` / `:::lang eng` / `:::lang jpn` bilingual
+  // wiki pages. Persisted so the choice sticks across pages. Defaults to 双语
+  // (both) so no content is hidden and the raw `:::lang` markers never reach the
+  // reader.
   const [langMode, setLangMode] = useState<LangMode>('both');
   useEffect(() => {
     const saved = window.localStorage.getItem('marginia.wiki.lang');
-    if (saved === 'chs' || saved === 'eng' || saved === 'both') {
+    if (saved === 'chs' || saved === 'eng' || saved === 'jpn' || saved === 'both') {
       setLangMode(saved);
     }
   }, []);
@@ -215,6 +216,7 @@ export default function WikiPageView() {
                   [
                     { key: 'chs', label: '中' },
                     { key: 'eng', label: 'EN' },
+                    { key: 'jpn', label: '日' },
                     { key: 'both', label: '双语' },
                   ] as const
                 ).map((opt) => (

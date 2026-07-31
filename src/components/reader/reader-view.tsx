@@ -87,7 +87,7 @@ export function ReaderView({ document, chapters }: ReaderViewProps) {
   const [langMode, setLangMode] = useState<LangMode>(() => {
     if (typeof window !== 'undefined') {
       const saved = window.localStorage.getItem('margin:langMode');
-      if (saved === 'chs' || saved === 'eng' || saved === 'both') return saved;
+      if (saved === 'chs' || saved === 'eng' || saved === 'jpn' || saved === 'both') return saved;
     }
     return 'both';
   });

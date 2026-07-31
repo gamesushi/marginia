@@ -68,13 +68,14 @@ function* walk(dir) {
 }
 
 // ---- markdown splitter ----
-// Insight docs use `:::lang chs` / `:::lang eng` fenced blocks for bilingual
-// text. The reader (chapter-section.buildRenderUnits) re-groups consecutive
-// `:::lang … :::` paragraphs back into a single language unit and toggles them
-// via langMode. To preserve those markers we must NOT split on `## ` headings
-// (they live *inside* the lang blocks — e.g. Duan Yongping essays). Instead we
-// emit one "正文" chapter and split the body by blank lines, so every
-// `:::lang`, its content and the closing `:::` survive as their own paragraph.
+// Insight docs use `:::lang chs` / `:::lang eng` / `:::lang jpn` fenced blocks
+// for trilingual text. The reader (chapter-section.buildRenderUnits) re-groups
+// consecutive `:::lang … :::` paragraphs back into a single language unit and
+// toggles them via langMode. To preserve those markers we must NOT split on
+// `## ` headings (they live *inside* the lang blocks — e.g. Duan Yongping
+// essays). Instead we emit one "正文" chapter and split the body by blank
+// lines, so every `:::lang`, its content and the closing `:::` survive as their
+// own paragraph.
 function splitMarkdown(text) {
   const { body } = parseFrontmatter(text);
   const raw = body.trim();

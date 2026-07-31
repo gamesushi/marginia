@@ -117,7 +117,7 @@ export interface Paragraph {
 }
 
 /** Language view mode for `:::lang` fenced blocks in the reader. */
-export type LangMode = 'chs' | 'eng' | 'both';
+export type LangMode = 'chs' | 'eng' | 'jpn' | 'both';
 
 // Normalized rectangle: fractions (0–1) of the rendered PDF page size
 export interface PdfRect {
