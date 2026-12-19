@@ -9,14 +9,13 @@
 // Re-runnable: skips documents/wiki_pages that already exist (matched by file uuid / slug).
 
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join, extname, basename, relative } from 'node:path';
+import { join, basename, relative } from 'node:path';
 import { createHash } from 'node:crypto';
 import { createClient } from '@supabase/supabase-js';
 
 const SOURCE = '/Users/hebeihang/Documents/bookhub-4/content';
 const INSIGHTS_DIR = join(SOURCE, 'insights');
 const WIKI_DIR = join(SOURCE, 'wiki');
-const BUCKET = 'documents';
 const SEED_USER_ID = '676cda6d-6bc1-4870-bbff-93821875c6f9';
 const MAX_BYTES = 45 * 1024 * 1024;
 

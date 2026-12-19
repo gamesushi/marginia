@@ -1,8 +1,6 @@
 // Clone margin DB: local Docker (127.0.0.1:54322) -> cloud Supabase.
 // Modes: backup | clone | verify
 // Usage: node scripts/clone-local-to-cloud.mjs <mode>
-import { createRequire } from 'node:module';
-const require = createRequire(import.meta.url);
 import pg from 'pg';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';

@@ -8,7 +8,6 @@ const pool = new Pool({ connectionString: 'postgresql://postgres:postgres@127.0.
 
 const results = [];
 const ok = (n, c) => { results.push([c ? 'PASS' : 'FAIL', n]); console.log(`${c ? '✅' : '❌'} ${n}`); };
-const wait = (p, ms) => p.waitForSelector('', { timeout: ms }).catch(() => {});
 
 async function main() {
   await pool.query(

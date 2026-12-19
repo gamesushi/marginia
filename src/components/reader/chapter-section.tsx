@@ -88,7 +88,6 @@ interface ChapterSectionProps {
 export function ChapterSection({
   chapter,
   paragraphs,
-  loading,
   langMode,
   markdown = false,
   annotationsByParagraph,

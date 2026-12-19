@@ -9,7 +9,7 @@
 // Needs scripts/.env.local with SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY.
 //   node scripts/import-zelda.mjs
 
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';

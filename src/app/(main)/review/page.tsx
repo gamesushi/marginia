@@ -7,10 +7,9 @@ import { useAuth } from '@/components/providers/auth-provider';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Skeleton } from '@/components/ui/skeleton';
-import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { PUBLIC_CATEGORIES, categoryLabel } from '@/lib/categories';
-import type { Document, DocumentStatus, Category } from '@/lib/types';
+import type { Document, Category } from '@/lib/types';
 
 type Queue = 'pending' | 'rejected';
 

@@ -120,7 +120,6 @@ for (const d of docs) {
   if (walls === 0) { console.log(`《${d.title.slice(0,18)}》 no walls, skip`); continue; }
   totalWalls += walls; totalNew += added; totalReanchor += reanchor.length;
   console.log(`《${d.title.slice(0,18)}》 walls=${walls} +${added} paras (${paras.length}→${newOrder.length}) reanchor=${reanchor.length}`);
-  newOrder.forEach((n, i) => { if (n.isNew || walls) {} });
 
   if (!APPLY) {
     // verify re-anchor correctness against planned content

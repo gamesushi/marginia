@@ -68,12 +68,6 @@ const EXT_FORMAT = {
   '.pdf': 'pdf',
 };
 
-function safeName(name) {
-  // Storage keys choke on spaces/CJK in some configs; keep a CJK-friendly but
-  // safe slug. We keep the original basename (CJK is fine in Storage paths).
-  return name;
-}
-
 async function walk(dir) {
   const out = [];
   for (const entry of readdirSync(dir)) {
