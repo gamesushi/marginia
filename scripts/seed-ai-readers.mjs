@@ -59,6 +59,27 @@ const READERS = [
   { username: 'ai_seed_weiming', name: '未名', role: '匿名长期读者', emoji: '🌫️', color: '#64748b', expertise: '只留言不署名，把这里当作私人读书笔记。' },
   { username: 'ai_seed_sophie', name: 'Sophie', role: '海外观察者', emoji: '🌏', color: '#0891b2', expertise: '用跨市场的眼光，对照中美两地的新鲜事。' },
   { username: 'ai_seed_mushi', name: '木石', role: '长期持有者', emoji: '🪨', color: '#3f6212', expertise: '一年只看几次账户，剩下的时间都用来读书。' },
+  // --- batch 3: 20 more, deliberately mixed backgrounds -------------------
+  { username: 'ai_seed_jiyan', name: '纪言', role: '图书编辑', emoji: '📖', color: '#7e22ce', expertise: '职业病是先在目录里找作者藏起来的那条主线。' },
+  { username: 'ai_seed_aqi', name: '阿栖', role: '自由职业者', emoji: '🪵', color: '#78350f', expertise: '靠接项目过活，最懂现金流比面子重要。' },
+  { username: 'ai_seed_shenye', name: '深夜', role: '夜读人', emoji: '🌙', color: '#312e81', expertise: '常被一段话绊住，第二天再回头看反而更清楚。' },
+  { username: 'ai_seed_tangli', name: '糖栗', role: '产品经理', emoji: '🧩', color: '#be123c', expertise: '习惯把复杂需求拆成能落地的一小步。' },
+  { username: 'ai_seed_hefeng', name: '和风', role: '教育研究者', emoji: '🕊️', color: '#0f766e', expertise: '关心的不是答案，而是问题是怎么被提出来的。' },
+  { username: 'ai_seed_kaiwen', name: '凯文', role: '连续创业者', emoji: '🚀', color: '#c2410c', expertise: '踩过坑才明白，活下来比跑得快更重要。' },
+  { username: 'ai_seed_yunshu', name: '云舒', role: '心理咨询师', emoji: '🫧', color: '#6d28d9', expertise: '对人性的弱点和自我的和解格外敏感。' },
+  { username: 'ai_seed_laowu', name: '老吴', role: '退休工程师', emoji: '🔧', color: '#475569', expertise: '凡事讲证据，最爱挑论证里偷换概念的那一环。' },
+  { username: 'ai_seed_tianyi', name: '天意', role: '数据分析师', emoji: '📊', color: '#1e40af', expertise: '先问样本从哪来，再看结论站不站得住。' },
+  { username: 'ai_seed_baiyu', name: '白榆', role: '法律从业者', emoji: '⚖️', color: '#334155', expertise: '把条款读成故事，又把故事还原成条款。' },
+  { username: 'ai_seed_momo', name: '默默', role: '在校学生', emoji: '🎒', color: '#a16207', expertise: '一边攒学费一边攒书单，读得慢但记得牢。' },
+  { username: 'ai_seed_qiuyu', name: '秋雨', role: '随笔作者', emoji: '🍂', color: '#9a3412', expertise: '信不过宏大叙事，只信具体的人在具体时刻的选择。' },
+  { username: 'ai_seed_haiyan', name: '海燕', role: '旅行者', emoji: '🧳', color: '#0369a1', expertise: '走的地方多了，更愿意承认自己知道得很少。' },
+  { username: 'ai_seed_linxia', name: '林夏', role: '城市规划师', emoji: '🏙️', color: '#4338ca', expertise: '习惯从系统角度看个体，也提醒自己别忘掉个体。' },
+  { username: 'ai_seed_zhouyi', name: '周易', role: '哲学爱好者', emoji: '☯️', color: '#166534', expertise: '总想追问一句：这套说法的前提到底成不成立。' },
+  { username: 'ai_seed_anran', name: '安然', role: '风险管理', emoji: '🛡️', color: '#0e7490', expertise: '先想最坏情况，再决定要不要往前走一步。' },
+  { username: 'ai_seed_yiming', name: '一鸣', role: '自媒体人', emoji: '🎙️', color: '#b91c1c', expertise: '把读到的东西讲给别人听，才知道自己懂没懂。' },
+  { username: 'ai_seed_nora', name: 'Nora', role: '海外读者', emoji: '🌍', color: '#7c3aed', expertise: '在不同语境里来回切换，常常读出额外的意思。' },
+  { username: 'ai_seed_shiyu', name: '石宇', role: '制造业从业者', emoji: '🏭', color: '#57534e', expertise: '相信细节里的诚实，讨厌漂亮却落不了地的方案。' },
+  { username: 'ai_seed_xilan', name: '溪岚', role: '独立研究者', emoji: '🔍', color: '#15803d', expertise: '不追热点，宁可把一个问题啃上一年。' },
 ];
 
 const douban = JSON.parse(readFileSync(join(HERE, 'douban-comments.json'), 'utf8'));
@@ -119,6 +140,27 @@ const TEMPLATES = [
   (r) => `随手记：把「这次不一样」当成风险信号，而不是机会信号。`,
   (r) => `${r.role}感悟：看懂一家公司，比预测一周的股价有用得多。`,
   (r) => `${r.name}：好生意的特征是简单，好投资者的事是守拙。`,
+  // --- batch 3: 20 more varied voices ------------------------------------
+  (r) => `划个重点。${r.expertise} 这段值得放回整章里再读一遍。`,
+  (r) => `读到这儿有点停顿——作者把话说得很轻，但分量其实很重。`,
+  (r) => `${r.role}视角补一句：判断一件事，先看它长期会不会自洽。`,
+  (r) => `又见这个论点。${r.name}觉得它像一根线，把前面几段都串起来了。`,
+  (r) => `先记下来。道理都懂，难的是在情绪上头时还记得它。`,
+  (r) => `这段说得克制。${r.expertise} 越克制的话，越值得多想一层。`,
+  (r) => `读到「${r.name}」这里想：多数人败不是败在不懂，而是败在不肯等。`,
+  (r) => `换${r.role}的角度看，这里其实藏着一个很朴素的取舍。`,
+  (r) => `贴个书签。${r.expertise} 这种提醒，隔段时间重读总有新东西。`,
+  (r) => `反复读了两遍。第一遍看结论，第二遍才看见结论背后的前提。`,
+  (r) => `这里写得很诚实——承认不知道，往往比装作知道更接近答案。`,
+  (r) => `${r.name}随手记：越是显而易见的好事，越要多问一句凭什么是我。`,
+  (r) => `这句可以抄下来。${r.role}见过太多把偶然当必然的例子。`,
+  (r) => `有点被点到。${r.expertise} 说到底，方法可以学，分寸只能自己磨。`,
+  (r) => `前后对照着看，这段的态度比语气要坚定得多。`,
+  (r) => `${r.role}的老习惯：看到结论就想找反例，找不到才敢信。`,
+  (r) => `留个记号。这段适合在心态浮躁的时候拿出来重读。`,
+  (r) => `${r.name}读完想说：把复杂的问题讲简单，是一种很高级的诚实。`,
+  (r) => `这一段和现实贴得很近。${r.expertise} 读懂了，能少走不少弯路。`,
+  (r) => `简单一句：知道边界在哪，比知道怎么赢更重要。`,
 ];
 
 async function fetchAll(table, select, extra = '') {
@@ -240,9 +282,9 @@ async function main() {
 
   // 3) BUILD ANNOTATIONS — concentrated on hot documents.
   const TOTAL_DOUBAN = douban.length;              // 459 short reviews
-  const TOTAL_ORIGINAL = 340;                      // original persona comments
-  const TOTAL = TOTAL_DOUBAN + TOTAL_ORIGINAL;     // 799 slots
-  const targetFor = (rank) => rank < 15 ? 18 : rank < 40 ? 10 : rank < 80 ? 5 : 2;
+  const TOTAL_ORIGINAL = 1200;                     // original persona comments
+  const TOTAL = TOTAL_DOUBAN + TOTAL_ORIGINAL;     // 1659 slots
+  const targetFor = (rank) => rank < 15 ? 30 : rank < 40 ? 18 : rank < 80 ? 8 : 3;
 
   // Allocate slots tier-by-tier: hot docs get many annotations, long tail few.
   const slots = [];
@@ -265,7 +307,7 @@ async function main() {
     }
   }
   const docsTouched = new Set(slots.map((s) => s.document_id)).size;
-  console.log(`  + ${slots.length} slots concentrated on ${docsTouched} docs (top ${Math.min(15, hotRank.length)} get ~18 each)`);
+  console.log(`  + ${slots.length} slots concentrated on ${docsTouched} docs (top ${Math.min(15, hotRank.length)} get ~30 each)`);
 
   const annotations = [];
   // 3a) Douban short reviews -> one annotation each, credited with its book.
