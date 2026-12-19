@@ -82,12 +82,14 @@ export default function UserProfilePage() {
       // Fetch collected documents from the user's default collection.
       // RLS hides private collections from non-owners, so this is empty for
       // visitors viewing someone else's profile — which is the expected behavior.
-      const { data: defCol } = await supabase
+      const { data: defCols } = await supabase
         .from('collections')
         .select('id')
         .eq('user_id', userId)
         .eq('name', '默认收藏夹')
-        .maybeSingle();
+        .order('created_at', { ascending: true })
+        .limit(1);
+      const defCol = defCols?.[0];
       if (defCol) {
         const { data: items } = await supabase
           .from('collection_items')

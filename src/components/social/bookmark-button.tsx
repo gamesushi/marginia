@@ -12,9 +12,47 @@ interface BookmarkButtonProps {
   className?: string;
 }
 
+// Module-level cache: a page can render hundreds of BookmarkButtons at once.
+// Without dedup, every button races to "find or create" the default collection
+// and each creates its own. One in-flight/finished promise per user fixes it.
+const defaultCollectionCache = new Map<string, Promise<string>>();
+
+function getDefaultCollectionId(userId: string): Promise<string> {
+  const cached = defaultCollectionCache.get(userId);
+  if (cached) return cached;
+
+  const task = (async () => {
+    const supabase = createClient();
+    // limit(1) instead of maybeSingle(): tolerate pre-existing duplicates
+    // instead of erroring when more than one row is found.
+    const { data: cols } = await supabase
+      .from('collections')
+      .select('id')
+      .eq('user_id', userId)
+      .eq('name', '默认收藏夹')
+      .order('created_at', { ascending: true })
+      .limit(1);
+
+    if (cols?.length) return cols[0].id as string;
+
+    const { data: created, error } = await supabase
+      .from('collections')
+      .insert({ user_id: userId, name: '默认收藏夹' })
+      .select('id')
+      .single();
+    if (error || !created) throw error ?? new Error('create collection failed');
+    return created.id as string;
+  })();
+
+  defaultCollectionCache.set(userId, task);
+  // On failure, drop the cache entry so a later retry can succeed.
+  task.catch(() => defaultCollectionCache.delete(userId));
+  return task;
+}
+
 /**
- * Bookmark a document into the user's default collection. Each user has one
- * implicit "默认收藏夹" (created on first use). Only shown to signed-in users.
+ * Bookmark a document into the user's default collection. Only shown to
+ * signed-in users.
  */
 export function BookmarkButton({ documentId, className }: BookmarkButtonProps) {
   const { user } = useAuth();
@@ -28,35 +66,22 @@ export function BookmarkButton({ documentId, className }: BookmarkButtonProps) {
     let cancelled = false;
 
     (async () => {
-      // Find or create the user's default collection.
-      let { data: col } = await supabase
-        .from('collections')
-        .select('id')
-        .eq('user_id', user.id)
-        .eq('name', '默认收藏夹')
-        .maybeSingle();
+      try {
+        const colId = await getDefaultCollectionId(user.id);
+        if (cancelled) return;
+        setCollectionId(colId);
 
-      if (!col) {
-        const { data: created, error } = await supabase
-          .from('collections')
-          .insert({ user_id: user.id, name: '默认收藏夹' })
+        const { data: item } = await supabase
+          .from('collection_items')
           .select('id')
-          .single();
-        if (error || !created) return;
-        col = created;
+          .eq('collection_id', colId)
+          .eq('item_type', 'document')
+          .eq('item_id', documentId)
+          .maybeSingle();
+        if (!cancelled) setCollected(!!item);
+      } catch {
+        // Non-critical: bookmark button just stays in the un-collected state.
       }
-
-      if (cancelled || !col) return;
-      setCollectionId(col.id);
-
-      const { data: item } = await supabase
-        .from('collection_items')
-        .select('id')
-        .eq('collection_id', col.id)
-        .eq('item_type', 'document')
-        .eq('item_id', documentId)
-        .maybeSingle();
-      if (!cancelled) setCollected(!!item);
     })();
 
     return () => { cancelled = true; };
@@ -115,7 +140,7 @@ export function BookmarkButton({ documentId, className }: BookmarkButtonProps) {
       aria-label={collected ? '取消收藏' : '收藏'}
       title={collected ? '取消收藏' : '收藏到默认收藏夹'}
       onClick={handleToggle}
-      disabled={pending}
+      disabled={pending || !collectionId}
       className={cn(
         'relative z-20 inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-xs transition-colors disabled:opacity-50',
         collected
