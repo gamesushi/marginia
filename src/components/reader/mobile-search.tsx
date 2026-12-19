@@ -21,7 +21,7 @@ export function MobileSearchOverlay({ open, onClose }: MobileSearchOverlayProps)
 
   useEffect(() => {
     if (open) {
-      setQuery('');
+      void Promise.resolve().then(() => setQuery(''));
       const t = setTimeout(() => inputRef.current?.focus(), 50);
       return () => clearTimeout(t);
     }

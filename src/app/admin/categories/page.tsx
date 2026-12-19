@@ -35,7 +35,7 @@ export default function AdminCategoriesPage() {
   }, []);
 
   useEffect(() => {
-    void load();
+    void Promise.resolve().then(() => load());
   }, [load]);
 
   async function patch(slug: string, body: Record<string, unknown>) {

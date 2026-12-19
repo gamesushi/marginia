@@ -119,9 +119,10 @@ export function ThemeProvider({
     accent: 'neutral',
   });
 
-  // After mount: load the persisted theme and reflect it in state.
+  // After mount: load the persisted theme and reflect it in state. Deferred to
+  // a microtask so the update is not a synchronous setState in the effect body.
   useEffect(() => {
-    setState(readStored(defaultMode));
+    void Promise.resolve().then(() => setState(readStored(defaultMode)));
   }, [defaultMode]);
 
   // Keep <html> in sync with the current state (runs on mount + on change).

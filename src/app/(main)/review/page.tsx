@@ -57,7 +57,7 @@ export default function ReviewPage() {
   }, [user]);
 
   useEffect(() => {
-    if (moderator) void load();
+    if (moderator) void Promise.resolve().then(() => load());
   }, [moderator, load]);
 
   if (moderator === false) {

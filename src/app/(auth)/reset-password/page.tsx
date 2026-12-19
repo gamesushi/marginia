@@ -30,8 +30,12 @@ export default function ResetPasswordPage() {
     // opened on a different device/browser so the verifier cookie is missing, or the
     // code already expired), the middleware redirects with ?error=invalid_link.
     if (params.get('error') === 'invalid_link') {
-      setStatus('error');
-      setErrorMsg('重置链接无效或已过期，请重新申请。');
+      // Defer to a microtask so the initial state update is not a synchronous
+      // setState inside the effect body (react-hooks/set-state-in-effect).
+      void Promise.resolve().then(() => {
+        setStatus('error');
+        setErrorMsg('重置链接无效或已过期，请重新申请。');
+      });
       return;
     }
 

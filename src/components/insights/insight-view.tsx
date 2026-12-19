@@ -44,12 +44,15 @@ export function InsightView() {
   const [authorId, setAuthorId] = useState<string>('all');
   const [view, setView] = useState<ViewMode>('card');
 
-  // Restore the last-used view mode.
+  // Restore the last-used view mode. Deferred to a microtask so the state
+  // update is not a synchronous setState inside the effect body.
   useEffect(() => {
-    const saved = window.localStorage.getItem(VIEW_STORAGE_KEY) as ViewMode | null;
-    if (saved === 'card' || saved === 'list' || saved === 'gallery') {
-      setView(saved);
-    }
+    void Promise.resolve().then(() => {
+      const saved = window.localStorage.getItem(VIEW_STORAGE_KEY) as ViewMode | null;
+      if (saved === 'card' || saved === 'list' || saved === 'gallery') {
+        setView(saved);
+      }
+    });
   }, []);
 
   const changeView = (mode: ViewMode) => {

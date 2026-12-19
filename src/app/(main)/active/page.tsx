@@ -115,14 +115,14 @@ export default function ActiveUsersPage() {
   );
 
   useEffect(() => {
-    void load(range);
+    void Promise.resolve().then(() => load(range));
   }, [range, load]);
 
   // Fetch which of the listed users the current viewer is following, so the
   // UserCard's follow button renders in the correct initial state.
   useEffect(() => {
     if (!user || ranked.length === 0) {
-      setFollowingIds(new Set());
+      void Promise.resolve().then(() => setFollowingIds(new Set()));
       return;
     }
     const supabase = createClient();

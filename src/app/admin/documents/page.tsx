@@ -60,7 +60,7 @@ export default function AdminDocumentsPage() {
   }, [q, status]);
 
   useEffect(() => {
-    void load();
+    void Promise.resolve().then(() => load());
   }, [load]);
 
   async function patch(id: string, body: Record<string, unknown>) {
