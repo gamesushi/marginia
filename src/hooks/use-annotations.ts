@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useLinkedAnnotationId } from './use-annotation-link';
 import { createClient } from '@/lib/supabase/client';
+import { notify } from '@/lib/notify';
 import type {
   Annotation,
   AnnotationType,
@@ -207,6 +208,14 @@ export function useAnnotations(documentId: string) {
           user_id: currentUserId,
           target_type: 'annotation',
           target_id: annotationId,
+        });
+
+        // Notify the annotation author (skips self-likes inside notify()).
+        void notify({
+          userId: annotation.user_id,
+          actorId: currentUserId,
+          type: 'annotation_like',
+          annotationId,
         });
 
         setAnnotations((prev) =>

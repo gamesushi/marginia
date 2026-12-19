@@ -6,6 +6,7 @@ import { type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { MessageSquare, Users, Quote, Calendar } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { BookmarkButton } from '@/components/social/bookmark-button';
 import type { Annotation, Document } from '@/lib/types';
 
 interface DocumentCardProps {
@@ -96,7 +97,10 @@ export function DocumentCard({
             <span className="tabular-nums">{timestamp}</span>
           </div>
         )}
-        <Badge variant="secondary" className="ml-auto text-[10px] px-1.5 py-0">
+        <div className="relative z-20 ml-auto" onClick={(e) => { e.preventDefault(); e.stopPropagation(); }}>
+          <BookmarkButton documentId={document.id} />
+        </div>
+        <Badge variant="secondary" className="text-[10px] px-1.5 py-0">
           {document.format.toUpperCase()}
         </Badge>
       </div>

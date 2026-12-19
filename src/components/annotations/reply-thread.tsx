@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Send, Heart } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
+import { notify } from '@/lib/notify';
 import { useAuth } from '@/components/providers/auth-provider';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Input } from '@/components/ui/input';
@@ -55,6 +56,20 @@ export function ReplyThread({ annotationId }: ReplyThreadProps) {
     if (!error) {
       setReplyText('');
       fetchReplies();
+      // Notify the annotation author about the reply (skips self-replies).
+      const { data: ann } = await supabase
+        .from('annotations')
+        .select('user_id')
+        .eq('id', annotationId)
+        .maybeSingle();
+      if (ann?.user_id) {
+        void notify({
+          userId: ann.user_id,
+          actorId: user.id,
+          type: 'annotation_reply',
+          annotationId,
+        });
+      }
     }
     setSubmitting(false);
   };
@@ -80,6 +95,15 @@ export function ReplyThread({ annotationId }: ReplyThreadProps) {
         target_type: 'reply',
         target_id: replyId,
       });
+      const replyAuthor = replies.find((r) => r.id === replyId)?.user_id;
+      if (replyAuthor) {
+        void notify({
+          userId: replyAuthor,
+          actorId: user.id,
+          type: 'reply_like',
+          annotationId,
+        });
+      }
     }
     fetchReplies();
   };

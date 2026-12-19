@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from 'react';
 import { createClient } from '@/lib/supabase/client';
+import { notify } from '@/lib/notify';
 import { cn } from '@/lib/utils';
 import { Check } from 'lucide-react';
 
@@ -51,6 +52,11 @@ export function FollowButton({
               following_id: targetUserId,
             });
           if (error) throw error;
+          void notify({
+            userId: targetUserId,
+            actorId: currentUserId,
+            type: 'follow',
+          });
         }
       } catch {
         // Revert optimistic update on error

@@ -25,6 +25,7 @@ export default function UserProfilePage() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [documents, setDocuments] = useState<Document[]>([]);
   const [annotations, setAnnotations] = useState<Annotation[]>([]);
+  const [collections, setCollections] = useState<Document[]>([]);
   const [loading, setLoading] = useState(true);
   const [isFollowing, setIsFollowing] = useState(false);
 
@@ -77,6 +78,36 @@ export default function UserProfilePage() {
         .limit(20);
 
       setAnnotations((anns || []) as Annotation[]);
+
+      // Fetch collected documents from the user's default collection.
+      // RLS hides private collections from non-owners, so this is empty for
+      // visitors viewing someone else's profile — which is the expected behavior.
+      const { data: defCol } = await supabase
+        .from('collections')
+        .select('id')
+        .eq('user_id', userId)
+        .eq('name', '默认收藏夹')
+        .maybeSingle();
+      if (defCol) {
+        const { data: items } = await supabase
+          .from('collection_items')
+          .select('item_id')
+          .eq('collection_id', defCol.id)
+          .eq('item_type', 'document')
+          .order('created_at', { ascending: false });
+        const ids = (items || []).map((i) => i.item_id);
+        if (ids.length) {
+          const { data: collectedDocs } = await supabase
+            .from('documents')
+            .select('*')
+            .in('id', ids)
+            .eq('visibility', 'public');
+          // Preserve bookmark order.
+          const byId = new Map((collectedDocs || []).map((d) => [d.id, d]));
+          setCollections(ids.map((id) => byId.get(id)).filter(Boolean) as Document[]);
+        }
+      }
+
       setLoading(false);
     }
 
@@ -204,7 +235,7 @@ export default function UserProfilePage() {
           </TabsTrigger>
           <TabsTrigger value="collections" className="gap-1.5">
             <Bookmark className="h-3.5 w-3.5" />
-            收藏
+            收藏 ({collections.length})
           </TabsTrigger>
         </TabsList>
 
@@ -242,9 +273,17 @@ export default function UserProfilePage() {
         </TabsContent>
 
         <TabsContent value="collections" className="mt-4">
-          <p className="text-center text-sm text-muted-foreground py-12">
-            收藏功能即将上线
-          </p>
+          {collections.length === 0 ? (
+            <p className="text-center text-sm text-muted-foreground py-12">
+              {isOwnProfile ? '还没有收藏的文献，在文献卡片上点「收藏」即可添加' : '还没有公开的收藏'}
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {collections.map((doc) => (
+                <DocumentCard key={doc.id} document={doc} />
+              ))}
+            </div>
+          )}
         </TabsContent>
       </Tabs>
     </div>
