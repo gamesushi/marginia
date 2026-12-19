@@ -32,7 +32,7 @@ const sb = createClient(URL, KEY, {
 const SEED_PREFIX = 'ai_seed_';
 // Identity is tracked by the seeded reader user_ids (not by a visible tag in
 // the comment text), so comments read naturally in the UI.
-const SOURCE_NOTE = '来源：豆瓣《巴菲特致股东的信》短评';
+const sourceNote = (book) => `来源：豆瓣《${book || '巴菲特致股东的信'}》短评`;
 
 // ---- AI readers — deliberately varied, not template names ---------------
 // 20 personas: mix of Chinese/international names, sexes, ages and styles.
@@ -203,60 +203,85 @@ async function main() {
   }
   console.log(`  + ${readerIds.length} readers: ${readerIds.map((r) => r.name).join('、')}`);
 
-  // 2) PARAGRAPH POOL — fetch live, keep usable text from public docs only.
+  // 2) PARAGRAPH POOL + HOT-DOC RANKING
+  // NOTE: cleanup above already rolled back our seeded counts, so the
+  // annotation_count / reader_count read here reflect genuine popularity.
   const rawParas = await fetchAll('paragraphs', 'id,document_id,content');
-  let publicIds = new Set();
+  const docMeta = new Map();
   for (let off = 0; off < 30000; off += 1000) {
-    const { data } = await sb.from('documents').select('id')
+    const { data } = await sb.from('documents')
+      .select('id,title,author,annotation_count,reader_count')
       .eq('visibility', 'public').eq('status', 'published')
       .range(off, off + 999);
-    (data || []).forEach((d) => publicIds.add(d.id));
+    (data || []).forEach((d) => docMeta.set(d.id, d));
     if (!data || data.length < 1000) break;
   }
   const pool = rawParas
-    .filter((p) => publicIds.has(p.document_id))
+    .filter((p) => docMeta.has(p.document_id))
     .filter((p) => {
       const c = (p.content || '').trim();
       return c.length >= 15 && c.length <= 1000 && !c.startsWith(':::') && !c.startsWith('[[');
     })
     .map((p) => ({ id: p.id, document_id: p.document_id, content: p.content }));
   if (!pool.length) throw new Error('empty paragraph pool');
-  const shuffled = [...pool].sort(() => rnd() - 0.5);
+
   const byDoc = new Map();
-  for (const p of shuffled) {
+  for (const p of pool) {
     if (!byDoc.has(p.document_id)) byDoc.set(p.document_id, []);
     byDoc.get(p.document_id).push(p);
   }
-  const docIds = [...byDoc.keys()].sort(() => rnd() - 0.5);
-  const NEED = 700; // 99 douban + 501 original + spread headroom
-  const spread = [];
-  while (spread.length < Math.min(pool.length, NEED)) {
-    let added = false;
-    for (const did of docIds) {
-      const arr = byDoc.get(did);
-      if (arr.length) { spread.push(arr.pop()); added = true; }
-      if (spread.length >= NEED) break;
-    }
-    if (!added) break;
-  }
-  console.log(`  + paragraph spread: ${spread.length} across ${docIds.length} docs`);
+  // Rank docs by genuine popularity: base annotations weigh 2x, readers 3x.
+  const hotRank = [...docMeta.values()]
+    .sort((a, b) =>
+      ((b.annotation_count || 0) * 2 + (b.reader_count || 0) * 3) -
+      ((a.annotation_count || 0) * 2 + (a.reader_count || 0) * 3))
+    .map((d) => d.id)
+    .filter((id) => byDoc.has(id));
 
-  // 3) BUILD ANNOTATIONS
+  // 3) BUILD ANNOTATIONS — concentrated on hot documents.
+  const TOTAL_DOUBAN = douban.length;              // 459 short reviews
+  const TOTAL_ORIGINAL = 340;                      // original persona comments
+  const TOTAL = TOTAL_DOUBAN + TOTAL_ORIGINAL;     // 799 slots
+  const targetFor = (rank) => rank < 15 ? 18 : rank < 40 ? 10 : rank < 80 ? 5 : 2;
+
+  // Allocate slots tier-by-tier: hot docs get many annotations, long tail few.
+  const slots = [];
+  let rank = 0;
+  for (const did of hotRank) {
+    const arr = byDoc.get(did);
+    const target = Math.min(targetFor(rank), arr.length * 2);
+    for (let j = 0; j < target && slots.length < TOTAL; j++) {
+      slots.push({ document_id: did, para: arr[j % arr.length], salt: j });
+    }
+    rank++;
+    if (slots.length >= TOTAL) break;
+  }
+  // If still short, cycle through hot docs again.
+  while (slots.length < TOTAL && hotRank.length) {
+    for (const did of hotRank) {
+      const arr = byDoc.get(did);
+      slots.push({ document_id: did, para: arr[slots.length % arr.length], salt: slots.length });
+      if (slots.length >= TOTAL) break;
+    }
+  }
+  const docsTouched = new Set(slots.map((s) => s.document_id)).size;
+  console.log(`  + ${slots.length} slots concentrated on ${docsTouched} docs (top ${Math.min(15, hotRank.length)} get ~18 each)`);
+
   const annotations = [];
-  // 3a) Douban short reviews -> one annotation each, credited.
-  for (let d = 0; d < douban.length; d++) {
+  // 3a) Douban short reviews -> one annotation each, credited with its book.
+  for (let d = 0; d < TOTAL_DOUBAN; d++) {
     const c = douban[d];
-    const para = spread[d % spread.length];
-    const hl = pickHighlight(para.content, d);
+    const slot = slots[d];
+    const hl = pickHighlight(slot.para.content, d);
     const reader = readerIds[d % readerIds.length];
     const content = c.content.replace(/\s+/g, ' ').trim().slice(0, 280);
-    const source = `${SOURCE_NOTE} · @${c.user || '读者'}`;
+    const source = `${sourceNote(c.book)} · @${c.user || '读者'}`;
     // Douban reviews are the "quality" comments — give them higher likes so
     // they surface in the discover page's popular-annotation rail.
     annotations.push({
       user_id: reader.id,
-      document_id: para.document_id,
-      paragraph_id: para.id,
+      document_id: slot.document_id,
+      paragraph_id: slot.para.id,
       highlighted_text: hl.highlighted_text,
       start_offset: hl.start_offset,
       end_offset: hl.end_offset,
@@ -270,16 +295,15 @@ async function main() {
   }
 
   // 3b) Original short annotations — varied tone per AI persona.
-  const TOTAL_ORIGINAL = 501;
   for (let k = 0; k < TOTAL_ORIGINAL; k++) {
-    const para = spread[(douban.length + k) % spread.length];
-    const hl = pickHighlight(para.content, k + 1);
+    const slot = slots[TOTAL_DOUBAN + k];
+    const hl = pickHighlight(slot.para.content, k + 1);
     const reader = readerIds[(k * 7 + 3) % readerIds.length];
     const tmpl = TEMPLATES[k % TEMPLATES.length];
     annotations.push({
       user_id: reader.id,
-      document_id: para.document_id,
-      paragraph_id: para.id,
+      document_id: slot.document_id,
+      paragraph_id: slot.para.id,
       highlighted_text: hl.highlighted_text,
       start_offset: hl.start_offset,
       end_offset: hl.end_offset,
