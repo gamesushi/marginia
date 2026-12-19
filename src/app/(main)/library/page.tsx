@@ -86,7 +86,9 @@ export default function LibraryPage() {
 // the "type". A loose .md directly under <Person> has no category
 // segment and falls back to 「其他」.
 // ============================================================
-const PERSON_ORDER = ['查理·芒格', '段永平', '沃伦·巴菲特'];
+// 洞察板块拆分为「财经」「商业」两个子板块，人物按下列顺序展示。
+const PERSON_ORDER = ['查理·芒格', '段永平', '沃伦·巴菲特']; // 财经
+const BUSINESS_PERSON_ORDER = ['Dan Koe', '张一鸣', '黄峥']; // 商业
 
 // Preferred display order + Chinese labels for the English folder slugs.
 const CATEGORY_LABELS: Record<string, string> = {
@@ -141,10 +143,11 @@ interface CategoryGroup {
 
 function groupInsightsByPerson(
   insights: Document[],
-  sortDocs: (list: Document[]) => Document[]
+  sortDocs: (list: Document[]) => Document[],
+  personOrder: string[] = PERSON_ORDER
 ): Array<{ person: string; docs: Document[]; categories: CategoryGroup[] }> {
-  const knownSet = new Set(PERSON_ORDER);
-  const persons = PERSON_ORDER.filter((p) => insights.some((d) => d.author === p));
+  const knownSet = new Set(personOrder);
+  const persons = personOrder.filter((p) => insights.some((d) => d.author === p));
   const extra = Array.from(
     new Set(insights.map((d) => d.author).filter((a) => !knownSet.has(a)))
   );
@@ -309,59 +312,38 @@ function StatusBadge({ status }: { status: DocumentStatus }) {
   );
 }
 
-// Insight section: person → type (bookhub category) two-level folders.
-function InsightFolders({
+// Reusable person → type (bookhub category) two-level folder tree.
+// Used by both the 财经 and 商业 subsections; `personOrder` fixes display order
+// and the person folder title is the bare name (no 「 的洞察」 suffix).
+function PersonFolders({
   insights,
+  personOrder,
   snippets,
   sortDocs,
 }: {
   insights: Document[];
+  personOrder: string[];
   snippets: Map<string, Annotation>;
   sortDocs: (list: Document[]) => Document[];
 }) {
-  const groups = groupInsightsByPerson(insights, sortDocs);
+  const groups = groupInsightsByPerson(insights, sortDocs, personOrder);
   return (
-    <section className="space-y-3">
-      <div className="flex items-center gap-2 border-b border-border/40 pb-2">
-        <TrendingUp className="h-4 w-4 text-primary" />
-        <h2 className="font-semibold text-lg">洞察</h2>
-        <span className="text-xs text-muted-foreground">{insights.length} 篇 · 按类型归档</span>
-      </div>
-      <div className="space-y-2">
-        {groups.map((g) => (
-          <Folder
-            key={g.person}
-            title={`${g.person} 的洞察`}
-            icon={User}
-            count={g.docs.length}
-            defaultOpen
-          >
-            <div className="space-y-2 pt-1">
-              {/* Named category folders (keep the sub-folder layer). */}
-              {g.categories
-                .filter((cat) => cat.slug !== MISC_CATEGORY)
-                .map((cat) => (
-                  <Folder key={cat.slug} title={cat.label} count={cat.docs.length}>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
-                      {cat.docs.map((doc) => (
-                        <DocumentCard
-                          key={doc.id}
-                          document={doc}
-                          recentAnnotation={snippets.get(doc.id)}
-                          timestamp={timestampOf(doc)?.label}
-                        />
-                      ))}
-                    </div>
-                  </Folder>
-                ))}
-              {/* Loose docs (no sub-folder) render directly under the person. */}
-              {g.categories
-                .filter((cat) => cat.slug === MISC_CATEGORY)
-                .map((cat) => (
-                  <div
-                    key={cat.slug}
-                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
-                  >
+    <div className="space-y-2">
+      {groups.map((g) => (
+        <Folder
+          key={g.person}
+          title={g.person}
+          icon={User}
+          count={g.docs.length}
+          defaultOpen
+        >
+          <div className="space-y-2 pt-1">
+            {/* Named category folders (keep the sub-folder layer). */}
+            {g.categories
+              .filter((cat) => cat.slug !== MISC_CATEGORY)
+              .map((cat) => (
+                <Folder key={cat.slug} title={cat.label} count={cat.docs.length}>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
                     {cat.docs.map((doc) => (
                       <DocumentCard
                         key={doc.id}
@@ -371,12 +353,30 @@ function InsightFolders({
                       />
                     ))}
                   </div>
-                ))}
-            </div>
-          </Folder>
-        ))}
-      </div>
-    </section>
+                </Folder>
+              ))}
+            {/* Loose docs (no sub-folder) render directly under the person. */}
+            {g.categories
+              .filter((cat) => cat.slug === MISC_CATEGORY)
+              .map((cat) => (
+                <div
+                  key={cat.slug}
+                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+                >
+                  {cat.docs.map((doc) => (
+                    <DocumentCard
+                      key={doc.id}
+                      document={doc}
+                      recentAnnotation={snippets.get(doc.id)}
+                      timestamp={timestampOf(doc)?.label}
+                    />
+                  ))}
+                </div>
+              ))}
+          </div>
+        </Folder>
+      ))}
+    </div>
   );
 }
 
@@ -494,14 +494,29 @@ function PublicLibrary() {
     });
   };
 
-  // Insight docs keep their own person→category tree; everything else
-  // is grouped by its `folder` column into collapsible sections.
+  // Public library has one top-level board 「洞察」, split into 财经 / 商业.
+  // Grouping is author-driven (not category-driven) so business-category docs
+  // (Dan Koe) and insight-tag docs (the five thinkers) can share one board.
   const tagsOf = (d: Document) => d.tags || [];
+  const isInsight = (d: Document) => tagsOf(d).includes('insight');
   const term = filter.trim().toLowerCase();
   const matches = documents.filter(d => [d.title, d.author].some(value => value?.toLowerCase().includes(term)));
-  const insights = documents.filter((d) => tagsOf(d).includes('insight'));
-  const nonInsight = documents.filter((d) => !tagsOf(d).includes('insight'));
-  const categoryGroups = groupByCategory(nonInsight, categories);
+
+  const financeSet = new Set(PERSON_ORDER);
+  const whitelist = new Set<string>([...PERSON_ORDER, ...BUSINESS_PERSON_ORDER]);
+
+  // 财经: the three value-investing thinkers (all insight-tagged).
+  const financeDocs = documents.filter((d) => isInsight(d) && financeSet.has(d.author));
+  // 商业: Dan Koe (business category, no insight tag) + 张一鸣 / 黄峥 (insight).
+  const danKoeDocs = documents.filter((d) => !isInsight(d) && d.author === 'Dan Koe');
+  const businessInsightDocs = documents.filter(
+    (d) => isInsight(d) && (d.author === '张一鸣' || d.author === '黄峥')
+  );
+  const businessDocs = [...danKoeDocs, ...businessInsightDocs];
+  // Anything outside the whitelist (e.g. a future non-Dan-Koe business doc)
+  // is handled separately by category, never merged into a person folder.
+  const otherDocs = documents.filter((d) => !whitelist.has(d.author));
+  const otherCategoryGroups = groupByCategory(otherDocs, categories);
 
   return (
     <div className="space-y-8">
@@ -553,27 +568,61 @@ function PublicLibrary() {
           </p>
         </div>
       ) : (
-        <>
-          <div className="space-y-2">
-            {categoryGroups.map((g) => (
-              <FolderGroup
-                key={g.category}
-                title={g.label}
-                docs={g.docs}
-                snippets={snippets}
-                sortDocs={sortDocs}
-              />
-            ))}
+        <section className="space-y-3">
+          {/* Single top-level board: 洞察 */}
+          <div className="flex items-center gap-2 border-b border-border/40 pb-2">
+            <TrendingUp className="h-4 w-4 text-primary" />
+            <h2 className="font-semibold text-lg">洞察</h2>
+            <span className="text-xs text-muted-foreground">{documents.length} 篇</span>
           </div>
 
-          {insights.length > 0 && (
-            <InsightFolders
-              insights={insights}
+          <div className="space-y-3">
+            {/* Sub-board: 财经 */}
+            {financeDocs.length > 0 && (
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 pl-1">
+                  <TrendingUp className="h-4 w-4 text-primary/70" />
+                  <h3 className="font-semibold">财经</h3>
+                  <span className="text-xs text-muted-foreground">{financeDocs.length} 篇</span>
+                </div>
+                <PersonFolders
+                  insights={financeDocs}
+                  personOrder={PERSON_ORDER}
+                  snippets={snippets}
+                  sortDocs={sortDocs}
+                />
+              </div>
+            )}
+
+            {/* Sub-board: 商业 */}
+            {businessDocs.length > 0 && (
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 pl-1">
+                  <Globe className="h-4 w-4 text-primary/70" />
+                  <h3 className="font-semibold">商业</h3>
+                  <span className="text-xs text-muted-foreground">{businessDocs.length} 篇</span>
+                </div>
+                <PersonFolders
+                  insights={businessDocs}
+                  personOrder={BUSINESS_PERSON_ORDER}
+                  snippets={snippets}
+                  sortDocs={sortDocs}
+                />
+              </div>
+            )}
+          </div>
+
+          {/* Outliers handled separately, never merged into a person folder. */}
+          {otherCategoryGroups.map((g) => (
+            <FolderGroup
+              key={g.category}
+              title={g.label}
+              docs={g.docs}
               snippets={snippets}
               sortDocs={sortDocs}
             />
-          )}
-        </>
+          ))}
+        </section>
       )}
     </div>
   );
