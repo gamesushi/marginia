@@ -45,6 +45,22 @@ export default function RegisterPage() {
     setLoading(true);
 
     const supabase = createClient();
+
+    // profiles.username is UNIQUE and the handle_new_user trigger inserts it
+    // from user_metadata. A duplicate makes signUp fail with an opaque "{}"
+    // message, so check it first and show a clear error instead.
+    const { data: existing } = await supabase
+      .from('profiles')
+      .select('id')
+      .eq('username', username)
+      .maybeSingle();
+
+    if (existing) {
+      toast.error('用户名已被占用，请换一个');
+      setLoading(false);
+      return;
+    }
+
     const { error } = await supabase.auth.signUp({
       email,
       password,
@@ -57,12 +73,17 @@ export default function RegisterPage() {
     });
 
     if (error) {
-      toast.error(error.message);
+      // The trigger can still fail for other reasons (e.g. a race); Supabase
+      // may return message "{}" which is meaningless to the user.
+      const message = error.message && error.message !== '{}'
+        ? error.message
+        : '注册失败，请稍后重试或更换用户名';
+      toast.error(message);
       setLoading(false);
       return;
     }
 
-    toast.success('注册成功！请查看邮箱确认链接。');
+    toast.success('注册成功！请登录。');
     router.push('/login');
   };
 
