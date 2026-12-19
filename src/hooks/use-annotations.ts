@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useLinkedAnnotationId } from './use-annotation-link';
 import { createClient } from '@/lib/supabase/client';
 import type {
   Annotation,
@@ -28,6 +29,7 @@ interface CreateAnnotationData {
 }
 
 export function useAnnotations(documentId: string) {
+  const linkedId = useLinkedAnnotationId();
   const [annotations, setAnnotations] = useState<Annotation[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
@@ -42,7 +44,7 @@ export function useAnnotations(documentId: string) {
   }, [supabase]);
 
   // Fetch annotations for the document
-  const fetchAnnotations = useCallback(async () => {
+  const fetchAnnotations = useCallback(async (signal: AbortSignal) => {
     setLoading(true);
     try {
       const { data, error } = await supabase
@@ -54,6 +56,17 @@ export function useAnnotations(documentId: string) {
       if (error) throw error;
 
       let annotationsWithLikes = (data || []) as Annotation[];
+      // A deep link may lie outside the first API page. Scope the fallback
+      // to the same parent and leave visibility checks to the database.
+      if (linkedId && !annotationsWithLikes.some(a => a.id === linkedId)) {
+        const { data: target } = await supabase
+          .from('annotations')
+          .select('*, profile:profiles(*), paragraph:paragraphs(chapter_id)')
+          .eq('document_id', documentId)
+          .eq('id', linkedId)
+          .maybeSingle();
+        if (target) annotationsWithLikes.push(target as Annotation);
+      }
 
       // Check likes for current user
       if (currentUserId && annotationsWithLikes.length > 0) {
@@ -72,18 +85,18 @@ export function useAnnotations(documentId: string) {
         }));
       }
 
-      setAnnotations(annotationsWithLikes);
+      if (!signal.aborted) setAnnotations(annotationsWithLikes);
     } catch (err) {
       console.error('Failed to fetch annotations:', err);
     } finally {
-      setLoading(false);
+      if (!signal.aborted) setLoading(false);
     }
-  }, [supabase, documentId, currentUserId]);
+  }, [supabase, documentId, currentUserId, linkedId]);
 
   useEffect(() => {
-    // IIFE so the setState inside fetchAnnotations isn't reached synchronously
-    // from the effect body (react-hooks/set-state-in-effect)
-    void (async () => { await fetchAnnotations(); })();
+    const controller = new AbortController();
+    void (async () => { await fetchAnnotations(controller.signal); })();
+    return () => controller.abort();
   }, [fetchAnnotations]);
 
   // Group text annotations by paragraph_id (pdf annotations have none)
@@ -129,16 +142,13 @@ export function useAnnotations(documentId: string) {
         return null;
       }
 
-      // Create activity feed entry (annotation counts are handled by DB triggers)
-      await supabase.from('activity_feeds').insert({
-        user_id: currentUserId,
-        type: 'create_annotation',
-        data: {
-          annotation_id: newAnnotation.id,
-          document_id: data.document_id,
-          highlighted_text: data.highlighted_text.slice(0, 100),
-        },
-      });
+      if (newAnnotation.visibility === 'public') {
+        await supabase.from('activity_feeds').insert({
+          user_id: currentUserId,
+          type: 'create_annotation',
+          data: { annotation_id: newAnnotation.id },
+        });
+      }
 
       setAnnotations((prev) => [...prev, newAnnotation as Annotation]);
       return newAnnotation as Annotation;
@@ -212,6 +222,7 @@ export function useAnnotations(documentId: string) {
   );
 
   return {
+    linkedId,
     annotations,
     annotationsByParagraph,
     annotationsByPage,

@@ -8,6 +8,10 @@ import remarkGfm from 'remark-gfm';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/components/providers/auth-provider';
 import { saveWikiPage } from '@/lib/wiki';
+import { useAnnotationView, useOpenAnnotation } from '@/hooks/use-annotation-link';
+import { useIsMobile } from '@/hooks/use-is-mobile';
+import { rehypeWikiAnnotations, selectedWikiOffset } from '@/lib/wiki-anchors';
+import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
 import { useWikiAnnotations } from '@/hooks/use-wiki-annotations';
 import { PageTree } from '@/components/wiki/page-tree';
 import { AnnotationCard } from '@/components/annotations/annotation-card';
@@ -16,7 +20,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Skeleton } from '@/components/ui/skeleton';
-import { ScrollArea } from '@/components/ui/scroll-area';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 import { formatDistanceToNow } from 'date-fns';
@@ -58,18 +61,29 @@ export default function WikiPageView() {
   const [error, setError] = useState<string | null>(null);
   const [mode, setMode] = useState<Mode>('read');
   const [showDiscussion, setShowDiscussion] = useState(false);
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const discussion = useWikiAnnotations(page?.id);
+  const { linkedId, annotations } = discussion;
+  const recordView = useAnnotationView(linkedId);
+  const isMobile = useIsMobile();
+
+  const openDiscussion = (ann: Annotation) => {
+    setActiveId(ann.id);
+    setShowDiscussion(true);
+  };
+  useOpenAnnotation(linkedId, annotations, loading || discussion.loading, openDiscussion);
+  const closeDiscussion = () => setShowDiscussion(false);
 
   // Active language for `:::lang chs` / `:::lang eng` / `:::lang jpn` bilingual
   // wiki pages. Persisted so the choice sticks across pages. Defaults to 双语
   // (both) so no content is hidden and the raw `:::lang` markers never reach the
   // reader.
-  const [langMode, setLangMode] = useState<LangMode>('both');
-  useEffect(() => {
+  const [langMode, setLangMode] = useState<LangMode>(() => {
+    if (typeof window === 'undefined') return 'both';
     const saved = window.localStorage.getItem('marginia.wiki.lang');
-    if (saved === 'chs' || saved === 'eng' || saved === 'jpn' || saved === 'both') {
-      setLangMode(saved);
-    }
-  }, []);
+    return saved === 'chs' || saved === 'eng' || saved === 'jpn' ? saved : 'both';
+  });
+  const showAllLanguages = useCallback(() => setLangMode('both'), []);
   useEffect(() => {
     window.localStorage.setItem('marginia.wiki.lang', langMode);
   }, [langMode]);
@@ -151,10 +165,10 @@ export default function WikiPageView() {
   }
 
   return (
-    <div className="flex gap-6">
+    <div className="flex gap-6 min-w-0">
       {/* Left: page tree */}
-      <aside className="hidden lg:block w-56 shrink-0">
-        <div className="sticky top-4">
+      <aside className={cn("hidden w-56 shrink-0", showDiscussion ? "xl:block" : "lg:block")}>
+        <div className="sticky top-24">
           <Link
             href={`/wiki/${space.slug}`}
             className="flex items-center gap-2 text-sm font-medium mb-3 hover:text-primary transition-colors"
@@ -171,7 +185,7 @@ export default function WikiPageView() {
         {/* Page toolbar */}
         <div className="flex items-center justify-between gap-2 mb-4 flex-wrap">
           <div className="min-w-0">
-            <h1 className="text-2xl font-bold truncate">{page.title}</h1>
+            <h1 className="text-2xl md:text-3xl font-bold break-words">{page.title}</h1>
             <p className="text-xs text-muted-foreground mt-1">
               {page.author?.display_name || page.author?.username || '匿名'} 创建 ·
               更新于{' '}
@@ -181,7 +195,7 @@ export default function WikiPageView() {
               })}
             </p>
           </div>
-          <div className="flex items-center gap-1 shrink-0">
+          <div className="flex flex-wrap items-center gap-1">
             {user && mode !== 'edit' && (
               <Button variant="ghost" size="sm" onClick={() => setMode('edit')}>
                 <Pencil className="h-4 w-4 mr-1.5" />
@@ -200,6 +214,7 @@ export default function WikiPageView() {
             <Button
               variant="ghost"
               size="sm"
+              aria-expanded={showDiscussion}
               className={cn(showDiscussion && 'bg-primary/20 text-primary')}
               onClick={() => setShowDiscussion((v) => !v)}
             >
@@ -259,14 +274,43 @@ export default function WikiPageView() {
             }}
           />
         ) : (
-          <PageContent page={page} discussionOpen={showDiscussion} langMode={langMode} />
+          <PageContent
+            page={page}
+            privateOnly={space.visibility !== 'public' || !page.is_published}
+            discussionOpen={showDiscussion}
+            langMode={langMode}
+            discussion={discussion}
+            activeId={activeId}
+            onActivate={openDiscussion}
+            onLocated={recordView}
+            onShowAll={showAllLanguages}
+          />
         )}
       </div>
 
       {/* Right: discussion */}
-      {showDiscussion && (
-        <DiscussionSidebar page={page} onClose={() => setShowDiscussion(false)} />
-      )}
+      {showDiscussion && (isMobile ? (
+        <Sheet open onOpenChange={open => setShowDiscussion(open)}>
+          <SheetContent
+            side="bottom"
+            overlayClassName="supports-backdrop-filter:backdrop-blur-none"
+            className="max-h-[58dvh] gap-0 rounded-t-2xl pb-[env(safe-area-inset-bottom)]"
+          >
+            <SheetTitle className="px-4 py-3 border-b">讨论（{annotations.length}）</SheetTitle>
+            <DiscussionList discussion={discussion} activeId={activeId} onActivate={openDiscussion} />
+          </SheetContent>
+        </Sheet>
+      ) : (
+        <aside className="sticky top-24 self-start flex max-h-[calc(100dvh-7rem)] w-80 shrink-0 flex-col rounded-xl border bg-card">
+          <div className="flex items-center justify-between border-b p-3">
+            <span className="text-sm font-medium">讨论（{annotations.length}）</span>
+            <Button variant="ghost" size="icon" aria-label="关闭讨论" className="h-7 w-7" onClick={closeDiscussion}>
+              <X className="h-4 w-4" />
+            </Button>
+          </div>
+          <DiscussionList discussion={discussion} activeId={activeId} onActivate={openDiscussion} />
+        </aside>
+      ))}
     </div>
   );
 }
@@ -276,42 +320,79 @@ export default function WikiPageView() {
 // ============================================================
 function PageContent({
   page,
+  privateOnly,
   discussionOpen,
   langMode,
+  discussion,
+  activeId,
+  onActivate,
+  onLocated,
+  onShowAll,
 }: {
   page: WikiPage;
+  discussion: ReturnType<typeof useWikiAnnotations>;
+  activeId: string | null;
+  onActivate: (annotation: Annotation) => void;
+  onLocated: (id: string) => void;
+  onShowAll: () => void;
+  privateOnly: boolean;
   discussionOpen: boolean;
   langMode: LangMode;
 }) {
   const articleRef = useRef<HTMLDivElement>(null);
-  const [selection, setSelection] = useState<{ text: string; rect: DOMRect } | null>(null);
+  const [selection, setSelection] = useState<{ text: string; rect: DOMRect; start: number | null } | null>(null);
   const [showForm, setShowForm] = useState(false);
   const [color, setColor] = useState('#FBBF24');
-  const { createAnnotation } = useWikiAnnotations(page.id);
+  const { createAnnotation, annotations, currentUserId } = discussion;
+  const [submitting, setSubmitting] = useState(false);
+  const locatedId = annotations.find(a => a.id === activeId)?.id;
 
   useEffect(() => {
-    const handleMouseUp = () => {
-      requestAnimationFrame(() => {
+    if (!locatedId || !discussionOpen) return;
+    const frame = requestAnimationFrame(() => {
+      const mark = articleRef.current?.querySelector('[data-active-quote]');
+      if (mark) {
+        mark.scrollIntoView({ block: 'start' });
+        onLocated(locatedId);
+      } else if (langMode !== 'both' && hasLangBlocks(page.body_markdown)) {
+        toast.info('当前语言下未找到原句', {
+          action: { label: '显示双语', onClick: onShowAll },
+        });
+      } else {
+        toast.info('原句已变化或有多处匹配，请核对摘录');
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [locatedId, discussionOpen, langMode, page.body_markdown, onLocated, onShowAll]);
+
+  useEffect(() => {
+    if (showForm) return;
+    let timer: ReturnType<typeof setTimeout>;
+    const readSelection = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
         const sel = window.getSelection();
-        if (!sel || sel.isCollapsed || !sel.rangeCount) return;
-        const text = sel.toString().trim();
-        if (!text) return;
+        const root = articleRef.current;
+        if (!sel || !root || sel.isCollapsed || !sel.rangeCount) return setSelection(null);
         const range = sel.getRangeAt(0);
-        if (!articleRef.current?.contains(range.commonAncestorContainer)) return;
-        setSelection({ text, rect: range.getBoundingClientRect() });
-      });
+        const text = range.toString().trim();
+        if (!text || !root.contains(range.commonAncestorContainer)) return setSelection(null);
+        const start = selectedWikiOffset(root, range, page.body_markdown, text);
+        setSelection({ text, start, rect: range.getBoundingClientRect() });
+      }, 120);
     };
-    document.addEventListener('mouseup', handleMouseUp);
-    return () => document.removeEventListener('mouseup', handleMouseUp);
-  }, []);
+    document.addEventListener('selectionchange', readSelection);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener('selectionchange', readSelection);
+    };
+  }, [showForm, page.body_markdown]);
 
   const handleSubmit = async (comment: string, visibility: AnnotationVisibility) => {
-    if (!selection) return;
-    // Anchor the quote in the markdown source when it appears verbatim;
-    // otherwise fall back to a page-level anchor
-    const idx = page.body_markdown.indexOf(selection.text);
-    const start = idx >= 0 ? idx : 0;
-    const end = idx >= 0 ? idx + selection.text.length : Math.max(1, selection.text.length);
+    if (!selection || selection.start === null || submitting) return;
+    setSubmitting(true);
+    const start = selection.start;
+    const end = start + selection.text.length;
     const created = await createAnnotation({
       start_offset: start,
       end_offset: end,
@@ -319,8 +400,13 @@ function PageContent({
       comment,
       visibility,
       color,
-    });
-    if (created) toast.success('已发表讨论');
+    }).catch(() => null).finally(() => setSubmitting(false));
+    if (!created) {
+      toast.error('讨论未保存，请重试');
+      return;
+    }
+    toast.success(created.visibility === 'private' ? '已保存私密批注' : '已发表讨论');
+    onActivate(created);
     setShowForm(false);
     setSelection(null);
     window.getSelection()?.removeAllRanges();
@@ -328,8 +414,35 @@ function PageContent({
 
   return (
     <>
-      <div ref={articleRef} className="wiki-prose">
-        <ReactMarkdown remarkPlugins={[remarkGfm]}>
+      <div
+        ref={articleRef}
+        className={cn('wiki-prose', discussionOpen && locatedId && 'pb-[50dvh] md:pb-[32dvh]')}
+      >
+        <ReactMarkdown
+          remarkPlugins={[remarkGfm]}
+          rehypePlugins={[[rehypeWikiAnnotations, { source: page.body_markdown, annotations }]]}
+          components={{
+            mark: ({ node, children }) => {
+              const ids = String(node?.properties.dataAnnIds ?? '').split(',');
+              const selected = !!activeId && ids.includes(activeId);
+              const target = annotations.find(a => a.id === (selected ? activeId : ids[0]));
+              return (
+                <mark
+                  className={cn(
+                    'scroll-mt-[26dvh] md:scroll-mt-[40dvh] cursor-pointer rounded-sm border-b-2 border-primary/50 bg-primary/15 text-inherit',
+                    selected && 'bg-primary/30 ring-2 ring-primary'
+                  )}
+                  data-active-quote={selected || undefined}
+                  onClick={() => {
+                    if (target && window.getSelection()?.isCollapsed) onActivate(target);
+                  }}
+                >
+                  {children}
+                </mark>
+              );
+            },
+          }}
+        >
           {filterLangMarkdown(page.body_markdown, langMode)}
         </ReactMarkdown>
       </div>
@@ -339,8 +452,8 @@ function PageContent({
         <div
           className="animate-fade-in-up fixed z-50"
           style={{
-            top: `${selection.rect.top - 44}px`,
-            left: `${selection.rect.left + selection.rect.width / 2}px`,
+            top: Math.max(8, selection.rect.top - 44),
+            left: Math.max(64, Math.min(window.innerWidth - 64, selection.rect.left + selection.rect.width / 2)),
             transform: 'translateX(-50%)',
           }}
         >
@@ -349,7 +462,14 @@ function PageContent({
               'flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs text-popover-foreground',
               'bg-popover border border-border shadow-2xl hover:bg-muted transition-colors'
             )}
-            onClick={() => setShowForm(true)}
+            onMouseDown={event => event.preventDefault()}
+            onClick={() => {
+              if (!currentUserId) return toast.info('请先登录后再讨论');
+              if (selection.start === null) {
+                return toast.info('无法确定引句位置，请多选一些上下文');
+              }
+              setShowForm(true);
+            }}
           >
             <MessageCircle className="h-3.5 w-3.5 text-primary" />
             讨论这段
@@ -359,6 +479,8 @@ function PageContent({
 
       {showForm && selection && (
         <AnnotationForm
+          privateOnly={privateOnly}
+          submitting={submitting}
           highlightedText={selection.text}
           onSubmit={handleSubmit}
           onCancel={() => {
@@ -588,40 +710,43 @@ function RevisionHistory({
 // ============================================================
 // Discussion sidebar — annotation threads on this page
 // ============================================================
-function DiscussionSidebar({ page, onClose }: { page: WikiPage; onClose: () => void }) {
-  const { annotations, loading, toggleLike, deleteAnnotation } = useWikiAnnotations(page.id);
+function DiscussionList({
+  discussion,
+  activeId,
+  onActivate,
+}: {
+  discussion: ReturnType<typeof useWikiAnnotations>;
+  activeId: string | null;
+  onActivate: (annotation: Annotation) => void;
+}) {
+  const { annotations, loading, toggleLike, deleteAnnotation } = discussion;
+  const listRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const list = listRef.current;
+    const card = list?.querySelector<HTMLElement>('[data-active-card]');
+    if (list && card) list.scrollTop = card.offsetTop - 12;
+  }, [activeId, loading]);
 
   return (
-    <aside className="hidden md:flex w-80 shrink-0 flex-col rounded-xl border border-border/50 bg-card self-start sticky top-4 max-h-[calc(100vh-6rem)]">
-      <div className="flex items-center justify-between p-3 border-b border-border/50">
-        <span className="text-sm font-medium">讨论（{annotations.length}）</span>
-        <Button variant="ghost" size="icon" className="h-7 w-7" onClick={onClose}>
-          <X className="h-4 w-4" />
-        </Button>
-      </div>
-      <ScrollArea className="flex-1">
-        <div className="p-3 space-y-3">
-          {loading ? (
-            Array.from({ length: 3 }).map((_, i) => (
-              <Skeleton key={i} className="h-24 rounded-lg" />
-            ))
-          ) : annotations.length === 0 ? (
-            <p className="text-center text-sm text-muted-foreground py-8">
-              暂无讨论 · 划选正文文字发起第一条
-            </p>
-          ) : (
-            annotations.map((ann: Annotation) => (
-              <AnnotationCard
-                key={ann.id}
-                annotation={ann}
-                onToggleLike={() => toggleLike(ann.id)}
-                onDelete={() => deleteAnnotation(ann.id)}
-                compact
-              />
-            ))
-          )}
+    <div ref={listRef} className="relative min-h-0 overflow-y-auto overscroll-contain p-3 space-y-3">
+      {loading ? (
+        <Skeleton className="h-24 rounded-lg" />
+      ) : annotations.length === 0 ? (
+        <p className="text-sm text-muted-foreground text-center py-8">
+          暂无讨论 · 划选正文文字发起第一条
+        </p>
+      ) : annotations.map(ann => (
+        <div key={ann.id} data-active-card={ann.id === activeId || undefined}>
+          <AnnotationCard
+            annotation={ann}
+            isActive={ann.id === activeId}
+            onClick={ann.id === activeId ? undefined : () => onActivate(ann)}
+            onToggleLike={() => toggleLike(ann.id)}
+            onDelete={() => deleteAnnotation(ann.id)}
+            compact
+          />
         </div>
-      </ScrollArea>
-    </aside>
+      ))}
+    </div>
   );
 }

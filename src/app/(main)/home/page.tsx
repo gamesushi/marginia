@@ -2,11 +2,13 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { resolveReadingEvents } from '@/lib/reading-events';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/components/providers/auth-provider';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ActivityFeedItem } from '@/components/social/activity-feed-item';
 import { DocumentCard } from '@/components/documents/document-card';
+import { annotationHref } from '@/lib/annotation-links';
 import { AnnotationCard } from '@/components/annotations/annotation-card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Sparkles, TrendingUp, Clock } from 'lucide-react';
@@ -41,7 +43,7 @@ export default function HomePage() {
             .order('created_at', { ascending: false })
             .limit(20);
 
-          setFeeds((feedData || []) as ActivityFeed[]);
+          setFeeds(await resolveReadingEvents((feedData || []) as ActivityFeed[]));
         }
       }
 
@@ -86,13 +88,8 @@ export default function HomePage() {
 
   // Click a card in the "热门批注" board to jump to where the annotation lives.
   const handleAnnotationClick = (ann: Annotation) => {
-    if (ann.wiki_page?.wiki_spaces?.slug && ann.wiki_page?.slug) {
-      router.push(
-        `/wiki/${ann.wiki_page.wiki_spaces.slug}/${ann.wiki_page.slug}?annotation=${ann.id}`
-      );
-    } else if (ann.document_id) {
-      router.push(`/document/${ann.document_id}?annotation=${ann.id}`);
-    }
+    const href = annotationHref(ann);
+    if (href) router.push(href);
   };
 
   if (loading) {

@@ -3,6 +3,7 @@
 import { useState, useRef, useCallback, useEffect } from 'react';
 import { Upload, FileText, X, Loader2, FolderTree } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { downloadDocument } from '@/lib/document-file';
 import { createClient } from '@/lib/supabase/client';
 import {
   Dialog,
@@ -42,7 +43,7 @@ export function UploadDialog({ open, onOpenChange, onUploadComplete }: UploadDia
   const [description, setDescription] = useState('');
   const [folder, setFolder] = useState('');
   const [existingFolders, setExistingFolders] = useState<string[]>([]);
-  const [visibility, setVisibility] = useState('public');
+  const [visibility, setVisibility] = useState('private');
   const [category, setCategory] = useState(DEFAULT_CATEGORY);
   const [categories, setCategories] = useState<Category[]>([]);
 
@@ -171,7 +172,6 @@ export function UploadDialog({ open, onOpenChange, onUploadComplete }: UploadDia
           throw new Error('文件上传失败：' + uploadError.message);
         }
 
-        const { data: urlData } = supabase.storage.from('documents').getPublicUrl(fileName);
         setProgress(60);
 
         const metaRes = await fetch('/api/documents/upload', {
@@ -179,7 +179,6 @@ export function UploadDialog({ open, onOpenChange, onUploadComplete }: UploadDia
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             fileName,
-            fileUrl: urlData.publicUrl,
             title: title || parsed?.title || file.name.replace(/\.[^.]+$/, ''),
             description,
             visibility,
@@ -201,9 +200,7 @@ export function UploadDialog({ open, onOpenChange, onUploadComplete }: UploadDia
       if (pipeline === 'kindle') {
         // The server converted the file to EPUB — download the converted
         // copy and run it through the normal epub parsing pipeline
-        const epubRes = await fetch(uploaded.file_url);
-        if (!epubRes.ok) throw new Error('无法读取转换后的 EPUB 文件');
-        const epubBlob = await epubRes.blob();
+        const epubBlob = await downloadDocument(uploaded.file_url);
         const epubFile = new File([epubBlob], 'converted.epub', {
           type: 'application/epub+zip',
         });
@@ -237,7 +234,7 @@ export function UploadDialog({ open, onOpenChange, onUploadComplete }: UploadDia
       setTitle('');
       setDescription('');
       setFolder('');
-      setVisibility('public');
+      setVisibility('private');
       setCategory(DEFAULT_CATEGORY);
       setProgress(0);
       onOpenChange(false);

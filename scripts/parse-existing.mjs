@@ -152,10 +152,8 @@ async function main() {
       continue;
     }
 
-    // derive storage path from public URL
-    const url = new URL(doc.file_url);
-    const path = decodeURIComponent(url.pathname.split('/documents/')[1]);
-    if (!path) {
+    const path = doc.file_url.replace(/^https?:\/\/[^/]+\/storage\/v1\/object\/public\/documents\//, '');
+    if (!/^[a-f0-9-]{36}\/[A-Za-z0-9_.-]+$/.test(path)) {
       console.warn(`SKIP no path: ${doc.title}`);
       continue;
     }

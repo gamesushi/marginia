@@ -41,31 +41,20 @@ export function AnnotationSidebar({
     });
   }, []);
 
-  // Keep refs to each rendered card so we can scroll the active one into view.
-  const cardRefs = useRef<Map<string, HTMLDivElement>>(new Map());
-
-  // When the active annotation changes, auto-expand its paragraph group and
-  // smoothly scroll its card into the visible area of the sidebar.
+  // The active group is already expanded by isActiveHere during render.
+  const activeCard = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (!activeAnnotationId) return;
-    annotationsByParagraph.forEach((anns, pId) => {
-      if (anns.some((a) => a.id === activeAnnotationId)) {
-        setExpandedGroups((prev) =>
-          prev.has(pId) ? prev : new Set(prev).add(pId)
-        );
-      }
+    if (collapsed || !activeAnnotationId) return;
+    const frame = requestAnimationFrame(() => {
+      activeCard.current?.scrollIntoView({ block: 'nearest' });
     });
-    const el = cardRefs.current.get(activeAnnotationId);
-    if (!el) return;
-    requestAnimationFrame(() => {
-      el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    });
-  }, [activeAnnotationId, annotationsByParagraph]);
+    return () => cancelAnimationFrame(frame);
+  }, [activeAnnotationId, collapsed]);
 
   // Collapsed rail — always visible and one click away from expanding again.
   if (collapsed) {
     return (
-      <div className="w-9 border-l border-border/50 bg-background/95 backdrop-blur-sm shrink-0 flex flex-col items-center py-3">
+      <div className="w-9 border-l border-border/50 bg-card/95 backdrop-blur-sm shrink-0 flex flex-col items-center py-3">
         <Button variant="ghost" size="icon" className="h-8 w-8 text-primary" onClick={onToggle} title="展开批注">
           <ChevronLeft className="h-4 w-4" />
         </Button>
@@ -84,6 +73,7 @@ export function AnnotationSidebar({
   });
 
   const filtered = allAnnotations.filter((ann) => {
+    if (ann.id === activeAnnotationId) return true;
     if (filter === 'comments') return ann.type === 'comment' && ann.comment;
     if (filter === 'highlights') return ann.type === 'highlight';
     return true;
@@ -99,8 +89,8 @@ export function AnnotationSidebar({
 
   return (
     <div className={cn(
-      'w-80 border-l border-border/50 shrink-0',
-      'bg-background/95 backdrop-blur-sm',
+      'h-full w-80 border-l border-border/50 shrink-0',
+      'bg-card/95 backdrop-blur-sm',
       'flex flex-col'
     )}>
       {/* Header */}
@@ -126,10 +116,10 @@ export function AnnotationSidebar({
             variant="ghost"
             size="sm"
             className={cn(
-              'text-xs h-7',
+              'text-sm h-9 flex-1',
               filter === tab.key && 'bg-primary/20 text-primary'
             )}
-            onClick={() => setFilter(tab.key)}
+            aria-pressed={filter === tab.key} onClick={() => setFilter(tab.key)}
           >
             {tab.label}
           </Button>
@@ -137,11 +127,11 @@ export function AnnotationSidebar({
       </div>
 
       {/* Annotation list — grouped by paragraph, collapsed by default */}
-      <ScrollArea className="flex-1">
+      <ScrollArea className="min-h-0 flex-1">
         <div className="p-3 space-y-2">
           {grouped.length === 0 ? (
             <div className="text-center text-sm text-muted-foreground py-8">
-              暂无批注
+              {allAnnotations.length ? '没有符合筛选条件的批注' : '选中正文，即可高亮或写批注'}
             </div>
           ) : (
             grouped.map(({ paragraphId, anns }) => {
@@ -182,10 +172,7 @@ export function AnnotationSidebar({
                           onDelete={() => onDeleteAnnotation(ann.id)}
                           compact
                           collapsed={ann.id !== activeAnnotationId}
-                          innerRef={(el) => {
-                            if (el) cardRefs.current.set(ann.id, el);
-                            else cardRefs.current.delete(ann.id);
-                          }}
+                          innerRef={ann.id === activeAnnotationId ? activeCard : undefined}
                         />
                       ))}
                     </div>

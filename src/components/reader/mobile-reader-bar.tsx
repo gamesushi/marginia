@@ -45,7 +45,7 @@ export function MobileReaderBar({
   const { mode, accent, setMode, setAccent } = useTheme();
 
   return (
-    <div className="md:hidden fixed bottom-0 left-0 right-0 z-[70] h-14 bg-background/95 backdrop-blur border-t border-border/50 flex items-center justify-around px-1 pb-2">
+    <div className="md:hidden fixed bottom-0 left-0 right-0 z-[70] h-[calc(3.5rem+env(safe-area-inset-bottom))] bg-background/95 backdrop-blur border-t border-border/50 flex items-center justify-around px-1 pb-[env(safe-area-inset-bottom)]">
       <BarButton label="目录" onClick={onCatalog}>
         <List className="h-5 w-5" />
       </BarButton>

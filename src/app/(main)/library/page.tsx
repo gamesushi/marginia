@@ -1,6 +1,8 @@
 'use client';
 
 import { useState, useEffect, useCallback, Fragment, type ReactNode, type ComponentType } from 'react';
+import Link from 'next/link';
+import { Input } from '@/components/ui/input';
 import { Plus, BookOpen, Filter, Globe, Lock, TrendingUp, Users, Clock, User, ChevronRight, Calendar } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/components/providers/auth-provider';
@@ -24,6 +26,7 @@ const PUBLIC_SORTS: Array<{ key: PublicSort; label: string; icon: typeof Trendin
 ];
 
 export default function LibraryPage() {
+  const { user } = useAuth();
   const [tab, setTab] = useState<LibraryTab>('public');
 
   // Support /library?tab=mine deep links without useSearchParams (avoids a
@@ -49,7 +52,7 @@ export default function LibraryPage() {
         ).map((t) => (
           <button
             key={t.key}
-            onClick={() => setTab(t.key)}
+            aria-pressed={tab === t.key} onClick={() => setTab(t.key)}
             className={cn(
               'flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all',
               tab === t.key
@@ -63,7 +66,11 @@ export default function LibraryPage() {
         ))}
       </div>
 
-      {tab === 'public' ? <PublicLibrary /> : <MyLibrary />}
+      {tab === 'public' ? <PublicLibrary /> : user ? <MyLibrary /> :
+        <div className="rounded-xl border bg-card p-8 text-center">
+          <p className="mb-4">登录后即可上传文献，管理个人书库。</p>
+          <Link href="/login?redirect=/library%3Ftab%3Dmine" className="inline-block rounded-full bg-primary px-6 py-2 text-primary-foreground">登录</Link>
+        </div>}
     </div>
   );
 }
@@ -183,7 +190,7 @@ function Folder({
     <div className="rounded-lg border border-border/40 bg-card/30">
       <button
         type="button"
-        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open} onClick={() => setOpen((o) => !o)}
         className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm transition-colors hover:bg-foreground/5"
       >
         <ChevronRight
@@ -377,6 +384,8 @@ function InsightFolders({
 // Public library — community bookshelf of all public documents
 // ============================================================
 function PublicLibrary() {
+  const [filter, setFilter] = useState('');
+  const [failed, setFailed] = useState(false);
   const [documents, setDocuments] = useState<Document[]>([]);
   const [snippets, setSnippets] = useState<Map<string, Annotation>>(new Map());
   const [loading, setLoading] = useState(true);
@@ -396,18 +405,24 @@ function PublicLibrary() {
       setLoading(true);
       const supabase = createClient();
 
-      // Fetch all public docs (no hard cap) — folder groups below.
-      // Only approved submissions are visible in the public library.
-      const { data: docs } = await supabase
-        .from('documents')
-        .select('*, profile:profiles(*)')
-        .eq('visibility', 'public')
-        .eq('status', 'published')
-        .order('created_at', { ascending: false })
-        .limit(500);
-
+      const documents: Document[] = [];
+      const pageSize = 250;
+      while (!cancelled) {
+        const { data, error } = await supabase.from('documents')
+          .select('id,title,author,description,format,annotation_count,reader_count,category,tags,folder,file_url,created_at')
+          .eq('visibility', 'public').eq('status', 'published')
+          .order('created_at', { ascending: false }).order('id')
+          .range(documents.length, documents.length + pageSize - 1);
+        if (cancelled) return;
+        if (error) {
+          setFailed(true);
+          setLoading(false);
+          return;
+        }
+        documents.push(...(data as Document[]));
+        if (data.length < pageSize) break;
+      }
       if (cancelled) return;
-      const documents = (docs || []) as Document[];
       setDocuments(documents);
       setLoading(false);
 
@@ -482,6 +497,8 @@ function PublicLibrary() {
   // Insight docs keep their own person→category tree; everything else
   // is grouped by its `folder` column into collapsible sections.
   const tagsOf = (d: Document) => d.tags || [];
+  const term = filter.trim().toLowerCase();
+  const matches = documents.filter(d => [d.title, d.author].some(value => value?.toLowerCase().includes(term)));
   const insights = documents.filter((d) => tagsOf(d).includes('insight'));
   const nonInsight = documents.filter((d) => !tagsOf(d).includes('insight'));
   const categoryGroups = groupByCategory(nonInsight, categories);
@@ -490,19 +507,19 @@ function PublicLibrary() {
     <div className="space-y-8">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h1 className="text-2xl font-bold">公共书库</h1>
+          <h1 className="text-3xl font-bold">公共书库</h1>
           <p className="text-sm text-muted-foreground mt-1">
-            社区共享的 {documents.length} 篇内容 · 按板块分类，点击任意卡片即可阅读、批注、参与讨论
+            {loading ? '正在整理书目…' : `共 ${documents.length} 篇文献`}
           </p>
         </div>
         {/* Sort (applied within each board / folder) */}
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center gap-1">
           {PUBLIC_SORTS.map((s) => (
             <Button
               key={s.key}
               variant="ghost"
               size="sm"
-              onClick={() => setSort(s.key)}
+              aria-pressed={sort === s.key} onClick={() => setSort(s.key)}
               className={cn(
                 sort === s.key && 'bg-primary/20 text-primary hover:bg-primary/30'
               )}
@@ -514,7 +531,14 @@ function PublicLibrary() {
         </div>
       </div>
 
-      {loading ? (
+      <Input type="search" aria-label="筛选公共书库" className="h-11 max-w-lg bg-card" placeholder="按文献标题或作者筛选" value={filter} onChange={event => setFilter(event.target.value)} />
+      {failed ? <p role="alert">书库加载失败。<button onClick={() => location.reload()} className="underline">重试</button></p> :
+       !loading && term ? <>
+        <p role="status" className="text-sm text-muted-foreground">找到 {matches.length} 篇文献 <button className="ml-2 text-primary" onClick={() => setFilter('')}>清除筛选</button></p>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{sortDocs(matches).map(doc =>
+          <DocumentCard key={doc.id} document={doc} recentAnnotation={snippets.get(doc.id)} />
+        )}</div>
+      </> : loading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {Array.from({ length: 6 }).map((_, i) => (
             <Skeleton key={i} className="h-36 rounded-xl" />
@@ -588,7 +612,7 @@ function MyLibrary() {
   // Reflect an owner's visibility change on the card without a refetch.
   const handleVisibilityChange = (id: string, v: VisibilityType) => {
     setDocuments((prev) =>
-      prev.map((d) => (d.id === id ? { ...d, visibility: v } : d))
+      prev.map((d) => (d.id === id ? { ...d, visibility: v, status: v === 'public' ? 'pending_review' : d.status } : d))
     );
   };
 
@@ -601,7 +625,7 @@ function MyLibrary() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold">我的书库</h1>
+          <h1 className="text-3xl font-bold">我的书库</h1>
           <p className="text-sm text-muted-foreground mt-1">
             {documents.length} 本文档 · 仅你可管理，公开的书会同步出现在公共书库
           </p>

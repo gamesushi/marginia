@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Bell, Users, Heart, MessageCircle, AtSign } from 'lucide-react';
 import { formatDistanceToNow } from 'date-fns';
 import { zhCN } from 'date-fns/locale';
+import { resolveReadingEvents } from '@/lib/reading-events';
 import { createClient } from '@/lib/supabase/client';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import type { Notification } from '@/lib/types';
@@ -48,8 +49,9 @@ export function NotificationBell() {
       .limit(20);
 
     if (!error && data) {
-      setNotifications(data as Notification[]);
-      setUnreadCount(data.filter((n) => !n.is_read).length);
+      const resolved = await resolveReadingEvents(data as Notification[]);
+      setNotifications(resolved);
+      setUnreadCount(resolved.filter((n) => !n.is_read).length);
     }
   }, [supabase]);
 

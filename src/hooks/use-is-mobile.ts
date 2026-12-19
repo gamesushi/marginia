@@ -1,22 +1,16 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 
-// Mirrors bookhub's WeChat-reader breakpoint (<= 800px = mobile/tablet reading
-// mode). Returns false during SSR / first paint, then resolves on mount so the
-// desktop layout renders first and switches to mobile chrome after hydration.
-const MOBILE_QUERY = '(max-width: 800px)';
+// Match the md:hidden breakpoint used by the reader drawers.
+const MOBILE_QUERY = '(width < 48rem)';
+
+function subscribe(update: () => void) {
+  const query = window.matchMedia(MOBILE_QUERY);
+  query.addEventListener('change', update);
+  return () => query.removeEventListener('change', update);
+}
 
 export function useIsMobile(): boolean {
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const mql = window.matchMedia(MOBILE_QUERY);
-    const update = () => setIsMobile(mql.matches);
-    update();
-    mql.addEventListener('change', update);
-    return () => mql.removeEventListener('change', update);
-  }, []);
-
-  return isMobile;
+  return useSyncExternalStore(subscribe, () => window.matchMedia(MOBILE_QUERY).matches, () => false);
 }

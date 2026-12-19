@@ -52,27 +52,27 @@ export function ReaderToolbar({
 
   return (
     <div className={cn(
-      'h-12 border-b border-border/30 flex items-center justify-between px-4',
+      'min-h-14 flex-wrap gap-1 py-2 border-b border-border flex items-center justify-between px-4',
       'bg-background/80 backdrop-blur-sm shrink-0 z-10'
     )}>
       {/* Left */}
-      <div className="flex items-center gap-2">
-        <Button variant="ghost" size="icon" className="h-8 w-8" onClick={onBack}>
+      <div className="flex min-w-0 basis-full items-center gap-2 md:flex-1">
+        <Button variant="ghost" size="icon" className="h-8 w-8" aria-label="返回" onClick={onBack}>
           <ArrowLeft className="h-4 w-4" />
         </Button>
-        <h1 className="text-sm font-medium truncate max-w-[200px] md:max-w-md">
+        <h1 className="editorial text-base font-semibold truncate">
           {document.title}
         </h1>
       </div>
 
       {/* Right controls */}
-      <div className="flex items-center gap-1">
+      <div className="flex flex-wrap items-center gap-1">
         {/* Font size */}
         <Button
           variant="ghost"
           size="icon"
           className="h-8 w-8"
-          onClick={() => onUpdateSettings({ fontSize: Math.max(14, settings.fontSize - 2) })}
+          aria-label="缩小字号" disabled={settings.fontSize <= 14} onClick={() => onUpdateSettings({ fontSize: Math.max(14, settings.fontSize - 2) })}
         >
           <Minus className="h-3 w-3" />
         </Button>
@@ -83,7 +83,7 @@ export function ReaderToolbar({
           variant="ghost"
           size="icon"
           className="h-8 w-8"
-          onClick={() => onUpdateSettings({ fontSize: Math.min(28, settings.fontSize + 2) })}
+          aria-label="放大字号" disabled={settings.fontSize >= 28} onClick={() => onUpdateSettings({ fontSize: Math.min(28, settings.fontSize + 2) })}
         >
           <Plus className="h-3 w-3" />
         </Button>
@@ -137,7 +137,7 @@ export function ReaderToolbar({
           variant="ghost"
           size="icon"
           className={cn('h-8 w-8', showChapterNav && 'text-primary bg-primary/10')}
-          onClick={onToggleChapterNav}
+          aria-expanded={showChapterNav} aria-label="目录" onClick={onToggleChapterNav}
           title="目录（左栏）"
         >
           <List className="h-4 w-4" />
@@ -147,11 +147,11 @@ export function ReaderToolbar({
         <Button
           variant="ghost"
           size="icon"
-          className={cn('h-8 w-8', showAnnotationSidebar && 'text-primary bg-primary/10')}
-          onClick={onToggleAnnotations}
+          className={cn('h-9 w-9 lg:w-auto lg:px-3', showAnnotationSidebar && 'text-primary bg-primary/10')}
+          aria-expanded={showAnnotationSidebar} aria-label="批注" onClick={onToggleAnnotations}
           title="批注（右栏）"
         >
-          <MessageSquare className="h-4 w-4" />
+          <MessageSquare className="h-4 w-4" /><span className="hidden lg:inline">批注</span>
         </Button>
       </div>
     </div>

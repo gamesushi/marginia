@@ -71,7 +71,7 @@ export default function LoginPage() {
       console.error('signInWithPassword failed:', err);
       const msg =
         err instanceof Error && /fetch|network|connection/i.test(err.message)
-          ? '无法连接认证服务，请确认本机 Supabase 已启动，且使用 Mac 局域网 IP 访问'
+          ? '无法连接登录服务，请检查网络后重试'
           : '登录出错，请稍后重试';
       toast.error(msg);
       setLoading(false);
@@ -79,7 +79,8 @@ export default function LoginPage() {
     }
 
     toast.success('登录成功');
-    router.push('/home');
+    const next = new URLSearchParams(window.location.search).get('redirect');
+    router.replace(next && ['/library?tab=mine', '/library', '/settings', '/discover'].includes(next) ? next : '/home');
     router.refresh();
   };
 

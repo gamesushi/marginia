@@ -207,6 +207,7 @@ export function PdfPageView({
           return rects.map((r, i) => (
             <div
               key={`${ann.id}-${i}`}
+              data-annotation-id={ann.id}
               onClick={() => onAnnotationClick(ann.id)}
               className="absolute cursor-pointer rounded-[2px] transition-shadow"
               style={{

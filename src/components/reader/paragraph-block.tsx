@@ -4,6 +4,7 @@ import { useMemo, useCallback, useState, useEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import type { Components } from 'react-markdown';
+import { rehypeAnnotate, type AnnRange } from '@/lib/rehype-annotate';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { MessageSquare } from 'lucide-react';
@@ -14,6 +15,13 @@ import {
   resolveWikiHref,
   type WikiLinkIndex,
 } from '@/lib/wiki-links';
+
+// react-markdown passes the AST node alongside the element's HTML attributes.
+function domProps<T extends { node?: unknown }>(props: T) {
+  const attrs = { ...props };
+  delete attrs.node;
+  return attrs;
+}
 
 // Unified highlight style: a single translucent primary tint + underline.
 // Per-role colours used to live here but made the reading column noisy once
@@ -42,101 +50,6 @@ interface ParagraphBlockProps {
   onAnnotationClick: (annotationId: string) => void;
   /** Render `content` as Markdown (bookhub-imported docs store raw markdown). */
   markdown?: boolean;
-}
-
-/** Offset range covered by an annotation, into the paragraph's *visible* text. */
-interface AnnRange {
-  id: string;
-  color: string;
-  start: number;
-  end: number;
-}
-
-/**
- * rehype plugin: wrap annotation ranges in <mark> elements.
- *
- * The annotation offsets are computed (at selection time, see
- * `use-text-selection.ts` / `getTextOffset`) against the paragraph's rendered
- * *visible* text in document order. This plugin walks the hast text nodes in
- * the same document order, so the offsets line up regardless of the markdown
- * markup around them.
- */
-function rehypeAnnotate(ranges: AnnRange[]) {
-  return (tree: unknown) => {
-    if (!ranges || ranges.length === 0) return;
-    let offset = 0;
-
-    const walk = (node: { children?: unknown[] } & Record<string, unknown>) => {
-      const children = node.children;
-      if (!Array.isArray(children) || children.length === 0) return;
-      const next: unknown[] = [];
-
-      for (const raw of children) {
-        const child = raw as {
-          type?: string;
-          value?: string;
-          children?: unknown[];
-        } & Record<string, unknown>;
-
-        if (child.type === 'text') {
-          const value = child.value ?? '';
-          const nodeStart = offset;
-          const nodeEnd = offset + value.length;
-          const overlapping = ranges.some(
-            (r) => r.start < nodeEnd && r.end > nodeStart
-          );
-
-          if (!overlapping) {
-            next.push(child);
-          } else {
-            // Collect cut points inside this text node.
-            const pts = new Set<number>([0, value.length]);
-            for (const r of ranges) {
-              if (r.start < nodeEnd && r.end > nodeStart) {
-                pts.add(Math.max(0, r.start - nodeStart));
-                pts.add(Math.min(value.length, r.end - nodeStart));
-              }
-            }
-            const cuts = [...pts].sort((a, b) => a - b);
-            for (let k = 0; k < cuts.length - 1; k++) {
-              const a = cuts[k];
-              const b = cuts[k + 1];
-              if (b <= a) continue;
-              const segText = value.slice(a, b);
-              const absStart = nodeStart + a;
-              const absEnd = nodeStart + b;
-              const cover = ranges.filter(
-                (r) => r.start < absEnd && r.end > absStart
-              );
-              if (cover.length === 0) {
-                next.push({ type: 'text', value: segText });
-              } else {
-                next.push({
-                  type: 'element',
-                  tagName: 'mark',
-                  properties: {
-                    dataAnnIds: cover.map((r) => r.id).join(','),
-                    dataColor: cover[0].color || '#FBBF24',
-                  },
-                  children: [{ type: 'text', value: segText }],
-                });
-              }
-            }
-          }
-          offset = nodeEnd;
-        } else if (child.type === 'element') {
-          walk(child);
-          next.push(child);
-        } else {
-          next.push(child);
-        }
-      }
-
-      node.children = next;
-    };
-
-    walk(tree as { children?: unknown[] } & Record<string, unknown>);
-  };
 }
 
 /**
@@ -193,7 +106,8 @@ export function ParagraphBlock({
   const [densityExpanded, setDensityExpanded] = useState(false);
   // When a paragraph is densely annotated, hide per-range highlights and show
   // a single persistent badge instead. Expanding restores normal rendering.
-  const dense = annotationCount >= DENSITY_THRESHOLD && !densityExpanded;
+  const dense = annotationCount >= DENSITY_THRESHOLD && !densityExpanded &&
+    !annotations.some(a => a.id === activeAnnotationId);
 
   // -------- Markdown rendering path (bookhub docs) --------
   const wikiIndex = useWikiLinkIndex(
@@ -222,30 +136,30 @@ export function ParagraphBlock({
 
   const mdComponents = useMemo<Components>(
     () => ({
-      img: ({ node: _node, ...props }) => (
+      img: (props) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          {...props}
+          {...domProps(props)}
           alt={props.alt || ''}
           className="my-4 max-w-full h-auto rounded-lg border border-border"
           loading="lazy"
         />
       ),
-      a: ({ node: _node, href, ...props }) => {
+      a: ({ href, ...props }) => {
         // Internal wiki links navigate in-app and get a subtle term style;
         // external links keep opening in a new tab.
         if (href && href.startsWith('/wiki/')) {
           return (
             <Link
               href={href}
-              {...props}
+              {...domProps(props)}
               className="text-primary/90 underline decoration-dotted underline-offset-2 hover:text-primary hover:decoration-solid"
               onClick={(e) => e.stopPropagation()}
             />
           );
         }
         return (
-          <a {...props} href={href} target="_blank" rel="noopener noreferrer" />
+          <a {...domProps(props)} href={href} target="_blank" rel="noopener noreferrer" />
         );
       },
       mark: ({ node, children }) => {
@@ -257,6 +171,7 @@ export function ParagraphBlock({
           activeAnnotationId != null && ids.includes(activeAnnotationId);
         return (
           <mark
+            data-annotation-id={isActive ? activeAnnotationId : undefined}
             className={cn(
               HIGHLIGHT_UNIFIED,
               'cursor-pointer',
@@ -413,6 +328,7 @@ export function ParagraphBlock({
 
           return (
             <mark
+              data-annotation-id={isActive ? activeAnnotationId : undefined}
               key={i}
               className={cn(
                 HIGHLIGHT_UNIFIED,

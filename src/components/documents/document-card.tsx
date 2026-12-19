@@ -1,19 +1,12 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { BookCover, bookTitle } from './book-cover';
 import { type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
-import { FileText, BookOpen, File, MessageSquare, Users, Quote, Calendar } from 'lucide-react';
+import { MessageSquare, Users, Quote, Calendar } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import type { Annotation, Document } from '@/lib/types';
-
-const formatIcons: Record<string, { icon: typeof FileText; color: string }> = {
-  epub: { icon: BookOpen, color: 'text-emerald-400' },
-  markdown: { icon: FileText, color: 'text-blue-400' },
-  txt: { icon: File, color: 'text-zinc-400' },
-  pdf: { icon: FileText, color: 'text-red-400' },
-  html: { icon: FileText, color: 'text-orange-400' },
-};
 
 interface DocumentCardProps {
   document: Document;
@@ -27,56 +20,50 @@ interface DocumentCardProps {
   className?: string;
 }
 
-export function DocumentCard({ document, recentAnnotation, timestamp, actions, className }: DocumentCardProps) {
-  const router = useRouter();
-  const formatInfo = formatIcons[document.format] || formatIcons.txt;
-  const Icon = formatInfo.icon;
-
+export function DocumentCard({
+  document,
+  recentAnnotation,
+  timestamp,
+  actions,
+  className,
+}: DocumentCardProps) {
   return (
     <div
-      onClick={() => router.push(`/document/${document.id}`)}
       className={cn(
-        'group relative cursor-pointer rounded-xl border border-border/50',
+        'group relative rounded-xl border border-border',
         'bg-card p-4 transition-all duration-300',
         'hover:border-primary/30 hover:shadow-lg hover:shadow-primary/5',
-        'hover:-translate-y-0.5',
-        className
+        'focus-within:border-primary',
+        className,
       )}
     >
       {actions && (
-        <div
-          className="absolute right-2 top-2 z-10"
-          onClick={(e) => e.stopPropagation()}
-        >
+        <div className="relative z-10 mb-2 ml-auto w-fit" onClick={(e) => e.stopPropagation()}>
           {actions}
         </div>
       )}
       {/* Format icon & cover */}
-      <div className="flex items-start gap-3 mb-3">
-        <div className={cn(
-          'flex h-12 w-12 shrink-0 items-center justify-center rounded-lg',
-          'bg-muted/50'
-        )}>
-          <Icon className={cn('h-6 w-6', formatInfo.color)} />
-        </div>
+      <div className="flex items-start gap-4 mb-3">
+        <BookCover document={document} />
         <div className="min-w-0 flex-1">
-          <h3 className="font-medium text-sm leading-tight line-clamp-2 group-hover:text-primary transition-colors">
-            {document.title}
+          <h3 className="font-semibold leading-snug group-hover:text-primary">
+            <Link
+              prefetch={false}
+              href={`/document/${document.id}`}
+              className="line-clamp-2 after:absolute after:inset-0"
+              title={document.title}
+            >
+              {bookTitle(document.title)}
+            </Link>
           </h3>
-          {document.author && (
-            <p className="text-xs text-muted-foreground mt-1 truncate">
-              {document.author}
+          <p className="mt-2 truncate text-sm text-muted-foreground">{document.author}</p>
+          {document.description && (
+            <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
+              {document.description}
             </p>
           )}
         </div>
       </div>
-
-      {/* Description */}
-      {document.description && (
-        <p className="text-xs text-muted-foreground line-clamp-2 mb-3">
-          {document.description}
-        </p>
-      )}
 
       {/* Recent discussion snapshot */}
       {recentAnnotation && (
@@ -87,23 +74,21 @@ export function DocumentCard({ document, recentAnnotation, timestamp, actions, c
               {recentAnnotation.comment || recentAnnotation.highlighted_text}
             </span>
             {recentAnnotation.profile && (
-              <span className="ml-1">
-                — @{recentAnnotation.profile.username}
-              </span>
+              <span className="ml-1">— @{recentAnnotation.profile.username}</span>
             )}
           </p>
         </div>
       )}
 
       {/* Stats */}
-      <div className="flex items-center gap-3 text-xs text-muted-foreground">
+      <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
         <div className="flex items-center gap-1">
           <MessageSquare className="h-3 w-3" />
-          <span>{document.annotation_count}</span>
+          <span>{document.annotation_count} 批注</span>
         </div>
         <div className="flex items-center gap-1">
           <Users className="h-3 w-3" />
-          <span>{document.reader_count}</span>
+          <span>{document.reader_count} 读者</span>
         </div>
         {timestamp && (
           <div className="flex items-center gap-1 text-muted-foreground/80">

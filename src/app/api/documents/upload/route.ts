@@ -26,7 +26,6 @@ export async function POST(request: Request) {
       const body = await request.json();
       const {
         fileName,
-        fileUrl,
         title,
         description,
         visibility,
@@ -36,7 +35,6 @@ export async function POST(request: Request) {
         category,
       } = body as {
         fileName?: string;
-        fileUrl?: string;
         title?: string;
         description?: string;
         visibility?: string;
@@ -46,12 +44,13 @@ export async function POST(request: Request) {
         category?: string;
       };
 
-      if (!fileName || !fileUrl || !format) {
+      if (typeof fileName !== 'string' || !format) {
         return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
       }
       // Defense in depth: the client already scoped the path to its own folder
       // via Storage RLS; reject anything that doesn't.
-      if (!fileName.startsWith(`${user.id}/`)) {
+      if (!fileName.startsWith(`${user.id}/`) ||
+          !/^[a-zA-Z0-9_-]+[.][a-zA-Z0-9]+$/.test(fileName.slice(user.id.length + 1))) {
         return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
       }
 
@@ -62,7 +61,7 @@ export async function POST(request: Request) {
       // Normalize '.md' → 'markdown' to match the document_format enum.
       const dbFormat = format === 'md' ? 'markdown' : format;
 
-      const isPublic = (visibility || 'public') === 'public';
+      const isPublic = (visibility || 'private') === 'public';
       const { data: document, error: dbError } = await supabase
         .from('documents')
         .insert({
@@ -70,9 +69,9 @@ export async function POST(request: Request) {
           title: title || fileName,
           description: description || '',
           format: dbFormat,
-          visibility: visibility || 'public',
+          visibility: visibility || 'private',
           folder: (folder || '').trim() || null,
-          file_url: fileUrl,
+          file_url: fileName,
           file_size: fileSize || 0,
           // Public submissions enter the review queue; everything else is
           // published immediately (private/unlisted aren't in the library).
@@ -100,7 +99,7 @@ export async function POST(request: Request) {
     const file = formData.get('file') as File;
     const title = (formData.get('title') as string) || file.name;
     const description = (formData.get('description') as string) || '';
-    const visibility = (formData.get('visibility') as string) || 'public';
+    const visibility = (formData.get('visibility') as string) || 'private';
     const folder = ((formData.get('folder') as string) || '').trim() || null;
     const category = (formData.get('category') as string) || undefined;
 
@@ -161,9 +160,6 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Failed to upload file' }, { status: 500 });
     }
 
-    // Get public URL
-    const { data: urlData } = supabase.storage.from('documents').getPublicUrl(fileName);
-
     // Create document record
     const isPublic = visibility === 'public';
     const { data: document, error: dbError } = await supabase
@@ -175,7 +171,7 @@ export async function POST(request: Request) {
         format,
         visibility,
         folder,
-        file_url: urlData.publicUrl,
+        file_url: fileName,
         file_size: fileBuffer.byteLength,
         category: isPublic ? normalizeCategory(category) : null,
         ...(isPublic

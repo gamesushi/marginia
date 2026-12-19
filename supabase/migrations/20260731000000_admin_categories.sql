@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS public.categories (
   description TEXT NOT NULL DEFAULT '',
   position    INT  NOT NULL DEFAULT 0,
   active      BOOLEAN NOT NULL DEFAULT TRUE,
+
   created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );

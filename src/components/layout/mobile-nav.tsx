@@ -3,80 +3,52 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/components/providers/auth-provider';
-import { Home, Compass, Library, Users, BookMarked, LineChart, User } from 'lucide-react';
+import { Home, Compass, Library, Users, BookMarked, LineChart } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-interface NavItem {
-  label: string;
-  href: string;
-  icon: React.ComponentType<{ className?: string }>;
-}
-
-const navItems: NavItem[] = [
-  { label: '首页', href: '/home', icon: Home },
+const items = [
   { label: '发现', href: '/discover', icon: Compass },
   { label: '书库', href: '/library', icon: Library },
+  { label: 'Wiki', href: '/wiki', icon: BookMarked },
   { label: '洞见', href: '/insights', icon: LineChart },
   { label: '活跃', href: '/active', icon: Users },
-  { label: 'Wiki', href: '/wiki', icon: BookMarked },
+  { label: '动态', href: '/home', icon: Home },
 ];
 
-export function MobileNav() {
+export function Navigation({ mobile = false }: { mobile?: boolean }) {
   const pathname = usePathname();
-  const { profile } = useAuth();
-
-  const profileHref = `/user/${profile?.id ?? ''}`;
-
+  const { user } = useAuth();
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/90 backdrop-blur-xl md:hidden">
-      <div className="mx-auto flex h-16 max-w-md items-center justify-around px-2">
-        {navItems.map((item) => {
-          const isActive =
-            pathname === item.href || pathname.startsWith(item.href + '/');
-          const Icon = item.icon;
-
+    <nav
+      aria-label="主导航"
+      className={
+        mobile
+          ? 'fixed inset-x-0 bottom-0 z-50 flex border-t bg-card pb-[env(safe-area-inset-bottom)] md:hidden'
+          : 'hidden h-full items-stretch gap-5 md:flex lg:gap-8'
+      }
+    >
+      {items
+        .filter((item) => user || item.href !== '/home')
+        .map(({ label, href, icon: Icon }) => {
+          const active = pathname === href || pathname.startsWith(href + '/');
           return (
             <Link
-              key={item.href}
-              href={item.href}
+              key={href}
+              href={href === '/library' ? '/library?tab=public' : href}
+              aria-current={active ? 'page' : undefined}
               className={cn(
-                'flex flex-1 flex-col items-center gap-1 py-1 transition-colors',
-                isActive ? 'text-primary' : 'text-muted-foreground',
+                'flex shrink-0 items-center justify-center transition-colors hover:text-primary',
+                mobile ? 'h-16 flex-1 flex-col gap-1 text-xs' : 'border-b-[3px] pt-[3px] text-[15px]',
+                active
+                  ? 'border-primary font-semibold text-primary'
+                  : 'border-transparent text-muted-foreground',
               )}
             >
-              <Icon
-                className={cn(
-                  'h-5 w-5 transition-all',
-                  isActive && 'scale-110',
-                )}
-              />
-              <span className="text-[10px] font-medium">{item.label}</span>
+              {mobile && <Icon size={20} />}
+              {label}
             </Link>
           );
         })}
-
-        {/* Profile tab */}
-        <Link
-          href={profileHref}
-          className={cn(
-            'flex flex-1 flex-col items-center gap-1 py-1 transition-colors',
-            pathname.startsWith('/profile')
-              ? 'text-primary'
-              : 'text-muted-foreground',
-          )}
-        >
-          <User
-            className={cn(
-              'h-5 w-5 transition-all',
-              pathname.startsWith('/profile') && 'scale-110',
-            )}
-          />
-          <span className="text-[10px] font-medium">我的</span>
-        </Link>
-      </div>
-
-      {/* Safe area spacer for devices with home indicator */}
-      <div className="h-[env(safe-area-inset-bottom)]" />
     </nav>
   );
 }

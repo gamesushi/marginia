@@ -7,7 +7,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-geist-sans), "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -339,10 +339,10 @@
   font-size: 1.55em;
   margin: 1.8em 0 0.7em;
   padding-bottom: 0.35em;
-  border-bottom: 1px solid hsl(var(--border) / 0.4);
-  color: hsl(var(--foreground));
+  border-bottom: 1px solid var(--border);
+  color: var(--foreground);
 }
-.reader-content h3 { font-size: 1.2em; margin: 1.4em 0 0.6em; color: hsl(var(--foreground)); }
+.reader-content h3 { font-size: 1.2em; margin: 1.4em 0 0.6em; color: var(--foreground); }
 .reader-content h4 { font-size: 1.05em; margin: 1.2em 0 0.5em; }
 .reader-content strong { font-weight: 700; }
 .reader-content em { font-style: italic; }
@@ -527,3 +527,78 @@ mark {
 .wiki-prose a { color: var(--primary); text-decoration: underline; }
 .wiki-prose hr { border-color: rgba(127, 127, 127, 0.25); margin: 1.5rem 0; }
 .wiki-prose img { max-width: 100%; border-radius: 8px; }
+
+/* Reading surfaces */
+:root:not(.dark):not(.accent-sepia) {
+  --background: #fafaf6;
+  --foreground: #1d302d;
+  --card-foreground: var(--foreground);
+  --muted: #eff1eb;
+  --muted-foreground: #606e68;
+  --border: #dee4dc;
+  --input: #d3dbd3;
+  --accent: #eaf0e9;
+}
+:root.accent-neutral:not(.dark) {
+  --primary: #166354;
+  --ring: #338473;
+}
+.dark.accent-neutral {
+  --background: #111c1c;
+  --card: #192725;
+  --border: #32413f;
+  --muted: #243330;
+  --primary: #91d5bd;
+  --primary-foreground: #0d2820;
+}
+.page-width { width: min(1200px, 92%); margin-inline: auto; }
+.editorial, .page-width h1, .wiki-prose h2 {
+  font-family: Georgia, 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', SimSun, serif;
+}
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: .01ms !important; }
+}
+.book-cover {
+  width: 76px;
+  aspect-ratio: .72;
+  flex: none;
+  position: relative;
+  overflow: hidden;
+  color: #ffe9be;
+  padding: 13px 7px 0 11px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+  border-radius: 2px 5px 5px 2px;
+  background-image: linear-gradient(90deg, #0003, #fff2 4%, #0002 7%, transparent 10%);
+  box-shadow: 1px 3px 5px #182a2626, inset 0 -3px #fffb;
+}
+.book-cover svg { position: absolute; bottom: 4px; left: 0; width: 100%; opacity: .85; }
+.lake {
+  background: #f3efe1 url(/reading-lake.webp) 70% center / cover no-repeat;
+  color: #123e37;
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.lake::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent 25%, #f3efe1cf 44%, transparent 61%);
+}
+.dark .lake { color: #f8efdc; }
+.dark .lake::before { background: linear-gradient(90deg,#183b37 20%,#183b37ec 40%,#183b3730 75%); }
+@media(max-width: 767px) {
+  .lake { background-size: auto 190px; background-position: 82% bottom; border-radius: 16px; }
+  .lake::before { background: linear-gradient(#f3efe1 0 calc(100% - 190px), transparent calc(100% - 86px)); }
+  .dark .lake::before { background: linear-gradient(#183b37 0 calc(100% - 190px), #183b3733 calc(100% - 50px)); }
+}
+@media (min-width: 768px) and (max-width: 1050px) {
+  .lake { background-position: 62% center; }
+  html:not(.dark) .lake::before { background: linear-gradient(90deg, #f3efe1e0 40%, transparent 66%); }
+}

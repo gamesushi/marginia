@@ -1,4 +1,4 @@
-import { createServerClient } from '@supabase/ssr';
+import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
 export async function updateSession(request: NextRequest) {
@@ -9,7 +9,7 @@ export async function updateSession(request: NextRequest) {
   // Cookies set during the PKCE code exchange (e.g. the new session cookie) must be
   // copied onto the redirect response we return, since NextResponse.redirect creates
   // a fresh response object that would otherwise drop them.
-  const pendingCookies: { name: string; value: string; options?: any }[] = [];
+  const pendingCookies: { name: string; value: string; options?: CookieOptions }[] = [];
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -71,10 +71,12 @@ export async function updateSession(request: NextRequest) {
     request.nextUrl.pathname.startsWith(path)
   );
 
-  if (!user && isProtectedRoute) {
+  const publicLibrary = request.nextUrl.pathname === '/library' && searchParams.get('tab') === 'public';
+  if (!user && isProtectedRoute && !publicLibrary) {
     const url = request.nextUrl.clone();
     url.pathname = '/login';
-    url.searchParams.set('redirect', request.nextUrl.pathname);
+    const personalLibrary = request.nextUrl.pathname === '/library' && searchParams.get('tab') === 'mine';
+    url.searchParams.set('redirect', personalLibrary ? '/library?tab=mine' : request.nextUrl.pathname);
     return NextResponse.redirect(url);
   }
 

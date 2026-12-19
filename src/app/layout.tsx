@@ -32,7 +32,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        <ThemeProvider defaultMode="dark">
+        <ThemeProvider defaultMode="light">
           <AuthProvider>{children}</AuthProvider>
           <Toaster richColors position="top-center" />
         </ThemeProvider>

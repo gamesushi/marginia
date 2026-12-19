@@ -30,7 +30,6 @@ export function AnnotationCard({
   onToggleLike,
   onDelete,
   readCount,
-  compact,
   collapsed,
   innerRef,
 }: AnnotationCardProps) {
@@ -63,6 +62,14 @@ export function AnnotationCard({
         onClick && 'cursor-pointer'
       )}
       onClick={onClick}
+      role={onClick && isCollapsed ? 'button' : undefined}
+      tabIndex={onClick && isCollapsed ? 0 : undefined}
+      onKeyDown={onClick && isCollapsed ? event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          onClick();
+        }
+      } : undefined}
     >
       {/* User info */}
       <div className="flex items-center gap-2 mb-2">
@@ -75,7 +82,8 @@ export function AnnotationCard({
         <span className="text-xs font-medium truncate">
           {annotation.profile?.display_name || '匿名'}
         </span>
-        <span className="text-[10px] text-muted-foreground ml-auto shrink-0">
+        {annotation.visibility === 'private' && <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-xs text-muted-foreground">仅自己</span>}
+        <span className="text-[11px] text-muted-foreground ml-auto shrink-0">
           {formatDistanceToNow(new Date(annotation.created_at), {
             addSuffix: true,
             locale: zhCN,
@@ -85,7 +93,7 @@ export function AnnotationCard({
 
       {/* Highlighted text */}
       <div className={cn(
-        'text-xs text-muted-foreground italic pl-2 border-l-2',
+        'text-sm leading-relaxed text-muted-foreground pl-2 border-l-2',
         borderColor,
         isCollapsed ? 'line-clamp-2 mb-0' : 'line-clamp-3 mb-2'
       )}>
@@ -109,6 +117,7 @@ export function AnnotationCard({
       {!isCollapsed && (
       <div className="flex items-center gap-3 mt-1">
         <button
+          aria-label={annotation.is_liked ? '取消点赞' : '点赞'}
           className={cn(
             'flex items-center gap-1 text-xs transition-colors',
             annotation.is_liked
@@ -125,6 +134,8 @@ export function AnnotationCard({
         </button>
 
         <button
+          aria-label="回复"
+          aria-expanded={showReplies}
           className="flex items-center gap-1 text-xs text-muted-foreground hover:text-primary transition-colors"
           onClick={(e) => {
             e.stopPropagation();
@@ -142,9 +153,9 @@ export function AnnotationCard({
           </span>
         )}
 
-        {isOwner && (
+        {isOwner && onDelete && (
           <button
-            className="flex items-center gap-1 text-xs text-muted-foreground hover:text-red-500 transition-colors ml-auto"
+            aria-label="删除批注" className="flex size-8 items-center justify-center text-muted-foreground hover:text-red-500 transition-colors ml-auto"
             onClick={(e) => {
               e.stopPropagation();
               onDelete?.();

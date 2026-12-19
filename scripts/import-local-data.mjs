@@ -123,8 +123,6 @@ async function importFile(filePath, folder) {
     return;
   }
 
-  const { data: urlData } = supabase.storage.from(BUCKET).getPublicUrl(storagePath);
-
   const { error: dbErr } = await supabase.from('documents').insert({
     user_id: SEED_USER_ID,
     title,
@@ -132,7 +130,7 @@ async function importFile(filePath, folder) {
     format,
     visibility: 'public',
     folder,
-    file_url: urlData.publicUrl,
+    file_url: storagePath,
     file_size: size,
     language: 'zh',
     ...(format === 'pdf' ? { is_parsed: true } : {}),

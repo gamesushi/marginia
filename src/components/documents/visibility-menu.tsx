@@ -15,8 +15,8 @@ const OPTIONS: Array<{
   icon: typeof Globe;
   desc: string;
 }> = [
-  { value: 'public', label: '公开', icon: Globe, desc: '出现在公共书库，所有人可阅读' },
-  { value: 'unlisted', label: '不公开', icon: EyeOff, desc: '仅持有链接的人可访问' },
+  { value: 'public', label: '公开', icon: Globe, desc: '审核通过后所有人可阅读' },
+  { value: 'unlisted', label: '不公开', icon: EyeOff, desc: '不进入公共书库，目前仅本人可读' },
   { value: 'private', label: '私密', icon: Lock, desc: '仅你自己可见' },
 ];
 
@@ -58,7 +58,7 @@ export function VisibilityMenu({
     }
     toast.success(
       v === 'public'
-        ? '已发布到公共书库'
+        ? '已提交公共书库审核'
         : v === 'private'
           ? '已转为私密'
           : '已设为不公开'

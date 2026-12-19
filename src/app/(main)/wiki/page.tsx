@@ -49,7 +49,7 @@ export default function WikiIndexPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold">共笔 Wiki</h1>
+          <h1 className="text-3xl font-bold">共笔 Wiki</h1>
           <p className="text-sm text-muted-foreground mt-1">
             公共书库的协作知识库 · 书架 → 页面 · 人人可编辑，历史可回滚
           </p>
@@ -134,6 +134,8 @@ function WikiSpaceTree({
           <section key={space.id}>
             {/* Folder header — clickable */}
             <div
+              role="link" tabIndex={0}
+              onKeyDown={e => { if (e.key === 'Enter') onNavigate(space.slug); }}
               onClick={() => onNavigate(space.slug)}
               className="group flex items-center gap-3 mb-4 cursor-pointer"
             >
@@ -173,14 +175,14 @@ function WikiSpaceTree({
 
             {/* Children grid */}
             {hasChildren ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 ml-[52px]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:ml-[52px]">
                 {children.map((child) => (
                   <SpaceCard key={child.id} space={child} onNavigate={onNavigate} />
                 ))}
               </div>
             ) : (
               /* Standalone space rendered as card */
-              <div className="ml-[52px] max-w-sm">
+              <div className="sm:ml-[52px] max-w-sm">
                 <SpaceCard space={space} onNavigate={onNavigate} />
               </div>
             )}
@@ -212,6 +214,8 @@ function SpaceCard({
 }) {
   return (
     <div
+      role="link" tabIndex={0}
+      onKeyDown={e => { if (e.key === 'Enter') onNavigate(space.slug); }}
       onClick={(e) => { e.stopPropagation(); onNavigate(space.slug); }}
       className={cn(
         'group cursor-pointer rounded-xl border border-border/50 bg-card p-4',
@@ -224,7 +228,7 @@ function SpaceCard({
           <BookMarked className="h-6 w-6 text-primary" />
         </div>
         <div className="min-w-0 flex-1">
-          <h3 className="font-medium text-sm leading-tight line-clamp-2 group-hover:text-primary transition-colors">
+          <h3 className="font-semibold text-base leading-snug line-clamp-2 group-hover:text-primary transition-colors">
             {space.title}
           </h3>
           {space.document && (
@@ -236,7 +240,7 @@ function SpaceCard({
         </div>
       </div>
       {space.description && (
-        <p className="text-xs text-muted-foreground line-clamp-2 mb-3">
+        <p className="text-sm leading-6 text-muted-foreground line-clamp-2 mb-3">
           {space.description}
         </p>
       )}

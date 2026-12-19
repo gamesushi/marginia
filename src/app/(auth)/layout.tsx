@@ -1,3 +1,4 @@
+import Link from 'next/link';
 export default function AuthLayout({
   children,
 }: {
@@ -24,7 +25,7 @@ export default function AuthLayout({
 
       <div className="relative z-10 flex w-full max-w-md flex-col items-center px-4 py-8">
         {/* Logo */}
-        <div className="mb-8 flex items-center gap-3">
+        <Link href="/discover" className="mb-8 flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 ring-1 ring-primary/20">
             {/* Inline BookOpen glyph — avoids a lucide-react barrel import in this
                 server layout, which under Next 16 + Turbopack dev triggered an
@@ -45,10 +46,10 @@ export default function AuthLayout({
               <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
             </svg>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
+          <h1 className="editorial text-3xl font-bold tracking-tight text-primary">
             Marginia
           </h1>
-        </div>
+        </Link>
 
         {children}
       </div>

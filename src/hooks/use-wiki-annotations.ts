@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useLinkedAnnotationId } from './use-annotation-link';
 import { createClient } from '@/lib/supabase/client';
 import type { Annotation, AnnotationVisibility } from '@/lib/types';
 
@@ -17,7 +18,8 @@ interface CreateWikiAnnotationData {
  * Discussions on a wiki page — annotations with locator_type 'wiki_text'.
  * Replies/likes/notifications ride on the existing annotation machinery.
  */
-export function useWikiAnnotations(pageId: string) {
+export function useWikiAnnotations(pageId?: string) {
+  const linkedId = useLinkedAnnotationId();
   const [annotations, setAnnotations] = useState<Annotation[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
@@ -30,7 +32,8 @@ export function useWikiAnnotations(pageId: string) {
     });
   }, [supabase]);
 
-  const fetchAnnotations = useCallback(async () => {
+  const fetchAnnotations = useCallback(async (signal: AbortSignal) => {
+    if (!pageId) return;
     setLoading(true);
     try {
       const { data, error } = await supabase
@@ -42,6 +45,17 @@ export function useWikiAnnotations(pageId: string) {
       if (error) throw error;
 
       let result = (data || []) as Annotation[];
+      // A deep link may lie outside the first API page. Scope the fallback
+      // to the same parent and leave visibility checks to the database.
+      if (linkedId && !result.some(a => a.id === linkedId)) {
+        const { data: target } = await supabase
+          .from('annotations')
+          .select('*, profile:profiles(*)')
+          .eq('wiki_page_id', pageId)
+          .eq('id', linkedId)
+          .maybeSingle();
+        if (target) result.push(target as Annotation);
+      }
       if (currentUserId && result.length > 0) {
         const { data: likes } = await supabase
           .from('likes')
@@ -52,21 +66,23 @@ export function useWikiAnnotations(pageId: string) {
         const likedIds = new Set((likes || []).map((l) => l.target_id));
         result = result.map((a) => ({ ...a, is_liked: likedIds.has(a.id) }));
       }
-      setAnnotations(result);
+      if (!signal.aborted) setAnnotations(result);
     } catch (err) {
       console.error('Failed to fetch wiki annotations:', err);
     } finally {
-      setLoading(false);
+      if (!signal.aborted) setLoading(false);
     }
-  }, [supabase, pageId, currentUserId]);
+  }, [supabase, pageId, currentUserId, linkedId]);
 
   useEffect(() => {
-    void (async () => { await fetchAnnotations(); })();
+    const controller = new AbortController();
+    void (async () => { await fetchAnnotations(controller.signal); })();
+    return () => controller.abort();
   }, [fetchAnnotations]);
 
   const createAnnotation = useCallback(
     async (data: CreateWikiAnnotationData) => {
-      if (!currentUserId) return null;
+      if (!pageId || !currentUserId) return null;
       const { data: created, error } = await supabase
         .from('annotations')
         .insert({
@@ -136,5 +152,5 @@ export function useWikiAnnotations(pageId: string) {
     [supabase, currentUserId, annotations]
   );
 
-  return { annotations, loading, currentUserId, createAnnotation, deleteAnnotation, toggleLike };
+  return { linkedId, annotations, loading, currentUserId, createAnnotation, deleteAnnotation, toggleLike };
 }

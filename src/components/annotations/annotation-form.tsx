@@ -16,6 +16,8 @@ const COLORS = [
 ];
 
 interface AnnotationFormProps {
+  privateOnly?: boolean;
+  submitting?: boolean;
   highlightedText: string;
   onSubmit: (comment: string, visibility: AnnotationVisibility) => void;
   onCancel: () => void;
@@ -24,6 +26,8 @@ interface AnnotationFormProps {
 }
 
 export function AnnotationForm({
+  privateOnly = false,
+  submitting = false,
   highlightedText,
   onSubmit,
   onCancel,
@@ -31,7 +35,7 @@ export function AnnotationForm({
   onColorChange,
 }: AnnotationFormProps) {
   const [comment, setComment] = useState('');
-  const [visibility, setVisibility] = useState<AnnotationVisibility>('public');
+  const [visibility, setVisibility] = useState<AnnotationVisibility>('private');
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
@@ -87,7 +91,7 @@ export function AnnotationForm({
             { value: 'public' as const, label: '公开' },
             { value: 'followers' as const, label: '仅关注者' },
             { value: 'private' as const, label: '私密' },
-          ].map((opt) => (
+          ].filter(opt => !privateOnly || opt.value === 'private').map((opt) => (
             <Button
               key={opt.value}
               variant={visibility === opt.value ? 'default' : 'outline'}
@@ -110,10 +114,11 @@ export function AnnotationForm({
           </Button>
           <Button
             size="sm"
-            onClick={() => onSubmit(comment, visibility)}
+            disabled={submitting}
+            onClick={() => onSubmit(comment, privateOnly ? 'private' : visibility)}
             className="bg-primary hover:bg-primary/90 text-primary-foreground"
           >
-            发布批注
+            {submitting ? '保存中…' : visibility === 'private' ? '保存私密批注' : '发布批注'}
           </Button>
         </div>
       </div>

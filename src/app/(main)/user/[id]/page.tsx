@@ -6,6 +6,7 @@ import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/components/providers/auth-provider';
 import { FollowButton } from '@/components/social/follow-button';
 import { DocumentCard } from '@/components/documents/document-card';
+import { annotationHref } from '@/lib/annotation-links';
 import { AnnotationCard } from '@/components/annotations/annotation-card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -69,7 +70,7 @@ export default function UserProfilePage() {
       // Fetch annotations
       const { data: anns } = await supabase
         .from('annotations')
-        .select('*, profile:profiles(*)')
+        .select('*, profile:profiles(*), wiki_page:wiki_pages(slug, wiki_spaces:wiki_spaces(slug))')
         .eq('user_id', userId)
         .eq('visibility', 'public')
         .order('created_at', { ascending: false })
@@ -97,13 +98,8 @@ export default function UserProfilePage() {
 
   // Click a card in the user's "批注" tab to jump to where the annotation lives.
   const handleAnnotationClick = (ann: Annotation) => {
-    if (ann.wiki_page?.wiki_spaces?.slug && ann.wiki_page?.slug) {
-      router.push(
-        `/wiki/${ann.wiki_page.wiki_spaces.slug}/${ann.wiki_page.slug}?annotation=${ann.id}`
-      );
-    } else if (ann.document_id) {
-      router.push(`/document/${ann.document_id}?annotation=${ann.id}`);
-    }
+    const href = annotationHref(ann);
+    if (href) router.push(href);
   };
 
   if (loading) {

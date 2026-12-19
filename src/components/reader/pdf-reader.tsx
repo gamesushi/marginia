@@ -25,7 +25,9 @@ import { MobileSearchOverlay } from './mobile-search';
 import { useIsMobile } from '@/hooks/use-is-mobile';
 import { AnnotationForm } from '@/components/annotations/annotation-form';
 import { PdfPageView, type NormRect } from './pdf-page';
+import { useAnnotationView, useOpenAnnotation } from '@/hooks/use-annotation-link';
 import { useAnnotations } from '@/hooks/use-annotations';
+import { downloadDocument } from '@/lib/document-file';
 import { useWikiSpace } from '@/hooks/use-wiki-space';
 import { useAuth } from '@/components/providers/auth-provider';
 import { toast } from 'sonner';
@@ -65,7 +67,8 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
   const [currentPage, setCurrentPage] = useState(1);
   const [outline, setOutline] = useState<OutlineItem[]>([]);
   const [showOutline, setShowOutline] = useState(false);
-  const [showSidebar, setShowSidebar] = useState(doc.visibility === 'public');
+  const isMobile = useIsMobile();
+  const [showSidebar, setShowSidebar] = useState(!isMobile && doc.visibility === 'public');
   const [boxSelectMode, setBoxSelectMode] = useState(false);
   const [selection, setSelection] = useState<PdfSelection | null>(null);
   const [showForm, setShowForm] = useState(false);
@@ -76,7 +79,6 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
   // Mobile WeChat-Reading-style chrome: top toolbar + side panels collapse on
   // phones and tapping the page area toggles them. The bottom bar stays
   // visible so reading controls are always one tap away.
-  const isMobile = useIsMobile();
   const [chromeVisible, setChromeVisible] = useState(true);
   const [showSearch, setShowSearch] = useState(false);
   const showTopBar = !isMobile || chromeVisible;
@@ -87,6 +89,7 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
   }, [router, pathname]);
 
   const {
+    linkedId, loading, annotations,
     annotationsByPage,
     createAnnotation,
     deleteAnnotation,
@@ -102,7 +105,9 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
     (async () => {
       const pdfjs = await import('pdfjs-dist');
       pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
-      loaded = await pdfjs.getDocument({ url: doc.file_url }).promise;
+      const file = await downloadDocument(doc.file_url);
+      if (cancelled) return;
+      loaded = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
       if (cancelled) {
         void loaded.loadingTask.destroy();
         return;
@@ -261,7 +266,7 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
       visibility: AnnotationVisibility
     ) => {
       if (!selection) return;
-      await createAnnotation({
+      const saved = await createAnnotation({
         document_id: doc.id,
         locator_type: 'pdf_rect',
         page_number: selection.pageNumber,
@@ -278,6 +283,10 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
         visibility,
         color,
       });
+      if (!saved) {
+        toast.error('批注未保存，请重试');
+        return;
+      }
       setShowForm(false);
       clearSelection();
     },
@@ -285,7 +294,7 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
   );
 
   const handleHighlight = useCallback(
-    (color: string) => void submitPdfAnnotation('highlight', color, '', 'public'),
+    (color: string) => void submitPdfAnnotation('highlight', color, '', 'private'),
     [submitPdfAnnotation]
   );
 
@@ -331,14 +340,24 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
     return map;
   }, [annotationsByPage]);
 
-  const handleSidebarClick = useCallback(
-    (id: string, pageKey: string) => {
-      setActiveAnnotationId(id);
-      const page = Number(pageKey);
-      if (page >= 1) scrollToPage(page);
-    },
-    [scrollToPage]
-  );
+  const recordView = useAnnotationView(linkedId);
+  const handleSidebarClick = useCallback((id: string) => {
+    setActiveAnnotationId(id);
+    setShowSidebar(true);
+    requestAnimationFrame(() => {
+      const rect = containerRef.current?.querySelector(`[data-annotation-id="${id}"]`);
+      if (!rect) {
+        toast.info('无法定位 PDF 选区');
+        return;
+      }
+      rect.scrollIntoView({ block: 'center', inline: 'center' });
+      recordView(id);
+    });
+  }, [recordView]);
+
+  useOpenAnnotation(linkedId, annotations, loading || !baseSize, (annotation) => {
+    handleSidebarClick(annotation.id);
+  });
 
   const zoom = useCallback((delta: number) => {
     setScale((s) => Math.min(3, Math.max(0.5, Math.round((s + delta) * 100) / 100)));
@@ -531,7 +550,7 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
           persistent bottom bar carries the controls, in-page search opens on
           demand. Desktop keeps its inline panels (rendered above). */}
       <MobileDrawer
-        open={showOutline}
+        open={isMobile && showOutline}
         side="left"
         widthClass="w-72"
         title="目录"
@@ -557,7 +576,7 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
       </MobileDrawer>
 
       <MobileDrawer
-        open={showSidebar}
+        open={isMobile && showSidebar}
         side="right"
         widthClass="w-80"
         onClose={() => setShowSidebar(false)}
@@ -598,6 +617,7 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
       {/* Comment form */}
       {showForm && selection && (
         <AnnotationForm
+          privateOnly={doc.visibility !== 'public' || doc.status !== 'published'}
           highlightedText={selection.text || `第 ${selection.pageNumber} 页 · 框选区域`}
           onSubmit={handleSubmitComment}
           onCancel={() => {

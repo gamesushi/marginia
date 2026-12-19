@@ -11,13 +11,10 @@ import {
   CommandItem,
   CommandList,
 } from '@/components/ui/command';
+import type { Annotation } from '@/lib/types';
+import { annotationHref } from '@/lib/annotation-links';
 import { createClient } from '@/lib/supabase/client';
-import {
-  FileText,
-  User,
-  Highlighter,
-  Search,
-} from 'lucide-react';
+import { FileText, User, Highlighter, Search } from 'lucide-react';
 
 interface SearchResult {
   id: string;
@@ -47,7 +44,7 @@ export function SearchCommand() {
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  const performSearch = useCallback(async (searchQuery: string) => {
+  const performSearch = useCallback(async (searchQuery: string, signal: AbortSignal) => {
     if (!searchQuery.trim()) {
       setResults([]);
       setIsSearching(false);
@@ -56,18 +53,39 @@ export function SearchCommand() {
 
     setIsSearching(true);
     const supabase = createClient();
+    const pattern = JSON.stringify('%' + searchQuery.trim() + '%');
     const searchResults: SearchResult[] = [];
 
     try {
-      // Documents (public, by title)
-      const { data: docs } = await supabase
-        .from('documents')
-        .select('id, title, author')
-        .ilike('title', `%${searchQuery}%`)
-        .eq('visibility', 'public')
-        .eq('status', 'published')
-        .limit(5);
-
+      const [{ data: docs }, { data: users }, { data: annotations }] = await Promise.all([
+        supabase
+          .from('documents')
+          .select('id, title, author')
+          .or(`title.ilike.${pattern},author.ilike.${pattern}`)
+          .eq('visibility', 'public')
+          .eq('status', 'published')
+          .limit(20)
+          .abortSignal(signal),
+        supabase
+          .from('profiles')
+          .select('id, display_name, username')
+          .or(`display_name.ilike.${pattern},username.ilike.${pattern}`)
+          .limit(20)
+          .abortSignal(signal),
+        supabase
+          .from('annotations')
+          .select(
+            'id, document_id, highlighted_text, comment, wiki_page:wiki_pages(slug, wiki_spaces:wiki_spaces(slug))',
+          )
+          .or(`highlighted_text.ilike.${pattern},comment.ilike.${pattern}`)
+          .eq('visibility', 'public')
+          .limit(20)
+          .abortSignal(signal)
+          .overrideTypes<
+            Pick<Annotation, 'id' | 'document_id' | 'highlighted_text' | 'comment' | 'wiki_page'>[],
+            { merge: false }
+          >(),
+      ]);
       docs?.forEach((doc) => {
         searchResults.push({
           id: doc.id,
@@ -77,13 +95,6 @@ export function SearchCommand() {
           href: `/document/${doc.id}`,
         });
       });
-
-      // Users (by display name or username)
-      const { data: users } = await supabase
-        .from('profiles')
-        .select('id, display_name, username')
-        .or(`display_name.ilike.%${searchQuery}%,username.ilike.%${searchQuery}%`)
-        .limit(5);
 
       users?.forEach((u) => {
         searchResults.push({
@@ -95,42 +106,40 @@ export function SearchCommand() {
         });
       });
 
-      // Public annotations (by highlighted text or comment)
-      const { data: annotations } = await supabase
-        .from('annotations')
-        .select('id, document_id, highlighted_text, comment')
-        .or(`highlighted_text.ilike.%${searchQuery}%,comment.ilike.%${searchQuery}%`)
-        .eq('visibility', 'public')
-        .limit(5);
-
       annotations?.forEach((ann) => {
+        const href = annotationHref(ann);
+        if (!href) return;
         searchResults.push({
           id: ann.id,
           type: 'annotation',
           title: ann.highlighted_text
             ? ann.highlighted_text.slice(0, 60) + (ann.highlighted_text.length > 60 ? '…' : '')
             : '批注',
-          subtitle: ann.comment
-            ? ann.comment.slice(0, 40) + (ann.comment.length > 40 ? '…' : '')
-            : '',
-          href: `/document/${ann.document_id}#annotation-${ann.id}`,
+          subtitle: ann.comment ? ann.comment.slice(0, 40) + (ann.comment.length > 40 ? '…' : '') : '',
+          href,
         });
       });
     } catch {
       // Network / query errors: fall through with whatever we collected
     } finally {
-      setResults(searchResults);
-      setIsSearching(false);
+      if (!signal.aborted) {
+        setResults(searchResults);
+        setIsSearching(false);
+      }
     }
   }, []);
 
   // Debounced search
   useEffect(() => {
+    const controller = new AbortController();
     const timer = setTimeout(() => {
-      performSearch(query);
+      performSearch(query, controller.signal);
     }, 300);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
   }, [query, performSearch]);
 
   const handleSelect = (result: SearchResult) => {
@@ -161,20 +170,27 @@ export function SearchCommand() {
       {/* Prominent centered trigger, matching the navbar */}
       <button
         onClick={() => setOpen(true)}
-        className="flex h-9 w-full max-w-sm items-center gap-2 rounded-xl border border-border bg-muted/40 px-3 text-sm text-muted-foreground transition-colors hover:border-primary/30 hover:bg-muted hover:text-foreground"
+        aria-label="搜索文献、作者、批注或用户"
+        className="flex size-10 items-center justify-center gap-2 rounded-full border-transparent lg:w-full lg:max-w-[320px] lg:justify-start lg:border lg:border-border lg:bg-muted/50 lg:px-4 text-sm text-muted-foreground transition-colors hover:border-primary/30 hover:bg-muted hover:text-foreground"
       >
         <Search className="h-4 w-4" />
-        <span>搜索文档、批注、用户...</span>
-        <kbd className="ml-auto hidden rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground sm:inline-block">
+        <span className="hidden truncate lg:block">搜索文献、作者、批注…</span>
+        <kbd className="ml-auto hidden rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground xl:inline-block">
           ⌘K
         </kbd>
       </button>
 
-      <CommandDialog open={open} onOpenChange={setOpen}>
+      <CommandDialog
+        title="全站搜索"
+        description="输入文献标题、作者、用户或批注关键词"
+        className="max-sm:top-[10%]"
+        open={open}
+        onOpenChange={setOpen}
+      >
         {/* shouldFilter=false: results come pre-filtered from the server */}
         <Command shouldFilter={false}>
           <CommandInput
-            placeholder="搜索文档、用户或批注..."
+            placeholder="搜索文献、作者、用户或批注…"
             value={query}
             onValueChange={setQuery}
           />
@@ -185,9 +201,7 @@ export function SearchCommand() {
               </div>
             ) : (
               <>
-                <CommandEmpty>
-                  {query.trim() ? '未找到结果' : '输入关键词开始搜索'}
-                </CommandEmpty>
+                <CommandEmpty>{query.trim() ? '未找到结果' : '输入关键词开始搜索'}</CommandEmpty>
                 {Object.entries(grouped).map(([type, items]) => {
                   const Icon = iconMap[type] ?? Search;
                   return (
@@ -203,9 +217,7 @@ export function SearchCommand() {
                           <div className="min-w-0 flex-1">
                             <p className="truncate text-sm">{result.title}</p>
                             {result.subtitle && (
-                              <p className="truncate text-xs text-muted-foreground">
-                                {result.subtitle}
-                              </p>
+                              <p className="truncate text-xs text-muted-foreground">{result.subtitle}</p>
                             )}
                           </div>
                         </CommandItem>
