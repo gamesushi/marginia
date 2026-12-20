@@ -3,6 +3,7 @@
 import { useMemo, useCallback, useState, useEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import rehypeRaw from 'rehype-raw';
 import type { Components } from 'react-markdown';
 import { rehypeAnnotate, type AnnRange } from '@/lib/rehype-annotate';
 import Link from 'next/link';
@@ -162,6 +163,15 @@ export function ParagraphBlock({
           <a {...domProps(props)} href={href} target="_blank" rel="noopener noreferrer" />
         );
       },
+      video: (props) => (
+        <video
+          {...domProps(props)}
+          controls
+          playsInline
+          preload="metadata"
+          className="my-4 w-full max-w-2xl rounded-lg border border-border bg-black"
+        />
+      ),
       mark: ({ node, children }) => {
         const props = (node?.properties || {}) as Record<string, unknown>;
         const ids = String(props.dataAnnIds ?? '')
@@ -280,7 +290,11 @@ export function ParagraphBlock({
         <div data-text-content>
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
-            rehypePlugins={[[rehypeAnnotate, annRanges]]}
+            rehypePlugins={
+              /<video\b/i.test(mdSource)
+                ? [rehypeRaw, [rehypeAnnotate, annRanges]]
+                : [[rehypeAnnotate, annRanges]]
+            }
             components={mdComponents}
           >
             {mdSource}

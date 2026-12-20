@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, Fragment, type ReactNode, type ComponentType } from 'react';
 import Link from 'next/link';
 import { Input } from '@/components/ui/input';
-import { Plus, BookOpen, Filter, Globe, Lock, TrendingUp, Users, Clock, User, ChevronRight, Calendar } from 'lucide-react';
+import { Plus, BookOpen, Filter, Globe, Lock, TrendingUp, Users, Clock, User, ChevronRight, Calendar, Megaphone, Sprout } from 'lucide-react';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/components/providers/auth-provider';
 import { DocumentCard } from '@/components/documents/document-card';
@@ -13,6 +13,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 import type { Annotation, Document, VisibilityType, DocumentStatus, Category } from '@/lib/types';
 import { VisibilityMenu } from '@/components/documents/visibility-menu';
+import { BatchOfflineButton } from '@/components/offline/batch-offline-button';
 import { categoryLabel } from '@/lib/categories';
 
 type LibraryTab = 'public' | 'mine';
@@ -89,6 +90,8 @@ export default function LibraryPage() {
 // 洞察板块拆分为「财经」「商业」两个子板块，人物按下列顺序展示。
 const PERSON_ORDER = ['查理·芒格', '段永平', '沃伦·巴菲特']; // 财经
 const BUSINESS_PERSON_ORDER = ['Dan Koe', '张一鸣', '黄峥']; // 商业
+const COMMS_PERSON_ORDER = ['Max | The Chart Guy', 'Deniz Sancar', 'Benjamin Chan']; // 传播 / KOL
+const GROWTH_PERSON_ORDER = ['Noah | Anti Bear Thesis']; // 成长 / KOL
 
 // Preferred display order + Chinese labels for the English folder slugs.
 const CATEGORY_LABELS: Record<string, string> = {
@@ -98,6 +101,8 @@ const CATEGORY_LABELS: Record<string, string> = {
   Berkshire_Hathaway_Annual_Meeting: '伯克希尔股东大会',
   // Charlie Munger
   Wesco_Letter_to_Shareholders: 'Wesco 致股东信',
+  // 传播 / KOL
+  KOL合集: 'KOL 合集',
 };
 const MISC_CATEGORY = '其他';
 
@@ -180,32 +185,43 @@ function Folder({
   icon: Icon,
   count,
   defaultOpen = false,
+  action,
   children,
 }: {
   title: string;
   icon?: ComponentType<{ className?: string }>;
   count: number;
   defaultOpen?: boolean;
+  /** Optional header action (e.g. batch offline download) rendered beside
+   *  the count. It stops propagation so it never toggles the folder. */
+  action?: ReactNode;
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
     <div className="rounded-lg border border-border/40 bg-card/30">
-      <button
-        type="button"
-        aria-expanded={open} onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm transition-colors hover:bg-foreground/5"
-      >
-        <ChevronRight
-          className={cn(
-            'h-4 w-4 shrink-0 text-muted-foreground transition-transform',
-            open && 'rotate-90'
-          )}
-        />
-        {Icon && <Icon className="h-4 w-4 shrink-0 text-primary" />}
-        <span className="font-medium">{title}</span>
-        <span className="ml-auto text-xs text-muted-foreground">{count} 篇</span>
-      </button>
+      <div className="flex w-full items-center pr-2 transition-colors hover:bg-foreground/5">
+        <button
+          type="button"
+          aria-expanded={open} onClick={() => setOpen((o) => !o)}
+          className="flex min-w-0 flex-1 items-center gap-2 px-3 py-2.5 text-left text-sm"
+        >
+          <ChevronRight
+            className={cn(
+              'h-4 w-4 shrink-0 text-muted-foreground transition-transform',
+              open && 'rotate-90'
+            )}
+          />
+          {Icon && <Icon className="h-4 w-4 shrink-0 text-primary" />}
+          <span className="truncate font-medium">{title}</span>
+          <span className="ml-auto shrink-0 text-xs text-muted-foreground">{count} 篇</span>
+        </button>
+        {action && (
+          <div onClick={(e) => e.stopPropagation()} className="shrink-0">
+            {action}
+          </div>
+        )}
+      </div>
       {open && <div className="px-3 pb-3">{children}</div>}
     </div>
   );
@@ -266,6 +282,7 @@ function FolderGroup({
   sortDocs,
   defaultOpen = true,
   renderCard,
+  batchDownload = false,
 }: {
   title: string;
   docs: Document[];
@@ -275,10 +292,21 @@ function FolderGroup({
   /** Optional custom card renderer (e.g. owner-only actions). Falls back to
    *  the default DocumentCard when not provided. */
   renderCard?: (doc: Document) => ReactNode;
+  /** Show a batch offline-download button for this group. */
+  batchDownload?: boolean;
 }) {
   if (docs.length === 0) return null;
   return (
-    <Folder title={title} count={docs.length} defaultOpen={defaultOpen}>
+    <Folder
+      title={title}
+      count={docs.length}
+      defaultOpen={defaultOpen}
+      action={
+        batchDownload ? (
+          <BatchOfflineButton ids={docs.map((d) => d.id)} label={title} />
+        ) : undefined
+      }
+    >
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
         {sortDocs(docs).map((doc) =>
           renderCard ? (
@@ -294,6 +322,88 @@ function FolderGroup({
         )}
       </div>
     </Folder>
+  );
+}
+
+// Category → person two-level folder tree. Used by 传播, where the bookhub
+// category (KOL 合集) is the sub-board and the author sits one level below it.
+function CategoryPersonFolders({
+  insights,
+  personOrder,
+  snippets,
+  sortDocs,
+}: {
+  insights: Document[];
+  personOrder: string[];
+  snippets: Map<string, Annotation>;
+  sortDocs: (list: Document[]) => Document[];
+}) {
+  const byCat = new Map<string, Document[]>();
+  for (const d of insights) {
+    const key = categoryOf(d);
+    if (!byCat.has(key)) byCat.set(key, []);
+    byCat.get(key)!.push(d);
+  }
+  const categories = Array.from(byCat.entries()).sort((a, b) => {
+    if (a[0] === MISC_CATEGORY) return 1;
+    if (b[0] === MISC_CATEGORY) return -1;
+    return bookhubCategoryLabel(a[0]).localeCompare(bookhubCategoryLabel(b[0]));
+  });
+
+  return (
+    <div className="space-y-2">
+      {categories.map(([cat, catDocs]) => {
+        const catLabel = bookhubCategoryLabel(cat);
+        const byPerson = new Map<string, Document[]>();
+        for (const d of catDocs) {
+          const person = d.author || '未知作者';
+          if (!byPerson.has(person)) byPerson.set(person, []);
+          byPerson.get(person)!.push(d);
+        }
+        const persons = Array.from(byPerson.entries()).sort((a, b) => {
+          const ia = personOrder.indexOf(a[0]);
+          const ib = personOrder.indexOf(b[0]);
+          return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
+        });
+        return (
+          <Folder
+            key={cat}
+            title={catLabel}
+            count={catDocs.length}
+            defaultOpen
+            action={
+              <BatchOfflineButton ids={catDocs.map((d) => d.id)} label={catLabel} />
+            }
+          >
+            <div className="space-y-2 pt-1">
+              {persons.map(([person, personDocs]) => (
+                <Folder
+                  key={person}
+                  title={person}
+                  icon={User}
+                  count={personDocs.length}
+                  defaultOpen
+                  action={
+                    <BatchOfflineButton ids={personDocs.map((d) => d.id)} label={person} />
+                  }
+                >
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
+                    {sortDocs(personDocs).map((doc) => (
+                      <DocumentCard
+                        key={doc.id}
+                        document={doc}
+                        recentAnnotation={snippets.get(doc.id)}
+                        timestamp={timestampOf(doc)?.label}
+                      />
+                    ))}
+                  </div>
+                </Folder>
+              ))}
+            </div>
+          </Folder>
+        );
+      })}
+    </div>
   );
 }
 
@@ -336,6 +446,12 @@ function PersonFolders({
           icon={User}
           count={g.docs.length}
           defaultOpen
+          action={
+            <BatchOfflineButton
+              ids={g.docs.map((d) => d.id)}
+              label={g.person}
+            />
+          }
         >
           <div className="space-y-2 pt-1">
             {/* Named category folders (keep the sub-folder layer). */}
@@ -503,7 +619,9 @@ function PublicLibrary() {
   const matches = documents.filter(d => [d.title, d.author].some(value => value?.toLowerCase().includes(term)));
 
   const financeSet = new Set(PERSON_ORDER);
-  const whitelist = new Set<string>([...PERSON_ORDER, ...BUSINESS_PERSON_ORDER]);
+  const commsSet = new Set(COMMS_PERSON_ORDER);
+  const growthSet = new Set(GROWTH_PERSON_ORDER);
+  const whitelist = new Set<string>([...PERSON_ORDER, ...BUSINESS_PERSON_ORDER, ...COMMS_PERSON_ORDER, ...GROWTH_PERSON_ORDER]);
 
   // 财经: the three value-investing thinkers (all insight-tagged).
   const financeDocs = documents.filter((d) => isInsight(d) && financeSet.has(d.author));
@@ -513,6 +631,10 @@ function PublicLibrary() {
     (d) => isInsight(d) && (d.author === '张一鸣' || d.author === '黄峥')
   );
   const businessDocs = [...danKoeDocs, ...businessInsightDocs];
+  // 传播: KOL growth / distribution insights (insight-tagged).
+  const commsDocs = documents.filter((d) => isInsight(d) && commsSet.has(d.author));
+  // 成长: KOL personal-growth / escape-the-rat-race insights (insight-tagged).
+  const growthDocs = documents.filter((d) => isInsight(d) && growthSet.has(d.author));
   // Anything outside the whitelist (e.g. a future non-Dan-Koe business doc)
   // is handled separately by category, never merged into a person folder.
   const otherDocs = documents.filter((d) => !whitelist.has(d.author));
@@ -549,7 +671,15 @@ function PublicLibrary() {
       <Input type="search" aria-label="筛选公共书库" className="h-11 max-w-lg bg-card" placeholder="按文献标题或作者筛选" value={filter} onChange={event => setFilter(event.target.value)} />
       {failed ? <p role="alert">书库加载失败。<button onClick={() => location.reload()} className="underline">重试</button></p> :
        !loading && term ? <>
-        <p role="status" className="text-sm text-muted-foreground">找到 {matches.length} 篇文献 <button className="ml-2 text-primary" onClick={() => setFilter('')}>清除筛选</button></p>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p role="status" className="text-sm text-muted-foreground">找到 {matches.length} 篇文献 <button className="ml-2 text-primary" onClick={() => setFilter('')}>清除筛选</button></p>
+          {matches.length > 0 && (
+            <BatchOfflineButton
+              ids={matches.map((d) => d.id)}
+              label={`筛选结果（${matches.length} 篇）`}
+            />
+          )}
+        </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{sortDocs(matches).map(doc =>
           <DocumentCard key={doc.id} document={doc} recentAnnotation={snippets.get(doc.id)} />
         )}</div>
@@ -610,6 +740,40 @@ function PublicLibrary() {
                 />
               </div>
             )}
+
+            {/* Sub-board: 传播 */}
+            {commsDocs.length > 0 && (
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 pl-1">
+                  <Megaphone className="h-4 w-4 text-primary/70" />
+                  <h3 className="font-semibold">传播</h3>
+                  <span className="text-xs text-muted-foreground">{commsDocs.length} 篇</span>
+                </div>
+                <CategoryPersonFolders
+                  insights={commsDocs}
+                  personOrder={COMMS_PERSON_ORDER}
+                  snippets={snippets}
+                  sortDocs={sortDocs}
+                />
+              </div>
+            )}
+
+            {/* Sub-board: 成长 */}
+            {growthDocs.length > 0 && (
+              <div className="space-y-2">
+                <div className="flex items-center gap-2 pl-1">
+                  <Sprout className="h-4 w-4 text-primary/70" />
+                  <h3 className="font-semibold">成长</h3>
+                  <span className="text-xs text-muted-foreground">{growthDocs.length} 篇</span>
+                </div>
+                <CategoryPersonFolders
+                  insights={growthDocs}
+                  personOrder={GROWTH_PERSON_ORDER}
+                  snippets={snippets}
+                  sortDocs={sortDocs}
+                />
+              </div>
+            )}
           </div>
 
           {/* Outliers handled separately, never merged into a person folder. */}
@@ -620,6 +784,7 @@ function PublicLibrary() {
               docs={g.docs}
               snippets={snippets}
               sortDocs={sortDocs}
+              batchDownload
             />
           ))}
         </section>
@@ -734,6 +899,7 @@ function MyLibrary() {
               title={g.folder}
               docs={g.docs}
               sortDocs={(list) => list}
+              batchDownload
               renderCard={(doc) => (
                 <DocumentCard
                   document={doc}

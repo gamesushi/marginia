@@ -3,6 +3,7 @@
 import { Fragment } from 'react';
 import { Loader2 } from 'lucide-react';
 import { ParagraphBlock } from './paragraph-block';
+import { langMatches } from '@/lib/lang-blocks';
 import type { Chapter, Paragraph, Annotation, LangMode } from '@/lib/types';
 
 // Reasonable height for a "still loading" placeholder. Previously this was
@@ -23,53 +24,64 @@ type RenderUnit =
   | { kind: 'normal'; paragraph: Paragraph }
   | { kind: 'lang'; lang: string; paragraphs: Paragraph[] };
 
-const OPEN_RE = /^:::lang\s+(\w+)\s*$/;
-const WHOLE_RE = /^:::lang\s+(\w+)\s*\n([\s\S]*?)\n:::\s*$/;
+const OPEN_RE = /^:::lang\s+([^\s]+)\s*$/;
+const OPEN_INLINE_RE = /^:::lang\s+([^\s]+)\s+(.*)$/;
 const CLOSE_RE = /^:::\s*$/;
 
+/**
+ * Scan line by line rather than paragraph by paragraph. The importer splits on
+ * blank lines, so a closing fence followed immediately by the next opening
+ * fence (very common: `:::\n:::lang chs`) lands in ONE paragraph. Treating that
+ * paragraph as plain text was what leaked literal `:::lang chs` into the page.
+ */
 function buildRenderUnits(paragraphs: Paragraph[]): RenderUnit[] {
   const units: RenderUnit[] = [];
-  let i = 0;
+  let lang: string | null = null;
+  let inner: Paragraph[] = [];
 
-  while (i < paragraphs.length) {
-    const p = paragraphs[i];
-    const trimmed = p.content.trim();
-    const whole = WHOLE_RE.exec(trimmed);
+  const flushLang = () => {
+    if (lang !== null) units.push({ kind: 'lang', lang, paragraphs: inner });
+    lang = null;
+    inner = [];
+  };
 
-    if (whole) {
-      // Whole block survived as a single paragraph.
-      const inner: Paragraph = { ...p, content: whole[2].trim() };
-      units.push({ kind: 'lang', lang: whole[1], paragraphs: [inner] });
-      i++;
-      continue;
-    }
+  for (const p of paragraphs) {
+    const lines = p.content.split('\n');
+    let buffer: string[] = [];
 
-    const open = OPEN_RE.exec(trimmed);
-    if (open) {
-      const lang = open[1];
-      const inner: Paragraph[] = [];
-      i++;
-      while (i < paragraphs.length && !CLOSE_RE.test(paragraphs[i].content.trim())) {
-        inner.push(paragraphs[i]);
-        i++;
+    const flushBuffer = () => {
+      if (buffer.length === 0) return;
+      // Keep the original paragraph object (and its exact text) when no
+      // markers were found inside it — annotation offsets stay valid.
+      const isWhole = buffer.length === lines.length;
+      const para = isWhole
+        ? p
+        : { ...p, content: buffer.join('\n').trim() };
+      if (lang !== null) inner.push(para);
+      else units.push({ kind: 'normal', paragraph: para });
+      buffer = [];
+    };
+
+    for (const line of lines) {
+      const trimmed = line.trim();
+      const open = OPEN_RE.exec(trimmed) || OPEN_INLINE_RE.exec(trimmed);
+      if (open) {
+        flushBuffer();
+        flushLang();
+        lang = open[1];
+        if (open[2]?.trim()) buffer.push(open[2]);
+        continue;
       }
-      // Consume the closing `:::` marker (if present).
-      if (i < paragraphs.length && CLOSE_RE.test(paragraphs[i].content.trim())) {
-        i++;
+      if (CLOSE_RE.test(trimmed)) {
+        flushBuffer();
+        flushLang();
+        continue;
       }
-      units.push({ kind: 'lang', lang, paragraphs: inner });
-      continue;
+      buffer.push(line);
     }
-
-    if (CLOSE_RE.test(trimmed)) {
-      // Stray closing marker — skip.
-      i++;
-      continue;
-    }
-
-    units.push({ kind: 'normal', paragraph: p });
-    i++;
+    flushBuffer();
   }
+  flushLang();
 
   return units;
 }
@@ -121,9 +133,8 @@ export function ChapterSection({
           }
 
           // Language unit — only render when it matches the active mode.
-          if (langMode !== 'both' && langMode !== unit.lang) {
-            return null;
-          }
+          // `common` blocks (tables/figures) stay visible in every mode.
+          if (!langMatches(unit.lang, langMode)) return null;
           return (
             <Fragment key={`lang-${idx}`}>
               {unit.paragraphs.map((p) => (

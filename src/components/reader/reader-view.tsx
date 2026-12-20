@@ -20,14 +20,16 @@ import { useReaderSettings } from '@/hooks/use-reader-settings';
 import { useIsMobile } from '@/hooks/use-is-mobile';
 import { useAuth } from '@/components/providers/auth-provider';
 import { toast } from 'sonner';
+import type { OfflineDocument } from '@/lib/offline-db';
 import type { Document, Chapter, AnnotationVisibility, LangMode, TextSelection } from '@/lib/types';
 
 interface ReaderViewProps {
   document: Document;
   chapters: Chapter[];
+  offlineBundle?: OfflineDocument | null;
 }
 
-export function ReaderView({ document, chapters }: ReaderViewProps) {
+export function ReaderView({ document, chapters, offlineBundle }: ReaderViewProps) {
   const router = useRouter();
   const pathname = usePathname();
   const { user } = useAuth();
@@ -40,9 +42,9 @@ export function ReaderView({ document, chapters }: ReaderViewProps) {
     createAnnotation,
     deleteAnnotation,
     toggleLike,
-  } = useAnnotations(document.id);
+  } = useAnnotations(document.id, offlineBundle);
   const { paragraphsByChapter, loadingChapters, loadChapter } =
-    useChapterParagraphs(chapters);
+    useChapterParagraphs(chapters, offlineBundle);
 
   // bookhub-imported docs store raw Markdown in paragraph content → render it.
   // Also render any document whose format is 'markdown' (e.g. zelda imports) as Markdown.

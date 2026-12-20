@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useLinkedAnnotationId } from './use-annotation-link';
 import { createClient } from '@/lib/supabase/client';
 import { notify } from '@/lib/notify';
+import type { OfflineDocument } from '@/lib/offline-db';
 import type {
   Annotation,
   AnnotationType,
@@ -29,7 +30,7 @@ interface CreateAnnotationData {
   color: string;
 }
 
-export function useAnnotations(documentId: string) {
+export function useAnnotations(documentId: string, offlineBundle?: OfflineDocument | null) {
   const linkedId = useLinkedAnnotationId();
   const [annotations, setAnnotations] = useState<Annotation[]>([]);
   const [loading, setLoading] = useState(true);
@@ -47,6 +48,15 @@ export function useAnnotations(documentId: string) {
   // Fetch annotations for the document
   const fetchAnnotations = useCallback(async (signal: AbortSignal) => {
     setLoading(true);
+    // Offline: serve annotations from the saved bundle. Skip "likes" lookup
+    // and never attempt writes against Supabase.
+    if (offlineBundle) {
+      if (!signal.aborted) {
+        setAnnotations(offlineBundle.annotations || []);
+        setLoading(false);
+      }
+      return;
+    }
     try {
       const { data, error } = await supabase
         .from('annotations')
@@ -92,7 +102,7 @@ export function useAnnotations(documentId: string) {
     } finally {
       if (!signal.aborted) setLoading(false);
     }
-  }, [supabase, documentId, currentUserId, linkedId]);
+  }, [supabase, documentId, currentUserId, linkedId, offlineBundle]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -127,6 +137,7 @@ export function useAnnotations(documentId: string) {
   // Create a new annotation
   const createAnnotation = useCallback(
     async (data: CreateAnnotationData) => {
+      if (offlineBundle) return null;
       if (!currentUserId) return null;
 
       const { data: newAnnotation, error } = await supabase
@@ -154,12 +165,13 @@ export function useAnnotations(documentId: string) {
       setAnnotations((prev) => [...prev, newAnnotation as Annotation]);
       return newAnnotation as Annotation;
     },
-    [supabase, currentUserId]
+    [supabase, currentUserId, offlineBundle]
   );
 
   // Delete an annotation
   const deleteAnnotation = useCallback(
     async (id: string) => {
+      if (offlineBundle) return;
       const annotation = annotations.find((a) => a.id === id);
       if (!annotation) return;
 
@@ -175,12 +187,13 @@ export function useAnnotations(documentId: string) {
 
       setAnnotations((prev) => prev.filter((a) => a.id !== id));
     },
-    [supabase, annotations]
+    [supabase, annotations, offlineBundle]
   );
 
   // Toggle like on an annotation
   const toggleLike = useCallback(
     async (annotationId: string) => {
+      if (offlineBundle) return;
       if (!currentUserId) return;
 
       const annotation = annotations.find((a) => a.id === annotationId);
@@ -227,7 +240,7 @@ export function useAnnotations(documentId: string) {
         );
       }
     },
-    [supabase, currentUserId, annotations]
+    [supabase, currentUserId, annotations, offlineBundle]
   );
 
   return {

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { createClient } from '@/lib/supabase/client';
+import type { OfflineDocument } from '@/lib/offline-db';
 import type { Chapter, Paragraph } from '@/lib/types';
 
 const PAGE_SIZE = 1000;
@@ -9,8 +10,11 @@ const PAGE_SIZE = 1000;
 /**
  * Lazily load paragraphs one chapter at a time, so opening a large book
  * doesn't fetch (or render) the entire text up front.
+ *
+ * When an `offlineBundle` is provided, paragraphs come from the locally saved
+ * copy in IndexedDB instead of Supabase — no network required.
  */
-export function useChapterParagraphs(chapters: Chapter[]) {
+export function useChapterParagraphs(chapters: Chapter[], offlineBundle?: OfflineDocument | null) {
   const supabase = useMemo(() => createClient(), []);
   const [paragraphsByChapter, setParagraphsByChapter] = useState<
     Map<string, Paragraph[]>
@@ -24,6 +28,20 @@ export function useChapterParagraphs(chapters: Chapter[]) {
     const loadedRef = useRef<Set<string>>(new Set());
     const inflightRef = useRef<Set<string>>(new Set());
 
+    // Pre-index offline paragraphs by chapter for O(1) lookup.
+    const offlineByChapter = useMemo(() => {
+      const map = new Map<string, Paragraph[]>();
+      if (offlineBundle) {
+        for (const p of offlineBundle.paragraphs) {
+          const arr = map.get(p.chapter_id) || [];
+          arr.push(p);
+          map.set(p.chapter_id, arr);
+        }
+        for (const arr of map.values()) arr.sort((a, b) => a.order_index - b.order_index);
+      }
+      return map;
+    }, [offlineBundle]);
+
   const loadChapter = useCallback(
     async (chapterId: string) => {
       if (loadedRef.current.has(chapterId) || inflightRef.current.has(chapterId)) {
@@ -33,6 +51,14 @@ export function useChapterParagraphs(chapters: Chapter[]) {
       setLoadingChapters((prev) => new Set(prev).add(chapterId));
 
       try {
+        // Offline path: serve from the saved bundle.
+        if (offlineBundle) {
+          const all = offlineByChapter.get(chapterId) || [];
+          loadedRef.current.add(chapterId);
+          setParagraphsByChapter((prev) => new Map(prev).set(chapterId, all));
+          return;
+        }
+
         const all: Paragraph[] = [];
         for (let from = 0; ; from += PAGE_SIZE) {
           const { data, error } = await supabase
@@ -61,7 +87,7 @@ export function useChapterParagraphs(chapters: Chapter[]) {
         });
       }
     },
-    [supabase]
+    [supabase, offlineBundle, offlineByChapter]
   );
 
   // Eagerly load the first two chapters

@@ -3,15 +3,16 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/components/providers/auth-provider';
-import { Home, Compass, Library, Users, BookMarked, LineChart } from 'lucide-react';
+import { Home, Compass, Library, Users, BookMarked, LineChart, Download } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const items = [
   { label: '发现', href: '/discover', icon: Compass },
   { label: '书库', href: '/library', icon: Library },
+  { label: '离线', href: '/offline', icon: Download },
   { label: 'Wiki', href: '/wiki', icon: BookMarked },
   { label: '洞见', href: '/insights', icon: LineChart },
-  { label: '活跃', href: '/active', icon: Users },
+  { label: '活跃', href: '/active', icon: Users, mobileHidden: true },
   { label: '动态', href: '/home', icon: Home },
 ];
 
@@ -28,7 +29,7 @@ export function Navigation({ mobile = false }: { mobile?: boolean }) {
       }
     >
       {items
-        .filter((item) => user || item.href !== '/home')
+        .filter((item) => (user || item.href !== '/home') && !(mobile && item.mobileHidden))
         .map(({ label, href, icon: Icon }) => {
           const active = pathname === href || pathname.startsWith(href + '/');
           return (

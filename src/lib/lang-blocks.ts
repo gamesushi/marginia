@@ -8,13 +8,18 @@ const CHINESE = new Set(['chs', 'ch', 'cn', 'zh', 'zho', 'chi', 'chinese', '中�
 const ENGLISH = new Set(['eng', 'en', 'english']);
 const JAPANESE = new Set(['jpn', 'ja', 'jp', 'japanese', '日本語', '日文']);
 
-const OPEN_RE = /^:::lang\s+(\w+)\s*$/;
-const OPEN_INLINE_RE = /^:::lang\s+(\w+)\s+(.*)$/;
+const OPEN_RE = /^:::lang\s+([^\s]+)\s*$/;
+const OPEN_INLINE_RE = /^:::lang\s+([^\s]+)\s+(.*)$/;
 const CLOSE_RE = /^:::\s*$/;
 
-function langMatches(lang: string, mode: LangMode): boolean {
+// Shared content (tables, figures, code) is intentionally not tied to one
+// language — it must stay visible in every single-language mode.
+const SHARED = new Set(['common', 'all', 'shared']);
+
+export function langMatches(lang: string, mode: LangMode): boolean {
   const l = lang.toLowerCase();
   if (mode === 'both') return true;
+  if (SHARED.has(l)) return true;
   if (mode === 'chs') return CHINESE.has(l);
   if (mode === 'eng') return ENGLISH.has(l);
   if (mode === 'jpn') return JAPANESE.has(l);
@@ -22,7 +27,7 @@ function langMatches(lang: string, mode: LangMode): boolean {
 }
 
 export function hasLangBlocks(md: string): boolean {
-  return /:::lang\s+\w+/i.test(md);
+  return /:::lang\s+[^\s]+/i.test(md);
 }
 
 /**

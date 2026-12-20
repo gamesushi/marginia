@@ -28,6 +28,8 @@ import { PdfPageView, type NormRect } from './pdf-page';
 import { useAnnotationView, useOpenAnnotation } from '@/hooks/use-annotation-link';
 import { useAnnotations } from '@/hooks/use-annotations';
 import { downloadDocument } from '@/lib/document-file';
+import { getOfflinePdf, type OfflineDocument } from '@/lib/offline-db';
+import { OfflineButton } from '@/components/offline/offline-button';
 import { useWikiSpace } from '@/hooks/use-wiki-space';
 import { useAuth } from '@/components/providers/auth-provider';
 import { toast } from 'sonner';
@@ -52,9 +54,10 @@ interface PdfSelection {
 
 interface PdfReaderProps {
   document: Document;
+  offlineBundle?: OfflineDocument | null;
 }
 
-export function PdfReader({ document: doc }: PdfReaderProps) {
+export function PdfReader({ document: doc, offlineBundle }: PdfReaderProps) {
   const router = useRouter();
   const pathname = usePathname();
   const { user } = useAuth();
@@ -94,7 +97,7 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
     createAnnotation,
     deleteAnnotation,
     toggleLike,
-  } = useAnnotations(doc.id);
+  } = useAnnotations(doc.id, offlineBundle);
   const wikiSpace = useWikiSpace(doc.id);
 
   // ---- Load the PDF ----
@@ -105,7 +108,9 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
     (async () => {
       const pdfjs = await import('pdfjs-dist');
       pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs';
-      const file = await downloadDocument(doc.file_url);
+      // Prefer the cached PDF blob when reading offline.
+      const cached = offlineBundle ? await getOfflinePdf(doc.id) : null;
+      const file = cached || (await downloadDocument(doc.file_url));
       if (cancelled) return;
       loaded = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
       if (cancelled) {
@@ -148,7 +153,7 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
       cancelled = true;
       void loaded?.loadingTask.destroy();
     };
-  }, [doc.file_url]);
+  }, [doc.file_url, doc.id, offlineBundle]);
 
   // ---- Track the page closest to the viewport center ----
   useEffect(() => {
@@ -400,6 +405,10 @@ export function PdfReader({ document: doc }: PdfReaderProps) {
         </div>
 
         <div className="flex items-center gap-1">
+          {/* Offline save */}
+          <OfflineButton documentId={doc.id} />
+          <div className="w-px h-4 bg-border/50 mx-1" />
+
           {/* Zoom */}
           <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => zoom(-0.2)}>
             <Minus className="h-3 w-3" />

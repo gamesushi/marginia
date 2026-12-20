@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ThemeSwitcher } from '@/components/layout/theme-switcher';
+import { OfflineButton } from '@/components/offline/offline-button';
 import { useWikiSpace } from '@/hooks/use-wiki-space';
 import type { Document, ReaderSettings, LangMode } from '@/lib/types';
 
@@ -67,6 +68,10 @@ export function ReaderToolbar({
 
       {/* Right controls */}
       <div className="flex flex-wrap items-center gap-1">
+        {/* Offline save */}
+        <OfflineButton documentId={document.id} />
+        <div className="w-px h-4 bg-border/50 mx-1" />
+
         {/* Font size */}
         <Button
           variant="ghost"

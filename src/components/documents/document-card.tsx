@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils';
 import { MessageSquare, Users, Quote, Calendar } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { BookmarkButton } from '@/components/social/bookmark-button';
+import { OfflineButton } from '@/components/offline/offline-button';
 import type { Annotation, Document } from '@/lib/types';
 
 interface DocumentCardProps {
@@ -97,7 +98,8 @@ export function DocumentCard({
             <span className="tabular-nums">{timestamp}</span>
           </div>
         )}
-        <div className="relative z-20 ml-auto" onClick={(e) => { e.preventDefault(); e.stopPropagation(); }}>
+        <div className="relative z-20 ml-auto flex items-center gap-1" onClick={(e) => { e.preventDefault(); e.stopPropagation(); }}>
+          <OfflineButton documentId={document.id} />
           <BookmarkButton documentId={document.id} />
         </div>
         <Badge variant="secondary" className="text-[10px] px-1.5 py-0">
