@@ -36,8 +36,10 @@ const BOARD_TAGS = ['洞察', '财经', '商业', '传播', '成长'];
 const PERSON_TAGS = [
   '沃伦·巴菲特', '段永平', '查理·芒格', 'Dan Koe',
   '黄峥', '张一鸣', 'Max | The Chart Guy', 'Deniz Sancar',
-  'Benjamin Chan', 'Noah | Anti Bear Thesis', '埃隆·马斯克',
+  'Benjamin Chan', 'Noah | Anti Bear Thesis', '埃隆·马斯克', 'Elad Gil',
 ];
+// Free-form topic tags (e.g. KOL 合集 / AI) that cut across boards and people.
+const TOPIC_TAGS = ['KOL 合集', 'AI'];
 const TAG_ICON: Record<string, ComponentType<{ className?: string }>> = {
   洞察: TrendingUp, 财经: TrendingUp, 商业: Globe, 传播: Megaphone, 成长: Sprout,
 };
@@ -386,17 +388,20 @@ function PublicLibrary() {
   }
   const activeBoards = BOARD_TAGS.filter((t) => tagCounts[t] > 0);
   const activePeople = PERSON_TAGS.filter((t) => tagCounts[t] > 0);
+  const activeTopics = TOPIC_TAGS.filter((t) => tagCounts[t] > 0);
 
   const term = filter.trim().toLowerCase();
   const selBoards = activeBoards.filter((t) => selectedTags.has(t));
   const selPeople = activePeople.filter((t) => selectedTags.has(t));
+  const selTopics = activeTopics.filter((t) => selectedTags.has(t));
   // Across groups = AND, within a group = OR. Text search combines with AND.
   const matches = documents.filter((d) => {
     const tags = d.tags || [];
     const boardOk = selBoards.length === 0 || selBoards.some((t) => tags.includes(t));
     const peopleOk = selPeople.length === 0 || selPeople.some((t) => tags.includes(t));
+    const topicOk = selTopics.length === 0 || selTopics.some((t) => tags.includes(t));
     const textOk = !term || [d.title, d.author].some((v) => v?.toLowerCase().includes(term));
-    return boardOk && peopleOk && textOk;
+    return boardOk && peopleOk && topicOk && textOk;
   });
   const hasFilter = selectedTags.size > 0 || term.length > 0;
   const clearAll = () => { setSelectedTags(new Set()); setFilter(''); };
@@ -473,6 +478,20 @@ function PublicLibrary() {
                   ))}
                 </div>
               </div>
+              {activeTopics.length > 0 && (
+                <div className="flex items-start gap-3">
+                  <span className="mt-1.5 w-12 shrink-0 text-xs font-medium text-muted-foreground">主题</span>
+                  <div className="flex flex-wrap gap-2">
+                    {activeTopics.map((t) => (
+                      <TagChip
+                        key={t} label={t} count={tagCounts[t]}
+                        active={selectedTags.has(t)} onClick={() => toggleTag(t)}
+                        icon={Tag}
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
               {hasFilter && (
                 <div className="flex items-center gap-2 border-t pt-3 text-sm">
                   <Tag className="h-4 w-4 text-muted-foreground" />
