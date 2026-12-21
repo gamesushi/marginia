@@ -6,7 +6,12 @@
 // — English quotes are verbatim; Chinese translations and source links come
 // from the same archive. Each quote keeps a clickable source attribution.
 //
-// Usage: node scripts/import-musk-bilingual.mjs [--dry]
+// The quote cache is generated from the archive for 25 non-sensitive topics.
+// Use `node scripts/fetch-musk-quotes.mjs` to refresh it.
+//
+// Usage:
+//   node scripts/import-musk-bilingual.mjs --dry
+//   node scripts/import-musk-bilingual.mjs --refresh
 import { readFileSync, writeFileSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { createClient } from '@supabase/supabase-js';
@@ -14,11 +19,11 @@ import { createClient } from '@supabase/supabase-js';
 const DRY = process.argv.includes('--dry');
 const REFRESH = process.argv.includes('--refresh');
 const SEED_USER_ID = '4a05f686-caf3-463d-8aaa-66954a1782da';
-const API = 'https://elonmuskarchive.org/agents/quotes?topic=first-principles,work,failure,ai,mars,the-meaning-of-life&lang=zh&limit=500';
 const FILE_URL = 'bookhub://bookhub/insights/Elon_Musk/观点合集/Elon_Musk_Views_Bilingual.md';
 const MD_PATH = new URL('./musk-views-bilingual.md', import.meta.url);
-const TITLE = '埃隆·马斯克观点中英文对照（精选）';
-const DESCRIPTION = '87 条逐字核对的马斯克原话与中文译文，按第一性原理、工作、失败、AI、火星、生命意义分章，每条附原始出处。';
+const QUOTES_PATH = new URL('./musk-quotes-zh.json', import.meta.url);
+const TITLE = '埃隆·马斯克观点中英文对照（完整版）';
+const DESCRIPTION = '344 条逐字核对的马斯克原话与中文译文，按 25 个主题分章，每条附原始出处链接。';
 
 const TOPIC_TITLES = {
   'first-principles': '第一性原理',
@@ -27,8 +32,33 @@ const TOPIC_TITLES = {
   ai: '人工智能',
   mars: '火星',
   'the-meaning-of-life': '生命的意义',
+  money: '金钱',
+  happiness: '幸福',
+  fear: '恐惧',
+  death: '死亡',
+  love: '爱',
+  marriage: '婚姻',
+  kids: '孩子',
+  family: '家庭',
+  'his-childhood': '他的童年',
+  sleep: '睡眠',
+  loneliness: '孤独',
+  'the-brain': '大脑',
+  consciousness: '意识',
+  'the-simulation': '模拟',
+  aliens: '外星人',
+  books: '书籍',
+  education: '教育',
+  'video-games': '电子游戏',
+  'the-birth-rate': '出生率',
 };
-const TOPIC_ORDER = Object.keys(TOPIC_TITLES);
+// Existing six topics first so returning readers see familiar chapters early.
+const TOPIC_ORDER = [
+  'first-principles', 'work', 'failure', 'ai', 'mars', 'the-meaning-of-life',
+  'money', 'happiness', 'fear', 'death', 'love', 'marriage', 'kids', 'family',
+  'his-childhood', 'sleep', 'loneliness', 'the-brain', 'consciousness',
+  'the-simulation', 'aliens', 'books', 'education', 'video-games', 'the-birth-rate',
+];
 
 const raw = readFileSync(new URL('./.env.production', import.meta.url), 'utf8');
 const env = {};
@@ -73,7 +103,8 @@ function quoteBlock(q) {
   // Keep the citation language-neutral: source titles are often English event
   // names, which would look like an English leak in Chinese reading mode.
   // The link itself carries the full source context.
-  const source = [q.date, q.time ? `at ${q.time}` : null].filter(Boolean).join(', ');
+  const bits = [q.date, q.time].filter(Boolean);
+  const source = bits.join('，');
   const href = q.sourceUrl || q.url;
   return [
     ':::lang chs',
@@ -85,7 +116,7 @@ function quoteBlock(q) {
     ':::',
     '',
     ':::lang common',
-    `来源：Elon Musk, ${source} · [查看原始出处](${href})`,
+    `来源：Elon Musk，${source} · [查看原始出处](${href})`,
     ':::',
   ].join('\n');
 }
@@ -111,14 +142,16 @@ function buildMarkdown(quotes) {
     '## 说明',
     '',
     ':::lang common',
-    '资料来源：Elon Musk Archive（https://elonmuskarchive.org）。英文原话逐字核对，中文译文与出处链接来自该档案；每条语录都保留可点击的原始出处。本站仅作个人阅读与学习用途，版权归原作者及来源方所有。',
+    `资料来源：Elon Musk Archive（https://elonmuskarchive.org）。本合集覆盖 ${TOPIC_ORDER.length} 个主题、${quotes.length} 条语录，英文原话逐字核对，中文译文与出处链接来自该档案；每条语录都保留可点击的原始出处。本站仅作个人阅读与学习用途，版权归原作者及来源方所有。`,
     ':::',
     '',
   ];
 
   for (const topic of TOPIC_ORDER) {
+    const list = byTopic.get(topic);
+    if (!list || list.length === 0) continue;
     out.push(`## ${TOPIC_TITLES[topic]}`, '');
-    for (const q of byTopic.get(topic)) {
+    for (const q of list) {
       out.push(quoteBlock(q), '');
     }
   }
@@ -126,14 +159,14 @@ function buildMarkdown(quotes) {
 }
 
 async function main() {
-  console.log(`=== IMPORT MUSK BILINGUAL dry=${DRY} ===`);
-  const res = await fetch(API, { headers: { 'User-Agent': 'marginia-import/1.0' } });
-  if (!res.ok) throw new Error(`Archive API failed: ${res.status}`);
-  const data = await res.json();
-  const quotes = data.quotes || [];
-  if (quotes.length === 0) throw new Error('No quotes returned');
+  console.log(`=== IMPORT MUSK BILINGUAL dry=${DRY} refresh=${REFRESH} ===`);
+  const cache = JSON.parse(readFileSync(QUOTES_PATH, 'utf8'));
+  const quotes = cache.quotes || [];
+  if (quotes.length === 0) throw new Error('No quotes in cache');
   const missing = quotes.filter(q => !q.translation || !q.quote || !q.sourceUrl);
   if (missing.length) throw new Error(`${missing.length} quotes missing translation/source`);
+  const unknown = [...new Set(quotes.map(q => q.topic))].filter(t => !TOPIC_TITLES[t]);
+  if (unknown.length) throw new Error(`Unmapped topics: ${unknown.join(',')}`);
 
   const md = buildMarkdown(quotes);
   writeFileSync(MD_PATH, md, 'utf8');
@@ -145,39 +178,53 @@ async function main() {
 
   const sb = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
   const { data: ex } = await sb.from('documents').select('id').eq('file_url', FILE_URL).limit(1);
+  let docId;
   if (ex?.[0]) {
-    if (!REFRESH) { console.log(`\nSKIP (exists): id=${ex[0].id} (use --refresh to rebuild)`); return; }
-    const { error: delErr } = await sb.from('documents').delete().eq('id', ex[0].id);
-    if (delErr) { console.error(`refresh delete failed: ${delErr.message}`); process.exit(1); }
-    console.log(`REFRESH: removed old document ${ex[0].id}`);
+    docId = ex[0].id;
+    if (!REFRESH) { console.log(`\nSKIP (exists): id=${docId} (use --refresh to rebuild)`); return; }
+    // In-place refresh preserves the public URL of the already-published doc.
+    const { error: delParas } = await sb.from('paragraphs').delete().eq('document_id', docId);
+    if (delParas) { console.error(`paragraph delete failed: ${delParas.message}`); process.exit(1); }
+    const { error: delChapters } = await sb.from('chapters').delete().eq('document_id', docId);
+    if (delChapters) { console.error(`chapter delete failed: ${delChapters.message}`); process.exit(1); }
+    const { error: updErr } = await sb.from('documents').update({
+      title: TITLE,
+      description: DESCRIPTION,
+      file_size: statSync(MD_PATH).size,
+      chapter_count: chapters.length,
+      is_parsed: true,
+    }).eq('id', docId);
+    if (updErr) { console.error(`document update failed: ${updErr.message}`); process.exit(1); }
+    console.log(`REFRESH: updated existing document ${docId}`);
+  } else {
+    const { data: docRow, error: dbErr } = await sb.from('documents').insert({
+      user_id: SEED_USER_ID,
+      title: TITLE,
+      description: DESCRIPTION,
+      author: '埃隆·马斯克',
+      format: 'markdown',
+      visibility: 'public',
+      folder: null,
+      tags: ['洞察', '商业', '埃隆·马斯克', 'insight', 'bookhub'],
+      file_url: FILE_URL,
+      file_size: statSync(MD_PATH).size,
+      language: 'zh',
+      is_parsed: true,
+      chapter_count: chapters.length,
+    }).select('id').single();
+    if (dbErr) { console.error(`DB FAIL: ${dbErr.message}`); process.exit(1); }
+    docId = docRow.id;
   }
-
-  const { data: docRow, error: dbErr } = await sb.from('documents').insert({
-    user_id: SEED_USER_ID,
-    title: TITLE,
-    description: DESCRIPTION,
-    author: '埃隆·马斯克',
-    format: 'markdown',
-    visibility: 'public',
-    folder: null,
-    tags: ['洞察', '商业', '埃隆·马斯克', 'insight', 'bookhub'],
-    file_url: FILE_URL,
-    file_size: statSync(MD_PATH).size,
-    language: 'zh',
-    is_parsed: true,
-    chapter_count: chapters.length,
-  }).select('id').single();
-  if (dbErr) { console.error(`DB FAIL: ${dbErr.message}`); process.exit(1); }
 
   let total = 0;
   for (const ch of chapters) {
     const { data: chRow, error: chErr } = await sb.from('chapters').insert({
-      document_id: docRow.id, order_index: ch.order_index, title: ch.title,
+      document_id: docId, order_index: ch.order_index, title: ch.title,
       paragraph_count: ch.paragraphs.length,
     }).select('id').single();
     if (chErr) { console.error(`chapter fail: ${chErr.message}`); continue; }
     const rows = ch.paragraphs.map(p => ({
-      chapter_id: chRow.id, document_id: docRow.id, order_index: p.order_index,
+      chapter_id: chRow.id, document_id: docId, order_index: p.order_index,
       content: p.content, content_hash: sha256(p.content), word_count: p.content.length,
     }));
     for (let i = 0; i < rows.length; i += 500) {
@@ -186,6 +233,6 @@ async function main() {
     }
     total += rows.length;
   }
-  console.log(`\nOK: ${TITLE} — ${total} paragraphs (id=${docRow.id})`);
+  console.log(`\nOK: ${TITLE} — ${total} paragraphs (id=${docId})`);
 }
 main().catch(e => { console.error('FATAL', e); process.exit(1); });
