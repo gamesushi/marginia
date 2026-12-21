@@ -31,7 +31,7 @@ const sb = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_
 
 // --- Board / person mapping (keep in sync with library/page.tsx) ---
 const FINANCE = ['查理·芒格', '段永平', '沃伦·巴菲特'];
-const BUSINESS = ['Dan Koe', '张一鸣', '黄峥'];
+const BUSINESS = ['Dan Koe', '张一鸣', '黄峥', '埃隆·马斯克'];
 const COMMS = ['Max | The Chart Guy', 'Deniz Sancar', 'Benjamin Chan'];
 const GROWTH = ['Noah | Anti Bear Thesis'];
 const PERSON_BOARD = new Map();

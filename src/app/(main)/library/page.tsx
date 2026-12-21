@@ -36,7 +36,7 @@ const BOARD_TAGS = ['洞察', '财经', '商业', '传播', '成长'];
 const PERSON_TAGS = [
   '沃伦·巴菲特', '段永平', '查理·芒格', 'Dan Koe',
   '黄峥', '张一鸣', 'Max | The Chart Guy', 'Deniz Sancar',
-  'Benjamin Chan', 'Noah | Anti Bear Thesis',
+  'Benjamin Chan', 'Noah | Anti Bear Thesis', '埃隆·马斯克',
 ];
 const TAG_ICON: Record<string, ComponentType<{ className?: string }>> = {
   洞察: TrendingUp, 财经: TrendingUp, 商业: Globe, 传播: Megaphone, 成长: Sprout,
