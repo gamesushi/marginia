@@ -30,6 +30,17 @@ const REGISTRY = {
   '2133600992264380648': { handle: 'densancar', author: 'Deniz Sancar', dir: 'Deniz_Sancar', slug: 'How_to_turn_Claude_into_your_viral_content_team', tags: ['洞察', 'KOL 合集', '传播', 'Deniz Sancar', 'insight', 'bookhub'] },
   '2130369758831034744': { handle: 'antibearthesis', author: 'Noah | Anti Bear Thesis', dir: 'Noah_Anti_Bear_Thesis', slug: 'How_to_master_the_game_of_money', tags: ['洞察', 'KOL 合集', '成长', 'Noah | Anti Bear Thesis', 'insight', 'bookhub'] },
   '2132549562464149718': { handle: 'eladgil', author: 'Elad Gil', dir: 'Elad_Gil', slug: 'The_bitter_lesson_of_trace_storage', tags: ['洞察', 'KOL 合集', 'AI', 'Elad Gil', 'insight', 'bookhub'] },
+  '2128457620738720028': { handle: 'ItsMeBenChan', author: 'Benjamin Chan', dir: 'Benjamin_Chan', slug: '1000_days_of_twitter_growth_advice_in_7_minutes', tags: ['洞察', 'KOL 合集', '传播', 'Benjamin Chan', 'insight', 'bookhub'] },
+  '2114653397571825937': { handle: 'ItsMeBenChan', author: 'Benjamin Chan', dir: 'Benjamin_Chan', slug: 'How_to_revive_dead_accounts_with_twitter_articles', tags: ['洞察', 'KOL 合集', '传播', 'Benjamin Chan', 'insight', 'bookhub'] },
+  '2127363707655348356': { handle: 'ItsMeBenChan', author: 'Benjamin Chan', dir: 'Benjamin_Chan', slug: 'How_to_get_attention_the_lost_trust_era', tags: ['洞察', 'KOL 合集', '传播', 'Benjamin Chan', 'insight', 'bookhub'] },
+  '2100920752858161614': { handle: 'ItsMeBenChan', author: 'Benjamin Chan', dir: 'Benjamin_Chan', slug: 'How_to_post_content_that_gets_people_to_pay_you', tags: ['洞察', 'KOL 合集', '传播', 'Benjamin Chan', 'insight', 'bookhub'] },
+  '2121527434873061815': { handle: 'ItsMeBenChan', author: 'Benjamin Chan', dir: 'Benjamin_Chan', slug: 'Ten_days_to_sell_a_5000_offer_on_twitter', tags: ['洞察', 'KOL 合集', '传播', 'Benjamin Chan', 'insight', 'bookhub'] },
+  '2119725149717225779': { handle: 'ItsMeBenChan', author: 'Benjamin Chan', dir: 'Benjamin_Chan', slug: 'Posting_online_is_the_highest_roi_decision', tags: ['洞察', 'KOL 合集', '传播', 'Benjamin Chan', 'insight', 'bookhub'] },
+  '2118321313853108695': { handle: 'ItsMeBenChan', author: 'Benjamin Chan', dir: 'Benjamin_Chan', slug: 'How_we_use_lead_magnets_to_book_20_to_30_calls', tags: ['洞察', 'KOL 合集', '传播', 'Benjamin Chan', 'insight', 'bookhub'] },
+  '2117191350223548499': { handle: 'ItsMeBenChan', author: 'Benjamin Chan', dir: 'Benjamin_Chan', slug: 'We_got_2_8m_impressions_and_25_to_35_calls', tags: ['洞察', 'KOL 合集', '传播', 'Benjamin Chan', 'insight', 'bookhub'] },
+  '2128565588054200571': { handle: 'antibearthesis', author: 'Noah | Anti Bear Thesis', dir: 'Noah_Anti_Bear_Thesis', slug: 'Servicenows_hidden_50_billion_business', tags: ['洞察', 'KOL 合集', '成长', 'Noah | Anti Bear Thesis', 'insight', 'bookhub'] },
+  '2132526307539820870': { handle: 'densancar', author: 'Deniz Sancar', dir: 'Deniz_Sancar', slug: 'How_to_build_and_market_an_app_to_no_1_on_the_app_store_with_claude', tags: ['洞察', 'KOL 合集', '传播', 'Deniz Sancar', 'insight', 'bookhub'] },
+  '2128939075524821248': { handle: 'eladgil', author: 'Elad Gil', dir: 'Elad_Gil', slug: 'AI_is_making_capital_and_labor_the_same_thing', tags: ['洞察', 'KOL 合集', 'AI', 'Elad Gil', 'insight', 'bookhub'] },
 };
 
 const raw = readFileSync(new URL('./.env.production', import.meta.url), 'utf8');
@@ -160,7 +171,12 @@ function buildMarkdown(reg, fx, tr) {
     }
     const zh = tr.translations[String(it.i)];
     if (!zh) { console.error(`  MISSING translation for block ${it.i}: ${it.text.slice(0, 80)}`); }
-    if (it.kind === 'markdown') {
+    if (it.kind === 'markdown' && /^\s*\|.*\|\s*$/m.test(it.text) && /^\s*\|?[\s:|-]+\|?\s*$/m.test(it.text)) {
+      // X Articles sometimes put Markdown tables in MARKDOWN entities. Render
+      // them as real tables in both languages instead of code blocks.
+      out.push(':::lang chs', zh || '', ':::', '');
+      out.push(':::lang eng', it.text, ':::', '');
+    } else if (it.kind === 'markdown') {
       // Code/prompt block: keep the English prompt verbatim, show Chinese intro.
       // Use a fence longer than any backtick run inside the prompt so nested
       // ``` examples stay inside the code block instead of splitting it.
