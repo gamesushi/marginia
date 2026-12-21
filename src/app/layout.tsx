@@ -17,7 +17,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Marginia — 万物皆可批注",
+  title: {
+    default: "Marginia — 万物皆可批注",
+    template: "%s — Marginia",
+  },
   description: "阅读、高亮、批注、讨论 — 让知识流动起来",
   applicationName: "Marginia",
   appleWebApp: {
