@@ -18,6 +18,8 @@ import { useChapterParagraphs } from '@/hooks/use-chapter-paragraphs';
 import { useTextSelection } from '@/hooks/use-text-selection';
 import { useReaderSettings } from '@/hooks/use-reader-settings';
 import { useIsMobile } from '@/hooks/use-is-mobile';
+import { useImmersiveMode } from '@/hooks/use-immersive-mode';
+import { ImmersiveExitButton } from '@/components/layout/immersive-exit-button';
 import { useAuth } from '@/components/providers/auth-provider';
 import { toast } from 'sonner';
 import type { OfflineDocument } from '@/lib/offline-db';
@@ -75,9 +77,29 @@ export function ReaderView({ document, chapters, offlineBundle }: ReaderViewProp
   // Mobile WeChat-Reading-style chrome: top toolbar + side panels collapse on
   // phones and tapping the reading surface toggles them. The bottom bar stays
   // visible so reading controls are always one tap away.
-  const [chromeVisible, setChromeVisible] = useState(true);
+  const { immersive, setImmersive } = useImmersiveMode();
+  // Outside immersive mode the chrome is always visible. Inside it, a tap on
+  // the reading surface temporarily reveals the bars (no effect needed).
+  const [chromeRevealed, setChromeRevealed] = useState(false);
+  const chromeVisible = !immersive || chromeRevealed;
   const [showSearch, setShowSearch] = useState(false);
   const showTopBar = !isMobile || chromeVisible;
+
+  const handleToggleImmersive = useCallback(() => {
+    const next = !immersive;
+    if (next) {
+      setShowChapterNav(false);
+      setShowAnnotationSidebar(false);
+      setShowSearch(false);
+    }
+    setImmersive(next);
+    setChromeRevealed(false);
+  }, [immersive, setImmersive]);
+
+  const handleExitImmersive = useCallback(() => {
+    setImmersive(false);
+    setChromeRevealed(false);
+  }, [setImmersive]);
 
   // Language view mode for `:::lang` fenced blocks (persisted)
   const [langMode, setLangMode] = useState<LangMode>(() => {
@@ -254,7 +276,7 @@ export function ReaderView({ document, chapters, offlineBundle }: ReaderViewProp
       ) {
         return;
       }
-      setChromeVisible((v) => !v);
+      setChromeRevealed((v) => !v);
     },
     [selection]
   );
@@ -326,9 +348,11 @@ export function ReaderView({ document, chapters, offlineBundle }: ReaderViewProp
           onUpdateSettings={updateSettings}
           onToggleChapterNav={() => setShowChapterNav((v) => !v)}
           onToggleAnnotations={() => setShowAnnotationSidebar((v) => !v)}
+          onToggleImmersive={handleToggleImmersive}
           onBack={handleBack}
           showChapterNav={showChapterNav}
           showAnnotationSidebar={showAnnotationSidebar}
+          immersive={immersive}
         />
       )}
 
@@ -440,13 +464,21 @@ export function ReaderView({ document, chapters, offlineBundle }: ReaderViewProp
         />
       </MobileDrawer>
 
-      <MobileReaderBar
-        onCatalog={() => setShowChapterNav((v) => !v)}
-        onSearch={() => setShowSearch(true)}
-        onFontDec={() => updateSettings({ fontSize: Math.max(14, settings.fontSize - 1) })}
-        onFontInc={() => updateSettings({ fontSize: Math.min(24, settings.fontSize + 1) })}
-        onAnnotations={() => setShowAnnotationSidebar((v) => !v)}
-      />
+      {isMobile && chromeVisible && (
+        <MobileReaderBar
+          onCatalog={() => setShowChapterNav((v) => !v)}
+          onSearch={() => setShowSearch(true)}
+          onFontDec={() => updateSettings({ fontSize: Math.max(14, settings.fontSize - 1) })}
+          onFontInc={() => updateSettings({ fontSize: Math.min(24, settings.fontSize + 1) })}
+          onAnnotations={() => setShowAnnotationSidebar((v) => !v)}
+          immersive={immersive}
+          onToggleImmersive={handleToggleImmersive}
+        />
+      )}
+
+      {isMobile && immersive && !chromeVisible && (
+        <ImmersiveExitButton onClick={handleExitImmersive} />
+      )}
 
       <MobileSearchOverlay open={showSearch} onClose={() => setShowSearch(false)} />
 

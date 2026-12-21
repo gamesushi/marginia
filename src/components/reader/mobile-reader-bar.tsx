@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { List, Search, MessageSquare, Palette } from 'lucide-react';
+import { List, Search, MessageSquare, Palette, Eye, EyeOff } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
   DropdownMenu,
@@ -27,6 +27,10 @@ interface MobileReaderBarProps {
   onFontInc: () => void;
   /** Opens the annotations drawer. Omit to hide the button. */
   onAnnotations?: () => void;
+  /** Whether immersive mode is active. */
+  immersive?: boolean;
+  /** Toggles immersive mode. Omit to hide the button. */
+  onToggleImmersive?: () => void;
 }
 
 /**
@@ -41,6 +45,8 @@ export function MobileReaderBar({
   onFontDec,
   onFontInc,
   onAnnotations,
+  immersive,
+  onToggleImmersive,
 }: MobileReaderBarProps) {
   const { mode, accent, setMode, setAccent } = useTheme();
 
@@ -134,6 +140,15 @@ export function MobileReaderBar({
       {onAnnotations && (
         <BarButton label="批注" onClick={onAnnotations}>
           <MessageSquare className="h-5 w-5" />
+        </BarButton>
+      )}
+
+      {onToggleImmersive && (
+        <BarButton
+          label={immersive ? '退出沉浸' : '沉浸阅读'}
+          onClick={onToggleImmersive}
+        >
+          {immersive ? <Eye className="h-5 w-5" /> : <EyeOff className="h-5 w-5" />}
         </BarButton>
       )}
     </div>

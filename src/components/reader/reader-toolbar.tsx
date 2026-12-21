@@ -10,6 +10,8 @@ import {
   Plus,
   BookMarked,
   Languages,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ThemeSwitcher } from '@/components/layout/theme-switcher';
@@ -25,9 +27,11 @@ interface ReaderToolbarProps {
   onUpdateSettings: (updates: Partial<ReaderSettings>) => void;
   onToggleChapterNav: () => void;
   onToggleAnnotations: () => void;
+  onToggleImmersive: () => void;
   onBack: () => void;
   showChapterNav: boolean;
   showAnnotationSidebar: boolean;
+  immersive: boolean;
 }
 
 const LANG_OPTIONS: Array<{ key: LangMode; label: string }> = [
@@ -45,9 +49,11 @@ export function ReaderToolbar({
   onUpdateSettings,
   onToggleChapterNav,
   onToggleAnnotations,
+  onToggleImmersive,
   onBack,
   showChapterNav,
   showAnnotationSidebar,
+  immersive,
 }: ReaderToolbarProps) {
   const wikiSpace = useWikiSpace(document.id);
 
@@ -119,6 +125,19 @@ export function ReaderToolbar({
             ))}
           </div>
         )}
+
+        {/* Immersive reading: hide all mobile chrome until the page is tapped */}
+        <Button
+          variant="ghost"
+          size="icon"
+          className={cn('h-8 w-8', immersive && 'text-primary bg-primary/10')}
+          aria-label={immersive ? '退出沉浸阅读' : '沉浸阅读'}
+          title={immersive ? '退出沉浸阅读' : '沉浸阅读'}
+          aria-pressed={immersive}
+          onClick={onToggleImmersive}
+        >
+          {immersive ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+        </Button>
 
         {/* Global theme (appearance + accent, incl. 护眼) — sole theme control */}
         <ThemeSwitcher />

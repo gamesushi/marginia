@@ -14,6 +14,8 @@ import {
   Loader2,
   X,
   BookMarked,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -23,6 +25,8 @@ import { MobileDrawer } from './mobile-drawer';
 import { MobileReaderBar } from './mobile-reader-bar';
 import { MobileSearchOverlay } from './mobile-search';
 import { useIsMobile } from '@/hooks/use-is-mobile';
+import { useImmersiveMode } from '@/hooks/use-immersive-mode';
+import { ImmersiveExitButton } from '@/components/layout/immersive-exit-button';
 import { AnnotationForm } from '@/components/annotations/annotation-form';
 import { PdfPageView, type NormRect } from './pdf-page';
 import { useAnnotationView, useOpenAnnotation } from '@/hooks/use-annotation-link';
@@ -82,9 +86,27 @@ export function PdfReader({ document: doc, offlineBundle }: PdfReaderProps) {
   // Mobile WeChat-Reading-style chrome: top toolbar + side panels collapse on
   // phones and tapping the page area toggles them. The bottom bar stays
   // visible so reading controls are always one tap away.
-  const [chromeVisible, setChromeVisible] = useState(true);
+  const { immersive, setImmersive } = useImmersiveMode();
+  const [chromeRevealed, setChromeRevealed] = useState(false);
+  const chromeVisible = !immersive || chromeRevealed;
   const [showSearch, setShowSearch] = useState(false);
   const showTopBar = !isMobile || chromeVisible;
+
+  const handleToggleImmersive = useCallback(() => {
+    const next = !immersive;
+    if (next) {
+      setShowOutline(false);
+      setShowSidebar(false);
+      setShowSearch(false);
+    }
+    setImmersive(next);
+    setChromeRevealed(false);
+  }, [immersive, setImmersive]);
+
+  const handleExitImmersive = useCallback(() => {
+    setImmersive(false);
+    setChromeRevealed(false);
+  }, [setImmersive]);
 
   const requireLogin = useCallback(() => {
     toast.error('请先登录后再批注');
@@ -257,7 +279,7 @@ export function PdfReader({ document: doc, offlineBundle }: PdfReaderProps) {
       ) {
         return;
       }
-      setChromeVisible((v) => !v);
+      setChromeRevealed((v) => !v);
     },
     [selection]
   );
@@ -459,6 +481,19 @@ export function PdfReader({ document: doc, offlineBundle }: PdfReaderProps) {
             </Button>
           )}
 
+          {/* Immersive reading */}
+          <Button
+            variant="ghost"
+            size="icon"
+            className={cn('h-8 w-8', immersive && 'bg-primary/20 text-primary')}
+            aria-label={immersive ? '退出沉浸阅读' : '沉浸阅读'}
+            title={immersive ? '退出沉浸阅读' : '沉浸阅读'}
+            aria-pressed={immersive}
+            onClick={handleToggleImmersive}
+          >
+            {immersive ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+          </Button>
+
           {/* Annotations */}
           <Button
             variant="ghost"
@@ -601,13 +636,21 @@ export function PdfReader({ document: doc, offlineBundle }: PdfReaderProps) {
         />
       </MobileDrawer>
 
-      <MobileReaderBar
-        onCatalog={() => setShowOutline((v) => !v)}
-        onSearch={() => setShowSearch(true)}
-        onFontDec={() => zoom(-0.2)}
-        onFontInc={() => zoom(0.2)}
-        onAnnotations={() => setShowSidebar((v) => !v)}
-      />
+      {isMobile && chromeVisible && (
+        <MobileReaderBar
+          onCatalog={() => setShowOutline((v) => !v)}
+          onSearch={() => setShowSearch(true)}
+          onFontDec={() => zoom(-0.2)}
+          onFontInc={() => zoom(0.2)}
+          onAnnotations={() => setShowSidebar((v) => !v)}
+          immersive={immersive}
+          onToggleImmersive={handleToggleImmersive}
+        />
+      )}
+
+      {isMobile && immersive && !chromeVisible && (
+        <ImmersiveExitButton onClick={handleExitImmersive} />
+      )}
 
       <MobileSearchOverlay open={showSearch} onClose={() => setShowSearch(false)} />
 

@@ -1,12 +1,5 @@
-import { Navbar } from '@/components/layout/navbar';
-import { Navigation } from '@/components/layout/mobile-nav';
+import { ImmersiveShell } from '@/components/layout/immersive-shell';
 
 export default function MainLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <>
-      <Navbar />
-      <main className="page-width pb-mobile-nav min-w-0 pt-5 md:pt-8">{children}</main>
-      <Navigation mobile />
-    </>
-  );
+  return <ImmersiveShell>{children}</ImmersiveShell>;
 }

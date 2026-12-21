@@ -15,6 +15,7 @@ import {
 import { SearchCommand } from '@/components/layout/search-command';
 import { NotificationBell } from '@/components/social/notification-bell';
 import { ThemeSwitcher } from '@/components/layout/theme-switcher';
+import { ImmersiveToggleButton } from '@/components/layout/immersive-toggle-button';
 import { LogOut, User, Settings, BookOpen, ShieldCheck, LayoutDashboard } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
@@ -77,6 +78,7 @@ export function Navbar() {
           <SearchCommand />
         </div>
         <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          <ImmersiveToggleButton className="md:hidden" />
           <ThemeSwitcher />
           {loading ? (
             <div className="size-9" />
