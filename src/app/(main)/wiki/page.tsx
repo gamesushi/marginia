@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, type ComponentType } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/components/providers/auth-provider';
@@ -20,15 +20,72 @@ import {
 } from '@/components/ui/dialog';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
-import { Plus, BookMarked, Users, BookOpen, FolderOpen } from 'lucide-react';
+import {
+  Plus, BookMarked, Users, BookOpen, Tag, X,
+  Building2, Lightbulb, User as UserIcon,
+} from 'lucide-react';
 import type { Document, WikiSpace } from '@/lib/types';
+
+// Wiki shelves are now a flat, tag-filtered grid instead of a BookStack-style
+// folder tree. Tags are derived from a shelf's own position in the hierarchy
+// (no DB column needed): a category tag (company/concept/people) + the shelf
+// title itself. This mirrors the public library's tag UI.
+const CATEGORY_ZH: Record<string, string> = {
+  companies: '公司',
+  concepts: '概念',
+  people: '人物',
+};
+const CATEGORY_TAGS = new Set(Object.values(CATEGORY_ZH));
+const CATEGORY_ICON: Record<string, ComponentType<{ className?: string }>> = {
+  公司: Building2,
+  概念: Lightbulb,
+  人物: UserIcon,
+};
+
+/** Category + shelf-title tags for a shelf, derived from its parent space. */
+function spaceTags(space: WikiSpace, spaces: WikiSpace[]): string[] {
+  const parent = spaces.find((s) => s.id === space.parent_space_id);
+  const categorySlug = parent ? parent.slug : space.slug;
+  return [CATEGORY_ZH[categorySlug] ?? categorySlug, space.title];
+}
+
+function TagChip({
+  label, count, active, onClick, icon: Icon,
+}: {
+  label: string;
+  count: number;
+  active: boolean;
+  onClick: () => void;
+  icon?: ComponentType<{ className?: string }>;
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={cn(
+        'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-colors',
+        active
+          ? 'border-primary bg-primary text-primary-foreground'
+          : 'border-border bg-card text-muted-foreground hover:border-primary/50 hover:text-foreground'
+      )}
+    >
+      {Icon && <Icon className="h-3.5 w-3.5" />}
+      <span>{label}</span>
+      <span className={cn('text-xs tabular-nums', active ? 'opacity-80' : 'opacity-60')}>{count}</span>
+    </button>
+  );
+}
 
 export default function WikiIndexPage() {
   const router = useRouter();
   const { user } = useAuth();
   const [spaces, setSpaces] = useState<WikiSpace[]>([]);
+  const [pageCount, setPageCount] = useState<Record<string, number>>({});
   const [loading, setLoading] = useState(true);
   const [createOpen, setCreateOpen] = useState(false);
+  const [selectedTags, setSelectedTags] = useState<Set<string>>(new Set());
+  const [query, setQuery] = useState('');
 
   const fetchSpaces = useCallback(async () => {
     const supabase = createClient();
@@ -38,6 +95,11 @@ export default function WikiIndexPage() {
       .order('created_at', { ascending: true })
       .limit(100);
     setSpaces((data || []) as WikiSpace[]);
+
+    const { data: pages } = await supabase.from('wiki_pages').select('space_id');
+    const counts: Record<string, number> = {};
+    for (const p of pages || []) counts[p.space_id] = (counts[p.space_id] || 0) + 1;
+    setPageCount(counts);
     setLoading(false);
   }, []);
 
@@ -45,13 +107,44 @@ export default function WikiIndexPage() {
     void (async () => { await fetchSpaces(); })();
   }, [fetchSpaces]);
 
+  const toggleTag = (tag: string) => {
+    setSelectedTags((prev) => {
+      const next = new Set(prev);
+      if (next.has(tag)) next.delete(tag);
+      else next.add(tag);
+      return next;
+    });
+  };
+  const clearAll = () => { setSelectedTags(new Set()); setQuery(''); };
+
+  // Aggregate tag counts from shelf -> page counts.
+  const tagCounts: Record<string, number> = {};
+  for (const s of spaces) {
+    const n = pageCount[s.id] || 0;
+    for (const t of spaceTags(s, spaces)) tagCounts[t] = (tagCounts[t] || 0) + n;
+  }
+  const activeCategories = Array.from(CATEGORY_TAGS).filter((t) => tagCounts[t] > 0);
+  const activeShelves = spaces.map((s) => s.title).filter((t) => tagCounts[t] > 0);
+
+  // Filter: cross-group AND, within-group OR; plus shelf-title search.
+  const selCats = Array.from(selectedTags).filter((t) => CATEGORY_TAGS.has(t));
+  const selShelves = Array.from(selectedTags).filter((t) => !CATEGORY_TAGS.has(t));
+  const matches = spaces.filter((s) => {
+    const tags = spaceTags(s, spaces);
+    const catOk = selCats.length === 0 || selCats.some((t) => tags.includes(t));
+    const shelfOk = selShelves.length === 0 || selShelves.some((t) => tags.includes(t));
+    const qOk = !query.trim() || s.title.toLowerCase().includes(query.trim().toLowerCase());
+    return catOk && shelfOk && qOk;
+  });
+  const hasFilter = selectedTags.size > 0 || query.trim().length > 0;
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold">共笔 Wiki</h1>
           <p className="text-sm text-muted-foreground mt-1">
-            公共书库的协作知识库 · 书架 → 页面 · 人人可编辑，历史可回滚
+            公共书库的协作知识库 · 按标签浏览书架与页面 · 人人可编辑，历史可回滚
           </p>
         </div>
         {user && (
@@ -89,7 +182,77 @@ export default function WikiIndexPage() {
           )}
         </div>
       ) : (
-        <WikiSpaceTree spaces={spaces} onNavigate={(slug) => router.push(`/wiki/${slug}`)} />
+        <>
+          {/* Tag filter bar */}
+          <div className="space-y-3 rounded-xl border bg-card/40 p-4">
+            <div className="flex items-center gap-3">
+              <Input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="搜索书架…"
+                className="max-w-xs h-9"
+              />
+            </div>
+            <div className="flex items-start gap-3">
+              <span className="mt-1.5 w-12 shrink-0 text-xs font-medium text-muted-foreground">分类</span>
+              <div className="flex flex-wrap gap-2">
+                {activeCategories.map((t) => (
+                  <TagChip
+                    key={t} label={t} count={tagCounts[t]}
+                    active={selectedTags.has(t)} onClick={() => toggleTag(t)}
+                    icon={CATEGORY_ICON[t]}
+                  />
+                ))}
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <span className="mt-1.5 w-12 shrink-0 text-xs font-medium text-muted-foreground">书架</span>
+              <div className="flex flex-wrap gap-2">
+                {activeShelves.map((t) => (
+                  <TagChip
+                    key={t} label={t} count={tagCounts[t]}
+                    active={selectedTags.has(t)} onClick={() => toggleTag(t)}
+                    icon={BookMarked}
+                  />
+                ))}
+              </div>
+            </div>
+            {hasFilter && (
+              <div className="flex items-center gap-2 border-t pt-3 text-sm">
+                <Tag className="h-4 w-4 text-muted-foreground" />
+                <span role="status" className="text-muted-foreground">
+                  找到 <span className="font-medium text-foreground">{matches.length}</span> 个书架
+                </span>
+                <button
+                  onClick={clearAll}
+                  className="ml-auto inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs text-muted-foreground hover:bg-foreground/5 hover:text-foreground"
+                >
+                  <X className="h-3.5 w-3.5" /> 清除筛选
+                </button>
+              </div>
+            )}
+          </div>
+
+          {matches.length === 0 ? (
+            <div className="flex flex-col items-center justify-center py-16 text-center">
+              <Tag className="h-12 w-12 text-muted-foreground/30 mb-3" />
+              <p className="text-sm text-muted-foreground">没有符合当前标签的书架</p>
+              <button onClick={clearAll} className="mt-3 text-sm text-primary hover:underline">清除筛选</button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {matches.map((space) => (
+                <SpaceCard
+                  key={space.id}
+                  space={space}
+                  spaces={spaces}
+                  pageCount={pageCount[space.id] || 0}
+                  onNavigate={(slug) => router.push(`/wiki/${slug}`)}
+                />
+              ))}
+            </div>
+          )}
+        </>
       )}
 
       <CreateSpaceDialog
@@ -101,122 +264,24 @@ export default function WikiIndexPage() {
   );
 }
 
-function WikiSpaceTree({
-  spaces,
-  onNavigate,
-}: {
-  spaces: WikiSpace[];
-  onNavigate: (slug: string) => void;
-}) {
-  // Build tree: top-level spaces (no parent) with their children
-  const topLevel = spaces.filter((s) => !s.parent_space_id);
-  const childrenByParent = new Map<string, WikiSpace[]>();
-  for (const s of spaces) {
-    if (s.parent_space_id) {
-      const list = childrenByParent.get(s.parent_space_id) || [];
-      list.push(s);
-      childrenByParent.set(s.parent_space_id, list);
-    }
-  }
-
-  // Orphan spaces that have a parent_id pointing to a non-existent space (shouldn't happen, but safe)
-  const orphans = spaces.filter(
-    (s) => s.parent_space_id && !spaces.find((p) => p.id === s.parent_space_id)
-  );
-
-  return (
-    <div className="space-y-8">
-      {topLevel.map((space) => {
-        const children = childrenByParent.get(space.id) || [];
-        const hasChildren = children.length > 0;
-
-        return (
-          <section key={space.id}>
-            {/* Folder header — clickable */}
-            <div
-              role="link" tabIndex={0}
-              onKeyDown={e => { if (e.key === 'Enter') onNavigate(space.slug); }}
-              onClick={() => onNavigate(space.slug)}
-              className="group flex items-center gap-3 mb-4 cursor-pointer"
-            >
-              <div
-                className={cn(
-                  'flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-colors',
-                  hasChildren ? 'bg-primary/10' : 'bg-card border border-border/50'
-                )}
-              >
-                {hasChildren ? (
-                  <FolderOpen className="h-5 w-5 text-primary" />
-                ) : (
-                  <BookMarked className="h-5 w-5 text-muted-foreground" />
-                )}
-              </div>
-              <div>
-                <h2
-                  className={cn(
-                    'text-base font-semibold group-hover:text-primary transition-colors',
-                    hasChildren && 'flex items-center gap-2'
-                  )}
-                >
-                  {space.title}
-                  {hasChildren && (
-                    <span className="text-xs font-normal text-muted-foreground">
-                      ({children.length})
-                    </span>
-                  )}
-                </h2>
-                {space.description && !space.description.includes('bookhub-import') && (
-                  <p className="text-xs text-muted-foreground line-clamp-1">
-                    {space.description}
-                  </p>
-                )}
-              </div>
-            </div>
-
-            {/* Children grid */}
-            {hasChildren ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:ml-[52px]">
-                {children.map((child) => (
-                  <SpaceCard key={child.id} space={child} onNavigate={onNavigate} />
-                ))}
-              </div>
-            ) : (
-              /* Standalone space rendered as card */
-              <div className="sm:ml-[52px] max-w-sm">
-                <SpaceCard space={space} onNavigate={onNavigate} />
-              </div>
-            )}
-          </section>
-        );
-      })}
-
-      {/* Orphan fallback (shouldn't happen) */}
-      {orphans.length > 0 && (
-        <section>
-          <h2 className="text-sm font-medium text-muted-foreground mb-3">其他</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {orphans.map((s) => (
-              <SpaceCard key={s.id} space={s} onNavigate={onNavigate} />
-            ))}
-          </div>
-        </section>
-      )}
-    </div>
-  );
-}
-
 function SpaceCard({
   space,
+  spaces,
+  pageCount,
   onNavigate,
 }: {
   space: WikiSpace;
+  spaces: WikiSpace[];
+  pageCount: number;
   onNavigate: (slug: string) => void;
 }) {
+  const category = spaceTags(space, spaces)[0];
+  const Icon = CATEGORY_ICON[category] || BookMarked;
   return (
     <div
       role="link" tabIndex={0}
       onKeyDown={e => { if (e.key === 'Enter') onNavigate(space.slug); }}
-      onClick={(e) => { e.stopPropagation(); onNavigate(space.slug); }}
+      onClick={() => onNavigate(space.slug)}
       className={cn(
         'group cursor-pointer rounded-xl border border-border/50 bg-card p-4',
         'transition-all duration-300 hover:border-primary/30',
@@ -225,26 +290,25 @@ function SpaceCard({
     >
       <div className="flex items-start gap-3 mb-3">
         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-          <BookMarked className="h-6 w-6 text-primary" />
+          <Icon className="h-6 w-6 text-primary" />
         </div>
         <div className="min-w-0 flex-1">
           <h3 className="font-semibold text-base leading-snug line-clamp-2 group-hover:text-primary transition-colors">
             {space.title}
           </h3>
-          {space.document && (
-            <p className="text-xs text-muted-foreground mt-1 truncate flex items-center gap-1">
-              <BookOpen className="h-3 w-3 shrink-0" />
-              {space.document.title}
-            </p>
-          )}
+          <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1">
+            <BookOpen className="h-3 w-3 shrink-0" />
+            {pageCount} 个页面
+          </p>
         </div>
       </div>
-      {space.description && (
+      {space.description && !space.description.includes('bookhub-import') && (
         <p className="text-sm leading-6 text-muted-foreground line-clamp-2 mb-3">
           {space.description}
         </p>
       )}
       <div className="flex items-center gap-2">
+        <Badge variant="secondary" className="text-[10px] px-1.5 py-0">{category}</Badge>
         {space.is_community && (
           <Badge variant="secondary" className="text-[10px] px-1.5 py-0 gap-1">
             <Users className="h-2.5 w-2.5" />

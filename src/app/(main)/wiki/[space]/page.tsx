@@ -1,12 +1,11 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/components/providers/auth-provider';
 import { slugify, saveWikiPage } from '@/lib/wiki';
-import { PageTree } from '@/components/wiki/page-tree';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -20,8 +19,13 @@ import {
   DialogDescription,
 } from '@/components/ui/dialog';
 import { toast } from 'sonner';
-import { ArrowLeft, Plus, BookOpen, BookMarked, Users } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import {
+  ArrowLeft, Plus, BookOpen, BookMarked, Users, FileText, Tag, X,
+} from 'lucide-react';
 import type { WikiPage, WikiSpace } from '@/lib/types';
+
+type TaggedPage = WikiPage & { shelfTitle: string; shelfSlug: string };
 
 export default function WikiSpacePage() {
   const params = useParams();
@@ -30,12 +34,14 @@ export default function WikiSpacePage() {
   const spaceSlug = decodeURIComponent(params.space as string);
 
   const [space, setSpace] = useState<WikiSpace | null>(null);
-  const [pages, setPages] = useState<WikiPage[]>([]);
+  const [pages, setPages] = useState<TaggedPage[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [createOpen, setCreateOpen] = useState(false);
   const [newTitle, setNewTitle] = useState('');
   const [creating, setCreating] = useState(false);
+  const [selectedTags, setSelectedTags] = useState<Set<string>>(new Set());
+  const [query, setQuery] = useState('');
 
   const fetchSpace = useCallback(async () => {
     const supabase = createClient();
@@ -52,18 +58,44 @@ export default function WikiSpacePage() {
     }
     setSpace(spaceData as WikiSpace);
 
+    // Include this shelf and any child shelves so tags have real filtering
+    // power (e.g. "people" gathers Charles Munger / Warren Buffett pages).
+    const { data: childSpaces } = await supabase
+      .from('wiki_spaces')
+      .select('id, slug, title')
+      .eq('parent_space_id', spaceData.id);
+    const shelves = [
+      { id: spaceData.id, slug: spaceData.slug, title: spaceData.title },
+      ...(childSpaces || []),
+    ];
+    const shelfById = new Map(shelves.map((s) => [s.id, s]));
+
     const { data: pageData } = await supabase
       .from('wiki_pages')
       .select('*')
-      .eq('space_id', spaceData.id)
+      .in('space_id', shelves.map((s) => s.id))
       .order('created_at');
-    setPages((pageData || []) as WikiPage[]);
+    const tagged = (pageData || []).map((p) => {
+      const shelf = shelfById.get(p.space_id) || shelves[0];
+      return { ...(p as WikiPage), shelfTitle: shelf.title, shelfSlug: shelf.slug };
+    });
+    setPages(tagged);
     setLoading(false);
   }, [spaceSlug]);
 
   useEffect(() => {
     void (async () => { await fetchSpace(); })();
   }, [fetchSpace]);
+
+  const toggleTag = (tag: string) => {
+    setSelectedTags((prev) => {
+      const next = new Set(prev);
+      if (next.has(tag)) next.delete(tag);
+      else next.add(tag);
+      return next;
+    });
+  };
+  const clearAll = () => { setSelectedTags(new Set()); setQuery(''); };
 
   const handleCreatePage = async () => {
     if (!user || !space || !newTitle.trim()) return;
@@ -94,7 +126,6 @@ export default function WikiSpacePage() {
       return;
     }
 
-    // Record the initial revision so history starts at creation
     await saveWikiPage(
       page as WikiPage,
       {
@@ -111,11 +142,25 @@ export default function WikiSpacePage() {
     router.push(`/wiki/${space.slug}/${encodeURIComponent(page.slug)}?edit=1`);
   };
 
+  const tagCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const p of pages) counts[p.shelfTitle] = (counts[p.shelfTitle] || 0) + 1;
+    return counts;
+  }, [pages]);
+
+  const shelfTags = Object.keys(tagCounts);
+  const matches = pages.filter((p) => {
+    const tagOk = selectedTags.size === 0 || selectedTags.has(p.shelfTitle);
+    const qOk = !query.trim() || p.title.toLowerCase().includes(query.trim().toLowerCase());
+    return tagOk && qOk;
+  });
+  const hasFilter = selectedTags.size > 0 || query.trim().length > 0;
+
   if (loading) {
     return (
       <div className="space-y-6">
         <Skeleton className="h-8 w-64" />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:cols-3 gap-4">
           {Array.from({ length: 3 }).map((_, i) => (
             <Skeleton key={i} className="h-40 rounded-xl" />
           ))}
@@ -185,13 +230,98 @@ export default function WikiSpacePage() {
         )}
       </div>
 
-      {/* Page tree */}
-      <div className="rounded-xl border border-border/50 bg-card p-4 max-w-2xl">
-        <h2 className="text-sm font-medium mb-3 text-muted-foreground">
-          页面（{pages.length}）
-        </h2>
-        <PageTree pages={pages} spaceSlug={space.slug} />
+      {/* Tag filter bar */}
+      <div className="space-y-3 rounded-xl border bg-card/40 p-4">
+        <div className="flex items-center gap-3">
+          <Input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="搜索页面…"
+            className="max-w-xs h-9"
+          />
+        </div>
+        {shelfTags.length > 0 && (
+          <div className="flex items-start gap-3">
+            <span className="mt-1.5 w-12 shrink-0 text-xs font-medium text-muted-foreground">书架</span>
+            <div className="flex flex-wrap gap-2">
+              {shelfTags.map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  aria-pressed={selectedTags.has(t)}
+                  onClick={() => toggleTag(t)}
+                  className={cn(
+                    'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-colors',
+                    selectedTags.has(t)
+                      ? 'border-primary bg-primary text-primary-foreground'
+                      : 'border-border bg-card text-muted-foreground hover:border-primary/50 hover:text-foreground'
+                  )}
+                >
+                  <BookMarked className="h-3.5 w-3.5" />
+                  <span>{t}</span>
+                  <span className="text-xs tabular-nums opacity-60">{tagCounts[t]}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        <div className="flex items-center gap-2 border-t pt-3 text-sm">
+          <Tag className="h-4 w-4 text-muted-foreground" />
+          <span role="status" className="text-muted-foreground">
+            {hasFilter ? (
+              <>找到 <span className="font-medium text-foreground">{matches.length}</span> 个页面</>
+            ) : (
+              <>共 <span className="font-medium text-foreground">{pages.length}</span> 个页面</>
+            )}
+          </span>
+          {hasFilter && (
+            <button
+              onClick={clearAll}
+              className="ml-auto inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs text-muted-foreground hover:bg-foreground/5 hover:text-foreground"
+            >
+              <X className="h-3.5 w-3.5" /> 清除筛选
+            </button>
+          )}
+        </div>
       </div>
+
+      {matches.length === 0 ? (
+        <div className="flex flex-col items-center justify-center py-16 text-center">
+          <FileText className="h-12 w-12 text-muted-foreground/30 mb-3" />
+          <p className="text-sm text-muted-foreground">
+            {pages.length === 0 ? '这个书架还没有页面' : '没有符合当前标签的页面'}
+          </p>
+          {hasFilter && (
+            <button onClick={clearAll} className="mt-3 text-sm text-primary hover:underline">清除筛选</button>
+          )}
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {matches.map((page) => (
+            <Link
+              key={page.id}
+              href={`/wiki/${page.shelfSlug}/${encodeURIComponent(page.slug)}`}
+              className={cn(
+                'group flex items-start gap-3 rounded-xl border border-border/50 bg-card p-4',
+                'transition-all duration-300 hover:border-primary/30',
+                'hover:shadow-lg hover:shadow-primary/5 hover:-translate-y-0.5'
+              )}
+            >
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10">
+                <FileText className="h-4.5 w-4.5 text-primary" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <h3 className="font-medium text-sm leading-snug line-clamp-2 group-hover:text-primary transition-colors">
+                  {page.title}
+                </h3>
+                <Badge variant="secondary" className="mt-2 text-[10px] px-1.5 py-0">
+                  {page.shelfTitle}
+                </Badge>
+              </div>
+            </Link>
+          ))}
+        </div>
+      )}
 
       {/* Create page dialog */}
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
