@@ -157,7 +157,7 @@ async function main() {
         visibility: 'public',
         folder: FOLDER,
         category: CATEGORY,
-        tags: ['dan-koe', '商业', '个人成长', ...(d.date ? [d.date.slice(0, 4)] : [])],
+        tags: ['Dan Koe', '商业', '个人成长', ...(d.date ? [d.date.slice(0, 4)] : [])],
         file_url: d.fileUrl,
         file_size: d.size,
         language: 'zh',

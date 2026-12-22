@@ -16,7 +16,9 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Skeleton } from '@/components/ui/skeleton';
 import { toast } from 'sonner';
+import { Badge } from '@/components/ui/badge';
 import type { TagStat } from '@/app/api/admin/tags/route';
+import { tagDimension } from '@/lib/tag-taxonomy';
 
 interface DocOption {
   id: string;
@@ -153,9 +155,21 @@ export default function AdminTagsPage() {
     }
   }
 
-  const filtered = tags.filter((s) =>
-    s.tag.toLowerCase().includes(q.trim().toLowerCase())
-  );
+  // Dimension order for grouping (mirrors tag-taxonomy.ts).
+  const DIM_ORDER = ['板块', '人物', '主题', '时间', '来源', '未分类'];
+  const dimOf = (tag: string) => tagDimension(tag)?.label || '未分类';
+  const filtered = tags
+    .filter((s) => s.tag.toLowerCase().includes(q.trim().toLowerCase()))
+    .sort((a, b) => {
+      const d = DIM_ORDER.indexOf(dimOf(a.tag)) - DIM_ORDER.indexOf(dimOf(b.tag));
+      return d !== 0 ? d : b.count - a.count;
+    });
+  // Per-dimension totals.
+  const dimTotals = new Map<string, number>();
+  for (const s of tags) {
+    const d = dimOf(s.tag);
+    dimTotals.set(d, (dimTotals.get(d) || 0) + 1);
+  }
 
   return (
     <div className="space-y-6">
@@ -175,14 +189,23 @@ export default function AdminTagsPage() {
         </Button>
       </div>
 
-      <div className="relative max-w-sm">
-        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-        <Input
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="搜索标签…"
-          className="pl-10"
-        />
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="relative max-w-sm">
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="搜索标签…"
+            className="pl-10"
+          />
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5">
+          {DIM_ORDER.filter((d) => dimTotals.has(d)).map((d) => (
+            <Badge key={d} variant="secondary" className="text-[11px]">
+              {d} {dimTotals.get(d)}
+            </Badge>
+          ))}
+        </div>
       </div>
 
       {loading ? (
@@ -202,6 +225,7 @@ export default function AdminTagsPage() {
             <thead className="bg-muted/50 text-muted-foreground">
               <tr>
                 <th className="text-left font-medium px-4 py-2.5">标签</th>
+                <th className="text-left font-medium px-3 py-2.5">维度</th>
                 <th className="text-left font-medium px-3 py-2.5">文档数</th>
                 <th className="text-right font-medium px-4 py-2.5">操作</th>
               </tr>
@@ -212,7 +236,7 @@ export default function AdminTagsPage() {
                 if (confirmTag === s.tag) {
                   return (
                     <tr key={s.tag} className="border-t border-border/70 bg-rose-500/5">
-                      <td colSpan={3} className="px-4 py-3">
+                      <td colSpan={4} className="px-4 py-3">
                         <div className="flex flex-wrap items-center gap-2">
                           <span>
                             确认从全部 <b>{s.count}</b> 篇文档移除标签「{s.tag}」？此操作不可撤销。
@@ -231,7 +255,7 @@ export default function AdminTagsPage() {
                 if (renameTag === s.tag) {
                   return (
                     <tr key={s.tag} className="border-t border-border/70 bg-accent/30">
-                      <td colSpan={3} className="px-4 py-3">
+                      <td colSpan={4} className="px-4 py-3">
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="text-muted-foreground">重命名为</span>
                           <Input
@@ -258,6 +282,11 @@ export default function AdminTagsPage() {
                 return (
                   <tr key={s.tag} className="border-t border-border/70 hover:bg-accent/30">
                     <td className="px-4 py-2.5 font-medium">{s.tag}</td>
+                    <td className="px-3 py-2.5">
+                      <Badge variant={dimOf(s.tag) === '未分类' ? 'outline' : 'secondary'} className="text-[10px] px-1.5 py-0">
+                        {dimOf(s.tag)}
+                      </Badge>
+                    </td>
                     <td className="px-3 py-2.5 text-muted-foreground">{s.count}</td>
                     <td className="px-4 py-2.5">
                       <div className="flex items-center justify-end gap-1">

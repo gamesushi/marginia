@@ -215,7 +215,7 @@ async function main() {
       format: 'markdown',
       visibility: 'public',
       folder: null,
-      tags: ['洞察', '商业', '埃隆·马斯克', 'insight', 'bookhub'],
+      tags: ['洞察', '商业', '埃隆·马斯克', 'insight'],
       file_url: FILE_URL,
       file_size: statSync(MD_PATH).size,
       language: 'zh',

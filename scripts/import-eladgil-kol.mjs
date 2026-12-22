@@ -23,7 +23,7 @@ const FILE_URL = `bookhub://bookhub/insights/${REL}`;
 const TITLE = 'AI 在 2027 年加速 10 倍';
 const DESCRIPTION = 'Elad Gil 对 2027 年 AI 趋势的 30+ 条判断：指数型公司、智能体集群、理解/部署鸿沟、网络安全、生物医药、AI 品味与时间错位。中英双语，附原文链接。';
 const AUTHOR = 'Elad Gil';
-const TAGS = ['洞察', 'KOL 合集', 'AI', 'Elad Gil', 'insight', 'bookhub'];
+const TAGS = ['洞察', 'KOL 合集', 'AI', 'Elad Gil', 'insight'];
 
 const raw = readFileSync(new URL('./.env.production', import.meta.url), 'utf8');
 const env = {};

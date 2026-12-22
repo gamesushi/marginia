@@ -48,10 +48,10 @@ export function ReaderView({ document, chapters, offlineBundle }: ReaderViewProp
   const { paragraphsByChapter, loadingChapters, loadChapter } =
     useChapterParagraphs(chapters, offlineBundle);
 
-  // bookhub-imported docs store raw Markdown in paragraph content → render it.
-  // Also render any document whose format is 'markdown' (e.g. zelda imports) as Markdown.
-  const renderMarkdown =
-    (document.tags || []).includes('bookhub') || document.format === 'markdown';
+  // Markdown documents store raw Markdown in paragraph content → render it as
+  // Markdown. (Previously also keyed off a `bookhub` tag, now removed in favor
+  // of the format field so source-specific tags aren't needed at runtime.)
+  const renderMarkdown = document.format === 'markdown';
 
   const isMobile = useIsMobile();
   // The table of contents lives in a persistent left sidebar (shown by default).

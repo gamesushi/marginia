@@ -101,8 +101,8 @@ export function ReaderToolbar({
 
         <div className="w-px h-4 bg-border/50 mx-1" />
 
-        {/* Language switch (bilingual `:::lang` docs only) */}
-        {document.tags?.includes('bookhub') && (
+        {/* Language switch (bilingual `:::lang` docs are Markdown imports) */}
+        {document.format === 'markdown' && (
           <div
             className="flex items-center rounded-md border border-border/40 overflow-hidden text-xs"
             title="语言切换"

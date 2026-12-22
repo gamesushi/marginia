@@ -78,7 +78,7 @@ async function main() {
     format: 'markdown',
     visibility: 'public',
     folder: null,
-    tags: ['insight', 'bookhub'],
+    tags: ['insight'],
     file_url: fileUrl,
     file_size: statSync(file).size,
     language: 'zh',

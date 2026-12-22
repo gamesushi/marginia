@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils';
 import type { Annotation, Document, VisibilityType, DocumentStatus } from '@/lib/types';
 import { VisibilityMenu } from '@/components/documents/visibility-menu';
 import { BatchOfflineButton } from '@/components/offline/batch-offline-button';
+import { TAG_GROUPS } from '@/lib/tag-taxonomy';
 
 type LibraryTab = 'public' | 'mine';
 type PublicSort = 'annotations' | 'readers' | 'recent' | 'time';
@@ -26,22 +27,13 @@ const PUBLIC_SORTS: Array<{ key: PublicSort; label: string; icon: typeof Trendin
 ];
 
 // ============================================================
-// Taxonomy tags. The public library is now a flat, tag-filtered
-// grid instead of a nested folder tree. Every public document is
-// tagged (via scripts/sync-library-tags.mjs) with its folder path:
-//   board (洞察) → sub-board (财经/商业/传播/成长) → person.
-// These ordered lists drive the filter chips and their display order.
+// Taxonomy tags come from the shared src/lib/tag-taxonomy.ts config so the
+// public filter bar and the admin tag manager stay in sync. The library is a
+// flat, tag-filtered grid grouped by dimension: 板块 / 人物 / 主题 / 时间 / 来源.
 // ============================================================
-const BOARD_TAGS = ['洞察', '财经', '商业', '传播', '成长'];
-const PERSON_TAGS = [
-  '沃伦·巴菲特', '段永平', '查理·芒格', 'Dan Koe',
-  '黄峥', '张一鸣', 'Max | The Chart Guy', 'Deniz Sancar',
-  'Benjamin Chan', 'Noah | Anti Bear Thesis', '埃隆·马斯克', 'Elad Gil',
-];
-// Free-form topic tags (e.g. KOL 合集 / AI) that cut across boards and people.
-const TOPIC_TAGS = ['KOL 合集', 'AI'];
 const TAG_ICON: Record<string, ComponentType<{ className?: string }>> = {
   洞察: TrendingUp, 财经: TrendingUp, 商业: Globe, 传播: Megaphone, 成长: Sprout,
+  个人成长: Sprout, 'KOL 合集': Users, AI: Tag,
 };
 
 export default function LibraryPage() {
@@ -386,22 +378,25 @@ function PublicLibrary() {
   for (const d of documents) {
     for (const t of (d.tags || [])) tagCounts[t] = (tagCounts[t] || 0) + 1;
   }
-  const activeBoards = BOARD_TAGS.filter((t) => tagCounts[t] > 0);
-  const activePeople = PERSON_TAGS.filter((t) => tagCounts[t] > 0);
-  const activeTopics = TOPIC_TAGS.filter((t) => tagCounts[t] > 0);
+  // Only show tags actually in use, per dimension.
+  const activeGroups = TAG_GROUPS.map((g) => ({
+    ...g,
+    activeTags: g.tags.filter((t) => tagCounts[t] > 0),
+  })).filter((g) => g.activeTags.length > 0);
+  // Selected tags resolved per group.
+  const selectedByGroup = activeGroups.map((g) =>
+    g.activeTags.filter((t) => selectedTags.has(t))
+  );
 
   const term = filter.trim().toLowerCase();
-  const selBoards = activeBoards.filter((t) => selectedTags.has(t));
-  const selPeople = activePeople.filter((t) => selectedTags.has(t));
-  const selTopics = activeTopics.filter((t) => selectedTags.has(t));
   // Across groups = AND, within a group = OR. Text search combines with AND.
   const matches = documents.filter((d) => {
     const tags = d.tags || [];
-    const boardOk = selBoards.length === 0 || selBoards.some((t) => tags.includes(t));
-    const peopleOk = selPeople.length === 0 || selPeople.some((t) => tags.includes(t));
-    const topicOk = selTopics.length === 0 || selTopics.some((t) => tags.includes(t));
+    const groupsOk = selectedByGroup.every(
+      (sel) => sel.length === 0 || sel.some((t) => tags.includes(t))
+    );
     const textOk = !term || [d.title, d.author].some((v) => v?.toLowerCase().includes(term));
-    return boardOk && peopleOk && topicOk && textOk;
+    return groupsOk && textOk;
   });
   const hasFilter = selectedTags.size > 0 || term.length > 0;
   const clearAll = () => { setSelectedTags(new Set()); setFilter(''); };
@@ -452,46 +447,29 @@ function PublicLibrary() {
           </div>
         ) : (
           <>
-            {/* Tag filter bar */}
+            {/* Tag filter bar — grouped by dimension */}
             <div className="space-y-3 rounded-xl border bg-card/40 p-4">
-              <div className="flex items-start gap-3">
-                <span className="mt-1.5 w-12 shrink-0 text-xs font-medium text-muted-foreground">板块</span>
-                <div className="flex flex-wrap gap-2">
-                  {activeBoards.map((t) => (
-                    <TagChip
-                      key={t} label={t} count={tagCounts[t]}
-                      active={selectedTags.has(t)} onClick={() => toggleTag(t)}
-                      icon={TAG_ICON[t]}
-                    />
-                  ))}
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <span className="mt-1.5 w-12 shrink-0 text-xs font-medium text-muted-foreground">作者</span>
-                <div className="flex flex-wrap gap-2">
-                  {activePeople.map((t) => (
-                    <TagChip
-                      key={t} label={t} count={tagCounts[t]}
-                      active={selectedTags.has(t)} onClick={() => toggleTag(t)}
-                      icon={User}
-                    />
-                  ))}
-                </div>
-              </div>
-              {activeTopics.length > 0 && (
-                <div className="flex items-start gap-3">
-                  <span className="mt-1.5 w-12 shrink-0 text-xs font-medium text-muted-foreground">主题</span>
-                  <div className="flex flex-wrap gap-2">
-                    {activeTopics.map((t) => (
-                      <TagChip
-                        key={t} label={t} count={tagCounts[t]}
-                        active={selectedTags.has(t)} onClick={() => toggleTag(t)}
-                        icon={Tag}
-                      />
-                    ))}
+              {activeGroups.map((g) => {
+                const GroupIcon =
+                  g.key === 'person' ? User :
+                  g.key === 'topic' ? Tag :
+                  g.key === 'time' ? Calendar :
+                  g.key === 'source' ? BookOpen : TrendingUp;
+                return (
+                  <div key={g.key} className="flex items-start gap-3">
+                    <span className="mt-1.5 w-12 shrink-0 text-xs font-medium text-muted-foreground">{g.label}</span>
+                    <div className="flex flex-wrap gap-2">
+                      {g.activeTags.map((t) => (
+                        <TagChip
+                          key={t} label={t} count={tagCounts[t]}
+                          active={selectedTags.has(t)} onClick={() => toggleTag(t)}
+                          icon={TAG_ICON[t] || GroupIcon}
+                        />
+                      ))}
+                    </div>
                   </div>
-                </div>
-              )}
+                );
+              })}
               {hasFilter && (
                 <div className="flex items-center gap-2 border-t pt-3 text-sm">
                   <Tag className="h-4 w-4 text-muted-foreground" />
