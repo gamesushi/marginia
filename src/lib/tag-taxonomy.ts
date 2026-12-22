@@ -37,7 +37,7 @@ export const TAG_GROUPS: TagGroup[] = [
   {
     key: 'board',
     label: '板块',
-    tags: ['洞察', '财经', '商业', '传播', '成长', '个人成长', '采访'],
+    tags: ['洞察', '财经', '商业', '传播', '成长', '个人成长', '采访', '提示词（prompt）'],
   },
   {
     key: 'person',
