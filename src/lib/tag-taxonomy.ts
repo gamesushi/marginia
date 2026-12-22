@@ -2,10 +2,12 @@
 // Tag taxonomy — groups the flat documents.tags into dimensions
 // for both the public library filter bar and the admin tag manager.
 //
-// This is a display/filter classification only: tags themselves stay as
-// free-form strings in `documents.tags`. Unknown tags (newly imported) simply
-// don't appear in a named group until added here; they are still searchable
-// and visible in the admin tag manager.
+// Tags themselves stay as free-form strings in `documents.tags`.
+// The tag → dimension mapping is persisted in the `categories` table
+// as inactive rows with a `tagmeta:` slug prefix (see lib/tag-meta.ts),
+// so moderators can assign a dimension to any tag from the admin UI.
+// TAG_GROUPS below is the built-in default, used as a fallback and as
+// the seed for every new installation.
 // ============================================================
 
 export type TagDimension =
@@ -21,6 +23,16 @@ export interface TagGroup {
   tags: string[];
 }
 
+/** Ordered dimension definitions shared by admin dropdowns and the library bar. */
+export const DIMENSIONS: Array<{ key: TagDimension; label: string }> = [
+  { key: 'board', label: '板块' },
+  { key: 'person', label: '人物' },
+  { key: 'topic', label: '主题' },
+  { key: 'time', label: '时间' },
+  { key: 'source', label: '来源' },
+];
+
+/** Built-in default grouping. Overridden at runtime by persisted tag metadata. */
 export const TAG_GROUPS: TagGroup[] = [
   {
     key: 'board',
@@ -54,18 +66,55 @@ export const TAG_GROUPS: TagGroup[] = [
   },
 ];
 
-/** Flat list of all known tags across every dimension, in display order. */
+/** Flat list of all built-in tags, in display order. */
 export const ALL_KNOWN_TAGS: string[] = TAG_GROUPS.flatMap((g) => g.tags);
 
-/** Reverse lookup: tag → dimension label. */
-const TAG_TO_GROUP = new Map<string, TagGroup>();
-for (const g of TAG_GROUPS) for (const t of g.tags) TAG_TO_GROUP.set(t, g);
+const DEFAULT_DIM_OF = new Map<string, TagDimension>();
+for (const g of TAG_GROUPS) for (const t of g.tags) DEFAULT_DIM_OF.set(t, g.key);
 
+/** Reverse lookup against the built-in defaults (no persisted overrides). */
 export function tagDimension(tag: string): TagGroup | undefined {
-  return TAG_TO_GROUP.get(tag);
+  const key = DEFAULT_DIM_OF.get(tag);
+  return key ? TAG_GROUPS.find((g) => g.key === key) : undefined;
+}
+
+/**
+ * Persisted tag metadata: tag → dimension. Stored in categories table.
+ * `parent` is reserved for a future two-level hierarchy (not used yet).
+ */
+export interface TagMeta {
+  dimension: TagDimension;
+  parent?: string;
+}
+
+export type TagMetaMap = Record<string, TagMeta>;
+
+/**
+ * Merge persisted metadata on top of the built-in defaults.
+ * A tag explicitly assigned a dimension is moved out of its default group
+ * (if any) into the chosen one. Unknown tags with no metadata stay unclassified
+ * and are simply omitted from the filter bar until assigned.
+ */
+export function mergeGroups(meta: TagMetaMap = {}): TagGroup[] {
+  // Start from defaults.
+  const dimOf = new Map<string, TagDimension>(DEFAULT_DIM_OF);
+  for (const [tag, m] of Object.entries(meta)) {
+    if (m && DIMENSIONS.some((d) => d.key === m.dimension)) dimOf.set(tag, m.dimension);
+  }
+  return DIMENSIONS.map((d) => ({
+    key: d.key,
+    label: d.label,
+    tags: Array.from(dimOf.entries())
+      .filter(([, k]) => k === d.key)
+      .map(([t]) => t),
+  }));
 }
 
 /** Tags that have no classification yet (shown as 未分类 in admin). */
-export function unclassifiedTags(allTags: string[]): string[] {
-  return allTags.filter((t) => !TAG_TO_GROUP.has(t));
+export function unclassifiedTags(allTags: string[], meta: TagMetaMap = {}): string[] {
+  const dimOf = new Map<string, TagDimension>(DEFAULT_DIM_OF);
+  for (const [tag, m] of Object.entries(meta)) {
+    if (m && DIMENSIONS.some((d) => d.key === m.dimension)) dimOf.set(tag, m.dimension);
+  }
+  return allTags.filter((t) => !dimOf.has(t));
 }

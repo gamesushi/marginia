@@ -1,6 +1,12 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { requireModerator } from '@/lib/admin';
+import {
+  readTagMeta,
+  writeTagMeta,
+  deleteTagMeta,
+} from '@/lib/tag-meta';
+import { DIMENSIONS, mergeGroups, type TagDimension } from '@/lib/tag-taxonomy';
 
 // Moderator-only tag taxonomy management. Tags live inside documents.tags
 // (TEXT[]); there is no separate table, so this endpoint aggregates counts
@@ -24,7 +30,7 @@ function adminClient() {
   });
 }
 
-// GET /api/admin/tags → { tags: TagStat[] } sorted by count desc, then name.
+// GET /api/admin/tags → { tags, meta, groups, dimensions }
 export async function GET() {
   const { response } = await requireModerator();
   if (response) return response;
@@ -55,7 +61,13 @@ export async function GET() {
   const tags: TagStat[] = Array.from(counts.entries())
     .map(([tag, count]) => ({ tag, count }))
     .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag, 'zh'));
-  return NextResponse.json({ tags });
+  const meta = await readTagMeta();
+  return NextResponse.json({
+    tags,
+    meta,
+    groups: mergeGroups(meta),
+    dimensions: DIMENSIONS,
+  });
 }
 
 function cleanTag(value: unknown): string | null {
@@ -63,6 +75,12 @@ function cleanTag(value: unknown): string | null {
   const t = value.trim();
   if (!t || t.length > MAX_TAG_LEN) return null;
   return t;
+}
+
+function cleanDimension(value: unknown): TagDimension | null {
+  return typeof value === 'string' && DIMENSIONS.some((d) => d.key === value)
+    ? (value as TagDimension)
+    : null;
 }
 
 // POST /api/admin/tags → { tag, document_ids }  add a tag to chosen documents
@@ -75,11 +93,15 @@ export async function POST(request: Request) {
 
   const body = await request.json().catch(() => ({}));
   const tag = cleanTag(body?.tag);
+  const dimension = cleanDimension(body?.dimension);
   if (!tag) {
     return NextResponse.json(
       { error: `标签名不能为空且不超过 ${MAX_TAG_LEN} 字` },
       { status: 400 }
     );
+  }
+  if (!dimension) {
+    return NextResponse.json({ error: '请选择维度' }, { status: 400 });
   }
   const ids = Array.isArray(body?.document_ids)
     ? body.document_ids.filter((x: unknown) => typeof x === 'string')
@@ -101,7 +123,38 @@ export async function POST(request: Request) {
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
     changed++;
   }
-  return NextResponse.json({ ok: true, tag, changed });
+  // Persist the dimension so the tag shows up in the correct library group.
+  try {
+    await writeTagMeta(tag, { dimension });
+  } catch (e) {
+    return NextResponse.json(
+      { error: `标签已添加，但保存维度失败：${e instanceof Error ? e.message : '请重试'}` },
+      { status: 500 }
+    );
+  }
+  return NextResponse.json({ ok: true, tag, dimension, changed });
+}
+
+// PUT /api/admin/tags → { tag, dimension }  set/change a tag's dimension
+export async function PUT(request: Request) {
+  const { response } = await requireModerator();
+  if (response) return response;
+
+  const body = await request.json().catch(() => ({}));
+  const tag = cleanTag(body?.tag);
+  const dimension = cleanDimension(body?.dimension);
+  if (!tag || !dimension) {
+    return NextResponse.json({ error: '标签名与维度均不能为空' }, { status: 400 });
+  }
+  try {
+    await writeTagMeta(tag, { dimension });
+  } catch (e) {
+    return NextResponse.json(
+      { error: e instanceof Error ? e.message : '保存失败' },
+      { status: 500 }
+    );
+  }
+  return NextResponse.json({ ok: true, tag, dimension });
 }
 
 // PATCH /api/admin/tags → { from, to }  rename a tag across all documents
@@ -146,6 +199,16 @@ export async function PATCH(request: Request) {
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
     changed++;
   }
+  // Migrate the persisted dimension metadata to the new tag name.
+  const meta = await readTagMeta();
+  if (meta[from]) {
+    try {
+      await writeTagMeta(to, meta[from]);
+      await deleteTagMeta(from);
+    } catch {
+      /* documents already renamed; metadata migration is best-effort */
+    }
+  }
   return NextResponse.json({ ok: true, from, to, changed });
 }
 
@@ -177,6 +240,12 @@ export async function DELETE(request: Request) {
       .eq('id', row.id);
     if (error) return NextResponse.json({ error: error.message }, { status: 500 });
     changed++;
+  }
+  // Clean up persisted dimension metadata for the removed tag.
+  try {
+    await deleteTagMeta(tag);
+  } catch {
+    /* best-effort */
   }
   return NextResponse.json({ ok: true, tag, changed });
 }

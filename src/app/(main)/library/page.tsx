@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils';
 import type { Annotation, Document, VisibilityType, DocumentStatus } from '@/lib/types';
 import { VisibilityMenu } from '@/components/documents/visibility-menu';
 import { BatchOfflineButton } from '@/components/offline/batch-offline-button';
-import { TAG_GROUPS } from '@/lib/tag-taxonomy';
+import { TAG_GROUPS as DEFAULT_GROUPS, type TagGroup } from '@/lib/tag-taxonomy';
 
 type LibraryTab = 'public' | 'mine';
 type PublicSort = 'annotations' | 'readers' | 'recent' | 'time';
@@ -274,6 +274,17 @@ function PublicLibrary() {
   const [snippets, setSnippets] = useState<Map<string, Annotation>>(new Map());
   const [loading, setLoading] = useState(true);
   const [sort, setSort] = useState<PublicSort>('recent');
+  const [groups, setGroups] = useState<TagGroup[]>(DEFAULT_GROUPS);
+
+  // Load the dynamic tag→dimension grouping (falls back to DEFAULT_GROUPS on error).
+  useEffect(() => {
+    fetch('/api/taxonomy')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => {
+        if (json?.groups?.length) setGroups(json.groups as TagGroup[]);
+      })
+      .catch(() => { /* keep built-in defaults */ });
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -378,8 +389,8 @@ function PublicLibrary() {
   for (const d of documents) {
     for (const t of (d.tags || [])) tagCounts[t] = (tagCounts[t] || 0) + 1;
   }
-  // Only show tags actually in use, per dimension.
-  const activeGroups = TAG_GROUPS.map((g) => ({
+  // Only show tags actually in use, per dimension (dynamic grouping).
+  const activeGroups = groups.map((g) => ({
     ...g,
     activeTags: g.tags.filter((t) => tagCounts[t] > 0),
   })).filter((g) => g.activeTags.length > 0);

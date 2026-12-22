@@ -18,7 +18,12 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import type { TagStat } from '@/app/api/admin/tags/route';
-import { tagDimension } from '@/lib/tag-taxonomy';
+import {
+  DIMENSIONS,
+  mergeGroups,
+  type TagDimension,
+  type TagMetaMap,
+} from '@/lib/tag-taxonomy';
 
 interface DocOption {
   id: string;
@@ -28,6 +33,7 @@ interface DocOption {
 
 export default function AdminTagsPage() {
   const [tags, setTags] = useState<TagStat[]>([]);
+  const [meta, setMeta] = useState<TagMetaMap>({});
   const [loading, setLoading] = useState(true);
   const [q, setQ] = useState('');
   const [busy, setBusy] = useState<string | null>(null);
@@ -42,6 +48,7 @@ export default function AdminTagsPage() {
   // Create/assign state
   const [createOpen, setCreateOpen] = useState(false);
   const [createTag, setCreateTag] = useState('');
+  const [createDim, setCreateDim] = useState<TagDimension>('topic');
   const [docQ, setDocQ] = useState('');
   const [docOptions, setDocOptions] = useState<DocOption[]>([]);
   const [selectedDocs, setSelectedDocs] = useState<Set<string>>(new Set());
@@ -54,6 +61,7 @@ export default function AdminTagsPage() {
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || '加载失败');
       setTags((json.tags as TagStat[]) || []);
+      setMeta((json.meta as TagMetaMap) || {});
     } catch (e) {
       toast.error('加载标签失败', {
         description: e instanceof Error ? e.message : '请重试',
@@ -106,6 +114,26 @@ export default function AdminTagsPage() {
     }
   }
 
+  async function doSetDimension(tag: string, dimension: TagDimension) {
+    if (meta[tag]?.dimension === dimension) return;
+    setBusy(tag);
+    try {
+      const res = await fetch('/api/admin/tags', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tag, dimension }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || '保存维度失败');
+      toast.success(`已把「${tag}」归入「${DIMENSIONS.find((d) => d.key === dimension)?.label}」`);
+      await load();
+    } catch (e) {
+      toast.error('保存维度失败', { description: e instanceof Error ? e.message : '请重试' });
+    } finally {
+      setBusy(null);
+    }
+  }
+
   async function doDelete(tag: string) {
     setBusy(tag);
     try {
@@ -138,7 +166,7 @@ export default function AdminTagsPage() {
       const res = await fetch('/api/admin/tags', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ tag, document_ids: Array.from(selectedDocs) }),
+        body: JSON.stringify({ tag, dimension: createDim, document_ids: Array.from(selectedDocs) }),
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || '添加失败');
@@ -155,9 +183,15 @@ export default function AdminTagsPage() {
     }
   }
 
-  // Dimension order for grouping (mirrors tag-taxonomy.ts).
-  const DIM_ORDER = ['板块', '人物', '主题', '时间', '来源', '未分类'];
-  const dimOf = (tag: string) => tagDimension(tag)?.label || '未分类';
+  // Dimension resolution from persisted metadata merged with built-in defaults.
+  const DIM_ORDER = [...DIMENSIONS.map((d) => d.label), '未分类'];
+  const mergedGroups = mergeGroups(meta);
+  const dimKeyOf = (tag: string): TagDimension | null =>
+    mergedGroups.find((g) => g.tags.includes(tag))?.key ?? null;
+  const dimOf = (tag: string): string => {
+    const key = dimKeyOf(tag);
+    return key ? DIMENSIONS.find((d) => d.key === key)?.label || '未分类' : '未分类';
+  };
   const filtered = tags
     .filter((s) => s.tag.toLowerCase().includes(q.trim().toLowerCase()))
     .sort((a, b) => {
@@ -283,9 +317,18 @@ export default function AdminTagsPage() {
                   <tr key={s.tag} className="border-t border-border/70 hover:bg-accent/30">
                     <td className="px-4 py-2.5 font-medium">{s.tag}</td>
                     <td className="px-3 py-2.5">
-                      <Badge variant={dimOf(s.tag) === '未分类' ? 'outline' : 'secondary'} className="text-[10px] px-1.5 py-0">
-                        {dimOf(s.tag)}
-                      </Badge>
+                      <select
+                        value={dimKeyOf(s.tag) ?? ''}
+                        disabled={isBusy}
+                        onChange={(e) => void doSetDimension(s.tag, e.target.value as TagDimension)}
+                        className="h-7 rounded-md border border-border bg-background px-1.5 text-[11px] text-foreground disabled:opacity-50"
+                        title="修改维度"
+                      >
+                        <option value="" disabled>未分类</option>
+                        {DIMENSIONS.map((d) => (
+                          <option key={d.key} value={d.key}>{d.label}</option>
+                        ))}
+                      </select>
                     </td>
                     <td className="px-3 py-2.5 text-muted-foreground">{s.count}</td>
                     <td className="px-4 py-2.5">
@@ -337,6 +380,19 @@ export default function AdminTagsPage() {
                 placeholder="例如：AI 前沿"
                 className="mt-1"
               />
+            </div>
+            <div>
+              <label className="text-sm text-muted-foreground">所属维度</label>
+              <select
+                value={createDim}
+                onChange={(e) => setCreateDim(e.target.value as TagDimension)}
+                className="mt-1 h-9 w-full rounded-md border border-border bg-background px-2 text-sm text-foreground"
+              >
+                {DIMENSIONS.map((d) => (
+                  <option key={d.key} value={d.key}>{d.label}</option>
+                ))}
+              </select>
+              <p className="mt-1 text-xs text-muted-foreground">决定该标签在前台书库筛选条中归入哪一组。</p>
             </div>
             <div>
               <label className="text-sm text-muted-foreground">选择要打上该标签的文档（已选 {selectedDocs.size} 篇）</label>
