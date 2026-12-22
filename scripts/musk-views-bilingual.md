@@ -12,7 +12,7 @@ related: []
 ## 说明
 
 :::lang common
-资料来源：Elon Musk Archive（https://elonmuskarchive.org）。本合集覆盖 25 个主题、344 条语录，英文原话逐字核对，中文译文与出处链接来自该档案；每条语录都保留可点击的原始出处。本站仅作个人阅读与学习用途，版权归原作者及来源方所有。
+资料来源：Elon Musk Archive（https://elonmuskarchive.org）。本合集覆盖 33 个主题、450 条语录，英文原话逐字核对，中文译文与出处链接来自该档案；每条语录都保留可点击的原始出处。本站仅作个人阅读与学习用途，版权归原作者及来源方所有。
 :::
 
 ## 第一性原理
@@ -4191,4 +4191,1302 @@ Having children should be incentivized, not be a financial penalty like it is in
 
 :::lang common
 来源：Elon Musk，2023-10-31 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1719390097731199148)
+:::
+
+## 上帝
+
+:::lang chs
+我们一定是从某个地方来的。所以我想，一定有某种创造者或创造性的力量，导致我们的存在得以出现。那个创造者的本质是什么？我认为这是未知的。
+:::
+
+:::lang eng
+We must have come from somewhere. So I guess there must be some creator or creative force or something that caused our existence to come into being. What is the nature of that creator? That, I think, is unknown.
+:::
+
+:::lang common
+来源：Elon Musk，2024-10-07，1:06:13 · [查看原始出处](https://elonmuskarchive.org/zh/video/tucker-carlson-2024-musk#t=3973)
+:::
+
+:::lang chs
+我同意，模拟器的上帝，或者无论什么，至高无上的存在，会通过物理学显露自己。他们是这个存在的创造者，我们有责任努力更多地理解这个奇妙的造物。
+:::
+
+:::lang eng
+I would agree that that God of the simulator or whatever, the supreme being or beings reveal themselves through the physics. They're creators of this existence and it's incumbent upon us to try to understand more about this wondrous creation.
+:::
+
+:::lang common
+来源：Elon Musk，2023-11-09，53:16 · [查看原始出处](https://elonmuskarchive.org/zh/video/lex-fridman-400#t=3196)
+:::
+
+:::lang chs
+我们绞尽脑汁想任何可能提高成功概率的办法。我们再也想不出别的了，NASA也想不出。……我们还是发射了。我不是个有宗教信仰的人，但我还是跪下来为那次任务祈祷了。
+:::
+
+:::lang eng
+We racked our brains to think of any possible way to improve the probability of success. We could not think of anything more, nor could NASA. … We went ahead and launched. Now, I'm not a religious person, but I nonetheless got on my knees and prayed for that mission.
+:::
+
+:::lang common
+来源：Elon Musk，2021-12-28，2:40 · [查看原始出处](https://elonmuskarchive.org/zh/video/lex-fridman-252#t=160)
+:::
+
+:::lang chs
+无神论留下了一片空白
+世俗宗教取而代之
+却让人们陷入绝望
+无子的享乐主义，毫不关心
+也许宗教也没那么糟
+可以让你不再悲伤
+:::
+
+:::lang eng
+Atheism left an empty space
+Secular religion took its place
+But left the people in despair
+Childless hedonism sans care
+Maybe religion’s not so bad
+To keep you from being sad
+:::
+
+:::lang common
+来源：Elon Musk，2024-09-18 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1836333477903388712)
+:::
+
+:::lang chs
+我读了一大堆宗教书籍，包括《圣经》，我心想，里面有好多主日学校没教过你的东西。……上帝从《旧约》到《新约》确实改变了主意。我当时想，哇，《旧约》里相当有复仇心。
+:::
+
+:::lang eng
+I read, like, a whole bunch of religious books, including the Bible, and I'm like, there's a bunch of things in there they didn't teach you at Sunday school. … God sure changes his mind from the Old Testament to the New Testament. I'm like, whoa, that's pretty vengeful in the Old Testament.
+:::
+
+:::lang common
+来源：Elon Musk，2021-12-21，1:24:51 · [查看原始出处](https://elonmuskarchive.org/zh/video/the-babylon-bee-interview-2021-12-21#t=5091)
+:::
+
+:::lang chs
+有人也许可以称它为一种宗教。我不会因此不高兴。但那就是我的宗教，因为没有更好的描述方式……它是好奇心的宗教，是更大启蒙的宗教。
+:::
+
+:::lang eng
+One, I guess, could call it a religion. I wouldn't be upset about that. But that is my religion, for, you know, lack of a better way to describe it … it's the religion of curiosity, the religion of greater enlightenment.
+:::
+
+:::lang common
+来源：Elon Musk，2024-07-22，1:18:31 · [查看原始出处](https://elonmuskarchive.org/zh/video/jordan-peterson-2024-musk#t=4711)
+:::
+
+:::lang chs
+我尊重想要有宗教信仰的人。我不想劝阻他们放弃宗教观点，但……我想我的操作系统有点像物理工程的操作系统，我试图尽可能多地了解现实。
+:::
+
+:::lang eng
+I respect people who want to have religious views. I'm not trying to dissuade them from their religious views, but … I guess the operating system I have is sort of a physics engineering operating system where I try to understand as much as possible about reality.
+:::
+
+:::lang common
+来源：Elon Musk，2024-10-07，59:21 · [查看原始出处](https://elonmuskarchive.org/zh/video/tucker-carlson-2024-musk#t=3561)
+:::
+
+:::lang chs
+如果你拿走宗教，我认为……取而代之的东西实际上比之前的更糟。……所以我认为也许需要某种宗教复兴，或者至少需要某种让人们感到振奋的连贯哲学。对我来说，那是好奇心的哲学。
+:::
+
+:::lang eng
+If you take away religion, then I think … you get something in its place which is actually worse than what was there before. … So I think perhaps some sort of revival of religion or at least what we need is some coherent philosophy that people can get excited about. I mean for me it's a philosophy of curiosity.
+:::
+
+:::lang common
+来源：Elon Musk，2025-09-07，35:46 · [查看原始出处](https://elonmuskarchive.org/zh/video/allin-summit-2025-musk#t=2146)
+:::
+
+:::lang chs
+嗯，我其实不崇拜任何东西，但我确实致力于用技术推进人类的进步。
+:::
+
+:::lang eng
+Well, I don't really worship anything, but I do devote myself to the advancement of humanity using technology.
+:::
+
+:::lang common
+来源：Elon Musk，2013-03-18，5:24 · [查看原始出处](https://elonmuskarchive.org/zh/video/metaphysical-milkshake-2013-03-18#t=324)
+:::
+
+:::lang chs
+上帝是创造者。……我相信这个宇宙是因某种东西而来。人们有不同的称呼。
+:::
+
+:::lang eng
+God is the creator. … I believe there was this universe came for something. People have different labels.
+:::
+
+:::lang common
+来源：Elon Musk，2025-12-10，12:45 · [查看原始出处](https://elonmuskarchive.org/zh/video/katie-miller-podcast-2025-12-10#t=765)
+:::
+
+:::lang chs
+人类似乎有一种深层的、天生的宗教需求。旧的衰落，新的兴起。
+:::
+
+:::lang eng
+There seems to be a deep, innate human need for religion. As the older ones fall, new arise.
+:::
+
+:::lang common
+来源：Elon Musk，2023-06-11 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1668017215944138752)
+:::
+
+:::lang chs
+我提到斯宾诺莎时想表达的唯一一点是，你可以拥有一套让社会运转并富有成效的道德，而……不一定非要有宗教教义。
+:::
+
+:::lang eng
+The only point I was making in referencing Spinoza was that you can have a set of morals that make society functional and productive without … you don't necessarily have to have religious doctrine for that.
+:::
+
+:::lang common
+来源：Elon Musk，2025-11-30，57:33 · [查看原始出处](https://elonmuskarchive.org/zh/video/people-by-wtf-kamath-2025#t=3453)
+:::
+
+:::lang chs
+有一种说法是……当一个文化失去宗教，它就会开始反对生育、人口减少，甚至可能消失。
+:::
+
+:::lang eng
+There's an argument that … when a culture loses its religion that it starts to become antenatalist and decline in numbers and potentially disappear.
+:::
+
+:::lang common
+来源：Elon Musk，2024-07-22，35:21 · [查看原始出处](https://elonmuskarchive.org/zh/video/jordan-peterson-2024-musk#t=2121)
+:::
+
+## 宗教
+
+:::lang chs
+所以当宗教衰落、社会世俗化程度上升时,对大多数人来说,他们需要某种东西来填补这个空白,于是就采纳了一种宗教。它不叫宗教,但实际上就像“觉醒”。
+:::
+
+:::lang eng
+So when you have essentially a decline in religion, an increase in the secular nature of society, for most people, they need something to fill that void and so they adopt a religion. It's not called a religion but like, but effectively like woke.
+:::
+
+:::lang common
+来源：Elon Musk，2024-10-07，57:16 · [查看原始出处](https://elonmuskarchive.org/zh/video/tucker-carlson-2024-musk#t=3436)
+:::
+
+:::lang chs
+它只是不叫宗教,但它就是一种宗教,一种工作圣战。而且他们极其抗拒改变,这对宗教来说很正常。
+:::
+
+:::lang eng
+It's just not called a religion, but it is a religion, sort of a work holy war. And they're highly resistant to change, as is normal for religions.
+:::
+
+:::lang common
+来源：Elon Musk，2024-10-07，57:54 · [查看原始出处](https://elonmuskarchive.org/zh/video/tucker-carlson-2024-musk#t=3474)
+:::
+
+:::lang chs
+宗教极端主义当然是对科学进步的威胁。所以取决于它发展到什么程度,这可能成为一个问题。
+:::
+
+:::lang eng
+Religious extremism is certainly a threat to advancement of science. So depending on how far that goes, that could be an issue.
+:::
+
+:::lang common
+来源：Elon Musk，2021-11-17，59:20 · [查看原始出处](https://elonmuskarchive.org/zh/video/nasem-space-studies-board-2021-11-17#t=3560)
+:::
+
+:::lang chs
+比如说,罗马衰落的时候,伊斯兰正在崛起,哈里发国家发展得极其出色,而罗马却一塌糊涂。这实际上成了知识得以保存、也带来许多科学进步的源头。
+:::
+
+:::lang eng
+And so, you know, say like, while Rome was falling, you know, Islam was rising, and so you had, like, you know, the sort of caliphate doing incredibly well while Rome was doing terribly. And that actually ended up being a source of preservation of knowledge and. And many scientific advancements.
+:::
+
+:::lang common
+来源：Elon Musk，2023-02-15，13:01 · [查看原始出处](https://elonmuskarchive.org/zh/video/world-government-summit-2023-02-15#t=781)
+:::
+
+:::lang chs
+我那个年纪其实试着读遍了所有宗教典籍。是的。我小时候是个如饥似渴的读者。所以我当然读了《圣经》、《古兰经》、《托拉》,各种各样的。
+:::
+
+:::lang eng
+And so I actually read, tried to read all the religious texts at that age. Yes. So I was a voracious reader as a kid. So I obviously read the Bible, I read the Quran, the Torah, you know, the various.
+:::
+
+:::lang common
+来源：Elon Musk，2024-07-22，39:16 · [查看原始出处](https://elonmuskarchive.org/zh/video/jordan-peterson-2024-musk#t=2356)
+:::
+
+:::lang chs
+所以我认为拥有多种宗教、对事物有不同的视角,大概是件好事。
+:::
+
+:::lang eng
+So I think it's probably good to have multiple religions and have different perspectives on things.
+:::
+
+:::lang common
+来源：Elon Musk，2024-07-22，1:19:17 · [查看原始出处](https://elonmuskarchive.org/zh/video/jordan-peterson-2024-musk#t=4757)
+:::
+
+:::lang chs
+当然,在传统的基督教信仰里,你会说,有一个灵魂寄居在身体里,那就是意识。也许吧。但你知道,我们都始于一个单细胞。那么这个单细胞有意识吗?
+:::
+
+:::lang eng
+Now, obviously in a sort of traditional Christian faith, you would say that, well, there's a soul that inhabits the body and that's the consciousness. Perhaps. But you know, we all started as a single cell. So is that single cell conscious?
+:::
+
+:::lang common
+来源：Elon Musk，2024-07-22，56:25 · [查看原始出处](https://elonmuskarchive.org/zh/video/jordan-peterson-2024-musk#t=3385)
+:::
+
+:::lang chs
+我是作为英国圣公会教徒长大的,还受了洗,不过说来也怪,我父母同时还把我送进了一所犹太幼儿园。
+:::
+
+:::lang eng
+So I was brought up as an Anglican and I was baptized, although oddly enough my parents also simultaneously sent me to a Jewish nursery school preschool.
+:::
+
+:::lang common
+来源：Elon Musk，2024-07-22，1:14:22 · [查看原始出处](https://elonmuskarchive.org/zh/video/jordan-peterson-2024-musk#t=4462)
+:::
+
+:::lang chs
+你知道,对有些人来说,这个答案是宗教性的。但如果你不是很虔诚,那答案是什么呢?其实我对此的看法是,我有点相信道格拉斯·亚当斯的哲学:宇宙就是答案。
+:::
+
+:::lang eng
+And you know, for some people that answer is religious. But then if you're not sort of very religious, then what, what is the answer? Actually, my theory on that is that I sort of believe in Douglas Adams philosophy, the universe is the answer.
+:::
+
+:::lang common
+来源：Elon Musk，2022-12-04，43:44 · [查看原始出处](https://elonmuskarchive.org/zh/video/twitter-spaces-interview-2022-12-04#t=2624)
+:::
+
+:::lang chs
+这与现有的宗教并不冲突——上帝难道不会希望我们看见他的造物吗?
+:::
+
+:::lang eng
+This is compatible with existing religions – surely God would want us to see Creation?
+:::
+
+:::lang common
+来源：Elon Musk，2022-07-27 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1552318004343488514)
+:::
+
+## 耶稣
+
+:::lang chs
+耶稣教导爱、善良和宽恕。我曾经认为转过另一边脸是软弱愚蠢的，但我才是那个愚蠢的人，因为没有体会到其中深刻的智慧。
+:::
+
+:::lang eng
+Jesus taught love, kindness and forgiveness. I used to think that turning the other cheek was weak & foolish, but I was the fool for not appreciating its profound wisdom.
+:::
+
+:::lang common
+来源：Elon Musk，2022-12-01 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1598424232253218816)
+:::
+
+:::lang chs
+虽然我不是特别有宗教信仰的人，但我确实相信耶稣的教导是良善而智慧的，转过另一边脸蕴含着巨大的智慧。
+:::
+
+:::lang eng
+While I'm not a particularly religious person, I do believe that the teachings of Jesus are good and wise and that there's tremendous wisdom in turn the other cheek.
+:::
+
+:::lang common
+来源：Elon Musk，2024-07-22，1:12:27 · [查看原始出处](https://elonmuskarchive.org/zh/video/jordan-peterson-2024-musk#t=4347)
+:::
+
+:::lang chs
+耶稣的教导中有极大的智慧，我同意这些教导……以眼还眼，只会让所有人都瞎掉。所以宽恕很重要。还有，你希望别人怎样待你，就怎样待人。爱邻如己。非常重要。
+:::
+
+:::lang eng
+There's great wisdom … in the teachings of Jesus, and I agree with those teachings … An eye for an eye leaves everyone blind. So forgiveness, you know, is important. And treating people as you would wish to be treated. Love thy neighbor as thyself. Very important.
+:::
+
+:::lang common
+来源：Elon Musk，2021-12-21，1:34:33 · [查看原始出处](https://elonmuskarchive.org/zh/video/the-babylon-bee-interview-2021-12-21#t=5673)
+:::
+
+:::lang chs
+我其实非常相信基督教的原则。我认为它们非常好。……我想我大概是个文化上的基督徒。
+:::
+
+:::lang eng
+I'm actually a big believer in the principles of Christianity. I think they're very good. … I would say I'm probably a cultural Christian.
+:::
+
+:::lang common
+来源：Elon Musk，2024-07-22，1:14:01 · [查看原始出处](https://elonmuskarchive.org/zh/video/jordan-peterson-2024-musk#t=4441)
+:::
+
+:::lang chs
+基督教转过另一边脸的原则非常明智，因为如果你最终不宽恕你的敌人，你就永远困在报复的循环里。所以即使你的敌人可能做了非常糟糕的事，如果你总想报复，来来回回，来来回回，以眼还眼，最终所有人都瞎了。所以必须有宽恕。
+:::
+
+:::lang eng
+The Christian principle of turn the other cheek is a very wise one, because if you do not ultimately forgive your enemy, you're stuck in a cycle of retribution forever. And so even though your enemy, they might have done really bad things, if you just, if you keep wanting to get revenge, back and back, back forth and back forth, you know, an eye for an eye, eventually everyone's blind. So that's why there has to be forgiveness.
+:::
+
+:::lang common
+来源：Elon Musk，2023-07-29，46:54 · [查看原始出处](https://elonmuskarchive.org/zh/video/x-spaces-vivek-ramaswamy-2023-07-29#t=2814)
+:::
+
+:::lang chs
+宽恕对于终结无尽的报复循环至关重要。转过另一边脸蕴含着巨大的智慧，尽管它必须与强制终止报复的力量相结合。
+:::
+
+:::lang eng
+Forgiveness is essential to end an infinite cycle of retribution. There is great wisdom in turning the other cheek, although it must be combined with the strength to enforce an end to retribution.
+:::
+
+:::lang common
+来源：Elon Musk，2024-09-17 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1836118263295873446)
+:::
+
+:::lang chs
+对我来说，我是文化意义上的基督徒。我是在基督教环境中长大的。我是圣公会教徒，受过洗，也上过主日学校。
+:::
+
+:::lang eng
+For me, I'm culturally Christian. I grew up Christian. I mean, I'm Anglican, was baptized, you know, I went to Sunday school.
+:::
+
+:::lang common
+来源：Elon Musk，2024-10-07，58:17 · [查看原始出处](https://elonmuskarchive.org/zh/video/tucker-carlson-2024-musk#t=3497)
+:::
+
+:::lang chs
+我相信基督教的原则，比如爱邻如己（对所有人怀有同理心）和转过另一边脸（终结报复的循环）。
+:::
+
+:::lang eng
+I believe in the principles of Christianity like love thy neighbor as thyself (have empathy for all) and turn the other cheek (end the cycle of retribution)
+:::
+
+:::lang common
+来源：Elon Musk，2024-07-27 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1817274955966345549)
+:::
+
+:::lang chs
+边缘系统中的复仇本能极其强烈，这就是为什么转过另一边脸是如此有力的理念。
+:::
+
+:::lang eng
+The limbic instinct for vengeance is incredibly strong, which is why turn the other cheek is such a powerful idea
+:::
+
+:::lang common
+来源：Elon Musk，2022-03-19 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1505022319915421696)
+:::
+
+:::lang chs
+在基督教里，爱邻如己，也就是对同胞怀有同理心，我认为这对良好的社会是有益的。基本上就是考虑他人的感受，以你希望被对待的方式对待别人。
+:::
+
+:::lang eng
+In Christianity, sort of love thy neighbor as thyself, which is, you know, have empathy for fellow human beings is a good one, I think, for good society. You know, basically just consider the feelings of others and treat other people as you would like to be treated.
+:::
+
+:::lang common
+来源：Elon Musk，2025-11-30，1:01:06 · [查看原始出处](https://elonmuskarchive.org/zh/video/people-by-wtf-kamath-2025#t=3666)
+:::
+
+:::lang chs
+主日学校……他们给我讲各种故事，而我就问问题，他们真的很恼火我问问题。我就说，耶稣用五个饼和三条鱼喂饱了众人。我就问，人群有多大？还有，鱼和饼是从哪儿来的？
+:::
+
+:::lang eng
+Sunday school … when they were telling me all the stories and I was like asking questions and like, they really were upset that I was asking questions. And I was like, you know, Jesus like fed the crowd with like five loaves of bread and three fish. And I'm like, how big was the crowd? And like, where did the fish and bread come from?
+:::
+
+:::lang common
+来源：Elon Musk，2021-12-21，1:23:22 · [查看原始出处](https://elonmuskarchive.org/zh/video/the-babylon-bee-interview-2021-12-21#t=5002)
+:::
+
+:::lang chs
+除非有更多的勇气去捍卫公平和正义，否则基督教将会消亡。
+:::
+
+:::lang eng
+Unless there is more bravery to stand up for what is fair and right, Christianity will perish
+:::
+
+:::lang common
+来源：Elon Musk，2024-07-27 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1817273263761817710)
+:::
+
+## 毒品
+
+:::lang chs
+有时候我的……大脑里会有一种负面的化学状态。……就像与任何负面想法无关的抑郁。……这时氯胺酮有助于让人摆脱消极的心态。
+:::
+
+:::lang eng
+There are times when I have sort of, I don't know, like a negative chemical state in my … brain. … Like depression that's not linked to any negative views. … Then ketamine is helpful for getting … one outside out of a negative frame of mind.
+:::
+
+:::lang common
+来源：Elon Musk，2024-03-18，19:29 · [查看原始出处](https://elonmuskarchive.org/zh/video/don-lemon-show-2024-musk#t=1169)
+:::
+
+:::lang chs
+我不是经常抽大麻的人。……我知道很多人喜欢大麻，这没问题，但我觉得它对工作效率不太好。……就像是反过来的一杯咖啡。
+:::
+
+:::lang eng
+I'm not a regular smoker of weed. … I know a lot of people like weed, and that's fine, but I don't find that it is very good for productivity. … It's like a cup of coffee in reverse.
+:::
+
+:::lang common
+来源：Elon Musk，2018-09-07，2:17:59 · [查看原始出处](https://elonmuskarchive.org/zh/video/joe-rogan-1169#t=8279)
+:::
+
+:::lang chs
+还有，说清楚，我没有吸毒！《纽约时报》在睁眼说瞎话。几年前我试过*处方*氯胺酮，还在𝕏上说过，所以这根本不是新闻。它有助于走出黑暗的精神深渊，但从那以后我就没再用过。
+:::
+
+:::lang eng
+Also, to be clear, I am NOT taking drugs! The New York Times was lying their ass off. I tried *prescription* ketamine a few years ago and said so on 𝕏, so this not even news. It helps for getting out of dark mental holes, but haven’t taken it since then.
+:::
+
+:::lang common
+来源：Elon Musk，2025-05-31 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1928894163975631307)
+:::
+
+:::lang chs
+对任何一种药物，无论合法还是非法……问题是，你能不能完成这句话：“某某让我成为更好的人”。比如，我从没听谁说过冰毒让他们变成更好的人，或者可卡因让他们变成更好的人。从来没有。……但我确实听过很多人说，迷幻药LSD、蘑菇或者MDMA让他们变成了更好的人。
+:::
+
+:::lang eng
+For any given drug, legal or illegal … the question is, can you complete the following sentence blank made me a better person. Like, I've never heard anyone say meth made them a better person or cocaine made them a better person. Ever. … I've actually heard many people say that LSD or, you know, mushrooms or MDMA made them a better person.
+:::
+
+:::lang common
+来源：Elon Musk，2024-11-04，47:31 · [查看原始出处](https://elonmuskarchive.org/zh/video/jre-2223-musk-2024#t=2851)
+:::
+
+:::lang chs
+和罗根抽了那一口之后，应NASA的要求，我同意接受三年的随机药检。结果连微量的毒品或酒精都没有检出。
+:::
+
+:::lang eng
+After that one puff with Rogan, I agreed, at NASA’s request, to do 3 years of random drug testing. Not even trace quantities were found of any drugs or alcohol.
+:::
+
+:::lang common
+来源：Elon Musk，2024-01-07 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1743966490917794153)
+:::
+
+:::lang chs
+美国的抑郁症被过度诊断，但对一些人来说，那确实是大脑化学问题。可是用SSRI把人变成行尸走肉的情况肯定太多了。就我在朋友身上看到的，偶尔服用氯胺酮是更好的选择。
+:::
+
+:::lang eng
+Depression is overdiagnosed in the US, but for some people it really is a brain chemistry issue. But zombifying people with SSRIs for sure happens way too much. From what I’ve seen with friends, ketamine taken occasionally is a better option.
+:::
+
+:::lang common
+来源：Elon Musk，2023-06-27 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1673567124768317440)
+:::
+
+:::lang chs
+如果氯胺酮用得太多，你就没法好好工作。而我有很多工作。我通常一天干十六个小时，这对我很正常。……所以我不可能让自己长时间处于头脑不清醒的状态。
+:::
+
+:::lang eng
+If you use too much ketamine, you can't really get work done. So I have a lot of work. So I'm typically putting in like, you know, 16 hour days. That's normal for me. … So I don't really have like, you know, a situation where I can be not mentally acute for an extended period of time.
+:::
+
+:::lang common
+来源：Elon Musk，2024-03-18，20:24 · [查看原始出处](https://elonmuskarchive.org/zh/video/don-lemon-show-2024-musk#t=1224)
+:::
+
+:::lang chs
+我认为总体上人们应该对迷幻药持开放态度。……很多制定法律的人来自另一个时代。所以我想……随着新一代进入政治权力层，我们会看到人们更能接受迷幻药的益处。
+:::
+
+:::lang eng
+I think generally people should be open to psychedelics. … A lot of people making laws are kind of from a different era. So I think … as a new generation gets into political power, I think we'll see greater receptivity to the benefits of psychedelics.
+:::
+
+:::lang common
+来源：Elon Musk，2021-09-28，48:23 · [查看原始出处](https://elonmuskarchive.org/zh/video/code-conference-2021-09-28#t=2903)
+:::
+
+:::lang chs
+一旦承认酒精是毒药，少喝一点也无妨。代价是一点点健康，换来更少的一点乐趣，但偶尔和朋友这样做并不疯狂。酒精是一种过时的药物。
+:::
+
+:::lang eng
+Once you acknowledge that alcohol is poison, it’s fine to drink a little. The trade is a small amount of health for an even smaller amount of fun, but that’s not crazy to do once in a while with friends. Alcohol is a legacy drug.
+:::
+
+:::lang common
+来源：Elon Musk，2023-03-01 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1631012111101972486)
+:::
+
+:::lang chs
+对我来说，阿片类药物不会上瘾。我做手术之类的时候用过，它们几乎不影响我的疼痛程度，只让我发痒、不舒服。……我永远不会对酒精或阿片类药物上瘾。……我对美食上瘾，没错。但我有一整面墙的酒。那是摆着当装饰的。
+:::
+
+:::lang eng
+To me, opioids are not addictive to me. I've had them when I've had operations or something and they barely affect my pain level and they make me, like, itchy and uncomfortable. … I could never get addicted to alcohol or opioids. … I'm addicted to tasty food, sure. But I have a whole wall of alcohol. It's there for decoration.
+:::
+
+:::lang common
+来源：Elon Musk，2024-11-04，46:21 · [查看原始出处](https://elonmuskarchive.org/zh/video/jre-2223-musk-2024#t=2781)
+:::
+
+:::lang chs
+我以前喝太多咖啡和健怡可乐，喝得特别亢奋，然后咖啡因过量，感觉不好。……总之，这些天我减少到比较合理的量了。
+:::
+
+:::lang eng
+I used to have so much coffee and diet Coke that I'd get really wired and then I'd get over caffeinated and it wouldn't be good. … So anyway, I'm cutting down to I think more reasonable portions these days.
+:::
+
+:::lang common
+来源：Elon Musk，2014-04-15，0:49 · [查看原始出处](https://elonmuskarchive.org/zh/video/interview-with-auto-bild-2014-04-15#t=49)
+:::
+
+:::lang chs
+在美国大部分地区，卖大麻从重罪变成了必需行业（疫情期间照常营业），可许多人仍在坐牢。这说不通，也不对。
+:::
+
+:::lang eng
+Selling weed literally went from major felony to essential business (open during pandemic) in much of America & yet many are still in prison. Doesn’t make sense, isn’t right.
+:::
+
+:::lang common
+来源：Elon Musk，2020-06-06 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1269163651958595584)
+:::
+
+:::lang chs
+我不喜欢大多数酒的味道或效果，但精致的杯子里的红酒确实有种美感。
+:::
+
+:::lang eng
+I don’t like the taste or effects of most alcohol, but there is something quite beautiful about red wine in a fine glass
+:::
+
+:::lang common
+来源：Elon Musk，2023-01-23 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1617403816034594817)
+:::
+
+:::lang chs
+迷幻药和MDMA能对心理健康带来真正的改变，尤其是对重度抑郁和创伤后应激障碍。我们应该认真对待。
+:::
+
+:::lang eng
+Psychedelics and MDMA can make a real difference to mental health, especially for extreme depression and PTSD. We should take this seriously.
+:::
+
+:::lang common
+来源：Elon Musk，2022-06-10 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1535140554765488128)
+:::
+
+:::lang chs
+少量没问题。但是，对，我是很晚才学到这一点的。睡前至少两三个小时避免饮酒、避免进食。……你的睡眠质量会提高。你的整体健康肯定会大大改善。
+:::
+
+:::lang eng
+Small amounts is fine. But, yeah, this is like, I learned this, like, quite late in life. It's like, just avoid having alcohol and avoid eating at least two or three hours before going to sleep. … Your quality of sleep will improve. Your general health will improve a lot for sure.
+:::
+
+:::lang common
+来源：Elon Musk，2020-05-07，1:45:31 · [查看原始出处](https://elonmuskarchive.org/zh/video/joe-rogan-1470#t=6331)
+:::
+
+:::lang chs
+一点红酒，一张老唱片，一片安必恩……然后就神奇了！
+:::
+
+:::lang eng
+A little red wine, vintage record, some Ambien ... and magic!
+:::
+
+:::lang common
+来源：Elon Musk，2017-06-07 · [查看原始出处](https://elonmuskarchive.org/zh/posts/872260000491593728)
+:::
+
+## 堕胎
+
+:::lang chs
+这个问题没有哪个答案不会冒犯一部分人。但我还是会告诉你我的看法，它肯定会冒犯一部分人。……如果婴儿能在子宫外存活，如果妊娠已经到了足以在子宫外存活的程度，那时就不是堕胎，而是谋杀。
+:::
+
+:::lang eng
+There is no answer to this question that will not offend some number of people. But nonetheless, I will tell you what my opinion is, which will certainly offend some number of people. … If a baby can survive outside the womb, if it is far enough in gestation to survive outside the womb, at that point, it is not abortion, it is murder.
+:::
+
+:::lang common
+来源：Elon Musk，2024-10-20，32:51 · [查看原始出处](https://elonmuskarchive.org/zh/video/pittsburgh-town-hall-2024-musk#t=1971)
+:::
+
+:::lang chs
+西方的女性一直被灌输，意外怀孕是她们可能遇到的最糟糕的事。因此她们强烈反对禁止堕胎，视之为生存威胁。许多男性也担心，一旦堕胎被定为违法，自己就没法“尽兴”了。
+:::
+
+:::lang eng
+Women in the West have been taught that an accidental pregnancy is the worst thing that could possibly happen to them. Thus, they strongly oppose abortion bans as being an existential threat. Many men also fear that they will be unable to have "fun" if abortion is outlawed.
+:::
+
+:::lang common
+来源：Elon Musk，2023-11-08 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1722317780647583908)
+:::
+
+:::lang chs
+西方大多数人接受孕早期堕胎，但不接受孕晚期堕胎。
+:::
+
+:::lang eng
+Most people in the west accept abortion in the first trimester, but not in the third trimester.
+:::
+
+:::lang common
+来源：Elon Musk，2023-04-25 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1650952695581143052)
+:::
+
+:::lang chs
+问题的一部分在于，教育体系把女孩和女性吓坏了，还不断灌输怀孕就是人生终结的观念。好像你的事业完了，你被社会排斥。……而她们不会投票给任何可能阻止她们堕胎的候选人，哪怕是在极端情况下。
+:::
+
+:::lang eng
+Part of the challenge here is that the education system has terrified girls and women and relentlessly push the idea that getting pregnant is the end of your life. Like your career is dead, you're ostracized from society. … And they will not vote for any candidate who might, essentially, who would stop them from getting an abortion even in extreme circumstances.
+:::
+
+:::lang common
+来源：Elon Musk，2024-10-20，33:37 · [查看原始出处](https://elonmuskarchive.org/zh/video/pittsburgh-town-hall-2024-musk#t=2017)
+:::
+
+:::lang chs
+如果婴儿能在子宫外存活却被“堕掉”，那毫无疑问就是谋杀。
+:::
+
+:::lang eng
+If baby can survive outside the womb and is “aborted”, that is unequivocally murder
+:::
+
+:::lang common
+来源：Elon Musk，2024-10-19 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1847777079435092222)
+:::
+
+:::lang chs
+过去我们可以靠简单的边缘系统奖励机制来繁衍后代。但有了避孕和堕胎之类的东西，现在你仍然可以满足边缘系统的本能，却不生育。我们还没有进化到能应对这一点，因为这一切都是相当近的事，避孕也就是最近五十年左右。
+:::
+
+:::lang eng
+In the past we could rely upon, you know, simple limbic system rewards in order to procreate. But once you have birth control and, you know, abortions and whatnot, now you, now you can still satisfy the limbic instinct, but not procreate. So we don't, we haven't yet evolved to deal with that because this is all fairly recent, you know, last 50 years or so for the birth control.
+:::
+
+:::lang common
+来源：Elon Musk，2023-04-17，1:02:27 · [查看原始出处](https://elonmuskarchive.org/zh/video/tucker-carlson-2023-04-17#t=3747)
+:::
+
+:::lang chs
+再明确不过了：@realDonaldTrump 会否决全国性的堕胎禁令。他以前多次说过，但这句简单的表态让他的立场绝对清楚、毫不含糊。
+:::
+
+:::lang eng
+Could not be more clear that @realDonaldTrump WILL veto a national abortion ban. He has said it before many times, but this simple statement makes his position absolutely obvious and unequivocal.
+:::
+
+:::lang common
+来源：Elon Musk，2024-10-02 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1841305705795776575)
+:::
+
+:::lang chs
+女性应该了解激素类避孕的影响，这很重要，因为它是抑郁的一个重要原因，还会增加自杀风险。这不是价值判断，只是一则公益提示。其他形式的避孕没有这些影响。
+:::
+
+:::lang eng
+It is important that women know the effects of hormonal birth control, as it is a significant cause of depression and increases suicide risk. This is not a value statement, just a public service announcement. Other forms of birth control do not have these effects.
+:::
+
+:::lang common
+来源：Elon Musk，2024-03-17 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1769195902793592953)
+:::
+
+:::lang chs
+与其教人害怕怀孕，我们应该教人害怕没有孩子。
+:::
+
+:::lang eng
+Instead of teaching fear of pregnancy, we should teach fear of childlessness
+:::
+
+:::lang common
+来源：Elon Musk，2024-11-17 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1858097995050319941)
+:::
+
+:::lang chs
+我认为还有其他形式的避孕，负面影响比激素类的小。但我们应该意识到，这并不是毫无风险的事，它确实会造成严重的情绪波动。
+:::
+
+:::lang eng
+I think there are other forms of birth control I think have fewer negative effects than hormonal. But we should just be aware that this is not a riskless thing and it does cause severe mood changes.
+:::
+
+:::lang common
+来源：Elon Musk，2024-10-07，1:15:27 · [查看原始出处](https://elonmuskarchive.org/zh/video/tucker-carlson-2024-musk#t=4527)
+:::
+
+## 移民
+
+:::lang chs
+因为我对大量未经审查的非法移民涌入美国城市表示担忧，媒体常把我描述成“反移民”。我自己就是移民，事实绝非如此。我非常支持为任何有才华、勤奋、诚实的人增加并加快合法移民。合法移民美国难得离谱、慢得痛苦，而非法入境却轻而易举、快速无比！这显然说不通。
+:::
+
+:::lang eng
+Because I am raising concerns about the flood of unvetted illegal immigrants overwhelming American cities, the press will often characterize me as “anti-immigrant”. As an immigrant myself, nothing could be further from the truth. I am very much in favor of increased and expedited legal immigration for anyone who is talented, hard-working and honest. It is bizarrely difficult and agonizingly slow to immigrate to the USA legally, but trivial and fast to enter illegally! This obviously makes no sense.
+:::
+
+:::lang common
+来源：Elon Musk，2024-03-09 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1766322848556081249)
+:::
+
+:::lang chs
+如果美国大学里有一些真正有才华的研究生，在很多情况下把他们送回国或强迫他们回国是疯狂的。所以我认为应该对移民政策做些改革，让我们可以说是主动去招募人才。我是说，你想想，如果美国是一家公司，你会努力招募顶尖人才，而且肯定不会把他们驱逐出去。
+:::
+
+:::lang eng
+If there's some really talented grad students at American colleges, it's crazy to send them home or force them to go home in a lot of cases. So I think we should have some reform of immigration policy that actually has us arguably recruiting. I mean, you should think of, like, if this was a company, if the United States was a company, you'd be working hard to recruit top people, and you certainly wouldn't be expelling them.
+:::
+
+:::lang common
+来源：Elon Musk，2013-05-29，54:59 · [查看原始出处](https://elonmuskarchive.org/zh/video/allthingsd-d11-2013-05-29#t=3299)
+:::
+
+:::lang chs
+说清楚，就整体移民而言，我非常支持合法移民。我认为总的来说，应该欢迎任何愿意努力工作、诚实、品行高尚、能为任何一个国家增添价值的人来到这个国家。如果某人是这个国家的财富，为什么不让他们加入？
+:::
+
+:::lang eng
+To be clear on immigration overall I'm very much in favor of legal immigration. I think that generally I think one should welcome to a country anyone who is willing to work hard and is honest, you know, has high integrity and will add to, you know, any given country. If somebody is an asset to the country, why not have them join?
+:::
+
+:::lang common
+来源：Elon Musk，2023-12-16，16:18 · [查看原始出处](https://elonmuskarchive.org/zh/video/atreju-festival-2023-12-16#t=978)
+:::
+
+:::lang chs
+我大约十七岁时到达北美。我出生在南非，但其实是以我的美国曾祖父命名的。所以我其实是回到祖先的故土。……我想来美国，因为我认为这里能成就伟大的事情。这里是技术前沿被不断推进的地方。
+:::
+
+:::lang eng
+I arrived in North America when I was about 17. I was born in South Africa, but I was actually named after my American great grandfather. So I was returning to my ancestral homeland actually. … I wanted to come to the United States because I think it's where great things are possible. It's where the technological frontiers are pushed forward.
+:::
+
+:::lang common
+来源：Elon Musk，2013-09-16，2:21 · [查看原始出处](https://elonmuskarchive.org/zh/video/montana-economic-development-summit-2013-09-16#t=141)
+:::
+
+:::lang chs
+再次提醒，我非常支持为任何有才华、勤奋、诚实的人加快合法移民。美国应该像一支想赢得冠军的职业运动队，选拔最好的球员，让整支球队获胜！
+:::
+
+:::lang eng
+As a reminder, I am very much in favor of expedited legal immigration for anyone who is talented, hardworking and honest. America should be like a pro sports team that wants to win the championship – draft the best players to enable the whole team to win!
+:::
+
+:::lang common
+来源：Elon Musk，2024-10-04 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1842023147719295450)
+:::
+
+:::lang chs
+我非常相信移民，但大规模的未经审查的移民是灾难的配方。所以我赞成大大加快合法移民，同时拥有安全的南部边境，这样对进入美国的人有一定的审查。我认为这只是合乎情理。
+:::
+
+:::lang eng
+I'm a big believer in immigration, but to have unvetted immigration at large scale is a recipe for disaster. So I'm in favor of greatly expediting legal immigration, but having a secure southern border, so there's some vetting of who comes into the United States. I think this is just sensible.
+:::
+
+:::lang common
+来源：Elon Musk，2024-05-06，21:44 · [查看原始出处](https://elonmuskarchive.org/zh/video/milken-institute-global-conference-2024-05-06#t=1304)
+:::
+
+:::lang chs
+我之所以在美国，与许多打造了SpaceX、特斯拉和数百家让美国强大的公司的关键人物一样，就是因为H1B。
+:::
+
+:::lang eng
+The reason I’m in America along with so many critical people who built SpaceX, Tesla and hundreds of other companies that made America strong is because of H1B.
+:::
+
+:::lang common
+来源：Elon Musk，2024-12-28 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1872860577057448306)
+:::
+
+:::lang chs
+我并不是说所有非法移民都不好。我认为也许大多数是好的。……所以我想说清楚。总体上，支持移民。但要增加合法移民，同时应当制止非法移民。我认为这只是合乎逻辑。
+:::
+
+:::lang eng
+I'm not saying all illegal immigrants are bad. I think probably, perhaps most of them are good. … So I want to be clear. Top line, pro immigration. But let's increase legal immigration. But we should stop illegal immigration. I think this is just logical.
+:::
+
+:::lang common
+来源：Elon Musk，2023-12-16，17:55 · [查看原始出处](https://elonmuskarchive.org/zh/video/atreju-festival-2023-12-16#t=1075)
+:::
+
+:::lang chs
+似乎总是，哪里有酷的技术或事情发生，就是在美国。所以我小时候的目标基本上就是想办法去美国。
+:::
+
+:::lang eng
+It always seemed like when there was cool technology or things happening, it was kind of in the United States. So my goal as a kid was to try to get to America basically.
+:::
+
+:::lang common
+来源：Elon Musk，2012-09-08，0:55 · [查看原始出处](https://elonmuskarchive.org/zh/video/foundation-kevin-rose-2012-09-08#t=55)
+:::
+
+:::lang chs
+我认为我们应该大幅增加合法移民。如果某人有努力工作的记录，且没有犯过罪，就应该受到欢迎。
+:::
+
+:::lang eng
+I think we should significantly increase legal immigration. If someone has a track record of working hard and hasn’t committed crimes, they should be welcomed.
+:::
+
+:::lang common
+来源：Elon Musk，2023-05-09 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1655734607910690818)
+:::
+
+:::lang chs
+拜登的策略非常简单：1. 尽可能多地把非法移民弄进这个国家。2. 把他们合法化，以创造一个永久多数，一个一党制国家。这就是他们鼓励这么多非法移民的原因。简单，却有效。
+:::
+
+:::lang eng
+Biden’s strategy is very simple: 1. Get as many illegals in the country as possible. 2. Legalize them to create a permanent majority – a one-party state. That is why they are encouraging so much illegal immigration. Simple, yet effective.
+:::
+
+:::lang common
+来源：Elon Musk，2024-02-03 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1753590787130994745)
+:::
+
+:::lang chs
+在右翼那边，至少有一种看法，觉得自己的工作被其他国家的有才华的人抢走了。我不知道这有多真实。我的直接观察是，有才华的人总是稀缺的。
+:::
+
+:::lang eng
+On the right, you've got, you know, at least a perception that somehow their jobs are being taken by talented people from other countries. I don't know how real that is. My direct observation is that there's, there's always a scarcity of talented people.
+:::
+
+:::lang common
+来源：Elon Musk，2025-11-30，1:49:32 · [查看原始出处](https://elonmuskarchive.org/zh/video/people-by-wtf-kamath-2025#t=6572)
+:::
+
+:::lang chs
+很容易解决：大幅提高最低薪资，并增加维持H1B的年度费用，使得从海外招人在实质上比在本国招人更贵。我一直说得很清楚，这个项目是坏的，需要重大改革。
+:::
+
+:::lang eng
+Easily fixed by raising the minimum salary significantly and adding a yearly cost for maintaining the H1B, making it materially more expensive to hire from overseas than domestically. I’ve been very clear that the program is broken and needs major reform.
+:::
+
+:::lang common
+来源：Elon Musk，2024-12-29 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1873191959441084531)
+:::
+
+:::lang chs
+州和联邦政府支付的“社会安全网”对任何生活水平低于该标准的人（超过50亿人）来说，是一块强大的磁铁，吸引他们搬到美国。再加上开放边境，显然会有大量的人搬来。指望有别的结果是荒谬的。
+:::
+
+:::lang eng
+The “social safety net” of state & federal government payments is a powerful magnet for anyone living below that standard (over 5 billion people) to move to the United States. Couple that with open borders and obviously vast numbers of people will move here. It would be absurd to expect any other outcome.
+:::
+
+:::lang common
+来源：Elon Musk，2024-10-08 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1843489545897013280)
+:::
+
+:::lang chs
+如果移民到任何一个国家，就必须尊重该国的法律和文化，尽自己所能为该国做贡献，不造成伤害。这适用于所有国家。
+:::
+
+:::lang eng
+If one immigrates to any given country, they must respect the laws and culture of that country and contribute to that country to the best of their ability, doing no harm. That applies to ALL countries.
+:::
+
+:::lang common
+来源：Elon Musk，2025-08-26 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1960452688266846399)
+:::
+
+:::lang chs
+除非本国出生率上升并大规模遣返移民，否则欧洲很快将不再是欧洲。
+:::
+
+:::lang eng
+Europe will not be Europe much longer, unless the domestic birth rate increases and there is large-scale remigration
+:::
+
+:::lang common
+来源：Elon Musk，2025-12-21 · [查看原始出处](https://elonmuskarchive.org/zh/posts/2002533343662137720)
+:::
+
+## 言论自由
+
+:::lang chs
+判断有没有言论自由的一个好标志是：你不喜欢的人，是否被允许说你不喜欢的话？如果是，那我们就有言论自由。你不喜欢的人说你不喜欢的话，真的很烦人。而这正是言论自由健康运转的标志。
+:::
+
+:::lang eng
+A good sign as to whether there's free speech is: is someone you don't like allowed to say something you don't like? And if that is the case, then we have free speech. And it's damn annoying when someone you don't like says something you don't like. That is a sign of a healthy, functioning free speech situation.
+:::
+
+:::lang common
+来源：Elon Musk，2022-04-14，21:05 · [查看原始出处](https://elonmuskarchive.org/zh/video/ted-2022-twitter#t=1265)
+:::
+
+:::lang chs
+我说的“言论自由”，只是指符合法律的言论。我反对远远超出法律范围的审查。如果人们想要更少的言论自由，他们会要求政府为此立法。因此，超出法律范围就违背了民意。
+:::
+
+:::lang eng
+By “free speech”, I simply mean that which matches the law. I am against censorship that goes far beyond the law. If people want less free speech, they will ask government to pass laws to that effect. Therefore, going beyond the law is contrary to the will of the people.
+:::
+
+:::lang common
+来源：Elon Musk，2022-04-26 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1519036983137509376)
+:::
+
+:::lang chs
+我希望即使是我最严厉的批评者也留在推特上，因为这才是言论自由的意义。
+:::
+
+:::lang eng
+I hope that even my worst critics remain on Twitter, because that is what free speech means
+:::
+
+:::lang common
+来源：Elon Musk，2022-04-25 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1518623997054918657)
+:::
+
+:::lang chs
+设立第一修正案、设立言论自由的原因是，移民到这个国家的人来自没有言论自由的地方。他们心想，你知道吗，我们必须确保这一点写进宪法。因为在他们来的地方，如果说了什么，就会被关进监狱，或者会有糟糕的事情发生在他们身上。
+:::
+
+:::lang eng
+The reason for the First Amendment, for freedom of speech is because the people that immigrated to this country came from places where there was not freedom of speech. And they were like, you know what, we gotta make sure that that's constitutional. Because where they came from, if they said something, they'd be put in prison or they'd be, you know, something bad would happen to them.
+:::
+
+:::lang common
+来源：Elon Musk，2023-11-29，1:08:06 · [查看原始出处](https://elonmuskarchive.org/zh/video/dealbook-summit-2023-11-29#t=4086)
+:::
+
+:::lang chs
+我是否亏钱，与确保民主的强健相比是次要问题。而言论自由是正常运转的民主的基石。
+:::
+
+:::lang eng
+Whether I lose money or not, that is a secondary issue compared to ensuring the strength of democracy. And free speech is the bedrock of a functioning democracy.
+:::
+
+:::lang common
+来源：Elon Musk，2023-04-17，22:02 · [查看原始出处](https://elonmuskarchive.org/zh/video/tucker-carlson-2023-04-17#t=1322)
+:::
+
+:::lang chs
+一些政府（不是乌克兰）要求星链屏蔽俄罗斯新闻来源。除非被枪指着，否则我们不会这么做。抱歉，我是言论自由绝对主义者。
+:::
+
+:::lang eng
+Starlink has been told by some governments (not Ukraine) to block Russian news sources. We will not do so unless at gunpoint. Sorry to be a free speech absolutist.
+:::
+
+:::lang common
+来源：Elon Musk，2022-03-05 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1499976967105433600)
+:::
+
+:::lang chs
+我相信我们希望生活在一个自由的社会，人们可以在合理的界限内说想说的话，比如你不能鼓吹谋杀某人，但言论自由是正常运转的民主的基石。这就是为什么它是第一修正案。
+:::
+
+:::lang eng
+I believe that we want to live in a free society where people are allowed to say what they want to say within reasonable bounds like, you know, you can't advocate for the murder of somebody, but free speech is the bedrock of a functioning democracy. That's why it's the First Amendment.
+:::
+
+:::lang common
+来源：Elon Musk，2025-05-20，10:05 · [查看原始出处](https://elonmuskarchive.org/zh/video/cnbc-faber-musk-2025#t=605)
+:::
+
+:::lang chs
+一旦你认输，向审查让步，那么迟早会有人来审查你。这就是为什么我们有第一修正案。
+:::
+
+:::lang eng
+As soon as you sort of, you know, throw in the towel and concede to censorship, it is only a matter of time before someone censors you. And that is why we have the First Amendment.
+:::
+
+:::lang common
+来源：Elon Musk，2023-11-29，1:08:44 · [查看原始出处](https://elonmuskarchive.org/zh/video/dealbook-summit-2023-11-29#t=4124)
+:::
+
+:::lang chs
+这是一场关乎文明未来的战斗。如果连美国都失去了言论自由，等待的就只有暴政。
+:::
+
+:::lang eng
+This is a battle for the future of civilization. If free speech is lost even in America, tyranny is all that lies ahead.
+:::
+
+:::lang common
+来源：Elon Musk，2022-11-29 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1597405399040217088)
+:::
+
+:::lang chs
+推特的新政策是言论自由，但不是传播自由。负面或仇恨推文将被最大程度降权并取消变现，因此推特不会有广告或其他收入。除非你专门去找，否则你不会看到这条推文，这和互联网其他地方没有区别。
+:::
+
+:::lang eng
+New Twitter policy is freedom of speech, but not freedom of reach. Negative/hate tweets will be max deboosted & demonetized, so no ads or other revenue to Twitter. You won’t find the tweet unless you specifically seek it out, which is no different from rest of Internet.
+:::
+
+:::lang common
+来源：Elon Musk，2022-11-18 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1593673339826212864)
+:::
+
+:::lang chs
+我对推特的担忧是，它在某种程度上是数字时代的城镇广场，因此重要的是，要让各种观点广泛地既在现实中也在观感上获得信任。
+:::
+
+:::lang eng
+My concern with Twitter was that it is somewhat of the digital town square, and it's important that there be both the reality and perception of trust for a wide range of viewpoints.
+:::
+
+:::lang common
+来源：Elon Musk，2023-04-28，19:39 · [查看原始出处](https://elonmuskarchive.org/zh/video/real-time-with-bill-maher-2023-04-28#t=1179)
+:::
+
+:::lang chs
+言论自由是民主的基石。如果真相被压制，就不可能做出知情的投票决定。世界各地言论自由遭到削弱的程度令人极为警惕。
+:::
+
+:::lang eng
+Freedom of speech is the bedrock of democracy. If the truth is suppressed, it is impossible to make an informed voting decision. The degree to which freedom of speech is being undermined around the world is extremely alarming.
+:::
+
+:::lang common
+来源：Elon Musk，2024-08-10 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1822238167216345245)
+:::
+
+:::lang chs
+这个平台的总体倾向是支持言论自由。我认为归根结底，言论自由会获胜，因为如果有人说了不实的话，尤其是在我们的平台上，你可以回复并加以更正。
+:::
+
+:::lang eng
+The general bias of the platform is in favor of free speech. And I think at the end of the day, free speech wins in that if somebody says something that's false, especially on our platform, you can then reply to it with the correction.
+:::
+
+:::lang common
+来源：Elon Musk，2024-01-22，11:21 · [查看原始出处](https://elonmuskarchive.org/zh/video/european-jewish-association-2024-01-22#t=681)
+:::
+
+:::lang chs
+我们最近收到许多要求封禁或以其他方式影响左翼账号的请求。然而，𝕏 是一个言论自由平台，志在在法律范围内给所有人平等的声音。我们会这样做。
+:::
+
+:::lang eng
+We have recently received many requests to suspend or otherwise impact accounts on the left. However, 𝕏 is a free speech platform that aspires to give equal voice to all, within the bounds of the law. That is what we will do.
+:::
+
+:::lang common
+来源：Elon Musk，2024-07-17 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1813601633172877820)
+:::
+
+:::lang chs
+在我看来，TikTok 不应该在美国被禁，尽管这样的禁令可能对 𝕏 平台有利。这么做将违背言论和表达自由。这不是美国所代表的东西。
+:::
+
+:::lang eng
+In my opinion, TikTok should not be banned in the USA, even though such a ban may benefit the 𝕏 platform. Doing so would be contrary to freedom of speech and expression. It is not what America stands for.
+:::
+
+:::lang common
+来源：Elon Musk，2024-04-19 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1781387457193230338)
+:::
+
+:::lang chs
+大部分传统媒体是怎么从言论自由的超级英雄变成压制言论的超级反派的？
+:::
+
+:::lang eng
+How did most of the legacy media go from superheroes of free speech to supervillains of speech suppression?
+:::
+
+:::lang common
+来源：Elon Musk，2023-09-17 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1703442022747566211)
+:::
+
+## 战争
+
+:::lang chs
+让我担心的事情之一是,如今活着的人里,真正从内心深处理解战争恐怖的人已经很少了,至少在美国是这样。……我的祖父参加过第二次世界大战。他受到了严重的创伤。……他所有的朋友都在他面前被杀。
+:::
+
+:::lang eng
+One of the things that does concern me is that there are very few people alive today who actually viscerally understand the horrors of war, at least in the U.S. … My grandfather was in World War II. He was severely traumatized. … All his friends were killed in front of him.
+:::
+
+:::lang common
+来源：Elon Musk，2023-11-09，10:55 · [查看原始出处](https://elonmuskarchive.org/zh/video/lex-fridman-400#t=655)
+:::
+
+:::lang chs
+这些年轻人为什么在死去?因为老人们之间的分歧。……每英里到底值多少条人命?……需要进行现实的和平谈判,越快越好。
+:::
+
+:::lang eng
+Why are these young men dying? Because of disagreements among old men. … How many lives per mile ultimately is it worth? … There needs to be a realistic peace negotiation and the sooner the better.
+:::
+
+:::lang common
+来源：Elon Musk，2023-07-29，49:57 · [查看原始出处](https://elonmuskarchive.org/zh/video/x-spaces-vivek-ramaswamy-2023-07-29#t=2997)
+:::
+
+:::lang chs
+基督教“把另一边脸也转过去”的原则非常明智,因为如果你最终不宽恕你的敌人,你就会永远陷在报复的循环里。
+:::
+
+:::lang eng
+The Christian principle of turn the other cheek is a very wise one, because if you do not ultimately forgive your enemy, you're stuck in a cycle of retribution forever.
+:::
+
+:::lang common
+来源：Elon Musk，2023-07-29，46:54 · [查看原始出处](https://elonmuskarchive.org/zh/video/x-spaces-vivek-ramaswamy-2023-07-29#t=2814)
+:::
+
+:::lang chs
+我认为我们不该忽视核战争的可能性。它是对文明的威胁。就目前而言,我也许说错了,但我认为眼下发生核战争的概率相当低。但有很多核弹对准我们,我们也有很多核弹对准别人。它们还在那里。没有人把枪收起来。
+:::
+
+:::lang eng
+I think we shouldn't discount the possibility of nuclear war. It is a civilizational threat. Right now, I could be wrong, but I think the current probability of nuclear war is quite low. But there are a lot of nukes pointed at us and we have a lot of nukes pointed at other people. They're still there. Nobody's put their guns away.
+:::
+
+:::lang common
+来源：Elon Musk，2023-11-09，13:25 · [查看原始出处](https://elonmuskarchive.org/zh/video/lex-fridman-400#t=805)
+:::
+
+:::lang chs
+我长期以来一直倡导和平。你知道,几年前我发过帖子说,确实需要对俄罗斯做出一些让步。这并不是我亲俄。我只是务实,否则人们会一连数年死去而一事无成。而这正是发生的事。
+:::
+
+:::lang eng
+I've been advocating peace for a long time. You know, I posted a few years ago that there really needs to be some concession here to Russia. This is not me being pro Russia. I'm just being pragmatic, or people will die for years with nothing achieved. And that is exactly what happened.
+:::
+
+:::lang common
+来源：Elon Musk，2026-07-23，53:12 · [查看原始出处](https://elonmuskarchive.org/zh/video/economist-elon-musk-2026-07-23#t=3192)
+:::
+
+:::lang chs
+SpaceX为在乌克兰启用和支持星链而自掏腰包的成本到目前为止约为8000万美元。我们对俄罗斯的支持是0美元。显然,我们是支持乌克兰的。试图夺回克里米亚将造成大规模死亡,很可能失败,并带来核战争的风险。这对乌克兰和地球都将是可怕的。
+:::
+
+:::lang eng
+SpaceX’s out of pocket cost to enable & support Starlink in Ukraine is ~$80M so far. Our support for Russia is $0. Obviously, we are pro Ukraine. Trying to retake Crimea will cause massive death, probably fail & risk nuclear war. This would be terrible for Ukraine & Earth.
+:::
+
+:::lang common
+来源：Elon Musk，2022-10-03 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1577077410863775744)
+:::
+
+:::lang chs
+我们正处在历史上非常和平的时刻。所以,你得把新闻标题和现实区分开来。……我们其实处于人类历史上人均暴力水平最低的时期。看起来也许不是这样,但客观上,统计数据就是如此。
+:::
+
+:::lang eng
+We are at a very peaceful moment in history. So, you know, you've got to separate the sort of news headlines from the reality. … We're actually at the lowest violence per capita in history, in human history. It may not seem like that, but objectively, those are the statistics.
+:::
+
+:::lang common
+来源：Elon Musk，2021-09-28，49:03 · [查看原始出处](https://elonmuskarchive.org/zh/video/code-conference-2021-09-28#t=2943)
+:::
+
+:::lang chs
+中国、俄罗斯,很快所有计算机科学强的国家。我认为,国家层面的人工智能优势竞争最有可能引发第三次世界大战。
+:::
+
+:::lang eng
+China, Russia, soon all countries w strong computer science. Competition for AI superiority at national level most likely cause of WW3 imo.
+:::
+
+:::lang common
+来源：Elon Musk，2017-09-04 · [查看原始出处](https://elonmuskarchive.org/zh/posts/904638455761612800)
+:::
+
+:::lang chs
+乌克兰与俄罗斯和平方案:在联合国监督下重新举行被吞并地区的选举。如果这是人民的意愿,俄罗斯就撤出。克里米亚正式属于俄罗斯,自1783年以来一直如此(直到赫鲁晓夫的错误)。确保对克里米亚的供水。乌克兰保持中立。
+:::
+
+:::lang eng
+Ukraine-Russia Peace: - Redo elections of annexed regions under UN supervision. Russia leaves if that is will of the people. - Crimea formally part of Russia, as it has been since 1783 (until Khrushchev’s mistake). - Water supply to Crimea assured. - Ukraine remains neutral.
+:::
+
+:::lang common
+来源：Elon Musk，2022-10-03 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1576969255031296000)
+:::
+
+:::lang chs
+我当然希望SpaceX和特斯拉……不会被迫研发任何形式的武器技术。显然,只有在万不得已的最后手段时,我们才会这样做。
+:::
+
+:::lang eng
+I certainly hope that SpaceX and Tesla … are not forced to develop any kind of weapons technology. Obviously we would only do such a thing if it was the last resort.
+:::
+
+:::lang common
+来源：Elon Musk，2022-03-26，2:34 · [查看原始出处](https://elonmuskarchive.org/zh/video/interview-with-welt-2022-03-26#t=154)
+:::
+
+:::lang chs
+未来的战争全是无人机和高超音速导弹。人类驾驶的战斗机会很快被摧毁。
+:::
+
+:::lang eng
+Future wars are all about drones & hypersonic missiles. Fighter jets piloted by humans will be destroyed very quickly.
+:::
+
+:::lang common
+来源：Elon Musk，2024-11-26 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1861525935692063179)
+:::
+
+:::lang chs
+星链是乌克兰的通信骨干,尤其是在前线,那里几乎所有其他互联网连接都已被摧毁。但我们不会促成可能导致第三次世界大战的冲突升级。
+:::
+
+:::lang eng
+Starlink is the communication backbone of Ukraine, especially at the front lines, where almost all other Internet connectivity has been destroyed. But we will not enable escalation of conflict that may lead to WW3.
+:::
+
+:::lang common
+来源：Elon Musk，2023-02-12 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1624876021433368578)
+:::
+
+:::lang chs
+虽然听起来老套,但我希望世界和平。
+:::
+
+:::lang eng
+Trite as it may sound, I wish for world peace
+:::
+
+:::lang common
+来源：Elon Musk，2023-11-27 · [查看原始出处](https://elonmuskarchive.org/zh/posts/1729222867890651456)
 :::

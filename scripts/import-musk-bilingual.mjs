@@ -6,7 +6,7 @@
 // — English quotes are verbatim; Chinese translations and source links come
 // from the same archive. Each quote keeps a clickable source attribution.
 //
-// The quote cache is generated from the archive for 25 non-sensitive topics.
+// The quote cache is generated from the archive for all 33 topics.
 // Use `node scripts/fetch-musk-quotes.mjs` to refresh it.
 //
 // Usage:
@@ -23,7 +23,7 @@ const FILE_URL = 'bookhub://bookhub/insights/Elon_Musk/观点合集/Elon_Musk_Vi
 const MD_PATH = new URL('./musk-views-bilingual.md', import.meta.url);
 const QUOTES_PATH = new URL('./musk-quotes-zh.json', import.meta.url);
 const TITLE = '埃隆·马斯克观点中英文对照（完整版）';
-const DESCRIPTION = '344 条逐字核对的马斯克原话与中文译文，按 25 个主题分章，每条附原始出处链接。';
+const DESCRIPTION = '450 条逐字核对的马斯克原话与中文译文，按 33 个主题分章，每条附原始出处链接。';
 
 const TOPIC_TITLES = {
   'first-principles': '第一性原理',
@@ -51,13 +51,23 @@ const TOPIC_TITLES = {
   education: '教育',
   'video-games': '电子游戏',
   'the-birth-rate': '出生率',
+  god: '上帝',
+  religion: '宗教',
+  jesus: '耶稣',
+  drugs: '毒品',
+  abortion: '堕胎',
+  immigration: '移民',
+  'free-speech': '言论自由',
+  war: '战争',
 };
-// Existing six topics first so returning readers see familiar chapters early.
+// Existing topics first so returning readers see familiar chapters early;
+// newly added topics follow at the end.
 const TOPIC_ORDER = [
   'first-principles', 'work', 'failure', 'ai', 'mars', 'the-meaning-of-life',
   'money', 'happiness', 'fear', 'death', 'love', 'marriage', 'kids', 'family',
   'his-childhood', 'sleep', 'loneliness', 'the-brain', 'consciousness',
   'the-simulation', 'aliens', 'books', 'education', 'video-games', 'the-birth-rate',
+  'god', 'religion', 'jesus', 'drugs', 'abortion', 'immigration', 'free-speech', 'war',
 ];
 
 const raw = readFileSync(new URL('./.env.production', import.meta.url), 'utf8');
