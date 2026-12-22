@@ -41,6 +41,27 @@ const REGISTRY = {
   '2128565588054200571': { handle: 'antibearthesis', author: 'Noah | Anti Bear Thesis', dir: 'Noah_Anti_Bear_Thesis', slug: 'Servicenows_hidden_50_billion_business', tags: ['洞察', 'KOL 合集', '成长', 'Noah | Anti Bear Thesis', 'insight', 'bookhub'] },
   '2132526307539820870': { handle: 'densancar', author: 'Deniz Sancar', dir: 'Deniz_Sancar', slug: 'How_to_build_and_market_an_app_to_no_1_on_the_app_store_with_claude', tags: ['洞察', 'KOL 合集', '传播', 'Deniz Sancar', 'insight', 'bookhub'] },
   '2128939075524821248': { handle: 'eladgil', author: 'Elad Gil', dir: 'Elad_Gil', slug: 'AI_is_making_capital_and_labor_the_same_thing', tags: ['洞察', 'KOL 合集', 'AI', 'Elad Gil', 'insight', 'bookhub'] },
+  // dravenip (@dravenip) — AI tools, building & making money with AI
+  '2134307388383453326': { handle: 'dravenip', author: 'draven', dir: 'draven', slug: 'How_people_will_make_money_with_AI_in_2027', tags: ['洞察', 'KOL 合集', 'AI', 'draven', 'insight', 'bookhub'] },
+  '2130075025050857979': { handle: 'dravenip', author: 'draven', dir: 'draven', slug: '45_seconds_of_AI_video_with_zero_images_happywan', tags: ['洞察', 'KOL 合集', 'AI', 'draven', 'insight', 'bookhub'] },
+  '2122344176197009885': { handle: 'jakecastilloooo', author: 'Jake Castillo', dir: 'draven', slug: 'How_to_run_paid_ads_for_your_app_with_an_AI_employee', tags: ['洞察', 'KOL 合集', 'AI', 'draven', 'insight', 'bookhub'] },
+  '2119743461364502591': { handle: 'UlisesDavid__', author: 'Ulises', dir: 'draven', slug: 'Top_10_funciones_de_Claude_Code', tags: ['洞察', 'KOL 合集', 'AI', 'draven', 'insight', 'bookhub'] },
+  '2114335960053821538': { handle: 'n0tisma', author: 'isma.', dir: 'draven', slug: 'Claude_Code_de_0_a_experto', tags: ['洞察', 'KOL 合集', 'AI', 'draven', 'insight', 'bookhub'] },
+  '2107873317369581751': { handle: 'jakecastilloooo', author: 'Jake Castillo', dir: 'draven', slug: 'How_to_scale_your_app_with_an_AI_UGC_Army', tags: ['洞察', 'KOL 合集', 'AI', 'draven', 'insight', 'bookhub'] },
+  '2067697544826609886': { handle: 'soniacuts', author: 'SONIA', dir: 'draven', slug: 'Como_generar_dinero_en_YouTube_sin_mostrar_la_cara', tags: ['洞察', 'KOL 合集', 'AI', 'draven', 'insight', 'bookhub'] },
+  '2104940738182037651': { handle: 'dravenip', author: 'draven', dir: 'draven', slug: 'Nobody_is_googling_your_brand_anymore', tags: ['洞察', 'KOL 合集', 'AI', 'draven', 'insight', 'bookhub'] },
+  '2104402058963026288': { handle: 'dravenip', author: 'draven', dir: 'draven', slug: 'The_complete_Claude_Code_guide', tags: ['洞察', 'KOL 合集', 'AI', 'draven', 'insight', 'bookhub'] },
+  '2096673944548065591': { handle: 'soniacuts', author: 'SONIA', dir: 'draven', slug: 'GPT6_Astra_manual_codex_agentes_costos', tags: ['洞察', 'KOL 合集', 'AI', 'draven', 'insight', 'bookhub'] },
+  '2103137617306906865': { handle: 'PerezHatesAI', author: 'Pedro Pérez', dir: 'draven', slug: 'I_built_an_AI_marketing_team_with_Grok_47', tags: ['洞察', 'KOL 合集', 'AI', 'draven', 'insight', 'bookhub'] },
+  '2091688351942508876': { handle: 'dravenip', author: 'draven', dir: 'draven', slug: 'Grok_bot_god_mode_from_0_to_expert', tags: ['洞察', 'KOL 合集', 'AI', 'draven', 'insight', 'bookhub'] },
+  '2098453395002798353': { handle: 'acohen', author: 'Adrian Cohen', dir: 'draven', slug: 'How_to_get_users_when_agents_are_eating_the_world', tags: ['洞察', 'KOL 合集', 'AI', 'draven', 'insight', 'bookhub'] },
+  '2098064168058241089': { handle: 'PerezHatesAI', author: 'Pedro Pérez', dir: 'draven', slug: 'How_I_create_AI_UGC_slideshows_264M_views', tags: ['洞察', 'KOL 合集', 'AI', 'draven', 'insight', 'bookhub'] },
+  '2097756196883054871': { handle: 'tellenne_', author: 'Vincent', dir: 'draven', slug: 'AGD_will_change_your_business', tags: ['洞察', 'KOL 合集', 'AI', 'draven', 'insight', 'bookhub'] },
+  '2094749079209230594': { handle: 'AleiahLock', author: 'Aleiah', dir: 'draven', slug: '10_ways_to_actually_make_money_with_Grok_bot', tags: ['洞察', 'KOL 合集', 'AI', 'draven', 'insight', 'bookhub'] },
+  '2076530642142089501': { handle: 'robrtcode', author: 'robert.', dir: 'draven', slug: 'Analice_100_bots_de_Polymarket', tags: ['洞察', 'KOL 合集', 'AI', 'draven', 'insight', 'bookhub'] },
+  '2091885314813874344': { handle: 'maarcoofdezz', author: 'Marco', dir: 'draven', slug: 'Graph_engineering_with_Kimi', tags: ['洞察', 'KOL 合集', 'AI', 'draven', 'insight', 'bookhub'] },
+  '2089177379843211316': { handle: 'dravenip', author: 'draven', dir: 'draven', slug: 'All_the_free_AI_resources_in_2026', tags: ['洞察', 'KOL 合集', 'AI', 'draven', 'insight', 'bookhub'] },
+  '2081831093674573877': { handle: 'arceyul', author: 'arc.', dir: 'draven', slug: 'Claude_para_dummies', tags: ['洞察', 'KOL 合集', 'AI', 'draven', 'insight', 'bookhub'] },
 };
 
 const raw = readFileSync(new URL('./.env.production', import.meta.url), 'utf8');
