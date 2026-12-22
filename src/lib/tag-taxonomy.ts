@@ -37,7 +37,7 @@ export const TAG_GROUPS: TagGroup[] = [
   {
     key: 'board',
     label: '板块',
-    tags: ['洞察', '财经', '商业', '传播', '成长', '个人成长'],
+    tags: ['洞察', '财经', '商业', '传播', '成长', '个人成长', '采访'],
   },
   {
     key: 'person',
@@ -45,7 +45,7 @@ export const TAG_GROUPS: TagGroup[] = [
     tags: [
       '沃伦·巴菲特', '段永平', '查理·芒格', 'Dan Koe',
       '黄峥', '张一鸣', 'Max | The Chart Guy', 'Deniz Sancar',
-      'Benjamin Chan', 'Noah | Anti Bear Thesis', '埃隆·马斯克', 'Elad Gil',
+      'Benjamin Chan', 'Noah | Anti Bear Thesis', '马斯克', 'Elad Gil',
       'draven',
     ],
   },
