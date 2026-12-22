@@ -2,12 +2,12 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutDashboard, FolderTree, BookOpen, ArrowLeft } from 'lucide-react';
+import { LayoutDashboard, Tags, BookOpen, ArrowLeft } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const NAV = [
   { href: '/admin/documents', label: '文档管理', icon: BookOpen },
-  { href: '/admin/categories', label: '分类管理', icon: FolderTree },
+  { href: '/admin/tags', label: '标签管理', icon: Tags },
 ];
 
 export default function AdminShell({
