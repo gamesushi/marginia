@@ -112,7 +112,11 @@ export function ChapterSection({
   return (
     <div id={`chapter-${chapter.id}`} data-chapter-section={chapter.id}>
       {chapter.title && (
-        <h2 className="text-xl font-bold mt-8 mb-6 first:mt-0" style={{ fontFamily: 'inherit' }}>
+        <h2
+          data-speech-heading={`chapter-${chapter.id}`}
+          className="text-xl font-bold mt-8 mb-6 first:mt-0"
+          style={{ fontFamily: 'inherit' }}
+        >
           {chapter.title}
         </h2>
       )}

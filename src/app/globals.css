@@ -602,3 +602,11 @@ mark {
   .lake { background-position: 62% center; }
   html:not(.dark) .lake::before { background: linear-gradient(90deg, #f3efe1e0 40%, transparent 66%); }
 }
+
+/* Active block during browser text-to-speech read-aloud */
+[data-speaking="true"] {
+  border-radius: 0.5rem;
+  background: color-mix(in oklch, var(--primary) 9%, transparent);
+  box-shadow: inset 2px 0 0 var(--primary);
+  transition: background-color 180ms ease;
+}

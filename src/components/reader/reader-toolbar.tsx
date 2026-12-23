@@ -16,7 +16,9 @@ import {
 import { Button } from '@/components/ui/button';
 import { ThemeSwitcher } from '@/components/layout/theme-switcher';
 import { OfflineButton } from '@/components/offline/offline-button';
+import { SpeechToggleButton } from './speech-controls';
 import { useWikiSpace } from '@/hooks/use-wiki-space';
+import type { SpeechReader } from '@/hooks/use-speech-reader';
 import type { Document, ReaderSettings, LangMode } from '@/lib/types';
 
 interface ReaderToolbarProps {
@@ -32,6 +34,7 @@ interface ReaderToolbarProps {
   showChapterNav: boolean;
   showAnnotationSidebar: boolean;
   immersive: boolean;
+  speech: SpeechReader;
 }
 
 const LANG_OPTIONS: Array<{ key: LangMode; label: string }> = [
@@ -54,6 +57,7 @@ export function ReaderToolbar({
   showChapterNav,
   showAnnotationSidebar,
   immersive,
+  speech,
 }: ReaderToolbarProps) {
   const wikiSpace = useWikiSpace(document.id);
 
@@ -76,6 +80,8 @@ export function ReaderToolbar({
       <div className="flex flex-wrap items-center gap-1">
         {/* Offline save */}
         <OfflineButton documentId={document.id} />
+        {/* Read aloud */}
+        <SpeechToggleButton speech={speech} />
         <div className="w-px h-4 bg-border/50 mx-1" />
 
         {/* Font size */}

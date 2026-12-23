@@ -15,6 +15,8 @@ import {
   ACCENT_SWATCH,
   type ThemeMode,
 } from '@/components/providers/theme-provider';
+import { SpeechToggleButton } from './speech-controls';
+import type { SpeechReader } from '@/hooks/use-speech-reader';
 
 interface MobileReaderBarProps {
   /** Opens the TOC / outline drawer. */
@@ -31,6 +33,8 @@ interface MobileReaderBarProps {
   immersive?: boolean;
   /** Toggles immersive mode. Omit to hide the button. */
   onToggleImmersive?: () => void;
+  /** Read-aloud controller. Omit to hide the speech button. */
+  speech?: SpeechReader;
 }
 
 /**
@@ -47,6 +51,7 @@ export function MobileReaderBar({
   onAnnotations,
   immersive,
   onToggleImmersive,
+  speech,
 }: MobileReaderBarProps) {
   const { mode, accent, setMode, setAccent } = useTheme();
 
@@ -60,6 +65,7 @@ export function MobileReaderBar({
           <Search className="h-5 w-5" />
         </BarButton>
       )}
+      {speech && <SpeechToggleButton speech={speech} compact />}
       <BarButton label="缩小字号" onClick={onFontDec}>
         <span className="text-base font-semibold leading-none">A−</span>
       </BarButton>
@@ -170,7 +176,7 @@ function BarButton({
       aria-label={label}
       onClick={onClick}
       className={cn(
-        'flex flex-col items-center justify-center h-12 w-12 rounded-lg',
+        'flex flex-col items-center justify-center h-12 w-11 rounded-lg',
         'text-foreground/80 active:bg-muted transition-colors'
       )}
     >

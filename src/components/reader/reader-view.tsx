@@ -10,6 +10,7 @@ import { TextSelectionMenu } from './text-selection-menu';
 import { MobileDrawer } from './mobile-drawer';
 import { MobileReaderBar } from './mobile-reader-bar';
 import { MobileSearchOverlay } from './mobile-search';
+import { SpeechPlayerBar } from './speech-controls';
 import { AnnotationSidebar } from './annotation-sidebar';
 import { AnnotationForm } from '@/components/annotations/annotation-form';
 import { useAnnotationView, useOpenAnnotation } from '@/hooks/use-annotation-link';
@@ -19,6 +20,7 @@ import { useTextSelection } from '@/hooks/use-text-selection';
 import { useReaderSettings } from '@/hooks/use-reader-settings';
 import { useIsMobile } from '@/hooks/use-is-mobile';
 import { useImmersiveMode } from '@/hooks/use-immersive-mode';
+import { useSpeechReader } from '@/hooks/use-speech-reader';
 import { ImmersiveExitButton } from '@/components/layout/immersive-exit-button';
 import { useAuth } from '@/components/providers/auth-provider';
 import { toast } from 'sonner';
@@ -112,6 +114,15 @@ export function ReaderView({ document, chapters, offlineBundle }: ReaderViewProp
   useEffect(() => {
     window.localStorage.setItem('margin:langMode', langMode);
   }, [langMode]);
+
+  const speech = useSpeechReader(contentRef);
+  const handleLangModeChange = useCallback((mode: LangMode) => {
+    if (mode !== langMode && speech.status !== 'idle') {
+      speech.stop();
+      toast.info('语言已切换，请重新点击朗读');
+    }
+    setLangMode(mode);
+  }, [langMode, speech]);
 
   const requireLogin = useCallback(() => {
     toast.error('请先登录后再批注');
@@ -344,7 +355,7 @@ export function ReaderView({ document, chapters, offlineBundle }: ReaderViewProp
           document={document}
           settings={settings}
           langMode={langMode}
-          onLangModeChange={setLangMode}
+          onLangModeChange={handleLangModeChange}
           onUpdateSettings={updateSettings}
           onToggleChapterNav={() => setShowChapterNav((v) => !v)}
           onToggleAnnotations={() => setShowAnnotationSidebar((v) => !v)}
@@ -353,6 +364,7 @@ export function ReaderView({ document, chapters, offlineBundle }: ReaderViewProp
           showChapterNav={showChapterNav}
           showAnnotationSidebar={showAnnotationSidebar}
           immersive={immersive}
+          speech={speech}
         />
       )}
 
@@ -391,6 +403,7 @@ export function ReaderView({ document, chapters, offlineBundle }: ReaderViewProp
           >
             {document.description?.trim() && (
               <section
+                data-paragraph-id="speech-summary"
                 className="mb-8 rounded-xl border border-border/60 bg-muted/40 px-4 py-4 md:px-5 md:py-5"
                 aria-label="文章摘要"
               >
@@ -488,8 +501,11 @@ export function ReaderView({ document, chapters, offlineBundle }: ReaderViewProp
           onAnnotations={() => setShowAnnotationSidebar((v) => !v)}
           immersive={immersive}
           onToggleImmersive={handleToggleImmersive}
+          speech={speech}
         />
       )}
+
+      <SpeechPlayerBar speech={speech} />
 
       {isMobile && immersive && !chromeVisible && (
         <ImmersiveExitButton onClick={handleExitImmersive} />
