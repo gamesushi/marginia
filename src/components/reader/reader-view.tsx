@@ -389,6 +389,21 @@ export function ReaderView({ document, chapters, offlineBundle }: ReaderViewProp
                 : "var(--font-geist-sans), 'PingFang SC', sans-serif",
             }}
           >
+            {document.description?.trim() && (
+              <section
+                className="mb-8 rounded-xl border border-border/60 bg-muted/40 px-4 py-4 md:px-5 md:py-5"
+                aria-label="文章摘要"
+              >
+                <div className="mb-2 flex items-center gap-2 text-xs font-semibold tracking-wide text-muted-foreground">
+                  <span className="inline-block h-3.5 w-0.5 rounded-full bg-primary" />
+                  文章摘要{langMode === 'eng' ? '（中文）' : ''}
+                </div>
+                <p className="text-sm leading-relaxed text-foreground/85 md:text-[0.95em]">
+                  {document.description.trim()}
+                </p>
+              </section>
+            )}
+
             {chapters.map((chapter) => (
               <ChapterSection
                 key={chapter.id}
