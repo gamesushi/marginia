@@ -18,7 +18,7 @@ const sb = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_
 
 const BACKUP_DIR = new URL('./summary-backups/', import.meta.url);
 mkdirSync(BACKUP_DIR, { recursive: true });
-const backupPath = new URL('./descriptions-original.json', BACKUP_DIR);
+const backupPath = new URL('./descriptions-v1-low-info.json', BACKUP_DIR);
 const forceBackup = process.argv.includes('--force-backup');
 
 async function fetchAllDocuments() {
@@ -37,9 +37,9 @@ async function fetchAllDocuments() {
 }
 
 const summaries = {};
-for (let i = 1; i <= 15; i++) {
+for (let i = 1; i <= 30; i++) {
   const tag = String(i).padStart(3, '0');
-  const batch = JSON.parse(readFileSync(new URL(`./summary-outputs/batch-${tag}.json`, import.meta.url), 'utf8'));
+  const batch = JSON.parse(readFileSync(new URL(`./rich-summary-outputs/batch-${tag}.json`, import.meta.url), 'utf8'));
   Object.assign(summaries, batch);
 }
 console.log('summaries loaded:', Object.keys(summaries).length);
