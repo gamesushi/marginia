@@ -62,6 +62,8 @@ const REGISTRY = {
   '2091885314813874344': { handle: 'maarcoofdezz', author: 'Marco', dir: 'draven', slug: 'Graph_engineering_with_Kimi', tags: ['洞察', 'KOL 合集', 'AI', 'draven', 'insight'] },
   '2089177379843211316': { handle: 'dravenip', author: 'draven', dir: 'draven', slug: 'All_the_free_AI_resources_in_2026', tags: ['洞察', 'KOL 合集', 'AI', 'draven', 'insight'] },
   '2081831093674573877': { handle: 'arceyul', author: 'arc.', dir: 'draven', slug: 'Claude_para_dummies', tags: ['洞察', 'KOL 合集', 'AI', 'draven', 'insight'] },
+  // Kirill Oreshkin (@KirillOresxma1) — indie game publishing on Steam
+  '2135688289533210785': { handle: 'KirillOresxma1', author: 'Kirill Oreshkin', dir: 'Kirill_Oreshkin', slug: 'How_to_market_your_indie_game_on_Steam', tags: ['洞察', 'KOL 合集', '游戏开发', '独立游戏', 'Kirill Oreshkin', 'insight'] },
 };
 
 const raw = readFileSync(new URL('./.env.production', import.meta.url), 'utf8');
