@@ -403,7 +403,6 @@ export function ReaderView({ document, chapters, offlineBundle }: ReaderViewProp
           >
             {document.description?.trim() && (
               <section
-                data-paragraph-id="speech-summary"
                 className="mb-8 rounded-xl border border-border/60 bg-muted/40 px-4 py-4 md:px-5 md:py-5"
                 aria-label="文章摘要"
               >

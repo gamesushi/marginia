@@ -67,7 +67,8 @@ function cleanText(raw: string): string {
 /**
  * Collect visible, readable blocks from the reader content container.
  * Because we read from rendered DOM, language filtering (`:::lang`), Markdown
- * rendering, annotations and summary cards are all respected automatically.
+ * rendering and annotations are all respected automatically. Non-body cards
+ * (such as the summary) are excluded because they lack speech block attributes.
  */
 export function collectSpeakableBlocks(root: HTMLElement): SpeakableBlock[] {
   const nodes = root.querySelectorAll<HTMLElement>(

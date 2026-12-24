@@ -35,8 +35,9 @@ function loadBool(key: string, fallback: boolean): boolean {
  * Browser-native read-aloud for the article reader.
  *
  * Reads from the rendered DOM so it automatically honours the active language
- * mode, Markdown rendering, highlights and the summary card. Uses a
- * block → sentence queue to keep memory bounded even for very long interviews.
+ * mode, Markdown rendering and highlights. Starts from the article body,
+ * skipping the summary/metadata card. Uses a block → sentence queue to keep
+ * memory bounded even for very long interviews.
  */
 export function useSpeechReader(rootRef: RefObject<HTMLElement | null>) {
   const hydrated = useHydrated();
