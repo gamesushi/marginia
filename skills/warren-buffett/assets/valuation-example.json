@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "company": "Fictional Harbor Foods",
+  "as_of": "2026-12-01",
+  "currency": "USD",
+  "money_scale": "millions",
+  "share_scale": "millions",
+  "cash_flow_basis": "FCFF",
+  "discount_rate_basis": "WACC",
+  "share_count_model": "constant",
+  "diluted_shares": 100,
+  "sbc_treatment": "economic_cost_in_cash_flows",
+  "cash_flow_notes": {
+    "normalization": "All amounts are fictional. Cash flows are normalized, after tax, and before financing interest. They include all consolidated operations and exclude income from excess cash and other non-operating assets.",
+    "reinvestment": "Forecast and terminal cash flows deduct maintenance and growth capital expenditure, required working capital, and the economic cost of stock-based compensation. Reinvestment funds growth. A constant diluted share count is a simplifying assumption."
+  },
+  "asset_scope": {
+    "excess_cash_excluded": true,
+    "nonoperating_assets_excluded": true
+  },
+  "bridge": {
+    "debt": 200,
+    "preferred": 0,
+    "noncontrolling_interests": 10,
+    "excess_cash": 75,
+    "nonoperating_assets": 0,
+    "notes": "All amounts are fictional, in millions of USD, and measured on the same date. Operating cash flows include the full operating contribution of subsidiaries, so the equity bridge deducts noncontrolling interests. The 75 in excess cash excludes operating cash requirements, and income from that excess cash is already excluded from operating cash flows."
+  },
+  "base_scenario": "base",
+  "current_price": 12,
+  "margin_of_safety": 0.25,
+  "scenarios": [
+    {
+      "label": "bear",
+      "cash_flows": [
+        65,
+        60,
+        63,
+        66,
+        70
+      ],
+      "discount_rate": 0.12,
+      "terminal": {
+        "type": "perpetual",
+        "growth_rate": 0.01,
+        "notes": "Fictional downside case. The mature business grows at 1% nominally. Year-six cash flow is 70 × 1.01 after funding the reinvestment needed for that growth."
+      }
+    },
+    {
+      "label": "base",
+      "cash_flows": [
+        85,
+        93,
+        101,
+        109,
+        117
+      ],
+      "discount_rate": 0.1,
+      "terminal": {
+        "type": "perpetual",
+        "growth_rate": 0.025,
+        "notes": "Fictional base case. Steady-state nominal growth is 2.5%. Year-six cash flow is 117 × 1.025 after funding reinvestment."
+      }
+    },
+    {
+      "label": "bull",
+      "cash_flows": [
+        90,
+        105,
+        122,
+        140,
+        160
+      ],
+      "discount_rate": 0.09,
+      "terminal": {
+        "type": "perpetual",
+        "growth_rate": 0.03,
+        "notes": "Fictional upside case. Cash conversion improves. Year-six cash flow is 160 × 1.03 after funding the capital required for growth."
+      }
+    }
+  ]
+}

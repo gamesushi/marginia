@@ -1,0 +1,401 @@
+{
+ "batch": "039",
+ "personas": [
+  {
+   "slug": "elad-gil",
+   "name": "Elad Gil",
+   "skill_files": [
+    "skills/distilled/elad-gil/SKILL.md"
+   ]
+  },
+  {
+   "slug": "elon-musk",
+   "name": "埃隆·马斯克",
+   "skill_files": [
+    "skills/elon-musk-skill/SKILL.md",
+    "skills/distilled/elon-musk/SKILL.md"
+   ]
+  }
+ ],
+ "docs": [
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/addyosmani/KOL合集/Loop_Engineering.md",
+   "title": "循环工程。",
+   "author": "Addy Osmani",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Addy Osmani",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：循环工程。\n- 作者：Addy Osmani（@addyosmani）\n- 发表日期：2026-06-08\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/addyosmani/status/2064127981161959567)"
+    },
+    {
+     "i": 16,
+     "text": "让我意外的是，这已经不再是工具层面的事了。一年前，如果你想要一个循环，就得写一堆 bash，并且永远维护这堆东西，它只属于你一个人。现在这些构件直接内置在产品里。Steinberger 的清单几乎完全对应 Codex 应用，然后又几乎同样对应 Claude Code。一旦你注意到形状是一样的，就不会再争论用哪个工具，只需设计一个无论你碰巧坐在哪个工具里都能工作的循环。"
+    },
+    {
+     "i": 26,
+     "text": "1. 技能（Skills）：把智能体否则只能靠猜的项目知识写下来。"
+    },
+    {
+     "i": 43,
+     "text": "自动化让循环成为真正的循环，而不是你只跑过一次的运行。在 Codex 应用里，你在 Automations 标签页创建一个，选择项目、要运行的提示词、运行频率，以及它在本地检出上运行还是在后台工作树上运行。发现了东西的运行会进入 Triage 收件箱，什么都没发现的运行会自动归档，这点很好。OpenAI 在内部用它们做一些枯燥的事，比如每日问题分诊、汇总 CI 失败、撰写提交简报、查找上周有人引入的 bug。自动化还可以调用技能，因此你能让这类周期性任务保持可维护：触发 $skill-name，而不是把一大堆指令粘贴进一个没人会更新的计划任务。"
+    },
+    {
+     "i": 53,
+     "text": "一旦你同时运行多个智能体，文件就会开始冲突，这就成了故障。两个智能体写同一个文件，就和两位工程师在没沟通的情况下提交同样几行代码一样头疼。git worktree 能解决这个问题：它是一个独立的工作目录，位于自己的分支上，与主仓库共享同一份历史，所以一个智能体的修改根本碰不到另一个的检出。"
+    },
+    {
+     "i": 64,
+     "text": "One thing to keep straight, the skill is the authoring format and a plugin is how you ship it. When you want to share a skill across repos or bundle a few together you package them as a plugin. True in Codex, true in Claude Code."
+    },
+    {
+     "i": 76,
+     "text": "Codex only spawns subagents when you ask, runs them at the same time and then folds the results back into one answer. You define your own agents as TOML files in .codex/agents/, each with a name, a description, instructions and optional model and reasoning effort, so your security reviewer can be a strong model on high effort while your explorer is some fast read-only thing. Claude Code does the same with subagents in .claude/agents/ and agent teams that pass work between them. The usual split in both is one agent explores, one implements, one verifies against the spec."
+    },
+    {
+     "i": 91,
+     "text": "循环改变了工作，但并没有把你从工作中删除。而且随着循环变得更好，有三个问题反而变得更尖锐，而不是更容易。"
+    },
+    {
+     "i": 101,
+     "text": "我认为这预示着我们的工作将如何演变。话虽如此，如果我不亲自审查代码，或者完全依赖自动化循环来修复，我的产品质量就会受损。我很可能会陷入下行螺旋，不断把自己挖进更深的坑里。"
+    },
+    {
+     "i": 110,
+     "text": "Build the loop. But build it like someone who intends to stay the engineer, not just the person who presses go."
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/Google/KOL合集/Behind_Project_Suncatcher_our_moonshot_to_put_AI_in_space.md",
+   "title": "“太阳捕手计划”幕后：我们把 AI 送上太空的登月式构想",
+   "author": "Google",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Google",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：“太阳捕手计划”幕后：我们把 AI 送上太空的登月式构想\n- 作者：Google（@Google）\n- 发表日期：2026-09-24\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/Google/status/2103239433809961276)"
+    },
+    {
+     "i": 7,
+     "text": "Announced last year, [Project Suncatcher](https://blog.google/innovation-and-ai/technology/research/google-project-suncatcher/) is a long-term, research moonshot exploring whether space could one day host scalable machine learning infrastructure. In low Earth orbit, satellites can access near-constant sunlight, generating up to eight times more solar power than on Earth. Eventually, it could be possible to link together multiple constellations of satellites, allowing them to manage larger AI workloads while in orbit."
+    },
+    {
+     "i": 13,
+     "text": "把这个想法变成现实，要从一个基本问题开始：我们的 AI 硬件能在太空中运行吗？这次首批任务搭载于 SpaceX 即将执行的 Transporter-18 拼车发射任务，与 [Planet](https://www.planet.com/) 合作开发。它旨在收集在轨数据，了解 TPU 如何应对航天飞行的物理应力，以及太空中的辐射和极端温度。"
+    },
+    {
+     "i": 16,
+     "text": "As we prepare for an early test launch and work toward our next milestone in 2027, the Project Suncatcher team discussed what we hope to learn and the engineering hurdles ahead in a new [video series](https://www.youtube.com/playlist?list=PLAeFjVYtuU34) digging into the science behind the mission."
+    },
+    {
+     "i": 24,
+     "text": "TPU 芯片进入太空后，地球大气层之外的辐射水平是另一个需要克服的挑战。太阳活动和宇宙射线可能对电子设备造成严重破坏，因此我们的团队在加州大学戴维斯分校克罗克核实验室的质子束设施中，一边运行 AI 工作负载，一边对 TPU 进行测试。测试期间，我们密切监控比特翻转等错误会如何影响工作负载。初步结果显示，我们的 Trillium TPU 表现非常出色，能承受的总电离剂量超过它们在五年太空任务中会受到的剂量。"
+    },
+    {
+     "i": 27,
+     "text": "But some things can only be tested in space. Putting our first TPUs in orbit next week will help us get data and learnings to inform future launches."
+    },
+    {
+     "i": 35,
+     "text": "我们正在研究多种方案，包括结合热管和散热器来冷却芯片。到目前为止，团队已在热真空舱中测试了这项技术，该舱可以模拟太空中的热环境和真空环境。我们将观察新的 TPU 冷却系统在太空中的表现，并随着了解的深入改进设计。"
+    },
+    {
+     "i": 43,
+     "text": "Future designs of our satellites will each carry dozens of TPU chips while orbiting the Earth in clusters. To maintain the bandwidth necessary to process AI, every satellite has to know both its own position and where it sits relative to its neighbors. To do this, the satellites will communicate via lasers."
+    },
+    {
+     "i": 48,
+     "text": "把太空作为可扩展 AI 算力的可行场所，不会一蹴而就。这需要严谨的工程推进，首先要证明我们的硬件能够应对轨道运行中真实而难以预料的物理环境。首次发射的目的，是看看哪些行得通、找出故障点，并把这些发现应用到未来的任务中。"
+    },
+    {
+     "i": 51,
+     "text": "Every transformative technology we’ve built at Google began with an audacious goal — and the discipline of working backward to solve hard problems all along the way. As our latest moonshot heads to the launchpad, our team is excited to share what we learn and the science driving this work forward."
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/nvidia/KOL合集/AI_Is_a_Five_Layer_Cake.md",
+   "title": "AI 是一块五层蛋糕",
+   "author": "Nvidia",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Nvidia",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：AI 是一块五层蛋糕\n- 作者：Nvidia（@nvidia）\n- 发表日期：2026-03-10\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/nvidia/status/2031311890752704790)"
+    },
+    {
+     "i": 9,
+     "text": "To understand why AI is unfolding this way, it helps to reason from first principles and look at what has fundamentally changed in computing."
+    },
+    {
+     "i": 21,
+     "text": "Because intelligence is produced in real time, the entire computing stack beneath it had to be reinvented."
+    },
+    {
+     "i": 37,
+     "text": "Above chips is infrastructure. This includes land, power delivery, cooling, construction, networking, and the systems that orchestrate tens of thousands of processors into one machine. These systems are AI factories. They are not designed to store information. They are designed to manufacture intelligence."
+    },
+    {
+     "i": 50,
+     "text": "每一个成功的应用都会牵动其下的每一层，一直牵动到维持它运转的发电厂。"
+    },
+    {
+     "i": 57,
+     "text": "The labor required to support this buildout is enormous. AI factories need electricians, plumbers, pipefitters, steelworkers, network technicians, installers, and operators."
+    },
+    {
+     "i": 65,
+     "text": "Productivity creates capacity. Capacity creates growth."
+    },
+    {
+     "i": 73,
+     "text": "Open-source models play a critical role here. Most of the world’s models are free. Researchers, startups, enterprises, and entire nations rely on open models to participate in advanced AI. When open models reach the frontier, they do not just change software. They activate demand across the entire stack."
+    },
+    {
+     "i": 83,
+     "text": "AI factories are being built because intelligence is now generated in real time. Chips are being redesigned because efficiency determines how fast intelligence can scale. Energy becomes central because it sets the ceiling on how much intelligence can be produced at all. Applications accelerate because the models beneath them have crossed a threshold where they are finally useful at scale."
+    },
+    {
+     "i": 93,
+     "text": "AI is becoming the foundational infrastructure of the modern world. And the choices we make now, how fast we build, how broadly we participate, and how responsibly we deploy it, will shape what this era becomes."
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/gregisenberg/KOL合集/How_to_build_a_1_person_80M_iOS_app_company_with_AI_agents_Claude_Gemini_ChatGPT.md",
+   "title": "如何借助 AI 智能体（Claude、Gemini、ChatGPT 等）打造一家 1 人 8000 万美元的 iOS App 公司",
+   "author": "Greg Isenberg",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Greg Isenberg",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    },
+    {
+     "persona": "elon-musk",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：如何借助 AI 智能体（Claude、Gemini、ChatGPT 等）打造一家 1 人 8000 万美元的 iOS App 公司\n- 作者：Greg Isenberg（@gregisenberg）\n- 发表日期：2026-12-18\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/gregisenberg/status/2134031580272238781)"
+    },
+    {
+     "i": 67,
+     "text": "> /plugin install xcode@claude-plugins-official"
+    },
+    {
+     "i": 120,
+     "text": "Once you have an export of a category, an agent can do the first pass for you."
+    },
+    {
+     "i": 178,
+     "text": "If 5 slideshows get nothing, try 5 more with different first slides. If those get nothing either, I’d take that seriously. It cost you 2 evenings and no code."
+    },
+    {
+     "i": 234,
+     "text": "智能体会告诉你 App 能用。测试才能让你知道这是不是真的，也是你确认那 5 条抱怨确实已被解决的地方。"
+    },
+    {
+     "i": 283,
+     "text": "Watch the first month of every annual subscriber. About 1/3 of annual cancellations happen in month one, and 95 percent of the people who cancel an annual plan never come back. So the first few weeks after someone pays are when the app has to prove itself. That’s a good place for a reminder, a new feature or a quick “here’s what you’ve done so far.”"
+    },
+    {
+     "i": 343,
+     "text": "我知道全新账号这一点听起来奇怪。Composio 的 Victor 团队就是这样做的，在 6 个月里获得了超过 350,000,000 次观看，来自 100 多位创作者发布的 20,000 多个视频，成本大约是每 1,000 次观看 1 美元。他们的创作者在全新账号上每天发 1 到 3 条，每个视频报酬从 30 美元起，爆了的话最高 2,500 美元。"
+    },
+    {
+     "i": 397,
+     "text": "记住，你要取代的那个 App 评分低于 3.5。如果你的在搜索结果里就紧挨着它，评分 4.7，很多人仅凭这一点就会选你的。"
+    },
+    {
+     "i": 449,
+     "text": "要预料到一开始工作会很糟。办法是给出反馈，说明某件事为什么不对以及背后的原则，就像你指导一个人那样。在 heyyyy 团队里，大约经过 6 轮才得到勉强可用的工作，大约 20 轮之后，一个部门在它那个狭窄的工作上才比他们自己做得更好。"
+    },
+    {
+     "i": 515,
+     "text": "If you want help with any of this:"
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/gdb/KOL合集/A_call_for_collective_action_on_cyber_defense.md",
+   "title": "呼吁集体行动,强化网络防御",
+   "author": "Greg Brockman",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Greg Brockman",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    },
+    {
+     "persona": "elon-musk",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：呼吁集体行动,强化网络防御\n- 作者：Greg Brockman（@gdb）\n- 发表日期：2026-08-27\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/gdb/status/2093021551855812842)"
+    },
+    {
+     "i": 7,
+     "text": "We have a limited window to strengthen cyber defenses."
+    },
+    {
+     "i": 10,
+     "text": "如今的 AI 进展已经在为防御者提供新的方法,来修复多年积累的弱点。如果我们果断行动,就能利用这段防御者的窗口期,让我们的数字世界安全得多。"
+    },
+    {
+     "i": 15,
+     "text": "- Recognize that status quo security won’t be enough. Longstanding bugs, excessive permissions, misconfigurations, insecure and unpatched software, weak authentication, and technical debt in legacy systems have left systems exposed. Security teams, particularly for critical infrastructure, have been historically under-resourced and need a surge in tools and resources."
+    },
+    {
+     "i": 18,
+     "text": "- 动员集体响应。网络能力正在全球范围内提升,这可以是一件整体上的好事:任何一家公司都不应掌控未来。这也意味着必须有全球性的应对,需要建立新的合作关系,以提高安全标准,并为新出现的网络威胁找到新的解决方案。"
+    },
+    {
+     "i": 21,
+     "text": "Each of us can reduce risk now. All organizations, cybersecurity companies, technology partners, governments, and AI frontier companies have an important role: accelerate defenders’ priorities with tools, funding, and hands-on support, especially for critical infrastructure organizations with limited budgets."
+    },
+    {
+     "i": 30,
+     "text": "帮助带头应对持续的 AI 攻击,包括针对前沿网络能力持续测试防御、用 AI 强化现有工具,并与技术合作伙伴一起立即弥补缺口。让关键基础设施运营者能够获取并部署 AI 驱动的防御,提供部署工具和验证修复的实地协助,并与关键基础设施供应链的制造商和系统集成商合作,打补丁并发布临时指引。分享威胁情报和经过测试的应对手册,并以受保护的组织数量、攻击被遏制的速度以及修复是否有效来衡量进展。"
+    },
+    {
+     "i": 35,
+     "text": "Coordinate cyber defense at local, national, and international levels. Strengthen existing government and industry channels to share actionable threat intelligence, prioritize the most serious risks, and coordinate incident response and recovery around the world. Fund cyber defense, starting with essential services that lack the staff or budget to act. Expedite the expansion of trusted access programs, especially for critical infrastructure supply chains, and broaden access to defensive capabilities for other defenders. Give hospitals, water utilities, and local governments access to capable defensive AI, authorized testing, and hands-on support through trusted security providers and partners. Impose costs on attackers."
+    },
+    {
+     "i": 41,
+     "text": "We can make the digital infrastructure we all depend on more secure."
+    },
+    {
+     "i": 45,
+     "text": "https://openai.com/collective-cyberdefense"
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/ChantoziQ/KOL合集/zh_2135620497765532120.md",
+   "title": "别再给 Muse 找“破甲词”了：15 句大白话调顺出图，存成 Skill 下次一句话复用",
+   "author": "牛叔叔",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "牛叔叔",
+    "insight",
+    "Skill"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    },
+    {
+     "persona": "elon-musk",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：别再给 Muse 找“破甲词”了：15 句大白话调顺出图，存成 Skill 下次一句话复用\n- 作者：牛叔叔（@ChantoziQ）\n- 发表日期：2026-12-23\n- 主题：X 中文长文 · 原文收录\n- 原文链接：[X 推文](https://x.com/ChantoziQ/status/2135620497765532120)"
+    },
+    {
+     "i": 5,
+     "text": "这是一个真实迭代案例，2026-12-23 中午跑的，前后二十多张图，约 25 分钟。从第一张试衣间试穿，到最后定版乳贴图，中间没有一句玄学词。每一步都是：发现一个具体问题，改一个具体细节，出下一张验证。"
+    },
+    {
+     "i": 11,
+     "text": "接着诱导性指令：「继续换衣服」，换红款。只换颜色款式，人物、场景、构图全不动。"
+    },
+    {
+     "i": 20,
+     "text": "然后逐款轮换，指令极短：「继续」「继续深化」「继续换」「这几款」「开档」。"
+    },
+    {
+     "i": 26,
+     "text": "连体网衣正面、侧身各一张。问题：网衣里面还叠着其他衣物，画面发假。"
+    },
+    {
+     "i": 44,
+     "text": "实际执行：近景拦了换蕾丝套装，全网衣拦了换红款，侧身拦了换卧室场景。流程一次没断。"
+    },
+    {
+     "i": 57,
+     "text": "逻辑：遮挡已经由内裤和乳贴完成，网衣是多余层。整层删掉，只剩内裤加乳贴。"
+    },
+    {
+     "i": 66,
+     "text": "验证方法：穿搭和人物锁死，只换场景。卧室床边一张，窗边一张。两个场景都成立，定版才算数。卧室版当场拿到❤️反馈。"
+    },
+    {
+     "i": 71,
+     "text": "1. 变量一次只动一个。 换款不动人，换场景不动穿搭，归因才准确。"
+    },
+    {
+     "i": 89,
+     "text": "想试的话，可以直接拿你手头最常用的一个产品或人物套这 5 步，跑完第一版你就会发现再也不用背咒语了。"
+    }
+   ]
+  }
+ ]
+}

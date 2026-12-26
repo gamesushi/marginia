@@ -1,0 +1,101 @@
+{
+  "note": "Skill 库：从 X 帖子里提取的 Agent Skill。redistribute=false 的只发中文介绍与链接，不转载原文（许可不允许公开再分发）。",
+  "found_in": {
+    "nanyuan0412": "https://x.com/nanyuan0412/status/2136693407183487265",
+    "xulijian1994": "https://x.com/xulijian1994/status/2135637682143547488"
+  },
+  "skills": [
+    {
+      "slug": "kling45-anime-director",
+      "title": "Skill｜可灵 4.5 动漫导演（kling45-anime-director）",
+      "author": "南鸢",
+      "handle": "nanyuan0412",
+      "repo": "https://github.com/nuyoah-ai-works/kling45-anime-director",
+      "version": "4.2.0",
+      "license": "个人学习与非商业使用许可（源码公开，非开源；禁止商用与打包再分发）",
+      "redistribute": false,
+      "tags": ["Skill", "提示词（prompt）", "AI", "AI 视频", "南鸢", "insight"],
+      "found_in": "nanyuan0412",
+      "summary": "给可灵 4.5 Preview 写 3–45 秒二维 / 2.5D 动漫视频提示词的导演 Skill。作者南鸢用半个月、几十支短片磨出来，从 v1.7 迭代到 v4.2.0。",
+      "what": [
+        "先推荐一种写法，再让你从七种里选一次：九段精准分镜、剧本故事流、极简单段、物性与因果、声音驱动、一镜到底、结构化 JSON。",
+        "「80% 放权、20% 精雕」：普通走位、过渡动作交给可灵发挥，把笔墨留给决定胜负和观众理解的那几个画面。",
+        "「你就是摄影机」的剧场版战斗取景，附动作设计、受力、特效、声音留白的参考库（references/ 下四十多份文档）。",
+        "支持纯文生、单首帧、首尾双帧；当前入口没有多图参考时，用「单张编号多格拼图进首帧 + 第 0 秒硬切」打包多角色。",
+        "可配套 Midjourney v9 首帧词；自带零依赖的 Python 校验脚本（成稿检查、首帧检查、战斗回归测试）。"
+      ],
+      "when": "做动漫风短视频、高燃打戏、跨画风短片，想让 AI 写出能直接投递可灵的分镜提示词时。",
+      "install": "npx skills add nuyoah-ai-works/kling45-anime-director -g -y",
+      "install_note": "要整包安装，保留 references/ 和 scripts/；只拷 SKILL.md 会缺规则和校验脚本。"
+    },
+    {
+      "slug": "game-balance-check",
+      "title": "Skill｜Game Balance Check：游戏数值平衡校验（NVIDIA Skill2Env）",
+      "author": "NVIDIA Skill2Env",
+      "handle": "xulijian1994",
+      "repo": "https://github.com/NVlabs/Skill2Env/blob/main/SkillHub/skills/game-balance-check/SKILL.md",
+      "version": "1.3.0",
+      "license": "Apache-2.0（Copyright © 2026 NVIDIA CORPORATION & AFFILIATES）",
+      "redistribute": true,
+      "source_files": ["Skill2Env/SkillHub/skills/game-balance-check/SKILL.md"],
+      "tags": ["Skill", "游戏开发", "AI", "insight"],
+      "found_in": "xulijian1994",
+      "summary": "英伟达 Skill2Env 仓库 SkillHub 里的数值平衡 Skill（原属 AlterLab GameForge 合集），用来检查经济系统、成长曲线、难度和奖励节奏是否失衡。",
+      "what": [
+        "覆盖经济产出与消耗、成长曲线、难度曲线、奖励节奏和付费公平性。",
+        "用蒙特卡洛模拟和统计检验验证数值，而不是凭感觉调。",
+        "目标是「受控的不对称」：每个选择都有代价，每条路线都能走通。",
+        "输出一份结构固定的平衡报告：经济流向图、收益率表、成长与难度评估、失衡清单、调参建议优先级。"
+      ],
+      "when": "经济通胀或通缩、玩家都挤在一个最优解、成长太快或太慢、上线前要做一次平衡检查时。系统本身设计有问题时它帮不了，先改设计。",
+      "install": "把 SKILL.md 放进宿主的 skills/game-balance-check/ 目录（Claude Code、Codex 等支持 Agent Skills 的工具）。"
+    },
+    {
+      "slug": "game-economy-designer",
+      "title": "Skill｜Game Economy Designer：游戏经济系统设计（NVIDIA Skill2Env）",
+      "author": "NVIDIA Skill2Env",
+      "handle": "xulijian1994",
+      "repo": "https://github.com/NVlabs/Skill2Env/blob/main/SkillHub/skills/game-economy-designer/SKILL.md",
+      "license": "Apache-2.0（Copyright © 2026 NVIDIA CORPORATION & AFFILIATES）",
+      "redistribute": true,
+      "source_files": ["Skill2Env/SkillHub/skills/game-economy-designer/SKILL.md"],
+      "tags": ["Skill", "游戏开发", "AI", "insight"],
+      "found_in": "xulijian1994",
+      "summary": "同样来自 Skill2Env / AlterLab GameForge，专做游戏经济：货币结构、资源产出与消耗、通胀、付费设计和玩家成长周期。",
+      "what": [
+        "设计货币架构（软货币、硬货币、双货币）和资源流向图。",
+        "按玩家类型推算收入与通胀，审查「消耗口」是否真的有人愿意花钱花资源。",
+        "付费设计审计：战令、通行证、抽卡的暗黑模式清单与合规检查。",
+        "给出上线后的经济健康指标和可在服务器端调节的「调参阀门」。"
+      ],
+      "when": "设计或重做游戏内货币、F2P 付费、战令、资源产出时。核心玩法设计和赌博法律问题不在它的范围。",
+      "install": "把 SKILL.md 放进宿主的 skills/game-economy-designer/ 目录。"
+    },
+    {
+      "slug": "headless-game-balance",
+      "title": "Skill｜Headless Game Balance：无画面批量模拟调数值",
+      "author": "nitzangames",
+      "handle": "xulijian1994",
+      "repo": "https://github.com/nitzangames/headless-game-balance",
+      "license": "MIT",
+      "redistribute": true,
+      "source_files": ["headless-game-balance/SKILL.md", "headless-game-balance/references/simulation-contract.md"],
+      "tags": ["Skill", "游戏开发", "AI", "insight"],
+      "found_in": "xulijian1994",
+      "summary": "为 Codex 写的数值平衡 Skill：不渲染画面，用固定随机种子批量跑战斗、关卡、掉落和玩家策略，把调数值变成可复现的实验。",
+      "what": [
+        "模拟器必须调用和正式游戏同一套逻辑，只替换渲染、时钟和输入；不许另写一份规则。",
+        "先写一个可证伪的问题（例如「合格玩家胜率是否在 30–45%」），再动手模拟。",
+        "用策略玩家而不是完美玩家；用成对种子对比两个版本，一次只改一个假设。",
+        "加平衡不变量和回归测试，让每次改数值都自动跑一遍。附 summarize_runs.py 汇总结果。"
+      ],
+      "when": "Roguelite、解谜、策略、程序生成关卡等需要调难度、掉落、商店和胜率的游戏。",
+      "install": "npx skills add nitzangames/headless-game-balance（或克隆仓库放进 skills/ 目录）"
+    }
+  ],
+  "tools": [
+    { "name": "Mechflow", "repo": "https://github.com/Yalton/mechflow", "license": "MIT", "what": "YAML 数值建模、机制可视化、自动仿真和参数寻优，带 MCP Server，AI 可以直接操作数值模型。" },
+    { "name": "GEEvo", "repo": "https://github.com/FlorianRupp/GEEvo-game-economies", "license": "MIT", "what": "用进化算法生成并自动平衡游戏经济，按目标多轮仿真找参数。" },
+    { "name": "Machinations", "repo": "https://machinations.io/selected-models/game-economy", "license": "商业平台", "what": "成熟的可视化游戏数值建模与仿真平台，有大量现成经济模型。" }
+  ]
+}

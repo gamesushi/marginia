@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useLinkedAnnotationId } from './use-annotation-link';
 import { createClient } from '@/lib/supabase/client';
 import { notify } from '@/lib/notify';
+import { ANNOTATION_CREATION_MODERATOR_ONLY } from '@/lib/access';
 import type { OfflineDocument } from '@/lib/offline-db';
 import type {
   Annotation,
@@ -35,14 +36,31 @@ export function useAnnotations(documentId: string, offlineBundle?: OfflineDocume
   const [annotations, setAnnotations] = useState<Annotation[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
+  const [isModerator, setIsModerator] = useState(false);
 
   const supabase = useMemo(() => createClient(), []);
 
-  // Fetch current user
+  // Fetch current user and creation permission. The write guard below mirrors
+  // the database RLS policy so the UI never relies on hiding buttons alone.
   useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => {
-      setCurrentUserId(data.user?.id ?? null);
-    });
+    let active = true;
+    void (async () => {
+      const { data } = await supabase.auth.getUser();
+      const userId = data.user?.id ?? null;
+      if (!active) return;
+      setCurrentUserId(userId);
+      if (!userId) {
+        setIsModerator(false);
+        return;
+      }
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('is_moderator')
+        .eq('id', userId)
+        .single();
+      if (active) setIsModerator(!!profile?.is_moderator);
+    })();
+    return () => { active = false; };
   }, [supabase]);
 
   // Fetch annotations for the document
@@ -139,6 +157,7 @@ export function useAnnotations(documentId: string, offlineBundle?: OfflineDocume
     async (data: CreateAnnotationData) => {
       if (offlineBundle) return null;
       if (!currentUserId) return null;
+      if (ANNOTATION_CREATION_MODERATOR_ONLY && !isModerator) return null;
 
       const { data: newAnnotation, error } = await supabase
         .from('annotations')
@@ -165,7 +184,7 @@ export function useAnnotations(documentId: string, offlineBundle?: OfflineDocume
       setAnnotations((prev) => [...prev, newAnnotation as Annotation]);
       return newAnnotation as Annotation;
     },
-    [supabase, currentUserId, offlineBundle]
+    [supabase, currentUserId, isModerator, offlineBundle]
   );
 
   // Delete an annotation
@@ -253,5 +272,6 @@ export function useAnnotations(documentId: string, offlineBundle?: OfflineDocume
     toggleLike,
     loading,
     currentUserId,
+    canCreateAnnotations: !!currentUserId && (!ANNOTATION_CREATION_MODERATOR_ONLY || isModerator),
   };
 }

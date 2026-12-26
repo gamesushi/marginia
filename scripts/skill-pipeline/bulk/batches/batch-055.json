@@ -1,0 +1,394 @@
+{
+ "batch": "055",
+ "personas": [
+  {
+   "slug": "karpathy",
+   "name": "安德烈·卡帕西",
+   "skill_files": [
+    "skills/karpathy-skill/SKILL.md"
+   ]
+  },
+  {
+   "slug": "elad-gil",
+   "name": "Elad Gil",
+   "skill_files": [
+    "skills/distilled/elad-gil/SKILL.md"
+   ]
+  }
+ ],
+ "docs": [
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/addyosmani/KOL合集/You_re_probably_overprompting_Claude.md",
+   "title": "你很可能给 Claude 写了太多提示词",
+   "author": "Addy Osmani",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Addy Osmani",
+    "insight",
+    "提示词（prompt）"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "karpathy",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：你很可能给 Claude 写了太多提示词\n- 作者：Addy Osmani（@addyosmani）\n- 发表日期：2026-10-29\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/addyosmani/status/2115688494865465370)"
+    },
+    {
+     "i": 11,
+     "text": "如果你还不清楚自己要做什么,就让 Claude 采访你,直到它能写出一份规格说明(spec)。然后开一个新会话,用这份 spec 来构建你想要的东西。"
+    },
+    {
+     "i": 16,
+     "text": "If it can execute something that checks in terms of pass/fail or a number to beat, with reports in a way it can read, Claude can keep going without you having to watch."
+    },
+    {
+     "i": 20,
+     "text": "Recent versions of Claude Code have also adopted [auto mode as the default](https://claude.com/resources/articles/auto-mode-default-in-claude-code) starting mode for interactive terminal sessions. In that mode, a classifier analyzes Claude's actions rather than relying on the usual permission prompts. This is not a guarantee of safe behavior - neither is blindly approving every prompt. When Claude reports back, ask it to show you the command and output or a screenshot."
+    },
+    {
+     "i": 24,
+     "text": "When a new model like Opus 5.5 comes out, you can do the same experiment with your own instructions: remove some, then add back only those that the model misses. The [/doctor prompt-audit](https://code.claude.com/docs/en/commands#:~:text=/doctor%20%5Bprompt%2Daudit%20%5Bpath%5D%5D) command flags those written for older models."
+    },
+    {
+     "i": 31,
+     "text": "Claude delegates to them on its own, so you rarely need to ask. Ask only for substantial, standalone work like long audits or migrations, which Opus 5.5 can split across parallel subagents. For small jobs, subagents multiply cost and latency. Subagents can parallelize work or provide a second opinion, but they don't, by default, make things smarter."
+    },
+    {
+     "i": 35,
+     "text": "Use [Claude cloud sessions](https://claude.dev/blog/claude-code-in-the-cloud/) when you want to shut your laptop. Start one from claude.ai/code, the Claude app or via claude --cloud. Cloud sessions run in a separate VM with a fresh clone of your repo, so be sure to push any commits before you start. Check in from your phone, address any questions the session posed, then review the diff and open the PR. Keep a session local if the task requires resources that are only available on your machine."
+    },
+    {
+     "i": 42,
+     "text": "A project is one long-running chat that does most of the project management for you: as issues and jobs come up, paste them in, and Claude creates a separate thread (usually a cloud session) for each and runs them in parallel. You provide instructions once, and they are applied to all new threads. And the Overview shows which tasks have completed, which PRs are ready and what's pending your input."
+    },
+    {
+     "i": 46,
+     "text": "Review still matters. On the Claude Code team, however, most of the reading has become automated: most changes are reviewed and fixed by Claude at least once before a human is asked to look."
+    },
+    {
+     "i": 50,
+     "text": "Every few months, audit how you work to make sure you aren't building for how older models used to work."
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/ericzakariasson/KOL合集/Grok_4_6_A_field_guide.md",
+   "title": "Grok 4.6 使用指南",
+   "author": "eric zakariasson",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "eric zakariasson",
+    "insight",
+    "教程"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "karpathy",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：Grok 4.6 使用指南\n- 作者：eric zakariasson（@ericzakariasson）\n- 发表日期：2026-08-12\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/ericzakariasson/status/2087566447178547494)"
+    },
+    {
+     "i": 13,
+     "text": "It stays quiet through small changes and starts narrating once it's touching a lot of files. Getting that split right took more tuning than you'd think. It still tells me things I don't need sometimes, which we're working on."
+    },
+    {
+     "i": 27,
+     "text": "Length did, though not the way I assumed. A long prompt buys specificity, so if you know exactly what you want, write it down. A short prompt hands more of the decision to the model's taste. That trade used to argue for writing everything out. With 4.6 the taste is good enough that a short prompt plus a clear preference usually lands somewhere good."
+    },
+    {
+     "i": 43,
+     "text": "That single line was the highest-leverage thing I found in those weeks! With it, the model opens the app, clicks through real user paths, checks that nested formulas evaluate correctly, and fixes what it finds. None of that works without solid browser use, which is what makes the loop possible at all."
+    },
+    {
+     "i": 56,
+     "text": "I played an unreasonable amount of Age of Empires 2 growing up. Thousands of hours. So recreating it was the first project I wanted to try. I asked for a browser strategy game with an economy, construction, combat, fog of war, objectives, and a HUD a new player could read without instructions."
+    },
+    {
+     "i": 74,
+     "text": "两者落点大致相同，对这么含糊的提示词来说相当了不起！4.6 只是在第一遍就更注意细节，实际效果就是我需要指出问题的轮次更少。"
+    },
+    {
+     "i": 89,
+     "text": "是“视频即代码”：每一帧都是一个根据当前帧号渲染的 React 组件，整个视频通过无头 Chromium 和 FFmpeg 编译成 MP4。你的视频就存在 git 里。这是一种真正有趣的工作方式。但把它交给模型也很奇怪，因为你没法通过检查它能否运行来判断是否成功。这一项值得多写一些，因为我最近在它上面花了很多时间。[Remotion](https://www.remotion.dev/)"
+    },
+    {
+     "i": 102,
+     "text": "我需要引导的几乎所有情况，都归结到一件事：模型验证自己工作成果的难易程度。"
+    },
+    {
+     "i": 113,
+     "text": "There's real value in spiky models, the ones that are extraordinary at one particular thing. But most of my work isn't one particular thing. What I want day to day is a model I know well: one where I've built up intuition for how it behaves, where it's reliable enough to hand something over, and where I understand the shortcomings well enough to work around them without thinking about it."
+    },
+    {
+     "i": 125,
+     "text": "Curious to hear what you end up building with it!"
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/kokiainet/KOL合集/zh_2123339170798338320.md",
+   "title": "硅谷版《模型一代》",
+   "author": "koki",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "koki",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "karpathy",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：硅谷版《模型一代》\n- 作者：koki（@kokiainet）\n- 发表日期：2026-11-19\n- 主题：X 中文长文 · 原文收录\n- 原文链接：[X 推文](https://x.com/kokiainet/status/2123339170798338320)"
+    },
+    {
+     "i": 7,
+     "text": "哈佛商学院的研究者做过一项研究，调查了四千多位百万富翁。结果是，净资产300万到790万美元的人，对生活的满意度并不比150万到290万的人高。一直要到800万美元以上（另一组样本里是1000万以上），幸福感才会高出一截，而且就算高，也只是高一点点。"
+    },
+    {
+     "i": 13,
+     "text": "说回AI。AI的确让很多人一下子暴富了。比如你去年年初加入Anthropic，那时候它的估值是615亿美元；而这周它就要在纳斯达克上市，按发行价区间算，市值在1.4万亿美元上下，定价再高一点就能冲到1.5万亿。一年多时间，公司估值翻了二十多倍，如果你当时期权谈得比较高，那就是一夜暴富。"
+    },
+    {
+     "i": 19,
+     "text": "我现在觉得，在旧金山的一个好处是，你能找到一些发心很正的founder，而国内有一些founder可能只是单纯出来圈钱。也正因为这边的环境比较好，它允许你发心很正；国内有时候，有的人一开始是正的，但后面实在活不下去了，只能开始往邪路上走。"
+    },
+    {
+     "i": 24,
+     "text": "再说身份问题。H-1B失业后那60天的宽限期，美国国土安全部9月提议直接取消，规则还没最终落地，但已经悬在头上了。万一被公司裁了，她可能马上就得滚蛋，离开自己奋斗多年的这片土地。"
+    },
+    {
+     "i": 30,
+     "text": "你要说创业吧，旧金山每周几百个活动，70%都在讲Agent；Agent里面又有70%是做工作场景或者团队场景的。明显大家就没什么想象力了。剩下30%做Personal Agent的，要么是让Agent帮你打电话、打视频，要么是让它接入你自己的IM，这些都已经被大厂做完了；要么就是再加一层套壳，配一个二次元形象。这跟去海淀的AI原点社区、上海的模速空间听个讲座有啥区别？没啥区别。"
+    },
+    {
+     "i": 36,
+     "text": "你就会发现，这是两个很大的极端。我觉得泡沫之外的人，可以代表这个世界上百分之九十五、甚至九十九的人。因为你看，旧金山的科技渗透率这么高，AI都没有渗透到所有人。"
+    },
+    {
+     "i": 41,
+     "text": "AI这行业挺多嘉豪。嘉豪一方面让我无语，但你回看人类的历史，好像又都是被嘉豪推动的。给不知道“嘉豪”是什么意思的朋友们解释一下：就是ego比较大，你可以理解为那种中学男生，自己特别自信，比较中二，比较做作，比较张扬。你说马斯克嘉豪吗？我觉得他挺嘉豪的。特朗普嘉豪吗？我觉得他就是一个镀金时代的嘉豪。但往往也是这样的人很有感染力，他的自信有时候会感染到其他人。📷\n说跑题了。OK，总之就是嘉豪们没什么同理心。但凡有点同理心，他们就不会把旧金山这个城市建成这么垃圾的样子，也完全不关心底层的死活。📷旧金山街头帐篷\n你说AI这个事，有啥好学的？你都搞不清楚它会变成什么样，有啥好学？2024年学AI，学Dify，到头来有啥用？这不就有Claude Code了吗？有了Claude Code，你不写代码，其实也不需要学太多。反正到2026年，有OpenClaw这样的个人Agent帮你干活，你电脑都不用打开。真的，我就觉得如果是出于恐惧去学，你就会发现：啥也不用学，就等着那帮奥赛金牌、物理竞赛第一名的人，给你搞出一个特别有用的机器人帮你弄，就完事了。脑力活动被飞轮化了，被规模化了。在这个“数据中心里的天才国度”里，他们给你创造了一个全球公用的大脑，这个大脑能把全球的脑力活都给你干了，你还学个啥？除非你像我一样，做视频是爱好，做自媒体也是爱好，AI帮你把剪辑、排版这些琐事干了，那当然挺好。但如果你是出于恐惧去学，我觉得真的没必要，因为你越学就越恐惧。"
+    },
+    {
+     "i": 47,
+     "text": "在第二阶段到来之前，我估计还有几年时间，因为现在谁也无法预测。这几年里，我估计也不会发生全世界范围的大规模热战，大家就过日子呗，还能咋？在锻炼身体、锻炼思维的同时，别让自己变成身体肥胖、思维肥胖的人。"
+    },
+    {
+     "i": 53,
+     "text": "希望各位一切顺利吧。泡沫嘛，迟早要破，而且肯定要破一段时间。如果破的这段时间，能让大家意识到：经济该下行还是会下行，只不过是AI强行带起来了一阵——那读一读日本泡沫经济破灭之后的历史，我们也许能找到解法。"
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/miriamgonp/KOL合集/Anthropic_gave_me_30_000_in_Claude_credits_to_research_my_own_tumor_This_is_what.md",
+   "title": "Anthropic 给了我 3 万美元的 Claude 额度来研究我自己的肿瘤，这是我做出的东西",
+   "author": "Míriam González",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Míriam González",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "karpathy",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：Anthropic 给了我 3 万美元的 Claude 额度来研究我自己的肿瘤，这是我做出的东西\n- 作者：Míriam González（@miriamgonp）\n- 发表日期：2026-10-18\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/miriamgonp/status/2111885949734990226)"
+    },
+    {
+     "i": 8,
+     "text": "我 35 岁，患有 4 期乳腺癌。我是一名软件工程师，从 3 月起，我一直在做工具来理解我的癌症。今天，我可以写下一个基因的名字，然后在我肿瘤的数千个细胞中看到它。"
+    },
+    {
+     "i": 18,
+     "text": "For a long time the doctors said my pain was sciatica. It kept getting worse, so in the end I paid for an MRI myself. The result came by email in January 2024, and I read it alone. I was sure it was a mistake."
+    },
+    {
+     "i": 28,
+     "text": "目标是做一种个性化疫苗，由我自己的肿瘤制成，让我的免疫系统学会攻击什么。"
+    },
+    {
+     "i": 34,
+     "text": "我用 Claude Code 搭建它。这是一个由 30 多个智能体组成的团队，每个只负责一项工作。一个读论文，并寻找其他国家的临床试验。另一个只负责对照来源核查每一个数字。遇到难题时，两三个智能体各自独立作答，如果它们意见不一，我能看到。报告和文件通过 Telegram 发到我的手机上，在我说“可以”之前，什么都不会发出去。"
+    },
+    {
+     "i": 41,
+     "text": "I needed a new biopsy, in Zürich. You can't repeat a biopsy easily. If a sample is not taken, or is not stored the right way, it's lost."
+    },
+    {
+     "i": 49,
+     "text": "Dr. Cejas's lab sequenced my liver and bone metastases cell by cell, with a technology called 10x Flex that works on stored tissue. I have the data on my laptop."
+    },
+    {
+     "i": 60,
+     "text": "So I built a 3D map of my metastases from those two scans. We used it with my medical team to talk about which lesion to biopsy. They made the call. It helped that we were all looking at the same map."
+    },
+    {
+     "i": 70,
+     "text": "我把它们放进了一个面板：自 2023 年 12 月以来 70 多次抽血的 1,800 多个数值。医生可以很快看到每个数值随时间的变化。"
+    },
+    {
+     "i": 77,
+     "text": "Thank you to everyone who donated or wrote to me. If you can make the vaccine or give it, or you know who can, write me. My DMs are open, and everything is on helpmiriam.com 💜"
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/MiniMax__AI/KOL合集/MiniMax_H3_An_Open_Model_Breaking_the_Boundaries_Between_Tasks_and_Modalities.md",
+   "title": "MiniMax H3：打破任务与模态边界的开放模型",
+   "author": "MiniMax official",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "MiniMax official",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "karpathy",
+     "mode": "peer"
+    },
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：MiniMax H3：打破任务与模态边界的开放模型\n- 作者：MiniMax official（@MiniMax__AI）\n- 发表日期：2026-07-31\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/MiniMax__AI/status/2083008095488516262)"
+    },
+    {
+     "i": 11,
+     "text": "Closed-source models have long dominated video generation, with slower iteration and a less open ecosystem than fields like large language models. To support the open-source community, accelerate compatibility with a broader range of AI hardware, and make it easier for users to build their own customized versions, we plan to open up the model weights in the coming days, subject to applicable laws and regulations. Hardware compatibility has been a key consideration since the earliest stages of H3's design."
+    },
+    {
+     "i": 75,
+     "text": "These siloed tasks, capabilities, and modalities constrained creative freedom in practice. And, on the training side, capped the model's ability to generalize. Both point to major room for change, in application paradigm and training paradigm alike. So the first principle guiding H3's development was unifying and generalizing across tasks."
+    },
+    {
+     "i": 95,
+     "text": "Audio-video-to-audio-video reference and editing"
+    },
+    {
+     "i": 109,
+     "text": "Fuse diverse data types and tasks as early as possible in training — the right mixing ratio is key"
+    },
+    {
+     "i": 121,
+     "text": "A brief look at some of H3's core technologies:"
+    },
+    {
+     "i": 131,
+     "text": "- This is fundamentally a form of Contextual Omni Representation, where language acts as the generalizable bridge and interpreter, unifying \"tasks\" into an open, descriptive form. This is the root of H3's broad instruction-following ability."
+    },
+    {
+     "i": 143,
+     "text": "In H3, the introduction of multimodal context tripled the variance in sequence length, and the compute workloads for understanding and generation became markedly more heterogeneous. We adopted a training architecture that separates understanding and generation workloads, fine-tuning hardware utilization for each, while jointly balancing per-sample heterogeneous compute against load balancing across samples. End to end, this lifted training throughput by nearly 30%."
+    },
+    {
+     "i": 156,
+     "text": "对于多模态理解与生成，我们把语言视为一种可泛化、可扩展的计算系统。这就是为什么我们相信多模态智能应当深深植根于语言。"
+    },
+    {
+     "i": 166,
+     "text": "Intelligence with Everyone.（智能属于每一个人。）"
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/External_Links/ccfa1b7225b6.md",
+   "title": "资料页｜马斯克访谈｜CNBC 专访（2025-05-20）",
+   "author": "埃隆·马斯克",
+   "tags": [
+    "资料页",
+    "马斯克"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "karpathy",
+     "mode": "peer"
+    },
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 0,
+     "text": "Elon Musk: I don&#x27;t follow BYD or think about competitors, I focus on the perfect product\nSkip Navigation"
+    },
+    {
+     "i": 2,
+     "text": "Business Economy\nFinance\nHealth & Science\nMedia\nReal Estate\nEnergy\nClimate\nTransportation\nInvestigations\nIndustrials\nRetail\nWealth\nSports\nLife\nSmall Business"
+    },
+    {
+     "i": 5,
+     "text": "Politics & Policy White House\nPolicy\nDefense\nCongress\nExpanding Opportunity\nEurope Politics\nChina Politics\nAsia Politics\nWorld Politics"
+    },
+    {
+     "i": 8,
+     "text": "PRO Pro News\nJosh Brown\nMike Santoli\nCalls of the Day\nMy Portfolio\nLivestream\nFull Episodes\nStock Screener\nMarket Forecast\nOptions Investing\nChart Investing\nSubscribe"
+    },
+    {
+     "i": 24,
+     "text": "Share Share Article via Facebook Share Article via Twitter Share Article via LinkedIn Share Article via Email"
+    },
+    {
+     "i": 36,
+     "text": "Watch CNBC&#x27;s full interview with Director of National Intelligence Jay Clayton"
+    },
+    {
+     "i": 50,
+     "text": "OpenAI expands access to experimental AI after rogue agent incident"
+    },
+    {
+     "i": 64,
+     "text": "Abu Dhabi wants to build a fintech hub. Can it find the talent?"
+    },
+    {
+     "i": 75,
+     "text": "Subscribe to CNBC PRO\nSubscribe to Investing Club\nLicensing & Reprints\nCNBC Councils\nJoin the CNBC Panel\nDigital Products\nNews Releases\nClosed Captioning\nCorrections\nAbout CNBC\nInternships\nSite Map\nCareers\nHelp\nContact\nNews Tips\nGot a confidential news tip? We want to hear from you.\nGet In Touch\nCNBC Newsletters\nSign up for free newsletters and get more CNBC delivered to your inbox\nSign Up Now Get this delivered to your inbox, and more info about our products and services."
+    },
+    {
+     "i": 78,
+     "text": "Market Data Terms of Use and Disclaimers Data also provided by"
+    }
+   ]
+  }
+ ]
+}

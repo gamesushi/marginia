@@ -1,0 +1,261 @@
+{
+ "id": "2023957499183829467",
+ "title": "Skill Graphs > SKILL.md",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "people underestimate the power of structured knowledge. it enables entirely new kinds of applications"
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "right now people write skills that capture one aspect of something. a skill for summarizing, a skill for code review and so on. (often) one file with one capability"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "thats fine for simple tasks but real depth requires something else"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "imagine a therapy skill that provides relevant information about cognitive behavioral patterns, attachment theory, active listening techniques, emotional regulation frameworks and so on"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "a single skill file cant hold that"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "## skill graphs"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "a skill graph is a network of skill files connected with wikilinks"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "instead of one big file you have many small composable pieces that reference each other. each file is one complete thought, technique or skill and [[wikilinks between them create a traversable graph]]"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "a skill graph applies the same skill discovery pattern recursively inside the graph itself"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "every node has a yaml description the agent can scan without reading the whole file"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "every wiki link carries meaning because its woven into prose so the agent follows relevant paths and skips what doesnt matter"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "progressive disclosure:"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "> index → descriptions → links → sections → full content"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "most decisions happen before reading a single full file"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "## the primitives"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "you already have everything you need"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "- wikilinks that read as prose in sentences, so they carry meaning not just references"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "- yaml frontmatter with descriptions so the agent can scan without reading full files"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "- MOCs (maps of content) that organize clusters of related skills into navigable sub-topics"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "skill links to other skills which link to other skills and the graph goes as deep as the domain requires"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "## arscontexta plugin"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "arscontexta is a skill graph that teaches your agent how to build skill graphs"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "(okay actually its about building knowledge bases but thats the same thing...)"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "~250 connected markdown files that teach an agent how to build a massive knowledge base aka skill graph for you"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "one skill file couldnt do that"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "but things change if you build a graph of interconnected research claims (/skills) about cognitive science, zettelkasten, graph theory, agent architecture where each piece links to others, each one composable and the whole thing is traversable"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "## what this enables"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "think about it:"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "- a trading skill graph: risk management, market psychology, position sizing, technical analysis, each piece linked to related concepts so context flows between them"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "- a legal skill graph: contract patterns, compliance requirements, jurisdiction specifics, precedent chains, all traversable from one entry point"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "- a company skill graph: org structure, product knowledge, processes, onboarding context, culture, competitive landscape"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "none of these fit in one file but all of them work as graphs"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "## how to build one"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "the easy way: install the arscontexta claude code plugin, pick the research preset and point it at any topic"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "it sets up the markdown folder structure for you and then you fill it with /learn and /reduce"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "the manual way its simpler than you think"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "a skill graph doesnt need to live in your .claude/skills/ folder. the key is an index file that tells the agent what exists and how to traverse it"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "heres what an index looks like for a knowledge work skill graph:"
+  },
+  {
+   "i": 38,
+   "kind": "markdown",
+   "text": "```\n# knowledge-work\n\nAgents need tools for thought too. Just as Zettelkasten, evergreen notes, and memory palaces gave humans external structures to think with, agent-operated knowledge systems give agents external structures to think with.\n\n## Synthesis\n\nDeveloped arguments about how the pieces fit together:\n\n- [[the system is the argument]] — philosophy with proof of work; every note, link, and MOC demonstrates the methodology it describes\n- [[coherent architecture emerges from wiki links spreading activation and small-world topology]] — the foundational triangle that answers what structure looks like, why it works, how agents navigate it, and when to reassess\n...\n\n## Topic MOCs\n\nThe domain breaks into seven interconnected areas:\n\n- [[graph-structure]] — how wiki links, topology, and linking patterns create traversable knowledge graphs\n- [[agent-cognition]] — how agents think through external structures: traversal, sessions, attention limits\n  - [[agent-cognition-hooks]] — hook enforcement, composition, and cognitive science of automated quality\n  - [[agent-cognition-platforms]] — platform capability tiers, abstraction layers, context file architecture\n- [[discovery-retrieval]] — how descriptions, progressive disclosure, and search enable finding and loading content\n- [[processing-workflow]] — how throughput, sessions, and handoffs move work through the system\n...\n\n## Cross-Domain Claims\n\n- [[forced engagement produces weak connections]] — the social analog of accretion over productivity: forcing engagement for activity's sake produces shallow connections, just as accumulation without synthesis produces shallow knowledge graphs\n\n## Explorations Needed\n\n- Missing: comparison between human and agent traversal patterns. do agents need different architectures?\n- Scaling limits: at what system size does human curation fail?\n```"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "the index isnt a lookup table its an entry point that points attention. the agent reads it, understands the landscape and follows the links that matter for the current conversation"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "each linked file is a standalone methodology claim (= skill). heres what one node looks like:"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "see how the wikilinks inside the prose tell the agent when and why to follow them"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "an map of contents (MOCs) organize sub-topics when the graph gets larger."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "## the evolution"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "skills are context engineering, basically curated knowledge injected where it matters"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "skill graphs are the next step"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "instead of one injection the agent navigates a knowledge structure, pulling in exactly what the current situation requires"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "this is the difference between an agent that follows instructions and an agent that understands a domain"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "arscontexta is a claude code plugin that does this for building knowledge systems. 249 files of structured knowledge the agent traverses to derive a local knowledge system that really fits your workflow"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "go use it and build skill graphs for everything else"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "heinrich"
+  }
+ ]
+}

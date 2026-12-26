@@ -1,0 +1,281 @@
+{
+ "id": "2132548815358149086",
+ "title": "The future is proactive",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "At 11:20 AM on a Thursday morning, one of our engineers got a Slack message. Our engineering agent found three integrations failing in a way no one on the team had noticed, and it wanted to know whether it should open a fix."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Nobody had prompted it."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "For the past few years, nearly every useful thing an agent did for our team started with someone typing a prompt into a chat box."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "That’s starting to change."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "As models get smarter and more harnesses are built around always-on agents, we’ll soon respond to our agents more often than we prompt them."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "None of this happened overnight. Our trust in agents grew one step at a time over the past four years, keeping pace with how smart the models got and how normal it became to hand them real work. The next, and final step, is the one where they stop waiting for us."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "# The evolution of trust in coding agents"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "We can see how that trust was earned in coding, where agents have changed work more dramatically than anywhere else over the past few years."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "At each step, we handed over a little more, and the pattern points at what comes next."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Tab to accept. With GitHub Copilot and Cursor, we’d start writing a function, read the suggestion in gray, and hit Tab. We trusted AI with a few lines at a time, checked every one, and kept our hands on the keyboard."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Approve or reject. Then we started pasting errors into a chat window and asking for a fix. The AI could propose changes across several files, and we read every diff to decide which edits to keep. We had handed over the typing, but every decision still went through us."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Give it the task and walk away (where we are today). A customer reports that they can’t connect an integration. We tell an agent to fix it and switch to something else. It traces the failure, edits the code, and runs the tests without stopping for approval. More and more often, another agent reviews the pull request it leaves behind, or someone stamps “LGTM” on it without a close look."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Each stage arrived when the models got good enough to earn it. We handed over a whole bug fix only once an agent could trace a failure across services, test a theory, and change course when its first fix didn’t work."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "But in all three stages, a person still had to spot the problem and ask the agent to start. The next leap is trusting an agent with that first step, so the first thing we see is the fix for a bug we didn’t know existed."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "We learned what that takes at Mintlify, while building documentation that keeps itself up to date."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "# What we learned from building self-updating docs"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "As a documentation platform, we’ve been trying to solve self-updating docs for as long as we’ve been around. Our customers have been asking for it just as long."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Our first attempt was a workflow builder. Think n8n, but for self-updating docs. You picked a trigger, pasted in a prompt, and chose which repositories and tools the workflow could access."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "At the time, that level of control was exactly what made people comfortable letting AI touch their docs."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "We kept improving the workflow builder, but no matter what we tried, adoption peaked at 15% of our customer base. Setup took real work, often with someone from our support team on the call, so activation was slow and almost entirely manual."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Then Instinct came along, just as newer models were getting better at reasoning across tools. We loved that you could set up an automation just by talking to it. But what really stuck with us was that it knew when to start the next conversation."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "That was the idea we’d been missing. We rebuilt our agent harness from scratch around an always-on agent we called Autopilot. You connect it to the tools your team already uses, like GitHub and Slack, and from there it’s Autopilot’s job to figure out when your docs need to change and propose the update."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Within a month, 80% of organizations on Mintlify were using Autopilot, up from the builder’s 15%. Teams have accepted 75% of the changes it proposes, and those changes are live in production."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Autopilot has fewer settings than the builder ever had. The agent just notices when the docs fall out of date and updates them."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "That left us with a bigger question. If teams can trust a proactive agent to notice when their docs fall behind their code, what else could they trust it to do?"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "# Our first week with Elo"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "So we ran an experiment. We built a new internal tool that kept most of Autopilot’s infrastructure and adapted the agent for engineering. We connected it to our code, our production logs, and our engineering channels in Slack, then rolled it out to our team at Mintlify."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "We called it Elo."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Wednesday, 10:52 p.m. An alert fired. Sixty percent of requests to one of our signup endpoints were failing. Less than two minutes later, Elo had traced it to one person trying to sign up with a password that didn’t meet our requirements."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "We were showing them a server error instead of telling them what was wrong. Later that night, Elo opened a pull request that replaced the error with a message explaining exactly what they needed to change."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Thursday. A few of us were in a thread debating who should build a feature and where to file the ticket. Elo chimed in with a pull request we’d merged six days earlier. We had already shipped part of the thing we were planning."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Friday, 7:11 a.m. One of our engineers got a Slack message from Elo. We had recently fixed a connection issue for Claude Desktop, and Elo had gone back through a week of logs and found three other MCP clients failing for the same reason. It linked the original fix and asked him whether it should open a PR."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "He said yes at 7:14. A minute later, Elo had a pull request up with tests. By 7:30, another engineer had reviewed it and we’d merged it."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "By the end of that week, Elo was the engineering agent we reached for first in Slack. That Thursday and Friday, Elo opened 40 of the 41 bot-authored pull requests we tracked across two of our repositories."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "I tagged Elo nine times that Friday alone. But the exchange I keep coming back to is the one at 7:11."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Nobody asked Elo to look at those logs. Elo did the investigation, then sent the first message."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "# How we built it"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Elo uses a dreamer and runner agent architecture. Each day there is a dreaming agent that scans across all connected integrations and run logs to modify skills, memory files, and creates triggers to wake itself up again. When one of these triggers fire (i.e, a cron or pr merge), it starts a new agent thread. That runner agent has context to all of run histories to give context on if it should draft a code change or who on the team to notify."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "For instance, the dreamer pass could notice a conversation in slack about a large feature now being released. It could then set up a cron that runs every hour to start an agent prompted to scan logs of this product. If it finds bugs or concerns, it creates a PR then messages the right team member on slack. If a day later the dreamer notices the runner had been too noisy with its notifications, it can tweak its prompt or schedule."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "## A tree of dreamers"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "To adequately monitor our entire engineering surface area at Mintlify, Elo has to oversee hundreds of triggers with thousands of daily agent sessions. However, one dreaming agent pass can only effectively monitor a handful of active triggers well."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "To solve this, Elo’s memory represents an org as a tree of nodes. Each node is associated with a section of your engineering org - such as a product, platform, or new initiative. Each node has many triggers and child nodes. Each work node has a daily dreaming run that oversees only those directly beneath it."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "This way, as an org scales, Elo simply adds more nodes to its tree and higher up nodes’ dreaming becomes more administrative."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Here is how this tree and trigger setup could play out for a fictitious billing product"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "# What one person can build and maintain"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Imagine you’re the founder of a startup building a marketplace for buying and selling digital art. You’ve already described the vision of the platform to your agents. They designed it, built it, and shipped it."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "A year later, tens of thousands of creatives use it. You’re still a team of one."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "Your days go to talking with customers. While you’re on calls, your agents turn last week’s feature requests into prototypes you can click through by the afternoon. When someone reports a bug on X or through support, an agent investigates and ships the fix, sometimes before you’ve seen the report."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "When a payment provider deprecates the API you depend on, an agent catches the notice, migrates the code, and asks you one question: which day to switch over. That’s what it looks like for agents to know when to bring you in. The decisions that need your taste, your judgment, or your relationships come to you, and the rest gets handled."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "The models can already write most of the code a company like that needs. What’s missing is the noticing. Someone has to catch every bug, every slow query, and every customer who tried twice and left, and today that someone is a person who eventually runs out of hours."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "A lot of people think the answer is a swarm of agents. We think it comes down to one question: how much work do you trust your agents to do well without being asked?"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "We believe in a future where one person, or a small team, builds and runs what used to take a hundred engineers, with agents that bring them the problems worth their time and handle the rest."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "That’s why we built Elo."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Check it out at Elo.ai"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Originally published on [Elo’s blog](https://www.elo.ai/blog/the-future-is-proactive)."
+  }
+ ]
+}

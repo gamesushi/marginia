@@ -1,0 +1,56 @@
+[
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/addyosmani/KOL合集/Taste_Judgment_and_AI.md",
+  "paragraph_hint": "These don't always get the same",
+  "highlight": "Your taste compounds through exposure and judgment compounds through the consequences.",
+  "comment": "后半句我很认同：后果是真正的训练信号。批准一个你明知测试不够的 PR，之后线上出事，这个损失会被你记住。我对前半句保留看法。只靠接触好东西，更像被动阅读；我更信自己动手从零做一遍。",
+  "comment_en": "I buy the second half completely: consequences are the real training signal. You approve a pull request knowing the tests are thin, production breaks, and that loss sticks with you. I hold back on the first half. Exposure to good work is closer to passive reading, and I trust building something from scratch much more."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/arscontexta/KOL合集/Skill_Graphs_SKILL_md.md",
+  "paragraph_hint": "every node has a yaml",
+  "highlight": "every node has a yaml description the agent can scan without reading the whole file",
+  "comment": "这是对上下文窗口稀缺的正面回答：先扫描描述，再决定读哪个节点，等于给模型一个目录。我担心的是图变大以后，描述和正文各改各的，agent 按过期描述选错节点。要有一个脚本定期检查两者是否一致，否则它只是更好看的一堆文件。",
+  "comment_en": "This answers the scarce context window head on: scan the descriptions first, then decide which node to open, like giving the model a table of contents. My worry is what happens once the graph grows. Descriptions and bodies get edited separately, and the agent picks the wrong node from a stale summary. You need a script that checks they still agree, otherwise it is just a nicer pile of files."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/ChenXiaoqmbxc/KOL合集/zh_2133915784560714173.md",
+  "paragraph_hint": "AI 模型处理不了密集指令",
+  "highlight": "你给它 9 个动作，它还你 4 个。给它 4 个，它每个都做对。",
+  "comment": "这正是锯齿状智能的一个小样本：模型在指令密度上有个凹陷点，而且不会提醒你。作者的做法是把动作压到 4 个，这是设计去适应缺陷，我认同。但这只是一个人的经验，我想知道试了多少次、每次成功率是多少。",
+  "comment_en": "A small sample of jagged intelligence: the model has a dip at instruction density, and it won't warn you. Cutting the list down to four actions is design working around the flaw, which I agree with. But it is one person's experience. I'd like to know how many runs were tried and what the success rate was on each."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/addyosmani/KOL合集/Agent_Harness_Engineering.md",
+  "paragraph_hint": "下一版 AGENTS.md 必须写明",
+  "highlight": "如果智能体提交了一个 PR，里面有一个被注释掉的测试，还被意外合并了，这就是一个输入。",
+  "comment": "把失败当作输入，我认同，就像把数据按损失排序，最意外的样本最有用。我补充一点：规则只靠往 AGENTS.md 里加，文件会越来越长，吃掉上下文。能写成 pre-commit 钩子的就别留在文字里，文字只留给机器检查不了的判断。",
+  "comment_en": "Treating a failure as an input is right, like sorting a dataset by loss: the most surprising examples teach the most. One addition. If every lesson goes into AGENTS.md, the file keeps growing and eats the context. Whatever can be a pre-commit hook should be one, and the prose should be kept for judgments that a machine can't check."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/saranormous/KOL合集/The_Untrainable.md",
+  "paragraph_hint": "MIT 的 Mert Demirer 及其合作者",
+  "highlight": "在超过 10 万名开发者身上，最新的编码智能体让写出的代码量提高了大约 180%，而真正发布出去的代码量只提高了约 30%。",
+  "comment": "写代码变便宜，发布没有同比变快，这符合我的直觉。我说的 vibe coding 本来针对周末项目，那类东西不用走审查和上线。数字我没有核对过，按文中说法理解：瓶颈从敲代码移到了读代码和承担后果上。",
+  "comment_en": "Code got cheaper, shipping did not speed up in proportion, and that matches my intuition. When I talked about vibe coding I meant weekend projects, the kind that never goes through review or release. I haven't checked these figures, so I take them as the post states them: the bottleneck moved from typing code to reading it and owning the result."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/addyosmani/KOL合集/How_I_use_Claude_Code_to_build_apps.md",
+  "paragraph_hint": "Once Claude is able to measure",
+  "highlight": "Once Claude is able to measure something, you can give it a goal:",
+  "comment": "可度量是前提，这相当于给了模型一个损失函数。但优化器会钻空子，只要指标有缝，它就会把指标刷好而不是把事做好。所以度量本身要人先看过，比如抽样读一读它到底是怎么「达标」的，再放它自己跑。",
+  "comment_en": "Being measurable is the precondition. You are handing the model a loss function. But optimizers find loopholes: if the metric has a gap, it will push the number up without doing the real job. So a person should look at the measure first, for example by sampling how it actually reached the target, before you let it run on its own."
+ }
+]

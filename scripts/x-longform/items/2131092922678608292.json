@@ -1,0 +1,316 @@
+{
+ "id": "2131092922678608292",
+ "title": "From Prompt to Solution: The Platform Behind 30,000 AI-Built Apps at Uber",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "# Vibe at Uber"
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "AI agents are improving rapidly but need tools to enable everyone at Uber to turn AI into more than simply text and instead build applications. Agents are now at a point where we can give them a platform to build real solutions for a myriad of business problems. They can write the code for an app in minutes if it has a UI, a place to store data, and access to all the tools employees use to solve their problems today."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Vibe is Uber's platform for internal apps and agentic workflows that employees build with AI agents. An employee prompts what they want, pastes in screenshots and other context, and the agent can plan, build, verify, and deploy. The platform handles auth, permissions, building, testing, and sharing with coworkers. Vibe is an internal tool today: every app runs behind Uber's employee identity system, and none of what's described here touches user-facing products."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "## Impact"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "We tried to estimate how much Vibe was helping, in terms of what it unlocked, the time it saved, and the time avoided from coordination. Most app builders are outside of engineering. Based on owner surveys, Vibe apps saved thousands of weeks of engineering and coordination time across the company. One supply team's app draws on more database tables than a spreadsheet could handle. It tracks how fast each warehouse uses its stock of devices and forecasts shortages at least 180 days ahead, which the team needs because purchase orders and product lead times are long. The team had no such tool before. Another app certifies a partner's integration with our delivery products: it runs queries and checks the results against that product's rules. A support team used to do each certification by hand from a ticket queue. Now account managers run it themselves and tell the partner the result almost instantly, and the owner estimates that it saves the support team about 100 hours a month."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "This post is for companies that want their employees to build internal apps with AI agents. Our main lesson is that giving everyone access to tools lets them flourish with AI. We share how Vibe gives people all the internal tools we have through the MCP (Model Context Protocol) Gateway, how we built it safely for enterprise privacy and security, how we made it work with all kinds of agents, and how we stay responsive to requests."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "## How Vibe Works"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Vibe is an app platform built on an MCP server and a set of agent skills. Vibe was built to be AI-native so everything can be done from the MCP tools. It acts as a connector and router for access to APIs, tools, and other services: data queries, Slack®, Google Docs™, and all the other MCP servers at Uber. The Vibe MCP works as the web server, the MCP router, the skill host, the test harness, the observability system, access control, and host for utility tools. It has special skills for building, such as database persistence and schema, frontend code, and access controls. Any agent that can load skills and call MCP tools can build an app, so Vibe works from all our agents."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "The skills transform a prompt and idea to a spec through to a working app. As models and agents have gotten better these skills have gotten smaller and more focus on pointing agents to tools that have context and existing examples. Most agents can be pointed to the Vibe mcp, some context and can build. We also used to worry about vibe having 66 tools and agents getting confused. Now agents know how to work around and figure out which to use when."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Before an agent publishes, it pushes the new version to a staging slot and runs full end-to-end tests using a headless browser. It checks what is loaded, clicks and uses buttons, and brings up any problems it finds. Users keep an updated spec.md on what the app does and what to check."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Apps share a set of ready-made components, such as a sortable table, a chart, and a metric card. We have style guides and ideas so apps have some common visual styles or can go in many directions. There are utilities for setting up custom observability, alerts, custom access control per person or group, and performance improvements. An app can count page views, clicks, and custom events."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Development"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "All Vibe changes are triaged, implemented, reviewed and verified by agents. We keep an updated [agents.md](http://agents.md/), verification skills, sets of apps to verify, and staging slots to end-to-end verify all changes. When verifying a new change it’s deployed to a staging environment and agents test all the tools and use headless browsers to verify the expected change and watch for regressions. A support agent also watches for error logs and metrics to report and fix whatever comes up."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Code and App Storage"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Everything about an app exists as files in Terrablob, our blob store. Each app has a meta.json with its settings, such as its owner, name, and visibility, and a head.json that points to the live version and the staging slots."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Vibe handles version control by building its own versioning. Users can push to staging, roll back, and compare different versions. To undo a bad change, the agent restores an older version, which Vibe publishes again as a new one. Each app also has 11 staging slots, each with its own URL and test data, so several people can try different changes to one app, to smoke test and play around before publishing. People can also sync an app with a git repo, so several teammates can work on the same app at the same time without overwriting each other. Everyone can merge there without reviews, because any publish can be restored. When an app needs stricter control, its owner graduates it, and from then on production changes only through a release built from the main branch in git."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "From Live Queries to Scheduled Refreshes"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Uber has an amazing data platform and everyone at Uber makes data-driven decisions, so it's no surprise many apps needed custom queries and pipelines. The first apps would trigger queries on page load to the query MCP. The queries would time out, so we created a caching primitive, updated the skills, and everyone's apps switched over. It still made the first load slow, and more and more queries were being run, so we set up a way for agents to query ahead of time. We made Vibe data pipelines using Apache Airflow® jobs. Users ask for scheduled refreshes and the agent handles everything. It figures out the SQL, where to put the pipeline, efficient joins, and where to store the data accessible to the app. We set up a separate support channel and agent for help building these pipelines."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "The Vibe Console"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Vibe was built to be AI-native and run entirely from the agent. We found that sometimes we still wanted a nice UI to sanity check what's going on and explore as we made more apps and added more features. We made the Vibe Console, which lets people manage their apps, look at metrics, find other similar apps, see what's popular, and do admin actions. These use all the same tools that agents do, just from the browser."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "## How People Use the Apps"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "The first Vibe apps were dashboards, trackers, and more dynamic spreadsheets. People came up with knowledge bases, dynamic workflows of formerly arduous runbooks and processes, training games, and apps that send agents to write code and open pull requests."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Some apps are written for human and/or agent use. Because all apps and tools can be used by agents, some users build apps that people can pass to their agent to use and enter info. One product organization moved its yearly planning out of separate spreadsheets and into a flow that links each incoming request to a problem, a solution, KPIs, and a priority. Some product managers have their own agent add their proposals and their requests for other teams' time, and the app shows in real time what the engineering teams have capacity to fund."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "## What People Built"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "## Guardrails"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Vibe lets employees build with the data and APIs to which they have access. We had to build a platform that enforces and respects the existing access, permissions, privacy, and security settings. It also needed to balance letting people build as fast as they can while keeping some destructive actions behind a human-in-the-loop confirmation. As people depend on Vibe apps, we also needed a way to graduate apps to a higher level of verification."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Identity"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "The services that hold company data already decide who may see what, and we didn't want a second set of permissions for AI. So a Vibe app holds no credential for company data. When an app or an agent calls an internal service, the call goes through Uber's MCP Gateway with the identity of the person using the app, and the service applies its own permissions for that person. Vibe refuses a call that carries no verified person. Two people who open the same app each get only what they may see."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Our own agents get the same access as the person they act for. The support bot acts with the permissions of the person who asked, and Vibe refuses it every admin action."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Permissions"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "All apps start as private. Owners and admins for apps can change access levels for people, groups, agents, and services. These can be updated from the MCP or from the Vibe Console."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Confirmed Actions"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "We didn't want an agent to delete or transfer an app by accident, so an agent can only ask. The tool that the agent calls only records the request. Vibe then sends a direct message with a Confirm button and a Cancel button, and the action runs only if the person confirms within 30 minutes."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "## Being Responsive to Requests"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "We treated the support of Vibe users like we were running an internal startup. We did focus groups, opened many feedback channels, and tried to fix as many as we could as fast as we could with a software factory. Every time we fixed a feature, we added a new verification from the original asker."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "The support bot can be used to help build, navigate how to design your app, and tag us when there's an admin action."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "How to Run a Support Bot"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "We have an agent that watches Slack questions in our support channel to help users with how to build, problems with the platform, and feature requests. It's effective because it's very close to the same agents people are using to build. What improved effectiveness was including the context of past apps built, root-cause-analysis skills, and the freedom to go and verify things for itself. We have a second agent that regularly runs over the queue and checks past answers. It looks to see if the problem was resolved, if there were tool call failures, and works to improve the setup of the original bot with evals."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "## The Advantage of Full-Stack Control"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Since we have end-to-end control of the stack, we could do big migrations easily. We changed the structure of the files and code and moved all the app collections to a different database. We can make a better experience because we do giant framework changes more often, and we can do them because our agents can run every app, check that everything worked, and migrate people over. The quality and service are higher because of true end-to-end verification on the migration."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "15,000 Apps Moved in a Day"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "To serve an app, all of its source was put together into one file, and the app's metadata and view counts shared another. That made it hard to update or remove one thing: a change to one file rewrote all of them, and the metadata file was rewritten on every page view, so a view could collide with a publish and a count could go down. We had to change how every app was served and how view counts were calculated, including separating human views from agent views, all without interfering with any live app. Agents moved all 15,000+ apps in under a week, 15,000 of them in one day."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "A DB Migration in Days, Not Months"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "We migrated the entire platform and every app's data from one database to another. Our initial implementation didn't let apps set up their own indexes, nor did it let large apps scale. We used agents to come up with a migration plan that kept every app working while everything moved over. We added 30,000+ lines for migration, dual running, and data copying. End-to-end verification lets us move fast with disposable, single-purpose migration code that we knew we could remove just as fast with agents. It took two weeks to run them all over. We moved more than 25 million rows and 100 GB of data, and we saw a speed-up of about 6x in some apps."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "# Conclusion"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "AI and LLMs change what everyone can achieve and are the most important part of the Vibe platform. Building AI-native tooling lets people move fast and building the platform with agents lets you respond to feedback in the same hour. Building a platform that handles engineering concerns lets engineering scale to meet the business needs of a company because it scales with AI use."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Giving everyone access to tools lets them flourish with AI: more than half of the people who have built a Vibe app work outside the Engineering organization."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "## What's Next?"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "- Apps for people outside Uber. Teams have asked to share their apps with people who don't work at Uber, such as customers and contracted staff. We're scoping what that would require, likely a different access model than internal identity-passthrough, and won't extend access until that gets the cross-functional approvals."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "- Serverless functions for backends. Apps can already run Apache Airflow® jobs that write to Uber's object store. Next, Vibe will support serverless functions, so an app can run its own backend code."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "- Agentic workflows. Apps can already call agents that run on Uber's agent platform. Next, an employee will be able to build a workflow that runs for longer, or starts on a schedule or on an event, without an engineer."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "- Voice in apps. An app's page can open a session with a real-time voice model, so an app can answer aloud."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "## Acknowledgments"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "Thanks to Uday Kiran Medisetty and Adib Roumani, who sponsored this work and gave it room to try new things. Thanks to Zach Kiefer, whose technical planning and skill at organizing people helped us work out how to onboard people and how to explain Vibe. Thanks to our early adopters Ruthie Wozniak, Daniel Piers, Andrew Mager, and Shivam Jindal, and to Shivam for making WebDocs."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Cover Photo Attribution: Image created by ChatGPT"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "Slack® is a registered trademark of Slack Technologies, LLC."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Google Docs™ is a trademark of Google LLC."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Apache®, Apache Airflow®, and Airflow® are registered trademarks of the Apache Software Foundation in the United States and/or other countries. No endorsement by the Apache Software Foundation is implied by the use of these marks."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "All other product names, logos, and brands are the property of their respective owners."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "## Written By:"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "- [Jason Varbedian](https://x.com/JasonVarbedian): Jason Varbedian is an engineer  in Mobility Applied AI at Uber, working on agentic workflows, evals and shipping products agentically."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "https://www.uber.com/us/en/blog/ai-vibe-coding/"
+  }
+ ]
+}

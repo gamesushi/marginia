@@ -103,8 +103,14 @@ CREATE POLICY "Public annotations are viewable"
     )
   );
 
-CREATE POLICY "Authenticated users can create annotations"
-  ON annotations FOR INSERT WITH CHECK (auth.uid() = user_id);
+CREATE POLICY "Moderators can create annotations"
+  ON annotations FOR INSERT WITH CHECK (
+    auth.uid() = user_id
+    AND EXISTS (
+      SELECT 1 FROM profiles p
+      WHERE p.id = auth.uid() AND p.is_moderator = true
+    )
+  );
 
 CREATE POLICY "Users can update own annotations"
   ON annotations FOR UPDATE USING (auth.uid() = user_id);

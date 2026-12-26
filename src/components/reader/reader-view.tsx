@@ -44,6 +44,7 @@ export function ReaderView({ document, chapters, offlineBundle }: ReaderViewProp
     linkedId, loading, annotations,
     annotationsByParagraph,
     createAnnotation,
+    canCreateAnnotations,
     deleteAnnotation,
     toggleLike,
   } = useAnnotations(document.id, offlineBundle);
@@ -135,6 +136,10 @@ export function ReaderView({ document, chapters, offlineBundle }: ReaderViewProp
       requireLogin();
       return;
     }
+    if (!canCreateAnnotations) {
+      toast.error('当前为只读模式，仅版主可发布批注');
+      return;
+    }
     try {
       for (const r of selection.ranges) {
         const saved = await createAnnotation({
@@ -154,7 +159,7 @@ export function ReaderView({ document, chapters, offlineBundle }: ReaderViewProp
     } catch {
       toast.error('批注保存失败，请重试');
     }
-  }, [selection, user, requireLogin, createAnnotation, document.id, clearSelection]);
+  }, [selection, user, canCreateAnnotations, requireLogin, createAnnotation, document.id, clearSelection]);
 
   const handleComment = useCallback(() => {
     if (!selection) return;
@@ -162,11 +167,15 @@ export function ReaderView({ document, chapters, offlineBundle }: ReaderViewProp
       requireLogin();
       return;
     }
+    if (!canCreateAnnotations) {
+      toast.error('当前为只读模式，仅版主可发布批注');
+      return;
+    }
     // Snapshot the selection BEFORE opening the form. The form's textarea
     // autoFocus will collapse the live selection, so we can't rely on it.
     setSavedSelection(selection);
     setShowAnnotationForm(true);
-  }, [selection, user, requireLogin]);
+  }, [selection, user, canCreateAnnotations, requireLogin]);
 
   const handleSubmitComment = useCallback(async (comment: string, visibility: AnnotationVisibility) => {
     // Use the saved snapshot, not the live selection (which was collapsed
@@ -175,6 +184,10 @@ export function ReaderView({ document, chapters, offlineBundle }: ReaderViewProp
     if (!sel) return;
     if (!user) {
       requireLogin();
+      return;
+    }
+    if (!canCreateAnnotations) {
+      toast.error('当前为只读模式，仅版主可发布批注');
       return;
     }
     try {
@@ -198,7 +211,7 @@ export function ReaderView({ document, chapters, offlineBundle }: ReaderViewProp
     } catch {
       toast.error('批注保存失败，请重试');
     }
-  }, [savedSelection, user, requireLogin, createAnnotation, document.id, selectedColor, clearSelection]);
+  }, [savedSelection, user, canCreateAnnotations, requireLogin, createAnnotation, document.id, selectedColor, clearSelection]);
 
   // Load any chapter whose section is within PRELOAD_MARGIN of the visible
   // area. Scroll-position based (not IntersectionObserver) so it also works
@@ -517,6 +530,7 @@ export function ReaderView({ document, chapters, offlineBundle }: ReaderViewProp
         <TextSelectionMenu
           rect={selection.rect}
           isLoggedIn={!!user}
+          canAnnotate={canCreateAnnotations}
           onRequireLogin={requireLogin}
           onHighlight={handleHighlight}
           onComment={handleComment}

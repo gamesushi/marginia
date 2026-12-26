@@ -1,0 +1,486 @@
+{
+ "id": "2101745550752428340",
+ "title": "I reverse-engineered Instinct's memory. Here's exactly how it works",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Instinct has taken the world by storm over the last two weeks - it's one of the best imessage assistants I've used. as with every product, I decided to reverse-engineer Instinct's memory to find out exactly how it works."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "I've been working on agent memory for the last 3 years, and the founder of @supermemory. The industry is constantly changing and there's no right answer to \"how to do agent memory\". Each product has different needs and constraints! Surprisingly, instinct's memory aligns with our views of memory, and you can fully replicate it with supermemory (how-to in the end)"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "because I've been doing this for so long, I have somewhat of a good intuition of how memory systems typically work, so I can reverse-engineer memory systems by just probing on the surface of the agent (imessage interface)"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "This is gonna be a bit long!"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "# Instinct is powered by git-tracked markdown files."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "At it's core, the memories are stored as git-tracked markdown files, BUT with a lot of harness specific engineering done to make it seamless and fast."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "The answering model (Likely an open-weights model) receives:"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "- Current conversation context"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "- an identity \"profile\" of the user"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "- a memory one-pager (of what's going on)"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- a compaction recap"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- and a to-do / Tasks board"
+  },
+  {
+   "i": 12,
+   "kind": "markdown",
+   "text": "```markdown\nConversation messages ────────────────→ Current conversation context\n        │                                         │\n        └→ Background processing [unknown]         │\n                      │                           │\n             Accessible Markdown files            │\n                 │              │                 │\n       One-pager generation     Search / reads    │\n       [mechanism unknown]      [on demand]       │\n                 │              │                 │\n                 └──────────────┴─────────────────┤\nIdentity profile + todo index + compaction recap ─┤\n                                                  ↓\n                                            Agent's answer\n```"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "> We were able to reconstruct and gather this evidence by a lot of probing with questions and navigating through general assumptions, and then trying to verify them. Most of the things here should be very correct here, but because i haven't seen their code, some things may be wrong."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Apart from the files, Instinct has about 4,250 tokens of somewhat of a \"profile\" and ~10k tokens of compacted conversation context (which, obv, depends on the conversation)"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "So let's start there!"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "# Profile and memory one-pager"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "A profile is essentially a gist of what the model _always_ needs to know about the user. Instinct's profile has:"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "- Life context: a summary of selected user circumstances and relevant people or work."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "- Autonomy calibration: selected preferences about when the assistant should act or ask."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "- Channel communication style: selected preferences about how to communicate."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "These are the \"headers\" that instinct sees."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "> PS: Supermemory has profiles built in, https://supermemory.ai/docs/concepts/user-profiles and has the same learnings, we split it into static and dynamic parts of the profile."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "## How are these profiles formed?"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "The best-supported reconstruction I could find here, is a derived summary of saved records. We do not know whether the generator reads all files, changed files, search results, earlier summaries, or independently stored facts. The generator (Or dreaming, learning) model, prompt, scheduling, conflict handling and response to forget requests remain unknown."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "A complete one-pager backing file was not found in the agent’s accessible copy; that does not establish where it is actually stored. So, this profile is likely not a file, but just an ad-hoc created cache of sorts."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "This profile is also not kept very fresh. In some cases, I was able to find a 2-day profile lag, but because there's dates in it, the agent is able to assume that it's not fully trustable."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "> In supermemory, the profiles are formed automatically and always kept fresh"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "# The file and folders"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Now, let's come to the file structure that instinct uses. In my few days of using it, here's the file structure it came up with:"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "I was able to find a lot of redundant, stale, or duplicate information, but that likely just helps the agent find the answer better."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "> Instinct reported that commit 899f88a added the preference to a communications digest, daily timeline, and dining note. The README described raw, hourly, and monthly timeline tiers, but those directories were absent from its accessible copy."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "## File structures"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Files reportedly use structured headers followed by prose and bullets. This is an illustrative example:"
+  },
+  {
+   "i": 36,
+   "kind": "markdown",
+   "text": "```markdown\n---\nid: dining\ntype: preference\naliases: [food, lunch, restaurants, takeout, delivery, dining]\n---\n- **Pasta:** Loves pasta; stated on 2026-09-15.\n- Related context: [[related-record-id]]\n\n```"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "A few things stand out from the file structure:"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "- Files have names, but also IDs."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "- There's about 4 types, in my account: preference, person, organization, and conversation"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "- Information itself is in the form of a list of facts (despite it being in a file)"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "- [[links]] connect related files, by ID."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "So yes, it's a densely interconnected set of files, and the links make it graph-like."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Aliases are included, we'll get to why in the harness specific stuff later."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "## Creating, updating, organizing info"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "It seems like the reconciliation commits do more than just append information:"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "- Move temporary details into workstreams."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "- Shorten durable records while linking to fuller notes."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "- Turn examples into broader traits."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "- Remove incidental details."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "- Replace incorrect facts with dated corrections"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Versioning"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Old information can remain in Git history. It can also remain in a dated note even after a current fact file changes. This info can only be brought back if the model explicitly looks for older versions."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "> supermemory's ingestion works in a similar way, and done by a specialized model!  Also, we automatically include old versions, so the model doesn't have to look for them."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Forgetting"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Instinct does forget things based on when the ingestion runs etc. But, this is not \"automatic\" right now."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "So, an explicit \"This is not happening\" _will_ be forgotten, but \"I have my exams this weekend\" will remain in the records (unless the model looks at it and chooses to remove it)"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "> Supermemory has forgetfulness embedded into the system. So, things automatically forget and evolve, instead of an agent having to do it."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "## When does ingestion / this work even happen?"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Right now, the ingestion works once every 24 hours. (I'm assuming, because a preference took approximately 23 hours 16 minutes from message to reported commit). BTW If you text Instinct too much in 24 hours, it will quite literally tell you to come back tomorrow (Since you can't compact beyond a certain token threshold)"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "So it's likely a cron job running every day to maintain the set of files, and edit the current ones."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "# Harness - Bringing memory to the agent"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "Ok, so now we know how instinct actually put the files arranges the files and stuff. But, how is the agent actually using this info?"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "## There's no vector indexing, or BM25 search."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Instinct quite literally just uses keyword matching / grep-style queries to look things up in the file system. This is why every file has aliases associated, so that every file has a good chance of showing up when the agent is looking for it."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "I found out by running multiple different queries in different ways."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "## Full structure"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "Instinct seems to be using bash-like tools to do Grep, list, inspect git, and a few tools to manage it's TODO list."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "1. At the start of the conversation, a profile is injected"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "1. Instinct makes use of the tools available to look up more information. A part of the profile is an index for the available things."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Memory is read only, atleast for the agent."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "> This is something I'm personally a big believer in, actually! A background process does the work of combining things, not the main agent."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "# Performance of instinct's memory"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "It's hard to benchmark from the agent surface, but here's my vibe-test rubrik for instinct's memory:"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "- Single-fact recall: ✅"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "- Multi-hop across sessions: Weak ☑️"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "- Temporal / recency: ✅"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "- Update & contradiction: ✅"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "- Abstention: ✅"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "- Forgetting / decay: Partial: Automatic forgetting missing. Pruning present"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "- Performance at >1M tokens or months: Untested but good vibes☑️"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "- Procedural / skill memory: ❌ Not present (None of the memories we could find were directional)"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "- Test-time learning: ✅ Corrected behavior within conversation; durable learning unverified"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "- Implicit Personalization: ❌ (\"buy me a monitor\" -> it should know I'm a founder, new office, etc. and suggest premium choices)"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "- Explicit Personalization: ✅"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "- Multimodal: ❌ Weak ('you know how my room looks. what colored blankets should I buy?')"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "- Write-side cost: ☑️ Likely expensive, but untestable. \nWe know that writes will get exponentially more expensive for the agent to work through, as it has to READ through current info to WRITE more info (and consolidate and manage things). This should be fine for personal agent use case, we're not sure yet!"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "Overall: capable under explicit retrieval instructions, inconsistent in natural personalization, with forgetting guarantees unresolved."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "Really really good!"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "## Implementing it with supermemory"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "There's some benefits of using supermemory here, and it is actually super obvious to implement!"
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "1. Buckets for entities and relationships:\nSupermemory supports Profile Buckets. Each user can get their own set of buckets, which is dynamic. This is like having a folder of info that the LLM can access. https://supermemory.ai/docs/user-profiles/buckets"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "1. Profile at the start of the conversation\nSupermemory has a profile system built in, so that would be included at the start"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "1. Search tools\nGive the agent search tools, with a few specific options like including forgetted and history of memories, in case if it needs those!\n\nhttps://supermemory.ai/docs/api-reference/recall-search/search-memory-entries"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "1. Ingest every 1-day conversation\n\nInstinct-like interface would run `memories.add()` every turn, with the current day being the ID of the conversation.\n\nSupermemory's ingestion automatically handles forgetfulness, reconciliation, and conflict resolution. https://supermemory.ai/docs/concepts/graph-memory#dreaming-keeps-the-graph-alive\n\nSupermemory also automatically handles multi-modal ingestion!"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "Below would the full Instinct memory system that works, in supermemory ~exactly like instinct. Just 60 lines of code!!!!!"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "supermemory is specialized towards memory (duh), so it is much cheaper to run, much faster, while being fully composable at the same time. \nInstead of Git, we have our own versioning system that's embedded with our data structure. Instead of full files, we construct files 'on-demand' which also makes sure that info is always fresh. https://x.com/DhravyaShah/status/2101535378557874196?s=20"
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "So yes, that's how Instinct's memory works, and how can implement instinct's memory system with supermemory completely!"
+  }
+ ]
+}

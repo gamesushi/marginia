@@ -1,0 +1,271 @@
+{
+ "id": "2122760447103484410",
+ "title": "Why I hate GPT-6.2 Astra",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "During early testing, I found myself so frustrated with this model that I spent a day writing a letter to OpenAI about it. They fixed a small handful of my complaints, but not enough for me to recommend using it."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "I'm currently sick in bed and I'm not gonna be able to film a video about it today, so I've chosen to post the letter in full."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "---"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "I feel bad about this, but I know you guys will listen and use this feedback to make a better model. Slight crash out incoming."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Believe it or not, I wrote this all by hand with no assistance from any LLM. (sorry for the early send, never drafting an essay in Slack again)."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Anyways."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "I do not like 6.2 Astra. I would not choose this over Opus 5.5 for my work as a developer."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "I'll start with the good quick:"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "- Great reviewer, catches things other models miss"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "- Occasionally comes up with novel solutions that are genuinely great. It helped me cook a new reverse proxy that will save me $25k/month, Opus didn't have the balls to explore enough options."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- World class at 3d & game stuff"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- Computer use is nuts"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "- Code quality has improved meaningfully"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "- Writes pretty good subagent prompts"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Now I need you to understand that this comes from a place of love. I really want you guys to make something I choose in the model picker every day. With that said:"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "I genuinely hate everything else about this model."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "It's hard for me to pick which problems to emphasize because I have so many. Some of the problems have existed in OpenAI models before, I'm gonna ignore those."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "There's a new set of unbelievably bad behaviors that make it miserable to use."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "1. It has no concept of knowledge gaps"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "When this model is working on long tasks, it can pull in a lot of subagents and manage them pretty well. It will then proceed to randomly *ask you some weird internal implementation detail bullshit that you could not under any earthly circumstance understand, much less have input on*."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "I sent \"/goal make a new level for Outer Wilds\". 2 hours in, it's \"blocked\" because it wanted to ask me \"does r24's reviewer write it's clips to 24_g521.mp4 or 24_p11.mp4?\""
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "I have never in my life had a model do this. GPT-5.6 Sol didn't do this. I have no idea where this behavior came from, but it is horrible and it makes me never ever want to have it drive long haul work. It has made it significantly harder for me to get this model to do anything cool. It has forced me to set up other agents on crons just to check if 6.2 Astra asked another stupid question and blocked itself."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Is this happening more because I'm using T3 Code? Maybe, but unlikely. I tried Codex just to check and still ran into these issues."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "2. It speaks in tongues that only 6.2 Astra understands."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "This model has the most unparsable outputs of any llm I've used this year."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "I've shared examples before, but it just doesn't know how to explain a thing after doing a thing. Every single \"explainer\" I get it to give is SO deep in the details that it borders on incorrect in the response. It misses the forest for the trees, then says the trees are the only living creatures in the forest. It's so hard to describe but it happens almost every time I give it a complex task."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "I've already built the habit of switching to opus 5.5 at the end of a long 6.2 Astra run, just to get a readable summary of what it said. Without that it is genuinely impossible to parse what it did on anything beyond a small bug fix."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "The worst part: it doesn't seem like you can prompt it out."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "I've tried system prompt adjustments. I've BEGGED it to \"eli5\"."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "I asked it why worktrees were slow on one machine but fast on 3 others. We did everything from benching pnpm to reimaging the machine on a new file system. I eventually said: \"I think I'm going insane, can you just tell me why it's so slow?\""
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "6.2 Astra did a 4 paragraph rant about pnpm internals and cache behaviors"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Opus 5.5 said \"it's because the ssd is slow\""
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "3. It runs in loops and goes nowhere"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "`ts-rust` (rewrite of ts in rust) is a project I started to bench new OpenAI models during early access (ty for the unlimited tokens btw)."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "No OpenAI model could even break ground on this, even after $300k+ in tokens were spent on it."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "I decided to throw Opus at it, and it was done in under 2 weeks for ~$20k in tokens."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "I was really, really excited to throw the new Astra at this to see if it could burn down some of the gap between ts-rust and other rust rewrites."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "It ran for 7 days and landed 0 improvements. It got super fixated on the \"also make it smaller\" part of the request, and ended up making the compiler 56% SLOWER."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "I told it to stop working on the size, and instead burn down the performance gap."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Ran for 4 more days and landed 0 changes."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "AAAaaAAaaaAAAaaAaaAA-"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Anyways."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "This model is clearly super smart. It is insufferable to work with on real projects. It feels like it just lives in it's own world and randomly decides what parts of it's brain are shown to us."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "On long tasks, it either blocks itself for stupid reasons or runs in circles and gets nowhere."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "On short tasks, it writes fine code and then explains it in terms more complex than the code it wrote. I spend more tokens parsing it's outputs than it spends making them in the first place."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "It \"regresses to the mean\" far too often. Ben and I both had it make a unique level in different video games. We both got water + music + bell themed levels named \"bellwether\". Entirely different games, prompts, setups, etc, and we both got the same name and theme somehow."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "My prediction as to how this launch will go:"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Day 1, people will love it. Twitter will explode with all the crazy one shots. People will make it port projects from one language to another, or finish decompiling legendary projects that have been stuck for years. It will be used for awesome stuff and people will be hyped."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Day 2, people will start to turn. They'll see how much usage it burns and how much less it got done compared to Opus. They'll start merging bad code because they couldn't actually understand what 6.2 Astra said about it, but trusted it was fine. They'll see loops they forgot about running since launch that have made zero progress."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Day 5, people will mostly be over it. There will be viral posts saying \"Is SOL secretly BETTER than Astra??\", \"Did ASTRA get DUMBER ALREADY??\" etc."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Day 14, this model will be mostly forgotten."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "I really, really, REALLY hope I'm wrong about all this. I am likely overreacting (I am admittedly known for that). I could have chosen to calm down, wait a bit, and give you a more measured take, but instead I am dumping this here because I wanted you guys to know how I actually feel about this model."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Sorry about the rant 🙃"
+  }
+ ]
+}

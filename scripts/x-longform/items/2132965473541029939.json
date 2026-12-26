@@ -1,0 +1,171 @@
+{
+ "id": "2132965473541029939",
+ "title": "Gemini Decision 2: A frontier decision model",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Today, we're releasing Gemini Decision 2, our latest decision model. It is frontier on the Artificial Analysis Decision Index, improves native multimodal and long-context accuracy, and runs faster than Gemini Decision 1. You can access it today through the [Gemini Decisions API](https://aistudio.google.com/docs/decisions-api) in [Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-decision-2) and in public preview in [Gemini for business](https://cloud.google.com/gemini/platform), at the same price of $0.10 per 1M input tokens with $0 output tokens."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Unlike generative models that write out text word by word, a decision model takes your input (text, images, audio, video, or PDFs) along with fixed questions and directly returns probability scores for each option in one step. You can ask hundreds of yes/no, multiple-choice, or rubric-scoring questions against one shared input in milliseconds. Since we launched the Gemini Decisions API last month, teams across Google and external developers have scored more than 30 billion decisions through the API."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "## Faster and more accurate"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Gemini Decision 2 ties for the top spot on the Artificial Analysis Decision Index with a score of 79. It also lowers end-to-end API latency to 120-170 ms. Across our evaluations, it displays the largest gains on multi-step reasoning, 256K long-context evaluation, rubric scoring, multilingual understanding, and native multimodal tasks."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "## What improves in practice"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Five areas see the biggest practical jump:"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "1. Long-context document and transcript evaluation: Better reasoning lets you run dozens of compliance and rubric checks over contracts, PDFs, and multi-turn agent histories with up to 256K tokens in a single request."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "1. Image and video judgment: Stronger visual grounding and video understanding allow agents to verify screen state before clicking and score video frames directly."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "1. Complex, knowledge-intensive tasks: Higher scores on benchmarks like AA-Omniscience-Decision and MMLU-Pro enable fast grading of technical content and routing complex queries."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "1. Agentic routing and tool selection: Better tool-use judgment lets agents decide when to call a tool, route a query to a faster Gemini model, or escalate to deeper reasoning."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "1. In-context ranking and retrieval: Stronger ranking accuracy enables search and RAG pipelines to rerank candidate documents or products in a single request."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Here is how to evaluate a video across yes/no (noul), multiple-choice (choice), and rubric-scoring (score) questions in one API call:"
+  },
+  {
+   "i": 13,
+   "kind": "markdown",
+   "text": "```python\nfrom google import genai\n\n\nclient = genai.Client(http_options={\"api_version\": \"v1beta\"})\n\n\nresult = client.decisions.create(\n    model=\"gemini-decision-2\",\n    input=[\n        {\n            \"type\": \"video\",\n            \"uri\": \"https://storage.googleapis.com/generativeai-downloads/videos/ForBiggerBlazes.mp4\",\n            \"mime_type\": \"video/mp4\",\n            \"resolution\": \"low\",\n        },\n    ],\n    questions={\n        \"has_fire\": {\n            \"type\": \"noul\",\n            \"instructions\": \"Does the video show fire or flames?\",\n        },\n        \"format\": {\n            \"type\": \"choice\",\n            \"instructions\": \"Classify the video format.\",\n            \"criteria\": {\n                \"advertisement\": \"Product ad or commercial.\",\n                \"tutorial\": \"How-to guide or walkthrough.\",\n                \"news\": \"News report or interview.\",\n            },\n        },\n        \"action_intensity\": {\n            \"type\": \"score\",\n            \"instructions\": \"Rate the visual action intensity of the clip.\",\n            \"criteria\": [\n                \"Calm scene with minimal motion.\",\n                \"Moderate movement or cuts.\",\n                \"Fast-paced action with dramatic effects.\",\n            ],\n        },\n    },\n)\n\n\nprint(\"has_fire:\", round(result.answers[\"has_fire\"].noul, 2))\nprint(\"format:\", result.answers[\"format\"].choice)\nintensity = result.answers[\"action_intensity\"]\nprint(f\"intensity={intensity.score:.2f} confidence={intensity.confidence:.2f}\")\n```"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "## See Gemini Decision 2 in action:"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "100 PDF Contract Audit"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Call Router"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Highway Red Car Counter"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Multimodal Decision Triage"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "## How teams at Google are building with Gemini Decision 2"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Teams across Google are adopting Gemini Decision 2 to replace custom classifiers and slower generative checks across large-scale production systems:"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "- Content quality for YouTube recommendations: YouTube uses the Decisions API to evaluate content quality signals at scale for its recommendation system. Calibrated probabilities give YouTube faster, more accurate quality signals than generative calls."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "- Selecting better offers in Shopping: The Google Shopping retrieval team uses the Decisions API to prefer reliable, competitively priced offers over listings with high shipping fees or higher total prices. It turns a long instruction with more than 10 quality preferences into one decision: Is this offer good for buyers?"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "## How early adopters are using Gemini Decision 2"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Across our Early Access Program on [Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-decision-2) via Gemini API and [Gemini for business](https://cloud.google.com/gemini/platform), teams are already using Gemini Decision 2 on production workflows:"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "- Sorting through long, mixed documents: Teams run parallel policy and triage checks at once across chat threads, emails, smartphone photos, and multi-page PDFs. More reliable confidence scores clear obvious non-matches automatically and cut manual follow-up reviews."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "- Reviewing audio calls: Operations teams score customer calls directly from audio recordings. They get quality checks, compliance flags, and call routing in one step, without running a separate speech-to-text system first."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "- Visual checks and severity grading: Engineering teams inspect images and video to grade issue severity and cut false alarms."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "## Start building today"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Gemini Decision 2 costs $0.10 per 1M input tokens and $0 for output tokens, with a no-cost tier in [Google AI Studio](https://aistudio.google.com/prompts/new_chat?model=gemini-decision-2) for prototyping. Your shared input is billed once per request regardless of how many questions you evaluate, with no output-token charges or variable thinking-token bills."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "- New to Gemini Decision: Grab an API key in [Google AI Studio](https://aistudio.google.com/api-keys), test your prompts in the [Decisions API Playground](https://aistudio.google.com/apps/bundled/gemini-decisions-api-playground?fullscreenApplet=true), and read the Python, JavaScript, and REST guides in the [Decisions API documentation](https://aistudio.google.com/docs/decisions-api)."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "- Existing Gemini Decision users: Update your model code to gemini-decision-2 and follow the [migration guide](https://aistudio.google.com/docs/decisions-api#calibration-migration)."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "- Enterprise teams: Try Gemini Decision 2 in public preview in [Gemini for business](https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions) via the Gemini Decisions API on Google Cloud."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "- Developers using third-party frameworks: Gemini Decision 2 works with [OpenRouter](https://openrouter.ai/google/gemini-decision-2), [LangChain](https://docs.langchain.com/oss/python/integrations/providers/google), [Vercel](https://ai-sdk.dev/providers/ai-sdk-providers/google), [LiteLLM](https://docs.litellm.ai/docs/providers/gemini), [Pydantic AI](https://pydantic.dev/docs/ai/models/google/), [Pipecat](https://docs.pipecat.ai/api-reference/server/classifiers/google), [LiveKit](https://docs.livekit.io/agents/integrations/google/), and [OpenCode](https://opencode.ai/), alongside the google-genai SDKs."
+  }
+ ]
+}

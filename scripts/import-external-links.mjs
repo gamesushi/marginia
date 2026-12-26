@@ -15,11 +15,13 @@ import { createClient } from '@supabase/supabase-js';
 
 const DRY = process.argv.includes('--dry');
 const REFRESH = process.argv.includes('--refresh');
+const ONLY_ARG = process.argv.indexOf('--only');
+const ONLY = ONLY_ARG >= 0 ? new Set(process.argv[ONLY_ARG + 1].split(',')) : null;
 const LIMIT_ARG = process.argv.indexOf('--limit');
 const LIMIT = LIMIT_ARG >= 0 ? Number(process.argv[LIMIT_ARG + 1]) || 0 : 0;
 const TODAY = new Date().toISOString().slice(0, 10);
 const SEED_USER_ID = '4a05f686-caf3-463d-8aaa-66954a1782da';
-const TAG = '提示词（prompt）';
+const TAG = '资料页'; // 外站镜像归「来源」维度；「提示词（prompt）」板块只放真正的提示词文章
 const PERSON_TAGS = new Set([
   '沃伦·巴菲特', '段永平', '查理·芒格', 'Dan Koe', '黄峥', '张一鸣',
   'Max | The Chart Guy', 'Deniz Sancar', 'Benjamin Chan',
@@ -109,10 +111,30 @@ async function fetchAllParagraphs(documentIds) {
   return rows;
 }
 
+async function insertChapters(docId, chapters) {
+  for (let ci = 0; ci < chapters.length; ci++) {
+    const ch = chapters[ci];
+    const { data: chRow, error: chErr } = await sb.from('chapters').insert({
+      document_id: docId, order_index: ci,
+      title: ch.title, paragraph_count: ch.paragraphs.length,
+    }).select('id').single();
+    if (chErr) throw new Error(`chapter ${chErr.message}`);
+    const rows = ch.paragraphs.map((content, order_index) => ({
+      chapter_id: chRow.id, document_id: docId, order_index,
+      content, content_hash: sha256(content), word_count: content.length,
+    }));
+    for (let i = 0; i < rows.length; i += 500) {
+      const { error: pErr } = await sb.from('paragraphs').insert(rows.slice(i, i + 500));
+      if (pErr) throw new Error(`paragraphs ${pErr.message}`);
+    }
+  }
+}
+
 async function main() {
   console.log(`=== IMPORT EXTERNAL LINKS dry=${DRY} refresh=${REFRESH} limit=${LIMIT} ===`);
   const { links } = JSON.parse(readFileSync(new URL('./external-links.json', import.meta.url), 'utf8'));
   let list = links;
+  if (ONLY) list = list.filter((l) => ONLY.has(l.id));
   if (LIMIT) list = list.slice(0, LIMIT);
   const idToDoc = new Map();
   let created = 0, skipped = 0;
@@ -144,11 +166,16 @@ async function main() {
         continue;
       }
       const docId = existing[0].id;
+      // 已有批注（含真人批注）的文档不重写正文，避免批注失去锚点
+      const { count: annCount } = await sb.from('annotations').select('id', { count: 'exact', head: true }).eq('document_id', docId);
+      if (annCount) { console.log(`skip refresh ${link.id}: ${annCount} annotations exist`); idToDoc.set(link.id, docId); skipped++; continue; }
       await sb.from('paragraphs').delete().eq('document_id', docId);
       await sb.from('chapters').delete().eq('document_id', docId);
       await sb.from('documents').update({
         title: docTitle, tags, chapter_count: chapters.length, is_parsed: true,
+        file_size: chapters.reduce((a, c) => a + c.paragraphs.reduce((b, p) => b + Buffer.byteLength(p), 0), 0),
       }).eq('id', docId);
+      await insertChapters(docId, chapters);
       idToDoc.set(link.id, docId);
       created++;
       continue;
@@ -173,25 +200,11 @@ async function main() {
     idToDoc.set(link.id, doc.id);
     created++;
 
-    for (let ci = 0; ci < chapters.length; ci++) {
-      const ch = chapters[ci];
-      const { data: chRow, error: chErr } = await sb.from('chapters').insert({
-        document_id: doc.id, order_index: ci,
-        title: ch.title, paragraph_count: ch.paragraphs.length,
-      }).select('id').single();
-      if (chErr) throw new Error(`chapter ${chErr.message}`);
-      const rows = ch.paragraphs.map((content, order_index) => ({
-        chapter_id: chRow.id, document_id: doc.id, order_index,
-        content, content_hash: sha256(content), word_count: content.length,
-      }));
-      for (let i = 0; i < rows.length; i += 500) {
-        const { error: pErr } = await sb.from('paragraphs').insert(rows.slice(i, i + 500));
-        if (pErr) throw new Error(`paragraphs ${pErr.message}`);
-      }
-    }
+    await insertChapters(doc.id, chapters);
   }
   console.log(`documents: created=${created} skipped=${skipped}`);
   if (DRY) { console.log('DRY RUN — no database writes.'); return; }
+  if (ONLY) { console.log('--only 模式：不改写其他文档里的链接'); return; }
 
   const replacements = new Map();
   for (const link of list) {

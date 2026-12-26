@@ -1,0 +1,421 @@
+{
+ "id": "2010076957938188661",
+ "title": "The complete claude code tutorial",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "I’ve been a SWE for 7 years, between Amazon, Disney, and Capital One. The code I’ve shipped touches millions of users, and I built systems that couldn’t afford to break. Now I’m the CTO of a startup that builds agents for enterprise, and Claude Code is my daily driver."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Here’s a beginners playbook you might find useful, containing everything I’ve learned about Claude after using it to build robust systems that handle complex workloads from large companies. Let me know if it helps below."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "## Think First"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Most people assume that with Claude Code and other AI tools, the first thing you need to do is type (or start talking). But that's probably one of the biggest mistakes that you can make straight off the bat. The first thing that you actually need to do is think."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "10 out of 10 times, the output I've gotten with plan mode did significantly better than when I just started talking and spewing everything into Claude Code. It's not even close."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Now for some of you, this is easier said than done. You might not have years of software engineering experience that would allow you to think about this on your own. To this extent I have two pieces of advice:\n1. Start learning. You are handicapping yourself if you never pick up on this, even if just a little bit at a time."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "2. Have a deep back and forth with ChatGPT/Gemini/Claude, where you describe exactly what you want to build, you ask the LLM for the various options you can take in terms of system design, and ultimately the two of you settle on a solution. You and the LLM should be asking each other questions, not just a one way street. ."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "This applies to everything. This also includes very small tasks like summarizing emails. Before you ask Claude to build a feature, think about the architecture. Before you ask it to refactor something, think about what the end state should look like. Before you ask it to debug, think about what you actually know about the problem. The more information that you have in plan mode, the better your output is actually going to be because the better the input is going to be."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "The pattern is consistent: thinking first, then typing, produces dramatically better results than typing first and hoping Claude figures it out."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "This brings me onto my next point of architecture. Architecture, especially in software engineering, is a little bit like giving a person the output and nothing more. This leaves for A LOT of wiggle room in how to get to the output, which is essentially what the problem with AI generated code is. If you say something super broad like “build me an auth system” as opposed to “Build email/password authentication using the existing User model, store sessions in Redis with 24-hour expiry, and add middleware that protects all routes under /api/protected.”, you can see the difference."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "You click shift + tab twice, and you’re in plan mode. Trust me when I say this, this is going to take 5 minutes of your time, but will save you hours upon hours of debugging later on."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "## [CLAUDE.md](http://claude.md/)"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "CLAUDE.md is a markdown file. Markdown is a text format that AI models process extremely well, and Claude in particular handles it better than most other models I've tested."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "When you start a Claude Code session, the first thing Claude does is read your CLAUDE.md file. Every instruction in that file shapes how Claude approaches your project. It's essentially onboarding material that Claude reads before every single conversation."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Most people either ignore it completely or stuff it with garbage that makes Claude worse instead of better. There is a threshold where too much or too little information means worse model output."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Here's what actually matters:"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Keep it short. Claude can only reliably follow around 150 to 200 instructions at a time, and Claude Code's system prompt already uses about 50 of those. Every instruction you add competes for attention. If your CLAUDE.md is a novel, Claude will start ignoring things randomly and you won't know which things."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Make it specific to your project. Don't explain what a components folder is. Claude knows what components are. Tell it the weird stuff, like the bash commands that actually matter. Everything that is part of your flow should go into it."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Tell it why, not just what. Claude is a little bit like a human in this way. When you give it the reason behind an instruction, Claude implements it better than if you just tell it what to do. \"Use TypeScript strict mode\" is okay. \"Use TypeScript strict mode because we've had production bugs from implicit any types\" is better. The why gives Claude context for making judgment calls you didn't anticipate. You'll be surprised how effective this actually is."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Update it constantly. Press the # key while you're working and Claude will add instructions to your CLAUDE.md automatically. Every time you find yourself correcting Claude on the same thing twice, that's a signal it should be in the file. Over time your CLAUDE.md becomes a living document of how your codebase actually works."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Bad CLAUDE.md looks like documentation written for a new hire. Good CLAUDE.md looks like notes you'd leave yourself if you knew you'd have amnesia tomorrow."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "## The Limitations of Context Windows"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "For example, Opus 4.5 has a 200,000 token context window. But here's what most people don't realize: the model starts to deteriorate way before you hit 100%. (this is varying dependent on whether you use through API vs desktop app)"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "At around 20-40% context usage is where the quality of the output starts to chip away, even if not significantly.  If you've ever experienced Claude Code compacting and then still giving you terrible output afterwards, that's why. The model was already degraded before the compaction happened, and compaction doesn't magically restore quality. (hit /compact for compacting)"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Every message you send, every file Claude reads, every piece of code it generates, every tool result - all of it accumulates. And once quality starts dropping, more context makes it worse, not better. So here are some things that actually help with not having terrible context"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Scope your conversations. One conversation per feature or task. Don't use the same conversation to build your auth system and then also refactor your database layer. The contexts will bleed together and Claude will get confused. I know at least one of you reading this is guilty of that."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Use external memory. If you're working on something complex, have Claude write plans and progress to actual files (I use SCRATCHPAD.md or plan.md). These persist across sessions. When you come back tomorrow, Claude can read the file and pick up where you left off instead of starting from zero. Sidenote: if you have a hierarchy system of files, keeping these at thievery top is how you can get these to work for every task / feature that you decide to build out."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "The copy-paste reset. This is a trick I use constantly. When context gets bloated, I copy everything important from the terminal, run /compact to get a summary, then /clear the context entirely, and paste back in only what matters. Fresh context with the critical information preserved. Way better than letting Claude struggle through degraded context."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Know when to clear. If a conversation has gone off the rails or accumulated a bunch of irrelevant context, just /clear and start fresh. It's better than trying to work through confusion. Claude will still have your CLAUDE.md, so you're not losing your project context. Nine times out of ten, using clear is actually better than not using it, as counterintuitive as that sounds."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "The mental model that works: Claude is stateless. Every conversation starts from nothing except what you explicitly give it. Plan accordingly."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "## Prompts Are Everything"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "People spend weeks learning frameworks and tools. They spend zero time learning how to communicate with the thing that's actually generating their code."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Prompting isn't some mystical art. It’s probably the most fundamental form of communication there is. And like any communication, being clear gets you better results than being vague. Every. Single. Time."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "What actually helps:"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Be specific about what you want. \"Build an auth system\" gives Claude creative freedom it will use poorly. \"Build email/password authentication using this existing User model, store sessions in Redis, and add middleware that protects routes under /api/protected\" gives Claude a clear target. Even this is still not perfect."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Tell it what NOT to do. Claude has tendencies. Claude 4.5 in particular likes to overengineer - extra files, unnecessary abstractions, flexibility you didn't ask for. If you want something minimal, say \"Keep this simple. Don't add abstractions I didn't ask for. One file if possible.\" Also, always cross-reference what Claude produces because you don't want to end up having technical debt, especially if you're building something super simple and it ends up building 12 different files for a task that realistically could have been fixed with a couple of lines of code."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Something that you have to remember is that AI is designed to speed us up and not completely replace us, especially in the era of very professional software engineering. Claude still makes mistakes. I'm sure that it will keep making mistakes, even if it's going to get better over time. So being able to recognize these mistakes will actually solve a lot of your problems."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Give it context about why. \"We need this to be fast because it runs on every request\" changes how Claude approaches the problem. \"This is a prototype we'll throw away\" changes what tradeoffs make sense. Claude can't read your mind about constraints you haven't mentioned."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Remember: output is everything, but it only comes from input. If your output sucks, your input sucked. There's no way around this."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "## Bad Input == Bad Output"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "People blame the model when they get bad results. \"Claude isn't smart enough\" or \"I need a better model.\""
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Reality check: you suck. If you're getting bad output with a good model like Opus 4.5, that means your input and your prompting sucks. Full stop."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "The model matters. A lot, actually. But model quality is table stakes at this point. The bottleneck is almost always on the human side: how you structure your prompts, how you provide context, how clearly you communicate what you actually want."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "If you're consistently getting bad results, the fix isn't switching models. The fix is getting better at:"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "How you write prompts. Specific > vague. Constraints > open-ended. Examples > descriptions."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "How you structure requests. Break complex tasks into steps. Get agreement on architecture before implementation. Review outputs and iterate."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "How you provide context. What does Claude need to know to do this well? What assumptions are you making that Claude can't see?"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "That said, there are real differences between models:"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Sonnet is faster and cheaper. It's excellent for execution tasks where the path is clear - writing boilerplate, refactoring based on a specific plan, implementing features where you've already made the architectural decisions."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Opus is slower and more expensive. It's better for complex reasoning, planning, and tasks where you need Claude to think deeply about tradeoffs."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "A workflow that works: use Opus to plan and make architectural decisions, then switch to Sonnet (Shift+Tab in Claude Code) for implementation. This will depend on your task, sometimes you can use opus 4.5 for implementation as well. Think about selling your kidney if you’re doing this through the API usage tab though. Your CLAUDE.md ensures both models operate under the same constraints, so the handoff is clean."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "## MCP, Tools, and Configurations"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Claude has a ridiculous amount of features. MCP servers. Hooks. Custom slash commands. Settings.json configurations. Skills. Plugins."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "You don't need all of them. But you should actually try them and experiment, because if you're not experimenting, you're probably leaving time or money on the table. I promise you there's at least one new feature coming out in Claude that you don't know about, that you can actually learn about if you follow Boris, the founder of Claude Code."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "MCP (Model Context Protocol) lets Claude connect to external services. Slack, GitHub, databases, APIs. If you find yourself constantly copying information from one place into Claude, there's probably an MCP server that can do it automatically. There's a ton of MCP marketplaces, and if there is not an MCP, it's just a way of getting structured data, so you can just create your own MCP server for whatever tool that you need added that doesn't exist at the moment. I will be very surprised if you find one that doesn't exist though."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Hooks let you run code automatically before or after Claude makes changes. Want Prettier to run on every file Claude touches? Hook. Want type checking after every edit? Hook. This catches problems immediately instead of letting them pile up. This is actually what helps remove technical debt as well. If you set a specific hook after every thousand lines, you have the security feature potentially cleaning up your code. Should be very helpful when Claude reviews your PRs."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Custom slash commands are just prompts you use repeatedly, packaged as commands. Create a .claude/commands folder, add markdown files with your prompts, and now you can run them with /commandname. If you're running the same kind of task often - debugging, reviewing, deploying - make it a command."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "If you have the Pro Max plan (I pay the $200/month), why not try everything Claude has to offer? See what works and what doesn't. You're paying for it anyway."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "And here's the thing: don't get shut off if something doesn't work on the first try. These models are improving basically every week. Something that didn't work a month ago might work now. Being an early adopter means staying curious and re-testing things."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "## When Claude Gets Stuck"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Sometimes Claude just loops. It tries the same thing, fails, tries again, fails, and keeps going. Or it confidently implements something that's completely wrong and you spend twenty minutes trying to explain why."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "When this happens, the instinct is to keep pushing. More instructions. More corrections. More context. But the reality is that the better move is just to change the approach entirely."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Start off simple - clear the conversation. The accumulated context might be confusing it. /clear gives you a fresh start."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "Simplify the task. If Claude is struggling with a complex task, break it into smaller pieces. Get each piece working before combining them. But in reality, if Claude is struggling with a complex task, that means that your plan mode is insufficient."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Show instead of tell. If Claude keeps misunderstanding what you want, write a minimal example yourself. \"Here's what the output should look like. Now apply this pattern to the rest.\" Claude is extremely good at understanding what success metrics look like and actually being able to follow them, of what a good example is."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Be creative. Try a different angle. Sometimes the way you framed the problem doesn't map well to how Claude thinks. Reframing - \"implement this as a state machine\" vs \"handle these transitions\" - can unlock progress."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "The meta-skill here is recognizing when you're in a loop early. If you've explained the same thing three times and Claude still isn't getting it, more explaining won't help. Change something."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "## Build Systems"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "The people who get the most value from Claude aren't using it for one-off tasks. They're building systems where Claude is a component. But claude code is way better than that. It has a -p flag for headless mode. It runs your prompt and outputs the result without entering the interactive interface. This means you can script it. Pipe output to other tools. Chain it with bash commands. Integrate it into automated workflows."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "Enterprises are using this for automatic PR reviews, automatic support ticket responses, automatic logging and documentation updates. All of it logged, auditable, and improving over time based on what works and what doesn't."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "The flywheel: Claude makes a mistake, you review the logs, you improve the CLAUDE.md or tooling, Claude gets better next time. This compounds. Right now I'm in the process of being able to have Claude already improve its own Claude.md files though. After months of iteration, systems built this way are meaningfully better than they were at launch - same models, just better configured."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "If you're only using Claude interactively, you're leaving value on the table. Think about where in your workflow Claude could run without you watching."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "## TLDR"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "Think before you type. Planning produces dramatically better results than just starting to talk."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "CLAUDE.md is your leverage point. Keep it short, specific, tell it why, and update constantly. This single file affects every interaction."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Context degrades at 30%, not 100%. Use external memory, scope conversations, and don't be afraid to clear and restart with the copy-paste reset trick."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "Architecture matters more than anything. You cannot skip planning. If you don't think through structure first, output will be bad."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Output comes from input. If you're getting bad results with a good model, your prompting needs work. Get better at communicating."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "Experiment with tools and configuration. MCP, hooks, slash commands. If you're paying for Pro Max, try everything. Stay curious even when things don't work the first time."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "When stuck, change the approach. Don't loop. Clear, simplify, show, reframe."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "Build systems, not one-shots. Headless mode, automation, logged improvements over time."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "If you're building with Claude - whether it's your own projects or production systems - these are the things that determine whether you're fighting the tool or flowing with it."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "Modern day technology is absurdly capable. If you want more tips on how to get the most out of AI for yourself or your business, subscribe to my free weekly AI newsletter: [https://varickagents.com/newsletter](https://varickagents.com/newsletter)"
+  }
+ ]
+}

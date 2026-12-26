@@ -1,0 +1,351 @@
+{
+ "batch": "061",
+ "personas": [
+  {
+   "slug": "karpathy",
+   "name": "安德烈·卡帕西",
+   "skill_files": [
+    "skills/karpathy-skill/SKILL.md"
+   ]
+  },
+  {
+   "slug": "paul-graham",
+   "name": "保罗·格雷厄姆",
+   "skill_files": [
+    "skills/paul-graham-skill/SKILL.md"
+   ]
+  }
+ ],
+ "docs": [
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/addyosmani/KOL合集/Agentic_Code_Quality.md",
+   "title": "Agent 时代的代码质量",
+   "author": "Addy Osmani",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Addy Osmani",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "karpathy",
+     "mode": "peer"
+    },
+    {
+     "persona": "paul-graham",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：Agent 时代的代码质量\n- 作者：Addy Osmani（@addyosmani）\n- 发表日期：2026-08-12\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/addyosmani/status/2087427868343373919)"
+    },
+    {
+     "i": 16,
+     "text": "我们把这些约束称为质量门禁（quality gates），它们有多种形式。"
+    },
+    {
+     "i": 26,
+     "text": "An agent can propose anything. Your constraints decide whether a proposal is safe enough, correct, scoped, and useful, for you and your team to ship."
+    },
+    {
+     "i": 36,
+     "text": "另一个重要问题是信任。即使是现代 agent 这样聪明而稳健的东西，我们也不能不加核实正确性就轻信地把意图交给它。我们从信任开始，但信任必须来之不易。"
+    },
+    {
+     "i": 46,
+     "text": "In my experience it helps to have a broader, but intentionally chosen, set of checks for your constraints instead of solely relying on unit tests. The idea is that each check has a distinct responsibility and that can range from type safety and performance to late-stage security scanning. Folks can define their own constraints too, including architecture rules that linting tools like ESLint can enforce. Many of these tools have built-in hooks that can be used to pull in agents, or humans, when things break."
+    },
+    {
+     "i": 54,
+     "text": "Correctness is one important dimension, but you may care about others as well, like maintainability, performance, security, efficiency, and comprehensibility. Just as correctness decomposes into many signal types, so does the rest of quality. And while it matters how many constraints we have in place, it matters more whether they’re challenging enough to meet our bar for quality and production readiness."
+    },
+    {
+     "i": 65,
+     "text": "What happens if we can't apply the constraint because the volume of changes is higher than our tools can consume? We end up building a queue and relying on a verification system that moves at human speed. To scale, we want to push as much as we can into the verification loop throughout and not wait until the end. If we can scale within our automated checks, we can increase the speed and throughput of our entire delivery system. If we run out of room in the verification loop, we need to do one of several things."
+    },
+    {
+     "i": 71,
+     "text": "We want to send clear feedback from the environment and the system back to our agents or teams, so that people can focus on the more subjective concerns of taste, intent, and architecture. If we can help humans stay inside the safe range of constraints, we can avoid the need for them to work hard trying to figure out where things went wrong."
+    },
+    {
+     "i": 78,
+     "text": "我们不想等到流水线末端，让 CI 系统只是告诉我们不修复问题就不许部署。我们希望尽可能早地、通过每一条可能的途径使用这些信号。这个系统中的终极约束，是我们对自己的约束：要为我们在构建和运营这个系统时所做的决定和行动负责。但和所有其他约束一样，我们需要慎重权衡，希望自己的判断在多大程度上起到约束、背压和最终检查的作用。"
+    },
+    {
+     "i": 88,
+     "text": "This article was rated [100% human written](https://www.pangram.com/history/f22fddf2-93c3-4b2e-a3a5-d660cfd9e5b0?ucc=WTDC1pMZmd3) by Pangram 4."
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/trq212/KOL合集/A_Field_Guide_to_Fable_Finding_Your_Unknowns.md",
+   "title": "Fable 实用指南：找出你的未知项",
+   "author": "Thariq",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Thariq",
+    "insight",
+    "教程"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "karpathy",
+     "mode": "peer"
+    },
+    {
+     "persona": "paul-graham",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：Fable 实用指南：找出你的未知项\n- 作者：Thariq（@trq212）\n- 发表日期：2026-07-03\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/trq212/status/2073100352921215386)"
+    },
+    {
+     "i": 18,
+     "text": "I’ve found that working with Fable is an iterative process of discovering my unknowns before, during, and after implementation."
+    },
+    {
+     "i": 38,
+     "text": "但他们也会预设存在未知项。在很多方面，减少并预先应对未知项，就是智能体编程的技能。好在，这是一种可以通过与 Claude 共事来提升的技能。"
+    },
+    {
+     "i": 56,
+     "text": "In this article I detail some of the patterns I use to uncover these unknowns. I don't use every technique each time, but it's a useful collection of techniques to have."
+    },
+    {
+     "i": 79,
+     "text": "When I’m working in an area with a lot of unknown knowns, involving criteria I only know to define when I see it, I like to ask Claude to brainstorm and prototype with me."
+    },
+    {
+     "i": 94,
+     "text": "- “我的问题大致是这样：用户在引导流程后流失。搜索代码库，头脑风暴出我们可以介入的 10 个位置，从成本最低到最有野心。我会告诉你哪些让我有共鸣。”"
+    },
+    {
+     "i": 114,
+     "text": "Claude Design 也是这样工作的。你不必给它一个文件（当然也可以）。你可以把它指向你喜欢的网站上的某个模块，它会读取底层代码，而不只是截图。这样能提供关于标记、结构以及组件实际构建方式的丰富得多的细节。"
+    },
+    {
+     "i": 149,
+     "text": "交付某样东西最重要的部分之一，是获得认可和批准。在最终文档中制作提案与讲解类产物有助于："
+    },
+    {
+     "i": 173,
+     "text": "所以我从自己确实了解的部分开始。我知道 Claude 可以用代码剪辑视频并转写，但不确定准确度是否足够。于是我让 Claude 给我解释 Whisper 这类转写是如何工作的，以及我能否用 ffmpeg 准确地剪掉“嗯”之类的语气词或长时间停顿。"
+    },
+    {
+     "i": 188,
+     "text": "So start your next project by asking Claude to help you find your unknowns."
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/Tynric_carter/KOL合集/zh_2122546747457335787.md",
+   "title": "办公室 Skill 从夯到拉(纯主观)",
+   "author": "Tintycke",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Tintycke",
+    "insight",
+    "Skill"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "karpathy",
+     "mode": "peer"
+    },
+    {
+     "persona": "paul-graham",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：办公室 Skill 从夯到拉(纯主观)\n- 作者：Tintycke（@Tynric_carter）\n- 发表日期：2026-11-17\n- 主题：X 中文长文 · 原文收录\n- 原文链接：[X 推文](https://x.com/Tynric_carter/status/2122546747457335787)"
+    },
+    {
+     "i": 13,
+     "text": "frontend-slides，32,407 星。路线完全不同，不出文件，先给你三张风格预览页，挑一个，再生成单文件 HTML 网页幻灯片。盲测里跟 Claude 官方 Slides 打平。短板是仓库 2026 年 6 月后没再更新，产物也是 HTML 不是 pptx。https://github.com/zarazhangrui/frontend-slides"
+    },
+    {
+     "i": 22,
+     "text": "PeterKalmstrom 的 PowerPoint skill，6 星，路子最野，Windows 上直接驱动你电脑里的真 PowerPoint 干活，逐页渲染自检，就是门槛高。"
+    },
+    {
+     "i": 36,
+     "text": "YiShu5 的中文实战包，130 星，会议纪要日报周报一套中文工作流，个人经验开源。"
+    },
+    {
+     "i": 49,
+     "text": "GenOffice 的 Sheets，12,450 星。图里那个 AI 改表加自动出图就是它，套件路线里表格这块最能打。"
+    },
+    {
+     "i": 67,
+     "text": "tfriedel 的 pdf，848 星，跟 Word 段同罪，停更。"
+    },
+    {
+     "i": 85,
+     "text": "marketingskills 里的 cold-email，整仓 60,754 星。先问清写给谁要什么有什么证据，再写开发信加跟进序列，营销圈的事实标准。https://github.com/coreyhaines31/marketingskills"
+    },
+    {
+     "i": 102,
+     "text": "googlarz 的 assistant，1 星。单文件直连 Google 日历，想法干净，但要自己去 Google Cloud 建项目拿 OAuth 凭证，配置门槛全场最高，劝退。"
+    },
+    {
+     "i": 122,
+     "text": "canvas-design，官方的，整仓 195,868 星。先写一份设计哲学再出图，海报单页静态视觉，少字大图，官方审美在线。"
+    },
+    {
+     "i": 133,
+     "text": "星数是 2026 年 11 月 17 日我逐个打开仓库页核的。排名纯主观，没收任何一家钱，也没恰任何一家的饭，欢迎大家来补充！"
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/gelen5_young/KOL合集/zh_2134667281716453413.md",
+   "title": "我发现了Muse一个极其变态的自动化赚钱玩法，正在拿自己的4份生意做实验（教程和提示词全部公开）",
+   "author": "Gelen",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Gelen",
+    "insight",
+    "提示词（prompt）",
+    "教程"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "karpathy",
+     "mode": "peer"
+    },
+    {
+     "persona": "paul-graham",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：我发现了Muse一个极其变态的自动化赚钱玩法，正在拿自己的4份生意做实验（教程和提示词全部公开）\n- 作者：Gelen（@gelen5_young）\n- 发表日期：2026-12-20\n- 主题：X 中文长文 · 原文收录\n- 原文链接：[X 推文](https://x.com/gelen5_young/status/2134667281716453413)"
+    },
+    {
+     "i": 21,
+     "text": "让它分别负责不同平台的巡检、数据统计、经营分析，以及经过我授权的部分运营工作。"
+    },
+    {
+     "i": 46,
+     "text": "假设未来，一门每个月收入 3000 元的生意，只需要消耗 300 元的 AI 成本，以及少量人工管理时间。"
+    },
+    {
+     "i": 79,
+     "text": "每天把四个平台的数据统一汇总，告诉我哪里赚到了钱，哪里出现了问题，以及今天最值得我处理的一件事。"
+    },
+    {
+     "i": 105,
+     "text": "因为我一个人做生意，实在没有必要给自己搞一套上市公司的财务报表。"
+    },
+    {
+     "i": 150,
+     "text": "假设今天头条的阅读量上涨了 30%，闲鱼出现了三笔待处理订单，自己的产品支付页面却出现了异常。"
+    },
+    {
+     "i": 201,
+     "text": "但当我同时让 AI 处理多个平台的业务以后，我发现，如果所有事情都放在一个聊天窗口里，迟早会乱套。"
+    },
+    {
+     "i": 270,
+     "text": "它们可能同时依赖一个平台，可能被同一次规则调整影响，也可能因为模型成本、流量成本和维护成本而集体亏损。"
+    },
+    {
+     "i": 299,
+     "text": "我不希望自己研究了几年 AI，学会了几百个工具，掌握了上千条提示词。"
+    },
+    {
+     "i": 311,
+     "text": "B：月入 3 万，拥有 10 份由 AI 辅助经营的小生意，每天只需要工作 1 小时，但收入存在波动。"
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/UberEng/KOL合集/From_Prompt_to_Solution_The_Platform_Behind_30_000_AI_Built_Apps_at_Uber.md",
+   "title": "从提示词到解决方案：Uber 三万个 AI 构建应用背后的平台",
+   "author": "Uber Engineering",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Uber Engineering",
+    "insight",
+    "提示词（prompt）"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "karpathy",
+     "mode": "peer"
+    },
+    {
+     "persona": "paul-graham",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：从提示词到解决方案：Uber 三万个 AI 构建应用背后的平台\n- 作者：Uber Engineering（@UberEng）\n- 发表日期：2026-12-10\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/UberEng/status/2131092922678608292)"
+    },
+    {
+     "i": 18,
+     "text": "This post is for companies that want their employees to build internal apps with AI agents. Our main lesson is that giving everyone access to tools lets them flourish with AI. We share how Vibe gives people all the internal tools we have through the MCP (Model Context Protocol) Gateway, how we built it safely for enterprise privacy and security, how we made it work with all kinds of agents, and how we stay responsive to requests."
+    },
+    {
+     "i": 37,
+     "text": "Vibe 的所有变更都由智能体分流、实现、评审和验证。我们维护着最新的 [agents.md](http://agents.md/)、验证技能、一组用于验证的应用，以及用来对所有变更做端到端验证的预发布槽位。验证新变更时，它会被部署到预发布环境，智能体测试所有工具，并用无头浏览器验证预期的变化，同时留意回归。还有一个支持智能体盯着错误日志和指标，对出现的问题进行汇报和修复。"
+    },
+    {
+     "i": 54,
+     "text": "Vibe 按 AI 原生来构建，完全通过智能体运行。我们发现，随着应用越来越多、功能越来越多，有时我们仍然希望有一个好用的界面，来核对正在发生什么并进行探索。于是我们做了 Vibe 控制台，让人们可以管理自己的应用、查看指标、找到其他类似的应用、看看什么受欢迎，并执行管理操作。这些操作使用的工具与智能体完全相同，只是在浏览器中进行。"
+    },
+    {
+     "i": 76,
+     "text": "保存公司数据的服务本来就决定谁可以看什么，我们不想为 AI 另搞一套权限。所以 Vibe 应用不持有任何访问公司数据的凭证。当应用或智能体调用内部服务时，调用会带着使用该应用的那个人的身份经过 Uber 的 MCP 网关，由服务按照该人自己的权限来处理。Vibe 会拒绝不带已验证身份的调用。两个人打开同一个应用，各自只能看到自己有权看到的内容。"
+    },
+    {
+     "i": 100,
+     "text": "We treated the support of Vibe users like we were running an internal startup. We did focus groups, opened many feedback channels, and tried to fix as many as we could as fast as we could with a software factory. Every time we fixed a feature, we added a new verification from the original asker."
+    },
+    {
+     "i": 122,
+     "text": "A DB Migration in Days, Not Months"
+    },
+    {
+     "i": 134,
+     "text": "- Apps for people outside Uber. Teams have asked to share their apps with people who don't work at Uber, such as customers and contracted staff. We're scoping what that would require, likely a different access model than internal identity-passthrough, and won't extend access until that gets the cross-functional approvals."
+    },
+    {
+     "i": 146,
+     "text": "Cover Photo Attribution: Image created by ChatGPT"
+    },
+    {
+     "i": 160,
+     "text": "https://www.uber.com/us/en/blog/ai-vibe-coding/"
+    }
+   ]
+  }
+ ]
+}

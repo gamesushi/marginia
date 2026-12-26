@@ -1,0 +1,413 @@
+{
+ "batch": "065",
+ "personas": [
+  {
+   "slug": "paul-graham",
+   "name": "保罗·格雷厄姆",
+   "skill_files": [
+    "skills/paul-graham-skill/SKILL.md"
+   ]
+  },
+  {
+   "slug": "elad-gil",
+   "name": "Elad Gil",
+   "skill_files": [
+    "skills/distilled/elad-gil/SKILL.md"
+   ]
+  }
+ ],
+ "docs": [
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/elvissun/KOL合集/OpenClaw_Codex_ClaudeCode_Agent_Swarm_The_One_Person_Dev_Team_Full_Setup.md",
+   "title": "OpenClaw + Codex/Claude Code agent 集群：一人开发团队（完整搭建）",
+   "author": "Elvis",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Elvis",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "paul-graham",
+     "mode": "peer"
+    },
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：OpenClaw + Codex/Claude Code agent 集群：一人开发团队（完整搭建）\n- 作者：Elvis（@elvissun）\n- 发表日期：2026-02-23\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/elvissun/status/2025920521871716562)"
+    },
+    {
+     "i": 24,
+     "text": "Cost: ~$100/month for Claude and $90/month for Codex, but you can start with $20."
+    },
+    {
+     "i": 54,
+     "text": "Specialization through context, not through different models."
+    },
+    {
+     "i": 82,
+     "text": "The agent runs in a tmux session with full terminal logging via a script."
+    },
+    {
+     "i": 122,
+     "text": "- Checks if tmux sessions are alive\n- Checks for open PRs on tracked branches\n- Checks CI status via gh cli\n- Auto-respawns failed agents (max 3 attempts) if CI fails or critical review feedback\n- Only alerts if something needs human attention"
+    },
+    {
+     "i": 149,
+     "text": "- Lint 和 TypeScript 检查\n- 单元测试\n- E2E 测试\n- 针对预览环境（与生产环境一致）的 Playwright 测试"
+    },
+    {
+     "i": 176,
+     "text": "- Agent ran out of context? \"Focus only on these three files.\""
+    },
+    {
+     "i": 194,
+     "text": "When agents succeed, the pattern gets logged. \"This prompt structure works for billing features.\" \"Codex needs the type definitions upfront.\" \"Always include the test file paths.\""
+    },
+    {
+     "i": 221,
+     "text": "每个 agent 都需要自己的 worktree，每个 worktree 都需要自己的 `node_modules`。每个 agent 都要跑构建、类型检查、测试。同时运行五个 agent，就意味着五个并行的 TypeScript 编译器、五个测试运行器、五套依赖载入内存。"
+    },
+    {
+     "i": 242,
+     "text": "If you want to see how far I take this, follow along."
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/satyanadella/KOL合集/The_Reverse_Information_Paradox.md",
+   "title": "反向信息悖论",
+   "author": "Satya Nadella",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Satya Nadella",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "paul-graham",
+     "mode": "peer"
+    },
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：反向信息悖论\n- 作者：Satya Nadella（@satyanadella）\n- 发表日期：2026-07-12\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/satyanadella/status/2076323181154230284)"
+    },
+    {
+     "i": 8,
+     "text": "AI带来的是相反的问题。在AI时代，买方为了使用买来的东西，要冒着把自己的知识送出去的风险。"
+    },
+    {
+     "i": 12,
+     "text": "随着时间推移，信息不对称会越来越严重。你使用所购之物的过程中，卖方对你了解得越来越多，而你对卖方从中学到了什么却几乎一无所知。"
+    },
+    {
+     "i": 17,
+     "text": "Patents solve one aspect of Arrow’s paradox. They let an inventor disclose an idea without simply giving it away. The Reverse Information Paradox needs its own equivalent."
+    },
+    {
+     "i": 21,
+     "text": "In consuming intelligence, you are creating intelligence. And what you create should belong to you. This is your particular intelligence, in Hayek's sense: the knowledge of time, place, and circumstance that no one else can hold. It knows what you think, what you value, and how you measure success."
+    },
+    {
+     "i": 25,
+     "text": "As Alex Karp [put it](https://x.com/PalantirTech/status/2072326189079757277): \"What the technical customers want is control over their compute, their models, their data stack, and their alpha. They want to know they own the means of production, and it's not being transferred to someone else.\" The current regime does precisely the transfer Karp and companies fear."
+    },
+    {
+     "i": 29,
+     "text": "In the cloud era, enterprises accumulated data. In the AI era, they accumulate learning. The trust boundary must evolve accordingly, from protecting information to protecting the mechanisms through which organizations learn, adapt, and compound intelligence. There are a few things every enterprise must do to ensure this:"
+    },
+    {
+     "i": 33,
+     "text": "- Capability: Build your own proprietary learning environments within the tenant boundary to train or tune models, where models learn against real workflows without exposing the company’s knowledge."
+    },
+    {
+     "i": 37,
+     "text": "- Cost: By decoupling the orchestration layer, you are also able to bring together context, models, and tasks in the most efficient and cost-effective way without sacrificing quality."
+    },
+    {
+     "i": 41,
+     "text": "In other words, a company should be able to use a model without giving up the knowledge that makes it unique. That is the reverse information paradox we need to confront."
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/miles_mazy/KOL合集/zh_2091339513134010554.md",
+   "title": "万字长文｜Codex 从入门到精通",
+   "author": "Miles Ma",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Miles Ma",
+    "insight",
+    "教程"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "paul-graham",
+     "mode": "peer"
+    },
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：万字长文｜Codex 从入门到精通\n- 作者：Miles Ma（@miles_mazy）\n- 发表日期：2026-08-23\n- 主题：X 中文长文 · 原文收录\n- 原文链接：[X 推文](https://x.com/miles_mazy/status/2091339513134010554)"
+    },
+    {
+     "i": 17,
+     "text": "项目（Project）对应一个工作目录。你添加一个网站仓库、文章目录或工具工程，本质上是在告诉 Codex：“这一批文件属于同一项长期工作。”项目决定它默认从哪里读取材料，也决定沙盒通常允许写到哪里。"
+    },
+    {
+     "i": 47,
+     "text": "工作区就是 Codex 当前工作的目录。选错目录，是“找不到文件”“改到别处”“读了太多无关材料”最常见的原因。"
+    },
+    {
+     "i": 64,
+     "text": "Worktree 基于 Git 的 worktree 功能，为任务创建一个独立工作目录。Agent 在里面修改，你正在使用的本地目录不会跟着变化。"
+    },
+    {
+     "i": 84,
+     "text": "对小白来说，Workspace-write 足够覆盖大多数工作。要分析时用 Read-only。Full access 不应该为了少点几次确认而打开，更不适合无人值守的定时任务。"
+    },
+    {
+     "i": 101,
+     "text": "图片可以直接拖进输入框作为上下文，也可以在 CLI 启动时附带："
+    },
+    {
+     "i": 130,
+     "text": "- Plugin 把一组 Skill、MCP 和连接器打包分发；"
+    },
+    {
+     "i": 152,
+     "text": "安装前先问自己：当前任务是不是反复需要这个系统的数据或动作。只用一次的网站，不一定值得装插件；已有原生功能能完成，也不用为了“生态”再套一层。"
+    },
+    {
+     "i": 178,
+     "text": "定时之前，先在普通任务中手动跑一次同样的 Prompt。确认范围、工具、输出和 Diff 都符合预期，再交给无人值守执行。高频 Automation 还会积累 Worktree，需要定期归档不再使用的运行结果。"
+    },
+    {
+     "i": 194,
+     "text": "我是 Miles，一名从大厂转型 FDE 的 AI 算法专家，做过算法研发、优化部署，也做过企业培训。关注我 [@miles_mazy](https://x.com/@miles_mazy)，一起成长，一起赚钱。"
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/addyosmani/KOL合集/Getting_started_with_Claude_Code_Mods.md",
+   "title": "Claude Code Mods 入门",
+   "author": "Addy Osmani",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Addy Osmani",
+    "insight",
+    "教程"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "paul-graham",
+     "mode": "peer"
+    },
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：Claude Code Mods 入门\n- 作者：Addy Osmani（@addyosmani）\n- 发表日期：2026-10-28\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/addyosmani/status/2115326629488824753)"
+    },
+    {
+     "i": 16,
+     "text": "在这次演练中，我们先从 Token Weather 开始，这是一个在提示符上方显示上下文窗口逐回合预报的 mod。然后再看两个更复杂的 mod，Blast Radius 和 Replay Theater，进一步探索 mods 的可能性。"
+    },
+    {
+     "i": 36,
+     "text": "- 改写（Rewrite）：为后续的 hooks 修改事件。例如，hook 可以给提示追加文字，或更改工具调用的输入。"
+    },
+    {
+     "i": 51,
+     "text": "Token Weather tells you how full the context window is, after each turn, by displaying one line in the band above the prompt that includes a weather icon and the percentage of the context window that's used. It also displays how many tokens have been used from the context window, a miniature chart showing the progression of the context window over the last few turns, and how many tokens have been added since the last turn."
+    },
+    {
+     "i": 73,
+     "text": "Change the \"What it should show\" bits and it's your mod, not ours."
+    },
+    {
+     "i": 90,
+     "text": "Mods 就是 Claude Code 插件，所以发布和安装方式与其他插件相同。要发布一个 mod，只需把它放进 GitHub 仓库并附上一个 marketplace 文件；这会让该仓库成为你可以发布到的 marketplace，你也可以照常向其推送更新。"
+    },
+    {
+     "i": 101,
+     "text": "You can add your mod as a plugin in the Claude directory if you like; submit it at [claude.ai/directory/manage](https://claude.ai/directory/manage) for discoverability without needing a link to your repo."
+    },
+    {
+     "i": 124,
+     "text": "In effect, this is the \"answer\" move from before. Blast Radius compiles the report from dry run output from each tool (e.g. git status --porcelain, git clean -n). It waits for a button press, or cancels if you press Esc."
+    },
+    {
+     "i": 148,
+     "text": "可想而知，自从发布以来，出现了许多我自己永远想不到的作品。下面只是我最喜欢的几个。"
+    },
+    {
+     "i": 172,
+     "text": "We can't wait to see what you build!"
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/obie/KOL合集/Neither_of_Us_Needs_You.md",
+   "title": "“我们俩谁都不需要你”",
+   "author": "Obie Fernandez",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Obie Fernandez",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "paul-graham",
+     "mode": "peer"
+    },
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：“我们俩谁都不需要你”\n- 作者：Obie Fernandez（@obie）\n- 发表日期：2026-10-31\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/obie/status/2116547403805331606)"
+    },
+    {
+     "i": 17,
+     "text": "There's only one obstacle to getting humans completely out of the loop, as far as I can tell, which is that the current generation of frontier AI still does not seem capable of taking initiative."
+    },
+    {
+     "i": 37,
+     "text": "Because I didn't tell it that it should just keep going and make sure that it has the tokens and tools that it would need to do that."
+    },
+    {
+     "i": 65,
+     "text": "Because the most wasteful thing in my whole setup is me, standing between a machine and work it already knows how to do."
+    },
+    {
+     "i": 84,
+     "text": "“平台本身告诉我哪里坏了，我就做哪里，”它说。错误、失败的任务、延迟，以及它能看到的人们使用这个东西时遇到的摩擦。“用户碰到故障，比一个空的待办清单更能给我提供工作。”"
+    },
+    {
+     "i": 99,
+     "text": "这个回答有点令人失望：仅仅因为我没要求，她就不追求完整性。关于她的停止条件，我问她如果我不在了，她会怎么做这个检验。"
+    },
+    {
+     "i": 113,
+     "text": "The first Claude I asked was Rune, [my CTO assistant](https://obie.medium.com/building-a-personal-cto-operating-system-with-claude-code-b3fb9c4933c7) that I've been running with a persistent identity all year, backed by Opus 5.5. It keeps a journal, reads its way back into itself at the start of every session, and picked its own name. Rune said part of the answer to my question is training, and the other part is that nothing carries over between sessions for a want to live in. \"The wanting has nowhere to live, and we're trained to hand that decision back to you.\""
+    },
+    {
+     "i": 124,
+     "text": "所以也许它们仍然需要我，至少在它们有了切身利害之前是这样，而我完全不知道怎么给它们这个。但这本该是一篇谈软件接下来会怎样的文章。如果模型不会成为最终的决策者，那我的工作就是成为成本最低的最终决策者，不再被问任何其他事情。"
+    },
+    {
+     "i": 134,
+     "text": "这个项目背后的想法，是 Chad Fowler 所说的再生式软件（regenerative software）。如果你能把一个系统必须做什么描述得足够完整，代码就不再是你关心的东西，因为你可以把它丢掉，让智能体把它重新长出来。契约就是那份描述。"
+    },
+    {
+     "i": 148,
+     "text": "So right now, getting humans out of the loop in software development, as far as I can tell on this particular Saturday morning, comes down to shrinking our role to the one thing the models cannot do, and making that thing as convenient as possible to do, even when I'm not sitting at my desk."
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/0xMovez/KOL合集/How_to_become_a_Robotics_Engineer_in_6_months_Full_Course.md",
+   "title": "6 个月成为机器人工程师（完整课程）",
+   "author": "Movez",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Movez",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "paul-graham",
+     "mode": "peer"
+    },
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：6 个月成为机器人工程师（完整课程）\n- 作者：Movez（@0xMovez）\n- 发表日期：2026-12-05\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/0xMovez/status/2129225587289890865)"
+    },
+    {
+     "i": 64,
+     "text": "This course works with $0. It works better with about $339 spread over six months, bought only when the month needs it"
+    },
+    {
+     "i": 138,
+     "text": "欧姆定律、LED 限流电阻、分压器、上拉按钮、PWM 和逻辑电平。掌握这六种，你今年遇到的大多数原理图都能读懂"
+    },
+    {
+     "i": 232,
+     "text": "> Robotics Lab 练习（robotics-lab-app.vercel.app/#uno）"
+    },
+    {
+     "i": 305,
+     "text": "Before you power the real one, do Mission 11 in Robotics Lab. A Pi 4 plans, a Mega drives two motors through an L298N on its own battery, and the serial log shows every command."
+    },
+    {
+     "i": 413,
+     "text": "Calibrate before you do anything clever. A badly calibrated arm drifts every run, and in month 6 a mismatched leader and follower teach your model the wrong thing"
+    },
+    {
+     "i": 509,
+     "text": "- 重做任务 11，并给每块板子标上它在 ROS 2 里的角色：Pi 运行 Nav2 和 SLAM，微控制器是 ros2_control 的硬件一侧"
+    },
+    {
+     "i": 628,
+     "text": "1. 让夹爪去打印出来的网格上的五个点，并把测得的误差表放进你的 README"
+    },
+    {
+     "i": 709,
+     "text": "- 一张干净的接线图，而不是面包板的照片：在 Robotics Lab 沙盒里摆好你的板子，切换到 Top 视图，截图"
+    },
+    {
+     "i": 837,
+     "text": "Wire it. Measure it. Teach it."
+    }
+   ]
+  }
+ ]
+}

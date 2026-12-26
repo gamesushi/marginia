@@ -22,6 +22,8 @@ interface TextSelectionMenuProps {
    *  public docs but not create annotations — surfacing this avoids the
    *  silent "nothing happens" behaviour). */
   isLoggedIn: boolean;
+  /** Whether the current account may create annotations. */
+  canAnnotate: boolean;
   onRequireLogin: () => void;
   onHighlight: (color: string) => void;
   onComment: () => void;
@@ -31,6 +33,7 @@ interface TextSelectionMenuProps {
 export function TextSelectionMenu({
   rect,
   isLoggedIn,
+  canAnnotate,
   onRequireLogin,
   onHighlight,
   onComment,
@@ -107,6 +110,28 @@ export function TextSelectionMenu({
       </div>
     );
     return createPortal(loginMenu, window.document.body);
+  }
+
+  if (!canAnnotate) {
+    const readOnlyMenu = (
+      <div
+        ref={containerRef}
+        className="animate-fade-in-up fixed z-[9999]"
+        style={portalStyle}
+        onMouseDown={preventSel}
+      >
+        <div className={cn(
+          'flex items-center gap-2 px-3 py-2 rounded-xl',
+          'bg-popover border border-border shadow-2xl'
+        )}>
+          <Lock className="h-4 w-4 text-primary shrink-0" />
+          <span className="text-xs text-popover-foreground whitespace-nowrap">
+            当前为只读模式，仅版主可发布批注
+          </span>
+        </div>
+      </div>
+    );
+    return createPortal(readOnlyMenu, window.document.body);
   }
 
   const menu = (

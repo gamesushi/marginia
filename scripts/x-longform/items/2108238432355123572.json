@@ -1,0 +1,406 @@
+{
+ "id": "2108238432355123572",
+ "title": "We reverse engineered ChatGPT Intelligent UI. Here's how it actually works",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "ChatGPT launched Generative UI (finally) and renamed the field over night to Intelligent UI. We had to see how they implemented it."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "This post is an in depth study of how OpenAI implemented their flagship Intelligent UI, the layers, formats and rendering natively across Web & Mobile."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "# Building blocks"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "ChatGPT's implementation divides the work between the model, the backend server, and the client:"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "- Inference format: the model writes the interface in DIL, which combines Markdown with JSX-like tags and JavaScript."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "- Server-side compilation: the server converts each partial response into a JavaScript program and a JSON document of text and data."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "- Client runtime: a sandboxed runtime executes the program and produces UI operations."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "- Rendering: ChatGPT applies the operations to its own native components."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "- Design system and catalog: the components, properties, and design tokens available to the model."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "## Inference format"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "This is what the model writes. In ChatGPT, it is a language OpenAI calls DIL: Markdown for prose, JSX-like tags for components, and JavaScript for state and logic. We will follow one small response through every layer:"
+  },
+  {
+   "i": 13,
+   "kind": "markdown",
+   "text": "```\n## Team plan estimate\nDrag the slider to see the **monthly price** for your team.\n{@body const [seats,setSeats] = DIL.useState(8)}\n{@body const price = seats*29}\n<box border padding={3} gap={2}>\n  <slider min={1} max={50} value={seats} onChange={setSeats}/>\n  <title size=\"xl\">${price}/mo</title>\n</box>\n```"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "The heading and the paragraph are ordinary Markdown. The tags are components from ChatGPT's catalog. The two {@body …} lines are JavaScript: the first declares a piece of state, seats, and the second derives price from it. The slider is bound to seats, so moving it updates the price."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "A dedicated format is needed because the model writes the interface token by token."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "- It has to be easy to write reliably, so it is built from notation the model already knows well."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "- It has to stay usable while half-written. Statements sit on their own lines, and any open element can be closed automatically. That lets the server cut a partial response at its last complete construct and still compile it."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "## Server-side compilation"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "The client never executes the model's output as written. OpenAI's server compiles it into a JavaScript program and a JSON document, which are stored with the message (as model_dil_v2). The response compiles to this (formatted for readability):"
+  },
+  {
+   "i": 20,
+   "kind": "markdown",
+   "text": "```javascript\nfunction __dilSafe(evaluate, failureValue) {\n  try { return evaluate(); } catch { return failureValue; }\n}\n\nDIL.render(__dil.jsx(() => {\n  const __dilConstants = DIL.useConstants();\n  const __dilModelDataBindings = DIL.useAppData((appData) => appData.opGenui?.modelDataBindings ?? {});\n  const [seats, setSeats] = DIL.useState(8, { key: \"seats\" });\n  const price = __dilSafe(() => seats * 29, undefined);\n  return __dil.jsx(__dil.Fragment, null,\n    __dil.jsx(\"title\", { size: \"lg\" }, __dilConstants[\"0\"]),\n    __dil.jsx(\"text\", null, __dilConstants[\"1\"], __dil.jsx(\"bold\", null, __dilConstants[\"2\"]), __dilConstants[\"3\"]),\n    __dil.jsx(\"box\", { border: true, padding: 3, gap: 2 },\n      __dilSafe(() => __dil.jsx(\"slider\", { min: 1, max: 50, value: seats, onChange: setSeats }), null),\n      __dil.jsx(\"title\", { size: \"xl\" }, __dilConstants[\"4\"], __dilSafe(() => price, null), __dilConstants[\"5\"])));\n}, { key: \"body:2\" }));\n```"
+  },
+  {
+   "i": 21,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"constants\": {\n    \"0\": \"Team plan estimate\",\n    \"1\": \"Drag the slider to see the \",\n    \"2\": \"monthly price\",\n    \"3\": \" for your team.\",\n    \"4\": \"$\",\n    \"5\": \"/mo\"\n  },\n  \"appData\": { \"opGenui\": { \"componentResults\": {}, \"modelDataBindings\": {} } }\n}\n```"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "The Markdown is compiled into the same tree as the components. The heading becomes a title, the paragraph a text with a bold inside it, and their words move into the constants table."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Compilation does work that every client would otherwise have to repeat:"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "- Plain function calls. Markup becomes calls to __dil.jsx, so a JavaScript runtime can evaluate the program without a parser for DIL."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "- Error isolation. Expressions are wrapped in __dilSafe, so an expression that throws removes one element instead of aborting the whole render."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "- Text in a separate table. Static text moves into the constants table, so as a response streams, growing text changes the data rather than the program."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "- Stable state keys. Each piece of state receives a key ({ key: \"seats\" }), so its value survives every recompilation."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "- Repair and validation. Incomplete statements and tags are dropped, unclosed elements are closed, and properties that fail validation against the catalog are removed and recorded as diagnostics."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "The JSON document holds the text constants and any data the server resolves for the response, such as image search results (see Data)."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "## Client runtime"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "The client receives the compiled program and the JSON document. Its work is split between a runtime, which executes the program, and a renderer, which draws the result."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "The program is model-written code, so it does not run in the ChatGPT page. ChatGPT loads a hidden iframe (runner.html), sandboxed with allow-scripts and a content security policy of default-src 'none', which starts a Web Worker."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "- Lockdown. Before evaluating a program, the worker removes network access, timers, messaging, and dynamic code evaluation from its global scope, and freezes the remaining globals."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "- Evaluation. It then evaluates the program with new Function. The runtime objects (DIL, __dil, GenUI) and the catalog's composite components are passed in as parameters."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "- Watchdog. A program that does not respond within a timeout is quarantined, and the worker is restarted."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "The runtime is a small reconciler in the style of React. It renders the component and keeps hook state in keyed slots. It then compares the resulting tree with the previous one and encodes the differences as a list of operations. It does not draw anything."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "The following illustrative example shows the operations from a first render, with one line per node. Entries that list each element's property names are omitted:"
+  },
+  {
+   "i": 38,
+   "kind": "markdown",
+   "text": "```\nCREATE #1  title   SET size = \"lg\"                                    PLACE under root at 0\nCREATE #2  text \"Team plan estimate\"                                  PLACE under #1 at 0\nCREATE #3  text                                                       PLACE under root at 1\nCREATE #4  text \"Drag the slider to see the \"                         PLACE under #3 at 0\nCREATE #5  bold                                                       PLACE under #3 at 1\nCREATE #6  text \"monthly price\"                                       PLACE under #5 at 0\nCREATE #7  text \" for your team.\"                                     PLACE under #3 at 2\nCREATE #8  box     SET border = true, padding = 3, gap = 2            PLACE under root at 2\nCREATE #9  slider  SET min = 1, max = 50, value = 8, onChange = fn#1  PLACE under #8 at 0\nCREATE #10 title   SET size = \"xl\"                                    PLACE under #8 at 1\nCREATE #11 text \"$\"                                                   PLACE under #10 at 0\nCREATE #12 text \"232\"                                                 PLACE under #10 at 1\nCREATE #13 text \"/mo\"                                                 PLACE under #10 at 2\n```"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Functions never leave the worker; the slider's handler is sent only as an identifier (fn#1). On the wire, the operations are encoded as a binary sequence of integers, with strings held in a separate table."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "## Rendering"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "The ChatGPT page applies the operations to its own component tree. Each CREATE instantiates a native component from ChatGPT's design system, and the page animates changes as they arrive. The page accepts operations only for known component types, so model output cannot introduce arbitrary markup or styles. The exceptions are the raw CSS values some properties accept (see Design system and catalog) and AppBlock apps, which run in an iframe (see Escape hatch)."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Interaction runs in the opposite direction. When the user drags the slider to 9, the page sends the handler's identifier and arguments to the worker. The worker calls setSeats(9), re-renders, and returns update operations. No model call is involved."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "## Design system and catalog"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "The catalog defines what the model can request. It is needed because the model does not build an interface from raw layout and styling rules. It chooses from components ChatGPT already knows how to draw, and styles them with design tokens such as padding={3}. Raw CSS values, such as pixel widths and hex colours, are accepted for some properties, but design tokens are preferred. As a result:"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "- Generated interfaces look like the rest of ChatGPT on every platform."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "- The compiler has a schema to check output against. A property that does not exist on a component, or a literal of the wrong type, is removed during compilation and recorded as a diagnostic."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "In one response we captured, the compiler removed two properties: fill on an icon (an unknown_prop diagnostic) and gap=\"1\" on a box (an invalid_literal diagnostic)."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "The catalog has three parts:"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "- Native components. Around 70 components are defined in the component registry in ChatGPT's client code; 39 of them appear in the responses we captured."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "- Design tokens for spacing, radius, colour, and size."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "- Composite components written by OpenAI in DIL and sent to the sandbox prebuilt, such as the image and product components. In our captures, the model used these components but never defined its own."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "# Streaming"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Streaming text is simple: each new token is appended to what is already on screen. Streaming an interface is harder, for three reasons:"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "- The output is usually not runnable yet. At most moments it is an incomplete program, with a tag or expression still open, and it cannot be executed as written."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "- The interface has to keep working while it grows. Components the user has already touched must keep their state."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "- Some content arrives separately. Data such as images comes from the server, not from the text."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "## Server Side Streaming"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "A plain stream of appended tokens cannot express this. ChatGPT instead streams patches to a structured message that holds the raw text, the compiled program, and its data side by side."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "The response reaches the browser over a server-sent event stream (POST /backend-api/f/conversation). Each event is a JSON-Patch-style update to the message being built. A single event usually updates the raw DIL text and its compiled form together. This is one update from a captured response, shortened:"
+  },
+  {
+   "i": 60,
+   "kind": "markdown",
+   "text": "```json\n{\"o\": \"patch\", \"v\": [\n  {\"p\": \"/message/content/parts/0\", \"o\": \"append\", \"v\": \" Sunday lamb roast with friends — generous food, …\"},\n  {\"p\": \"/message/metadata/model_dil_v2/code\", \"o\": \"replace\", \"v\": \"DIL.render(__dil.jsx(()=>{…\"},\n  {\"p\": \"/message/metadata/model_dil_v2/constants\", \"o\": \"append\", \"v\": {\"0\": \"Here's a plan for a proper Sunday lamb roast with friends — …\"}},\n  {\"p\": \"/message/metadata/model_dil_v2/constants\", \"o\": \"append\", \"v\": {\"1\": \"Since you're\"}},\n  {\"p\": \"/message/metadata/model_dil_v2/fallbackMarkdown\", \"o\": \"append\", \"v\": \" Sunday lamb roast with friends — …\"}\n]}\n```"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "The server does not compile incrementally. Every few hundred milliseconds, most likely with each new chunk of model output, it recompiles everything the model has written so far and sends the result. Compilation starts with the first token, before any tag has appeared."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "The compiler has to take care of:\n- Compiling a half written response\n- Updating text\n- Updating UI"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "The timeline looks something like this:"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "## Client Side Streaming"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "The page passes each new update to the sandboxed worker. The worker evaluates it, re-renders with the existing state, and sends update operations to the page. State keeps its values across recompiles because of the keys added during compilation. If a new program fails to evaluate or render, the worker keeps the last one that worked."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "The page then animates each change:"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "- text fades in over 0.7 s;"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "- new rows and grid items slide in over 0.42 s;"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "- charts draw over 1.8 s;"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "- container heights transition instead of jumping."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "# Escape hatch: AppBlock, an app in an iframe"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "Some requests call for things the native components are not designed for, such as a drum machine that synthesizes sound with Web Audio. For these, the model can write an AppBlock: a self-contained web app in HTML, CSS, and JavaScript, embedded in the response. This is the start of one, shortened:"
+  },
+  {
+   "i": 75,
+   "kind": "markdown",
+   "text": "```http\n<AppBlock title=\"Drum Lab\" icon=\"app-chatgpt\" variant=\"inline\" app_block_id=\"drum-lab-01\">\n<div id=\"dl\" class=\"w-full min-w-0 space-y-4 text-base\">\n  <style>\n    #dl{color:var(--viz-text)}#dl button{touch-action:manipulation}#dl .panel{background:var(--viz-panel);border:1px solid var(--viz-border);border-radius:15px}…\n  </style>\n  …\n      <button id=\"dl-play\" class=\"btn\" style=\"background:var(--viz-text);color:var(--viz-card);min-width:100px\">▶ Play</button>\n  …\n</div>\n<script>\n(function(){\nconst root=document.getElementById('dl');if(root.dataset.init)return;root.dataset.init=\"yes\";\n…\nfunction audioInit(){if(!audio){const C=window.AudioContext||window.webkitAudioContext; if(!C)return false;audio=new C();…\n…\n})();\n</script>\n</AppBlock>\n```"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "AppBlocks are rendered differently than Intelligent UI components."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "# Bringing it all together"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "You type a prompt. The model starts writing the interface, the server turns it into something ChatGPT can run, and the page builds it piece by piece as the response streams in. Once it’s there, moving a slider or ticking a checkbox updates the interface locally, without asking the model again."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "A model specific language, a server compilation step, native renderers and a grounded design system bring it all together. Each part serves a critical part and together they serve the next generation of AI native interfaces to their billions of users worldwide. What a time to be alive!"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "## Methodology"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "All observations come from our own ChatGPT accounts, from the traffic the ChatGPT web app generates, and from the JavaScript that chatgpt.com serves publicly. They were made in October 2026 with GPT-6 and GPT-6 Thinking."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "Analysis done with the help of Codex & Claude. Written with Codex, Visualisations by Claude"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "(A more in-depth version is at https://www.openui.com/blog/how-chatgpt-intelligent-ui-works)"
+  }
+ ]
+}

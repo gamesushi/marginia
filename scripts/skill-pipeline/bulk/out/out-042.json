@@ -1,0 +1,110 @@
+[
+ {
+  "persona": "elad-gil",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/MitcheIl/KOL合集/I_Made_My_Client_3M_Using_Claude_Code.md",
+  "paragraph_hint": "我们构建了 20 个专门的 AI 智能体",
+  "highlight": "我们构建了 20 个专门的 AI 智能体，它们写得比任何人类都好。",
+  "comment": "这句是营销，不是证据。写得比任何人类都好，需要盲测或客户结果支撑，标题里的 300 万美元也没说清是收入、增量还是归因。我更看重专门化这一步：把写作拆成多个角色，每个角色都能单独衡量，这个做法我认可。但服务公司靠它赚钱，和能不能卖成产品，是两个问题。",
+  "comment_en": "This sentence is marketing, not evidence. Writing better than any human needs blind tests or client results behind it, and the headline figure does not say whether it is revenue, incremental or attributed. What interests me more is the specialization: splitting writing into roles that can each be measured is sound. But making money from it as a services firm and selling it as a product are two different questions."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/MitcheIl/KOL合集/I_Made_My_Client_3M_Using_Claude_Code.md",
+  "paragraph_hint": "like hiring one person to be",
+  "highlight": "hiring one person to be your researcher, copywriter, editor, fact checker, and creative director",
+  "comment": "把研究、写作、编辑、核查、创意指导全交给一个人，再期待样样都好，这个类比对 LLM 也成立：一个上下文里塞太多角色，质量会掉。拆开后每个 agent 的上下文更短，也更容易单独检查。但拆开不自动更好，交接处会丢信息，所以要像调试一样去看每个交接点的输出。",
+  "comment_en": "The analogy holds, and it holds for LLMs too: pack too many roles into one context and quality drops. Splitting the work gives each agent a shorter context that is easier to check on its own. But splitting is not automatically better, because information gets lost at the handoffs. I would inspect the output at each handoff the way you debug a pipeline."
+ },
+ {
+  "persona": "elad-gil",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/addyosmani/KOL合集/Own_the_Outer_Loop.md",
+  "paragraph_hint": "好几位受访者说，他们预计 AI 辅助提交的占比会大幅增长",
+  "highlight": "42% 的提交代码由 AI 生成或在很大程度上有 AI 辅助",
+  "comment": "42% 这个数字，我先问口径：是提交条数、代码行数，还是需要人审的改动？「AI 辅助」的范围一松，数字就会很大。口径若可靠，说明采用已经走过早期，后面的竞争在验证和审查，不在生成。文章接着讲背压，我认为那正是下一个产品空间。",
+  "comment_en": "On the 42 percent figure, my first question is what it counts: commits, lines, or changes that need human review. Loosen what counts as AI-assisted and the number gets big quickly. If the definition is solid, adoption is past the early stage and the competition shifts from generation to verification and review. The article moves on to back-pressure, and I think that is the next product space."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/addyosmani/KOL合集/Own_the_Outer_Loop.md",
+  "paragraph_hint": "我们的工程系统里满是这类信号",
+  "highlight": "它们的设计目的就是提供足够的背压，让系统保持诚实",
+  "comment": "类型检查、测试、沙箱这些信号让系统保持诚实，我很同意，而且它们对 agent 比对人更重要，因为模型会很自信地写出错的东西。我想补充：测试写得差，本身就是另一种幻觉，模型会学着去满足测试，而不是满足需求。所以信号也要有人时常检查它是不是还在测对的东西。",
+  "comment_en": "Type checks, tests and sandboxes keep a system honest, and I agree. They matter even more for agents than for people, because models write wrong things with great confidence. One addition: a weak test becomes another kind of hallucination, since the model learns to satisfy the test rather than the need. Someone has to keep checking that the signals still measure the right thing."
+ },
+ {
+  "persona": "elad-gil",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/Re7_AI/KOL合集/zh_2130832330831110588.md",
+  "paragraph_hint": "其实定 IP 不用搞得太复杂",
+  "highlight": "一个一眼能认出的大轮廓，加两个固定记忆点（固定配色 + 一个标志性配件或符号）",
+  "comment": "一个大轮廓加两个固定记忆点，这是好用的最小标准，创作者起步做 IP 不需要更复杂。我同意作者的取舍：识别度来自重复，不来自细节。要补一句，这个形象能不能沉淀成资产，看后续内容有没有稳定输出。形象好看只是起点，我会看三个月后的更新频率。",
+  "comment_en": "One clear silhouette plus two fixed memory points is a useful minimum standard, and a creator does not need anything more complicated to start an IP. I agree with the trade-off: recognition comes from repetition, not detail. I would add that whether the character becomes an asset depends on steady content afterwards. A good-looking character is only a starting point, and I would check the posting rhythm three months later."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/Re7_AI/KOL合集/zh_2130832330831110588.md",
+  "paragraph_hint": "另一个是自动分层拆解加上遮挡补全",
+  "highlight": "丢一张完整立绘进去，它能把各个部位拆成对齐好的独立透明图层",
+  "comment": "自动拆层再补全被遮挡的部分，是图像模型里很难的一环，我愿意相信演示效果好。但我想先看边缘情况：交叉的头发、半透明的衣料、手臂挡住身体时补出来的内容一动起来是否穿帮。演示往往是挑好的图。我会拿十张不同风格的立绘去试，再看成功率。",
+  "comment_en": "Automatic layer splitting with the hidden parts filled in is one of the hard steps for an image model, and I am willing to believe the demo looks good. I would test the edge cases first: crossing hair, semi-transparent cloth, and whether the filled-in area under an arm breaks once the character moves. Demos tend to use picked images. I would try ten portraits in different styles and look at the success rate."
+ },
+ {
+  "persona": "elad-gil",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/poteto/KOL合集/Automate_Anything_with_Grok_Bot.md",
+  "paragraph_hint": "在开始和 bot 聊天之前",
+  "highlight": "我想到自动化时，总是先想目标",
+  "comment": "先想目标再谈工具，这个顺序对企业用户尤其重要。多数自动化项目失败，是因为没人说清楚做成什么算成。我同意作者的起点，补一点：目标要带一个可数的指标，不然 bot 再勤快，你也说不出它有没有用。文章后面让 bot 自己审视流程，值得试，但要有人定期核对。",
+  "comment_en": "Starting from the goal before the tools is especially important for business users. Many automation projects fail because nobody said what counts as done. I agree with the author's starting point and would add that the goal needs a countable measure, otherwise you cannot say whether a diligent bot is useful. Asking the bot to review its own process later is worth trying, but someone should check it periodically."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/poteto/KOL合集/Automate_Anything_with_Grok_Bot.md",
+  "paragraph_hint": "一旦你的 bot 开始执行这套工作流",
+  "highlight": "最好的办法，是给你的 bot 配备它自己获取反馈所需的应用和工具",
+  "comment": "给 bot 配上自己获取反馈的工具，这是对的，没有反馈回路的 agent 只会重复同一个错误。但反馈要具体：是任务成功的结果，还是用户随口一句不满？前者能用来调，后者噪声很大。我会先把几个能自动判断的成功标准定下来，再让 bot 自己去改。",
+  "comment_en": "Giving the bot tools to get its own feedback is right, since an agent without a feedback loop just repeats the same mistake. The feedback has to be specific, though: is it a task outcome, or a passing complaint from a user? The first can be used for tuning and the second is noisy. I would first fix a few success criteria that can be checked automatically, and only then let the bot change itself."
+ },
+ {
+  "persona": "elad-gil",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/WillManidis/KOL合集/Tool_Shaped_Objects.md",
+  "paragraph_hint": "compensation negotiation",
+  "highlight": "token budget as a proxy for resources, for seriousness, for how much work the company expects you to do with these tools",
+  "comment": "token 预算被当成薪酬谈判里的筹码，这个现象有信号意义，但容易被读歪。花得多不等于做得多，作者借它说明大家在衡量投入，不是产出。对投资人来说更有用的指标，是每花一单位算力换来多少客户看得见的结果。这个比例不上升，预算越大只是越贵。",
+  "comment_en": "Token budget turning into a bargaining chip in compensation talks is a real signal, and easy to misread. Spending more does not mean doing more. The author uses it to show that people measure input, not output. For an investor the more useful figure is how much customer-visible result each unit of compute buys. If that ratio does not rise, a bigger budget just means a bigger bill."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/WillManidis/KOL合集/Tool_Shaped_Objects.md",
+  "paragraph_hint": "你可以看着这一切发生",
+  "highlight": "你可以看着 token 流动，可以看到思维链，可以监控系统提示词，可以调整温度，可以更换模型，可以添加一个工具，可以添加六个工具",
+  "comment": "看着 token 流动，这种可观察性本身没问题，我调模型时也爱盯着 loss 曲线。区别在于曲线对应一个目标。看着一串智能体互相调用，却没人问最后那份备忘录有没有人读，那就是在欣赏仪表盘。我会在每个新增的工具后面加一个问题：这一步让最终结果哪里变好了？",
+  "comment_en": "Watching tokens flow is fine as observability; when I train models I like to stare at the loss curve. The difference is that the curve maps to an objective. Watching agents call agents while nobody asks whether the final memo is read is admiring a dashboard. I would attach one question to every added tool: what got better in the end result because of this step?"
+ },
+ {
+  "persona": "elad-gil",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/Cayden970207/KOL合集/zh_2133619534431232369.md",
+  "paragraph_hint": "最后再一次非常坦诚地交代现状",
+  "highlight": "这套 Skill 目前一定还是有瑕疵的",
+  "comment": "作者先承认这套 Skill 有瑕疵，这个习惯我欣赏，开源项目很需要。对想用的人，我会问两件事：翻车案例占多大比例，修一次要多少人工。这两个数比精美的成品图更能决定它能不能进入真实的游戏制作流程。作者若能公开失败样本，可信度会明显上升。",
+  "comment_en": "Admitting up front that the skill has flaws is a habit I like, and open-source projects need it. For anyone thinking of using it, I would ask two things: what share of runs fail, and how much manual work each fix takes. Those two numbers decide whether it fits a real game production pipeline far more than a polished showcase image. If the author published the failed samples, credibility would rise noticeably."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/Cayden970207/KOL合集/zh_2133619534431232369.md",
+  "paragraph_hint": "实测中我们发现了一个很隐蔽的坑",
+  "highlight": "哪怕相邻瓦片像素位移为 (0, 0)、平均色差小于 2.5，模型画到画框最外圈 12px 时仍可能发生轻微压缩",
+  "comment": "位移为零、色差很小，拼起来仍有一条直线缝，这是调试里最有价值的一类发现：指标全绿，结果却不对，说明指标没测到真正的故障。作者在最外圈 12px 找到原因，再做针对性处理，做法是对的。我补一句，把这类案例做成回归测试，下次改动才不会悄悄退回去。",
+  "comment_en": "Zero displacement, tiny color difference, and still a straight seam after stitching: this is the most valuable kind of debugging finding. When every metric is green and the output is wrong, the metrics were not measuring the real failure. The author traced it to the outermost 12 pixels and then fixed it specifically, which is the right approach. I would add that such cases should become regression tests, so a later change does not quietly undo the fix."
+ }
+]

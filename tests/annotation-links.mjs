@@ -7,7 +7,7 @@ import { chromium } from 'playwright';
 const base = 'http://127.0.0.1:36379';
 const api = 'http://127.0.0.1:59430';
 const id = n => '10000000-0000-0000-0000-' + String(n).padStart(12, '0');
-const profile = { display_name: '测试作者', username: 'user', id: id(500) };
+const profile = { display_name: '测试作者', username: 'user', id: id(500), is_moderator: true };
 const stamp = '2026-07-21T22:14:25Z';
 const wiki = {
   id: id(50), space_id: id(51), slug: 'example', title: '需求确定性', updated_at: stamp,
@@ -128,8 +128,23 @@ for (const width of [1440, 390]) {
     }
     await page.goto(base + '/document/' + pdf.id + '?annotation=' + pdfNote.id);
     await checkTarget(page, '[data-pdf-page="5"] [data-annotation-id="' + pdfNote.id + '"]');
+    // Toasts are transient; observe from document start so a fast production
+    // render cannot dismiss the invalid-link message before goto() resolves.
+    await page.addInitScript(() => {
+      window.__invalidAnnotationToastSeen = false;
+      const check = () => {
+        if (document.body?.innerText.includes('批注不存在或无权查看')) {
+          window.__invalidAnnotationToastSeen = true;
+        }
+      };
+      new MutationObserver(check).observe(document, {
+        subtree: true,
+        childList: true,
+        characterData: true,
+      });
+    });
     await page.goto(docUrl + '?annotation=' + wikiNote.id);
-    await page.getByText('批注不存在或无权查看').first().waitFor();
+    await page.waitForFunction(() => window.__invalidAnnotationToastSeen === true);
     assert.deepEqual(views, [wikiNote.id, textNote.id, textNote.id, pdfNote.id]);
     // Search results must navigate to the Wiki, even without a document id.
     await page.goto(wikiUrl);

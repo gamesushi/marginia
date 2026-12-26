@@ -117,6 +117,7 @@ export function PdfReader({ document: doc, offlineBundle }: PdfReaderProps) {
     linkedId, loading, annotations,
     annotationsByPage,
     createAnnotation,
+    canCreateAnnotations,
     deleteAnnotation,
     toggleLike,
   } = useAnnotations(doc.id, offlineBundle);
@@ -293,6 +294,14 @@ export function PdfReader({ document: doc, offlineBundle }: PdfReaderProps) {
       visibility: AnnotationVisibility
     ) => {
       if (!selection) return;
+      if (!user) {
+        requireLogin();
+        return;
+      }
+      if (!canCreateAnnotations) {
+        toast.error('当前为只读模式，仅版主可发布批注');
+        return;
+      }
       const saved = await createAnnotation({
         document_id: doc.id,
         locator_type: 'pdf_rect',
@@ -317,7 +326,7 @@ export function PdfReader({ document: doc, offlineBundle }: PdfReaderProps) {
       setShowForm(false);
       clearSelection();
     },
-    [selection, createAnnotation, doc.id, clearSelection]
+    [selection, user, canCreateAnnotations, requireLogin, createAnnotation, doc.id, clearSelection]
   );
 
   const handleHighlight = useCallback(
@@ -445,15 +454,17 @@ export function PdfReader({ document: doc, offlineBundle }: PdfReaderProps) {
           <div className="w-px h-4 bg-border/50 mx-1" />
 
           {/* Box select toggle */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className={cn('h-8 w-8', boxSelectMode && 'bg-primary/20 text-primary')}
-            onClick={() => setBoxSelectMode((v) => !v)}
-            title="框选批注"
-          >
-            <Crop className="h-4 w-4" />
-          </Button>
+          {canCreateAnnotations && (
+            <Button
+              variant="ghost"
+              size="icon"
+              className={cn('h-8 w-8', boxSelectMode && 'bg-primary/20 text-primary')}
+              onClick={() => setBoxSelectMode((v) => !v)}
+              title="框选批注"
+            >
+              <Crop className="h-4 w-4" />
+            </Button>
+          )}
 
           {/* Bound wiki space */}
           {wikiSpace && (
@@ -659,6 +670,7 @@ export function PdfReader({ document: doc, offlineBundle }: PdfReaderProps) {
         <TextSelectionMenu
           rect={selection.anchor}
           isLoggedIn={!!user}
+          canAnnotate={canCreateAnnotations}
           onRequireLogin={requireLogin}
           onHighlight={handleHighlight}
           onComment={() => setShowForm(true)}

@@ -10,6 +10,7 @@ import { PasswordInput } from '@/components/ui/password-input';
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import { Loader2, Mail, Lock } from 'lucide-react';
+import { REGISTRATION_ENABLED } from '@/lib/access';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -154,16 +155,17 @@ export default function LoginPage() {
         </form>
       </div>
 
-      {/* Register link */}
-      <p className="mt-6 text-center text-sm text-muted-foreground">
-        还没有账户？{' '}
-        <Link
-          href="/register"
-          className="font-medium text-primary transition-colors hover:text-primary/90"
-        >
-          注册
-        </Link>
-      </p>
+      {REGISTRATION_ENABLED && (
+        <p className="mt-6 text-center text-sm text-muted-foreground">
+          还没有账户？{' '}
+          <Link
+            href="/register"
+            className="font-medium text-primary transition-colors hover:text-primary/90"
+          >
+            注册
+          </Link>
+        </p>
+      )}
     </div>
   );
 }

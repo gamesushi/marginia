@@ -1,0 +1,110 @@
+[
+ {
+  "persona": "elon-musk",
+  "mode": "self",
+  "document": "bookhub://bookhub/insights/Elon_Musk/采访/everyday-astronaut-starfactory-2024-06-22.md",
+  "paragraph_hint": "So for the first time ever",
+  "highlight": "there needs to be a rapidly reusable orbital heat shield, which no one has ever done",
+  "comment": "我把隔热罩排在剩余问题的第一位，是因为其他难题都有人做过，只有这个没有。可快速复用的轨道隔热罩，意味着每次回来都要检查、换补，还不能耽误下一次发射。我当时说今年后面几次飞行就为了过高热这一关，这个目标说得很具体，也很容易被检验：罩子活下来，才轮到谈别的。",
+  "comment_en": "I put the heat shield first on the remaining list because everything else has been done by someone, and this hasn't. A shield that can be reused quickly means inspecting and patching it after every return without delaying the next launch. I said the rest of that year's flights were about getting through the high heating, and that is a concrete, checkable goal. If the shield survives, then we can talk about the rest."
+ },
+ {
+  "persona": "paul-graham",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/Elon_Musk/采访/everyday-astronaut-starfactory-2024-06-22.md",
+  "paragraph_hint": "诸如此类。会有一大堆这样的问题",
+  "highlight": "比如十分之一的失败率、百分之一的失败率，诸如此类",
+  "comment": "他在这里想说的是，系统里每个零件的失败率不同，叠起来就是一大堆问题。我同意这个看法：难的从来不是一个大问题，而是一长串小概率的问题。不过我不知道这句话对应的是哪个部件，所以我只评价思路。把失败率排序，从最高的一个开始消灭，比平均用力有效。",
+  "comment_en": "His point is that each part fails at a different rate, and stacked together they make a long list of problems. I agree with the idea: the hard part is rarely one big problem, but a long string of low-probability ones. I can't tell from this paragraph which component he means, so I'm only judging the approach. Rank the failure rates and kill the worst one first. That works better than spreading effort evenly."
+ },
+ {
+  "persona": "elon-musk",
+  "mode": "self",
+  "document": "bookhub://bookhub/insights/Elon_Musk/采访/starbase-tour-with-everyday-astronaut-part-2-202.md",
+  "paragraph_hint": "polar extreme would be Dragon",
+  "highlight": "We have just a fundamentally different optimization for Starship",
+  "comment": "我拿龙飞船做对照，是因为这两种东西要的是相反的工程态度。载人的东西不能出一次错，所以每个环节都要留大量余量、反复测试。星舰当时是另一种优化：先做出来，炸了再改，靠频率买进度。把两种做法混在一起，会两头都做不好。这是取舍，没有哪边更高明。",
+  "comment_en": "I used Dragon as the contrast because the two vehicles need opposite engineering attitudes. A crew vehicle can't fail even once, so every step needs large margins and repeated testing. Starship was optimized the other way then: build it, let it break, fix it, and buy progress with frequency. Mixing the two approaches would make both worse. It's a trade-off, and neither side is simply smarter."
+ },
+ {
+  "persona": "paul-graham",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/Elon_Musk/采访/starbase-tour-with-everyday-astronaut-part-2-202.md",
+  "paragraph_hint": "但第一次堆叠时可以让它在那里",
+  "highlight": "我们不一定想让地球上第二大的起重机永远杵在那儿",
+  "comment": "这是创业公司很熟悉的做法：先用一个笨重、不优雅、但现在就能用的办法，把事情做起来，再换。起重机不用永远留着，第一次堆叠用就行。我同意。要小心的是“临时”二字，临时的东西常常活得比计划长，所以最好有人负责写下它什么时候要撤。",
+  "comment_en": "This is a familiar startup move: use a clumsy, inelegant method that works right now to get the thing going, then replace it. The crane doesn't have to stay forever; it only has to be there for the first stack. I agree. The word to watch is temporary, because temporary things often outlive the plan. It helps if someone is responsible for writing down when it comes out."
+ },
+ {
+  "persona": "elon-musk",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/External_Links/4ccbde224c4d.md",
+  "paragraph_hint": "doesn't repeat the schema",
+  "highlight": "It returns the dataset ID, which is all `get-dataset-items` needs to read the results",
+  "comment": "这一段做对了一件小事：能不传的东西就不传。结果里只给数据集编号，要读再去取，每次调用就少带一大块重复内容。我先问的是这块内容该不该存在，再谈怎么优化。可惜页面没有写省下了多少，我也不能替它编一个数。",
+  "comment_en": "This paragraph gets one small thing right: don't send what doesn't need to be sent. The result carries only a dataset ID, and you fetch the data when you want to read it, so each call drops a block of repeated content. My first question is whether that block should exist at all, before asking how to optimize it. The page doesn't say how much it saves, and I won't invent a number."
+ },
+ {
+  "persona": "paul-graham",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/External_Links/4ccbde224c4d.md",
+  "paragraph_hint": "loads only the storage tools",
+  "highlight": "loads only the storage tools, without `search-actors` or `call-actor`",
+  "comment": "让用户只加载自己需要的那一类工具，这个设计我喜欢，因为它让第一次使用的人更快看到结果。工具少，模型选错的机会也少。不过默认值才是大多数人实际用到的东西，如果默认就全开，这个选项很多人永远不会碰。我想知道默认的那一组是怎么选出来的。",
+  "comment_en": "Letting people load only the category of tools they need is a design I like, because someone using it for the first time gets to a result faster. Fewer tools also means fewer chances for the model to pick the wrong one. But the default is what most people actually use. If everything is on by default, many people will never touch this option. I'd want to know how the default set was chosen."
+ },
+ {
+  "persona": "elon-musk",
+  "mode": "self",
+  "document": "bookhub://bookhub/insights/Elon_Musk/采访/dealbook-summit-2023-11-29.md",
+  "paragraph_hint": "不应该把媒体上看到的当作事情的全貌",
+  "highlight": "我的公司大概遵守着一亿条法规，而没有遵守的可能只有五条",
+  "comment": "我说“一亿条”和“五条”，是在口头上粗略比一个量级，不是审计结果，也没有逐条数过。我想表达的是，报道里被放大的那几条，在整体里占的比例很小。这个说法有道理，但也容易被反问：那几条是不是恰好最要紧。这一点我当时没有回答。",
+  "comment_en": "When I said a hundred million rules and five, I was making a rough order-of-magnitude comparison out loud. It wasn't an audit, and nobody counted them one by one. What I meant is that the few items blown up in the news are a tiny share of the whole. That has some merit, but it invites the obvious reply: are those few exactly the ones that matter most? I didn't answer that then."
+ },
+ {
+  "persona": "paul-graham",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/Elon_Musk/采访/dealbook-summit-2023-11-29.md",
+  "paragraph_hint": "而我认为工会天然地会在公司里制造负面情绪",
+  "highlight": "每个人都在同一张桌子上吃饭，每个人都把车停在同一个停车场",
+  "comment": "我喜欢他举的具体例子：同一张桌子、同一个停车场，平等是看得见的。这样的小事，比任何价值观声明都管用。我不同意的是前面那句“工会天然制造对立”，那是一个很大的因果判断，我没看到证据，只看到一家公司的经历。我只能说，公司内部的平等能被做出来，这一点我信。",
+  "comment_en": "I like the concrete example: same table, same parking lot, so equality is something you can see. Small things like that do more than any statement of values. Where I disagree is the claim that unions naturally create conflict. That is a big causal claim, and I see one company's experience, not evidence. What I do believe is that equality inside a company can be built, and visibly so."
+ },
+ {
+  "persona": "elon-musk",
+  "mode": "self",
+  "document": "bookhub://bookhub/insights/Elon_Musk/采访/lex-fridman-438-musk-2024.md",
+  "paragraph_hint": "也许再举一个案例研究",
+  "highlight": "所以，用户体验就是它如何运作，我们是从整体上来考虑的",
+  "comment": "我谈脑机接口，习惯从头到尾一起看：先想检测什么信号，再想解码成什么，最后看用户用起来是什么感觉。只优化其中一段，常常发现瓶颈在另一段。我在这里承认当前方式有缺点，这是实话，也是接下来要改的地方。",
+  "comment_en": "When I talk about brain interfaces, I like to look at the whole chain at once: what signal to detect, what to decode it into, and what it feels like for the user. If you optimize only one segment, you often find the bottleneck sits in another. I admitted here that the current approach has a drawback. That's the truth, and it's what we need to work on next."
+ },
+ {
+  "persona": "paul-graham",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/Elon_Musk/采访/lex-fridman-438-musk-2024.md",
+  "paragraph_hint": "但从工程角度来看，至少在目前的规模下",
+  "highlight": "如果每个电极对应的神经元数量相对较少，你基本上可以完全忽略这个问题",
+  "comment": "这是一个诚实的工程判断：在当前规模下，一个很难的科学问题可以先不管。我同意，先做能做的，这是做产品的常态。但我会补一句：“目前的规模”决定了这句话什么时候失效。规模一变，被忽略的问题就会回来，最好现在就写清楚它在哪个数字上回来。",
+  "comment_en": "This is an honest engineering judgment: at the current scale, a very hard scientific question can be set aside. I agree. Doing what you can do first is how products get made. But I'd add that the current scale determines when the statement stops being true. Once the scale changes, the ignored problem comes back, and it's best to write down now at what number it returns."
+ },
+ {
+  "persona": "elon-musk",
+  "mode": "self",
+  "document": "bookhub://bookhub/insights/Elon_Musk/采访/bloomberg-risk-takers-2014-06-10.md",
+  "paragraph_hint": "金融领域在互联网上还没有出现多少创新",
+  "highlight": "钱说到底只是数据库里的一条记录。所以它的带宽很低",
+  "comment": "我当年选金融，是因为觉得钱本质上是数据库里的一条记录，信息量小，搬到网上应该很容易改进。这个推理有效的部分是：先找信息密度低、老办法效率差的地方。要小心的部分是，金融的难处在监管和信任，不在技术，这一点我是后来才真正看清的。",
+  "comment_en": "I picked finance back then because I thought money was essentially a record in a database, with little information in it, so moving it online should be easy to improve. The part of that reasoning that works: look for places where the information density is low and the old way is inefficient. The part to be careful with is that finance is hard because of regulation and trust, not technology. I only saw that clearly later."
+ },
+ {
+  "persona": "paul-graham",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/Elon_Musk/采访/bloomberg-risk-takers-2014-06-10.md",
+  "paragraph_hint": "我正在做的事情,它们是否真的会产生影响",
+  "highlight": "它们是否真的会产生影响,或者是否有可能真正产生影响",
+  "comment": "这个标准比“我想赚多少钱”好，因为它逼你去想结果。我同意，选事情先看影响，这是做出大事的人通常的做法。不过我要补一句：影响要靠做出来的东西证明，不靠自述。创业者说自己想改变世界很容易，真正的检验是有没有人离不开你做的东西。",
+  "comment_en": "This standard beats how much money do I want to make, because it forces you to think about outcomes. I agree. Picking work by its potential impact is what people who do big things usually do. But I'd add that impact is proven by what you build, not by what you say. It's easy for a founder to say they want to change the world. The real test is whether anyone can't do without what you made."
+ }
+]

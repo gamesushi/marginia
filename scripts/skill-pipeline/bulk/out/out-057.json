@@ -1,0 +1,110 @@
+[
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/reactiverobot/KOL合集/How_I_Design_with_AI.md",
+  "paragraph_hint": "keeping a document tracking papercuts",
+  "highlight": "evaluate if it changes your design constraints before jumping to solutions",
+  "comment": "我同意这个顺序：反馈来了，先问它动没动约束，再谈怎么修。训练网络时我也是这样，一个坏样本不一定说明模型错了，可能是数据或评测的假设变了。作者把小毛病记进清单、攒到重设计时一起处理，这很像把小 bug 攒起来批量看分布，而不是见一个补一个。我想补一点：清单要定期回看，不然会变成垃圾堆。",
+  "comment_en": "I like the ordering here: when feedback lands, first ask whether it moves a constraint, and only then reach for a fix. Debugging a network works the same way. One bad sample doesn't tell you the model is wrong; sometimes the data or the eval assumption changed. Keeping a papercut list and fixing in a batch is basically looking at the distribution instead of patching every single outlier. My one addition is that the list needs a regular review, or it quietly becomes a junk drawer."
+ },
+ {
+  "persona": "elad-gil",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/reactiverobot/KOL合集/How_I_Design_with_AI.md",
+  "paragraph_hint": "we resort to an agricultural threshing approach",
+  "highlight": "We throw a design in the middle and beat it with sticks until we feel good about it.",
+  "comment": "没有全职设计师的小团队，用这种土办法其实是对的：早期公司最缺的是迭代次数，不是评审流程。我见过的快速增长的创业公司，决策周期都很短。我的保留意见是，这个办法只在团队里有人品味够好时才成立；否则大家一起打磨，只会磨出一个平均数。",
+  "comment_en": "For a small team with no full-time designer, this crude method is probably right. Early companies are short on iterations, not on review process, and the fast-growing startups I watch tend to run very short decision loops. My caveat is that threshing only works if at least a few people on the team have good taste. Otherwise everyone beating on the design together just converges on the average."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/LiEvancool/KOL合集/zh_2129942885785325971.md",
+  "paragraph_hint": "顺手打一句「帮我反推视频提示词」",
+  "highlight": "它会挑最省力的概括词交差",
+  "comment": "这句描述得很准。模型被要求概括时，就往最可能出现的词上走，所以得到的是氛围词，而不是可以复现的信息。这不是它偷懒，是它本来就这样工作。要它给出可用的东西，得把问题改成要坐标、时间点、运动方向这类可检查的量。作者后面走的就是这条路，我认为是对的。",
+  "comment_en": "This describes the failure well. Ask a model to summarize and it drifts toward the most probable words, so you get mood words instead of information you can reproduce. That's not laziness, it's simply how the thing works. To get something usable you have to change the question so it returns checkable quantities: coordinates, timestamps, motion direction. The author goes that way later in the piece, and imo that is the right fix."
+ },
+ {
+  "persona": "elad-gil",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/LiEvancool/KOL合集/zh_2129942885785325971.md",
+  "paragraph_hint": "这套拆法能大幅拉高复刻下限",
+  "highlight": "别硬拿 Muse 死磕，换思路更省时间和额度",
+  "comment": "作者敢写出哪些片子不该用这套方法，这点值得肯定。工具刚出来时，用户最容易犯的错是在一个工具上死磕。我的判断是，AI 工具的能力边界每几周就变一次，所以今天的不适用清单，要当成带日期的笔记，过一阵子就该重测。",
+  "comment_en": "Good call to list the clips this method should not be used on. The usual mistake with a new tool is to grind on one tool past the point of return. My view is that capability boundaries in AI tools move every few weeks, so today's do-not-use list should be treated as a dated note and retested after a while, not as a rule."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/EianLu/KOL合集/Claude_code_Codex_Seedance_AI.md",
+  "paragraph_hint": ":::lang eng\n模型之间的分工都是各不相同的",
+  "highlight": "它是总导演，而其他2个都接入到Claude中",
+  "comment": "一个模型当总导演，其他模型当工具，这个结构我觉得合理，因为协调需要长上下文和稳定的指令跟随，视频生成模型不擅长这个。但要注意，导演也会出错，而且错误会一路传到下游。所以我会让每一步都留下可检查的中间文件，而不是只看最后成片。",
+  "comment_en": "One model as director and the others as tools is a sensible shape, because coordination needs long context and steady instruction following, which video generators are not good at. But the director makes mistakes too, and they flow downstream. I'd want every step to leave an intermediate file you can inspect, instead of judging only the final cut."
+ },
+ {
+  "persona": "elad-gil",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/EianLu/KOL合集/Claude_code_Codex_Seedance_AI.md",
+  "paragraph_hint": ":::lang eng\n强烈建议这个时候再开另开",
+  "highlight": "新开一个 agent 来审这个故事",
+  "comment": "让另一个 agent 来审，是这篇里最值钱的一步。同一个模型既写又审，容易给自己放水。组织里也一样，做事的人和验收的人最好分开。我会再进一步：审核的 agent 最好换成另一家的模型，这样盲点不会完全重合。",
+  "comment_en": "Having a separate agent do the review is the most valuable step in this piece. The same model writing and grading its own work tends to go easy on itself, and the same holds in organizations: the person who does the work and the person who signs it off should differ. I'd push one step further and use a different vendor's model as the reviewer, so the blind spots overlap less."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/External_Links/1e594ea96e23.md",
+  "paragraph_hint": "major rebound in demand\nSkip Navigation",
+  "highlight": "Elon Musk: We have seen a major rebound in demand",
+  "comment": "这页的原文只给我标题，我只评标题。需求和销量属于商业问题，不在我深入想过的领域，所以我不对回升的幅度下判断。我能从工程这一侧说的是：产品好不好，最终看交付之后的真实表现，而不是一句回升。想判断这句话，我要先看正文里的数据。",
+  "comment_en": "The page gives me only a headline, so I'll react to that alone. Demand and sales are business questions, not something I've thought about deeply, so I won't judge how large the rebound is. From the engineering side I can say this much: whether a product is good shows up in how it performs after delivery, not in one sentence about a rebound. To judge the claim I'd need the numbers in the body text."
+ },
+ {
+  "persona": "elad-gil",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/External_Links/1e594ea96e23.md",
+  "paragraph_hint": "major rebound in demand\nSkip Navigation",
+  "highlight": "We have seen a major rebound in demand",
+  "comment": "这页只给了标题，我只评这一句。需求回升这种话，我会先看是哪条产品线、哪个地区、和哪个时间点比。一句话的回升可以是真的，也可能是低基数。要判断它，我需要看交付数字和订单积压，不能只靠访谈里的说法。",
+  "comment_en": "The page gives me only a headline, so I'll react to that line alone. A claim of rebounding demand needs a product line, a region and a comparison date before it means anything. A rebound can be real or it can be a low base. To judge it I'd want delivery numbers and order backlog, not just what is said in an interview."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/addyosmani/KOL合集/Is_the_IDE_dead.md",
+  "paragraph_hint": "后台智能体与异步优先的设计",
+  "highlight": "你的注意力太宝贵，不该浪费在盯着进度条上",
+  "comment": "我同意注意力是最稀缺的资源，所以异步是对的方向。但离开之后回来审 diff，要求 diff 小、能读。agent 一次改太多，审的人反而更累。我更愿意把它看成一个可调的自主度滑块，任务越模糊越要留在环里，任务越明确越放手。",
+  "comment_en": "I agree attention is the scarcest resource, so async is the right direction. But coming back to review a diff only works if the diff is small and readable. If the agent changes too much at once, the reviewer ends up more tired, not less. I'd frame it as an autonomy slider: the vaguer the task, the more you stay in the loop, and the clearer the task, the more you let go."
+ },
+ {
+  "persona": "elon-musk",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/addyosmani/KOL合集/Is_the_IDE_dead.md",
+  "paragraph_hint": "where the limits still are",
+  "highlight": "Multi-file refactorings in large repositories remain among the toughest challenges for software engineering agents.",
+  "comment": "现在难，不等于一直难。大仓库多文件重构的问题，说到底是上下文和训练数据的问题，这些都在按指数改善。按我的思路推，把它写进永久限制是危险的，应该写成当前瓶颈，并算出需要多少算力和数据才能越过去。",
+  "comment_en": "Hard today does not mean hard forever. Multi-file refactoring in big repositories is ultimately a context and training-data problem, and both are improving fast. By my way of reasoning, writing it down as a permanent limit is risky. Call it the current bottleneck, then work out how much compute and data it takes to get past it."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/k1rallik/KOL合集/MiroFish_The_God_View_Engine.md",
+  "paragraph_hint": "他一直在推行一个他称为“超级个体”的论点",
+  "highlight": "在 AI 时代,一个人就能做出过去需要整个公司才能做出的东西",
+  "comment": "一个人借助 LLM 做出原本要一个团队才能做的原型，这点我信，我自己写代码的方式也变了。但原型到可靠产品之间还隔着很长的距离，最后那几个百分点要花大部分时间。所以我会说，个人能做出 demo，不等于能撑起一个公司。",
+  "comment_en": "A single person building with an LLM what used to take a team, as a prototype, I believe; my own way of writing code has changed that much. But the distance from prototype to reliable product is long, and the last few percent eat most of the time. So I'd say one person can ship a demo, which is not the same as carrying a company."
+ },
+ {
+  "persona": "elon-musk",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/k1rallik/KOL合集/MiroFish_The_God_View_Engine.md",
+  "paragraph_hint": "he recorded a rough demo and sent it directly",
+  "highlight": "Chen committed 30 million yuan - roughly $4.1 million - to incubate the project.",
+  "comment": "24 小时内就拿到孵化资金，说明速度本身有价值。但 demo 不是产品。我要看的是下一步：能不能每周出新版本，成本降到多少，用户为什么留下来。按我的思路推，钱只是延长了时间，真正要验证的是这个东西有没有被物理世界或市场检验过。",
+  "comment_en": "Funding within 24 hours shows speed itself has value. But a demo is not a product. What I want to see next is whether it ships a new version every week, how far cost comes down, and why users stay. By my reasoning, money only buys time. What matters is whether the thing has been tested by the physical world or the market."
+ }
+]

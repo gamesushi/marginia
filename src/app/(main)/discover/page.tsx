@@ -113,7 +113,7 @@ export default function DiscoverPage() {
       db
         .from('annotations')
         .select(
-          'id,document_id,highlighted_text,comment,views_count,likes_count,replies_count,profile:profiles(display_name,username,avatar_url),document:documents(title),wiki_page:wiki_pages(slug, wiki_spaces:wiki_spaces(slug))',
+          'id,document_id,highlighted_text,comment,comment_en,views_count,likes_count,replies_count,profile:profiles(display_name,username,avatar_url),document:documents(title),wiki_page:wiki_pages(slug, wiki_spaces:wiki_spaces(slug))',
         )
         .eq('visibility', 'public')
         .order('likes_count', { ascending: false })

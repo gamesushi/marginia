@@ -1,0 +1,110 @@
+[
+ {
+  "persona": "paul-graham",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/elvissun/KOL合集/OpenClaw_Codex_ClaudeCode_Agent_Swarm_The_One_Person_Dev_Team_Full_Setup.md",
+  "paragraph_hint": "Specialization through context",
+  "highlight": "Specialization through context, not through different models.",
+  "comment": "这句话说对了一半。让每个 agent 靠上下文分工，比去维护一堆不同的模型省事，也更接近我们当年做 Viaweb 的方式：一个人把整个系统装在脑子里，比一个委员会可靠。但我怀疑上下文的质量才是难点。你得有人真的读过这些上下文，知道里面写的对不对。作者没说谁来读，我想知道他自己每周花多久在读这些东西上。",
+  "comment_en": "Half of this is right. Letting agents specialize by context is simpler than juggling several models, and it reminds me of Viaweb, where one person holding the whole system in their head beat any committee. But I suspect the hard part is the quality of that context. Someone has to actually read it and know whether it's true. The author doesn't say who does. I'd like to know how many hours a week he spends reading it himself."
+ },
+ {
+  "persona": "elad-gil",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/elvissun/KOL合集/OpenClaw_Codex_ClaudeCode_Agent_Swarm_The_One_Person_Dev_Team_Full_Setup.md",
+  "paragraph_hint": "Auto-respawns failed agents",
+  "highlight": "Only alerts if something needs human attention",
+  "comment": "这条是整套搭建里最值钱的一行。我一直认为 agent 集群真正的变化，是人从盯着每一步变成只处理例外。这里的做法很具体：重试最多三次，CI 失败或评审有严重意见才重启，其余不打扰。按我的思路推，这就是一个小型的虚拟部门，经理只看异常报告。不过三次之后失败的任务去了哪里，文章没交代，这是我会追问的地方。",
+  "comment_en": "This is the most valuable line in the whole setup. The real shift with agent swarms is that people stop watching every step and only handle exceptions. The mechanics here are concrete: retry up to three times, respawn only on CI failure or serious review feedback, stay quiet otherwise. In my framing, that is a small virtual department where the manager reads an exception report. What I'd ask is where a task goes after the third failure. The article doesn't say."
+ },
+ {
+  "persona": "paul-graham",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/satyanadella/KOL合集/The_Reverse_Information_Paradox.md",
+  "paragraph_hint": "In consuming intelligence, you are creating",
+  "highlight": "In consuming intelligence, you are creating intelligence.",
+  "comment": "这是整篇里最像样的一句观察，而且大多数人没注意到。你每天用模型，实际上是在生产一份关于自己公司的数据，而这份数据比你卖的产品更能说明你怎么想。创业公司早就知道这一点：最值钱的东西往往是你还没意识到自己在积累的东西。我不确定他提议的「租户边界」能不能守住，但他把问题问对了。",
+  "comment_en": "This is the best observation in the piece, and most people miss it. Every day you use a model, you are producing data about how your company thinks, and that can be worth more than the product you sell. Startups tend to learn that the most valuable thing is whatever you didn't realize you were accumulating. I'm not sure a tenant boundary can hold, but he has asked the right question."
+ },
+ {
+  "persona": "elad-gil",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/satyanadella/KOL合集/The_Reverse_Information_Paradox.md",
+  "paragraph_hint": "In the cloud era, enterprises accumulated data",
+  "highlight": "In the cloud era, enterprises accumulated data. In the AI era, they accumulate learning.",
+  "comment": "我同意这个区分，但会往前推一步。数据可以复制、可以审计，学习却是流动的，很难划清谁的。我看到的企业买家现在最先问的就是：我的 workflow 会不会变成你下一版模型的训练材料？按我的思路推，这会让「能在客户自己环境里学习」成为 AI 供应商一项实打实的竞争条件，而不是合规附录。",
+  "comment_en": "I agree with the distinction, and I'd push it one step. Data can be copied and audited. Learning flows, and it is hard to say whose it is. The first question enterprise buyers tend to ask now is whether their workflows will become training material for the vendor's next model. By my reasoning, learning inside the customer's own environment becomes a real competitive requirement for AI vendors, not a compliance appendix."
+ },
+ {
+  "persona": "paul-graham",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/miles_mazy/KOL合集/zh_2091339513134010554.md",
+  "paragraph_hint": "安装前先问自己：当前任务是不是反复需要",
+  "highlight": "只用一次的网站，不一定值得装插件",
+  "comment": "这条建议朴素，但比大多数教程的「多装几个」强。装东西很便宜，维护它们很贵，每多一层你就多一个出错的地方。我自己的习惯是先做最简单的版本，等真的反复碰到同一个麻烦再去加。作者把门槛设成「反复需要」，这是对的。",
+  "comment_en": "Plain advice, but better than the usual tutorial line of installing more. Installing is cheap and maintaining is expensive; each layer is one more place for things to break. My own habit is to do the simplest version first and add something only after I hit the same annoyance repeatedly. Setting the bar at needing it again and again is correct."
+ },
+ {
+  "persona": "elad-gil",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/miles_mazy/KOL合集/zh_2091339513134010554.md",
+  "paragraph_hint": "定时之前，先在普通任务中手动跑一次",
+  "highlight": "先在普通任务中手动跑一次同样的 Prompt",
+  "comment": "我支持这个顺序，它其实就是给 agent 的试用期。无人值守的任务出错时没人在场，所以第一次必须有人在。我会再加一条：按我的思路推，定时任务应该有明确的停止条件和失败通知，否则堆积的 Worktree 只是看得见的那一部分问题。",
+  "comment_en": "I support this order. It is a probation period for the agent. An unattended job fails with nobody watching, so the first run needs a person present. I would add one thing. By my reasoning, scheduled jobs also need an explicit stop condition and a failure notice, or the piling-up worktrees are just the visible part of the problem."
+ },
+ {
+  "persona": "paul-graham",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/addyosmani/KOL合集/Getting_started_with_Claude_Code_Mods.md",
+  "paragraph_hint": "it's your mod, not ours",
+  "highlight": "it's your mod, not ours",
+  "comment": "让用户改自己的版本，是能让一个工具长出东西的做法。最好的产品常常是别人拿去做了你没想到的事。不过这里的「模板」仍然是官方写的，所以看起来自由，其实还是官方在定方向。我会看三个月后有多少 mod 是别人从零写的，而不是改几行字。",
+  "comment_en": "Letting users change their own copy is how a tool grows things you didn't plan. The best products often get used for something you never thought of. Still, the template is written by the vendor, so the freedom is partly an illusion: the vendor sets the direction. I'd check in three months how many mods were written from scratch rather than edited by a few lines."
+ },
+ {
+  "persona": "elad-gil",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/addyosmani/KOL合集/Getting_started_with_Claude_Code_Mods.md",
+  "paragraph_hint": "Mods 就是 Claude Code 插件",
+  "highlight": "Mods 就是 Claude Code 插件，所以发布和安装方式与其他插件相同",
+  "comment": "这是一个聪明的取舍：不做新的分发机制，直接复用插件的渠道。平台一旦有了分发，生态就跟着来，反过来则要从零培养。我想补充的是，插件越多，发现和信任就越成问题。按我的思路推，下一个有价值的东西是目录的筛选与评价，而不是再多一种格式。",
+  "comment_en": "A smart trade-off: no new distribution mechanism, just reuse the plugin channel. Once a platform has distribution, the ecosystem follows; the reverse takes years. I'd add that more plugins make discovery and trust the actual problem. By my reasoning, the next valuable thing is curation and reviews in the directory, not one more format."
+ },
+ {
+  "persona": "paul-graham",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/obie/KOL合集/Neither_of_Us_Needs_You.md",
+  "paragraph_hint": "the most wasteful thing in my whole setup",
+  "highlight": "the most wasteful thing in my whole setup is me, standing between a machine and work it already knows how to do",
+  "comment": "这句话诚实得有点刺人，而且是对的。很多创始人最晚才发现，自己就是流程里最慢的一环。但我不会得出「把人拿掉」的结论。人在中间之所以浪费，是因为问的问题不对。你该把时间花在只有你能判断的事上，比如这个东西值不值得做。",
+  "comment_en": "That line is honest enough to sting, and it is right. Founders often find out last that they are the slowest step in their own process. But I wouldn't conclude that the human should be removed. The human is wasteful in the middle because they are asked the wrong questions. Spend your time on what only you can judge, such as whether the thing is worth making at all."
+ },
+ {
+  "persona": "elad-gil",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/obie/KOL合集/Neither_of_Us_Needs_You.md",
+  "paragraph_hint": "平台本身告诉我哪里坏了",
+  "highlight": "用户碰到故障，比一个空的待办清单更能给我提供工作",
+  "comment": "这是受访 agent 说得最有用的一句，它描述的就是产品运营的循环：错误、延迟和用户摩擦本来就是需求来源。这和我对 agent 的判断一致，价值不在多聪明，而在接上了真实信号。分歧在于：按我的思路推，只看故障会让它永远在修补，不去做用户还没遇到的事。",
+  "comment_en": "This is the most useful thing the agent says, and it describes the product operations loop: errors, latency and user friction are demand signals. It matches my view that an agent's value is less about intelligence than about being wired to real signals. Where I differ: by my reasoning, watching only failures keeps it patching forever and never building what users haven't hit yet."
+ },
+ {
+  "persona": "paul-graham",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/0xMovez/KOL合集/How_to_become_a_Robotics_Engineer_in_6_months_Full_Course.md",
+  "paragraph_hint": "Calibrate before you do anything clever",
+  "highlight": "Calibrate before you do anything clever.",
+  "comment": "整篇课程里我最认同这一句。新手总想先做聪明的东西，结果在没校准的底座上折腾了几个月。做 Viaweb 时我们也是先让最笨的版本跑起来，再去改进。这类基本功枯燥，但它决定后面每一步的数据能不能信。",
+  "comment_en": "The line I agree with most in the whole course. Beginners want to do the clever thing first and spend months fighting a base that was never calibrated. With Viaweb we made the dumbest version work first, then improved it. Basics like this are dull, but they decide whether the data in every later step can be trusted."
+ },
+ {
+  "persona": "elad-gil",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/0xMovez/KOL合集/How_to_become_a_Robotics_Engineer_in_6_months_Full_Course.md",
+  "paragraph_hint": "This course works with $0",
+  "highlight": "It works better with about $339 spread over six months",
+  "comment": "把成本拆到每个月、需要时才买，这比一次性买整套设备务实。我看过很多人在硬件上失败，是因为一开始就押太多。按我的思路推，六个月的节奏也是一种风险控制：每个月结束时你知道自己是否还想继续。我会好奇这个数字包含哪些东西。",
+  "comment_en": "Spreading the cost across months and buying only when needed is more practical than buying the full kit up front. Plenty of people fail in hardware because they bet too much at the start. By my reasoning, the six-month pacing also works as risk control: at the end of each month you know whether you want to continue. I'd be curious what the number includes."
+ }
+]

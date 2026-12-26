@@ -66,6 +66,21 @@ const REGISTRY = {
   '2135688289533210785': { handle: 'KirillOresxma1', author: 'Kirill Oreshkin', dir: 'Kirill_Oreshkin', slug: 'How_to_market_your_indie_game_on_Steam', tags: ['洞察', 'KOL 合集', '游戏开发', '独立游戏', 'Kirill Oreshkin', 'insight'] },
 };
 
+// X 高阅读长文（scripts/x-longform/import-registry.json）并入同一注册表
+const EXTRA_REG = new URL('./x-longform/import-registry.json', import.meta.url);
+if (existsSync(EXTRA_REG)) Object.assign(REGISTRY, JSON.parse(readFileSync(EXTRA_REG, 'utf8')));
+
+// --items <id> [out.json]：导出待翻译的块（i / kind / text），不连数据库
+if (process.argv.includes('--items')) {
+  const id = process.argv[process.argv.indexOf('--items') + 1];
+  const fxItems = JSON.parse(readFileSync(new URL(`./x-articles/fx_${id}.json`, import.meta.url), 'utf8'));
+  const parsed = parseArticle(fxItems);
+  const out = { id, title: parsed.title, items: parsed.items.filter((x) => x.kind !== 'media').map(({ i, kind, text }) => ({ i, kind, text })) };
+  const dest = process.argv[process.argv.indexOf('--items') + 2];
+  if (dest && !dest.startsWith('--')) writeFileSync(dest, JSON.stringify(out, null, 1)); else console.log(JSON.stringify(out));
+  process.exit(0);
+}
+
 const raw = readFileSync(new URL('./.env.production', import.meta.url), 'utf8');
 const env = {};
 for (const line of raw.split('\n')) {
@@ -149,6 +164,7 @@ function parseArticle(fx) {
 function buildMarkdown(reg, fx, tr) {
   const { title, created, items } = parseArticle(fx);
   const date = (created || '').slice(0, 10);
+  if (tr.same_lang) return buildSameLangMarkdown(reg, fx, tr, title, date, items);
   const out = [
     '---',
     `title_chs: ${tr.title_chs}`,
@@ -215,6 +231,27 @@ function buildMarkdown(reg, fx, tr) {
   return out.join('\n').trim() + '\n';
 }
 
+
+// 原文已是中文：不做对照，正文原样放出（不套语言块，所有语言模式都可见）
+function buildSameLangMarkdown(reg, fx, tr, title, date, items) {
+  const id = Object.keys(REGISTRY).find((k) => REGISTRY[k] === reg);
+  const out = [
+    '---', `title_chs: ${tr.title_chs}`, `title: ${title}`, 'type: article', `author: ${reg.author}`, `date: '${date}'`, 'publish: true', 'related: []', '---', '',
+    '原文信息：', '',
+    [`- 标题：${title}`, `- 作者：${reg.author}（@${reg.handle}）`, `- 发表日期：${date}`, '- 主题：X 中文长文 · 原文收录', `- 原文链接：[X 推文](https://x.com/${reg.handle}/status/${id})`].join('\n'), '',
+  ];
+  for (const it of items) {
+    if (it.kind === 'media') {
+      out.push(it.type === 'ApiVideo' ? `<video controls preload="metadata"${it.poster ? ` poster="${it.poster}"` : ''} src="${it.url}"></video>` : `![](${it.url})`, '');
+    } else if (it.kind === 'markdown' && !(/^\s*\|.*\|\s*$/m.test(it.text))) {
+      const maxRun = Math.max(0, ...Array.from(it.text.matchAll(/`+/g), (m) => m[0].length));
+      const fence = '`'.repeat(Math.max(4, maxRun + 1));
+      out.push(`${fence}plaintext`, it.text, fence, '');
+    } else out.push(it.text, '');
+  }
+  return out.join('\n').trim() + '\n';
+}
+
 function splitMarkdown(text) {
   // Frontmatter is document metadata, not reader-visible content.
   const body = text.replace(/^---\n[\s\S]*?\n---\n/, '');
@@ -246,7 +283,9 @@ function splitMarkdown(text) {
     buf.push(line);
   }
   if (buf.length) chunks.push(buf.join('\n').trim());
-  const paras = chunks.filter(Boolean).map((content, order_index) => ({ content, order_index }));
+  // 去掉控制字符与孤立代理项，否则 PostgREST 报 invalid input syntax for type json
+  const clean = (t) => t.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '');
+  const paras = chunks.map(clean).filter(Boolean).map((content, order_index) => ({ content, order_index }));
   return [{ title: '', order_index: 0, paragraphs: paras }];
 }
 
@@ -301,7 +340,7 @@ const allFlag = process.argv.includes('--all');
 if (allFlag) {
   for (const id of Object.keys(REGISTRY)) await importOne(id);
 } else {
-  const id = process.argv[2];
-  if (!id) { console.error('usage: import-kol-articles.mjs <id>|--all [--dry] [--refresh]'); process.exit(1); }
-  await importOne(id);
+  const ids = process.argv.slice(2).filter((a) => /^\d{15,}$/.test(a));
+  if (!ids.length) { console.error('usage: import-kol-articles.mjs <id> [<id> ...]|--all [--dry] [--refresh]'); process.exit(1); }
+  for (const id of ids) await importOne(id);
 }

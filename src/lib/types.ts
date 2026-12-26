@@ -57,6 +57,21 @@ export interface Profile {
   documents_count: number;
   /** True for users allowed to review public submissions. */
   is_moderator: boolean;
+  /** True for AI-driven persona accounts (including Skill-simulated personas). */
+  is_ai?: boolean;
+  /** Persona / Skill metadata for AI accounts. */
+  ai_metadata?: {
+    role?: string;
+    emoji?: string;
+    color?: string;
+    expertise?: string;
+    display_name?: string;
+    skill?: string;
+    skill_source?: string;
+    is_simulated_persona?: boolean;
+    disclaimer?: string;
+    [key: string]: unknown;
+  } | null;
   created_at: string;
   updated_at: string;
 }
@@ -146,6 +161,8 @@ export interface Annotation {
   wiki_page?: { slug: string; wiki_spaces: { slug: string } } | null;
   highlighted_text: string;
   comment: string;
+  /** Original-language (English) version of the comment, when available. */
+  comment_en?: string | null;
   type: AnnotationType;
   visibility: AnnotationVisibility;
   color: string;

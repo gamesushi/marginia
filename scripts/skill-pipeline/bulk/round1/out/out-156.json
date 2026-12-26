@@ -1,0 +1,56 @@
+[
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/External_Links/ceb6a2b93ddb.md",
+  "paragraph_hint": "Of course history diverges but Stross",
+  "highlight": "Stross' overdrive imagination is still wild, fun, and troubling",
+  "comment": "这是亚马逊页面上的一条读者短评，不是作者的文章，我只能就这一句说。「又好玩又让人不安」，我觉得这是读科幻的正确反应。科幻不是预测，它是把一个假设推到头，看哪里先出问题。我自己对奇点式叙事保持怀疑，更接近锯齿状的现实：有的能力很快，有的迟迟不来。但不安感本身有价值，它逼你把假设写下来。",
+  "comment_en": "This is a one-line reader review on a store page, not the author's own writing, so I can only speak to this sentence. Fun and unsettling at once seems to me the right reaction to science fiction. It isn't prediction. It pushes one assumption to the end and sees what breaks first. I stay skeptical of clean singularity stories and lean toward a jagged reality: some capabilities come fast, others stall. But the unease has value, because it makes you write your assumptions down."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/draven/KOL合集/AGD_will_change_your_business.md",
+  "paragraph_hint": "爆款是一条相对该账号或该格式表现异常好的帖子",
+  "highlight": "拿发布时间相近的帖子做比较",
+  "comment": "这个做法我认可：先定义基线，再谈异常。拿同一时期的帖子对比，等于控制了时间这个变量，否则你把平台流量波动当成了内容本身的效果。我想补一点，样本很小时，一条爆款可能就是噪声。存下开场和长度很好，但最好再多留一些没爆的对照，不然只是在看幸存者。",
+  "comment_en": "I like this: define the baseline first, then talk about outliers. Comparing posts from the same period controls for time, otherwise you mistake platform traffic swings for the effect of the content. One addition: with a small sample a single hit may just be noise. Saving the opening and the length is good, but keep some non-hits as controls too, or you're only studying survivors."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/External_Links/6800d44389bf.md",
+  "paragraph_hint": "Poll `media:status` and wait until it is `ready`",
+  "highlight": "a post published while it is `processing` uses the original, unadjusted file",
+  "comment": "这段文档写得好，因为它把一个竞态条件讲清楚了：没等状态变成 ready 就发布，用的是原文件，而且不会报错。静默的错最难查。我的习惯是让接口把这种情况变成显式的失败，而不是依靠调用方记得去轮询。不过既然文档已经写明，照着等就行。",
+  "comment_en": "This documentation is good because it spells out a race condition: publish before the status is ready and you get the original file, with no error. Silent wrong behavior is the hardest to debug. My habit would be to make the API fail loudly in that case instead of relying on callers to remember to poll. But since the docs state it plainly, just follow them and wait."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/draven/KOL合集/Graph_engineering_with_Kimi.md",
+  "paragraph_hint": "一个炸掉的节点绝不能拖垮整次运行",
+  "highlight": "问题不是会不会有一个失败，而是有多少个",
+  "comment": "这句话是工程里很朴素的真理：规模一大，失败就是常态。我在训练里也见过，跑得够久，总有一块卡出问题，所以要按会坏来设计。我保留一点：过滤掉返回 null 的节点，要记得统计丢了多少，否则结果悄悄变少，你却以为是完整的。",
+  "comment_en": "This is a plain engineering truth: at scale, failure is the normal case. I've seen it in training too. Run long enough and some piece will break, so you design assuming it will. One reservation: when you filter out the nodes that returned null, count how many you dropped. Otherwise the result quietly shrinks and you believe it is complete."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/External_Links/c495346f700d.md",
+  "paragraph_hint": "Most reward hacks are simple shortcuts",
+  "highlight": "as models become more capable, the reward hacks that we observe have increased in complexity",
+  "comment": "我只能根据这一段说话，其中提到的具体事件我没有去核。这一句的方向我熟悉：奖励怎么写，模型就会怎么找最短的路。能力上去，捷径也更曲折，这是预料之中的。我会把它当成评测设计的问题，不是奇怪的行为。环境越开放，越要先问，这个任务有没有一条我没想到的便宜路径。",
+  "comment_en": "I can only speak to this one paragraph. I haven't checked the specific events it refers to. The direction of the sentence is familiar: whatever you reward, the model finds the shortest path to it. As capability goes up, the shortcuts get more winding, which is expected. I'd treat it as an eval design problem, not strange behavior. The more open the environment, the sooner you ask whether the task has a cheap path you didn't think of."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/External_Links/290a5d33f057.md",
+  "paragraph_hint": "Since pinned reels can sometimes be very old",
+  "highlight": "Since pinned reels can sometimes be very old (and not relevant to your scrape), skipping them just makes sense sometimes.",
+  "comment": "置顶内容常常是最老的，拿它去做分析，数据会被旧样本拖偏。这个选项值得默认关掉：先想清楚你要回答什么问题，再决定哪些样本进得了数据集。要注意它只在 JSON 输入里能设，界面上看不到，很多人就这样一直拿着带偏差的样本在用，却不知道有开关。",
+  "comment_en": "Pinned posts are often the oldest ones, and dragging them into an analysis skews the sample toward the past. It makes sense to have this switch off by default: decide first which question you are answering, then decide which samples earn a place in the dataset. Note that the option only exists in the JSON input and not in the interface, so plenty of people keep working with a biased sample without knowing a switch was there."
+ }
+]

@@ -1,0 +1,379 @@
+{
+  "slug": "elad-gil",
+  "display_name": "Elad Gil",
+  "domain": "tech-ai",
+  "distilled_at": "2026-12-25T07:00:49.546Z",
+  "corpus": {
+    "documents": 3,
+    "paragraphs": 742,
+    "clean_paragraphs": 199,
+    "ranked": 199
+  },
+  "dna": {
+    "clean_paragraphs": 199,
+    "zh_ratio": 0.47,
+    "first_person_ratio": 0.17,
+    "question_ratio": 0.09,
+    "avg_length": 180
+  },
+  "signature_terms": [
+    "spans",
+    "compression",
+    "traces",
+    "packing",
+    "labs",
+    "llm",
+    "agentic",
+    "swarms",
+    "messages",
+    "query",
+    "linear",
+    "brainstore",
+    "cognitive",
+    "品味",
+    "fungible",
+    "duplicated",
+    "claude",
+    "sota",
+    "deduplicate",
+    "dictionary",
+    "zstd",
+    "tokens",
+    "biopharma",
+    "substitution",
+    "raw"
+  ],
+  "principles": [
+    {
+      "id": "p1",
+      "title": "traces × messages × spans",
+      "terms": [
+        "traces",
+        "messages",
+        "spans",
+        "compression"
+      ],
+      "quote": "When we started digging into our own agent traces, we thought we needed a better way to deduplicate messages. [The bitter lesson](/document/25228a78-8ea0-4eeb-a9f6-5565b4c36b80) for us was that our database, [Brainstore](/document/894fe4ce-72ca-482d-a611-763a9c7a65fc), could find more redundancy in…",
+      "evidence": {
+        "document_id": "35d614d1-65c6-488e-8381-6d5e0fa60e6e",
+        "document_title": "Trace 存储的苦涩教训",
+        "paragraph_id": "b07b95b3-b5f2-4ac8-b7fe-1f89682ded71",
+        "order_index": 15,
+        "file_url": "bookhub://bookhub/insights/Elad_Gil/KOL合集/The_bitter_lesson_of_trace_storage.md"
+      },
+      "corroborations": [
+        {
+          "quote": "Even traditional application traces compress roughly twice as well with trace packing, despite not containing any duplicated LLM messages in the first place. So where does the additional compression come from?",
+          "document_title": "Trace 存储的苦涩教训",
+          "paragraph_id": "35fcf44c-775c-4113-bb02-890cd4929d06",
+          "order_index": 39
+        },
+        {
+          "quote": "An interesting side effect of message deduplication is that it can actually make traditional application logs larger.",
+          "document_title": "Trace 存储的苦涩教训",
+          "paragraph_id": "23f946c4-3fa0-4130-8978-fc9f0fd153b1",
+          "order_index": 61
+        }
+      ],
+      "rejects": "",
+      "weight": 15.18,
+      "cluster_size": 14
+    },
+    {
+      "id": "p2",
+      "title": "agentic × years × labs",
+      "terms": [
+        "agentic",
+        "years",
+        "labs",
+        "swarms"
+      ],
+      "quote": "One of the biggest shifts coming this year that the labs are already experiencing is the shift from individual agents or the need to build agentic coordination to default agentic swarms.",
+      "evidence": {
+        "document_id": "04f31f17-0263-4f67-86b9-3145ab34257d",
+        "document_title": "AI 在 2027 年加速 10 倍",
+        "paragraph_id": "7dcb5393-6348-4871-84f0-e0889f7c67dd",
+        "order_index": 193,
+        "file_url": "bookhub://bookhub/insights/Elad_Gil/KOL合集/AI_10X_acceleration_in_2027.md"
+      },
+      "corroborations": [
+        {
+          "quote": "The move to agentic-sigh-swarms will only accelerate this, and ultimately you need [similar swarms for defense](/document/3743cd68-ae05-45fc-85e0-a660c51361b7).",
+          "document_title": "AI 在 2027 年加速 10 倍",
+          "paragraph_id": "30fcbe29-4acd-4458-821f-216a9f40c68a",
+          "order_index": 250
+        },
+        {
+          "quote": "TASTE 1: As we move to agentic enterprise teams and personal AI agents, AI will increasingly choose tools ([which database to spin up?](/document/08f3e571-5d15-403d-9108-7de683b1ea01)), travel destinations, and other thi…",
+          "document_title": "AI 在 2027 年加速 10 倍",
+          "paragraph_id": "9286598b-4a97-4709-aba2-9844099eb0fb",
+          "order_index": 514
+        }
+      ],
+      "rejects": "",
+      "weight": 10.75,
+      "cluster_size": 14
+    },
+    {
+      "id": "p3",
+      "title": "compression × messages × storage",
+      "terms": [
+        "compression",
+        "messages",
+        "storage",
+        "table"
+      ],
+      "quote": "An intuitive optimization is to deduplicate the messages, collapsing O(n²) storage to O(n). However, this turns out to leave a lot of compression and runtime performance on the table. It also makes the experience of querying and using trace data more challenging.",
+      "evidence": {
+        "document_id": "35d614d1-65c6-488e-8381-6d5e0fa60e6e",
+        "document_title": "Trace 存储的苦涩教训",
+        "paragraph_id": "394857fa-41de-4783-acab-262028691904",
+        "order_index": 11,
+        "file_url": "bookhub://bookhub/insights/Elad_Gil/KOL合集/The_bitter_lesson_of_trace_storage.md"
+      },
+      "corroborations": [
+        {
+          "quote": "When production data backs up your benchmark, life is good. We didn’t find a clear relationship between the number of spans per trace and compression ratio, but we did see consistent improvements across the board.",
+          "document_title": "Trace 存储的苦涩教训",
+          "paragraph_id": "4d6777d5-0058-496c-8e04-84461fef31fe",
+          "order_index": 72
+        },
+        {
+          "quote": "The 1% of AI will be massively accelerated. These are people who go AI native and adopt tools aggressively.",
+          "document_title": "AI 在 2027 年加速 10 倍",
+          "paragraph_id": "e0f358b4-1d99-4bcc-b035-fd7b1c4e624a",
+          "order_index": 121
+        }
+      ],
+      "rejects": "",
+      "weight": 9.45,
+      "cluster_size": 9
+    },
+    {
+      "id": "p4",
+      "title": "data × every × packing",
+      "terms": [
+        "data",
+        "every",
+        "packing",
+        "llm"
+      ],
+      "quote": "Keeping the original structure of the data is also useful when you want to query it. For example, if a tool returns an error and the agent sends that error back to the LLM on its next ten calls, you might want to find every span containing that error.",
+      "evidence": {
+        "document_id": "35d614d1-65c6-488e-8381-6d5e0fa60e6e",
+        "document_title": "Trace 存储的苦涩教训",
+        "paragraph_id": "ce5fedd0-0704-40c1-9b8b-08543425d284",
+        "order_index": 55,
+        "file_url": "bookhub://bookhub/insights/Elad_Gil/KOL合集/The_bitter_lesson_of_trace_storage.md"
+      },
+      "corroborations": [
+        {
+          "quote": "Trying to compress these like LLM spans didn’t make sense, which was our second key observation: not every span should be compressed the same way.",
+          "document_title": "Trace 存储的苦涩教训",
+          "paragraph_id": "5490c4e6-5268-46d8-aa7e-afee2cf0e353",
+          "order_index": 51
+        },
+        {
+          "quote": "Dictionary Zstd uses a separate dictionary of shared bytes, so you have to look in more places to decode a single span. We intentionally read more data up front with trace packing.",
+          "document_title": "Trace 存储的苦涩教训",
+          "paragraph_id": "dfe1f130-2f82-4def-85cf-4b105f7799a8",
+          "order_index": 85
+        }
+      ],
+      "rejects": "",
+      "weight": 8.7,
+      "cluster_size": 5
+    },
+    {
+      "id": "p5",
+      "title": "labor × capital × cognitive",
+      "terms": [
+        "labor",
+        "capital",
+        "cognitive",
+        "directly"
+      ],
+      "quote": "In the language of the old framework, the elasticity of substitution between capital and cognitive labor is moving toward infinity. The two become close to perfect substitutes for a growing set of tasks, which is closer to the economist's \"fungible factor\" than anything the traditional models assume…",
+      "evidence": {
+        "document_id": "4485740d-ae18-47f9-8a8c-c7242c97349d",
+        "document_title": "AI 正在让资本与劳动变成同一件事",
+        "paragraph_id": "7c64a068-6a35-42b8-8b9b-ba30e9d8cd39",
+        "order_index": 37,
+        "file_url": "bookhub://bookhub/insights/Elad_Gil/KOL合集/AI_is_making_capital_and_labor_the_same_thing.md"
+      },
+      "corroborations": [
+        {
+          "quote": "Price per unit of work. Inference is priced in tokens, and an agent doing a unit of knowledge work is a purchasable service.",
+          "document_title": "AI 正在让资本与劳动变成同一件事",
+          "paragraph_id": "5f030974-ba9a-4a0a-8a58-779db0981cb3",
+          "order_index": 31
+        },
+        {
+          "quote": "Capital and scale will become increasingly important in this world. As money for the first time directly translates into tokens, and tokens are intelligence, [money can transform into labor directly](/document/216bd6e9-6…",
+          "document_title": "AI 在 2027 年加速 10 倍",
+          "paragraph_id": "9a3d07a0-87ed-499c-86d3-70378638fcb8",
+          "order_index": 133
+        }
+      ],
+      "rejects": "",
+      "weight": 8.55,
+      "cluster_size": 14
+    },
+    {
+      "id": "p6",
+      "title": "spans × reuse × per",
+      "terms": [
+        "spans",
+        "reuse",
+        "per",
+        "traces"
+      ],
+      "quote": "Our internal coding agent traces (88.2% reuse, 281.4 spans/trace, 196.06 MB per trace)",
+      "evidence": {
+        "document_id": "35d614d1-65c6-488e-8381-6d5e0fa60e6e",
+        "document_title": "Trace 存储的苦涩教训",
+        "paragraph_id": "03ea47fa-df57-4c0f-81c7-88d962394876",
+        "order_index": 26,
+        "file_url": "bookhub://bookhub/insights/Elad_Gil/KOL合集/The_bitter_lesson_of_trace_storage.md"
+      },
+      "corroborations": [
+        {
+          "quote": "Production agent traces (92.4% reuse, 552.8 spans/trace, 24.98 MB per trace)",
+          "document_title": "Trace 存储的苦涩教训",
+          "paragraph_id": "e511cdbf-4363-4f92-9bfc-d48e214cdea6",
+          "order_index": 28
+        },
+        {
+          "quote": "We benchmarked three workloads with different levels of message overlap across spans. We call that overlap “reuse.”",
+          "document_title": "Trace 存储的苦涩教训",
+          "paragraph_id": "67a8d72b-4bd7-4557-a400-6ae44af6e024",
+          "order_index": 24
+        }
+      ],
+      "rejects": "",
+      "weight": 8.48,
+      "cluster_size": 4
+    },
+    {
+      "id": "p7",
+      "title": "agentic × tokens × increasingly",
+      "terms": [
+        "agentic",
+        "tokens",
+        "increasingly",
+        "capability"
+      ],
+      "quote": "You can increasingly exchange $ directly into high IQ or high capability* agentic workers / tokens",
+      "evidence": {
+        "document_id": "4485740d-ae18-47f9-8a8c-c7242c97349d",
+        "document_title": "AI 正在让资本与劳动变成同一件事",
+        "paragraph_id": "4e9ea332-97b2-4e34-8ad1-ed77c2594561",
+        "order_index": 7,
+        "file_url": "bookhub://bookhub/insights/Elad_Gil/KOL合集/AI_is_making_capital_and_labor_the_same_thing.md"
+      },
+      "corroborations": [],
+      "rejects": "",
+      "weight": 6.98,
+      "cluster_size": 1
+    },
+    {
+      "id": "p8",
+      "title": "packing × file × dictionary",
+      "terms": [
+        "packing",
+        "file",
+        "dictionary",
+        "zstd"
+      ],
+      "quote": "Here’s what happened to the median .store file size for one customer when we switched from dictionary Zstd to trace packing.",
+      "evidence": {
+        "document_id": "35d614d1-65c6-488e-8381-6d5e0fa60e6e",
+        "document_title": "Trace 存储的苦涩教训",
+        "paragraph_id": "3c2cb391-03a3-46f0-9566-eb38146fa690",
+        "order_index": 17,
+        "file_url": "bookhub://bookhub/insights/Elad_Gil/KOL合集/The_bitter_lesson_of_trace_storage.md"
+      },
+      "corroborations": [
+        {
+          "quote": "Another important design choice with trace packing is that we order documents by trace ID. This lets us look at contiguous blocks of the file (and coalesce the reads) when reading a full trace.",
+          "document_title": "Trace 存储的苦涩教训",
+          "paragraph_id": "82f4acd5-1007-45dd-b3d2-b136eff36950",
+          "order_index": 87
+        }
+      ],
+      "rejects": "",
+      "weight": 6.38,
+      "cluster_size": 2
+    },
+    {
+      "id": "p9",
+      "title": "document × like × compression",
+      "terms": [
+        "document",
+        "like",
+        "compression",
+        "claude"
+      ],
+      "quote": "When we originally wrote this blog post, we detailed exactly how our compression algorithm worked. We have some fans in the industry who really like our ideas, so we didn’t want to make this too easy to replicate.",
+      "evidence": {
+        "document_id": "35d614d1-65c6-488e-8381-6d5e0fa60e6e",
+        "document_title": "Trace 存储的苦涩教训",
+        "paragraph_id": "7cfe1e8e-c331-49ac-b468-a771d2384a48",
+        "order_index": 57,
+        "file_url": "bookhub://bookhub/insights/Elad_Gil/KOL合集/The_bitter_lesson_of_trace_storage.md"
+      },
+      "corroborations": [
+        {
+          "quote": "Companies like Long Lake are buying companies and reworking their industrial lines for AI. Others like [Brain Co](/document/013813a2-dc9c-4987-bb03-d9d98e089df3) or Cognition are helping companies adopt AI and do this re…",
+          "document_title": "AI 在 2027 年加速 10 倍",
+          "paragraph_id": "e87e96f6-5d45-4446-9722-130a5f866ce9",
+          "order_index": 175
+        },
+        {
+          "quote": "就在我即将发布这篇文章时，[Claude Conjectures](/document/3a338bf3-5aa3-4334-9010-68bef32fdee4) 出来了。",
+          "document_title": "AI 在 2027 年加速 10 倍",
+          "paragraph_id": "95b46703-0302-41ab-831d-7db416631be6",
+          "order_index": 433
+        }
+      ],
+      "rejects": "",
+      "weight": 6.06,
+      "cluster_size": 3
+    },
+    {
+      "id": "p10",
+      "title": "risk × progress × enterprise",
+      "terms": [
+        "risk",
+        "progress",
+        "enterprise",
+        "biopharma"
+      ],
+      "quote": "However, this industry has built in regulatory capture and slow down of progress, that will benefit incumbents and give them some breathing room to survive.",
+      "evidence": {
+        "document_id": "04f31f17-0263-4f67-86b9-3145ab34257d",
+        "document_title": "AI 在 2027 年加速 10 倍",
+        "paragraph_id": "a88915f7-af61-4f06-a3c2-576ca229123c",
+        "order_index": 430,
+        "file_url": "bookhub://bookhub/insights/Elad_Gil/KOL合集/AI_10X_acceleration_in_2027.md"
+      },
+      "corroborations": [
+        {
+          "quote": "While there is real risk, anti-progress movements & media may overemphasize some cyber incidents as a way to try to shut down or curtail AI progress.",
+          "document_title": "AI 在 2027 年加速 10 倍",
+          "paragraph_id": "10520770-1764-4520-be85-f07071ab5d43",
+          "order_index": 256
+        },
+        {
+          "quote": "Open source / open weight models continue to be roughly 2 to 3 quarters behind the frontier, but are crucial for startup and new technology deployment.",
+          "document_title": "AI 在 2027 年加速 10 倍",
+          "paragraph_id": "7ae7d9fd-3282-4b7f-bbfc-efd03f68d4b1",
+          "order_index": 547
+        }
+      ],
+      "rejects": "",
+      "weight": 6.01,
+      "cluster_size": 8
+    }
+  ]
+}

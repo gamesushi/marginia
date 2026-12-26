@@ -343,7 +343,7 @@ function PageContent({
   const [selection, setSelection] = useState<{ text: string; rect: DOMRect; start: number | null } | null>(null);
   const [showForm, setShowForm] = useState(false);
   const [color, setColor] = useState('#FBBF24');
-  const { createAnnotation, annotations, currentUserId } = discussion;
+  const { createAnnotation, annotations, currentUserId, canCreateAnnotations } = discussion;
   const [submitting, setSubmitting] = useState(false);
   const locatedId = annotations.find(a => a.id === activeId)?.id;
 
@@ -390,6 +390,10 @@ function PageContent({
 
   const handleSubmit = async (comment: string, visibility: AnnotationVisibility) => {
     if (!selection || selection.start === null || submitting) return;
+    if (!canCreateAnnotations) {
+      toast.error('当前为只读模式，仅版主可发布批注');
+      return;
+    }
     setSubmitting(true);
     const start = selection.start;
     const end = start + selection.text.length;
@@ -448,7 +452,7 @@ function PageContent({
       </div>
 
       {/* Floating "discuss this quote" button */}
-      {selection && !showForm && (
+      {selection && !showForm && canCreateAnnotations && (
         <div
           className="animate-fade-in-up fixed z-50"
           style={{
@@ -495,7 +499,9 @@ function PageContent({
       {/* Hint when discussion is closed */}
       {!discussionOpen && (
         <p className="text-xs text-muted-foreground mt-8 border-t border-border/30 pt-4">
-          划选正文任意文字即可发起讨论，点右上「讨论」查看全部线程
+          {canCreateAnnotations
+            ? '划选正文任意文字即可发起讨论，点右上「讨论」查看全部线程'
+            : '当前为只读模式，仅版主可发布批注；仍可查看已有讨论'}
         </p>
       )}
     </>

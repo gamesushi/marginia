@@ -1,0 +1,336 @@
+{
+ "id": "2112588257104216294",
+ "title": "How To Use Decision Models for Evals",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Co-authored with [Antaripa Saha](https://x.com/doesdatmaksense)."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Decision models have exploded onto the scene recently, starting with TypeSafe’s Jev, followed by Perplexity’s Decider, Liquid’s d1, Cloudflare’s Clef, and OpenAI’s Decisions API. These models promise fast, inexpensive classification."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Decision models are an appealing low-cost alternative to LLM judges for automated evals. But whether they’re the right choice depends on the cost, performance, and latency requirements of your use case."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "We’ve also noticed people using the default decision threshold of 0.50 without checking whether it works well for their task. This can leave a lot of performance on the table."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "In this post, we’ll start by showing how to tune thresholds to get the best results from decision models. With those thresholds tuned, we’ll compare cost and performance to help you assess which model fits your use case. Finally, we’ll explore how to interpret model scores when deciding whether to act, and how calibration can make them more useful as confidence estimates."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "The charts below are static previews. For the best reading experience, I recommend reading this post on [hamel.dev](https://hamel.dev/blog/posts/decision-model-evals/), where you can explore the interactive charts."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "[Read on hamel.dev](https://hamel.dev/blog/posts/decision-model-evals/)"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "## What we tested"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "We used 100 traces, or logs of conversations and actions, from an apartment leasing agent. The task is to identify traces containing an error, such as a failed booking or a missed handoff to a human. We used the same dataset and broad failure-finding task in our [prior post on automated evals](https://parlance-labs.com/blog/posts/auto-evals/). Here, each decision model returns a failure probability for each trace."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "We tested Jev 1.13, Perplexity Decider 1.1 27B, Liquid d1 and d1-ultra, Cloudflare Clef Flash, and OpenAI Decisions (GPT-6 Luna). Each model received the same evaluation criteria. The [appendix](https://hamel.dev/blog/posts/decision-model-evals/#evaluation-prompt) shows the prompt and the structured version used for Jev."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "We compare models on two dimensions:"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- Performance: We compare each model’s predictions with traces that people have reviewed and labeled as passing or failing. This measures how well the model catches failures while avoiding false alarms."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "- Cost: We calculate API cost from token usage and the provider’s prices."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "For brevity, we leave latency aside because it depends on factors outside this experiment’s control."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "## Understanding decision thresholds"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "We assign each trace one of two labels, pass or fail. This is a [binary pass/fail eval](https://hamel.dev/blog/posts/evals-faq/why-do-you-recommend-binary-passfail-evaluations-instead-of-1-5-ratings-likert-scales.html), which we recommend because it encourages clear criteria and is easier to align with human preferences."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Each decision model returns a score from 0 to 1 that estimates how likely a trace is to contain a failure. The APIs turn this score into a decision using a default decision threshold of 0.50. Traces with scores at or above the threshold are flagged as failures. Using this default without checking it against your data can give you subpar results."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "For example, a model could assign every failure a score of 0.40 and every passing trace a score of 0.10. Even though this model classifies traces perfectly at a threshold of 0.30, the default threshold of 0.50 would catch nothing."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "In practice, scores for failures and passing traces will overlap. Lowering the threshold catches more failures but can also raise more false alarms. Choosing a threshold means balancing:"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "- Precision: The share of flagged traces that contain a known failure."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "- Recall: The share of known failures that the model catches."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "The right tradeoff depends on your business goals. For example, criminal trials set a high bar for conviction to avoid convicting innocent people, emphasizing precision. Cancer screening may emphasize recall, accepting more false alarms to miss fewer cases. For this comparison, we’ll give precision and recall equal weight using the [F1 score](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html), their harmonic mean. F1 ranges from 0 to 1, and higher is better."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "The curves below show how each model scores failures (orange) and passing traces (blue). Taller parts of a curve mean more scores from that class fall in that range. Scores at or above the dashed threshold line are flagged. Use the toggle to compare 0.50 with Optimized for best F1, which chooses a threshold for each model."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "[Explore the interactive chart on hamel.dev](https://hamel.dev/blog/posts/decision-model-evals/#understanding-decision-thresholds)"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "OpenAI separates the two classes best on this task, which is also reflected in its higher F1 score."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "It’s also important not to blindly maximize F1 without thinking about your minimum requirements for the classifier to be useful. For example, if this classifier is used for an automated alerting system, I would want a minimum of 80% on both precision and recall so that I’m minimizing false alarms while catching a sufficient number of failures."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "The chart below shows how precision and recall change at different thresholds. The shaded region marks where both reach at least 80%."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "[Explore the interactive chart on hamel.dev](https://hamel.dev/blog/posts/decision-model-evals/#understanding-decision-thresholds)"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Perplexity, Liquid d1-ultra, and OpenAI Decisions meet our requirements, but we still need to choose a decision threshold within the shaded region for each model. In the next section, we’ll discuss how to tune those thresholds."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Tuning the decision threshold"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "For this example, we’ll optimize F1. For our candidates, we’ll restrict tuning to thresholds that meet both 80% minimums on the training data whenever possible. We leave the other models unconstrained to illustrate the effect of tuning."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "With labeled traces and saved model scores, you can ask a coding agent to tune the thresholds. Below is an example prompt you can modify for your use case:"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "> Using my saved model scores and binary labels (1 means failure), tune a decision threshold to maximize F1 while requiring at least 80% precision and 80% recall. Use stratified five-fold cross-validation, choosing thresholds on the training examples and measuring performance on the remaining examples. If comparing models, use the same splits for each. Only select thresholds that meet both minimums on the training examples. If none qualifies, report that rather than relaxing either requirement. Report validation precision, recall, and F1, along with any splits where no threshold qualified or validation performance fell below my minimums. Compare with the default threshold of 0.50. Reuse the saved scores without making new model calls."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Here’s how tuning for F1 changed each model’s performance. We group the three candidates from the precision-recall chart together and show the other models in gray to illustrate how much tuning can help."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "[Explore the interactive chart on hamel.dev](https://hamel.dev/blog/posts/decision-model-evals/#tuning-the-decision-threshold)"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Our candidate models gained less from F1 tuning than Liquid d1 and Clef Flash, which fell below our minimums. However, even a small shift in precision and recall can affect business costs or the user experience, so choose the tradeoff deliberately. In practice, it’s unlikely that precision and recall are equally important (as we assumed in this post with F1). For example, the [F-beta score](https://scikit-learn.org/stable/modules/model_evaluation.html#precision-recall-f-measure-metrics) lets you give precision more weight with beta below 1, or recall more weight with beta above 1. Optimizing a different metric could lead to different thresholds and results."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "## Performance versus cost"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "The chart below compares each model’s F1 (after tuning) against cost, focused on our remaining candidates:"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "[Explore the interactive chart on hamel.dev](https://hamel.dev/blog/posts/decision-model-evals/#performance-versus-cost)"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "The dashed line shows the Pareto frontier among our remaining candidates. For any given F1 score, it identifies the cheapest candidate that meets or exceeds that score. This particular chart is a bit silly as there are only three options, but it’s a useful illustration for how to think about cost vs. performance."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Perplexity was the cheapest of these candidates at 0.82 cents per 100 eval runs, with an F1 of 0.79. OpenAI Decisions reached an F1 of 0.87 at 3.72 cents per 100 eval runs, about 4.5 times the cost."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "## Can we trust the probabilities?"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Beyond pass/fail evals, you may want to use a decision model’s score as a confidence estimate. But can you take that number literally? For a score of 0.80 to mean an 80% chance of failure, roughly 80% of traces with similar scores should contain failures."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "The chart below shows each model’s probability calibration: how closely its predicted probabilities match observed outcomes. Each point represents about 20 traces with similar scores. A point on the diagonal means the predicted probability matches the failure rate in that group. Above the line, the model underestimates the risk of failure. Below it, the model overestimates that risk."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "If the predicted probabilities don’t match the observed outcomes, we can adjust them using another model. The second panel shows one method, Platt scaling, which fits a simple curve to make that adjustment."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "[Explore the interactive chart on hamel.dev](https://hamel.dev/blog/posts/decision-model-evals/#can-we-trust-the-probabilities)"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "Perplexity, Liquid d1, and Clef Flash move closer to the diagonal after calibration. For example, one group of Clef Flash traces had an average predicted failure probability of about 8%, but 60% contained failures."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Jev and Liquid d1-ultra were already well calibrated on this dataset and needed little adjustment."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Platt scaling isn’t always the best fit. For example, OpenAI’s probabilities got slightly worse with the version of Platt scaling we used. You can direct your coding agent to perform calibration with the following prompt:"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "> Using my saved failure probabilities and binary labels (1 means failure), test whether Platt scaling improves each model’s probabilities. Use stratified five-fold cross-validation with the same splits for every model. Fit the calibration mapping on each training split and apply it to the remaining traces. Fit on log-odds, clipping probabilities away from 0 and 1 first. Plot predicted probabilities against observed failure rates before and after calibration. Report Brier scores (lower is better), and explain which models improved or got worse. Reuse the saved scores without making new model calls."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "## Prompt tuning and evaluator scope"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "We kept the eval task in this post broad to make the differences between models easier to see. In practice, we recommend building [a separate judge for each failure mode](https://hamel.dev/blog/posts/evals-faq/what-should-i-do-when-i-cant-get-my-llm-judge-to-agree-with-human-reviewers.html). With a narrower task and more specific guidance, we expect the performance gaps between models to shrink."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "I like to start with a larger model that has acceptable performance on a task and then try smaller models to see if they can match the larger model’s performance for less cost. Prompt tuning can also be helpful if you have high-quality labels. I discuss how to craft a good judge prompt [in this post](https://hamel.dev/blog/posts/llm-judge/index.html)."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "## Putting these ideas into practice"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "For this particular dataset, OpenAI had breakout performance at a higher cost. Perplexity and Liquid d1-ultra offer lower-cost options with lower performance. We have observed that model performance varies substantially across tasks and datasets, which means it’s important to measure things yourself."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "To recap:"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "- Once you’re satisfied with your [judge’s prompt](https://hamel.dev/blog/posts/llm-judge/index.html), set minimum precision and recall requirements for your use case. Rule out models that cannot meet these."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "- Tune each model’s decision threshold before comparing performance. Choose a precision-recall tradeoff that fits your business goals. Be intentional, don’t just use F1 score because this post did!"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "- If you want to use scores as confidence estimates, check whether the probabilities match observed outcomes. Calibration can help, but you need to measure whether it improves them."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "- Weigh performance against cost and latency for your workload."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "This process is iterative. You may improve the prompt, then need to tune the threshold again or revisit calibration. In this post, we focused on threshold tuning and calibration because we’ve seen many people use decision models off the shelf without considering these factors."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "You might also be wondering how decision models stack up to LLMs. OpenAI Decisions uses GPT-6 Luna, which delivered our highest F1 at the highest cost, suggesting that harder eval tasks may justify paying more for an LLM. In a [broader comparison](https://www.randalolson.com/2026/10/14/when-to-use-a-decision-model-instead-of-an-llm/), Randy Olson found that decision models could match LLMs on classification and routing at lower cost, while LLMs pulled ahead on tasks requiring knowledge and reasoning."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "None of the ideas discussed in this post are new. Choosing a precision-recall tradeoff, tuning thresholds and comparing performance vs. cost are part of evaluating any classifier. To learn more about these fundamentals, I recommend [Machine Learning with Python Cookbook, 2nd Edition](https://www.oreilly.com/library/view/machine-learning-with/9781098135713/) by Kyle Gallatin and Chris Albon."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Finally, if you’re a data scientist or ML engineer wondering where you belong in the AI age, these are skills you already have. It’s time to [get revenge](https://hamel.dev/blog/posts/revenge/) 🙂."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "P.S. I share articles like this and what I’m learning about building AI products in [my newsletter](https://ai.hamel.dev/). To learn more about evals, Shreya Shankar and I co-authored [AI Evals for AI Engineers](https://www.amazon.com/dp/B0GTYQTYDP), published by O’Reilly."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "P.P.S. This post has lots of footnotes. You can read them on [hamel.dev](https://hamel.dev/blog/posts/decision-model-evals/)."
+  }
+ ]
+}

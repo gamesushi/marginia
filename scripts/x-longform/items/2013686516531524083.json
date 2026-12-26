@@ -1,0 +1,1081 @@
+{
+ "id": "2013686516531524083",
+ "title": "The Math Needed for Trading (Complete Roadmap)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "I'm going to break down the essential math you need for trading. I'll also share the exact roadmap and resources that helped me personally."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Let's get straight to it."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "This roadmap is for traders who want to use data."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Whether that's backtesting strategies, building algorithms, or running systematic approaches."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "If you want to trade based on evidence, patterns, and probability—this is your foundation."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "I – Statistics and Probability"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "The foundation of extracting signal from noise"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Every price move is a combination of signal and randomness."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Statistics gives you the tools to separate the two."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "1.1 Sample Size and the Law of Large Numbers"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Sample size is crucial because it leads to the Law of Large Numbers."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "The bigger your sample, the closer your results get to the true expectation."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "In trading: more trades = more accurate backtest."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "A strategy that's 10-0 in backtesting isn't impressive. It's insufficient data."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "A strategy that has hundreds or thousands tells you something real about edge."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "This is why you need years of data and hundreds of trades before trusting a backtest."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Plus it needs to be out of sample."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "1.2 Central Tendency: Finding the Middle"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Mean: Add all values and divide by count"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Moving averages are just rolling means."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Median: The middle value when sorted"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Better than mean when outliers exist (and they always exist in trading)."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "If you have 9 small losses and 1 massive Black Swan event, median shows the typical outcome better than mean."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Mode: Most frequent value"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Almost useless in continuous data like prices. Occasionally useful for analyzing price clustering at round numbers."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Expected Value: Weighted average of all possible outcomes"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "This is what you're actually trying to maximize in trading: (Win% × Avg Win) - (Loss% × Avg Loss)"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "1.3 Spread: How Much Things Vary"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Variance: Average of squared differences from the mean"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Mathematical foundation of risk."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Standard Deviation: Square root of variance"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Same information as variance, but in the same units as your data (dollars, percent, etc.)"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "This becomes volatility when applied to returns."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Every position sizing formula uses volatility. Every risk metric uses standard deviation."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "If you don't understand this, you can't size positions intelligently."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "1.4 Correlation: Do Things Move Together?"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Covariance: Raw measure of how two variables co-move"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Positive = tend to move together\nNegative = tend to move opposite\nZero = no relationship"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Correlation: Standardized covariance from -1 to +1"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "This tells you if your strategies are actually independent."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Running 3 momentum strategies on correlated assets gives you 3x the size but not 3x the diversification."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Correlation = 0.9? You basically have one strategy.\nCorrelation = 0.2? Now you have real diversification."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "1.5 Probability Distributions"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Different types of randomness follow different patterns."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Normal (Gaussian): The bell curve"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Many models assume normality; real returns are heavy‑tailed, so Gaussian approximations can understate crashes"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Binomial: Binary outcomes"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Win or lose. Up day or down day. Used for modeling discrete events."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Uniform: Everything equally likely"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Useful as a baseline assumption when you have no information."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Understanding which distribution fits your data determines which statistical tools work."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "1.6 Central Limit Theorem"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Why normal distributions show up everywhere:"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "The average of many random variables approaches a normal distribution, regardless of the underlying distribution."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "This means:"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "- Portfolio returns are more normal than individual stock returns"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "- Average of 100 trades is more predictable than any single trade"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "- Even if individual outcomes are messy, aggregates become clean"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "This justifies using normal-based statistics even when individual data points aren't normal."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "1.7 Conditional Probability"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "The probability of X given Y."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Markets have regimes. Your strategy performs differently in different conditions."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Example:"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "- P(strategy wins) might be 55%"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "- P(strategy wins | VIX > 30) might be 35%"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "- P(strategy wins | VIX < 15) might be 70%"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "Understanding conditional probabilities lets you filter for favorable conditions."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "1.8 Bayes' Theorem"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "How to update your beliefs when new evidence arrives."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "Prior belief + New evidence = Updated belief"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Example:"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "- You think a stock has 60% chance of going up tomorrow"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "- Earnings come out and beat expectations"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "- What's the new probability?"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "Bayes' Theorem gives you a systematic way to update probabilities based on new information."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Critical for adaptive strategies and regime-based trading."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "1.9 Maximum Likelihood Estimation"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "How do you find the best parameters for a model?"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "MLE says: pick the parameters that make your observed data most likely."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "This is why we minimize squared error in regression—it's the maximum likelihood solution under Gaussian noise."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "Understanding MLE explains why loss functions are designed the way they are."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "1.10 Regression Models"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "Linear Regression: Fit a line to data"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "Used for:"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "- Mean reversion (price deviates from trend line, reverts back)"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "- Predicting continuous values"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "- Understanding relationships between variables"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "Logistic Regression: Predict binary outcomes"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "Used for:"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "- Up/down day prediction"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "- Win/loss probability"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "- Binary classification"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Both are building blocks for more complex models."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "II – Linear Algebra"
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "The math of portfolios"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "Once you're trading multiple positions or running multiple strategies, you're doing linear algebra."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "2.1 Scalars, Vectors, Matrices"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "Scalar: Single number"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "Example: One day's return for one stock"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "Vector: Column of numbers"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "Example: Returns for 10 different stocks on the same day"
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "Matrix: Grid of numbers"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "Example: 252 days of returns for 10 stocks (252×10 matrix)"
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "Your portfolio is a weighted sum of vectors. Risk calculation is matrix multiplication."
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "2.2 Matrix Operations"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "Addition: Combine signals or returns"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "Multiplication: Apply weights to positions"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "Transpose: Flip rows and columns (needed for many calculations)"
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "Example: Portfolio return = (weight vector) × (return vector)"
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "2.3 Eigenvalues and Eigenvectors"
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "These reveal the \"principal directions\" of your data."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "In trading:"
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "- Which factors actually drive your portfolio?"
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "- How many independent sources of return do you have?"
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "- What's your true diversification?"
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "Used in:"
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "- Risk modeling"
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "- Portfolio optimization"
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "2.4 Decomposition Methods"
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "Singular Value Decomposition (SVD): Break a matrix into simpler components"
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "Principal Component Analysis (PCA): Find the most important patterns in data"
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "Real application:"
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "You have 50 technical indicators. Most are correlated."
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "PCA finds the 5 underlying \"factors\" that explain 90% of the variation."
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "Now you can trade on 5 independent signals instead of 50 noisy ones."
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "III – Time Series Analysis"
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "Markets have memory and structure"
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "Today's price depends on yesterday's. Volatility clusters. Trends persist."
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "Time series analysis models these dependencies."
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "4.1 Stationarity"
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "A time series is stationary if its statistical properties stay constant over time."
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "Most statistical tests assume stationarity."
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "Problem: Markets aren't stationary."
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "Volatility changes. Correlations shift. Market structure evolves."
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "A strategy that works on stationary data might fail when the underlying process changes."
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "This is why strategies decay, and the market regime shift,s and your model assumes it hasn't."
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "4.2 Autocorrelation"
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "How much does today's value depend on yesterday's?"
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "Positive autocorrelation: Yesterday up → today likely up (momentum)"
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "Negative autocorrelation: Yesterday up → today likely down (mean reversion)"
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "Zero autocorrelation: No pattern (random walk)"
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "4.3 ARIMA Models"
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "AutoRegressive Integrated Moving Average"
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "Framework for forecasting time series."
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "AR (AutoRegressive): Today depends on previous days"
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "I (Integrated): Account for trends"
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "MA (Moving Average): Today depends on previous errors"
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "Used for predicting returns, volatility, or any variable that evolves over time."
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "4.4 GARCH Models"
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "Generalized AutoRegressive Conditional Heteroskedasticity"
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "Fancy name for: \"Volatility clusters and changes over time.\""
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "After a big move, expect more volatility."
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "After calm periods, expect continued calm."
+  },
+  {
+   "i": 153,
+   "kind": "text",
+   "text": "If you're sizing positions based on recent volatility (which you should), GARCH formalizes this."
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "4.5 Cointegration"
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "Two assets can both be non-stationary (trending), but their difference is stationary."
+  },
+  {
+   "i": 156,
+   "kind": "text",
+   "text": "Example:"
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "Stock A: trends from $50 to $150 over time"
+  },
+  {
+   "i": 158,
+   "kind": "text",
+   "text": "Stock B: trends from $45 to $135 over time"
+  },
+  {
+   "i": 159,
+   "kind": "text",
+   "text": "Spread (A - B): oscillates around $5"
+  },
+  {
+   "i": 160,
+   "kind": "text",
+   "text": "The spread is stationary even though both stocks trend."
+  },
+  {
+   "i": 161,
+   "kind": "text",
+   "text": "This is the foundation of pairs trading."
+  },
+  {
+   "i": 162,
+   "kind": "text",
+   "text": "You're not betting on direction. You're betting the spread returns to normal."
+  },
+  {
+   "i": 163,
+   "kind": "text",
+   "text": "IV – Risk Management Math"
+  },
+  {
+   "i": 164,
+   "kind": "text",
+   "text": "How to not blow up"
+  },
+  {
+   "i": 165,
+   "kind": "text",
+   "text": "Edge doesn't matter if you size wrong."
+  },
+  {
+   "i": 166,
+   "kind": "text",
+   "text": "5.1 Value at Risk (VaR)"
+  },
+  {
+   "i": 167,
+   "kind": "text",
+   "text": "Maximum expected loss at a given confidence level."
+  },
+  {
+   "i": 168,
+   "kind": "text",
+   "text": "95% VaR = $5,000 means:"
+  },
+  {
+   "i": 169,
+   "kind": "text",
+   "text": "95% of the time, you won't lose more than $5,000."
+  },
+  {
+   "i": 170,
+   "kind": "text",
+   "text": "But 5% of the time, you might lose more (possibly much more)."
+  },
+  {
+   "i": 171,
+   "kind": "text",
+   "text": "5.2 Sharpe Ratio"
+  },
+  {
+   "i": 172,
+   "kind": "text",
+   "text": "Risk-adjusted return"
+  },
+  {
+   "i": 173,
+   "kind": "text",
+   "text": "Sharpe = (Return - Risk-Free Rate) / Volatility"
+  },
+  {
+   "i": 174,
+   "kind": "text",
+   "text": "Measures how much return you get per unit of risk."
+  },
+  {
+   "i": 175,
+   "kind": "text",
+   "text": "Two strategies with same return but different volatility have different Sharpe ratios."
+  },
+  {
+   "i": 176,
+   "kind": "text",
+   "text": "Lower volatility = higher Sharpe = better risk-adjusted performance."
+  },
+  {
+   "i": 177,
+   "kind": "text",
+   "text": "5.3 Maximum Drawdown"
+  },
+  {
+   "i": 178,
+   "kind": "text",
+   "text": "Biggest peak-to-trough loss."
+  },
+  {
+   "i": 179,
+   "kind": "text",
+   "text": "More intuitive than volatility for most people."
+  },
+  {
+   "i": 180,
+   "kind": "text",
+   "text": "Critical question: Can you psychologically handle that?"
+  },
+  {
+   "i": 181,
+   "kind": "text",
+   "text": "Can your account survive it without hitting margin calls?"
+  },
+  {
+   "i": 182,
+   "kind": "text",
+   "text": "5.5 Monte Carlo Simulation"
+  },
+  {
+   "i": 183,
+   "kind": "text",
+   "text": "Your backtest shows one sequence of trades."
+  },
+  {
+   "i": 184,
+   "kind": "text",
+   "text": "Monte Carlo randomizes the order and runs thousands of simulations."
+  },
+  {
+   "i": 185,
+   "kind": "text",
+   "text": "Why this matters:"
+  },
+  {
+   "i": 186,
+   "kind": "text",
+   "text": "Maybe your backtest got lucky with trade sequencing."
+  },
+  {
+   "i": 187,
+   "kind": "text",
+   "text": "Maybe the worst drawdown hasn't happened yet."
+  },
+  {
+   "i": 188,
+   "kind": "text",
+   "text": "Monte Carlo shows the range of possible outcomes, not just the one path you observed."
+  },
+  {
+   "i": 189,
+   "kind": "text",
+   "text": "VVI – How I Actually Learned This"
+  },
+  {
+   "i": 190,
+   "kind": "text",
+   "text": "Here's some great books on the topics and even further knowledge."
+  },
+  {
+   "i": 191,
+   "kind": "text",
+   "text": "Quantitative Trading by Ernie Chan"
+  },
+  {
+   "i": 192,
+   "kind": "text",
+   "text": "How to build your own algorithmic trading business."
+  },
+  {
+   "i": 193,
+   "kind": "text",
+   "text": "Algorithmic Trading by Ernie Chan"
+  },
+  {
+   "i": 194,
+   "kind": "text",
+   "text": "Winning strategies and their rationale."
+  },
+  {
+   "i": 195,
+   "kind": "text",
+   "text": "Time Series Analysis by Hamilton"
+  },
+  {
+   "i": 196,
+   "kind": "text",
+   "text": "The definitive reference. Dense but comprehensive."
+  },
+  {
+   "i": 197,
+   "kind": "text",
+   "text": "Analysis of Financial Time Series by Tsay"
+  },
+  {
+   "i": 198,
+   "kind": "text",
+   "text": "Focused specifically on financial applications."
+  },
+  {
+   "i": 199,
+   "kind": "text",
+   "text": "The Mathematics of Money Management by Ralph Vince"
+  },
+  {
+   "i": 200,
+   "kind": "text",
+   "text": "Classic text on position sizing."
+  },
+  {
+   "i": 201,
+   "kind": "text",
+   "text": "Testing and Tuning Market Trading Systems by Timothy Masters"
+  },
+  {
+   "i": 202,
+   "kind": "text",
+   "text": "How to test strategies without overfitting."
+  },
+  {
+   "i": 203,
+   "kind": "text",
+   "text": "VI – What You Actually Need"
+  },
+  {
+   "i": 204,
+   "kind": "text",
+   "text": "You don't need all of this to start."
+  },
+  {
+   "i": 205,
+   "kind": "text",
+   "text": "But you need to know what you don't know."
+  },
+  {
+   "i": 206,
+   "kind": "text",
+   "text": "Minimum for backtesting strategies:"
+  },
+  {
+   "i": 207,
+   "kind": "text",
+   "text": "- Mean, median, standard deviation"
+  },
+  {
+   "i": 208,
+   "kind": "text",
+   "text": "- Correlation"
+  },
+  {
+   "i": 209,
+   "kind": "text",
+   "text": "- Basic probability"
+  },
+  {
+   "i": 210,
+   "kind": "text",
+   "text": "- Sharpe ratio, max drawdown"
+  },
+  {
+   "i": 211,
+   "kind": "text",
+   "text": "Start with statistics."
+  },
+  {
+   "i": 212,
+   "kind": "text",
+   "text": "That alone separates you from most newcomers."
+  },
+  {
+   "i": 213,
+   "kind": "text",
+   "text": "Thanks for reading."
+  },
+  {
+   "i": 214,
+   "kind": "text",
+   "text": "– Mounir"
+  }
+ ]
+}

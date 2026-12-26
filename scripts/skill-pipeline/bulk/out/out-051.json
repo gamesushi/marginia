@@ -1,0 +1,110 @@
+[
+  {
+    "persona": "elon-musk",
+    "mode": "peer",
+    "document": "bookhub://bookhub/insights/X_Longform/addyosmani/KOL合集/A_practical_guide_to_shipping_with_Claude_Code.md",
+    "paragraph_hint": "The watch will merge the base branch",
+    "highlight": "anyone who has the ability to land changes on the base branch has the ability to run commands on your machine during the watch",
+    "comment": "这条警告写在点子上：权限是一条链，不是一个开关。谁能合并到基础分支，谁就等于坐到了你的终端前。我做火箭时也是这样查的，先问哪些人、哪些指令能碰到关键系统，再谈效率。作者把风险说清楚，并且限定只在信得过的仓库里开监视，这是对的。我想再加一条：不信任的仓库，默认就不该有这个功能，删掉比提醒更可靠。",
+    "comment_en": "The warning is right, and it points at the real structure: permission is a chain, not a switch. Whoever can land changes on the base branch effectively sits at your keyboard. In rocket work I check the same thing first: which people and which commands can touch the critical system, before anyone talks about speed. Limiting the watch to repos you trust is sensible. I would go one step further. For an untrusted repo the feature should not exist by default. Deleting the path is more reliable than printing a reminder."
+  },
+  {
+    "persona": "karpathy",
+    "mode": "peer",
+    "document": "bookhub://bookhub/insights/X_Longform/addyosmani/KOL合集/A_practical_guide_to_shipping_with_Claude_Code.md",
+    "paragraph_hint": "If a ruleset only needs one approval",
+    "highlight": "Claude's approvals count as real approvals on GitHub",
+    "comment": "Imo 这句是全文最该抄下来的。审批从人换成模型，GitHub 照样当成真批准，规则本身没变，变的是谁在点头。一个会出错、会被提示词带偏的系统，在流程里只占一个席位，这个席位就得按它的可靠度来配。我的做法是先把策略和分支规则放在一起读一遍，再决定模型能单独通过哪一类改动，其余必须有人签。",
+    "comment_en": "Imo this is the sentence to copy out of the whole piece. The approval moved from a person to a model, GitHub counts it as a real one, and the rules did not change. Only who nods changed. A system that can be wrong, or steered by a prompt, now holds a seat in the process, so that seat should be sized to how reliable the system is. What I would do: read the policy and the branch rules together first, then decide which kinds of change the model may approve alone, and require a human signature on the rest."
+  },
+  {
+    "persona": "elon-musk",
+    "mode": "peer",
+    "document": "bookhub://bookhub/insights/X_Longform/addyosmani/KOL合集/Getting_the_most_out_of_Opus_5_6.md",
+    "paragraph_hint": "Then every run got the same review feedback",
+    "highlight": "Opus 5.6's board passed in four of five",
+    "comment": "这段数字别只看「五次过四次」。文中自己交代了：跑完以后改了部分检查，再重跑，按原始检查只剩五次过两次。所以真正的数字是后一个。我看测试结果先问一件事：检查标准是不是在看到结果之后才动的。动过，就得拿动之前的口径对比。好在作者把两个数都写出来了，这比多数发布稿诚实。",
+    "comment_en": "Do not stop at four of five. The text itself says some checks were corrected after the runs started and the last round was rerun, and on the original checks Opus 5.6 passed in two of five. That second figure is the one to use. When I read test results my first question is whether the checks moved after the results were seen. If they did, compare on the old standard. Credit to the author for printing both numbers. Most launch posts print only the better one."
+  },
+  {
+    "persona": "karpathy",
+    "mode": "peer",
+    "document": "bookhub://bookhub/insights/X_Longform/addyosmani/KOL合集/Getting_the_most_out_of_Opus_5_6.md",
+    "paragraph_hint": "Opus 5.6 does more checks than Opus 5.5 and waits",
+    "highlight": "write a fix, test it on a small cluster, realize that the fix didn't work, and then write a second fix",
+    "comment": "这才是 agent 该有的样子：写、测、发现不对、再写。更慢，但慢得有理由。作者最后那句说得也准，迁移值得等，改一行文案不值得。我想补一点：现在这个取舍还得人来选。imo 下一步是让系统自己判断这次改动值不值得验证，而不是靠用户在提示里写「慢一点」。",
+    "comment_en": "This is what an agent loop should look like: write, test, notice it failed, write again. It is slower, but slower for a reason. The author's last line is also right: worth waiting for on a migration, not worth it for one line of copy. What I would add is that the human still makes that call today. Imo the next step is the system judging for itself whether a change deserves the extra checking, instead of the user typing please be slower into the prompt."
+  },
+  {
+    "persona": "elon-musk",
+    "mode": "peer",
+    "document": "bookhub://bookhub/insights/X_Longform/AaronYiaazw/KOL合集/zh_2095139268142174487.md",
+    "paragraph_hint": "渲染完成以后，还要从最终视频里抽一些画面检查",
+    "highlight": "机器显示全部通过，只能说明这个项目可以正常运行",
+    "comment": "对，通过测试不等于产品对。这一步是整套流程里最便宜、也最容易被省掉的。我造车时也一样，传感器全绿，工人上手摸一遍，才会发现问题。作者坚持从头到尾看一遍成片，这笔时间花得值。做 skill 的人该把这一步写进流程里，别指望自觉。",
+    "comment_en": "Right: passing is not the same as correct. This is the cheapest step in the whole pipeline and the one most often skipped. On a car line it is the same. Every sensor reads green, then a person puts a hand on the part and finds the problem. Watching the finished video end to end is time well spent. Whoever builds the skill should write that step into the process itself, because nobody can rely on discipline to do it every time."
+  },
+  {
+    "persona": "karpathy",
+    "mode": "peer",
+    "document": "bookhub://bookhub/insights/X_Longform/AaronYiaazw/KOL合集/zh_2095139268142174487.md",
+    "paragraph_hint": "不然后面图片一多，很容易对不上",
+    "highlight": "分镜表确定以后，后面的生图提示词、图片文件名、旁白片段和剪辑时间，都按照同一套编号走",
+    "comment": "这是个小细节，但它是整条流水线能跑起来的关键：一个稳定的主键。LLM 每一步的输出都带随机性，只有靠编号这类确定的东西把各步串起来，才能出错时回头定位到哪一步。我读这段会想到数据库的 id，不是什么高深技巧，却是 Software 3.0 里最缺的那种朴素工程。",
+    "comment_en": "A small detail, but it is what lets the whole pipeline run: one stable key. Every LLM step has some randomness in its output, so only deterministic things like numbering can tie the steps together and let you trace back to the step that went wrong. I read this and think of a database id. Nothing fancy, and it is exactly the plain engineering that Software 3.0 workflows tend to lack."
+  },
+  {
+    "persona": "elon-musk",
+    "mode": "peer",
+    "document": "bookhub://bookhub/insights/X_Longform/ai_xiaomu/KOL合集/zh_2101135680168771979.md",
+    "paragraph_hint": "再用你的程序把这些小答案组合起来",
+    "highlight": "不要问大而空的问题，要把它拆成一堆又小又具体的小问题",
+    "comment": "拆问题这个方向我同意，我也是这样看火箭：别问「怎么便宜」，问每个零件的原料多少钱、加工多出了多少。但要补一句：拆到什么程度要看每个小问题能否被验证。能验证的才值得拆，拆出来答不了对错的，只是把含糊分成了一百份。",
+    "comment_en": "I agree with the direction. I look at rockets the same way: do not ask how to make it cheap, ask what each part's raw material costs and how much the machining adds. One condition, though: break a question down only as far as each piece can be checked. Pieces you can verify are worth having. Pieces whose answers cannot be judged right or wrong are just vagueness cut into a hundred servings."
+  },
+  {
+    "persona": "karpathy",
+    "mode": "peer",
+    "document": "bookhub://bookhub/insights/X_Longform/ai_xiaomu/KOL合集/zh_2101135680168771979.md",
+    "paragraph_hint": "更关键的是官方给的一个硬保证",
+    "highlight": "它在数学上不可能填错格式，也不可能给你一个表格之外的答案",
+    "comment": "格式有硬保证，是真的有用，下游代码终于不用再抠字符串了。但要分清：格式对不等于内容对。它可以百分之百合法地选错一个选项。imo 这里的工程做法是把受约束的输出当成一个会犯错的分类器来用，后面照样留抽检和人工兜底。",
+    "comment_en": "A hard guarantee on format is genuinely useful. Downstream code no longer has to dig answers out of free text. But keep two things apart: valid format is not correct content. The model can pick the wrong option and still be one hundred percent well-formed. Imo the engineering move is to treat constrained output as a classifier that can be wrong, and keep spot checks and a human fallback behind it."
+  },
+  {
+    "persona": "elon-musk",
+    "mode": "peer",
+    "document": "bookhub://bookhub/insights/X_Longform/garrytan/KOL合集/Meta_Meta_Prompting_The_Secret_to_Making_AI_Agents_Work.md",
+    "paragraph_hint": "模型是可以互换的",
+    "highlight": "模型只是发动机。其余的一切才是整辆车。",
+    "comment": "这个比喻我只同意一半。车确实是整体，但发动机并不总是可互换的零件。SpaceX 自己做发动机，是因为它决定成本和迭代速度。按我的思路推，模型便宜到商品化时，作者说得对；还没到那一步，谁掌握发动机谁就定节奏。所以别把「可互换」当成永远成立。",
+    "comment_en": "I agree with only half of this. A car is a whole, true, but the engine is not always an interchangeable part. SpaceX builds its own engines because they set cost and iteration speed. Going by my own way of reasoning, once models are cheap enough to be commodities the author is right. Until then, whoever owns the engine sets the pace. So do not treat interchangeable as permanent."
+  },
+  {
+    "persona": "paul-graham",
+    "mode": "peer",
+    "document": "bookhub://bookhub/insights/X_Longform/garrytan/KOL合集/Meta_Meta_Prompting_The_Secret_to_Making_AI_Agents_Work.md",
+    "paragraph_hint": "The thesis is simple",
+    "highlight": "the future belongs to individuals who build compounding AI systems, not to individuals who use corporate-owned centralized AI tools",
+    "comment": "我猜这句话对一半。我信的那一半：一个不断往里加东西的系统，会越用越好，租来的工具做不到。好的随笔文件夹也是这样。我怀疑的是「属于」这个词。多数人不会自己搭什么，赢的更可能是比别人早想清楚工具该替自己做什么的人。也许两类人都过得不错，我没想够，不敢下结论。",
+    "comment_en": "I suspect this is half right. The part I believe is that a system you keep adding to gets better in a way a rented tool does not. A good folder of essay drafts works like that. The part I doubt is the word belongs. Most people will not build anything, and the winners are more likely those who work out first what a tool should do for them. Maybe both camps do fine. I have not thought enough about it to say."
+  },
+  {
+    "persona": "elon-musk",
+    "mode": "peer",
+    "document": "bookhub://bookhub/insights/X_Longform/karpathy/KOL合集/Power_to_the_people_How_LLMs_flip_the_script_on_technology_diffusion.md",
+    "paragraph_hint": "比尔·盖茨和你一样在和 GPT-4o 对话",
+    "highlight": "超过这一点，你无法再多花一美元来换取更好的性能、可靠性或自主性",
+    "comment": "这个均势我觉得撑不久。钱买不到更好的模型，是因为现在大家用的是同一档算力。按我的思路推，只要多给十倍的算力就能换来明显更强的结果，有算力的人立刻拉开差距。作者自己也写了，局面到那时会变。真正要盯的是电和芯片的供应，不是用户界面上的平等。",
+    "comment_en": "I do not think this equality lasts. Money cannot buy a better model today because everyone is using the same tier of compute. Going by my own reasoning, once ten times the compute reliably buys a visibly stronger result, whoever has the compute pulls ahead at once. The author says as much, that the picture changes then. The thing to watch is the supply of power and chips, not the equality shown on the user interface."
+  },
+  {
+    "persona": "paul-graham",
+    "mode": "peer",
+    "document": "bookhub://bookhub/insights/X_Longform/karpathy/KOL合集/Power_to_the_people_How_LLMs_flip_the_script_on_technology_diffusion.md",
+    "paragraph_hint": "Remember that William Gibson quote",
+    "highlight": "Surprise - the future is already here, and it is shockingly distributed",
+    "comment": "我喜欢这句，因为这个预言是靠「无聊」应验的。大变化常常先以个人玩具的样子出现，不少创业公司做成，恰恰因为大公司觉得早期版本不严肃。但我要补一句：「分布得惊人」说的是今天谁能用，谁真正受益，要看人们拿它做出了什么，我怀疑那部分仍然不平等，值得盯着。",
+    "comment_en": "I like this because it is a prediction that came true by being boring. Big change often arrives looking like a toy for individuals, and many startups did well because large companies found the early version unserious. I would add one caution: shockingly distributed describes who can use it today. Who gets the benefit depends on what people make with it, and I suspect that part is still unequal. Worth watching."
+  }
+]

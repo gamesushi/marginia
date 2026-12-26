@@ -1,0 +1,386 @@
+{
+ "id": "2094457600259842065",
+ "title": "The Complete Guide to pstack Pt. 1",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "In this series of posts, I'm going to show you how I use [pstack](https://x.ai/bot/plugin/9717366), my personal set of skills for doing rigorous engineering work. It's allowed me to ship 2,000 PRs a month to production with high confidence."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Personally, I have never put much emphasis into how many lines of code or how many PRs I was landing. Before agents, no one cared, and rightfully so, as raw productivity did not always equate to quality or a visible outcome for users. It was simply a vanity metric."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "But I've discovered through the course of building pstack that volume does matter, especially when you are able to maintain or even increase the level of quality of the product with agents. For example, I started working on Grok @Bot about 2 months ago, when it was still in its early days and the codebase was fresh but starting to grow. Despite the team growing and now landing hundreds of PRs a day into the Grok @Bot codebase, pstack has allowed me to keep the quality of the code high for everyone as I constantly monitor code, refactor, add new lints and checks, and also work on features."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Being Grok @Bot's gardener and maintainer is something I was only able to do through pstack. Our early momentum after building the prototype was very high and many people were joining the team. I had a critical moment of opportunity to refactor the whole codebase, while it was being built and extended and with no downtime, into something with strong foundations. A codebase with high quality that scales no matter how many engineers (and most importantly, non-engineers) contribute to it. All of this work requires me to refactor and improve the foundations of Grok Bot as it's being built, and you can only do that when the foundations can keep up with the number of contributions."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "The proof is in Grok @Bot itself. Over the next few weeks, I'll tell you everything you need to know to be able to build and maintain a high quality app using pstack."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "# Part 1 – Verification is all you need"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "The most critical skill to have in your toolbox is a high quality verification skill. This skill is so important to have and maintain that I think of it more like critical infrastructure rather than \"just\" a skill. A good one will amplify the output of your whole team, including non-engineers. Done well, you will 100-1000x your whole team's output."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "If you're not familiar with the term, verification means that an agent can verify its own work. It can keep going until it succeeds at its task, because it can now close the loop without you being the bottleneck. If you're interested to know more of the story of how I created my first verification skill for Cursor, check out my previous post [Loops You Can Trust](https://x.com/poteto/status/2069824386283319343)."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "## Let's build a verification skill together"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "To start, install pstack and then run [/create-verification-skill](https://github.com/cursor/plugins/blob/main/pstack/skills/create-verification-skill/SKILL.md). I also recommend adding [Dr Eggbot](https://x.ai/bot/93gOz3op1UQdBdbekQFLK), my bot that helps you create high quality bots, to your roster. Dr Eggbot ships with [pstack](https://x.ai/bot/plugin/9717366). It’ll teach coding bots how to use it, and it can also make non-coding bots with the same rigor."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "You can ask Dr Eggbot to create an engineer bot for you that you can then ask to run /create-verification-skill and set up a daily routine to run /maintain-verification-skill."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "While that runs, let's walk through what the skill does and how it makes a high quality verification skill for you."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "I distilled all of our verification skills that we use to build Grok @Bot and Cursor into this skill as a sort of meta-skill. It teaches your agent how to create a high quality one for your own app."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Now this is where choice of tech stack is important. If you're building an app in Electron or for the web for example, you can take advantage of the rich debugging tools available for the JS ecosystem. For example, the [Chrome DevTools Protocol (CDP)](https://chromedevtools.github.io/devtools-protocol/) allows you to use the same tooling available in your browser's developer tools. Or if you're building an iOS app, making use of the simulator."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "You ideally want the ability to interact with your app, debug it, take perf traces, and any other debugging and development tooling that you might typically use if you were developing the app by hand. If you don't have a rich runtime to make use of, you may need to ask your agent to create tools for you (eg using lldb, or a custom package that runs as a sidecar in dev environments), or just make use of what you have available."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "I personally feel that agentic verification is so important that I would unironically suggest building your own rich debugging tools, or even choosing a different tech stack, in order to have unfair advantages and extreme productivity in building software. As I mentioned earlier, giving agents the ability to verify their own work unlocks everyone in your organization to be able to contribute and validate that their changes actually work. The harder your tech stack is to debug and control, the more difficult it will be to use agents productively."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Make it Reproducible"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "In pstack, we have a principle called [\"Build the Lever\"](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-build-the-lever/SKILL.md). What this means in the context of creating a skill, is that we prefer to give agents tools rather than just markdown. For verification skills, this means creating a small CLI that scripts interaction and debugging of your app in a small, agent friendly utility. This means that agents consume fewer tokens trying to do a task (run a CLI command instead of writing a throwaway script to click on something), and makes your verification skill more reproducible and testable."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Here's a hypothetical example of a CLI your agent might make for an Electron app:"
+  },
+  {
+   "i": 23,
+   "kind": "markdown",
+   "text": "```shell\n# health\nnode .cursor/skills/verify-atlas/control-atlas.mjs doctor\n\n# open a blank thread and send\nnode .cursor/skills/verify-atlas/control-atlas.mjs new-session\nnode .cursor/skills/verify-atlas/control-atlas.mjs send \"list open tasks in this project\"\n\n# keyboard path\nnode .cursor/skills/verify-atlas/control-atlas.mjs press \"Meta+KeyN\"\n\n# accessibility snapshot of the live UI\nnode .cursor/skills/verify-atlas/control-atlas.mjs snapshot\n\n# screenshot for evidence\nnode .cursor/skills/verify-atlas/control-atlas.mjs screenshot /tmp/atlas-proof.png\n\n# wait for streaming / layout to settle\nnode .cursor/skills/verify-atlas/control-atlas.mjs wait-settle\n\n# flip a feature flag for the session\nnode .cursor/skills/verify-atlas/control-atlas.mjs feature-flag rooms_v2 on\n```"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Now, all agents can use this CLI to quickly navigate and debug your app. You'll also want to start thinking about the dev experience of building your app:"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "- seeding a dev database"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "- how to handle auth, test users, API calls against a test/staging environment"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "- installing and bringing up your dev environment in a consistent way"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "All of this is stuff you've probably needed to think about anyway when you were writing code yourself. So think of this as your agents' main utility for doing dev work on your app. Keep it well maintained and tested!"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Some other example commands you might want to consider:"
+  },
+  {
+   "i": 30,
+   "kind": "markdown",
+   "text": "```markdown\n- **Inspection:** `info`, `snapshot`, `screenshot`, `components`\n- **Navigation:** `home`, `new-session`, `select-project`, `select-runtime`, `scroll`\n- **Interaction:** `send`, `click`, `click-xy`, `aria-click`, `type`, `press`, `eval`, `upload-image`, `add-context`, `feature-flag`\n- **Performance:** `trace`, `profile`, `record`, `perf-metrics`, `wait-settle`\n- **Streaming:** `console`, `network-log`, `network-summary`\n- **Health & cleanup:** `doctor`, `cleanup`, `watch --restart`\n```"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Once you have this basic setup, you should already start to see a big improvement in your agents. They should be able to navigate around and debug your app with ease."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "I recommend spending time here making this CLI good and error free before doing anything more advanced. You'll also want to think about (or ask your agent to) designing an agent friendly CLI. There are many resources online you can point your agent to, but the key properties I like are:"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "- the API is easy to compose - think John Ousterhout's deep modules philosophy"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "- any command with potentially destructive side effects should have a --dry-run option"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "- make use of subcommands to gradually disclose functionality rather than all at once"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "- error messages should be very descriptive and tell the agent what it should do instead"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "- rich --help text"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "- outputs returned in machine readable form (eg JSON)"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Go faster with parallelism with [Cloud Agents](https://cursor.com/docs/cloud-agent) instead of worktrees"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "When you've had some success running your verification skill to land a few PRs, you might start to wonder if you can parallelize more. For example, if an agent can now take your prompt and mostly drive it to a mergeable state, doesn't that free you up to run more agents?"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Your first instinct will be to add worktree support, meaning that your agents can use git to create a tracked copy of the repo where they can make changes in isolation to the main checkout. In theory, this lets you run multiple agents at once without their changes clobbering over each other."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "I would recommend against doing this. For one, it uses a lot of storage space and resources on your machine. You may be able to get away with running up to 10 agents in parallel with worktrees depending on the size of your repo and how powerful your machine is. But there's a far better way!"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Cursor's [cloud agents](https://cursor.com/docs/cloud-agent) are agents that run on the cloud, on Cursor's infrastructure. These agents have access to a real computer, meaning that they can install dependencies, run your app, take videos and screenshots, and interact with your app like a real user can. If you've invested enough in the previous step to make your dev experience good, it shouldn't be a huge lift to be able to set up cloud agents. When you first set up your cloud environment, we send an agent to help you get it set up and running correctly. After the first build, we take a [snapshot](https://cursor.com/docs/cloud-agent/builds) which means that subsequent cloud agent runs always start up quickly."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "I highly recommend taking the time to set cloud agents up, as it unlocks a massive increase in productivity in parallelism. In a later post I'll show you how I run hundreds of subagents in parallel in the cloud! But for now, set up your environment and get it to a state where you can start to feel confident about running all your agents in the cloud."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Keep agents smart with Feature Maps"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "As your app grows more complex, agents need more guidance to be able to find features and interact with them. To do this, I've come up with something I call the Feature Map. As the name suggests, it's an easily searchable map of all the features available in your app, what it does, and how to get to it from a user's perspective."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Here's an [example Feature Map](https://github.com/poteto/verification-skill-example/blob/main/.cursor/skills/verify-atlas/references/features/README.md) that I've prepared for a fictional app called Atlas. It's just a couple of markdown file that are mentioned in the verification's SKILL.md."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "You can put this file anywhere, but in /create-verification-skill we automatically create a references/features directory alongside a README.md. The readme is the map itself: a high level overview of all the major features available, with links to specific details. An example feature looks something like this:"
+  },
+  {
+   "i": 49,
+   "kind": "markdown",
+   "text": "```markdown\n# Preferences\n\nFull-screen preferences overlay and its tab set.\n\n## Sub-features\n\n- settings-overlay: full-screen overlay opened from the gear or Cmd/Ctrl+,\n- settings-nav: left nav of tabs (General, Appearance, Models, Plan & Usage, ...).\n- settings-search: in-overlay search (Cmd/Ctrl+K while settings is open).\n- theme-picker: quick theme control on Appearance.\n\n## How to get to it (user POV)\n\nClick the gear next to the account avatar, or press Cmd/Ctrl+,. Pick a tab from the left nav. Type in the preferences search box to jump. Escape or the close control dismisses.\n\n## Driving it with control-atlas\n\nbash\nnode .cursor/skills/verify-atlas/control-atlas.mjs press \"Meta+Comma\"\nnode .cursor/skills/verify-atlas/control-atlas.mjs snapshot\nnode .cursor/skills/verify-atlas/control-atlas.mjs press \"Escape\"\n\n\n- Overlay root: look for a dialog/region named Preferences in the a11y tree.\n- Tabs: click by visible name. Plan & Usage may be absent for some account states.\n- While settings is open, Cmd/Ctrl+K is preferences search, not the global palette (see `multi-surface-journeys.md`).\n\n## Gotchas\n\n- Closing settings mid-suite can leave focus nowhere useful. `new-session` or `home` recovers.\n- Some tabs are entitlement-gated. Skip with an explicit account reason.\n```"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Don't worry about writing these yourself! When you run /create-verification-skill, your agent will automatically go through your app and catalog everything and create these references for you."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "The Feature Map, when combined with the CLI, is one of the main reasons why pstack's verification skills are so good. Agents now have context about every single feature and how to get to it, saving precious tokens in its context window and teaching it exactly what it's for and how to get there."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "You can think of the Feature Map as a form of \"materialized memory\". If you've been using agents for a while you're probably familiar with the concept of memory - typically these might be stored as simple markdown files (eg an Obsidian vault), or even something more complex like a vector database. Personally, I think your codebase is the ultimate form of memory. Code is a projection of the decision making you and your team have made and represents the source of truth for what's happened and how things actually work. A Feature Map is just a more compact form of that, designed to save tokens. And because it's just markdown inside of a skill, everyone contributing to your codebase benefits from this shared memory."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "This means that maintaining the verification skill is really important. I recommend running /maintain-verification-skill at least once a day to ensure that your agents always have the latest details on controlling your app. You may also find, as you use your verification skill more, that agents will automatically update them as they work on your app. /maintain-verification-skill catches whatever is missed."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "# How to use your verification skill"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "For reference, here's an example verification skill created for a fictional app: [https://github.com/poteto/verification-skill-example](https://github.com/poteto/verification-skill-example). As a reminder, run /create-verification-skill to make one, which includes a basic CLI and Feature Map."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Here's how I typically use it with pstack."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "First, of course, is to start your prompt with /poteto-mode. If you're using pstack through Cursor, you can also hit Opt + Enter instead of just Enter when you autocomplete /poteto-mode - this adds the skill as a [Custom Mode](https://cursor.com/changelog/08-19-26#custom-modes), which pins the skill so your agent gets a reminder to use the skill on every new turn."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "In Grok @Bot, install [the plugin](https://x.ai/bot/plugin/9717366), then type /poteto-mode."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Example: Building new features"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "For building new features, I typically use the verification skill alongside /poteto-mode to get the agent to verify its work. For example, I might prompt something like:"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "> /poteto-mode build <description of feature, any useful context>. use /control-app to verify your changes and show me a video and screenshots as proof"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "With /control-app being the result of /create-verification-skill. In Grok @Bot, I would prompt something like:"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "> spawn a cloud agent to use /poteto-mode to build <description of feature, any useful context>. use /control-app to verify your changes and show me a video and screenshots as proof"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "The minor difference here is that in Grok @Bot you tell your bot to spawn a cloud agent instead of doing the work itself. The main reason I prefer to do this is because it frees up your bot to do other things and keeps its context window clean. In that sense, I think of my bots more as coordinators who manage and supervise cloud agents. Cloud agents also mean that you can take advantage of the full array of models available in Cursor which have their own separate machine, so your bot's computer stays free for other things."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "Example: Perf work"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "> spawn a cloud agent to use /poteto-mode to improve the initial loading time of our app. first use /control-app to take a trace of the status quo, and identify opportunities for improvement. then do a targeted fix and use /control-app + a [/swarm](https://github.com/cursor/plugins/blob/main/pstack/skills/swarm/SKILL.md) to confirm the win"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "[/swarm](https://github.com/cursor/plugins/blob/main/pstack/skills/swarm/SKILL.md) is one of the best skills to combine with your verification skill. It fans out any number of cloud agents to run your verification skill, so you can do things like confirm a perf win with a big enough sample size, or fuzz your app to ensure you didn't break or regress anything."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Example: Automatically reproduce user reports"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "When you're happy with your verification skill, you can put them inside of Grok @Bot routines, or [Cursor Automations](https://cursor.com/docs/cloud-agent/automations). Routines and automations let you run things on schedule, or trigger whenever an event happens."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "For example, if you pipe in user feedback into Slack, and/or have your own internal feedback channel, you can have your bots listen to every report and automatically try to reproduce them with a cloud agent. If your verification skill and Feature Map is good enough, you may even then decide to auto-fix issues as well."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "There's a reason I said earlier that verification is the one of the most important skills in your toolbox. It gives you a foundation to build new skills and routines on top of. And most importantly, everyone in your team benefits."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "# Invest in your verification skill"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Once you've created your verification skill, keep it sharp with /maintain-verification-skill. Keep improving the CLI and invest in the skill like you would critical infra. You may even want to put an oncall rotation on it - that's how important it is to unlock 100-1000x productivity for your team."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "This skill is the foundation for many other skills that we'll cover in the pstack guide, and composes beautifully with all of them."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "- pstack: https://x.ai/bot/plugin/9717366 ([github link](https://github.com/cursor/plugins/tree/main/pstack))"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "- Dr Eggbot: https://x.ai/bot/93gOz3op1UQdBdbekQFLK"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "I recommend adding [Dr Eggbot](https://x.ai/bot/93gOz3op1UQdBdbekQFLK), my bot that helps you create high quality bots, to your roster. Dr Eggbot ships with pstack. It’ll teach coding bots how to use it, and it can also make non-coding bots with the same rigor."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "You can ask Dr Eggbot to create an engineer bot for you that you can then ask to run /create-verification-skill and set up a daily routine to run /maintain-verification-skill."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Thanks for reading and stay tuned for Part 2!"
+  }
+ ]
+}

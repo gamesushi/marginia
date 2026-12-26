@@ -1,0 +1,56 @@
+[
+  {
+    "persona": "elad-gil",
+    "mode": "self",
+    "document": "bookhub://bookhub/insights/Elad_Gil/KOL合集/AI_10X_acceleration_in_2027.md",
+    "paragraph_hint": "当公司以指数级速度增长时，它们理应获得指数级的估值。「你应该为指数型公司付指数级的价格，为线性公司付线性的价格」（这句话",
+    "highlight": "当公司以指数级速度增长时，它们理应获得指数级的估值",
+    "comment": "这句我借了 GIC 的 Chris Emanuel 的话，但真正要紧的是后半句：市场周期出问题，从来不是因为指数公司被给了指数价格，而是线性公司拿到了指数价格。同一篇文章里我讲「理解鸿沟」——实验室领先湾区 6 个月、领先世界一年以上——估值错配正是这层鸿沟在二级市场的投影。我宁可承认大多数预测会错，也不愿把「增长很快」直接当成「增长会一直很快」。",
+    "comment_en": "I borrowed that line from Chris Emanuel at GIC, but the half that matters is the one after it: a market cycle breaks not when exponential companies get exponential prices, but when linear companies do. In the same piece I wrote about the understanding gap — labs are roughly six months ahead of the rest of the Bay Area and more than a year ahead of the world. That valuation mismatch is simply the understanding gap showing up in the public markets. I'd rather admit most forecasts are wrong than treat 'growing fast' as 'will keep growing fast.'"
+  },
+  {
+    "persona": "elad-gil",
+    "mode": "self",
+    "document": "bookhub://bookhub/insights/Elad_Gil/KOL合集/AI_10X_acceleration_in_2027.md",
+    "paragraph_hint": "Markets are so open and capabilities so new in AI that your ",
+    "highlight": "Markets are so open and capabilities so new in AI that your startup should hit fast growth quickly.",
+    "comment": "写这句时我故意把话说得不留余地：「一直死磕最终就会成功」这种心态从来不对，今天更不对。原因不是勤奋不重要，而是我在同文里写的「理解鸿沟 + 部署鸿沟」：市场开放、能力太新，如果几个月还起不来，通常不是执行不够狠，是选的问题本身已经不值钱。快速放弃不是认输，是把有限的 token 和时间换到还在指数曲线上的方向。",
+    "comment_en": "I wrote that deliberately without hedging. The 'grind forever and it will eventually work' mentality was never correct, and today it's worse. It isn't that effort doesn't matter; it's the understanding gap plus the deployment gap I described in the same essay: markets are open and the capabilities are brand new, so if a startup isn't growing within a few months, it's usually not because it isn't grinding hard enough — it's because the problem it picked is no longer valuable. Moving on fast isn't quitting; it's trading limited tokens and time for something still on the exponential curve."
+  },
+  {
+    "persona": "elad-gil",
+    "mode": "self",
+    "document": "bookhub://bookhub/insights/Elad_Gil/KOL合集/The_bitter_lesson_of_trace_storage.md",
+    "paragraph_hint": ":::lang chs\n当我们开始深挖自己的智能体 trace 时，以为需要一种更好的消息去重方法。[苦涩教训](/do",
+    "highlight": "当我们开始深挖自己的智能体 trace 时，以为需要一种更好的消息去重方法。",
+    "comment": "这是我们踩过最贵的一个直觉坑。我原本以为把重复消息压平就能把 O(n²) 降到 O(n)，结果反而丢了压缩空间，也丢了分支回放所需的信息。后来在 Brainstore 上验证：保留原始 span 完好无损，数据库能找到比「找重复消息」多得多的冗余，编码 agent trace 从近 3 GB 压到 13.52 MB。教训不是「别优化」，是先搞清数据里真正的冗余长在哪。",
+    "comment_en": "That was one of our most expensive intuition traps. I assumed flattening duplicate messages would take O(n²) storage down to O(n); instead we lost compression headroom and the information needed to replay branches. We verified on Brainstore that keeping raw spans intact lets the database find far more redundancy than hunting for duplicate messages ever did — our coding agent traces went from nearly 3 GB to 13.52 MB. The lesson isn't 'don't optimize'; it's find out where the real redundancy lives first."
+  },
+  {
+    "persona": "elad-gil",
+    "mode": "peer",
+    "document": "bookhub://bookhub/insights/Elon_Musk/采访/all-in-podcast-2026-09-15-elon-musk-gwynne-shotwell.md",
+    "paragraph_hint": ":::lang eng\nElon Musk: I probably should have said, right. I",
+    "highlight": "when a lot of people from anthropic and from OpenAI are telling you that their models are very dangerous, I think we should believe them",
+    "comment": "我同意「听一线实验室的话」，但会把适用边界再收紧一点。我在《AI 在 2027 年加速 10 倍》里同时写了两件事：能力会在 2027 年突然翻转很多领域，反进步运动和媒体也会放大个别网络安全事件来要求关停 AI。承认风险可信，不等于把「模型危险」直接换算成「放慢部署」；我更在意把验证、问责和防御能力一起建起来，而不是只做禁令。",
+    "comment_en": "I agree with listening to the people at the frontier labs, but I'd tighten the boundary. In 'AI 10x Acceleration in 2027' I argued two things at once: capability will flip whole fields abruptly by 2027, and anti-progress movements and the media will amplify individual cybersecurity incidents to demand a shutdown. Taking the risk seriously doesn't automatically convert into slowing deployment. I care much more about building verification, accountability, and defense together than about bans."
+  },
+  {
+    "persona": "elad-gil",
+    "mode": "peer",
+    "document": "bookhub://bookhub/insights/Elon_Musk/采访/interview-with-cctv.md",
+    "paragraph_hint": ":::lang eng\nElon Musk: Yes, well, I think we've got a real o",
+    "highlight": "no one has yet made AI excellent at real world engineering",
+    "comment": "这个判断我完全买单，而且它正好补上我那篇文章里最薄的一环。我写「智能体集群成为主流」时说的是组织形态从聊天机器人实习生变成可开关的虚拟部门，但没人把话说透：真正稀缺的不是通用推理，是 SpaceX / Tesla 那种带物理反馈的工程数据。我在《AI 正在让资本与劳动变成同一件事》里讲资本可以直接买认知劳动，可它买不到真实世界的试错记录——那恰恰是你说的护城河。",
+    "comment_en": "I buy that judgment completely, and it patches the thinnest part of my own essay. When I wrote about agentic swarms becoming the norm, I described the org shape shifting from chatbot interns to virtual departments you can switch on and off — but nobody said plainly what's scarce: not general reasoning, but physical-feedback engineering data of the SpaceX / Tesla kind. In 'AI Is Making Capital and Labor the Same Thing' I argued capital can buy cognitive labor directly. What it can't buy is a record of real-world trial and error — which is exactly the moat you're pointing at."
+  },
+  {
+    "persona": "elad-gil",
+    "mode": "peer",
+    "document": "bookhub://bookhub/insights/Zhang_Yiming/张一鸣新浪微博摘录.md",
+    "paragraph_hint": "2012-2-27 00:54 #简历# 组织的成果都在组织之外，所以不要把做完了某某项目说成成果，而应该始终关注对外体",
+    "highlight": "组织的成果都在组织之外，所以不要把做完了某某项目说成成果",
+    "comment": "这句放在 AI 时代更锋利。我在《AI 在 2027 年加速 10 倍》里问「AI 智能体时代正确的组织设计是什么：更小的团队、更多的分片、从路线图转向 evals」，其实和你是同一件事的两面：项目做完只是内部动作，成果要看对外交付和反馈。我补一个变量——当虚拟智能体部门可以随开随关，「组织之外」的验收标准得比人治时代更硬，否则分片越多、自嗨越多。",
+    "comment_en": "This gets sharper in the AI era. In 'AI 10x Acceleration in 2027' I asked what the right org design is for the agent era: smaller teams, more shards, moving from roadmaps to evals. That's the same point as yours from the other side — finishing a project is an internal action, and results are what you deliver and get feedback on externally. I'd add one variable: when virtual agent departments can be opened and closed at will, the standard for 'outside the organization' has to be harder than in the human-only era, or more shards just means more self-congratulation."
+  }
+]

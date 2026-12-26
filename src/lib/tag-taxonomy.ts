@@ -37,7 +37,7 @@ export const TAG_GROUPS: TagGroup[] = [
   {
     key: 'board',
     label: '板块',
-    tags: ['洞察', '财经', '商业', '传播', '成长', '个人成长', '采访', '提示词（prompt）'],
+    tags: ['洞察', '财经', '商业', '传播', '成长', '个人成长', '采访', 'Skill', '提示词（prompt）', '教程'],
   },
   {
     key: 'person',
@@ -52,7 +52,7 @@ export const TAG_GROUPS: TagGroup[] = [
   {
     key: 'topic',
     label: '主题',
-    tags: ['KOL 合集', 'AI'],
+    tags: ['KOL 合集', 'AI', 'AI 视频', '游戏开发'],
   },
   {
     key: 'time',
@@ -62,7 +62,7 @@ export const TAG_GROUPS: TagGroup[] = [
   {
     key: 'source',
     label: '来源',
-    tags: ['insight', 'book'],
+    tags: ['insight', 'book', '资料页'],
   },
 ];
 

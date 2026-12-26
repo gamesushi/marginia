@@ -1,0 +1,257 @@
+{
+ "batch": "117",
+ "personas": [
+  {
+   "slug": "elad-gil",
+   "name": "Elad Gil",
+   "skill_files": [
+    "skills/distilled/elad-gil/SKILL.md"
+   ]
+  },
+  {
+   "slug": "paul-graham",
+   "name": "保罗·格雷厄姆",
+   "skill_files": [
+    "skills/paul-graham-skill/SKILL.md"
+   ]
+  }
+ ],
+ "docs": [
+  {
+   "document": "bookhub://bookhub/insights/External_Links/51dd1df29555.md",
+   "title": "资料页｜Claude Code 从零到专家：完整指南",
+   "author": "isma.",
+   "tags": [
+    "提示词（prompt）",
+    "draven"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    },
+    {
+     "persona": "paul-graham",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "Set-StrictMode -Version Latest\n$ErrorActionPreference = \"Stop\"\n$ProgressPreference = 'SilentlyContinue'"
+    },
+    {
+     "i": 3,
+     "text": "$DOWNLOAD_BASE_URL = \"https://downloads.claude.ai/claude-code-releases\"\n$DOWNLOAD_DIR = \"$env:USERPROFILE\\.claude\\downloads\""
+    },
+    {
+     "i": 7,
+     "text": "try {\n$manifest = Invoke-RestMethod -Uri \"$DOWNLOAD_BASE_URL/$version/manifest.json\" -ErrorAction Stop\n$checksum = $manifest.platforms.$platform.checksum"
+    },
+    {
+     "i": 8,
+     "text": "if (-not $checksum) {\nWrite-Error \"Platform $platform not found in manifest\"\nexit 1\n}\n}\ncatch {\nWrite-Error \"Failed to get manifest: $_\"\nexit 1\n}"
+    },
+    {
+     "i": 11,
+     "text": "if ($actualChecksum -ne $checksum) {\nWrite-Error \"Checksum verification failed\"\nRemove-Item -Force $binaryPath\nexit 1\n}"
+    },
+    {
+     "i": 13,
+     "text": "if ($installExitCode -ne 0) {\nWrite-Error \"Installation failed (exit code $installExitCode)\"\nexit $installExitCode\n}"
+    },
+    {
+     "i": 14,
+     "text": "Write-Output \"\"\nWrite-Output \"$([char]0x2705) Installation complete!\"\nWrite-Output \"\""
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/External_Links/7a7358312d86.md",
+   "title": "资料页｜Postiz: The Agentic Social Media Scheduling Platform",
+   "author": "Pedro Pérez",
+   "tags": [
+    "提示词（prompt）",
+    "draven"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    },
+    {
+     "persona": "paul-graham",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 2,
+     "text": "Postiz helps you automate your social media marketing using a Public API, n8n, Make.com or Zapier."
+    },
+    {
+     "i": 20,
+     "text": "Invite your team, assign posts, and keep every channel organized in one workspace."
+    },
+    {
+     "i": 58,
+     "text": "Every plan includes agent access, analytics, a public API, and webhooks. Plans start at $29/month with a 7-day trial for $0."
+    },
+    {
+     "i": 64,
+     "text": "Yes. Any post can be set to repeat on a schedule, so your best-performing content keeps going out without you copy-pasting it every month."
+    },
+    {
+     "i": 71,
+     "text": "Everything is in one dashboard — you can compare how the same post performed on LinkedIn vs. X vs. Instagram without opening five different apps. Analytics coverage depends on what each platform exposes publicly, so some smaller networks are more limited than the major ones."
+    },
+    {
+     "i": 77,
+     "text": "Yes. On every plan you can organize your connected accounts into customer groups, so each brand or client has its own clean workspace inside one Postiz login."
+    },
+    {
+     "i": 85,
+     "text": "Every plan includes cross-posting, customer groups, RSS auto-posting, repeated posts, analytics, the public API, webhooks, and AI-agent access through the Postiz MCP server. Every plan starts with a 7-day trial for $0."
+    },
+    {
+     "i": 93,
+     "text": "Postiz Cloud is a paid service, but every plan starts with a 7-day trial for $0 and paid plans begin at $29/month. There is no permanent free tier on the hosted version."
+    },
+    {
+     "i": 130,
+     "text": "Connect Postiz to n8n or Make.com and let your workflows draft, approve, and publish posts across all 30+ channels, hands-free."
+    },
+    {
+     "i": 149,
+     "text": "Use Muse with Postiz to plan, create, and schedule social content from everyday goals and tasks."
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/External_Links/f1531ce1940c.md",
+   "title": "资料页｜Survey: Small Businesses Embrace AI — But Need Training and Support to Fully Harness It",
+   "author": "draven",
+   "tags": [
+    "提示词（prompt）",
+    "draven"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    },
+    {
+     "persona": "paul-graham",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 0,
+     "text": "_Ninety-three percent report positive business impact, yet only 14% have fully integrated AI into core operations_"
+    },
+    {
+     "i": 1,
+     "text": "_Seventy-three percent say more training and resources would help them successfully implement AI_\n(WASHINGTON) – Small businesses across the country are rapidly adopting Artificial Intelligence (AI) and already seeing meaningful benefits, but most remain in early stages and say additional support is needed to unlock AI’s full potential, according to a new [survey](https://www.goldmansachs.com/community-transformation/10000-small-businesses-voices/insights/ai-presents-a-major-opportunity-for-small-businesses) of small business owners from Goldman Sachs _10,000 Small Businesses Voices_."
+    },
+    {
+     "i": 2,
+     "text": "More than three-quarters of small businesses (76%) report currently using AI, with the majority stating that results have been overwhelmingly positive. Ninety-three percent of those using AI say it has had a positive impact on their business, and 84% cite increased efficiency and productivity as the primary benefit."
+    },
+    {
+     "i": 3,
+     "text": "Looking ahead, small business owners are bullish on AI’s role in their growth: 67% expect AI to increase revenue and they largely see it as a tool to enhance their workforce. Eighty-seven percent say AI augments rather than replaces employees."
+    },
+    {
+     "i": 4,
+     "text": "Yet a significant gap remains between adoption and full integration. Only 14% say AI is fully embedded in their core operations."
+    },
+    {
+     "i": 6,
+     "text": "Many cite barriers to deeper integration, such as lack of technical expertise, difficulty choosing tools, and data privacy concerns. As a result, small businesses say they need help: 73% say they would benefit from additional access to training and implementation resources."
+    },
+    {
+     "i": 7,
+     "text": "There is also strong support for expanding access to AI education and training. Eighty-five percent said they support the AI for Main Street Act, which directs the Small Business Administration and Small Business Development Centers to help small businesses learn how to adopt AI by providing training and outreach. The bipartisan AI for Main Street Act, introduced by Congressman Mark Alford (R-MO) and Congresswoman Hillary Scholten (D-MI), passed the U.S. House of Representatives earlier this year. The companion bill in the U.S. Senate has been introduced by Senator Todd Young (R-IN) and Senator Maria Cantwell (D-WA)."
+    },
+    {
+     "i": 8,
+     "text": "“Our bill will provide training, guidance, and support to ensure more American small businesses are equipped with the tools needed to compete in today’s evolving digital economy,” said Young."
+    },
+    {
+     "i": 9,
+     "text": "_Survey of 1,256 Goldman Sachs 10,000 Small Businesses participants conducted by Babson College and David Binder Research from January 27 – February 4, 2026. The survey included small business owners from all 50 states, DC, and Puerto Rico._"
+    },
+    {
+     "i": 12,
+     "text": "**About Goldman Sachs**\nThe Goldman Sachs Group, Inc. is a leading global financial institution that delivers a broad range of financial services to a large and diversified client base that includes corporations, financial institutions, governments and individuals. Founded in 1869, the firm is headquartered in New York and maintains offices in all major financial centers around the world."
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/External_Links/05f10f9d5dd8.md",
+   "title": "资料页｜Postiz: The Agentic Social Media Scheduling Platform",
+   "author": "Pedro Pérez",
+   "tags": [
+    "提示词（prompt）",
+    "draven"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    },
+    {
+     "persona": "paul-graham",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 2,
+     "text": "Postiz helps you automate your social media marketing using a Public API, n8n, Make.com or Zapier."
+    },
+    {
+     "i": 20,
+     "text": "Invite your team, assign posts, and keep every channel organized in one workspace."
+    },
+    {
+     "i": 58,
+     "text": "Every plan includes agent access, analytics, a public API, and webhooks. Plans start at $29/month with a 7-day trial for $0."
+    },
+    {
+     "i": 64,
+     "text": "Yes. Any post can be set to repeat on a schedule, so your best-performing content keeps going out without you copy-pasting it every month."
+    },
+    {
+     "i": 71,
+     "text": "Everything is in one dashboard — you can compare how the same post performed on LinkedIn vs. X vs. Instagram without opening five different apps. Analytics coverage depends on what each platform exposes publicly, so some smaller networks are more limited than the major ones."
+    },
+    {
+     "i": 77,
+     "text": "Yes. On every plan you can organize your connected accounts into customer groups, so each brand or client has its own clean workspace inside one Postiz login."
+    },
+    {
+     "i": 85,
+     "text": "Every plan includes cross-posting, customer groups, RSS auto-posting, repeated posts, analytics, the public API, webhooks, and AI-agent access through the Postiz MCP server. Every plan starts with a 7-day trial for $0."
+    },
+    {
+     "i": 93,
+     "text": "Postiz Cloud is a paid service, but every plan starts with a 7-day trial for $0 and paid plans begin at $29/month. There is no permanent free tier on the hosted version."
+    },
+    {
+     "i": 130,
+     "text": "Connect Postiz to n8n or Make.com and let your workflows draft, approve, and publish posts across all 30+ channels, hands-free."
+    },
+    {
+     "i": 149,
+     "text": "Use Muse with Postiz to plan, create, and schedule social content from everyday goals and tasks."
+    }
+   ]
+  }
+ ]
+}

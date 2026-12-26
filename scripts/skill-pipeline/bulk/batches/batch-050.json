@@ -1,0 +1,421 @@
+{
+ "batch": "050",
+ "personas": [
+  {
+   "slug": "elon-musk",
+   "name": "埃隆·马斯克",
+   "skill_files": [
+    "skills/elon-musk-skill/SKILL.md",
+    "skills/distilled/elon-musk/SKILL.md"
+   ]
+  },
+  {
+   "slug": "elad-gil",
+   "name": "Elad Gil",
+   "skill_files": [
+    "skills/distilled/elad-gil/SKILL.md"
+   ]
+  },
+  {
+   "slug": "karpathy",
+   "name": "安德烈·卡帕西",
+   "skill_files": [
+    "skills/karpathy-skill/SKILL.md"
+   ]
+  }
+ ],
+ "docs": [
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/jasonbuildai/KOL合集/zh_2133065206184173833.md",
+   "title": "一文读懂Pi 架构设计：从零理解一个 Agent Harness",
+   "author": "A Agent by CAT",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "A Agent by CAT",
+    "insight",
+    "教程"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "elon-musk",
+     "mode": "peer"
+    },
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：一文读懂Pi 架构设计：从零理解一个 Agent Harness\n- 作者：A Agent by CAT（@jasonbuildai）\n- 发表日期：2026-12-16\n- 主题：X 中文长文 · 原文收录\n- 原文链接：[X 推文](https://x.com/jasonbuildai/status/2133065206184173833)"
+    },
+    {
+     "i": 97,
+     "text": "⑥ Integration & Types：负责接口、类型和通信适配"
+    },
+    {
+     "i": 209,
+     "text": "- 左列：运行模式。交互、打印、RPC 三种，只是接入方式不同；终端对话、脚本输出、外部客户端驱动。"
+    },
+    {
+     "i": 287,
+     "text": "关键点：它不另存一份历史。界面读的是会话状态，会话状态来自事件，事件来自内核——一条链，没有第二份记忆。这也是为什么重放事件就能完整复原任何时刻的界面。"
+    },
+    {
+     "i": 399,
+     "text": "- 组件：容器、文本、滚动视图、列表、输入框、Markdown、图片等"
+    },
+    {
+     "i": 494,
+     "text": "原来的 Coding Agent Harness（pi-coding-agent）主要围绕交互式 CLI 场景设计，通过 AgentSession 管理一次 Agent 会话及其执行过程；"
+    },
+    {
+     "i": 577,
+     "text": "elemetry 记录任务阶段、耗时、错误、活跃任务数量和调用链关系。它帮助开发者看到任务为什么等待、在哪一阶段失败、恢复花了多久。这项能力是可选的。没有接入观测系统时，Harness 仍然可以完整运行，观测失败也不会改变任务的持久状态。"
+    },
+    {
+     "i": 692,
+     "text": "1. p3/p4 收到任务，准备当前 Session 的模型、工具、存储和执行环境。"
+    },
+    {
+     "i": 788,
+     "text": "依据 harness.ts 中的 ModelRuntime、SessionManager、createAgentSessionServices 和 createAgentSessionFromServices 等实现整理。"
+    },
+    {
+     "i": 944,
+     "text": "三者共享同一批底层能力，只是组装方式不同：Coding Agent 为交互场景装配，Durable 为长期运行装配，Evals 则把 Coding Agent 拿来当被测对象。"
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/HamelHusain/KOL合集/How_To_Use_Decision_Models_for_Evals.md",
+   "title": "如何用决策模型做评估",
+   "author": "Hamel Husain",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Hamel Husain",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "elon-musk",
+     "mode": "peer"
+    },
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：如何用决策模型做评估\n- 作者：Hamel Husain（@HamelHusain）\n- 发表日期：2026-10-20\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/HamelHusain/status/2112588257104216294)"
+    },
+    {
+     "i": 14,
+     "text": "下面的图表是静态预览。为获得最佳阅读体验，建议到 [hamel.dev](https://hamel.dev/blog/posts/decision-model-evals/) 阅读本文，那里可以操作交互式图表。"
+    },
+    {
+     "i": 30,
+     "text": "为简洁起见，我们不讨论延迟，因为它取决于本实验无法控制的因素。"
+    },
+    {
+     "i": 43,
+     "text": "- Precision: The share of flagged traces that contain a known failure."
+    },
+    {
+     "i": 59,
+     "text": "下图展示了在不同阈值下精确率和召回率如何变化。阴影区域标出两者都至少达到 80% 的范围。"
+    },
+    {
+     "i": 77,
+     "text": "Here’s how tuning for F1 changed each model’s performance. We group the three candidates from the precision-recall chart together and show the other models in gray to illustrate how much tuning can help."
+    },
+    {
+     "i": 102,
+     "text": "下图展示了每个模型的概率校准情况：它预测的概率与实际结果的吻合程度。每个点代表分数相近的约 20 条 trace。位于对角线上的点表示预测概率与该组的失败率一致。在线上方，模型低估了失败风险；在线下方，模型高估了该风险。"
+    },
+    {
+     "i": 118,
+     "text": "> Using my saved failure probabilities and binary labels (1 means failure), test whether Platt scaling improves each model’s probabilities. Use stratified five-fold cross-validation with the same splits for every model. Fit the calibration mapping on each training split and apply it to the remaining traces. Fit on log-odds, clipping probabilities away from 0 and 1 first. Plot predicted probabilities against observed failure rates before and after calibration. Report Brier scores (lower is better), and explain which models improved or got worse. Reuse the saved scores without making new model calls."
+    },
+    {
+     "i": 135,
+     "text": "- 如果想把分数用作置信度估计，检查概率是否与观察到的结果相符。校准可能有帮助，但你需要衡量它是否真的改善了概率。"
+    },
+    {
+     "i": 150,
+     "text": "P.P.S. This post has lots of footnotes. You can read them on [hamel.dev](https://hamel.dev/blog/posts/decision-model-evals/)."
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/nevergone53260/KOL合集/zh_2136248379479126057.md",
+   "title": "推荐土豆姐：想学 Agent，建议先收藏，花两个小时认真看",
+   "author": "rex",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "rex",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "elon-musk",
+     "mode": "peer"
+    },
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：推荐土豆姐：想学 Agent，建议先收藏，花两个小时认真看\n- 作者：rex（@nevergone53260）\n- 发表日期：2026-12-24\n- 主题：X 中文长文 · 原文收录\n- 原文链接：[X 推文](https://x.com/nevergone53260/status/2136248379479126057)"
+    },
+    {
+     "i": 2,
+     "text": "我把土豆姐 @poteto 的这些帖子和视频认真看过了，也尽心学了一遍。内容很棒。如果你想学 Agent，我建议先把这篇收藏起来，再留出大约两个小时，一条一条认真看。"
+    },
+    {
+     "i": 5,
+     "text": "很多人用 agent，卡在同一件事上：话说了，结果却不稳定。这几条刚好对着这个问题。有的告诉你提示词可以提多大的要求，有的告诉你哪些说明文字其实该改成代码和测试，有的讲怎么管理自己的 bot。看完再回头用 agent，你会更清楚该让它做什么、该怎么验收。"
+    },
+    {
+     "i": 8,
+     "text": "她认为，代码库里写给 agent 看的大段说明，很多其实是负担。这条给了一段完整提示词：先盘点 AGENTS.md、skills、规则和说明文档，把只是在重复代码的文字删掉，把能用检查保证的规则改成类型、lint 和测试，只留下真正需要判断的简短说明。然后再做对照实验，看剩下的文字到底有没有让结果变好。我学到的是，与其不断往提示词里加话，不如让代码本身把规则说清楚。"
+    },
+    {
+     "i": 12,
+     "text": "这篇讲她怎么做自动化。核心是先分清目标和过程：目标是最后要得到什么，过程只是到达目标的步骤。她建议先把目标告诉 bot，再用语音把平时怎么做、要注意什么、用哪些工具、怎么检查结果一次说清楚，让 bot 先复述，确认理解了再开始做。之后还可以让 bot 自己去看反馈，并设置在什么时候自动开始工作。不会写代码的人也可以从这篇开始。"
+    },
+    {
+     "i": 14,
+     "text": "她说 software factory 这个说法已经被用得太空了，不如直接讲能落地的做法。她列了一串：代码库结构、静态分析、测试、形式化验证、运行时检查、反馈回路。这些做法的共同点，是把原本靠 agent 临场判断的事，变成代码自己能检查的事，结果更可预期，也更省 token。只有工具判断不了的部分，才留给规则、skills 和代码审查，而且这些也要用评估确认有没有用。"
+    },
+    {
+     "i": 18,
+     "text": "她说 learn new words. you can only ask for what you can imagine。你只能提出自己想象得到的要求。她列了一批可以用来描述需求的词，比如 optimistic UI、graceful degradation、progressive disclosure、deadlock freedom、linearizability。知道这些词，你才能更准确地告诉 agent 你要什么。"
+    },
+    {
+     "i": 21,
+     "text": "大约 2 分 19 秒。画面是 xQc 直播里给 Claude 下指令做游戏。她配的标题是 generational prompter。可以边看边注意他是怎么把要求说清楚的。"
+    },
+    {
+     "i": 25,
+     "text": "她置顶的是自己的 AIE 演讲，讲 Grok Bot 团队怎么又快、又不牺牲质量地交付。正片在 YouTube，标题是 All Code Is Slop (Except Mine)。如果两个小时里只能完整看一个视频，我建议看这个。"
+    },
+    {
+     "i": 28,
+     "text": "这不是刷一眼就能带走的内容。花两个小时认真看完，再拿自己正在做的事试一次，会比收藏了却不打开更有用。你看完之后，哪一条对你帮助最大？"
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/ivanhzhao/KOL合集/Steam_Steel_and_Infinite_Minds.md",
+   "title": "蒸汽、钢铁与无限心智",
+   "author": "Ivan Zhao",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Ivan Zhao",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "elon-musk",
+     "mode": "peer"
+    },
+    {
+     "persona": "karpathy",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：蒸汽、钢铁与无限心智\n- 作者：Ivan Zhao（@ivanhzhao）\n- 发表日期：2025-12-22\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/ivanhzhao/status/2003192654545539400)"
+    },
+    {
+     "i": 12,
+     "text": "Since then, work shifted from factories to offices. Today I run a software company in San Francisco, building tools for millions of knowledge workers. In this industry town, everyone is talking about AGI, but most of the two billion desk workers have yet to feel it. What will knowledge work look like soon? What happens when the org chart absorbs minds that never sleep?"
+    },
+    {
+     "i": 28,
+     "text": "The first glimpses can be found with the high priests of knowledge work: programmers."
+    },
+    {
+     "i": 39,
+     "text": "When will other types of knowledge workers get cars? Two problems must be solved."
+    },
+    {
+     "i": 55,
+     "text": "Companies are a recent invention. They degrade as they scale and reach their limit."
+    },
+    {
+     "i": 68,
+     "text": "AI 是组织的钢。它有潜力在各个工作流之间保持上下文，并在需要时把决策呈现出来，而没有噪音。人类沟通不必再充当承重墙。每周两小时的对齐会议变成五分钟的异步评审。过去需要三级审批的高管决策，很快可能几分钟就能完成。公司可以真正地扩张，而没有我们一直当作不可避免而接受的那种退化。"
+    },
+    {
+     "i": 81,
+     "text": "We're still in the \"swap out the waterwheel\" phase. AI chatbots bolted onto existing tools. We haven't reimagined what organizations look like when the old constraints dissolve and your company can run on infinite minds that work while you sleep."
+    },
+    {
+     "i": 94,
+     "text": "Then steel frames made skyscrapers possible. Steam engines powered railways that connected city centers to hinterlands. Elevators, subways, highways followed. Cities exploded in scale and density. Tokyo. Chongqing. Dallas."
+    },
+    {
+     "i": 102,
+     "text": "When AI agents come online at scale, we'll be building Tokyos. Organizations that span thousands of agents and humans. Workflows that run continuously, across time zones, without waiting for someone to wake up. Decisions synthesized with just the right amount of human in the loop."
+    },
+    {
+     "i": 112,
+     "text": "Steel. Steam. Infinite minds. The next skyline is there, waiting for us to build it."
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/poteto/KOL合集/The_Complete_Guide_to_pstack_Pt_1.md",
+   "title": "pstack 完全指南 第 1 部分：验证就是你所需要的一切",
+   "author": "lauren",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "lauren",
+    "insight",
+    "教程"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "elon-musk",
+     "mode": "peer"
+    },
+    {
+     "persona": "karpathy",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：pstack 完全指南 第 1 部分：验证就是你所需要的一切\n- 作者：lauren（@poteto）\n- 发表日期：2026-08-31\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/poteto/status/2094457600259842065)"
+    },
+    {
+     "i": 23,
+     "text": "The most critical skill to have in your toolbox is a high quality verification skill. This skill is so important to have and maintain that I think of it more like critical infrastructure rather than \"just\" a skill. A good one will amplify the output of your whole team, including non-engineers. Done well, you will 100-1000x your whole team's output."
+    },
+    {
+     "i": 43,
+     "text": "我个人认为智能体验证非常重要，我会毫不夸张地建议你自己构建丰富的调试工具，甚至换一个技术栈，以便在构建软件时获得不公平的优势和极高的生产力。正如我前面所说，让智能体能够验证自己的工作，能让组织里的每个人都有能力贡献并确认自己的改动确实有效。你的技术栈越难调试和控制，就越难高效地使用智能体。"
+    },
+    {
+     "i": 63,
+     "text": "这些你自己写代码时多半本来也得考虑。所以，把它看作智能体在你的应用上做开发工作的主要工具。要保持良好的维护和测试！"
+    },
+    {
+     "i": 82,
+     "text": "- error messages should be very descriptive and tell the agent what it should do instead"
+    },
+    {
+     "i": 100,
+     "text": "Keep agents smart with Feature Maps"
+    },
+    {
+     "i": 116,
+     "text": "You can think of the Feature Map as a form of \"materialized memory\". If you've been using agents for a while you're probably familiar with the concept of memory - typically these might be stored as simple markdown files (eg an Obsidian vault), or even something more complex like a vector database. Personally, I think your codebase is the ultimate form of memory. Code is a projection of the decision making you and your team have made and represents the source of truth for what's happened and how things actually work. A Feature Map is just a more compact form of that, designed to save tokens. And because it's just markdown inside of a skill, everyone contributing to your codebase benefits from this shared memory."
+    },
+    {
+     "i": 140,
+     "text": "> /poteto-mode build <description of feature, any useful context>. use /control-app to verify your changes and show me a video and screenshots as proof"
+    },
+    {
+     "i": 158,
+     "text": "For example, if you pipe in user feedback into Slack, and/or have your own internal feedback channel, you can have your bots listen to every report and automatically try to reproduce them with a cloud agent. If your verification skill and Feature Map is good enough, you may even then decide to auto-fix issues as well."
+    },
+    {
+     "i": 176,
+     "text": "Thanks for reading and stay tuned for Part 2!"
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/addyosmani/KOL合集/How_modern_browsers_work.md",
+   "title": "现代浏览器是如何工作的",
+   "author": "Addy Osmani",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Addy Osmani",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "elon-musk",
+     "mode": "peer"
+    },
+    {
+     "persona": "karpathy",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：现代浏览器是如何工作的\n- 作者：Addy Osmani（@addyosmani）\n- 发表日期：2026-06-20\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/addyosmani/status/2068394292796871019)"
+    },
+    {
+     "i": 63,
+     "text": "HTML 解析与 DOM 构建：HTML 标准把 HTML 解析定义为一个容错的过程，无论标记多么畸形，它都会产出一棵 DOM。这意味着即使你忘了写闭合的 </p> 标签，或者标签嵌套不正确，解析器也会隐式修正 DOM 树，使其合法。例如，<p>Hello <div>World</div> 会在 DOM 结构中自动在 <div> 之前结束 <p>。解析器会为 HTML 中的每个标签或文本创建 DOM 元素和文本节点。每个元素都按照源码中的嵌套关系放入树中。"
+    },
+    {
+     "i": 111,
+     "text": "- Computed Styles - the result of matching CSS rules to each DOM node"
+    },
+    {
+     "i": 163,
+     "text": "解析与字节码：当遇到一个 <script>（无论是在 HTML 解析期间还是之后加载）时，V8 首先解析 JavaScript 源码，生成代码的抽象语法树（AST）表示。预解析器（preparser）是解析器的一个副本，只做跳过函数所需的最低限度工作。它验证函数在语法上是否有效，并生成外层函数正确编译所需的全部信息。当一个被预解析的函数之后被调用时，它会被按需完整解析并编译。"
+    },
+    {
+     "i": 204,
+     "text": "- Incremental GC: V8 performs garbage collection in small slices rather than one big pause when possible. This incremental approach spreads work out to avoid jank. For example, it can interleave a bit of marking work between script executions, using idle time."
+    },
+    {
+     "i": 246,
+     "text": "Then, for each tab (and sometimes for each site in a tab), Chrome creates a Renderer Process. A renderer process runs the Blink rendering engine and V8 JS engine for the content of that tab. In general, each tab gets at least one renderer process."
+    },
+    {
+     "i": 292,
+     "text": "站点隔离和沙箱是建立在多进程基础之上的安全特性。它们的目标是确保即使恶意代码在浏览器中运行，也无法轻易窃取其他站点的数据或访问你的系统。"
+    },
+    {
+     "i": 339,
+     "text": "Safari (WebKit) uses an approach more similar to older Chrome: it has a converts the compositor with layers (called CALayer, since on Mac and iOS it uses Core Animation layers). Safari was early to move to GPU compositing (iPhone OS and Safari 4 in 2009 had hardware-accelerated compositing for certain CSS like transforms). Safari and Chrome diverged but conceptually both do tiling and compositing. Safari also offloads a lot to the GPU (and uses tiling, especially on iOS where tile drawing was fundamental for smooth scrolling)."
+    },
+    {
+     "i": 383,
+     "text": "- Performance might differ (for example, a particular JS workload might be faster in one engine than another due to JIT heuristics)."
+    },
+    {
+     "i": 427,
+     "text": "Illustrations in this piece are by Susie Lu."
+    }
+   ]
+  }
+ ]
+}

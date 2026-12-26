@@ -1,0 +1,110 @@
+[
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/aiwarts/KOL合集/zh_2102240456092626951.md",
+  "paragraph_hint": "告诉模型拳打到哪里，以及对方怎么反应",
+  "highlight": "你得写接触点。激烈搏斗这种抽象描述没用",
+  "comment": "这条经验我认同，因为它把模糊指令换成了可检查的东西。激烈搏斗是一个形容词，模型没法据此落笔；直拳打中下巴是一个具体事件，画面里要么出现要么没出现。我的看法是，提示语写得越像测试用例，生成结果越容易逐项核对。不过几百个 case 总结出的规律，换个模型版本可能就变，我只把它当现阶段的经验。",
+  "comment_en": "I buy this because it swaps an adjective for something checkable. A fight is a vague word the model can't act on; a straight punch landing on the jaw is an event that either shows up in the frame or doesn't. imo the more a prompt reads like a test case, the easier it is to verify the output item by item. One caveat: rules distilled from a few hundred runs can shift when the model version changes, so I'd treat these as habits for the current generation, not laws."
+ },
+ {
+  "persona": "elon-musk",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/aiwarts/KOL合集/zh_2102240456092626951.md",
+  "paragraph_hint": "又要手持真实感又要 4K 电影级打光",
+  "highlight": "真实情况下是没有一种拍摄设备能同时做到这两种效果",
+  "comment": "写在一条提示语里的两个要求，如果物理上不能同时成立，就该删掉一个。手持真实感和影院级打光，现实里没有一台设备能同时给你，让模型去取平均，只会得到不伦不类的画面。我的算法第一步就是质疑需求：先选一个，再去优化它。",
+  "comment_en": "If two requirements in one prompt can't hold together physically, delete one. Handheld realism and cinema-grade lighting never come out of the same camera in the real world, so asking a model to average them just gives you mush. The first step of my algorithm is to question the requirement. Pick one, then optimize that."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/alexandr_wang/KOL合集/Superintelligence_is_Arriving.md",
+  "paragraph_hint": "当然，要让模型在其他领域发挥作用",
+  "highlight": "缺乏原始智能并不是瓶颈",
+  "comment": "我对这一段的结论只愿意接受一半。把最难的竞赛题当作其他工作的难度上限，忽略了模型能力参差不齐：它能解出极难的题，却可能在一个普通的多步任务里翻车。按我的经验，从演示到可靠使用，每多一个九都要重新投入工程，这不是智力够不够的问题，也不是智力够了就自动补齐。",
+  "comment_en": "I'd only accept half of this conclusion. Treating the hardest contest problems as a ceiling for everyday work misses how jagged the capability is: a model can crack something brutal and then trip on an ordinary multi-step task. In my experience the distance between a demo and something you can rely on is a march of nines, and every extra nine costs real engineering. That is not simply a shortage of raw intelligence, and it isn't fixed just by having enough of it."
+ },
+ {
+  "persona": "elon-musk",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/alexandr_wang/KOL合集/Superintelligence_is_Arriving.md",
+  "paragraph_hint": "maintain control over fully unconstrained recursive",
+  "highlight": "It is hard to imagine a world where humanity can maintain control over fully unconstrained recursive self-improvement.",
+  "comment": "这句判断我同意一半。无约束的递归自我改进很难控制，这一点我早就担心。但文章停在难以想象这一步，没有给出能执行的东西。我想知道具体怎么做：先做哪些测试，谁来测，出问题时怎么停下来。没有这些，难以想象只是一种感觉。",
+  "comment_en": "I half agree. Unconstrained recursive self-improvement is hard to keep under control, and I have worried about that for a long time. But the piece stops at hard to imagine and never says what to do. I'd want specifics: which tests come first, who runs them, and how you stop the system when something goes wrong. Without those, hard to imagine is just a feeling."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/trq212/KOL合集/Using_Claude_Code_The_Unreasonable_Effectiveness_of_HTML.md",
+  "paragraph_hint": "老实说，我几乎所有场景都已经完全不用 Markdown 了",
+  "highlight": "我几乎所有场景都已经完全不用 Markdown 了",
+  "comment": "这个选择我理解，但想把两件事分开。HTML 能放进滑块、图表和可点击的原型，让人直接摆弄结果，这是真实的收益。几乎所有场景都不用 Markdown，意味着纯文本、容易比对差异、容易被另一个模型读取的好处也一起放弃了。我会按任务选格式，而不是整体换掉。",
+  "comment_en": "I get the appeal, but I'd separate two things. HTML lets you drop in sliders, diagrams and clickable prototypes so you can play with the result, and that is a real gain. Dropping Markdown almost everywhere also gives up plain text that diffs cleanly and is easy for another model to read. imo I'd pick the format per task rather than switch wholesale."
+ },
+ {
+  "persona": "elon-musk",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/trq212/KOL合集/Using_Claude_Code_The_Unreasonable_Effectiveness_of_HTML.md",
+  "paragraph_hint": "我想给一个新的结账按钮做原型",
+  "highlight": "创建一个带有若干滑块和选项的 HTML 文件，让我尝试这个动画的不同参数",
+  "comment": "这个请求写对了，因为它把调参变成了手上的动作。动画该多快，不要靠想象去猜，做个滑块，拖到顺眼，再把参数复制出去，迭代一圈只要几秒。工程里最贵的是反馈慢，这个做法把反馈压到了最短。",
+  "comment_en": "This request is right because it turns tuning into something you do with your hands. Don't guess how fast an animation should be. Build a slider, drag it until it looks good, copy the numbers out. One iteration takes seconds. In engineering the expensive thing is slow feedback, and this cuts it as short as it gets."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/gregisenberg/KOL合集/How_to_get_dangerously_good_with_AI_agents_Claude_Grok_Bot_Gemini_etc.md",
+  "paragraph_hint": "From there the routine is simple.",
+  "highlight": "You change one thing in the skill, run it again, and keep the change if the score goes up.",
+  "comment": "这个循环是整篇里最值钱的部分。改一处、重跑、分数升了才保留，和训练神经网络时盯着验证集损失是同一种纪律：没有可测的分数，改动只是感觉。我只补一句，分数本身也要被你读懂。用例太少或太偏，涨的分可能只是对那几个例子过拟合。",
+  "comment_en": "This loop is the most useful part of the piece. Change one thing, rerun, keep it only if the score rises: that is the same discipline as watching validation loss when you train a network. Without a measurable score a change is just a feeling. My one addition is to read the score itself carefully, because with too few or too narrow cases a rising number may only mean you overfit those examples."
+ },
+ {
+  "persona": "elon-musk",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/gregisenberg/KOL合集/How_to_get_dangerously_good_with_AI_agents_Claude_Grok_Bot_Gemini_etc.md",
+  "paragraph_hint": "这份说明的最后一句比其余部分都管用",
+  "highlight": "智能体在开工前先向你提问，就能在修补成本还很低的时候找出你思路中的漏洞",
+  "comment": "先问再做，比事后返工便宜得多。漏洞发现得越早，修补成本越低，这是常识，可很多团队还是做完才发现需求本身就有问题。我会再进一步：智能体问的第一个问题应该是这件事该不该做，能删掉的步骤就不必优化。",
+  "comment_en": "Asking before building is far cheaper than rework later. The earlier you find a flaw, the less it costs to fix. That is obvious, yet many teams only discover the requirement was wrong after they've built it. I'd go one step further. The first question the agent asks should be whether the task should exist at all, because a step you can delete needs no optimizing."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/AYi_AInotes/KOL合集/zh_2135582193573679614.md",
+  "paragraph_hint": "Coding Agent 写第三人称控制器",
+  "highlight": "纯靠代码拼几何体，永远拼不出胡桃木底座的巴洛克卷草纹",
+  "comment": "这一段写得诚实，因为它说清了代码路线的边界。用代码拼几何体，对逻辑清楚的东西很稳，到了带细节的雕刻纹样就不行，这正是模型能力参差不齐的一个实例。我喜欢作者先划出代码做不了什么，再去找别的工具补，而不是硬让一个工具包办全部。",
+  "comment_en": "Honest paragraph, because it marks where the code route stops. Assembling geometry in code is solid for clean logic and falls apart on carved ornament, which is a neat example of jagged capability. I like that the author names what code can't do first and then reaches for another tool, instead of forcing one tool to cover everything."
+ },
+ {
+  "persona": "elon-musk",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/AYi_AInotes/KOL合集/zh_2135582193573679614.md",
+  "paragraph_hint": "但预告片如果直接录实时 WebGL",
+  "highlight": "微信手机端跑百处 3D 实例必须克制后处理",
+  "comment": "手机端的算力是死约束，所以要先定预算，再在预算里设计效果。实时画面里克制后处理，预告片用离线渲染补光影，这个分工是对的：别让昂贵的东西跑在最紧的地方。我想看每帧到底花了多少毫秒，文中没给，所以我没法判断余量。",
+  "comment_en": "Phone compute is a hard constraint, so set the budget first and design the look inside it. Keeping post-processing light in the live build and using offline rendering for the trailer is the right split: don't run the expensive thing where resources are tightest. What I'd want to see is the actual milliseconds per frame. The piece doesn't give it, so I can't judge the margin."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/TryLiveAvatar/KOL合集/Every_language_learner_gets_a_tutor_now.md",
+  "paragraph_hint": "1. Build for teachers, not around them.",
+  "highlight": "Let AI handle the reps and hand the important moments back to humans.",
+  "comment": "教学这个方向我比较有感觉，所以多说几句。让 AI 承担重复练习、把关键时刻留给老师，我同意，因为重复练习本来就最容易规模化。我想补充，工具要让老师看得到学生练了什么、卡在哪里，否则老师只是被通知结果，仍然没法设计下一节课。",
+  "comment_en": "I care a lot about education, so a few extra words. Letting AI take the repetition and leaving the key moments to teachers makes sense to me, since repetition is the part that scales most easily. What I'd add is that the tool should show teachers what each student practiced and where they got stuck. Otherwise the teacher only hears the outcome and still can't design the next lesson."
+ },
+ {
+  "persona": "elon-musk",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/TryLiveAvatar/KOL合集/Every_language_learner_gets_a_tutor_now.md",
+  "paragraph_hint": "Many Cambridge exam prep apps have no speaking section",
+  "highlight": "it needs a live examiner, and you can't ship a human inside an app",
+  "comment": "这里指出的是一个成本结构问题：口语考试需要真人考官，而真人没法装进 App。这个约束恰恰是机会，如果把考官做成模型，每次练习的边际成本接近零。我不确定的是评分是否可信，只有和真人考官的打分对照过，这件事才站得住。",
+  "comment_en": "This points at a cost structure problem. A speaking exam needs a live examiner, and you can't put a person inside an app. That constraint is the opportunity, because if the examiner becomes a model the marginal cost of each practice session drops close to zero. What I'm unsure about is whether the scoring can be trusted. It only holds up once it has been checked against human examiners."
+ }
+]

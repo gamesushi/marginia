@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useLinkedAnnotationId } from './use-annotation-link';
 import { createClient } from '@/lib/supabase/client';
 import type { Annotation, AnnotationVisibility } from '@/lib/types';
+import { ANNOTATION_CREATION_MODERATOR_ONLY } from '@/lib/access';
 
 interface CreateWikiAnnotationData {
   start_offset: number;
@@ -23,13 +24,29 @@ export function useWikiAnnotations(pageId?: string) {
   const [annotations, setAnnotations] = useState<Annotation[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
+  const [isModerator, setIsModerator] = useState(false);
 
   const supabase = useMemo(() => createClient(), []);
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => {
-      setCurrentUserId(data.user?.id ?? null);
-    });
+    let active = true;
+    void (async () => {
+      const { data } = await supabase.auth.getUser();
+      const userId = data.user?.id ?? null;
+      if (!active) return;
+      setCurrentUserId(userId);
+      if (!userId) {
+        setIsModerator(false);
+        return;
+      }
+      const { data: profile } = await supabase
+        .from('profiles')
+        .select('is_moderator')
+        .eq('id', userId)
+        .single();
+      if (active) setIsModerator(!!profile?.is_moderator);
+    })();
+    return () => { active = false; };
   }, [supabase]);
 
   const fetchAnnotations = useCallback(async (signal: AbortSignal) => {
@@ -83,6 +100,7 @@ export function useWikiAnnotations(pageId?: string) {
   const createAnnotation = useCallback(
     async (data: CreateWikiAnnotationData) => {
       if (!pageId || !currentUserId) return null;
+      if (ANNOTATION_CREATION_MODERATOR_ONLY && !isModerator) return null;
       const { data: created, error } = await supabase
         .from('annotations')
         .insert({
@@ -102,7 +120,7 @@ export function useWikiAnnotations(pageId?: string) {
       setAnnotations((prev) => [created as Annotation, ...prev]);
       return created as Annotation;
     },
-    [supabase, currentUserId, pageId]
+    [supabase, currentUserId, isModerator, pageId]
   );
 
   const deleteAnnotation = useCallback(
@@ -152,5 +170,14 @@ export function useWikiAnnotations(pageId?: string) {
     [supabase, currentUserId, annotations]
   );
 
-  return { linkedId, annotations, loading, currentUserId, createAnnotation, deleteAnnotation, toggleLike };
+  return {
+    linkedId,
+    annotations,
+    loading,
+    currentUserId,
+    canCreateAnnotations: !!currentUserId && (!ANNOTATION_CREATION_MODERATOR_ONLY || isModerator),
+    createAnnotation,
+    deleteAnnotation,
+    toggleLike,
+  };
 }

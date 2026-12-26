@@ -1,0 +1,1206 @@
+{
+ "id": "2134031580272238781",
+ "title": "How to build a 1 person $80M iOS app company with AI agents (Claude, Gemini, ChatGPT etc)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "There are already tiny teams making $1M to $80M a year from a SINGLE mobile app powered by AI agents (and the $80M one is 3 people), so I think the 1 person version is HERE."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "This is the guide I'd want if I were doing it alone, starting from 0. What's in it:"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "1. The fleet: 6 agents, 1 folder, and which model gets which job"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "1. The MCPs and skills to install first"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "1. How to find an app people already pay for and complain about"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "1. How to turn their reviews into the 1 file that runs everything"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "1. Building, testing and pricing it with agents"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "1. Distribution: content format fit, creators, the App Store page, paid"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "1. Running it after launch with agent departments"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Every part has the tools and prompts I'd use, and it works with Claude, Grok, ChatGPT or Gemini."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "The $80M example is heyyyy. Kenshi Arasaki walked me through his whole setup [on the pod](https://www.youtube.com/watch?v=oYPrhYiPaMY), and the last section is his agent departments, distilled."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "If you're interested in building apps powered by AI agents and tiny teams, this is the long guide for you."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "At the very least, you'll learn how to build with AI agents, which I think is probably the most valuable skill to have in 2027. It works with Claude, ChatGPT, Grok or Gemini."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Let's go!"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "## The agent fleet"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "The fleet is 1 folder on your Mac with a short brief for each job."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Each brief says what that agent is for, which files it reads, which files it writes, and what it has to ask you before doing. You start a session by telling the agent which one it is, like “You’re the researcher. Read agents/researcher.md and start.”"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "The agents hand work to each other through the files. The researcher writes complaints.md. The builder reads it, the tester checks the app against it, and growth turns it into hooks. That’s why I keep coming back to that 1 file in every part."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "You can run this with any of the 3. Codex reads AGENTS.md on its own. Claude Code looks for a file called CLAUDE.md and Gemini looks for GEMINI.md, so add those with 1 line that says “read AGENTS.md.”"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "On which model gets which job, I wouldn’t overthink it. For the builder I’d use Claude Code or Codex, because both connect straight to Xcode. For the tester, I’d use a different model from the one that built the app, since models go easy on their own work. For the jobs that are mostly writing, like hooks and store copy, try 2 and keep the one whose writing you like. Some teams pick a different model for every job and use Gemini for the writing heavy ones."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Your job is to approve anything that spends money, gets published, or gets submitted to Apple."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "## What you need before you start"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "The basics are short. You need a Mac, because Xcode only runs on a Mac. Xcode itself is free. And you need the Apple Developer Program, which is $99 a year and is what lets you use TestFlight and publish to the App Store."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Then you connect your agent to Xcode. There are a few ways to do it, and I’d set up more than 1."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Xcode has its own bridge that any agent can plug into. Open Xcode, go to Settings, then Intelligence, and turn on the switch that lets outside agents use Xcode’s tools. Then run 1 line."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "> claude mcp add --transport stdio xcode -- xcrun mcpbridge\ncodex mcp add xcode -- xcrun mcpbridge"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "That gives the agent about 20 of Xcode’s own tools. It can read build errors, render a preview of a screen and search Apple’s documentation. Cursor connects the same way, and so does anything else that speaks MCP."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "If you use Claude Code, Apple also made its own plugin, which does the same job with Apple’s skills for SwiftUI and Siri bundled in."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "> /plugin install xcode@claude-plugins-official"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "The bridge only works while Xcode is open. For everything else there’s XcodeBuildMCP, which is open source and lets the agent build the app, boot the simulator, tap around and read the logs with Xcode closed."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "> npx -y xcodebuildmcp@latest init"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Next, install a few skills."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "A skill is a small instruction file that teaches your agent how to do 1 thing well. The models learned Swift from years of old code, so left alone they write apps the way people did in 2021. A few people who really know iOS have written skills that fix that, and they’re free."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Paul Hudson, who has taught a lot of people Swift, made one called SwiftUI Pro. It’s 1 line to install, and it works in Claude Code, Codex, Gemini and Cursor."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "> npx skills add https://github.com/twostraws/swiftui-agent-skill --skill swiftui-pro"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "He also keeps a directory on GitHub called Swift Agent Skills that links to the good ones from other people. And there’s a pack called swift-ios-skills with close to 100 small skills covering the current version of iOS. I’d install SwiftUI Pro on day 1 and add others when the agent keeps getting the same thing wrong."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "The other tool worth setting up early is the App Store Connect CLI, which people call asc. It lets your agent upload builds to TestFlight and update your App Store text and screenshots from the terminal, so you’re not clicking around Apple’s website for an hour every release. It comes with its own skills too. I’d let the agent prepare everything and keep the final submit button for myself."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Put all of it in 1 folder with a file called AGENTS.md at the top. That file is where your rules go, like “build and run the app after every change” and “never tell me something works until you’ve seen it in the simulator.”"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "And on day 1, enroll in Apple’s Small Business Program. If you make under 1,000,000 dollars a year, Apple’s cut drops from 30 percent to 15. It also gets you something useful in part 3."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "## 1. The scout: find it"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "I wouldn’t start with an idea. I’d start by looking for a place where people are already paying for something they don’t like."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "There’s a number that explains why. Apps that launched before 2020 still bring in 69 percent of all subscription revenue. Most of the money on the App Store is sitting in old apps, and a lot of them haven’t been touched in years."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Open Appfigures or Sensor Tower, pick a category like Utilities, and sort by revenue. Then look for 3 things in the same app."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "The first is real revenue, because that’s proof people want this. The second is a rating under 3.5, which tells you those people are unhappy and paying anyway. The third is no update in 6 months or more, which usually means the owner has stopped paying attention and won’t react when you show up."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "When all 3 line up, people are paying for something nobody is looking after anymore."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Next I’d check the keywords that app ranks for. Appfigures shows you how hard each keyword is to rank for and how much traffic it gets. A keyword that’s easy to rank for in a category that makes money is what you want, because it means people can find you in search before you’ve spent anything on ads."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Then scroll down to the “You Might Also Like” row on that app’s page. Every app in that row is another small market, so open each one and run the same 3 checks. 30 minutes of this gives you a list of 20 candidates."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "That’s the route where you start from an app that exists. The other route is to start from a problem that doesn’t have a good app yet."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "I’m biased here because we built it, but this is literally what [ideabrowser.com](https://ideabrowser.com/) is for. It looks at what people are complaining about and asking for online and turns that into startup ideas, and there’s a free Idea of the Day. When I’m browsing it for an iPhone app, I look for problems people run into when they’re away from a desk. If someone feels the pain in a truck, a kitchen, a gym or a waiting room, it probably belongs on a phone."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Then I’d do the same check in reverse. Search the App Store for that problem. If nothing good comes up, or what comes up is old and badly rated, you might have found one."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Whichever route you take, think about who the app is for before you think about what it does. A lot of app builders make things for people like themselves, so some big audiences get almost nothing made for them. The app from the intro, heyyyy, is a good example. It’s a chat story app, and its main customer is a mom in her early thirties who has 30 minutes to herself after the kids are in bed."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "I’ve said this before about older adults. Hardly anyone builds for them, and when someone does, they make it look like a product for old people, which is exactly what older adults don’t want. If you build for an audience like that, you might be up against 2 or 3 apps and not 50."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "I’d also look for apps where the user does a lot of typing, sorting or reading. Those are jobs a model on the phone can do for them, and most apps that are a few years old haven’t added it."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Once you have an export of a category, an agent can do the first pass for you."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Keep in mind that the revenue numbers in these tools are estimates. I’d use them to compare apps with each other, and I wouldn’t treat any single number as exact."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "2 more things I’d do before picking one."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "First, look up the top apps in your niche in the Meta Ad Library. It’s free and it shows you the ads a company is running right now. If a company has been running the same ad for months, it’s probably making money, and you can see which angle is getting people to tap. Save the good ones in a folder. You’ll want them in part 6."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Second, I’d add 1 line to the end of that prompt."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "> “At the end, tell me which of these looks tempting but is probably a trap, and why.”"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "Agents like to agree with you. Asking for the trap makes it go look for the bad news, like Apple already shipping a free version of the same thing."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "## 2. The researcher: validate it"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Now you have a candidate. Before writing any code, I’d find out exactly why people are unhappy with what exists, in their own words."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "The App Store already has that written down for you. It’s in the reviews."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "There’s a free open source tool called app-store-scraper that pulls reviews for any app. You don’t need to know how to use it. Tell your agent to."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "> “Use the app-store-scraper npm package to pull as many reviews as it will give you for these 20 apps: [list].\nSave them to reviews.csv with the app name, rating, date, title and text.\nThen take only the 1 and 2 star reviews and cluster them into the top 5 complaints.\nFor each complaint, tell me how many reviews mention it and quote 5 users word for word.\nSave the result to complaints.md.”"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "Apple only hands out the most recent few hundred reviews per app in each country, so you won’t get every review ever written. Have the agent pull from the US, UK, Canada and Australia and remove the duplicates, and you’ll have more than enough."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "I’d also have it read the 3 star reviews separately. The 1 star ones are often someone who forgot to cancel a trial and is yelling about it. The 3 star ones are calm people telling you the 2 things that are missing."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Everything after this uses that file, complaints.md. It tells the agent what to build, it becomes your test list, it becomes your App Store screenshots, and it becomes the first line of your videos."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "When you read the complaints, sort them into 3 kinds."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "Complaints about price are good news as long as people are still paying. Someone who writes “this is a ripoff” and renews anyway is telling you the demand is strong. I just wouldn’t build the whole app around being cheaper, because that’s a hard way to make a living."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Complaints about bugs are an opening. If the app crashes, loses people’s data or broke after an iOS update and nobody fixed it, you can win by making the same thing and having it work."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "Complaints about the product are the best kind. Too many steps, ads in the middle of a task, a subscription that’s hard to cancel, a feature everyone asks for that never shows up. Pick the complaints that are about the product, because those are the ones you can answer with a design decision."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "I’d also have the agent read the 4 and 5 star reviews once. Those tell you what people love about the current app, which is the list of things you can’t get wrong."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "Then go to Reddit and search “alternative to [app name]”. If people are asking that question, you have a second source saying the same thing. Save every thread. Those people are your first testers in part 4."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "Before you move on, have a reason to stop. If the reviews are mostly happy, or the only complaint is price, I’d go back to the list from part 1 and pick the next one. Dropping an idea costs you an afternoon at this point, and later it costs you a month."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "There’s 1 more test I’d run before building. Post about the app before it exists and see if anyone cares."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Make 5 slideshows for TikTok. 3 slides each. The first slide is the problem in the customer’s own words, straight from complaints.md. The second is a rough mockup of your fix, which your agent can draw in a few minutes. The third is the result. Post them on a new account over a couple of days."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "Ignore the views and read the comments. If strangers start asking “what app is this?” or “where do I get it?”, people want it, and you’ve already found 1 way of talking about it that works. Put a simple waitlist link in the bio so the interest has somewhere to go."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "The team behind an app called Scratch AI says they got 5,000 people on a waitlist this way before they launched, posting slideshows by hand."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "If 5 slideshows get nothing, try 5 more with different first slides. If those get nothing either, I’d take that seriously. It cost you 2 evenings and no code."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "## 3. The builder: build it"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "Building used to take a team, and now it’s the quickest part of this whole thing."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "Start by giving the agent the complaints. Put complaints.md in the project folder and turn it into a skill or a rules file, so every decision the agent makes gets checked against it."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "> “Read complaints.md. This is why people are unhappy with the apps we're replacing.\nBefore you build any screen, tell me which complaint it answers.\nIf a screen or feature doesn't answer 1 of the 5, ask me before building it.\nBuild in SwiftUI. After every change, build the app, run it in the simulator, take a screenshot and check it yourself before telling me it works.”"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "Keep that last line. Agents got good at iOS this year because they can now see the app running, so make yours look every time. With Apple’s plugin or XcodeBuildMCP it can build, launch the simulator, tap through the screens and read the logs. If you want a second tool just for driving the simulator, ios-simulator-mcp does that."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "A few rules in your AGENTS.md file will save you from most of the weird problems agents cause on iOS. You don’t have to understand every line. Paste it in."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "> “Before any task, read this file and complaints.md. For any screen, look at the taste/ folder first.\n\n• Build in SwiftUI with Apple's standard controls. No custom tab bars or made up buttons.\n• Give every button, field and screen an accessibility identifier so tests can find it by name.\n• Add a demo mode that fills the app with 12 realistic items, so previews and screenshots are never empty.\n• Never edit the Xcode project file by hand.\n• Build 1 screen at a time. After each one, ask yourself how to make it simpler, then do that.\n• Ask me before deleting files, changing prices or submitting anything to Apple.”"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "The “make it simpler” line is there because models love to overcomplicate things. Saying “okay, now make it simpler and better” a few times in a row sounds kinda dumb, and it tends to work."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Then there’s how the app looks. You can usually tell an app was built with AI within a couple of seconds of opening it. Purple gradients, cards inside cards, everything a little too rounded."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "A few things fix most of it."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "Make a folder called taste and drop in 4 or 5 screenshots of apps you love using, with 1 line each on why. Agents are much better at matching a reference than at following the word “clean.”"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "Stick to Apple’s own controls. They already look right, they already work with every screen size, and they get Apple’s new design for free."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "And install Unslop. It’s a free skill for Claude Code, Codex and Antigravity. You point it at your app and it lists everything that looks AI made, then fixes it."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "claude plugin install unslop --marketplace heydamir/unslop"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "Also, if Claude built the screen, hand the screenshot to Gemini and ask what looks off, or the other way around. Models go easy on their own work."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "There are 3 things I’d add that older apps in your category probably don’t have."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "The first is AI that runs on the phone. Apple’s Foundation Models framework gives your app the same on device model that powers Apple Intelligence. It works offline, nothing the user types leaves their phone, and you don’t pay for inference. Normally an AI feature means every user costs you money every time they tap it. Here it costs you nothing."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "It’s a small model, so use it for small jobs. It’s good at summarizing, tagging, pulling details out of messy text and turning what someone types into structured data. It isn’t a chatbot that knows everything. It also only runs on phones that support Apple Intelligence, so have the agent build a version of the feature that still works without it."
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "The model on the phone can only hold about 4,000 tokens at once, which is a receipt or a short voice note, not a 40 page PDF. When you need more than that, Apple has a bigger model running on its own private cloud. It holds about 8 times as much and it can reason through harder problems."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "And Apple lets small developers use it with no API bill. You need to be in the Small Business Program, have under 2,000,000 first time downloads across your apps, and request access from Apple. There’s a daily limit per user, so design for the moment someone hits it."
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "So for a small app, the small jobs run on the phone for free and the big jobs run on Apple’s cloud for free. You only start paying once the app is big enough to afford it."
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "The second is App Intents. That’s how your app tells the phone what it can do. Once you add them, Siri, Shortcuts and Spotlight can use your app without the person opening it. I’d add these even though nothing forces you to. More and more, people are going to ask an assistant to do something, and the assistant is going to pick an app that it’s able to operate. Apple’s plugin ships with its own skills for this, so you can ask the agent to add intents for the 3 things people do most in your app."
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "The third is an import button. The biggest reason people stay in an app they don’t like is that their stuff is in it. So build “Import from [the app they’re leaving]” and put it on the first screen. If the old app has an export, your agent can write the importer in an afternoon."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "1 warning, since this guide starts from other people’s apps. Apple rejects copycats, so use your own name, your own design and your own screenshots, and keep the other app’s name out of your title, your keywords and your store page."
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "## 4. The tester: test it"
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "An agent will tell you the app works. Testing is how you find out if that’s true, and it’s also where you make sure the 5 complaints are really fixed."
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "I’d use Maestro for this. It’s an open source testing tool where a test is a short file that reads almost like instructions: open the app, tap this, type that, check that this text shows up. It also plugs into your agent, so the agent can write the test, run it on the simulator and fix what fails."
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "Write 1 test for each complaint. If people said the old app loses their data, the test adds something, closes the app, opens it again and checks it’s still there. If they said canceling was impossible, the test finds the cancel button in under 3 taps."
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "> “Read complaints.md. For each of the 5 complaints, write a Maestro flow that would fail if our app had the same problem.\nRun all 5 on the simulator and fix the app until they pass.\nThen run them on the smallest iPhone, the largest iPhone and an iPad, and show me a screenshot of every screen on each.\nFrom now on, run these before every build.”"
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "The screen size check catches a lot. A button that’s hidden behind the keyboard on a small phone is the kind of thing that earns a 1 star review."
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "Then count taps. Open the other app, go through the flow people complain about most and count how many taps it takes. If it’s 6, get yours to 2 and make that a test too. Later this is something you can show in a video in 10 seconds."
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "Before real people touch it, add crash reporting and analytics. Sentry tells you when the app crashes and why. TelemetryDeck tells you which screens people reach and where they stop, without collecting personal data. You want both in place before your first tester, because the first 20 people teach you the most."
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "Now go back to the Reddit threads you saved in part 2. TestFlight lets you share a public link, and Apple allows up to 10,000 outside testers, though your first build has to pass Apple’s beta review before the link works. You only need 20."
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "Reply in those threads and be upfront about it. Say you read the thread, you built something because of it, and you’d like them to try it free and tell you what’s wrong. Those people asked for an alternative, so you’re answering a question they already asked."
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "When they send feedback, add it to complaints.md. That file should keep growing."
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "One last check before you submit to Apple. A lot of first apps get rejected for the same handful of boring reasons, and an agent can catch all of them in a minute."
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "> “Audit this project before I submit it to App Review. Give me PASS or FAIL for each, with the file:\n\n• No placeholder text, dead buttons or leftover test screens.\n• Every permission request explains what the user gets out of it.\n• The paywall has a Restore Purchases button, working Privacy Policy and Terms links, and shows the real price and how it renews.\n• Nobody is forced to make an account before the main feature works. If there are accounts, there's a way to delete one inside the app.\n• No other company's name or logo anywhere in the app or the store listing.\n• The AI features still work, or fail politely, on a phone without Apple Intelligence.\n\nThen write a short note for the reviewer explaining what the app does and how to test it.”"
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "Write that note carefully. The person reviewing your app has a few minutes and a long queue. Tell them exactly where to tap."
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "## 5. The pricing agent: monetize it"
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "Set this up before launch. If you ship first and add payments later, your best days of traffic happen with no way to pay."
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "2 tools cover it. RevenueCat handles the subscription itself, so you don’t have to write the code that talks to Apple about who has paid. Superwall lets you design and change the paywall from a dashboard and test 1 version against another without shipping an app update. Your first paywall will probably be wrong, and with Superwall you can fix it the same afternoon."
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "Show the paywall right after the first win, and never on launch. The first win is the moment the app does the thing they came for. They scanned the document, they got the summary, they finished the first workout. Get them there in under a minute, and then ask."
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "That doesn’t mean the paywall should be easy to skip. RevenueCat’s 2026 report covers more than 115,000 apps, and apps with a hard paywall converted about 5 times better than freemium apps by day 35, roughly 10.7 percent against 2.1. A year later, the 2 groups kept subscribers at almost the same rate. So I’d let people get 1 win for free and then put a real paywall in front of the second."
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "Make the annual plan the default. In the same report, annual plans renewed at about 83 percent, monthly plans at about 39 and weekly plans at about 19. I’d still show a weekly plan next to it, mostly so the annual price looks like the obvious choice."
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "Start with a 3 day trial and test a longer one early. Almost 50 percent of apps now use a trial shorter than 4 days. But the longest trials, 17 days or more, turned into paid subscriptions about 42 percent of the time, against about 25 percent for the short ones. Your app might be different, which is why you want Superwall there to test it."
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "Whatever length you pick, show people the timeline right above the button. Today you get everything. On day 2 we’ll remind you. On day 3 the plan starts unless you cancel. Then send that reminder."
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "It can feel like you’re talking people out of paying. But most of us have started a free trial and then opened settings 30 seconds later to cancel it so we wouldn’t forget. The timeline takes that fear away, and it saves you from the angriest kind of 1 star review, the “they charged me without warning” one."
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "Watch the first month of every annual subscriber. About 1/3 of annual cancellations happen in month one, and 95 percent of the people who cancel an annual plan never come back. So the first few weeks after someone pays are when the app has to prove itself. That’s a good place for a reminder, a new feature or a quick “here’s what you’ve done so far.”"
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "For the ones who do leave, turn on win back offers in App Store Connect. Apple will show a discount to people who used to subscribe, on your App Store page and inside your app, and you set it up once."
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "And keep as much of the AI on the phone as you can. Those features cost you nothing to run, which helps a small app make money from its first subscriber."
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "## 6. The growth agent: grow it"
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "A year after launch, the typical new subscription app makes about $72 a month. This part is the difference between that and a real business. I can’t tell you which channel will work for yours, because it’s different for every app. I can show you how I’d find it."
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "Find content format fit"
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "You’ve heard of product market fit. I think consumer apps need a second kind, and I’d call it content format fit."
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "It means you’ve found 1 way of showing your app that works again and again. The test is whether you can hand it to someone else, they make their own version, and that works too."
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "Victor Guo (@victorgu0) runs the creator program at Composio, has gotten 2 billion views and explained this on the @startupideaspod better than I can."
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "He thinks of social media as supply and demand. Your niche is the industry and the format is the market. So your real competition is every other video in the same format, like every other “3 apps I can’t live without” slideshow. So the opening is a format people clearly want to watch that not many accounts are making yet."
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "The way you spot one is outliers. A video with 1,000,000 views from an account with 10,000,000 followers tells you nothing. 1,000,000 views from an account with 1,000 followers tells you the format did the work."
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "So every Monday, pull the top videos in your niche. Apify has a TikTok scraper, and it has an MCP server now, so your agent can run it for you. f"
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "The prompt:"
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "> Use Apify's TikTok scraper to collect about 100 videos for [niche keywords] posted in the last 7 days. Check each post date yourself, because the search filter isn't always applied."
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "> For each video get the views, likes, saves, shares and caption, plus the account's follower count. Look up the profile if the follower count is missing."
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "> Find the outliers, meaning videos with far more views than the account has followers."
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "> Group them by format and tell me which formats show up more than once from small accounts."
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "> For each format, describe the first frame, the first 3 seconds and why you think it held people."
+  },
+  {
+   "i": 153,
+   "kind": "text",
+   "text": "> Then write 10 hooks for our app in those formats, each built on 1 complaint from complaints.md."
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "> Write them the way a person texts a friend."
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "Then test the formats it finds, and there are plenty to try. The 3 slide slideshow from part 2 is the cheapest. You can also do a screen recording with your voice over it, a person on camera reacting to the problem, or a side by side where the old way takes 6 taps and yours takes 2. Reading real complaints out loud and then showing the fix works for some apps, and so does the plain \"I built this because I was annoyed\" story. I'd try all of them before deciding what kind of account you are."
+  },
+  {
+   "i": 156,
+   "kind": "text",
+   "text": "I like the 80/20 rule here. About 80 percent of what you post should be formats that are already working for someone in your niche, and 20 percent should be your own experiments. If you try to be original on every post, it takes much longer to find out what works."
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "Post 3 a day if you can. The Scratch AI team was posting 10 to 20 slideshows a day across a couple of accounts, by hand. Most of yours will go nowhere, which is normal."
+  },
+  {
+   "i": 158,
+   "kind": "text",
+   "text": "Here’s how I’d know I had fit. The same format works 3 times in a row. People in the comments ask what the app is. And trial starts move on the days those videos go out. If the views are there and the trials aren’t, you found something entertaining that doesn’t sell your app, and you keep looking."
+  },
+  {
+   "i": 159,
+   "kind": "text",
+   "text": "Keep score in a file. I’d call it formats.md and have the agent update it every day with the hook, the format, the views, the saves and the installs. After a month you’ll have a record of what works for your app specifically, which no course can give you."
+  },
+  {
+   "i": 160,
+   "kind": "text",
+   "text": "Also keep your app’s name and logo out of the first second. Show the problem or the result first. If people want it, they’ll ask."
+  },
+  {
+   "i": 161,
+   "kind": "text",
+   "text": "Hand the format to creators"
+  },
+  {
+   "i": 162,
+   "kind": "text",
+   "text": "Once a format works, I’d stop making every video myself and get other people to make that exact video."
+  },
+  {
+   "i": 163,
+   "kind": "text",
+   "text": "Find 10 small creators who already post in your niche. Pay each one a small monthly base plus a bonus for every 100,000 views, and have each of them start a fresh account that only posts about your app."
+  },
+  {
+   "i": 164,
+   "kind": "text",
+   "text": "I know the fresh account part sounds odd. Victor’s team at Composio got over 350,000,000 views in 6 months this way, from more than 100 creators posting over 20,000 videos, at around a dollar per 1,000 views. Their creators post 1 to 3 times a day on brand new accounts and get paid from $30 a video up to $2,500 when one takes off."
+  },
+  {
+   "i": 165,
+   "kind": "text",
+   "text": "He explained it like this. Most creators miss most of the time. If each one hits on 1 video in 10, 100 of them still give you 10 hits on the same format."
+  },
+  {
+   "i": 166,
+   "kind": "text",
+   "text": "You don’t need famous people for this. Coconote, an AI note taking app, reportedly got to 1,000,000 dollars a year in 4 months with about 30 regular people posting for them and no paid ads."
+  },
+  {
+   "i": 167,
+   "kind": "text",
+   "text": "Before anyone films, I’d put a few things in the agreement. Bonuses are tied to views you can verify with a screenshot of their analytics. There’s a monthly cap, so one freak video doesn’t empty your account before any of those viewers have paid you. And you get permission up front to run their posts as ads, which you’ll need in a minute."
+  },
+  {
+   "i": 168,
+   "kind": "text",
+   "text": "To keep creators from burning out, have them film 1 clean 15 second body that shows the app, and 6 or 8 different 3 second openings to put in front of it. That’s 8 videos from 1 shoot, and the opening is the part you’re testing anyway."
+  },
+  {
+   "i": 169,
+   "kind": "text",
+   "text": "AI actors come last. Arcads and HeyGen can turn a winning script into 50 versions in other faces and other languages, and that works well once a real person has proven the hook. I wouldn’t start with them, because you’d be multiplying a script nobody has proven yet. Postiz will schedule all of it across accounts."
+  },
+  {
+   "i": 170,
+   "kind": "text",
+   "text": "Label realistic AI video, because TikTok requires it, and have creators mark paid posts as paid. An account that gets taken down takes every video with it."
+  },
+  {
+   "i": 171,
+   "kind": "text",
+   "text": "Get the App Store page ready for them"
+  },
+  {
+   "i": 172,
+   "kind": "text",
+   "text": "Every one of those videos sends people to the same place. They see the app, open the App Store and type the name, or something close to it. Some people never see a video and just search for what they need."
+  },
+  {
+   "i": 173,
+   "kind": "text",
+   "text": "So your store page has 2 jobs. It has to show up when someone searches, and then it has to make them tap Get."
+  },
+  {
+   "i": 174,
+   "kind": "text",
+   "text": "Showing up goes back to part 1. You already found keywords that are easy to rank for in a category that makes money. Put the best one in your title and the next best in your subtitle, and use the keyword field for the rest. Don’t put another app’s name in any of them. Apple treats that as copying, and it can get the app rejected."
+  },
+  {
+   "i": 175,
+   "kind": "text",
+   "text": "Getting the tap comes down to screenshots. People decide from the first 2 or 3, usually without reading the description."
+  },
+  {
+   "i": 176,
+   "kind": "text",
+   "text": "Use complaints.md again here. Each screenshot answers 1 complaint, in a few words, in big type."
+  },
+  {
+   "i": 177,
+   "kind": "text",
+   "text": "“No ads.”"
+  },
+  {
+   "i": 178,
+   "kind": "text",
+   "text": "“Works offline.”"
+  },
+  {
+   "i": 179,
+   "kind": "text",
+   "text": "“Cancel anytime.”"
+  },
+  {
+   "i": 180,
+   "kind": "text",
+   "text": "The person looking at your page probably just came from the app they’re unhappy with. They read 3 screenshots and every one of them is the thing they were annoyed about. You don’t have to mention the other app at all."
+  },
+  {
+   "i": 181,
+   "kind": "text",
+   "text": "You don’t have to make these by hand either. fastlane has a tool called snapshot that opens your app on every device size and takes the screenshots for you, and another called frameit that puts them in a device frame with a headline on top. Have your agent set both up once, and after that new screenshots are 1 command."
+  },
+  {
+   "i": 182,
+   "kind": "text",
+   "text": "> “Set up fastlane snapshot and frameit for this project.\nTake screenshots of these 5 screens on every required device size.\nUse these headlines, 1 per screenshot, each answering a complaint from complaints.md: [list].\nThen translate the headlines, the subtitle, the description and the keywords into these 10 languages: [list].\nFlag any translation you're unsure about so I can have a native speaker check it.”"
+  },
+  {
+   "i": 183,
+   "kind": "text",
+   "text": "I’d localize early, into about 10 languages. That used to be a real project, and now it’s 1 prompt. Each language is another set of searches you can show up in where far fewer apps are competing."
+  },
+  {
+   "i": 184,
+   "kind": "text",
+   "text": "Then test the page. Apple has a feature called product page optimization that shows different versions of your icon and screenshots to random visitors and tells you which one gets more downloads. Run 1 test at a time and start with the first screenshot."
+  },
+  {
+   "i": 185,
+   "kind": "text",
+   "text": "There are 2 App Store features I’d use here."
+  },
+  {
+   "i": 186,
+   "kind": "text",
+   "text": "The US App Store reads keywords from 10 different language slots. On top of US English, it also looks at Spanish for Mexico, French, Brazilian Portuguese, Korean, Russian, Arabic, Vietnamese and both kinds of Chinese. Each one comes with its own title, subtitle and keyword field. So an app that fills those in has roughly 10 times the room to show up in US searches as an app that only filled in English."
+  },
+  {
+   "i": 187,
+   "kind": "text",
+   "text": "2 rules if you use it. Words don’t combine across slots, so keep the words of a phrase together in the same one. And someone in the US with their phone set to Spanish will see your Spanish page, so write the big languages properly and save the keyword stuffing for the ones few people in the US read."
+  },
+  {
+   "i": 188,
+   "kind": "text",
+   "text": "The other one is custom product pages. Apple lets you make up to 70 extra versions of your store page, each with its own screenshots. People used them for ads. Since last year you can also attach keywords to each one, so that version is what shows up when someone searches those words."
+  },
+  {
+   "i": 189,
+   "kind": "text",
+   "text": "Put that together with your complaints file. Someone searches “scanner no ads” and lands on a page where the first screenshot says “No ads.” Someone else searches “offline scanner” and lands on the one that says “Works offline.” It’s the same app, and each person sees the page that answers their own complaint."
+  },
+  {
+   "i": 190,
+   "kind": "text",
+   "text": "Ratings are the last piece, and they matter for both jobs. Ask for a review right after a win, like you did with the paywall, and never after an error or in the middle of a task. Apple only shows the rating prompt to each person 3 times a year no matter how often you ask, so I’d save it for the moment they’re happiest."
+  },
+  {
+   "i": 191,
+   "kind": "text",
+   "text": "Remember that the app you’re replacing has a rating under 3.5. If yours is sitting at 4.7 right next to it in search, a lot of people will pick yours for that reason alone."
+  },
+  {
+   "i": 192,
+   "kind": "text",
+   "text": "Put money behind what already worked"
+  },
+  {
+   "i": 193,
+   "kind": "text",
+   "text": "I wouldn’t spend on ads until a video has won on its own."
+  },
+  {
+   "i": 194,
+   "kind": "text",
+   "text": "When one does, use TikTok Spark Ads. The creator gives you a code for that post, and you run their actual video as the ad, from their account, with all the likes and comments going to the original."
+  },
+  {
+   "i": 195,
+   "kind": "text",
+   "text": "Paid is also where a fleet helps the most. The top mobile game studios test 3,000 to 5,000 video ads a month and have whole buildings of people making them. The heyyyy team launches about 3,000 a month with 3 people, because an agent department writes, makes and tests them."
+  },
+  {
+   "i": 196,
+   "kind": "text",
+   "text": "To start, go back to the Meta Ad Library. Pull your competitors’ ads, and ads from categories next to yours, and give them to your agent."
+  },
+  {
+   "i": 197,
+   "kind": "text",
+   "text": "> “Here are 40 ads from apps in and around our category, saved from the Meta Ad Library.\nTell me why each one works: the first second, the promise, who it's talking to.\nThen act as a panel of 5 judges who are our customer. Our customer is [describe 1 real person from complaints.md].\nWrite 20 new ad ideas for our app, have the panel score each one, and give me the top 5 with the reasons.”"
+  },
+  {
+   "i": 198,
+   "kind": "text",
+   "text": "The first batch will be bad. You run them with a small budget, tell the agent which ones worked and why, and they get better."
+  },
+  {
+   "i": 199,
+   "kind": "text",
+   "text": "A few more things I’d set up at this stage. Give every creator their own Apple offer code, so you can see who brings people who pay, which is often a different creator from the one with the most views. Run Apple Ads on searches for the app you’re replacing, in its own campaign with a small budget, and point that ad at the custom product page that answers that app’s biggest complaint. And once you’re spending real money every month, add AppsFlyer so you know which video an install came from."
+  },
+  {
+   "i": 200,
+   "kind": "text",
+   "text": "Build a way in from the web"
+  },
+  {
+   "i": 201,
+   "kind": "text",
+   "text": "The last step is a quiz. Build a short one in Framer that asks 3 or 4 questions about the person’s problem, shows them a result, and offers the subscription right there on the web. Then send them to the app, already subscribed."
+  },
+  {
+   "i": 202,
+   "kind": "text",
+   "text": "A quiz warms someone up in a way an App Store page can’t. And in the US, a subscription sold on your own site only costs you card processing fees, where Apple takes 15 to 30 percent of one sold in the app. The rules on this keep moving, so I’d treat the savings as a bonus, and I’d keep the same subscription available inside the app, because Apple generally expects that."
+  },
+  {
+   "i": 203,
+   "kind": "text",
+   "text": "## After launch: turn the fleet into departments"
+  },
+  {
+   "i": 204,
+   "kind": "text",
+   "text": "Everything in part 6 is a lot of work for 1 person. Scraping videos every Monday, writing hooks every day, answering reviews, watching the numbers, updating screenshots. A lot of solo apps stall here because the founder runs out of energy."
+  },
+  {
+   "i": 205,
+   "kind": "text",
+   "text": "This is the part I’d copy straight from Kenshi’s team. 3 people run heyyyy with 9 agent departments. Customer support is one. Another watches product numbers. One makes and tests about 3,000 ads a month. The others check product quality, run marketing campaigns, manage creators, handle SEO and App Store search, and watch what the AI models cost. The ninth has 1 job, which is building new departments. They all live in Slack, 1 channel each, and the team messages them the way you’d message a coworker. It costs them about $1,700 a day in models, and they figure that buys the work of close to 60 people."
+  },
+  {
+   "i": 206,
+   "kind": "text",
+   "text": "A department is 5 things. It has skills, which are written instructions for its jobs. It has memory. It has a way to get better from feedback. It has a model picked for the work, since some are better at writing and some at code. And it has a schedule, so it does things without being asked."
+  },
+  {
+   "i": 207,
+   "kind": "text",
+   "text": "Memory is the one I’d spend the most time on, because a department can’t improve without it. Keep it as plain text files in 3 piles. Facts that get loaded every time. A logbook of what was already done. And lessons, meaning every time it got something wrong and what it learned. You don’t have to design this from scratch. Point your agent at gbrain, an open source memory project by Garry Tan, and ask what to take from it."
+  },
+  {
+   "i": 208,
+   "kind": "text",
+   "text": "Give the departments 1 shared memory and they can use each other’s work. The content department can read what support is hearing before it writes a hook. They’ll also disagree sometimes, because 2 of them were looking at different numbers, and you’ll have to say which source is the right one."
+  },
+  {
+   "i": 209,
+   "kind": "text",
+   "text": "You don’t need 9. The scout, the researcher, the builder and the tester mostly go quiet after launch, so for a new app I’d keep 3 departments running."
+  },
+  {
+   "i": 210,
+   "kind": "text",
+   "text": "One reads everything customers say. Every morning it pulls new App Store reviews, TestFlight feedback and crash reports, adds anything new to complaints.md, and drafts replies for you to approve."
+  },
+  {
+   "i": 211,
+   "kind": "text",
+   "text": "One handles content. It runs the Monday scrape, writes the day’s hooks, builds the slideshows, and updates formats.md with what happened to yesterday’s posts."
+  },
+  {
+   "i": 212,
+   "kind": "text",
+   "text": "And one looks after the store. It watches where you rank for your keywords, suggests new screenshots and custom pages, and gets each release ready so all you do is press submit."
+  },
+  {
+   "i": 213,
+   "kind": "text",
+   "text": "This is the prompt I’d use to create each one. It interviews you first, because most of the time you don’t know exactly what you want until someone asks."
+  },
+  {
+   "i": 214,
+   "kind": "text",
+   "text": "> “I want to create a new agent department for my app. Interview me first, 1 question at a time, until you can write its spec. Cover:\n\n1. Its mission, in 1 sentence.\n2. What it's responsible for, and what it should leave alone.\n3. The specific tasks it does.\n4. Where its information comes from, and which source wins when 2 disagree.\n5. The tools it needs.\n6. How it makes decisions.\n7. Its guardrails: what it can do alone, and what has to be a draft for me.\n8. What it does on a schedule.\n9. How we'll know it's doing a good job, and how it learns from my feedback.\n\nThen write the spec, create a memory folder with 3 files (facts, logbook, lessons), and run its first task as a draft.”"
+  },
+  {
+   "i": 215,
+   "kind": "text",
+   "text": "Expect the work to be bad at the start. The fix is feedback that says why something is wrong and the principle behind it, the way you’d coach a person. On the heyyyy team it took about 6 rounds to get passable work, and about 20 before a department was better than they were at its narrow job."
+  },
+  {
+   "i": 216,
+   "kind": "text",
+   "text": "Start with you checking every step, and remove the checks 1 at a time as a department earns trust. I’d always keep a check on anything that publishes or spends money."
+  },
+  {
+   "i": 217,
+   "kind": "text",
+   "text": "For 1 person, I think the day looks like this. You spend 20 minutes in the morning reading what the 3 departments drafted overnight. You approve some, correct some and tell them why. Then you spend the rest of your time on what they can’t do, which is talking to customers and deciding what the app should be."
+  },
+  {
+   "i": 219,
+   "kind": "text",
+   "text": "You won’t be spending $1,700 a day obviously lol. Start on the subscription you already pay for."
+  },
+  {
+   "i": 220,
+   "kind": "text",
+   "text": "The agents are an amplifier. They’re great at running the play and improving it a little every day, and they still need someone with taste and an opinion about where to win."
+  },
+  {
+   "i": 221,
+   "kind": "text",
+   "text": "## Starting"
+  },
+  {
+   "i": 222,
+   "kind": "text",
+   "text": "If you want 1 place to start, paste this into Claude, ChatGPT or Gemini in an empty folder. It works best with this whole guide pasted in above it."
+  },
+  {
+   "i": 223,
+   "kind": "text",
+   "text": "> “I want to find, build and grow an iOS app. I'm not an engineer. Act as my partner and take me through these steps 1 at a time. Don't move to the next step until I say so.\n\n0. Setup: check that Xcode's MCP bridge, XcodeBuildMCP and Maestro are connected, and that the SwiftUI Pro skill is installed. Give me the exact command for anything missing. Create AGENTS.md and an agents/ folder with 1 brief per job: scout, researcher, builder, tester, pricing, growth."
+  },
+  {
+   "i": 224,
+   "kind": "text",
+   "text": "> 1. Find: ask whether I'm starting from an idea (I'll bring one from ideabrowser.com or a similar website) or from an existing app (tell me what to export from Appfigures or Sensor Tower). Shortlist options with real revenue, a rating under 3.5 and no update in 6 months. Tell me which one is probably a trap."
+  },
+  {
+   "i": 225,
+   "kind": "text",
+   "text": "> 2. Validate: pull reviews for the top apps from the US, UK, Canada and Australia. Cluster the 1 and 2 star reviews into the top 5 complaints with real quotes, note what's missing from the 3 star ones, and save it all to complaints.md. Then draft 5 3 slide TikTok slideshows so I can test the hook before we build. Tell me honestly if the idea is too weak."
+  },
+  {
+   "i": 226,
+   "kind": "text",
+   "text": "> 3. Build: one screen at a time, in SwiftUI with Apple's standard controls, each screen answering 1 complaint. Use Apple's on device model where it helps, with a fallback for older phones. Add App Intents and an import from the app people are leaving. After every change, run it in the simulator, look at the screenshot, and ask how to make it simpler."
+  },
+  {
+   "i": 227,
+   "kind": "text",
+   "text": "> 4. Test: one Maestro flow per complaint, on the smallest and largest iPhone. Audit the project for the usual App Review rejections. Help me invite 20 testers."
+  },
+  {
+   "i": 228,
+   "kind": "text",
+   "text": "> 5. Monetize: annual plan as the default, a paywall right after the first win, and a trial timeline with a reminder the day before billing."
+  },
+  {
+   "i": 229,
+   "kind": "text",
+   "text": "> 6. Grow: every Monday, find this week's outlier videos in our niche and write 10 hooks from complaints.md. Track every post in formats.md until one format works three times in a row, then write the brief I'd give creators. Also write the App Store page with one screenshot per complaint, fill in the extra US language slots, and propose three custom product pages tied to our keywords."
+  },
+  {
+   "i": 230,
+   "kind": "text",
+   "text": "> 7. After launch: interview me to set up three agent departments (customers, content, store), each with its own memory folder.\n\nAt every step, tell me what you did, what you're unsure about, and what you need from me. Never use another app's name, design or branding. Never delete files, spend money or submit anything to Apple without asking.\n\nStart with step 0.”"
+  },
+  {
+   "i": 231,
+   "kind": "text",
+   "text": "## Before you go"
+  },
+  {
+   "i": 232,
+   "kind": "text",
+   "text": "I started this by saying the 1 person app company is here, and I believe it. I also want to be honest about what that means."
+  },
+  {
+   "i": 233,
+   "kind": "text",
+   "text": "Many of us probably won’t build an $80 million app.. The team that did it had spent more than a decade making mobile games, and the agents amplified what they already knew."
+  },
+  {
+   "i": 234,
+   "kind": "text",
+   "text": "I wrote this guide because I kept seeing numbers like that without the setup behind them. Now you’ve seen the setup, and it’s kinda ordinary. It’s a folder, six briefs and a file full of customer complaints."
+  },
+  {
+   "i": 235,
+   "kind": "text",
+   "text": "What changed is how cheap it is to try. Not long ago, finding out an idea was bad cost you months and a developer. Now it costs a couple of weekends and a subscription you already pay for. You can be wrong five times in a year and still be around for the sixth."
+  },
+  {
+   "i": 236,
+   "kind": "text",
+   "text": "And a good outcome doesn’t have to be huge. Two thousand people paying fifty dollars a year is a hundred thousand dollars before Apple’s cut, from an app you run with a few agents and twenty minutes each morning. I think that’s a great business, and a lot more people can get there now."
+  },
+  {
+   "i": 237,
+   "kind": "text",
+   "text": "The agents will read the reviews, write the code and post three videos a day. You still have to pick a problem you care about and show them what good looks like. I think that’s the fun part anyway."
+  },
+  {
+   "i": 238,
+   "kind": "text",
+   "text": "Welcome to the golden age of iOS apps, because now anyone can build one."
+  },
+  {
+   "i": 239,
+   "kind": "text",
+   "text": "Call me crazy, but I'd say it's a worthwhile thing to do on the holidays."
+  },
+  {
+   "i": 240,
+   "kind": "text",
+   "text": "Enjoy."
+  },
+  {
+   "i": 241,
+   "kind": "text",
+   "text": "I'm rooting for you,"
+  },
+  {
+   "i": 242,
+   "kind": "text",
+   "text": "Greg Isenberg"
+  },
+  {
+   "i": 243,
+   "kind": "text",
+   "text": "Host of [@startupideaspod](https://x.com/startupideaspod). I write at [gregisenberg.com](https://gregisenberg.com/)."
+  },
+  {
+   "i": 244,
+   "kind": "text",
+   "text": "If you want help with any of this:"
+  },
+  {
+   "i": 245,
+   "kind": "text",
+   "text": "- [LCA ](https://latecheckout.agency)- is the agency I co-founded. We build AI native products, agents, deploy agents at your company and build mobile apps that chart."
+  },
+  {
+   "i": 246,
+   "kind": "text",
+   "text": "- [BoringMarketing.com](https://boringmarketing.com/) is forward deployed marketing, for when the app is built and you need distribution."
+  },
+  {
+   "i": 247,
+   "kind": "text",
+   "text": "- [Ideabrowser.com](https://ideabrowser.com/) it’s free to get startup ideas idea a day there to get creative juices flowing."
+  },
+  {
+   "i": 248,
+   "kind": "text",
+   "text": "## If you've made it to the end, wow, that was long, and it tells me you're one of the few who's actually going to do this. Go build it!"
+  }
+ ]
+}

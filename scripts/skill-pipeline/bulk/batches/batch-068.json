@@ -1,0 +1,347 @@
+{
+ "batch": "068",
+ "personas": [
+  {
+   "slug": "paul-graham",
+   "name": "保罗·格雷厄姆",
+   "skill_files": [
+    "skills/paul-graham-skill/SKILL.md"
+   ]
+  },
+  {
+   "slug": "karpathy",
+   "name": "安德烈·卡帕西",
+   "skill_files": [
+    "skills/karpathy-skill/SKILL.md"
+   ]
+  }
+ ],
+ "docs": [
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/AndrewYNg/KOL合集/AI_Engineering_Skills_Map_Using_coding_agents.md",
+   "title": "AI 工程技能地图：使用编程智能体",
+   "author": "Andrew Ng",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Andrew Ng",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "paul-graham",
+     "mode": "peer"
+    },
+    {
+     "persona": "karpathy",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：AI 工程技能地图：使用编程智能体\n- 作者：Andrew Ng（@AndrewYNg）\n- 发表日期：2026-09-04\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/AndrewYNg/status/2095890279865721217)"
+    },
+    {
+     "i": 6,
+     "text": "编程智能体的演进速度很快，这项技能也随之快速演进，快过 AI 工程的其他顶层技能。闭源智能体（如 Claude Code、Codex 和 Cursor）与开源智能体（如 OpenCode 和 Pi）靠着运行框架（harness）和模型两方面的改进大步前进。因此，要跟上编程智能体的用法，就需要不断地实验、构建和学习。"
+    },
+    {
+     "i": 10,
+     "text": "- 规划。包括（i）头脑风暴，其中可能有调研、实验，以及理解现有代码库（如果有的话）；（ii）撰写规格说明（spec），涵盖需求、技术设计和架构，然后生成执行计划。你还可以评审这份计划，质疑关键假设，检查安全、过度设计等方面的缺口。"
+    },
+    {
+     "i": 14,
+     "text": "- 部署与监控：（i）部署，可以用 CI/CD 流水线或额外的人工关卡把关；（ii）让智能体盯日志、发现问题，并提出和执行改进。"
+    },
+    {
+     "i": 18,
+     "text": "每个步骤的耗时在不同项目之间差别很大，有些步骤也可以省略。例如，一个绿地（greenfield，即从零开始）原型的规格说明，可能只是一条快速写成的提示词里的松散描述；而一个有很多用户的棕地（brownfield，即已有）项目，其规格说明可能需要花多得多的功夫去写和验证。此外，这套工作流高度迭代，熟练的开发者知道什么时候该让后一步的反馈把自己带回前一步。例如，验证失败时，他们知道如何引导智能体重新构建并修复错误；监控发现问题时，他们知道如何让智能体更新系统并重新部署。"
+    },
+    {
+     "i": 29,
+     "text": "- Customizing the agent and its environment"
+    },
+    {
+     "i": 35,
+     "text": "Enabling agent autonomy. When applying a coding agent to the steps in the workflow, you choose the autonomy level: Do you watch it and go back-and-forth interactively or delegate a larger chunk of work to it? And when do you set a clear goal and have it loop until it succeeds? Additionally, you have to manage the context carefully for the agent. As the build proceeds through different phases, you will calibrate when to make sure key learnings, user feedback, and assumptions — including assumptions that changed partway through the build — are captured for the agent to use downstream. Additionally, you will decide when to set up many agents to run in parallel on a decomposition of the task — either by having a human or a higher-level agent orchestrate these other agents — and how to manage human attention across concurrent agent sessions. You also know how to run agents safely, setting per"
+    },
+    {
+     "i": 39,
+     "text": "You also need to decide how much of these tests should be automated. Some workflows will have all testing and validation fully automated so the agent can check its work and know when it has succeeded in completing a task. You have to evaluate the tests to ensure they correspond to your aims, and you will evolve them if not. Additionally, you use agentic code review and run AI-enabled security and architecture audits. When AI review isn’t sufficient, you judiciously insert human reviews of the code behavior (and, infrequently, of code as well) while exploring how to automate this review further. Finally, you verify deployment and can operationalize monitoring and incident management with agents."
+    },
+    {
+     "i": 43,
+     "text": "Coding agent foundations. Finally, to make good decisions throughout, you have a good understanding of how coding agents work: how they carry out codebase search/retrieval, how they manage their context windows, how different operations (like adding tool calls, MCP servers, etc.) affect context, how agents and subagents interact, and how the agent is built by wrapping a harness around an LLM. This makes the agent less of a black box and helps you to recognize failure modes, such as overengineering a simple solution, losing rigor because the agent lacks an explicit verification process, stopping short of the goal, or agent actions that risk destruction of files or production data. It also helps you reason about the agent’s state and steer it by giving it the right prescription or context. And when monitoring a run, this understanding allows you to better spot when the agent goes off-track"
+    },
+    {
+     "i": 47,
+     "text": "Your skill at using coding agents will make you an effective builder. This positions you to also steer the overall build. I will say more about this in a future article."
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/AndrewYNg/KOL合集/AI_Engineering_Skills_Map_Shaping_the_build.md",
+   "title": "AI 工程技能地图：塑造构建",
+   "author": "Andrew Ng",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Andrew Ng",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "paul-graham",
+     "mode": "peer"
+    },
+    {
+     "persona": "karpathy",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：AI 工程技能地图：塑造构建\n- 作者：Andrew Ng（@AndrewYNg）\n- 发表日期：2026-09-11\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/AndrewYNg/status/2098459474608672916)"
+    },
+    {
+     "i": 5,
+     "text": "When you’re skilled at AI Engineering, your best work won’t be merely implementing a product that someone else spec’ed out. Instead, you will actively shape the build."
+    },
+    {
+     "i": 8,
+     "text": "这一变化极大地加快了软件开发。当你懂得如何塑造构建，就能更快行动，不必等 PM 想清楚该做什么。"
+    },
+    {
+     "i": 20,
+     "text": "驱动构建循环。大多数软件是通过一个循环构建的：写一些代码，获得一些反馈，再决定下一步做什么。作为熟练的 AI 工程师，你在驱动这个循环中扮演关键角色，不断决定推动项目前进的下一步。你崇尚行动，并以 AI 带来的高速度驱动这个循环。"
+    },
+    {
+     "i": 23,
+     "text": "For example, you might decide to build a quick prototype to test a technical concept or user feature, build an MVP (minimum viable product) to take to users to demonstrate value, add features, or invest in an enterprise-grade system. You frequently ship in small batches to keep up velocity. You know when to get feedback from users or other stakeholders, or when to run a technical experiment (such as train a model) to gather information to decide the next step. You make these decisions taking into account the product vision, stage of the project, technical feasibility, key risks, effort, and budget. For more mature projects, you know how to define key metrics and project-manage to drive improvements to those metrics."
+    },
+    {
+     "i": 26,
+     "text": "你有产品感，能选出满足真实用户需求的产品方向，而不必等 PM 来做每一个决定。你至少也有基本的设计感，做出来的东西不只是能用，用起来还让人愉悦。你也有一些基本的商业意识，能思考进入市场策略、市场规模、单位经济模型、损益表（P&L）等问题，并做出经济上合理的取舍。你做产品决策的能力植根于对用户的共情。此外，你还会用多种方法不断磨砺这种共情，比如与 2–3 位用户做快速的非正式访谈、对数百名用户做调查、大规模 A/B 测试，或分析成千上万乃至数百万用户的行为。你用得到的输入来加深对用户的理解。"
+    },
+    {
+     "i": 29,
+     "text": "Communicating and leading. Your skills in AI Engineering enable you to participate in a broader scope of work than traditional software development allowed. I’ve written previously about how specialized developers (like frontend developers) are now likely to play a broader full-stack role. AI Engineering skills open the door to expanding your scope even beyond this: You might participate in other functions that affect your project like marketing, finance, legal, and so on. This makes your ability to communicate with these other functions more important than before — you can play a key role moving your project forward by aligning and coordinating among stakeholders. (Communication skills also form an important foundation for speaking with users to hone user empathy.)"
+    },
+    {
+     "i": 32,
+     "text": "高自主性的责任担当。AI 工程技能给你带来了大量改变局面的机会。然而，许多人，包括一些高管，还不了解 AI 能做什么，因此不知道哪些是好的项目方向。这就给有技术能力的人留下了弥合这一差距的空间：你可以发现问题、提出方案并执行，尊重组织的优先事项和约束，但不等待精确的自上而下的指令。这项技能需要很强的自主性，也就是你自己发现机会、排出轻重缓急并付诸行动。此外，你知道如何从头到尾负责一项举措，对出现的问题承担责任，在模糊不清时采取行动，在挫折中坚持，并且不仅用任务是否完成来衡量自己的工作，而是看你创造了多少价值。"
+    },
+    {
+     "i": 35,
+     "text": "Finally, you invest in improving your skills. You track the technology frontier, pick up new tools, tune your workflows, and keep on learning — so you become better over time."
+    },
+    {
+     "i": 39,
+     "text": "I look forward to the road ahead!"
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/hwchase17/KOL合集/How_to_build_a_knowledge_factory.md",
+   "title": "如何搭建一座知识工厂",
+   "author": "Harrison Chase",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Harrison Chase",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "paul-graham",
+     "mode": "peer"
+    },
+    {
+     "persona": "karpathy",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：如何搭建一座知识工厂\n- 作者：Harrison Chase（@hwchase17）\n- 发表日期：2026-11-21\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/hwchase17/status/2124181216719151585)"
+    },
+    {
+     "i": 9,
+     "text": "In order to make AI work for your company, you need to collect, curate, and maintain a representation of that knowledge to pass to agents. The system that helps you do that is what we’re calling a knowledge factory."
+    },
+    {
+     "i": 20,
+     "text": "所以，知识是智能体将获得的一种上下文，但它往往不是（也不应该是）智能体获得的唯一上下文。其他类型的上下文你已经能可靠地摄取或存储，可以直接提供给智能体（见下文关于快速变化数据的部分）。"
+    },
+    {
+     "i": 28,
+     "text": "这就是你应该投入资源的地方。你需要构建这些知识，更重要的是构建一座工厂来收集、整理和维护这些知识。这样你才能把更多一般性的知识任务外包给智能体。"
+    },
+    {
+     "i": 37,
+     "text": "- How the business works — Domain knowledge. Definitions, policies, and facts about your products, customers, competitors, and organization."
+    },
+    {
+     "i": 46,
+     "text": "Domain knowledge: this is knowledge that does not go stale frequently. It is often core information about people, products, competitors. This is often information that was written down - but was usually incomplete (or incorrect) just due to the sheer amount of knowledge here."
+    },
+    {
+     "i": 57,
+     "text": "A way for agents to flag missing knowledge: One of the best ways to learn what pieces of knowledge are missing is to have agents flag it as they are working. If they are asked to do something, and can’t find information, or find information that they discover is wrong - they should flag it! Give the agent a tool to at a minimum report what is wrong, and optionally suggest the correct update."
+    },
+    {
+     "i": 71,
+     "text": "- Skills: how to create reports in LangChain style. These are stored in GitHub in the standard skills format."
+    },
+    {
+     "i": 77,
+     "text": "The agent runs. Maybe it notices that we renamed a column in BigQuery. It figures out the correct column on the fly. It uses its tool it has to report issues to flag this, and suggest the proper column name."
+    },
+    {
+     "i": 88,
+     "text": "The goal isn’t to document everything before agents can start working. It’s to build a system where doing the work reveals what knowledge is missing, and resolving those gaps makes future work better. Start with one recurring workflow, inspect where agents struggle, and close that loop."
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/Tynric_carter/KOL合集/zh_2123266426656210980.md",
+   "title": "科研 Skill 从夯到拉（纯主观）",
+   "author": "Tintycke",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Tintycke",
+    "insight",
+    "Skill"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "paul-graham",
+     "mode": "peer"
+    },
+    {
+     "persona": "karpathy",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：科研 Skill 从夯到拉（纯主观）\n- 作者：Tintycke（@Tynric_carter）\n- 发表日期：2026-11-19\n- 主题：X 中文长文 · 原文收录\n- 原文链接：[X 推文](https://x.com/Tynric_carter/status/2123266426656210980)"
+    },
+    {
+     "i": 13,
+     "text": "ieee-skills，34 星。cookjohn 家三件套里剩下的那个，跟它两个兄弟一个命，停更 8 个月了。https://github.com/cookjohn/ieee-skills"
+    },
+    {
+     "i": 28,
+     "text": "didi-skills，87 星。滴滴技能包里顺手带的一个论文阅读模块，配菜水平。https://github.com/didixuxu/didi-skills"
+    },
+    {
+     "i": 43,
+     "text": "codex-claude-academic-skills，6,086 星。中文学术三件套，文献报告、论文写作、科学计算，内容对得起星数。但 2026 年 5 月之后就没再动过，停更半年，先扣一档。https://github.com/zLanqing/codex-claude-academic-skills"
+    },
+    {
+     "i": 53,
+     "text": "flonat-research，152 星。给博士生的一整套基建，skills、agents、hooks、规则全打成一个包，适合抄作业搭自己的。https://github.com/flonat/flonat-research"
+    },
+    {
+     "i": 67,
+     "text": "claude-statistical-analysis-skill，30 星。把 Claude 变成统计顾问的路子，诊断数据选方法。建仓当天就是最后一次更新，一次性仓库。https://github.com/TerryFYL/claude-statistical-analysis-skill"
+    },
+    {
+     "i": 82,
+     "text": "scientific-research-skills，78 星。实测才发现它根本不对版，7 个 skill 全是读文献那一侧的，没有任何训练工作流，复现这件事它压根不干。https://github.com/jxtse/scientific-research-skills"
+    },
+    {
+     "i": 96,
+     "text": "paper-tutor-skills，50 星。中文研究生全链路 25 个命令，引用核验只认真实 API 响应，这点对。https://github.com/cabbage2000-lab/paper-tutor-skills"
+    },
+    {
+     "i": 112,
+     "text": "ai-peer-review-skill，76 星。唯一用法是拉起另一个 Claude 子进程，环境里没有就没戏，门都进不去。https://github.com/AlexWortega/ai-peer-review-skill"
+    },
+    {
+     "i": 127,
+     "text": "星数是 2026 年 11 月 18 日我逐个打开仓库核的。实测口径交代一句，56 个候选里 32 个同题实测，同一篇论文、同一组数据、同一份埋了坑的草稿，没跑通的 6 个全在拉完了里躺着。排名纯主观，没收任何一家钱，也没恰任何一家的饭。"
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/addyosmani/KOL合集/Don_t_Outsource_the_Learning.md",
+   "title": "别把学习外包出去",
+   "author": "Addy Osmani",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Addy Osmani",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "paul-graham",
+     "mode": "peer"
+    },
+    {
+     "persona": "karpathy",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：别把学习外包出去\n- 作者：Addy Osmani（@addyosmani）\n- 发表日期：2026-05-17\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/addyosmani/status/2056078124346228860)"
+    },
+    {
+     "i": 10,
+     "text": "我并不反对 AI。我每天都在用这些工具，过去一年里用它们交付的东西，比之前好几年还多。但我们使用它们的默认方式，只针对一件事做了优化：完成任务。"
+    },
+    {
+     "i": 21,
+     "text": "MIT's [Your Brain on ChatGPT](https://www.media.mit.edu/publications/your-brain-on-chatgpt/) study compared essay writing across LLM, search-engine, and brain-only groups. EEG measurements showed brain connectivity scaling down with every layer of external support. The LLM group showed the weakest coupling. After writing the essay, 83% of LLM users couldn't quote a single line of what they had just produced. The researchers called this cognitive debt: saving mental effort today, paying for it in critical thinking tomorrow."
+    },
+    {
+     "i": 31,
+     "text": "The model writes the code. You accept it. The loop repeats. At no point does the tool pause and ask \"what do you think the problem is?\" or \"try writing the first five lines yourself.\""
+    },
+    {
+     "i": 40,
+     "text": "这个问题问得合理。对某些工作，答案是：也许……你不需要？如果是样板代码、胶水代码，或者一个你再也不会看的一次性 CI 脚本，那就委托出去吧，去记一些语法的机会成本太高了。"
+    },
+    {
+     "i": 49,
+     "text": "When the foundation changes. Code is temporary; systems are permanent. When frameworks update or a security review flags a structural issue, you can't re-prompt your way out. You need engineers who understand the system well enough to migrate it."
+    },
+    {
+     "i": 59,
+     "text": "Form a hypothesis before you ask. Before requesting a fix, write down two or three sentences on what you think the problem is. Use the model's answer to test your theory, not to replace it."
+    },
+    {
+     "i": 66,
+     "text": "偶尔手动重新推导一遍。拿一段模型替你写的代码，试着从零重新写出来。这是一次校准，能告诉你自己已经悄悄流失了多少能力。"
+    },
+    {
+     "i": 76,
+     "text": "有时诚实的答案是“我只是关掉了 issue”，这没关系。但如果连续几个月都是这个答案，认知债就在后台不断累积。"
+    },
+    {
+     "i": 85,
+     "text": "The next boring task you were about to delegate is a good place to start."
+    }
+   ]
+  }
+ ]
+}

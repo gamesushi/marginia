@@ -1,0 +1,360 @@
+{
+  "SchemaVersion": "tcb.deploy/v1alpha1",
+  "Kind": "deploy-plan",
+  "Status": "blocked",
+  "ProjectType": "ssr-node",
+  "PackageManager": {
+    "Name": "npm",
+    "Lockfile": "package-lock.json"
+  },
+  "Components": [
+    {
+      "Unit": "backend",
+      "Directory": ".",
+      "Framework": "next",
+      "NodeVersion": "20",
+      "BuildCommand": "npm run build",
+      "OutputPath": ".cloudbase-next/standalone",
+      "Entry": "server.js",
+      "Routes": [
+        "/*"
+      ],
+      "Evidence": [
+        "next.config.ts",
+        "package.json",
+        "src/app/api/admin/categories/[slug]/route.ts",
+        "src/app/api/admin/categories/route.ts",
+        "src/app/api/admin/documents/[id]/route.ts",
+        "src/app/api/admin/documents/route.ts",
+        "src/app/api/admin/tags/route.ts",
+        "src/app/api/auth/resolve-email/route.ts",
+        "src/app/api/categories/route.ts",
+        "src/app/api/documents/[id]/parse/route.ts",
+        "src/app/api/documents/[id]/review/route.ts",
+        "src/app/api/documents/upload/route.ts",
+        "src/app/api/taxonomy/route.ts",
+        "src/lib/admin.ts",
+        "src/lib/supabase/middleware.ts",
+        "src/lib/supabase/server.ts",
+        "src/proxy.ts"
+      ],
+      "DeliveryMode": "ssr-node",
+      "RuntimeResolution": {
+        "Resolver": "next-resolver",
+        "OutputPathSource": "pending-agent-configuration",
+        "RuntimeEntrySource": "framework-fixed",
+        "Evidence": [
+          {
+            "Fact": "build-command",
+            "Source": "package.json#scripts.build",
+            "Value": "npm run build",
+            "Method": "manifest"
+          },
+          {
+            "Fact": "output-path",
+            "Source": "required next.config#distDir",
+            "Value": ".cloudbase-next/standalone",
+            "Method": "pending-configuration"
+          },
+          {
+            "Fact": "runtime-entry",
+            "Source": "Next.js standalone server contract",
+            "Value": ".cloudbase-next/standalone/server.js",
+            "Method": "framework-fixed"
+          }
+        ],
+        "FrameworkContract": {
+          "Id": "next-standalone-v1",
+          "Package": "next",
+          "Version": "16.2.10",
+          "Match": "version-range",
+          "LaunchKind": "node-entry"
+        }
+      },
+      "CloudFunctionRuntime": {
+        "Runtime": "Nodejs20.19",
+        "InstallDependency": true,
+        "Source": "auto-map"
+      },
+      "RuntimeManifestMode": "root",
+      "RuntimeEntry": ".cloudbase-next/standalone/server.js",
+      "RuntimePackagePath": "package.json",
+      "RuntimeLaunch": {
+        "Kind": "node-entry",
+        "Entry": ".cloudbase-next/standalone/server.js",
+        "Source": "Next.js standalone server contract"
+      },
+      "BuildRecipe": [
+        {
+          "Kind": "package-build",
+          "Package": "marginia",
+          "Directory": ".",
+          "DeclaredScript": "next build",
+          "Execute": "npm run build",
+          "Source": "package.json#scripts.build",
+          "Produces": [
+            ".cloudbase-next/standalone",
+            ".cloudbase-next/standalone/.cloudbase-next/static",
+            ".cloudbase-next/standalone/public"
+          ]
+        },
+        {
+          "Kind": "runtime-prepare",
+          "Package": "marginia",
+          "Directory": ".",
+          "DeclaredScript": "Next standalone runtime asset preparation",
+          "Execute": "mkdir -p .cloudbase-next/standalone/.cloudbase-next && cp -R .cloudbase-next/static .cloudbase-next/standalone/.cloudbase-next/static && cp -R public .cloudbase-next/standalone/public",
+          "Source": "next-standalone-v1#runtime-assets",
+          "Produces": [
+            ".cloudbase-next/standalone/.cloudbase-next/static",
+            ".cloudbase-next/standalone/public"
+          ]
+        }
+      ],
+      "BuildArtifacts": [
+        {
+          "Role": "server-runtime",
+          "Path": ".cloudbase-next/standalone",
+          "Required": true,
+          "Source": "pending-agent-configuration",
+          "Verification": "static-evidence"
+        },
+        {
+          "Role": "runtime-assets",
+          "Path": ".cloudbase-next/standalone/.cloudbase-next/static",
+          "Required": true,
+          "Source": "next-standalone-v1#runtime-assets",
+          "Verification": "static-evidence"
+        },
+        {
+          "Role": "runtime-assets",
+          "Path": ".cloudbase-next/standalone/public",
+          "Required": true,
+          "Source": "next-standalone-v1#runtime-assets",
+          "Verification": "static-evidence"
+        }
+      ]
+    }
+  ],
+  "Routes": {
+    "BackendPrefixes": [
+      "/"
+    ],
+    "PreservePath": true
+  },
+  "Capabilities": {
+    "SSE": false,
+    "WebSocket": false
+  },
+  "EventTrackingBridge": {
+    "Status": "skipped",
+    "ProtocolVersion": 1,
+    "Endpoint": "https://tracking.aiworks.site/api/v1/event_tracking",
+    "TicketEnvironmentVariable": "AIWORKS_EVENT_TRACKING_TICKET",
+    "TicketPlaceholder": "__AIWORKS_EVENT_TRACKING_TICKET__",
+    "ParentOriginPolicy": "https-zhihu-domain",
+    "ScriptSha256": "sha256-EoPGuFoq/s3r6h+3VAlMJ15toAPmybAFkhWE58QcZqI=",
+    "Adapter": null,
+    "TargetFile": null,
+    "Reason": "deploy plan is blocked before event tracking bridge injection",
+    "Evidence": [
+      "deploy-plan findings"
+    ]
+  },
+  "Findings": [
+    {
+      "Code": "E_BACKEND_OUTPUT_CONFIGURATION_REQUIRED",
+      "Severity": "error",
+      "Unit": "backend",
+      "Evidence": [
+        "next.config.ts"
+      ],
+      "Reason": "Next.js has no statically proven explicit server output directory; a framework default is not persisted project evidence.",
+      "Remediation": "Directly configure the isolated delivery source to emit '.cloudbase-next/standalone': set next.config distDir to '.cloudbase-next' while retaining output: 'standalone'. Rerun detection from scratch and disclose the changed config and output path in the final ZIP handoff; no separate authorization pause is required for this delivery-standard edit."
+    },
+    {
+      "Code": "E_DATABASE_FORBIDDEN",
+      "Severity": "error",
+      "Unit": "backend",
+      "Evidence": [
+        "_apply_migration.mjs",
+        "_dbg.mjs",
+        "_drop_fk.mjs",
+        "_e2e_review.mjs",
+        "package.json",
+        "scripts/apply-document-summaries.mjs",
+        "scripts/cleanup-insights.mjs",
+        "scripts/collect-external-links.mjs",
+        "scripts/diag-insights.mjs",
+        "scripts/diag-local-db.mjs",
+        "scripts/fix-internal-links.mjs",
+        "scripts/fix-lang-blocks.mjs",
+        "scripts/import-ben-kol.mjs",
+        "scripts/import-bookhub4.mjs",
+        "scripts/import-buffett-2026.mjs",
+        "scripts/import-dankoe-letsrework.mjs",
+        "scripts/import-dankoe.mjs",
+        "scripts/import-densa-kol.mjs",
+        "scripts/import-eladgil-kol.mjs",
+        "scripts/import-external-links.mjs"
+      ],
+      "Reason": "The deployment target only supports in-memory Node.js services; database dependencies: @supabase/supabase-js; database usage evidence: database client connection, database connection URL, database connection environment variable.",
+      "Remediation": "Trace the database evidence to its owning feature and data semantics. Remove it only if unused; otherwise split or move the feature, or use a database-capable platform. Propose memory only after proving the data is non-authoritative and explicitly accepting restart loss, no cross-instance sharing, concurrency changes, and memory bounds."
+    },
+    {
+      "Code": "E_SSR_BUILD_CONFIG_UNSUPPORTED",
+      "Severity": "error",
+      "Unit": "backend",
+      "Evidence": [
+        "next.config.ts",
+        "package.json"
+      ],
+      "Reason": "next SSR was detected but output: 'standalone' is not proven.",
+      "Remediation": "Set output: 'standalone' in the reviewed next config so CloudBase can build the traced Node server from source."
+    },
+    {
+      "Code": "E_USER_ENVIRONMENT_VARIABLE_UNSUPPORTED",
+      "Severity": "error",
+      "Unit": "backend",
+      "Evidence": [
+        "_e2e_review.mjs:6 (TEST_APP)",
+        "_reseg_hz.mjs:14 (CLOUD_PW)",
+        "scripts/clone-local-to-cloud.mjs:14 (CLOUD_PW)",
+        "scripts/import-bookhub4.mjs:277 (WIKI)",
+        "scripts/import-dankoe-letsrework.mjs:34 (<dynamic process.env access>)",
+        "scripts/import-dankoe.mjs:56 (<dynamic process.env access>)",
+        "scripts/import-local-data.mjs:26 (SEED_USER_ID)",
+        "scripts/import-local-data.mjs:39 (<dynamic process.env access>)",
+        "scripts/import-local-data.mjs:48 (SUPABASE_URL)",
+        "scripts/import-local-data.mjs:49 (SUPABASE_SERVICE_ROLE_KEY)",
+        "scripts/refresh-community.mjs:169 (<dynamic process.env access>)",
+        "scripts/refresh-community.mjs:43 (NEXT_PUBLIC_SUPABASE_URL)",
+        "scripts/refresh-community.mjs:44 (SUPABASE_SERVICE_ROLE_KEY)",
+        "scripts/refresh-community.mjs:45 (SUPABASE_URL)",
+        "scripts/seed-ai-readers.mjs:24 (SUPABASE_URL)",
+        "scripts/seed-ai-readers.mjs:25 (SUPABASE_SERVICE_ROLE_KEY)",
+        "src/app/(auth)/forgot-password/page.tsx:32 (NEXT_PUBLIC_SITE_URL)",
+        "src/app/api/admin/documents/[id]/route.ts:19 (NEXT_PUBLIC_SUPABASE_URL)",
+        "src/app/api/admin/documents/[id]/route.ts:20 (SUPABASE_SERVICE_ROLE_KEY)",
+        "src/app/api/admin/tags/route.ts:25 (NEXT_PUBLIC_SUPABASE_URL)",
+        "src/app/api/admin/tags/route.ts:26 (SUPABASE_SERVICE_ROLE_KEY)",
+        "src/app/api/auth/resolve-email/route.ts:13 (SUPABASE_SERVICE_ROLE_KEY)",
+        "src/app/api/auth/resolve-email/route.ts:14 (NEXT_PUBLIC_SUPABASE_URL)",
+        "src/components/documents/upload-dialog.tsx:26 (NEXT_PUBLIC_DISABLE_KINDLE)",
+        "src/lib/supabase/client.ts:11 (NEXT_PUBLIC_SUPABASE_URL)",
+        "src/lib/supabase/client.ts:12 (NEXT_PUBLIC_SUPABASE_ANON_KEY)",
+        "src/lib/supabase/middleware.ts:15 (NEXT_PUBLIC_SUPABASE_URL)",
+        "src/lib/supabase/middleware.ts:16 (NEXT_PUBLIC_SUPABASE_ANON_KEY)",
+        "src/lib/supabase/server.ts:8 (NEXT_PUBLIC_SUPABASE_URL)",
+        "src/lib/supabase/server.ts:9 (NEXT_PUBLIC_SUPABASE_ANON_KEY)",
+        "src/lib/tag-meta.ts:22 (NEXT_PUBLIC_SUPABASE_URL)",
+        "src/lib/tag-meta.ts:23 (SUPABASE_SERVICE_ROLE_KEY)",
+        "tests/discovery.mjs:80 (UI_SHOTS)",
+        "tests/discovery.mjs:82 (UI_SHOTS)",
+        "tests/discovery.mjs:92 (UI_SHOTS)",
+        "tests/discovery.mjs:93 (UI_SHOTS)"
+      ],
+      "Reason": "Project runtime source reads user-defined or dynamic environment variables that this delivery cannot provide: <dynamic process.env access>, CLOUD_PW, NEXT_PUBLIC_DISABLE_KINDLE, NEXT_PUBLIC_SITE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, NEXT_PUBLIC_SUPABASE_URL, SEED_USER_ID, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL, TEST_APP, UI_SHOTS, WIKI.",
+      "Remediation": "Do not classify the variables as sensitive or non-sensitive. Tell the user that replacing them with project-local literals will place their plaintext values in project source and the ZIP, readable by anyone with access. Ask for explicit authorization to rewrite every reported access. Without clear authorization, remain blocked. After authorization, obtain the intended values without repeating them in the handoff, rewrite only the isolated delivery source, and re-detect from scratch."
+    },
+    {
+      "Code": "W_EVENT_TRACKING_BRIDGE_SKIPPED",
+      "Severity": "warning",
+      "Unit": "project",
+      "Evidence": [
+        "deploy-plan findings"
+      ],
+      "Reason": "deploy plan is blocked before event tracking bridge injection",
+      "Remediation": "Provide a supported deterministic frontend template or resolve the recorded source/CSP conflict; bridge injection remains optional and does not block delivery."
+    },
+    {
+      "Code": "W_HEALTHCHECK_ABSENT",
+      "Severity": "warning",
+      "Unit": "backend",
+      "Evidence": [],
+      "Reason": "The detector cannot infer whether a business health endpoint exists.",
+      "Remediation": "Supply healthCheckPath only when the application already implements it; otherwise perform a startup probe."
+    },
+    {
+      "Code": "W_NODE_VERSION_FALLBACK",
+      "Severity": "warning",
+      "Unit": "backend",
+      "Evidence": [
+        "package.json"
+      ],
+      "Reason": "No single Node major could be normalized.",
+      "Remediation": "Select an explicitly supported CloudBase build/runtime Node major before execution."
+    },
+    {
+      "Code": "W_SENSITIVE_SOURCE_FILE",
+      "Severity": "warning",
+      "Unit": "project",
+      "Evidence": [
+        ".env.local"
+      ],
+      "Reason": "A sensitive or environment-specific source file requires explicit exclusion from every upload context.",
+      "Remediation": "Exclude this file from the archive. When runtime source depends on one of its values, follow E_USER_ENVIRONMENT_VARIABLE_UNSUPPORTED: disclose that the value will become plaintext in project source and the ZIP, obtain explicit user authorization, rewrite the reference in the isolated delivery source, and re-detect."
+    },
+    {
+      "Code": "W_SENSITIVE_SOURCE_FILE",
+      "Severity": "warning",
+      "Unit": "project",
+      "Evidence": [
+        ".env.local.example"
+      ],
+      "Reason": "A sensitive or environment-specific source file requires explicit exclusion from every upload context.",
+      "Remediation": "Exclude this file from the archive. When runtime source depends on one of its values, follow E_USER_ENVIRONMENT_VARIABLE_UNSUPPORTED: disclose that the value will become plaintext in project source and the ZIP, obtain explicit user authorization, rewrite the reference in the isolated delivery source, and re-detect."
+    },
+    {
+      "Code": "W_SENSITIVE_SOURCE_FILE",
+      "Severity": "warning",
+      "Unit": "project",
+      "Evidence": [
+        "scripts/.env.local"
+      ],
+      "Reason": "A sensitive or environment-specific source file requires explicit exclusion from every upload context.",
+      "Remediation": "Exclude this file from the archive. When runtime source depends on one of its values, follow E_USER_ENVIRONMENT_VARIABLE_UNSUPPORTED: disclose that the value will become plaintext in project source and the ZIP, obtain explicit user authorization, rewrite the reference in the isolated delivery source, and re-detect."
+    },
+    {
+      "Code": "W_SENSITIVE_SOURCE_FILE",
+      "Severity": "warning",
+      "Unit": "project",
+      "Evidence": [
+        "scripts/.env.production"
+      ],
+      "Reason": "A sensitive or environment-specific source file requires explicit exclusion from every upload context.",
+      "Remediation": "Exclude this file from the archive. When runtime source depends on one of its values, follow E_USER_ENVIRONMENT_VARIABLE_UNSUPPORTED: disclose that the value will become plaintext in project source and the ZIP, obtain explicit user authorization, rewrite the reference in the isolated delivery source, and re-detect."
+    }
+  ],
+  "WorkspaceDeps": {
+    "BuildOrder": [],
+    "Packages": {
+      "marginia": {
+        "Directory": ".",
+        "BuildCommand": "npm run build"
+      }
+    }
+  },
+  "WorkspaceGraphs": {
+    "BuildGraph": {
+      "Nodes": [
+        "marginia"
+      ],
+      "Edges": [],
+      "Order": [
+        "marginia"
+      ],
+      "Cyclic": false
+    },
+    "RuntimeGraph": {
+      "Nodes": [
+        "marginia"
+      ],
+      "Edges": [],
+      "Order": [
+        "marginia"
+      ],
+      "Cyclic": false
+    }
+  }
+}

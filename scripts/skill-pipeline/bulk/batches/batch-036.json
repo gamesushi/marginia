@@ -1,0 +1,380 @@
+{
+ "batch": "036",
+ "personas": [
+  {
+   "slug": "elad-gil",
+   "name": "Elad Gil",
+   "skill_files": [
+    "skills/distilled/elad-gil/SKILL.md"
+   ]
+  }
+ ],
+ "docs": [
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/theo/KOL合集/gpt_5_6_sol_without_hitting_limits.md",
+   "title": "用 gpt-5.6-sol 又不触顶的用法",
+   "author": "Theo - t3.gg",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Theo - t3.gg",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：用 gpt-5.6-sol 又不触顶的用法\n- 作者：Theo - t3.gg（@theo）\n- 发表日期：2026-07-11\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/theo/status/2076078865060151465)"
+    },
+    {
+     "i": 11,
+     "text": "Default to medium or high. Both are great. xhigh is incredibly capable but I don't find myself needing it much, even when orchestrating lots of subagents (more on this later)"
+    },
+    {
+     "i": 21,
+     "text": "I love fast mode. I used to use it a lot. It makes sense for models that are prone to stopping a lot before burning a ton. Reminder that fast mode uses 2.5x as much credit."
+    },
+    {
+     "i": 27,
+     "text": "I've seen 5.6 use as much as 15% on a single message because it goes way way longer. With the fast mode multiplier, that would be 40% of your 5 hour window in a single message. I know this is burning a LOT of people. Trust me, don't use fast mode for a bit."
+    },
+    {
+     "i": 35,
+     "text": "tl;dr - gpt-5.6-sol will ALWAYS spawn subagents with same model and reasoning level as the parent instance. This is why Ultra is \"broken\" right now."
+    },
+    {
+     "i": 42,
+     "text": "1. 如果你确实想让 Codex 生成多层级的子代理,可以在配置里启用 “hide_spawn_agent_metadata = false” 这个标志。问问 Codex,它应该能搞明白(可能需要访问源码)。"
+    },
+    {
+     "i": 50,
+     "text": "我的建议:如果是 200 美元档,用 sol high;否则用 sol low。"
+    },
+    {
+     "i": 58,
+     "text": "> 我想让你构建这个新功能。先写一份计划。计划写完后,停下来征求反馈,再继续。"
+    },
+    {
+     "i": 66,
+     "text": "简而言之:如果你有另一个订阅,让 Fable 来“驾驶”。教它如何用 gpt-5.6 生成子代理(或者用 Cursor,它已经知道怎么做了)。"
+    },
+    {
+     "i": 75,
+     "text": "This is such a fun time to be a dev. Play around. Spend more time in the ~/.codex and ~/.claude directories. Make changes that feel stupid. Experiment. You'll be amazed what can happen."
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/gdb/KOL合集/Towards_securing_the_internet.md",
+   "title": "迈向更安全的互联网",
+   "author": "Greg Brockman",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Greg Brockman",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：迈向更安全的互联网\n- 作者：Greg Brockman（@gdb）\n- 发表日期：2026-10-21\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/gdb/status/2112921529650688312)"
+    },
+    {
+     "i": 5,
+     "text": "My first programming language was PHP. I remember discovering the joy of creating software while learning to build in such a beginner-friendly and accessible language."
+    },
+    {
+     "i": 7,
+     "text": "That's one reason I've felt a deep personal connection to the work that our team has been doing to secure PHP. Over the past two months, we have been leading a coalition to mitigate one of the most severe bugs in open source software found in recent memory, php2shell. It was discovered and addressed using our models as part of our Patch the Planet initiative. This vulnerability allows any attacker to execute code on nearly all deployed PHP application, effectively allowing them to exfiltrate private user data or modifying the site however they want."
+    },
+    {
+     "i": 9,
+     "text": "The bug has been present in PHP for 14 years, and a limited version of it had been discovered in 2024 and wasn't considered significant at the time. Security researchers at Calif, operating as part of Patch the Planet, used GPT-5.6 Sol to find a version of this bug in August; our team found a more complete version independently in September."
+    },
+    {
+     "i": 11,
+     "text": "Our team put a huge amount of work into preparing the world to mitigate the impacts of this vulnerability, including working closely with government and partners including PHP, Wiz, and Cloudflare. While the tail end of the disclosure didn't go as planned (the original target date was a October 22 release, but details started to leak early, so PHP’s maintainers brought the release forward to October 21), I am grateful that the coalition successfully had an entire two months to prepare — the fixes were quite intricate for PHP, and a leak significantly before the patch was available would have been very impactful."
+    },
+    {
+     "i": 13,
+     "text": "We have been in parallel working on fixing several other significant bugs we've found, including a remote code execution that Node.js announced today, but with less collective attention due to bandwidth constraints across our team and partner organizations. We expect to find many more such issues over upcoming months. I'm proud of the work we and our many partner teams have been doing for PHP and other bugs, but it also was quite slow and manual — both properties that won't scale for the agentic era. We are feeling the fundamental limitations of managing each bug in the classic way."
+    },
+    {
+     "i": 15,
+     "text": "New approaches will be needed, and we are actively thinking about those and looking for feedback from the community to help us collectively rise to the challenge of improving the security of the internet as models improve. As vulnerability discovery ramps, we will need new defensive solutions, potentially including authorized defenders (such as government) scanning the internet for vulnerable hosts and either notifying or, in extreme cases, patching those systems remotely."
+    },
+    {
+     "i": 17,
+     "text": "Defenders need to have a tighter OODA loop than attackers, which we believe is possible especially if defenders have access to stronger models than attackers. Increasingly, companies and projects will be as secure as the models they are securing themselves with, and attackers will be as effective as the models they have access to. It should thus be a national priority to ensure that we always have the most capable cyber models."
+    },
+    {
+     "i": 19,
+     "text": "Towards broader access of our models, on September 3rd, we committed $1B in credits to frontline defenders, such as those protecting critical infrastructure. We also have been working to scale our Daybreak program to put cyber capabilities in the hands of trusted defenders, while also tightening our safeguards to mitigate abuse. We are also working to build more tools that help site operators and individuals defend themselves with frontier AI; please reach out (gdb@openai.com) if you'd like to be an early tester."
+    },
+    {
+     "i": 21,
+     "text": "I believe we're entering a new phase of cybersecurity, where the models are able to find vulnerabilities with internet-scale impact. We believe that defenders everywhere have a part to play, applying models to their own defenses, finding and fixing issues in shared infrastructure, and sharing best practices that can ultimately make the internet more secure."
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/sairahul1/KOL合集/How_To_Build_a_One_Person_Company_Using_Claude_Cowork.md",
+   "title": "如何用 Claude Cowork 打造一人公司",
+   "author": "Rahul",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Rahul",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：如何用 Claude Cowork 打造一人公司\n- 作者：Rahul（@sairahul1）\n- 发表日期：2026-06-27\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/sairahul1/status/2070795168677265758)"
+    },
+    {
+     "i": 76,
+     "text": "ABOUT ME 文件夹是你在 Cowork 里要设置的最重要的东西。"
+    },
+    {
+     "i": 146,
+     "text": "Cowork needs to know how to use it."
+    },
+    {
+     "i": 230,
+     "text": "→ wispr.ai（或任何免费的语音转文字工具）→ 下载 → 安装 \n→ 选一个键盘快捷键（我用 Shift） \n→ 按住键，说话，松开，文字就出现在屏幕上的任何位置。"
+    },
+    {
+     "i": 292,
+     "text": "Cowork 会去掉具体内容，保留骨架（章节、顺序、格式、篇幅），然后存起来。"
+    },
+    {
+     "i": 384,
+     "text": "You come back to finished files."
+    },
+    {
+     "i": 455,
+     "text": "1. Type “/” in any Cowork chat to see the slash commands that plugin adds."
+    },
+    {
+     "i": 509,
+     "text": "Here is exactly how I use Cowork every week."
+    },
+    {
+     "i": 571,
+     "text": "→ Create Claude Cowork folder on your computer"
+    },
+    {
+     "i": 627,
+     "text": "→ Claude Cowork: claude.com/download (need paid plan) \n→ Wispr Flow: wispr.ai (free tier available)"
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/addyosmani/KOL合集/Good_writing_with_or_without_an_agent.md",
+   "title": "好文章，无论有没有智能体",
+   "author": "Addy Osmani",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Addy Osmani",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：好文章，无论有没有智能体\n- 作者：Addy Osmani（@addyosmani）\n- 发表日期：2026-12-08\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/addyosmani/status/2130198795678015606)"
+    },
+    {
+     "i": 16,
+     "text": "我可以让模型“把草稿写得不那么正式”“改成适合更资深专家读的版本”，或者“用 ASD-STE100（简化技术英语）来写”，一分钟就能得到一个像样的版本。难的是模型做不到的部分：写出你个人的经历、你测量过的数字、你搞砸过的事、你愿意公开捍卫的信念。没有这些，你的句子写得再好也没有意义。"
+    },
+    {
+     "i": 30,
+     "text": "带着明确的方向写作，对你和你的读者都有帮助，能让你们看清该落在哪一点上。"
+    },
+    {
+     "i": 42,
+     "text": "> 每一篇成功的非虚构作品，都应该让读者带走一个此前没有过的、引人思索的想法。不是两个，也不是五个，只要一个。 - William Zinsser，《写作法宝》（On Writing Well）"
+    },
+    {
+     "i": 57,
+     "text": "Don't lean on \"studies show\" or \"experts agree\" either.  When you do this, you make the reader trust a source they can't really see. You should either be specific and cite a source or tell your reader it's what you think personally. Similarly, you should be specific when you're referring to humans in situations. For example, \"the release slipped\" is something that happened. \"I slipped the release because I underestimated how much time the migration would take\" is a person with reasons and accountability."
+    },
+    {
+     "i": 70,
+     "text": "如果成立，就删掉。模糊限定语可以用，但要克制。把每一个“可能”和“我认为”都去掉，文字读起来就像是没有人写的。有些限定是作者对某个论断不安的表现，那就去掉它。如果作者确实拿不准，就留着。"
+    },
+    {
+     "i": 85,
+     "text": "Write like you speak. Read your writing aloud. If you wouldn't say it to your peer over lunch, don't write it."
+    },
+    {
+     "i": 99,
+     "text": "End when the thought is complete. Often bad endings are because the author is returning to summarize a laundry list of things to avoid, be wary of, or be aware of. Other times, it's because the writer is looking for a clever, quotable last line. Good endings often have the author returning to a concrete point from the article, pointing out what remains relevant, and stopping. It might feel abrupt and incomplete, but that's better than vague, corny optimism."
+    },
+    {
+     "i": 113,
+     "text": "If you do have an agent write a full draft, or the whole thing end to end, I think you'd probably want to spend some time with Pangram."
+    },
+    {
+     "i": 127,
+     "text": "Good writing is useful, clear, and yours."
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/AndrewYNg/KOL合集/AI_Engineering_Skills_Map_Building_and_Deploying_AI_Applications.md",
+   "title": "AI 工程技能图谱：构建与部署 AI 应用",
+   "author": "Andrew Ng",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Andrew Ng",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：AI 工程技能图谱：构建与部署 AI 应用\n- 作者：Andrew Ng（@AndrewYNg）\n- 发表日期：2026-08-21\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/AndrewYNg/status/2090840747738374568)"
+    },
+    {
+     "i": 7,
+     "text": "Being skilled at building and deploying AI applications means knowing:"
+    },
+    {
+     "i": 20,
+     "text": "这张技能图谱是通过分析大量招聘信息、结构化的专家访谈和调查问卷回复形成的。"
+    },
+    {
+     "i": 23,
+     "text": "The key difference between AI applications and non-AI software is that the former’s output is less predictable. You don’t know in advance what an LLM will output, or what predictions a supervised learning algorithm will make. Because of this uncertainty, building AI systems is a much more iterative process than building traditional software — it is harder to plan the process in advance. Skilled AI engineers repeatedly build a piece of software, examine it, and decide what to try next, taking a sequence of steps that are highly influenced by the intermediate results. Being able to skillfully decide what to do next allows you to create reliable software systems based on unreliable AI components. This requires knowing:"
+    },
+    {
+     "i": 26,
+     "text": "用数据为模型提供依据。LLM 需要良好的输入上下文才能产出有用的结果。使用向量搜索的 RAG 是早期为 LLM 提供相关上下文的尝试，但如今用数据为模型提供依据的技术已大幅增加。例如，你要决定哪些内容放进提示词，哪些让 LLM 通过工具按需检索，以及哪种表示方式适合数据和搜索查询：向量索引、知识图谱，还是结构化数据（如客户记录）之上的语义层。你还要把文档（文本、PDF、HTML、图片）转换成 LLM 可用的输入，并搭建流水线让数据保持干净、保持新鲜。当你了解获取数据的各种技术选项后，就能更好地为 LLM 提供相关上下文。"
+    },
+    {
+     "i": 29,
+     "text": "Building agentic systems. Agentic systems range from workflows that execute a predefined sequence of LLM calls to ones based on an agent harness that lets an LLM repeatedly decide its own next step. You’ll have to choose the architecture — what steps to chain, what to parallelize, when to use code and when to use an LLM — and engineer the workflow or harness, with fallbacks. When designing the agent loop, you will also decide what tools the model can call (including MCP, CLI and sandbox execution environments), what memory architecture to use, how to manage context over long sessions, and when a task needs multi-agent orchestration instead of a single-agent architecture. You’ll also want to turn promising prototypes into reliable, safe and secure agents for production; this requires understanding guardrails, adversarial inputs, and identifying and working around key risks (such as data e"
+    },
+    {
+     "i": 32,
+     "text": "评估驱动的开发。以我的经验，区分出构建 AI 系统高手的最重要特质，是你能否推动一个严谨的评估/错误分析循环来驱动开发。这让你能够把精力反复集中在更可能有成果的方向上。我发现这是一项很难掌握的技能，因为合适的做法因项目而异，甚至随项目所处阶段而大不相同。"
+    },
+    {
+     "i": 35,
+     "text": "Building good evals is a deep technical skill. You might look at a system’s traces and outputs, carry out exploratory data analysis, and combine that with product and business insight to decide what to measure. You should also understand the menu of options for evals, such as when to use deterministic (code-based) evaluations, when to use an LLM-as-a-judge, and when to have a human in the loop, and how to evaluate your evals so as to keep evolving them. These evaluations then feed into an iterative process that drives further development, and makes progress systematic rather than random."
+    },
+    {
+     "i": 38,
+     "text": "机器学习基础。现代 LLM 是用包括监督学习和强化学习在内的机器学习技术构建的。我认识的每一位擅长用 LLM 构建的工程师，也都对机器学习和深度学习有一定深度的理解。此外，许多应用仍然需要懂得如何使用机器学习，无论是别人训练的模型还是你自己训练的模型。这需要了解常用的机器学习和深度学习模型，以及在准确率、训练速度、推理速度等方面的取舍，并懂得如何构造训练和评估这些模型所需的数据。偏差/方差、错误分析和数据工程这些机器学习概念，都是应对输出不确定的系统的核心思维框架，对 AI 系统开发中的各类决策仍然至关重要。"
+    },
+    {
+     "i": 41,
+     "text": "There is a lot to learn to become good at building and deploying AI systems. This is a field with significant technical depth. But every bit you learn will help you become better at AI Engineering and build more exciting applications. A strong complement to these skills is software engineering. I will write about this in a future post."
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/addyosmani/KOL合集/How_the_Claude_Code_team_thinks_about_verification.md",
+   "title": "Claude Code 团队如何看待验证",
+   "author": "Addy Osmani",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Addy Osmani",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：Claude Code 团队如何看待验证\n- 作者：Addy Osmani（@addyosmani）\n- 发表日期：2026-11-17\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/addyosmani/status/2122590683055993308)"
+    },
+    {
+     "i": 20,
+     "text": "如果你的测试不稳定（flaky），就会训练智能体重新运行测试，而不是修复出错的代码。如果测试很慢，智能体就会减少测试次数、改成批量跑，这会让定位问题变得困难。较重的测试最好在提交改动之前运行。"
+    },
+    {
+     "i": 38,
+     "text": "The feature map can serve as a guide and grading rubric for agents as they typically list features from the user’s point of view with descriptions of paths, keyboard shortcuts, selectors, and expected results."
+    },
+    {
+     "i": 55,
+     "text": "属性测试库是让智能体保持诚实的好办法，因为它用的边界情况，并不带有创建原始代码的那个智能体的偏见。当规格已经偏离生产环境的行为、不再是可靠的验证依据时，它们对重写尤其有帮助。"
+    },
+    {
+     "i": 71,
+     "text": "Claude 可以像人类或 QA 工程师那样测试整个应用。网页改动让它使用 Claude Chrome 扩展，移动端用 iOS 或 Android 的 MCP，桌面端用 computer use，后端工作则让它在本地运行服务。"
+    },
+    {
+     "i": 85,
+     "text": "代码的负责人为它编写检查，并不断打磨，直到这些检查标出的问题就是负责人本人会标出的问题。当某项检查拉来一位审查者时，它应该说明原因，这样对方就不必从 diff 里自己琢磨。"
+    },
+    {
+     "i": 101,
+     "text": "如果一个改动能修改评判它的那项检查，这项检查就是失效的。Code Review 从基础分支或默认分支读取 REVIEW.md 文件，[绝不从拉取请求的改动中读取](https://code.claude.com/docs/en/code-review-customize)。Claude Code 团队确保把闸门改动的规则放在一个改动本身无法修改的分支上。"
+    },
+    {
+     "i": 116,
+     "text": "Enforce mode will block the commit. Any commit can carry an explanation in its message as to why it didn't get verified. If commits have been blocked twice in the session, the next one will be allowed through so Claude doesn't get stuck – Claude Code isn't perfect."
+    },
+    {
+     "i": 129,
+     "text": "最后，Claude Code 团队把召回率调到这样一个程度：再往上提升，就会变成对评估集过拟合，而不是真正抓到 bug。"
+    },
+    {
+     "i": 146,
+     "text": "Do that and your job shifts from reading every diff to defining what “done” looks like and reviewing the evidence, which is what lets you run many Claudes at once."
+    }
+   ]
+  }
+ ]
+}

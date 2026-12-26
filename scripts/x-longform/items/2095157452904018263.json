@@ -1,0 +1,281 @@
+{
+ "id": "2095157452904018263",
+ "title": "From rg to zg: Local Search Beyond Keywords",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "> Summary: The information humans and agents need is often scattered across large numbers of local files, making it difficult to locate accurately and efficiently. zg (zvec-grep) is local-first search infrastructure for humans and agents. Built on the vector search and BM25 capabilities of [Zvec](https://github.com/alibaba/zvec) and combined with [ripgrep (rg)](https://github.com/BurntSushi/ripgrep), it extracts and organizes information from local content such as code and documentation. This reduces search iterations and context consumption, helping humans and agents find and pinpoint the information they need more efficiently. zg is now open source—give it a try, and let us know what you think. Contributions are welcome!"
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "# Background"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "With its outstanding performance and exhaustive matching, rg has become a foundational tool for developers and agents searching local content. When the target is explicit—a function name, configuration name, error message, or exact passage from a document—rg delivers fast, precise, and verifiable results."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "As agents take on more complex tasks such as code comprehension, incident diagnosis, knowledge Q&A, and research analysis, retrieval inputs are shifting from explicit symbols and text toward natural-language descriptions of system behavior, implementation intent, and domain concepts."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "These queries often have little lexical overlap with the wording used in code or documents. For example, the implementation behind “restore theme preferences” might be named hydratePreferences, while a user asking about the “access request process” may need a document that describes “account authorization and approval.” Without the right keywords, text matching alone can miss relevant content; broadening the search, however, can produce a large volume of results with no relevance ranking."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "To find the required information, an agent may have to formulate multiple queries, run repeated searches, read files, and assemble context from scattered text matches. This increases tool calls, response time, and context consumption—and can still leave the agent reasoning from incomplete evidence."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Local content retrieval therefore needs to preserve the precision, speed, and exhaustive matching of rg while adding semantic discovery, relevance ranking, and context organization. That is the problem zg is designed to solve."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "# What is zg?"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "To address this problem, we open-sourced [zg (zvec-grep)](https://github.com/zvec-ai/zvec-grep), local-first search infrastructure for humans and agents. zg extracts, organizes, and indexes local content such as code and documentation. Through its CLI and MCP integration, it provides semantic search, BM25, hybrid search, and exact matching with rg—extending local retrieval from keyword matching to intent discovery, relevance-ranked results, and precise verification."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "zg's core design goal is to make information scattered across local files easy to discover and pinpoint. Its design principles are:"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- End-to-end retrieval: Provide semantic search, BM25, hybrid search, rg, and other capabilities across the full journey from open-ended exploration and relevance-driven narrowing to precise verification. Each stage can use the retrieval mode best suited to it, reducing keyword guesswork, repeated searches, and missed results."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "- Multi-format file support: Use an extensible extraction framework across code, documentation, structured data, and other file formats, preserving symbols, headings, hierarchy, and metadata whenever possible. More local files become well-structured, precisely addressable content for retrieval, continuously expanding what zg can search."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "- Context efficiency: Fuse and rank results from multiple retrieval paths, provide previews on demand, and preserve source and location information. Humans and agents can reach task-relevant information faster while spending less reading time, fewer tool calls, and fewer tokens on irrelevant content."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "- Local first: File scanning, indexing, and local embedding generation run on-device by default, while any remote content transfer requires explicit authorization. This protects privacy and keeps users in control of where their data goes."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "# Why zg?"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Based on these principles, zg's first open-source release starts with code and text content. It combines vector search, BM25, and rg; exposes both CLI and MCP interfaces on macOS, Linux, and Windows; and includes local embedding models, embedded indexes, and incremental updates. The following sections cover onboarding, retrieval and content coverage, task efficiency and cost, and local processing and data privacy."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "## Three Steps to Get Started—for Humans and Agents"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "zg supports macOS, Linux, and Windows, with a CLI for developers and MCP for agents. There is no service to deploy manually and no integration configuration to write: zg install automatically discovers Codex, Claude Code, Cursor, and OpenCode on the local machine and configures MCP for them."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Getting from installation to your first search takes three steps:"
+  },
+  {
+   "i": 21,
+   "kind": "markdown",
+   "text": "```\n# 1. Install zg\nnpm install -g @zvec/zvec-grep\n# Automatically discover installed agents and configure MCP;\n# you can also specify a target, for example: zg install --target codex --yes\nzg install\n\n# 2. Build a local index for the current workspace\ncd your-repository\n# Uses the lightweight local model local/potion-code-16m-v2 by default\nzg index\n\n# 3. Start searching from the CLI or an agent\n# Option 1: Search from the terminal with the CLI\nzg query --human \"theme preference persistence on startup\"\n# Option 2: Ask directly in a connected agent; the agent invokes zg through MCP as needed\n# Example prompt: Find how theme preferences are restored on startup.\n```"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Connected agents can use the same local index directly through MCP, with no duplicate indexing or configuration."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "## Multiple Search Modes, Multiple Content Types, One Entry Point"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Complex retrieval rarely ends with a single search. Starting from a task description, an agent gradually discovers relevant directions, keywords, and explicit targets. zg provides semantic search, BM25, hybrid search, and rg so each stage can use the retrieval capability best suited to it."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "This is not a fixed pipeline that must always run from beginning to end. An agent can jump directly to the appropriate stage when it already has enough clues, or continue exploring when information is insufficient. CLI users can choose the same capabilities as needed, moving from a fuzzy intent toward discovering and precisely locating the required content."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "zg is not limited to code. It applies an appropriate extraction and organization strategy to each type of content:"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Code repositories, project documentation, research materials, and local knowledge bases can all become retrieval targets. Paths, globs, file types, and ignore rules can further constrain the scope, expanding content coverage without adding unnecessary result noise."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "## Fewer Detours, Fewer Tokens, Less Time"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "zg focuses not only on individual query latency, but also on the number of searches, tokens, and time an agent needs to complete an entire task. To reduce the cost of repeated keyword guesses, irrelevant file reads, and manual context assembly, zg optimizes the full retrieval path:"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "- Better retrieval decisions: MCP tool descriptions and usage guidance help agents choose the appropriate retrieval mode based on whether the task includes an explicit keyword, location, or symbol—and stop searching once the available information is sufficient."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "- Better recall and ranking: BM25 and vector search jointly produce candidate results, while RRF (Reciprocal Rank Fusion) fuses, deduplicates, and ranks them in a unified list. Relevant content appears earlier, reducing unnecessary file reads."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "- Structure-aware content organization: zg extracts independently addressable information units around structures such as code symbols and document sections, while preserving file paths and source locations. Agents spend less effort assembling context manually from entire files."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "- Context-efficient output: zg returns compact, ranked results with limited previews by default, loading full content only when needed. Large amounts of irrelevant text never enter the agent's context in the first place."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "These optimizations need to demonstrate value across complete tasks—not merely make an individual query look faster. We therefore ran paired A/B evaluations on the code-repository Q&A benchmark [SWE-QA-Bench](https://github.com/zvec-ai/zvec-grep/blob/main/benchmarks/swe-qa-bench/README.md) and the deep-research benchmark [BrowseComp-Plus](https://github.com/zvec-ai/zvec-grep/blob/main/benchmarks/browse-comp-plus/README.md). SWE-QA-Bench contains 20 questions from real code repositories that require agents to locate implementations across files and perform multi-step reasoning. BrowseComp-Plus contains 80 deep-research questions that require agents to retrieve and synthesize evidence from multiple documents in a large, fixed corpus."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "In our SWE-QA-Bench sample, zg reduced tool calls by more than half and input tokens by nearly half, while increasing the Judge score by 1.50 points. In our BrowseComp-Plus sample, accuracy rose from 98.67% to 99.00%, while input tokens decreased by 37.56%, tool calls by 43.52%, and agent time by 38.58%."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "## Local First, You Control Where Data Goes"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Local content such as source code and internal documentation often contains sensitive or unreleased information, making data flow during retrieval critically important. zg therefore makes local processing the default: file scanning, content extraction, local embedding generation, indexing, and retrieval all happen on-device, with no requirement to upload content or depend on an external service."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "This local path is powered by on-device models and embedded indexes:"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "- Local embeddings: zg includes eleven on-device models spanning code, documents, multilingual content, long inputs, and lightweight execution. The default local/potion-code-16m-v2 is a 16M-parameter static model with a local cache of about 32 MiB and no GPU requirement. On SWE-QA-Bench, it achieves task performance close to qwen/qwen3.7-text-embedding while substantially reducing embedding latency and eliminating remote API costs. For example, a full index of the [Django](https://github.com/django/django) repository (3,457 files) completes in under 30 seconds on an Apple M4 Pro."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "- On-device storage and retrieval: Zvec stores vector and BM25 indexes on-device as an embedded library, with no standalone database service to deploy or maintain. The CLI and MCP share the same local index, so the core retrieval workflow for humans and agents does not depend on an external storage service."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Beyond the default local path, zg preserves flexibility in model choice. When local models cannot meet retrieval-quality, multilingual-coverage, or device-resource requirements, users can opt into remote embeddings. Remote capabilities are never enabled automatically: relevant text or queries leave the device only after explicit authorization, balancing extensibility with data privacy."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "# Where We Are and What's Next"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "zg provides the local-first retrieval foundations available today. Its next focus is expanding retrieval intelligence and document-processing coverage. Planned items indicate product direction and are not currently available."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "To build more complete retrieval infrastructure, zg will focus on four areas:"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "- Expand retrieval capabilities: Add graph search and more structured signals alongside BM25, vector search, and rg; improve query planning, result fusion, reranking, and explainability; and better cover the complete journey from open-ended exploration to precise verification."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "- Extend content coverage: Gradually add support for PDF, Word, and PowerPoint, while improving image OCR, layout extraction, and cross-modal understanding so more local information can be extracted, organized, and searched."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "- Improve context efficiency: Continue optimizing result deduplication, organization, previews, and context selection to increase information density, helping agents obtain what a task requires with fewer search iterations and tokens."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "- Strengthen local capabilities: Continue optimizing local models, indexing efficiency, and resource footprint; refine the experience on macOS, Windows, and Linux; and explore iOS, Android, and other resource-constrained local environments."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "At the same time, we will continue refining installation, upgrades, uninstallation, incremental indexing, concurrent access, service self-recovery, runtime diagnostics, and index compatibility to provide a smooth and consistent foundation for these capabilities."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "# Join Us"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "[zg](https://github.com/zvec-ai/zvec-grep) is open source under the Apache 2.0 License. The project is still at an early stage, and we especially welcome feedback and contributions in these areas:"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "- Real-world use cases: Share how zg performs—and where it falls short—in large codebases, knowledge bases, or agent workflows."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "- Retrieval evaluation: Help improve reproducible benchmarks for search quality, performance, and agent context efficiency."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "- Code and documentation: Contribute extractors for new formats, model support, agent integrations, bug fixes, and tutorials."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "- Product direction: Tell us which retrieval tasks are hardest, which results are most useful, and which default behaviors still feel unnatural."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Project: [github.com/zvec-ai/zvec-grep](https://github.com/zvec-ai/zvec-grep)"
+  }
+ ]
+}

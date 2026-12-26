@@ -1,0 +1,56 @@
+[
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/TuyetloanP81840/KOL合集/zh_2119326884505043274.md",
+  "paragraph_hint": "H3 官方 API 是按秒收费的：768P",
+  "highlight": "我这边一段 2 毛，为什么便宜这么多？",
+  "comment": "这个数字能看，但只算了一半。一段 2 毛是单次生成的机器成本，短剧真正的成本是废片率：十段里几段能用。按我的思路推，量化加速换来的是更多次试错，这在创作里是好事。我想知道的是 INT8 量化版在口型和对白同步上掉了多少，作者没给，我会自己跑二十段再下结论。",
+  "comment_en": "The number is useful, but it only covers half the bill. Two mao a clip is the machine cost of one generation. What a short drama really costs is the reject rate: how many out of ten clips you can keep. A quantized, faster model buys you more attempts, which is good for creative work. What I would check is how much the INT8 version loses on lip sync and dialogue timing. The author doesn't say, so I would run twenty clips myself before believing the price comparison."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/obie/KOL合集/eXtreme_Programming_revisited_for_the_age_of_coding_agents.md",
+  "paragraph_hint": "The new BDUF is machine",
+  "highlight": "The new BDUF is machine-generated plans that nobody reads.",
+  "comment": "我同意这个判断，而且想补一个机制：没人读的计划，等于没有反馈回路。英语现在是编程语言，所以规格说明就该像代码一样能被执行、被检验，而不是堆在 Confluence 里。我对复杂度一向警惕，让模型自动多生成十页文档，只是把复杂度藏得更深。",
+  "comment_en": "I agree, and there is a mechanism behind it: a plan nobody reads has no feedback loop. English is now a programming language, so a spec should behave like code. You should be able to run it and check it, not leave it sitting in a wiki. I'm wary of complexity in general. Letting a model spit out ten more pages of documents doesn't remove complexity, it just buries it deeper where nobody looks."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/addyosmani/KOL合集/The_Orchestration_Tax.md",
+  "paragraph_hint": "Python has the Global",
+  "highlight": "You are the GIL of your AI agents.",
+  "comment": "这个比喻准，但我想反问一句：锁一定要人来持有吗？瓶颈在验证，而验证能被一部分自动化，比如测试、评测集和只读审查的子智能体。我说不准能自动化多少，分布很宽。可以确定的是，把检查做便宜，比劝人少开几个 agent 管用。",
+  "comment_en": "The analogy is a good one, but I'd push on it. Does the human have to hold the lock? The bottleneck is verification, and part of verification can be automated: tests, eval sets, a read-only reviewer agent. How much, I honestly don't know, my distribution is wide. What I am fairly sure of is that making checks cheap works better than telling people to run fewer agents."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/ClaudeDevs/KOL合集/Model_and_effort_in_Claude_Code_knowing_more_vs_trying_harder.md",
+  "paragraph_hint": "Everything Claude knows about",
+  "highlight": "was encoded into those weights at training time",
+  "comment": "这句话把「知道得更多」和「更加努力」分开了，我觉得说对了。知识在权重里，是预训练从互联网数据里压出来的；努力程度只是推理时多花多少 token。换句话说，换大模型改的是幽灵本身，调努力程度改的是它想多久。两件事不能互相替代。",
+  "comment_en": "This sentence separates knowing more from trying harder, and I think it gets that right. Knowledge sits in the weights, squeezed out of internet data during pretraining. Effort is just how many tokens you let it spend at inference time. A bigger model changes the ghost you summoned, while higher effort only changes how long it thinks. Neither can stand in for the other."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/chengyongru/KOL合集/zh_2133118826011357482.md",
+  "paragraph_hint": "稍微了解llm的同学就会意识到",
+  "highlight": "这其实一直在破坏kvcache，让我们的agent的工作成本非常高",
+  "comment": "这一点说得很工程：滑动窗口每次丢掉开头，前缀就变了，缓存全部作废，成本和首 token 延迟一起涨。我补一句，摘要是有损的，压缩失败之后落在哪个降级路径，才是 99.9% 那一档的难处。我会盯着压缩后任务做错的比例，而不是省了多少 token。",
+  "comment_en": "This is the right kind of engineering point. A sliding window drops the start every time, so the prefix changes, the cache is invalidated, and both cost and time to first token go up. I'd add that a summary is lossy, and the hard part is what happens when compression fails and you fall back. That is the march-of-nines part. I would watch how often the task goes wrong after compaction, not how many tokens were saved."
+ },
+ {
+  "persona": "karpathy",
+  "mode": "peer",
+  "document": "bookhub://bookhub/insights/X_Longform/DeepSeekHarness/KOL合集/DeepSeek_Harness_for_Desktop_Is_Here.md",
+  "paragraph_hint": "Among users of the official",
+  "highlight": "the most widely used coding agent by measures including DAU and daily sessions",
+  "comment": "这是发布稿里的一句，范围其实很窄：只统计走官方 API 的用户，指标是日活和会话数。用得多说明上手容易，不说明可靠。我更想看任务完成率，尤其是最难那 5% 的场景，以及用户有没有回滚过它的改动。这些文中没提。",
+  "comment_en": "This line comes from a launch post, and its scope is narrow: only users on the official API, measured by daily actives and sessions. Heavy use says the product is easy to start, not that it is reliable. I'd want the task completion rate, especially on the hardest five percent of cases, and how often users roll back its changes. The post doesn't mention either of those."
+ }
+]

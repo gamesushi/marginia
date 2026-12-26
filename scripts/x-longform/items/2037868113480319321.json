@@ -1,0 +1,456 @@
+{
+ "id": "2037868113480319321",
+ "title": "The algorithm that crashed Wall Street",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Google just crashed memory stocks with a single algorithm."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "TurboQuant compresses AI memory 6x, speeds it up 8x - with zero accuracy loss. And it's free."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "## AI's invisible memory crisis"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Every time you chat with an AI, the model doesn't just read your last message. It re-reads the entire conversation. Every token it has ever processed."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "To avoid recalculating all of that from scratch, transformers store it in the KV cache - the model's short-term working memory."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "The catch: this memory grows linearly with every token. A single 128K-token prompt on a 70B model eats around 40 GB of GPU memory - just for the cache. That's before the model weights even load."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "At long contexts, the cache consumes more memory than the model itself."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "And modern LLMs are memory-bound, not compute-bound. Generating a token is cheap math - but loading data from memory is expensive. Over and over again."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "This is what limits:"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "- how many users one GPU can serve"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- how long a context window the model can handle"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- how much inference costs at scale"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "The industry calls it the Memory Wall. And until this week, no one had a clean answer."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "## Google's answer: compress everything, lose nothing"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Google Research published TurboQuant on March 25. It compresses the KV cache from 16 bits to 3 bits per value. 6x less memory. Zero accuracy loss."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Two stages:"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "PolarQuant - rotates vectors so their distribution becomes predictable. Lets you precompute the quantizer once, no calibration needed. Eliminates the 1-2 bits of overhead every previous method wastes on compression metadata."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "QJL - reduces leftover error to a single sign bit. Kills bias in attention scores. Compressed output is statistically identical to full precision."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "The key difference: every prior method compressed data but added overhead that ate the gains at extreme rates. TurboQuant hits near-zero overhead - approaching the Shannon limit, the theoretical floor of compression."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Plug-and-play. Works on any model. No retraining. No calibration. No fine-tuning risk."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "## What the benchmarks actually show"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "- Memory: 6x reduction minimum. 70B model KV cache drops from ~80 GB to ~13 GB"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "- Speed: up to 8x faster attention on NVIDIA H100 (4-bit vs 32-bit)"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "- Accuracy: perfect score on Needle-in-a-Haystack - finding one sentence in 100,000 words"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "- Cost: 50%+ cut in cloud inference spend"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "- Plug-and-play on any model - Llama, Mistral, Gemma, anything"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Caveat: 8x is for attention logits, not full inference. Tests only on models up to ~8B. 70B+ still unproven."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Still - a free, training-free algorithm that cuts memory 6x and hits near the theoretical compression limit. That's not incremental. That's generational."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "## Wall Street panicked"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Investors didn't wait for peer review:"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "- SanDisk: -11%"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "- Micron: -7%"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "- SK hynix: -6.2%"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "- Samsung: -4.7%"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "- NVIDIA: -4.2%"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "- Philadelphia Semiconductor Index: -4.8%"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "All while Nasdaq was going up."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "One research paper. No product. No code released. Just math - and billions wiped off memory stocks in 48 hours."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "A Citrini Research analyst put it best: \"It's like saying Aramco should crash because Toyota released a next-gen hybrid engine.\""
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Wells Fargo's Andrew Rocha noted that compression algorithms have existed for years and never fundamentally changed memory procurement volumes. But this time the market didn't care about nuance - it sold first and asked questions later."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "## The internet figured it out immediately"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "If you've seen HBO's \"Silicon Valley\" - you already get the joke. Pied Piper, the fictional startup, built a compression algorithm that changed the rules of computing."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "TurboQuant is literally the same plot. Except it's real."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "The memes hit instantly. The Google Research post on X crossed 7.7 million views in under 24 hours."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Cloudflare CEO Matthew Prince called it \"Google's DeepSeek moment.\" Someone else wrote: \"Well, we all know who stole the Pied Piper codebase now.\" Another user calculated a Weismann Score of 5.2 - a reference only Silicon Valley fans would catch."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "The comparison isn't perfect though. Pied Piper was going to change all of computing. TurboQuant only targets inference memory - not training. But as internet reactions go, the shoe fits."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "## The community didn't wait"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Google released no official code. Just a paper with math and pseudocode."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "Within 24 hours, developers built working implementations from scratch - reading formulas and writing code. This adoption speed for a research paper is almost unheard of."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "What's already done:"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "- Custom Triton kernel in PyTorch, tested on Gemma 3 4B on RTX 4090 - byte-identical output at 2-bit compression"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "- 35B model running on Apple Silicon via MLX - 6/6 on needle-in-a-haystack at every quantization level"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "- Three developers building C and CUDA implementations in llama.cpp - one reporting 18/18 tests passed"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "- One person used GPT-5.4 to write a full MLX implementation in 25 minutes"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "One catch: an early implementer found that a naive QJL implementation produces garbage output. Without proper bias correction, quantization errors compound and the model becomes unusable. The math has to be followed exactly."
+  },
+  {
+   "i": 62,
+   "kind": "markdown",
+   "text": "```python\n======================================================================\nNeedle-in-a-haystack (~16384 tokens)\n======================================================================\n  fp16 baseline              [FOUND]  2.5s\n    Answer: The secret password for project Orion is 'blue-giraffe-42'.\n  TurboQuant 4-bit           [FOUND]  2.8s\n    Answer: The secret password for project Orion is 'blue-giraffe-42'.\n  TurboQuant 4-bit FUSED     [FOUND]  3.4s\n    Answer: The secret password for project Orion is 'blue-giraffe-42'.\n  TurboQuant 2-bit           [FOUND]  2.8s\n    Answer: The secret password for project Orion is 'blue-giraffe-42'.\n  TurboQuant 2-bit FUSED     [FOUND]  3.0s\n    Answer: The secret password for project Orion is 'blue-giraffe-42'.\n```"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "The fact that people are reimplementing a paper in hours - without official code, across Triton, MLX, and CUDA - says two things: the math is clean enough to reproduce, and the problem is urgent enough that nobody wants to wait."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "## The real significance isn't the compression. It's the ceiling"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "One of the most clear-eyed takes on TurboQuant: it matters less because it saves more memory, and more because it shows where the limit is."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "Here's the compression journey so far:"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "- No compression: 1x (baseline)"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "- Basic quantization: 2-3x"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "- Outlier-aware methods: 3-4x"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "- TurboQuant in real systems: 4-4.5x"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "TurboQuant's error rate is already approaching the Shannon limit - the absolute theoretical floor defined by information theory. There's almost no room left to squeeze."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "The paper itself proves this with a mathematical lower bound. Any quantization algorithm, no matter how clever, cannot beat this limit. TurboQuant is nearly there."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "What this means: the next big breakthrough in AI efficiency won't come from compression. It will require a fundamentally different path - new architectures, new attention mechanisms, or rethinking how models store context entirely."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "## The plot twist: less memory needed = more memory sold"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "This is the Jevons Paradox. When a resource gets cheaper to use, people don't use less of it. They use more."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Save 6x on memory? Companies will run models 6x more complex. Open up use cases that were too expensive before - real-time video, million-token documents, multimodal agents running 24/7."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "One GPU that served one session will now serve six. But demand won't stay at six. It will grow to sixty."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "KB Securities analyst put it directly: technologies like TurboQuant lower adoption barriers and massively expand total demand. Memory makers end up as the biggest beneficiaries of AI expansion - not the victims."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "The same thing happened with DeepSeek. Everyone said cheaper training would kill GPU demand. Instead it accelerated it. More people could afford to train models, so more people did."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "Bottom line: memory demand will likely grow, not shrink."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "## Your hardware just got an upgrade. For free"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "No new chip. No new device. Just a software algorithm - and suddenly your existing hardware can do things it couldn't do last week."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "- Mac Mini: 100,000-token conversations with no quality loss. That's a full book-length context on a $600 machine"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "- Smartphones: 32,000+ token context windows - purely through software, no hardware swap needed"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "- RTX 4090: models that required multi-GPU setups now fit on a single card"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "- Enterprise: cut the number of GPUs needed for long-context tasks, potentially slashing cloud spend by 50%+"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "The gap between local AI and cloud subscriptions just got dramatically smaller. Running serious models at home stopped being a compromise - it's becoming a real option."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "## The bottom line"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "One research paper. No code. No product launch."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "48 hours later:"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "- Billions wiped off memory stocks"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "- Three independent implementations built from math alone"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "- An entire industry recalculating demand forecasts"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "TurboQuant won't kill the memory market. It redrew the line between what software can solve and what still needs hardware."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "And the real story? We just hit the compression ceiling. Whatever comes next - it won't be compression."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "Information sourced from: Google Research Blog, original ICLR 2026 paper, TechCrunch, VentureBeat, Tom's Hardware, The Next Web, Investing.com, The Korea Herald, CNBC, llama.cpp GitHub discussions, turboquant.net, dejan.ai, Sketchplanations."
+  }
+ ]
+}

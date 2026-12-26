@@ -1,0 +1,30 @@
+{
+ "title_chs": "Gemini Embedding 2：我们首个原生多模态嵌入模型",
+ "description": "Google 发布 Gemini Embedding 2，首个能把文本、图像、视频、音频和文档映射到同一嵌入空间的模型，已开放公开预览。适合做多模态检索和 RAG 的开发者阅读。",
+ "translations": {
+  "0": "> Gemini Embedding 2 是我们首个原生多模态嵌入模型，可将文本、图像、视频、音频和文档映射到同一个嵌入空间，实现跨不同媒体类型的多模态检索和分类。现已开放公开预览。",
+  "1": "今天，我们发布 Gemini Embedding 2。这是我们基于 Gemini 架构打造的首个完全多模态嵌入模型，通过 [Gemini API](https://ai.google.dev/gemini-api/docs/embeddings) 和 [Vertex AI](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/embedding-2) 提供公开预览。",
+  "2": "Gemini Embedding 2 在我们此前纯文本的基础上进行扩展，将文本、图像、视频、音频和文档映射到单一、统一的嵌入空间，并能捕捉 100 多种语言的语义意图。这简化了复杂的数据处理流程，并提升了各类多模态下游任务的效果，从检索增强生成（RAG）、语义搜索，到情感分析和数据聚类。",
+  "4": "# 新的模态与灵活的输出维度",
+  "5": "该模型基于 Gemini，借助其一流的多模态理解能力，为以下内容生成高质量嵌入：",
+  "6": "- 文本：支持长达 8192 个输入 token 的上下文",
+  "7": "- 图像：每次请求最多处理 6 张图像，支持 PNG 和 JPEG 格式",
+  "8": "- 视频：支持最长 120 秒的 MP4 和 MOV 格式视频输入",
+  "9": "- 音频：原生接收并嵌入音频数据，无需先转成文字",
+  "10": "- 文档：可直接嵌入最长 6 页的 PDF",
+  "11": "除了一次处理一种模态，该模型还原生理解交错输入，因此你可以在单次请求中传入多种模态（例如图像 + 文本）。这让模型能够捕捉不同媒体类型之间复杂而细微的关系，从而更准确地理解复杂的真实世界数据。",
+  "13": "与我们之前的嵌入模型一样，Gemini Embedding 2 采用了套娃表示学习（Matryoshka Representation Learning，MRL）。这是一种通过动态缩减维度来“嵌套”信息的技术，使输出维度可以从默认的 3072 灵活缩小，开发者可以在性能和存储成本之间取得平衡。我们建议使用 3072、1536、768 维以获得最高质量。",
+  "15": "# 业界领先的性能",
+  "16": "Gemini Embedding 2 不只是在旧模型基础上的改进。它为多模态深度树立了新的性能标准，引入了强大的语音能力，并在文本、图像和视频任务上超越了领先模型。这些可衡量的提升和独特的多模态覆盖范围，正好满足开发者多样化的嵌入需求。",
+  "19": "# 挖掘数据的更深层含义",
+  "20": "嵌入技术支撑着 Google 许多产品的体验。从嵌入在上下文工程中可以发挥关键作用的 RAG，到大规模数据管理和传统的搜索/分析，一些早期访问合作伙伴已经在使用 Gemini Embedding 2 来实现高价值的多模态应用：",
+  "21": "> “我们选择 Gemini 嵌入，是为了帮助法律专业人士在诉讼取证过程中找到关键信息。这是高风险场景下技术含量很高的挑战，也是 Gemini 擅长的。在我们最近的测试中，Gemini 的多模态嵌入模型提升了数百万条记录上的精确率和召回率，同时为图像和视频解锁了强大的新搜索功能。对法律专业人士而言，这些新能力开辟了全新的方式，让他们即使面对最大型的案件，也能快速了解案件材料。”\n\nMax Christoff\nCTO\nEverlaw",
+  "23": "> “Gemini Embedding 2 是 Sparkonomy 创作者经济平等引擎的基础。它的原生多模态能力去掉了 LLM 推理，使我们的延迟降低了最多 70%，并让文本-图像、文本-视频配对的语义相似度得分几乎翻倍，从 0.4 跃升到 0.8。这让我们专有的 Creator Genome 能以前所未有的精度为数百万分钟的视频以及图像和文本建立索引，从而实现无偏见的品牌合作，让每位创作者都能获得经济上的成功。”\n\nGuneet Singh\n联合创始人\nSparkonomy",
+  "25": "> “API 的连续性非常出色。Gemini Embedding 2 只需极少改动就能直接接入我们现有的工作流。我们正在测试将基于文本的对话记忆与音频和视觉嵌入一起嵌入的新方法，尤其是助手的问答对。在我们的个人健康应用中，top-1 召回率提升了 20%。”\n\nErtuğrul Çavuşoğlu\n联合创始人\nMindlid",
+  "27": "# 今天就开始构建",
+  "28": "通过 [Gemini API](https://ai.google.dev/gemini-api/docs/embeddings) 或 [Vertex AI](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/embeddings/get-multimodal-embeddings) 开始使用 Gemini Embedding 2 模型。",
+  "29": "以下是调用该模型的 Python 示例代码，原文不翻译。",
+  "30": "在我们交互式的 [Gemini API](https://github.com/google-gemini/cookbook/blob/main/quickstarts/Embeddings.ipynb) 和 [Vertex AI](https://github.com/GoogleCloudPlatform/generative-ai/tree/main/gemini/embedding/intro_gemini_embedding.ipynb) Colab 笔记本中了解如何使用该模型。你也可以通过 [LangChain](https://docs.langchain.com/oss/python/integrations/text_embedding/google_generative_ai)、[LlamaIndex](https://developers.llamaindex.ai/python/framework/integrations/embeddings/google_genai/)、[Haystack](https://haystack.deepset.ai/integrations/google-genai)、[Weaviate](https://docs.weaviate.io/weaviate/model-providers/google)、[QDrant](https://qdrant.tech/documentation/embeddings/gemini/)、[ChromaDB](https://docs.trychroma.com/integrations/embedding-models/google-gemini) 和 [Vector Search](https://docs.cloud.google.com/vertex-ai/docs/vector-search-2/overview) 使用它。",
+  "31": "Gemini Embedding 2 为我们周围各类数据赋予语义含义，为下一代先进 AI 体验提供了不可或缺的多模态基础。我们期待看到你的作品。"
+ }
+}

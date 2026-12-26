@@ -1,0 +1,471 @@
+{
+ "id": "2132737146096353512",
+ "title": "How I use Claude Code to build apps",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "TL;DR: Be ambitious. Pick the task you think is too big for Claude and ask for all of it. Then give Claude a way to verify its own work, like letting it run the app and try it. When Claude gets stuck, ask what it was missing and fix that, so next time it can go further without you."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "I just built a Christmas snowboarding game with Claude Code, called [Shred The Halls](https://claude.ai/artifact/ACwVjAUcdEe4EzqNKdE4YD). I wanted to take this as an opportunity to walk you through one of the ways I use Claude for building apps. Hopefully some of the advice helps."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "In the game, you ride down a sunny peak as Clawd, the Claude Code mascot, jump a moving train, grind through an ice cave, then land in a village beneath the aurora, all within a browser tab."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "The coolest part of the game for me is Claude gave itself the ability to play it. This is part of my [verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) loop."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "For this post, it made 36 runs down the mountain, taking about 10 seconds total, and discovered that two of the four riders can win the race by just holding the up arrow. Normally I'd have to discover this myself and then send a second message."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "If a session needs a prompt every five minutes, you can run two or three. If it's a couple times a day, you can run dozens. So whenever I do need to jump in, I ask myself, “What was Claude missing?” and do my best to provide that the next time."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Here are 10 tips for the terminal and desktop app, local and cloud. I'll be using this side project as the example, as I'm able to share everything in it. The workflow is slightly different for each person on our team, so please take what’s helpful."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "## 1. Be ambitious and ask for the whole build"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Most people ask Claude for a fraction of what it can actually do."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "I've written about [being more ambitious](https://x.com/addyosmani/status/2128026328871952420) with agents before. When models were weaker, we figured out how to break work into small pieces, and it’s stuck. Shred The Halls has four riders, three modes, and three kilometers of mountain. But rather than going back and forth 50 times for that, I’d start out with a paragraph like this:"
+  },
+  {
+   "i": 12,
+   "kind": "markdown",
+   "text": "```\nBuild a 3D Christmas snowboarding game where I can ride as Clawd.\nStart on a sunny summit and finish in a village under the northern\nlights. Carving should feel fast and big jumps should feel huge. It\nhas to work on my phone. Play it yourself, then cut me a trailer.\n\n\nKeep in mind that I need this to have an incredibly high bar for\ndetail and quality. I want the sound effects and the music to be\namazing.\n```"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Notice there’s no mention of frameworks or physics engines."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "The prompt just describes the feeling of playing, and a feeling is a collection of many small decisions. When you go off the biggest jumps, the game slows to about half speed, the camera zooms out, and the music gets muffled. When you describe your priorities to Claude, it can make decisions like this on its own. You can use the same technique in a 10-year-old codebase:"
+  },
+  {
+   "i": 15,
+   "kind": "markdown",
+   "text": "```\nCheckout feels slow on cheap Android phones. Find out why and get it\nunder two seconds without changing the payments API. Send me a\nrecording of before and after.\n\n```"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "I like prompting for a recording, because Claude is forced to use the app to capture it."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "The Shred The Halls trailer, for example, uses the physics and renderer of the actual game. So you can’t capture the train jump without jumping the train."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "I would also try to ask for more than you think is possible. When I built Shred The Halls, I told Claude that once it was finished, I wanted it to make the game 5-10 times better. Try that on something you think is good but could be great:"
+  },
+  {
+   "i": 19,
+   "kind": "markdown",
+   "text": "```\nthis page is fast, but I think there's a 10x speedup we've missed. Go\nfind it. Don't change the core functionality of the app and show me\nthe before/after timings\n\n```"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Can’t write that first paragraph yet? Ask Claude to interview you about it and have it write up the answers. The questions you can’t answer are the ones worth sorting out before it builds anything."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Note: Really good games require intentionality - character/world/level design, especially if you want it to be worth playing more than once. The ideas here are compatible with this, but it just depends on how much upfront time you want to invest to improve the outcome."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "## 2. Talk to a Claude and let it run the others"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "When you build something more complex, put it in a Claude [project](https://code.claude.com/docs/en/claude-projects). Projects are a long-running conversation with a coordinator. The coordinator delegates to threads, each of which is a full Claude Code session, by default on a separate cloud machine. It reads their reports and stays available to respond to you."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "This allows you to be a bit more chaotic. To give you an example you can run the game a few times, notice issues (like the the avalanche stutter, the aurora being too dim) and then decide the fix (e.g. do you want to race your own ghost) and put it all in one prompt. Later, when you notice the fireworks drop frames, the coordinator figures out who needs the update."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "A project’s instructions let you define when Claude should interrupt you:"
+  },
+  {
+   "i": 27,
+   "kind": "markdown",
+   "text": "```\nIf it's easy to undo, just make the call and let me know what it was.\nIf you want to change the save format, or merge, ask me first and say what you'd pick. Anything touching the same files, like board physics, stays in the same thread. Commit and push as you go, and leave me a build I can try.\n```"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "[Projects](https://x.com/ClaudeDevs/status/2108621476538781878) are available on desktop, web, and mobile. In the terminal, you can make a single session act a lot like one: \"You’re the orchestrator. Hand each task to a background subagent in its own git worktree, and check what comes back.\""
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "## 3. Build the app so Claude can use it"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "If you only take one tip from this article, take this one. Shred The Halls has seeded randomness, a steppable clock, and an autopilot copied over from the rival riders. This means Claude can place any rider anywhere on the mountain and pause on any frame."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "It can also play without actually rendering anything, allowing it to complete 36 runs, or about an hour of snowboarding, in 10 seconds. That let it test every combination of rider and mode, with three different ways to play:"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Your app might need a seeded database, a test user, and a way to link to every obscure state. Have Claude build these for you before the next feature, so all future sessions can benefit. On desktop, Claude can verify its changes in the Browser pane. In the terminal, try /verify."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "To codify how to start your app, create [a skill called verify](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) and put it in .claude/skills/. For the game that’s how to boot it, pick a rider and skip to Santa’s Leap. Claude knows to use the verify skill before committing changes."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Once Claude is able to measure something, you can give it a goal:"
+  },
+  {
+   "i": 37,
+   "kind": "markdown",
+   "text": "```\n/goal no rider can win the race by only holding the up arrow, and the\nautopilot still wins with all four. No edits to board handling or the test. Print the standings each round. Or stop after 25 turns.\n```"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "With [a goal set](https://code.claude.com/docs/en/goal), a second model checks at the end of each turn and sends Claude back if the goal isn’t met. That model only has access to the conversation, so be sure to have Claude print the evidence. You’ll also need to define what must not change, as the easiest loophole is a race that can’t be won."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "And don’t let Claude touch the test. If a change can modify the check that judges it, the check is broken."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "## 4. Make decisions in artifacts"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "A plan won’t tell me if the camera should be 3.4 meters or seven meters behind Clawd. It takes me about five seconds on the board to find out."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "So whenever a question of taste comes up, ask for an [artifact](https://code.claude.com/docs/en/artifacts), a live page that Claude publishes to a private link from the terminal or desktop."
+  },
+  {
+   "i": 44,
+   "kind": "markdown",
+   "text": "```\nMake an artifact with three cameras for Aurora Woods. Add sliders\nfor anything you had to guess, and a button that copies my choices\nas a prompt.\n```"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Some artifacts can be long-lived where you have Claude automatically update them as you build and others might be short-lived and throwaway for quick decision making."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "When my colleague Felix Rieseberg [redesigned his site](https://felixrieseberg.com/made-by-mechanical-means/), he went through about 25 prototypes and asked for five more variations on the ones he liked. The whole project took around 60 threads, and he did most of the work on his phone."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "You do still have to play. Claude can tell you that one key outruns the avalanche. But you’re the one to decide whether that’s too easy, or just right for a five-year-old on Christmas morning."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "For a brand new app, ask for a page where you can click through the UX for the main screens, change it until you like it and then have Claude build the real one from that."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "## 5. Have subagents argue"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "I don’t need an org chart of agents. Claude can handle splitting up the work, and a single agent is often enough to get the job done. The entire playtest for this post ran in a session with no subagents. When you want to use more than one, consider how much to tell each:"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "- Give it full context if it’s a side task. In the terminal, /subtask starts a subagent that knows everything about your conversation and returns the result. Or, if you’d like to try out a steeper halfpipe, use /fork to clone the conversation into a new session."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "- Give it almost nothing if it’s a review. A fresh subagent will have no idea why your code is supposed to work, so feed it the app and ask it to break it. A Claude that had never seen my build conversation found that after switching to Wide by pressing V, the pause menu still displayed “Chase camera.” /code-review will do this for you on a diff. Just don’t let it go on forever. One of our own PRs went through [more than fifty rounds](https://claude.dev/blog/solving-code-review-at-anthropic/) of review and fixes overnight before its author stopped it. If it’s still finding things after three rounds, step back and reconsider the approach."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "- Give it just a slice if it’s a big sweep. “Use a workflow” will have Claude [write a script](https://code.claude.com/docs/en/workflows) to run the agents, so that the village at the bottom of the mountain gets as much attention as the summit. (On Pro, turn on Dynamic workflows in /config.)"
+  },
+  {
+   "i": 55,
+   "kind": "markdown",
+   "text": "```\nUse a workflow to stress test all nine zones of the mountain: land\nupside down, hit rails sideways, pause in midair. Delegate each finding\nto a new agent that attempts to disprove it. Output only findings that\ncan be reproduced.\n```"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Keep those last two sentences or you’ll spend your afternoon validating a bunch of plausible bug reports."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "## 6. Point TLA+ at your state machines"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Some bugs only occur under a specific ordering of events that nobody has tried before."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "With TLA+, you define the states of your system, and a model checker explores all possible orderings. Many of us don’t have time to learn TLA+, but now you can have Claude write it for you."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Boris Cherny, who created Claude Code, did something similar for the Claude Agent SDK with the proof language Lean. A couple of short prompts [yielded 16 PRs](https://x.com/bcherny/status/2102543349102338309) with bug fixes."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Claude used TLA+ to check Shred The Halls for this post. It spotted a gap between finishing a run and saving it, and wrote an 18-line model with a rule in it: a finished run always counts. The checker broke that rule in four steps."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "When the player finishes, there’s a three-second celebration before the score is saved. If you pause during that time and hit Restart, it deletes the score. In a browser, Claude reproduced this and won with 496,682 points, only to end up with a personal best of zero."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "It takes just one line to fix. This bug didn’t come up in any of the 36 test runs, because an autopilot never gets impatient. If you’re writing something like autosave, retries, or sync:"
+  },
+  {
+   "i": 67,
+   "kind": "markdown",
+   "text": "```\nModel the sync logic in TLA+. State the invariants in English.\nReproduce each counterexample in the actual implementation, and only then fix it.\n```"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Use TLA+ for ordering problems, and use Lean to prove properties that hold for all inputs (e.g. a combo multiplier is never above 10, or a refund is never more than the charge). With either of those, you’re testing a model of your code, so it can be wrong. Read the rules and demand the repro."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "If you’re not up for TLA+, [property tests](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/) are a great way to keep agents honest. Write a statement you think can’t fail (“a finished run always counts”) and use a library like fast-check or Hypothesis to generate thousands of inputs that try to prove otherwise, pausing and restarting included."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "## 7. Close the laptop"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "The Shred The Halls trailer is 17 shots and 1,400 frames, drawn one at a time. No one has to be there to watch that. All the playtests for this post were run in the cloud."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "The nice thing about [cloud sessions](https://claude.dev/blog/claude-code-in-the-cloud/) is they keep going when you close your laptop and you can reply to them from anywhere. I love being able to leave the house and still keep working on the game from my phone. Keep working while you're still reacting to what's been built and when you know what \"done\" means you can hand it over."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "You can also step away from local development if your computer is kept awake."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Once your machine is connected, you can use both environments for a single project. For example, if a task requires your VPN or the simulator to verify touch inputs, you can request that its thread be run on your machine."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "Make sure you protect your main branch and set up auto mode before walking away. Cloud project threads won’t apply your repo’s hooks or permission rules, so include required checks in CI and minimize the number of secrets you share. For a starting point on the setup, see the Claude Code [best practices](https://code.claude.com/docs/en/best-practices)."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "For local sessions, you can go a step further and add [deny rules](https://code.claude.com/docs/en/permissions) for anything you can’t take back, such as throwing away uncommitted changes. Claude Code checks those before auto mode even gets a look."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "## 8. Treat local sessions like an inbox"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Sometimes it’s best to run things locally. In my cloud session with no GPU, Shred The Halls was taking between one and three seconds per frame to render. That’s good enough for a screenshot, but it doesn’t tell me if the avalanche is running smoothly or not."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "In the terminal, you can run claude agents to see [a list of all your background sessions](https://code.claude.com/docs/en/agent-view). You can also launch a new one by typing in a task and it will move into a fresh worktree before making changes."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "In the [desktop app](https://code.claude.com/docs/en/desktop), Claude can read and message your other local desktop sessions, so you can ask one of them, “Which of my sessions need me, and are the ghost rider and rival pace changes about to conflict?” You can then Option-click a session (Alt on Windows and Linux) to open it in a split view."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "Some things that make the local experience even better:"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "- List your dev .env file in .worktreeinclude so that [new worktrees](https://code.claude.com/docs/en/worktrees) will have it when they’re first created."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "- Ask Claude to assign each worktree its own port and database, to prevent one session from happily verifying the avalanche in another."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "- Set worktree.baseRef to \"head\" if you want new worktrees to be based on your unpushed commits rather than the remote’s default branch."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "- If you’re in a repo you trust, you can finish a foreground terminal session by running /ship. Claude will [create a PR](https://code.claude.com/docs/en/ship-command), review it, and fight through CI failures and comments until it’s ready for you to merge."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "I still want [a human to read](https://claude.dev/blog/solving-code-review-at-anthropic/) or verify (via Claude's evidence) anything risky and any patterns that other code will follow."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "## 9. Let it compact"
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "When the conversation gets long, Claude will replace it with a summary and keep working. On the current 1M-token models, this happens by default [around the 400k token mark](https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model), and I’d leave this alone."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "The problem with summaries is that they lose some of the detail - though this is largely fine for the most part. So ask yourself if a new session could resume from what’s on disk. I tested this by accident. The session that playtested Shred The Halls had all of the game files but none of our conversation, and it was able to ride within minutes."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "What it wasn’t able to recover were the reasons. The game saves under the name clawdmus, and nobody had documented why. But if you clean that up to match the title, then all of your players will lose their unlocked boards. Your root CLAUDE.md gets reloaded after every compaction, so I’d keep a note in there:"
+  },
+  {
+   "i": 97,
+   "kind": "markdown",
+   "text": "```\nOn long tasks, keep a NOTES.md with the goal, what we decided and why, what didn't work, and what's next. Go read it after you compact.\nDon't rename the clawdmus save key. Existing saves depend on it.\n```"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "Those notes will also help you when you move to the cloud, or when you’re back on Monday. If you want to avoid making a mess in the first place, use /btw for side questions, and use /rewind to undo a detour rather than arguing with it. You can also tell Claude what you plan to do next: /compact keep the carving and camera decisions, the trailer is next."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "Sometimes a detour goes on for too long to undo. Then I’d throw the build away. Have Claude write down what you learned, and start a new session with a better first paragraph."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "## 10. Have Claude build your setup"
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "When you find yourself wishing Claude Code could do something extra, describe it and [ask for a mod](https://claude.dev/blog/getting-started-with-claude-code-mods/). Mods work in the terminal and on desktop."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "For example, I had Claude build Blast Radius, which pauses a dangerous command and shows you what it will change, and Token Weather, which is a forecast for my context window. (Yes, I know I said to let it compact. I just like to know the weather before I ride.)"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "If you’re doing the same thing multiple times, automate it. Have you corrected the same issue twice? Make a lint rule. And when a bug gets past you, ask which check should have caught it, then have Claude add that check along with the fix. You find yourself sending the same prompt over and over? Use a scheduled task, and you don’t even have to send the first prompt. Here’s a ski patrol for Shred The Halls:"
+  },
+  {
+   "i": 105,
+   "kind": "markdown",
+   "text": "```\n/schedule every night, ride Shred The Halls with every rider in every\nmode. If anyone gets stuck or a high score doesn't save, open a PR\nwith a repro and a fix. Otherwise stop.\n\n```"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "Claude won’t get every fix right. If you wake up to a PR you wouldn’t merge, add what Claude was missing to the prompt above, so it knows the next night. And when a new model comes out, run /doctor prompt-audit to find old instructions you can delete from your setup."
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "## Try it tonight"
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "Be ambitious! Pick the bigger task you've been putting off."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "Give it a paragraph-long explainer, request a demo video and sleep. Then, in the morning, figure out what second message you want to send and ask Claude what it would have needed to get there on its own."
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "portfolio": "Fictional CAD household asset sleeve",
+  "as_of": "2026-12-01",
+  "base_currency": "CAD",
+  "value_scale": "units",
+  "position_model": "long_only_unlevered",
+  "liabilities_included": false,
+  "scope_notes": "Covers fictional investment assets only. Every value is already in CAD and all cash is explicitly listed. Housing, employment income, personal liabilities, taxes, fees, and future spending fall outside this sleeve. Assessing overall household risk would require those inputs.",
+  "positions": [
+    {
+      "label": "CAD Cash",
+      "value": 25000,
+      "currency": "CAD",
+      "asset_class": "cash",
+      "sector": "cash",
+      "risk_factors": [
+        "liquidity"
+      ]
+    },
+    {
+      "label": "Canadian Quality Co",
+      "value": 45000,
+      "currency": "CAD",
+      "asset_class": "equity",
+      "sector": "industrials",
+      "risk_factors": [
+        "domestic-demand"
+      ]
+    },
+    {
+      "label": "US Consumer Co",
+      "value": 60000,
+      "currency": "USD",
+      "asset_class": "equity",
+      "sector": "consumer_staples",
+      "risk_factors": [
+        "consumer-spending",
+        "usd-pricing"
+      ]
+    },
+    {
+      "label": "US Industry Fund",
+      "value": 20000,
+      "currency": "USD",
+      "asset_class": "unlevered_fund",
+      "sector": "industrials",
+      "risk_factors": [
+        "industrial-cycle",
+        "usd-pricing"
+      ]
+    },
+    {
+      "label": "EUR Asset Co",
+      "value": 10000,
+      "currency": "EUR",
+      "asset_class": "equity",
+      "sector": "industrials",
+      "risk_factors": [
+        "industrial-cycle"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "label": "recession",
+      "price_shocks": {
+        "CAD Cash": 0,
+        "Canadian Quality Co": -0.35,
+        "US Consumer Co": -0.25,
+        "US Industry Fund": -0.4,
+        "EUR Asset Co": -0.4
+      },
+      "fx_shocks": {
+        "USD": 0.05,
+        "EUR": -0.05
+      },
+      "notes": "A hypothetical joint stress scenario. Local prices fall, USD appreciates 5% against CAD, and EUR depreciates 5% against CAD."
+    },
+    {
+      "label": "currency_reversal",
+      "price_shocks": {
+        "CAD Cash": 0,
+        "Canadian Quality Co": 0,
+        "US Consumer Co": 0,
+        "US Industry Fund": 0,
+        "EUR Asset Co": 0
+      },
+      "fx_shocks": {
+        "USD": -0.15,
+        "EUR": -0.1
+      },
+      "notes": "An FX-only stress test with local prices held constant. The CAD value of one USD falls 15%, and the CAD value of one EUR falls 10%."
+    },
+    {
+      "label": "business_impairment",
+      "price_shocks": {
+        "CAD Cash": 0,
+        "Canadian Quality Co": -0.6,
+        "US Consumer Co": -0.1,
+        "US Industry Fund": -0.1,
+        "EUR Asset Co": -0.1
+      },
+      "fx_shocks": {
+        "USD": -0.05,
+        "EUR": -0.05
+      },
+      "notes": "An illustrative scenario in which one equity position suffers a severe impairment and other positions fall at the same time. Scenario probabilities are unspecified."
+    }
+  ]
+}

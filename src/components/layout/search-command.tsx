@@ -75,14 +75,14 @@ export function SearchCommand() {
         supabase
           .from('annotations')
           .select(
-            'id, document_id, highlighted_text, comment, wiki_page:wiki_pages(slug, wiki_spaces:wiki_spaces(slug))',
+            'id, document_id, highlighted_text, comment, comment_en, wiki_page:wiki_pages(slug, wiki_spaces:wiki_spaces(slug))',
           )
-          .or(`highlighted_text.ilike.${pattern},comment.ilike.${pattern}`)
+          .or(`highlighted_text.ilike.${pattern},comment.ilike.${pattern},comment_en.ilike.${pattern}`)
           .eq('visibility', 'public')
           .limit(20)
           .abortSignal(signal)
           .overrideTypes<
-            Pick<Annotation, 'id' | 'document_id' | 'highlighted_text' | 'comment' | 'wiki_page'>[],
+            Pick<Annotation, 'id' | 'document_id' | 'highlighted_text' | 'comment' | 'comment_en' | 'wiki_page'>[],
             { merge: false }
           >(),
       ]);
@@ -115,7 +115,15 @@ export function SearchCommand() {
           title: ann.highlighted_text
             ? ann.highlighted_text.slice(0, 60) + (ann.highlighted_text.length > 60 ? '…' : '')
             : '批注',
-          subtitle: ann.comment ? ann.comment.slice(0, 40) + (ann.comment.length > 40 ? '…' : '') : '',
+          subtitle: (() => {
+            // Show the English text when the query matched only it.
+            const q = searchQuery.trim().toLowerCase();
+            const text =
+              ann.comment_en && q && !ann.comment?.toLowerCase().includes(q) && ann.comment_en.toLowerCase().includes(q)
+                ? ann.comment_en
+                : ann.comment;
+            return text ? text.slice(0, 40) + (text.length > 40 ? '…' : '') : '';
+          })(),
           href,
         });
       });

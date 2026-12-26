@@ -1,0 +1,541 @@
+{
+ "id": "2100984487802708306",
+ "title": "Jev Engineering: Full 10-Step Roadmap to Set Up and Use a New Brain for AI (from scratch)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "The Jevons Paradox (he's on picture) is a rule stating that an increase in the efficiency of a resource's use does not reduce, but rather increases, its overall consumption\n\n- That's the global problem for AI: LLMs and Agents \n\nAnd Jev by @typesafeai is built to save 101% of your money, time and will improve your efficiency of using AI\n\nSo trust me - this is the 2030 setup that you need to install right now\nbefore the alpha -  subscribe to my substack for more fresh alpha - [https://substack.com/@0xcodila](https://substack.com/@0xcodila)"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "\"Browser Use put Jev inside an agent that found flights in 7 seconds for $0.0039\""
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "That gets interesting when you look at what your Chief of Staff does all day: choose a worker, check a result, decide whether to continue. Each fork can become another model call before any useful work happens"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "> Jev gives those decisions their own model\n\n Your writing agent keeps writing. Your research agent keeps researching. The small judgments between them become a separate component you can inspect, price, and change."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Start with a standalone task router: enter a job, let Jev choose its destination, and save the handoff on your computer. \nThen run Browser Use's complete browser agent. (The first needs one API key; the browser project needs two)"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "## 01. Find the part of your agent Jev can take over"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Jev is TypeSafe AI's System One model: you provide information and predefined questions, it returns typed answers with probabilities. It cannot write your briefing, generate code, or explain its reasoning in prose. [TypeSafe's launch essay](https://typesafe.ai/blog/introducing-system-one-models-and-jev)"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Start with a job like this:"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "> Research three new AI-agent tools and draft tomorrow's briefing. Save the draft for my review."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "That job contains several decisions: Do we have enough sources? Which worker goes next? Is the draft ready for review?"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Those are candidates for Jev. Fetching sources, writing paragraphs, and saving files still belong to your tools and generative models. An exact rule, such as stopping after ten actions, belongs in code."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "For a GrokBot-style Chief of Staff, the saved handoff can feed an existing worker. Connecting that worker comes after the standalone setup below; you can complete the first run without an agent team."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "## 02. Give it one decision in the Playground"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "- Open the [TypeSafe Playground](https://console.typesafe.ai/playground). Sign in and complete the access process if your account requires it."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Use this as your state:"
+  },
+  {
+   "i": 21,
+   "kind": "markdown",
+   "text": "```\nGoal: Compare three AI-agent tools in a morning briefing.\nCompleted work: No sources collected yet.\nAvailable workers: Researcher, Writer.\nConstraint: Save drafts for review. Do not publish.\n```"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Add a Choice question: \"Which worker should act next?\""
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Define three options: research for missing evidence, write for drafting from sufficient evidence, and review for unclear requests or completed work."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Run it. Then replace the completed-work field with actual research notes and compare the decision. This is the basic interaction described in the [official Quickstart](https://docs.typesafe.ai/introduction/quickstart)."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "## 03. Connect the API once"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "You need a TypeSafe account with API access enabled and a key from [key settings](https://console.typesafe.ai/settings/keys). API calls are billed to that account. \n\nInstall [Python](https://www.python.org/downloads/) 3.12 or newer, then open Terminal on macOS/Linux or PowerShell on Windows."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "macOS / Linux:"
+  },
+  {
+   "i": 29,
+   "kind": "markdown",
+   "text": "```\nmkdir jev-starter\ncd jev-starter\npython3 -m venv .venv\n.venv/bin/python -m pip install --upgrade typesafe-sdk\n```"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Windows PowerShell:"
+  },
+  {
+   "i": 31,
+   "kind": "markdown",
+   "text": "```\nmkdir jev-starter\ncd jev-starter\npy -3 -m venv .venv\n.\\.venv\\Scripts\\python.exe -m pip install --upgrade typesafe-sdk\n```"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "These commands create an isolated environment and install the [official Python SDK](https://docs.typesafe.ai/sdk/python). Keep your key outside source files; the script below asks for it privately."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Using a coding agent? With Node.js/npm installed, add TypeSafe's official skill:"
+  },
+  {
+   "i": 35,
+   "kind": "markdown",
+   "text": "```\nnpx skills add typesafe-ai/skills --skill typesafe-ai\n```"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Select your supported agent when prompted. The skill gives it integration instructions; Jev itself runs through the API. [Official repository](https://github.com/typesafe-ai/skills)"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "## 04. Turn a request into a saved handoff"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Create chief.py inside jev-starter, outside .venv. Use a plain-text editor and save the exact filename, not chief.py.txt."
+  },
+  {
+   "i": 41,
+   "kind": "markdown",
+   "text": "```\nimport json\nimport os\nfrom getpass import getpass\nfrom pathlib import Path\nfrom uuid import uuid4\nfrom typesafe_sdk import Choice, TypeSafeAPIError, TypeSafeClient\n\nif not os.environ.get(\"TYPESAFE_API_KEY\"):\n    os.environ[\"TYPESAFE_API_KEY\"] = getpass(\"TypeSafe API key: \").strip()\n\ngoal = input(\"Goal: \").strip()\nif not goal:\n    raise SystemExit(\"Enter a goal.\")\nnotes = input(\"Completed work: \").strip() or \"Nothing yet.\"\nstate = {\"goal\": goal, \"completed_work\": notes}\n\ntry:\n    with TypeSafeClient(model=\"jev-1.13.0\") as client:\n        result = client.system_one(\n            state=state,\n            questions={\n                \"next_worker\": Choice(\n                    instructions=\"Choose the next step for a research briefing.\",\n                    criteria={\n                        \"research\": \"Collect evidence still needed for the goal.\",\n                        \"write\": \"Draft the briefing from sufficient evidence.\",\n                        \"review\": \"Goal unclear, outside scope, or work complete.\",\n                    },\n                )\n            },\n        )\nexcept TypeSafeAPIError as error:\n    raise SystemExit(f\"API error {error.status}; see Step 8.\")\n\nanswer = result.choices[\"next_worker\"]\ndestination = \"review\"\nif answer.choice in {\"research\", \"write\"} and answer.confidence >= 0.85:\n    destination = answer.choice\n\nfolder = Path(__file__).resolve().parent / \"queue\" / destination\nfolder.mkdir(parents=True, exist_ok=True)\njob = folder / f\"{uuid4().hex}.json\"\npayload = dict(state, choice=answer.choice, confidence=answer.confidence,\n               destination=destination, status=\"queued\")\njob.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding=\"utf-8\")\nprint(\"Saved handoff:\", job)\n```"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Run on macOS/Linux:"
+  },
+  {
+   "i": 43,
+   "kind": "markdown",
+   "text": "```\n.venv/bin/python chief.py\n```"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Run on Windows:"
+  },
+  {
+   "i": 45,
+   "kind": "markdown",
+   "text": "```\n.\\.venv\\Scripts\\python.exe chief.py\n\n```"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Paste your API key when asked - the terminal hides it. \nFor Goal, enter Compare three AI-agent tools for tomorrow's briefing. For Completed work, enter No sources collected yet."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Your result: a Saved handoff: message with a full file path. Open that JSON file: it contains your request, progress, Jev's choice, confidence, and destination. \nEach run creates a new file under queue/research, queue/write, or queue/review. These are local task queues; a saved job waits for a worker to consume it"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "The API call and error handling follow the [SDK usage guide](https://docs.typesafe.ai/sdk/python/usage). I set the initial review threshold to 0.85 - adjust it using labeled examples from your workflow. Confidence is not an accuracy percentage. [Confidence guidance](https://docs.typesafe.ai/confidence)"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "## 05. Ask questions that lead somewhere"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "Three answer types cover different jobs:"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Jev gives you three question types, each built for a different kind of decision:"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "- Choice selects one option from a list. Use it for questions like: \"Who should work next?\" It returns the selected option, its probability distribution, and confidence."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "- Score evaluates something against a scale you define. Use it for questions like: \"How relevant is this source?\" It returns a value on that scale, plus probabilities and confidence."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "- Noul answers a yes-or-no question. Use it for questions like: \"Does this request require publishing?\" It returns the probability of “yes” from 0 to 1."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Define a relevance Score with three descriptions: unrelated, partially relevant, directly addresses the question. Its numeric result runs from 0 to 2, including fractions. A Noul near 0.5 means uncertainty about yes/no. [Score](https://docs.typesafe.ai/primitives/score) · [Noul](https://docs.typesafe.ai/primitives/noul)"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "A useful detail: Jev does not see your question ID. Naming a field safe_to_publish contributes no instructions. Put the actual requirement in the question and describe each option clearly. [Choice documentation](https://docs.typesafe.ai/primitives/choice)"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Also supply evidence. \"The researcher finished\" tells Jev less than the sources, findings, and remaining gaps. Keep those fields separate from the original request. [State documentation](https://docs.typesafe.ai/concepts/state)"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "## 06. Steal Browser Use's best idea: rebuild the menu"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "A browser's available actions change after every click. Browser Use builds a fresh list of observed controls and lets Jev choose from that list. A small LLM generates text when an input field needs filling. [Decision implementation](https://github.com/browser-use/jev-ultrafast/blob/main/jev_ultrafast/model.py)"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Apply that design to your Chief of Staff. Build the choices from workers that exist and are available now. Include the current source IDs when selecting research material. Refresh the options after a tool changes the state."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "- Otherwise your decision model is choosing from yesterday's menu."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "For large candidate lists, filter obvious mismatches in code, score the remaining items, then choose among the shortlist. Choice supports up to 255 options; TypeSafe describes this scoring-then-selection approach in its [launch examples](https://typesafe.ai/blog/introducing-system-one-models-and-jev)"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "## 07. Stop paying for questions to wait on each other"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Your dispatcher may need a worker, an urgency score, and an approval check. \nIf all three can inspect the same state, send them together."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "TypeSafe supports parallel questions and speculative branches: ask about possible next actions, then use only the answer relevant to the selected branch. \nQuestions cannot read one another's answers. If a decision needs a fresh search result, perform the search first. [Parallel evaluation pattern](https://docs.typesafe.ai/patterns/fan-out)"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "The browser example exposes another bottleneck. Its optimized runtime reduced median browser protocol calls from 1,092 to 101, while median task time fell 25% across three matched pairs. Both versions used the same models."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "The changes included collecting the page state in one read and avoiding fresh predictions for irrelevant animations. Inspect repeated tool calls before paying for a faster model. [Performance report](https://github.com/browser-use/jev-ultrafast/blob/main/docs/performance.md)"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "## 08. Give overnight work somewhere to stop"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "For a morning briefing, I'd allow source collection and draft creation, then stop at review. Publishing should require a separate permission check."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "The application also needs an action limit, a spending limit, and saved progress. \nAfter an interruption, it should inspect the last completed action before repeating anything. A confident answer cannot prove that a file was saved or a message was sent."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "Browser Use independently checks the outcome after Jev selects DONE. Borrow that separation for your own completion checks. [Agent loop](https://github.com/browser-use/jev-ultrafast/blob/main/jev_ultrafast/agent.py)"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "Once the local router works, use this brief to connect your existing agents:"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "> Read the TypeSafe skill and inspect my worker interfaces. Connect chief.py's JSON queues to existing research and writing handlers. Prevent duplicate processing. Save progress after each action. Add call and spending limits, review on uncertainty, and a draft-exists completion check. Keep publishing behind approval. Identify missing connectors explicitly."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "If the starter fails, use the error to choose the fix:"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "- Python command missing: finish Python installation and reopen the terminal."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "- Module missing: repeat the SDK install with the same .venv interpreter."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "- 401: replace the API key and rerun."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "- 422: check the named request field against the pasted code."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "- 429 / 529: allow backoff; retry later if rate limiting or overload persists."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "The SDK supplies retries; the script stops if an API error remains. [API reference](https://docs.typesafe.ai/api)"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "## 09. Know what the headline price actually buys"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "Jev 1.13 costs $0.042 per million input tokens, with no output-token charge. At 1,000 billed input tokens per decision, 10,000 decisions cost $0.42 for Jev inference. [Pricing](https://docs.typesafe.ai/models)"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "The flight demo's reported $0.0039 fits its recorded 90,558 Jev input tokens plus the text helper's reported charge. \nBrowser costs sit outside that calculation. Its roughly seven-second clock starts after the initial page observation and excludes fresh post-run verification\n\n- So it finds flight results; it does not book tickets. [Run measurements](https://github.com/browser-use/jev-ultrafast/blob/main/docs/performance.md)"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "For a different workload, Vercel's fx team reported roughly 5-18x faster safety classification than GPT-5.6-luna, alongside improved accuracy. \nThat comparison concerns the classifier, not the duration of an entire agent run. [Original benchmark](https://x.com/fazxes/status/2100300097695232164)"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "Track the bill per completed task. A cheap decision that sends a worker down the wrong branch can cost more than the decision itself."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "## 10. Examples of Use"
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "After the basic setup, Jev can already read the state of a task and choose between predefined options. Now you only need to decide which repeated decision to automate."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "1. Control a Browser"
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "Browser Use used Jev to select the next action and the correct page element. The agent found flights in 7 seconds for $0.0039."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "[Open the code](https://github.com/browser-use/jev-ultrafast)"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "How to repeat it: run the official project, add your TypeSafe and OpenRouter keys, then give the agent a website and a goal. Jev selects the action and target, while the browser executes the decision."
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "2. Classify Research"
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "Hassan used Jev to classify 1,018 AI research papers. The entire classification cost $0.08, with 256ms median end-to-end latency per paper"
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "How to repeat it: send the title and summary of each paper to Jev, then define your topics as Choice options. Save the selected category and send the strongest papers to your writing agent."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "3. Triage Your Inbox"
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "Riley Brown demonstrated how Jev can classify incoming emails and decide what should happen next."
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "How to repeat it: pass each email as the state, then add reply, research, wait, and review as Choice options. Connect each answer to the corresponding folder or email agent."
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "4. Route Tasks Between Models"
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "LangChain uses Jev to choose between cheaper and more capable models based on the task"
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "[Open the LangChain guid](https://www.langchain.com/blog/building-a-harness-with-jev)"
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "How to repeat it: connect several models, describe what each one is best at, and send the incoming request to Jev. Route simple tasks to a cheaper model and complex tasks to a reasoning model."
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "And other cases:"
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "## The shift"
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "> An LLM creates the work → Jev decides what happens next."
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "Jev is not another chatbot"
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "It is a fast decision layer that reads the current state of your system and chooses between the options you define"
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "And the real alpha is not the 7-second flight demo or the $0.08 paper classification"
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "The real alpha is realizing how many expensive LLM calls inside your agents never needed generation:"
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "- Let the LLM research, plan, and write"
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "- Let Jev route, score, approve, or escalate"
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "- Let code execute the decision"
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "That split changes the entire agent stack"
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "You now have the setup, the working decision router, and four real ways to deploy it. Start with one repeated decision. Measure it. Then replace the next one."
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "Most builders will keep spending frontier-model tokens on every yes, no, route, and score"
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "The few who separate thinking from deciding will build faster agents at a fraction of the cost."
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "> Bookmark this playbook before your next agent  → [@0xCodila](https://x.com/@0xCodila)"
+  }
+ ]
+}

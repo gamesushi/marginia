@@ -1,0 +1,110 @@
+[
+  {
+    "persona": "elon-musk",
+    "mode": "peer",
+    "document": "bookhub://bookhub/insights/X_Longform/jasonbuildai/KOL合集/zh_2133065206184173833.md",
+    "paragraph_hint": "关键点：它不另存一份历史。",
+    "highlight": "界面读的是会话状态，会话状态来自事件，事件来自内核——一条链，没有第二份记忆",
+    "comment": "好设计，因为它删掉了一个零件。同一份信息存两处，早晚会不一致，而排查不一致比存储本身贵得多。重放事件就能复原界面，说明状态没有藏在别处，这对排错帮助很大。我的疑问是长会话里重放要花多久；如果慢，就得加快照，那时要小心别又长出第二份历史。",
+    "comment_en": "Good design, because it removes a part. Store the same information in two places and they will eventually disagree, and debugging the disagreement costs more than the storage. If replaying events rebuilds the screen, then no state is hiding elsewhere, which helps a lot with diagnosis. My question is how long replay takes on a long session. If it is slow you will add snapshots, and then you have to make sure they do not become a second history."
+  },
+  {
+    "persona": "elad-gil",
+    "mode": "peer",
+    "document": "bookhub://bookhub/insights/X_Longform/jasonbuildai/KOL合集/zh_2133065206184173833.md",
+    "paragraph_hint": "这项能力是可选的。没有接入观测系统时",
+    "highlight": "观测失败也不会改变任务的持久状态",
+    "comment": "这一条是对的：监控出问题不该拖垮业务。但我想补充，agent 的 trace 其实是最值钱的数据之一，它记录了任务为什么这样走。可选没问题，默认关掉就可惜了。我们自己看 agent trace 时，发现重复信息很多，存储成本是后来才变成问题的。所以我会建议早点把 trace 当数据资产来设计。",
+    "comment_en": "Right call: a failing monitor should not take the job down with it. I would add that agent traces are some of the most valuable data you produce, because they record why a task went the way it did. Optional is fine, but having it off by default is a waste. When we dug into our own traces there was a lot of duplication, and storage cost only became a problem later. I would design traces as a data asset early."
+  },
+  {
+    "persona": "elon-musk",
+    "mode": "peer",
+    "document": "bookhub://bookhub/insights/X_Longform/HamelHusain/KOL合集/How_To_Use_Decision_Models_for_Evals.md",
+    "paragraph_hint": "每个点代表分数相近的约 20 条 trace",
+    "highlight": "位于对角线上的点表示预测概率与该组的失败率一致",
+    "comment": "我喜欢这种测法：不听模型说它有多自信，直接对比它说的和实际发生的。火箭也是这样，测试数据高于任何人的判断。约 20 条一组的粒度是个取舍，样本少，点会抖，别从单个点读出结论。我会先看偏离对角线最远的那几个模型，问为什么，而不是先平均。",
+    "comment_en": "I like this way of measuring. Do not listen to how confident the model says it is, compare what it said with what happened. Rockets work the same way: test data outranks anyone's opinion. Grouping about 20 traces per point is a trade-off. With few samples the points jitter, so do not read a conclusion off a single dot. I would start with the models farthest from the diagonal and ask why, before averaging anything."
+  },
+  {
+    "persona": "elad-gil",
+    "mode": "peer",
+    "document": "bookhub://bookhub/insights/X_Longform/HamelHusain/KOL合集/How_To_Use_Decision_Models_for_Evals.md",
+    "paragraph_hint": "如果想把分数用作置信度估计",
+    "highlight": "校准可能有帮助，但你需要衡量它是否真的改善了概率",
+    "comment": "我赞同这句里的克制。校准是个很容易自我感觉良好的步骤，做完看起来更整齐，不等于更准。用同一批 trace 验证就更要小心。另外模型换代很快，今天校准好的曲线，下个版本可能就偏了，所以评估要能一键重跑，而不是做成一次性的报告。",
+    "comment_en": "I appreciate the restraint in this line. Calibration is an easy step to feel good about, because the result looks tidier without being any more accurate. Be extra careful when you check it on the same traces you tuned on. Models also turn over quickly, so a curve that is well calibrated today may drift with the next version. Make the evaluation rerunnable with one command instead of a one-off report."
+  },
+  {
+    "persona": "elon-musk",
+    "mode": "peer",
+    "document": "bookhub://bookhub/insights/X_Longform/nevergone53260/KOL合集/zh_2136248379479126057.md",
+    "paragraph_hint": "先盘点 AGENTS.md、skills、规则和说明文档",
+    "highlight": "把只是在重复代码的文字删掉，把能用检查保证的规则改成类型、lint 和测试",
+    "comment": "这就是五步算法里的前两步：先质疑每条说明为什么存在，再删。能让机器检查的，就别靠文字提醒。说明文档越长，agent 越容易读漏，人也一样。我只补一点：删完要有对照，她后面也提到做实验，这个顺序是对的，先删，没出问题就别加回来。",
+    "comment_en": "These are the first two steps of the algorithm: question why each instruction exists, then delete. If a machine can check it, do not rely on a reminder written in prose. The longer the instructions, the more an agent misses, and people miss things too. One addition: you need a comparison after deleting. She mentions running an experiment, and the order is right. Delete first, and if nothing breaks, do not put it back."
+  },
+  {
+    "persona": "elad-gil",
+    "mode": "peer",
+    "document": "bookhub://bookhub/insights/X_Longform/nevergone53260/KOL合集/zh_2136248379479126057.md",
+    "paragraph_hint": "她列了一批可以用来描述需求的词",
+    "highlight": "你只能提出自己想象得到的要求",
+    "comment": "这条放到创业里也成立：不少创始人卡在词汇上，不是卡在预算上。懂得 graceful degradation 的人，一句话就能让 agent 做对，别人要写一页。劳动正在变成可以用钱买到的 token，所以人的差别会越来越多地落在说得出什么要求。我会把这当成一种杠杆，值得专门练。",
+    "comment_en": "This holds for startups too: many founders are stuck on vocabulary, not budget. Someone who knows what graceful degradation means can get an agent to do the right thing in a sentence, while others need a page. As labor becomes something you can buy as tokens, differences between people will show up more in what requests they can articulate. I treat that as leverage worth practicing on purpose."
+  },
+  {
+    "persona": "elon-musk",
+    "mode": "peer",
+    "document": "bookhub://bookhub/insights/X_Longform/ivanhzhao/KOL合集/Steam_Steel_and_Infinite_Minds.md",
+    "paragraph_hint": "AI agents come online at scale",
+    "highlight": "Organizations that span thousands of agents and humans.",
+    "comment": "Tokyo 这个比喻好看，但城市是慢慢长出来的，靠的是地铁和电梯这些硬基础设施。组织也一样，先要有每个 agent 的可核查产出，再谈数千个一起跑。我的怀疑是协调成本：人和 agent 混在一起，谁对结果负责要写得很清楚，否则规模越大越乱。时间表上，我自己的预估一向偏乐观，这篇也一样。",
+    "comment_en": "Tokyo is a nice image, but cities grew slowly on hard infrastructure like subways and elevators. Organizations are the same. First each agent needs output you can verify, then you talk about thousands running together. My doubt is coordination cost. When people and agents are mixed, who is accountable for a result has to be written down clearly, or scale just makes it messier. On timelines, my own estimates run optimistic, and so does this essay."
+  },
+  {
+    "persona": "karpathy",
+    "mode": "peer",
+    "document": "bookhub://bookhub/insights/X_Longform/ivanhzhao/KOL合集/Steam_Steel_and_Infinite_Minds.md",
+    "paragraph_hint": "the \"swap out the waterwheel\"",
+    "highlight": "AI chatbots bolted onto existing tools.",
+    "comment": "我基本同意：聊天框只是起点。imo 更值得做的是把自主程度做成一个可调的滑块，让人能随时接管，而不是一上来就想全自动。LLM 偶尔还会出错，所以界面要让人快速检查它做了什么。「没有噪音的决策」这个愿景我认为还有几个九要补，演示容易，可靠很难。",
+    "comment_en": "Mostly agree: a chat box is just the start. Imo the better move is an autonomy slider that a person can take back at any moment, rather than aiming for full automation on day one. LLMs still make mistakes, so the interface has to let people audit what happened quickly. The vision of decisions without noise still has a few nines to go. Demos are easy and reliability is hard."
+  },
+  {
+    "persona": "elon-musk",
+    "mode": "peer",
+    "document": "bookhub://bookhub/insights/X_Longform/poteto/KOL合集/The_Complete_Guide_to_pstack_Pt_1.md",
+    "paragraph_hint": "我个人认为智能体验证非常重要",
+    "highlight": "你的技术栈越难调试和控制，就越难高效地使用智能体",
+    "comment": "对，这等于说可测试性是设计要求，不是事后补。我们造火箭时也是这样，不能测的部分，就要把它改到能测，或者干脆换设计。她建议换技术栈听起来激进，但如果换一次能让每个人都能验证自己的改动，我觉得值得。前提是先算账：迁移成本和之后省下的时间，哪个更大。",
+    "comment_en": "Right. This makes testability a design requirement, not something added later. With rockets it is the same: a part you cannot test either gets redesigned until you can, or you pick another design. Suggesting a change of tech stack sounds radical, but if one change lets everyone verify their own work, it is worth it. Do the arithmetic first, though: migration cost against the time saved afterwards."
+  },
+  {
+    "persona": "karpathy",
+    "mode": "peer",
+    "document": "bookhub://bookhub/insights/X_Longform/poteto/KOL合集/The_Complete_Guide_to_pstack_Pt_1.md",
+    "paragraph_hint": "A good one will amplify the output of your whole team",
+    "highlight": "Done well, you will 100-1000x your whole team",
+    "comment": "验证技能很重要这点我同意，imo 它是 agent 能不能用的关键。但 100–1000 倍这个数我会存疑：每个团队的基线不同，而且演示里的提升和长期稳定跑的提升不是一回事。按我的思路推，验证做得好，先出现的是返工变少，倍数是之后才有的事。我会先要一份对照数据。",
+    "comment_en": "Agreed that a verification skill matters; imo it decides whether an agent is usable at all. But I am doubtful about the 100 to 1000x number. Baselines differ by team, and a gain seen in a demo is not the same as a gain that holds up over months. Following my own logic, good verification first shows up as less rework, and any multiple comes later. I would ask for before-and-after data first."
+  },
+  {
+    "persona": "elon-musk",
+    "mode": "peer",
+    "document": "bookhub://bookhub/insights/X_Longform/addyosmani/KOL合集/How_modern_browsers_work.md",
+    "paragraph_hint": "站点隔离和沙箱是建立在多进程基础之上的安全特性",
+    "highlight": "确保即使恶意代码在浏览器中运行，也无法轻易窃取其他站点的数据或访问你的系统",
+    "comment": "这是一个值得学的设计原则：假设坏事一定会发生，然后让它的后果被关在一个小范围里。火箭里的冗余和隔离也是这个想法，不赌每个部件都完美。代价是多进程要吃更多内存，这是一个明确的取舍，我愿意为安全付，因为出事的代价远大于内存的账。",
+    "comment_en": "A principle worth copying: assume the bad thing will happen, then keep its consequences inside a small box. Redundancy and isolation in a rocket follow the same idea, and you do not bet on every part being perfect. The price is that multiple processes use more memory. That is an explicit trade-off, and I would pay it for security, because the cost of a breach is far larger than the memory bill."
+  },
+  {
+    "persona": "karpathy",
+    "mode": "peer",
+    "document": "bookhub://bookhub/insights/X_Longform/addyosmani/KOL合集/How_modern_browsers_work.md",
+    "paragraph_hint": "Incremental GC: V8 performs",
+    "highlight": "V8 performs garbage collection in small slices rather than one big pause when possible",
+    "comment": "我喜欢这类讲细节的文章，把大停顿拆成小段，这是延迟要求逼出来的做法。imo 读它的最好方式是自己动手测一次：写个会分配大量对象的页面，看停顿怎么变。懂了机制，才知道卡顿来自哪里。另外别以为分片就免费，它会多花总时间，换的是可预期的响应，这一点值得写清楚。",
+    "comment_en": "I like articles that go into this level of detail. Splitting a big pause into small slices is what latency requirements force you to do. Imo the best way to read this is to measure it yourself: write a page that allocates lots of objects and watch how the pauses change. Once you know the mechanism you can tell where jank comes from. Slicing is not free either. It spends more total time to buy predictable responsiveness."
+  }
+]

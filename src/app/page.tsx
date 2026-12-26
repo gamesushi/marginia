@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, BookOpen, Highlighter, MessagesSquare } from 'lucide-react';
 import { Navbar } from '@/components/layout/navbar';
 import { Navigation } from '@/components/layout/mobile-nav';
+import { REGISTRATION_ENABLED } from '@/lib/access';
 
 const paths = [
   {
@@ -42,9 +43,11 @@ export default function LandingPage() {
             >
               发现文献 <ArrowRight size={16} />
             </Link>
-            <Link href="/register" className="text-sm font-semibold hover:underline">
-              创建账号
-            </Link>
+            {REGISTRATION_ENABLED && (
+              <Link href="/register" className="text-sm font-semibold hover:underline">
+                创建账号
+              </Link>
+            )}
           </div>
         </section>
         <section className="my-8 grid gap-4 md:grid-cols-3">

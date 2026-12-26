@@ -1,0 +1,341 @@
+{
+ "id": "2087569590268391897",
+ "title": "/show-me: compact visual representations for coding agents",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "tl;dr make your agent converse visually instead of in walls of prose."
+  },
+  {
+   "i": 1,
+   "kind": "markdown",
+   "text": "```bash\nnpx skills add humanlayer/skills --skill show-me\n```"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Lighter and faster than HTML, good enough for most dev-work shaped problems."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "## Coding agents are pretty much unreadable"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "The former CEO of reddit:"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Mario Zechner, creator of pi:"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Connor from Replicas:"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Dillon Mulroy even made a skill *popularlized a skill from @backnotprop to ask the model to simplify language."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "The contents are:"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "> Restate your last message. Stop using jargon and speak coherently. \nState it more simply and concisely, like one human talking to another."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "## i am so sick of this"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "agents got more intelligent on paper, but the experience of using them got noticeably worse along this dimension"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "the thing people used to love about claude - its voice, it's personality, its \"soul\" has been flushed out in the RL dungeon"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "sol is somewhat less cringe but still regularly hits us with walls of jargon that make eyes glaze over"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "here's a response i got recently. this happens multiple times a day"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "## my proposal: show me"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "We've been playing with internal tools to make this better, specifically for coding, and publishing them in a skill we call show-me."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "It's live in humanlayer today, and if you want it in any other coding agent - you can get it here:"
+  },
+  {
+   "i": 24,
+   "kind": "markdown",
+   "text": "```bash\nnpx skills add humanlayer/skills --skill show-me\n```"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Or, get the built-in humanlayer version that includes inline html and diagrams first-class:"
+  },
+  {
+   "i": 26,
+   "kind": "markdown",
+   "text": "```bash\nbrew trust humanlayer/humanlayer\nbrew tap humanlayer/humanlayer\nbrew install humanlayer\n```"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "If you ever watched [coda hale's talk on intuition vs. attention in infrastructure systems](https://www.youtube.com/watch?v=e_6gkfTomUQ), it's somewhat inspired:"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "- analyzing information is hard and exhausting"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "- your visual cortex was trained over millions of years to process rich visual information effortlessly"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "- optimize tools accordingly"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "> Just as an axe must fit the human hand to be useful, software must fit the human mind to be useful"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "/show-me prompts the agent to use concise visuals to explain what's happening, instead of walls of prose."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "This is really good for [program design](https://hlyr.dev/wsff-gh#program-design) - the phase many folks skip these days, but that I think is essential. You should be discussing the shape of the code (the types, the signatures, the call stacks) before agents get to work on writing it."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "The same techniques can also be used to explore large diffs post-hoc to understand what to dig into during review."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "## What's inside"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "## component trees"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Same idea on the frontend, with the state hooks and module boundaries that matter kept in and everything else left out."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "I shared this one on twitter back in December 2025:"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "## call stacks"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "For orchestration or control-flow work, or just any backend-shaped problem, dillon gave us this \"call stack\" shape."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Tanishq even wrote a tool to compute them straight from the AST"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "## diagrams"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "A classic. If your chat interface supports inline mermaid, these can help a lot. (Sometimes they're still slop, but it's usually better than reading words)"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Lots of options here. we like state diagrams and sequence diagrams the most."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "## file layouts"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "A shallow file tree, one line of responsibility per entry. Good for \"where does this live\" and for scoping a refactor."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "## pseudocode"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Especially for algorithmic stuff, pseudocode can be more concise."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "## types and signatures"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "The shape of the code before any of it exists - the stuff that's too internal for an architecture doc but that an agent can still get wrong."
+  },
+  {
+   "i": 63,
+   "kind": "markdown",
+   "text": "```typescript\ninterface Item {\n  id: ItemId\n  parentId: ItemId | null\n  // ...\n}\n\ninterface Cursor {\n  position: ItemId\n  direction: 'up' | 'down'\n  // ...\n}\n\nresolveTarget(items: Item[], cursor: Cursor) -> ItemId | null\n\n```"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "## diff syntax"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "You can also use diff syntax for this, if most of the content is unchanged:"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "For a component change:"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "For a call-tree change:"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "For a file-layout change:"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "And for a state or control-flow change, where the shape is pseudocode rather than real code:"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "## html mockups"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "HTML has replaced figma for a lot of our prototyping work. (tbh i never really was super handy with figma anyway)"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "## html diagrams"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "Sometimes a diagram or explainer is what you need."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "In [humanlayer](https://humanlayer.com/) we let the agent include HTML directly in assistant responses."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "But you can also just open it in your browser."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "## other inspiration"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "I also wanna hat tip @mattpocockuk for the html explainers that are generated by his /teach skill - very good."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "## go try it"
+  },
+  {
+   "i": 87,
+   "kind": "markdown",
+   "text": "```bash\nnpx skills add humanlayer/skills --skill show-me\n```"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "After installing the skill, invoke /show-me or ask the agent to use the show-me skill. Point it at a route, service, feature, pull request, or current topic, or just use it to ask the model to restate a question or statement."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "> this is too much content. show me."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "or"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "> /show-me as an html explainer"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Let us know what you think! Tag @humanlayer_dev or @dexhorthy on with your results or what you customized/added and let's riff!"
+  }
+ ]
+}

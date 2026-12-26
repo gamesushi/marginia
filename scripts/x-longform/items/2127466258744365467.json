@@ -1,0 +1,486 @@
+{
+ "id": "2127466258744365467",
+ "title": "What would P=NP mean for engineering?",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Most of modern engineering exists to make NP-complete or hard problems tractable."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "On November 25, Scott Aaronson [wrote](https://scottaaronson.blog/?p=10379) that a proof of P ≠ NP might be close. Between that and rumors of cryptographic breakthroughs at frontier labs, computational complexity is having a moment."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "If computational complexity changes, engineering is going to change drastically."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "And how it changes depends on which world we actually live in."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "> TLDR; Three worlds below."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "- Even if P ≠ NP, better algos and parallel swarms collapse search costs."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "- Engineering shifts from loops inside human stages to collapsing boundaries."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "- We can finally see what was limited by physics vs. our own intelligence."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "## The three worlds"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "P is the class of problems solvable in polynomial time O(nᵏ)."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "NP is the class of problems whose solutions can be verified in polynomial time."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "The key catch is that k can be anything. So there are three practically distinct worlds."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "World 1, P ≠ NP. No polynomial-time algorithm exists for NP-complete problems."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "World 2, P=NP but impractical. k is very big. The algorithm is something like O(n¹⁰⁰⁰). Technically polynomial, but practically slower than brute force."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "World 3, P=NP and practical. k is small enough. We discover efficient algorithms for problems we've treated as computationally intractable for decades."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "(To understand this discussion better, I have a primer on NP-completeness, NP-hardness and SAT in the Appendix at the end)"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "## The algorithmic frontier is moving"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "The recently reported AI-assisted mathematical breakthroughs are interesting because they're pushing on two different axes."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Axis 1: Better algorithms for hard problems."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "3-SAT. A restricted version of SAT where each clause contains at most three literals. NP-complete."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Historically, the Exponential Time Hypothesis (ETH) conjectures that 3-SAT fundamentally requires exponential time in the worst case."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "OpenAI and Anthropic have reported sub-exponential algorithms for it."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Escaping exponential scaling doesn't mean achieving polynomial scaling. But it signals that 3-SAT has more structure than we assumed. (This lowered Aaronson's confidence in World 1.)"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Axis 2: Fundamental bounds on algorithms"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "VP vs. VNP. The algebraic cousin of P vs. NP, involving arithmetic circuits rather than Boolean circuits."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Both labs reported proofs of VP ≠ VNP establishing that the permanent of a matrix cannot be computed by polynomial-sized arithmetic circuits like the determinant. (This nudged Aaronson's confidence back toward World 1.)"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "Matrix multiplication. The obvious algorithm takes O(n³) arithmetic operations. In 1969, Strassen brought the exponent below 3. OpenAI has since reported matching upper and lower bounds of 9/4."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "What's remarkable isn't just discovering faster algorithms, but establishing the bound. This means that engineers can finally see how close methods today are to the best possible runtime."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Everything remains open so far. I personally believe the world is explosive in its non-deterministic and arbitrary nature. So P ≠ NP. But I recognize that the algorithmic frontier is moving. To see what this implies, we should look at how engineers have managed computational complexity so far."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "## Engineering historically"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "In my view, there are two main manifestations of computational complexity in engineering."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Type 1: Combinatorial optimization"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Given an enormous space of possible designs, which one best satisfies our constraints and objectives?"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Nearly every hard engineering discipline has a version of this."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "- Chip design: Choosing billions of component locations, wire paths, and routing layers to implement a circuit physically."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "- Drug discovery: Choosing atoms, bonds, and molecular geometry for a desired biological effect."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "- Aerospace: Distributing material, structural layouts, and dimensions to carry loads at minimal weight."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "- Robotics: Coordinating routes, timing, and priorities across multiple robots."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "These domains all have NP-hard formulations. So since exhaustive search is impossible, humans developed workarounds."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Decomposition. Divide a problem into subproblems. For example, we divide chip design into synthesis, floorplanning, placement and routing. We divide aircraft design into aerodynamics, structures and propulsion. And we create custom algorithms to optimize each subproblem. But these divisions are ultimately manmade. Each subproblem affects the other and a sequence of locally optimal decisions might not produce a globally optimal design."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Relaxation. Loosen discrete constraints during the search. When designing a structure that ultimately has to be solid material or empty space, search in intermediate densities, i.e. search with shades of grey before producing a black-and-white design. This enables gradient-based optimization but the relaxed optimum might not match the discrete one."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Heuristics. Use intuition and baked-in rules to decide which regions of the search space even deserve attention. It makes exploration tractable. But the risk is overlooking a better move that initially looks unpromising. Like move 37."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Together, all three strategies make intractable problems manageable. But at an unknown cost to optimality."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Type 2: Correctness"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Given an implementation, does there exist an input or operating condition that violates our specification?"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Unlike optimization, verification can’t settle for good enough. Searching a billion possibilities without finding a counterexample isn't proof that one doesn't exist."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "In combinational equivalence checking, engineers XOR the outputs of two corresponding circuit implementations then hand it to a SAT solver. SAT means you found a counterexample. UNSAT proves equivalence. Software verification uses symbolic execution. Distributed systems model interacting state machines."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "But how do modern tools handle industrial problems with millions of variables?"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "We haven’t solved NP-completeness. It’s because we build systems hierarchically, with modularity and clean interfaces. Tools exploit that structure to find internal equivalence points and prune large parts of the search tree."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "We haven't eliminated computational complexity. We've just built engineering disciplines around working within it."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "## How engineering can change"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Our historical methods were constrained by what we could compute. As algorithms improve and bounds become known, engineering can evolve."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "World 1, P ≠ NP"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "We stay inside human-decomposed methods. But AI-assisted search accelerates them dramatically. Because we can explore thousands of branches in parallel via agent swarms."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Parallel swarms can run far more iterations across decompositions. And if parallelism gets cheap and fast enough, we can start reshaping decompositions."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "World 2, P=NP but impractical"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "Even if a polynomial-time algorithm is unusable directly, the bounds and structural insights can change the game."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "For generations, engineers have tweaked heuristics inside a black box. We compare tools without knowing how far either is away from the best possible runtime. Now we can understand how sample-efficient our intuition and tools have been at navigating search spaces and tweak our strategies."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "World 3, P=NP and practical"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "If fast, practical exact algorithms ever land, engineering transforms across three levels."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Level 1: Better search within the existing decomposition"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Keep today’s stages and constraints. But find better solutions faster: a better placement algorithm, a better molecular search method, a faster SAT solver."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "Level 2: Joint optimization across boundaries"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Collapse previously separated subproblems into one large optimization problem. Instead of choosing a chip’s netlist first then place and route, optimize everything simultaneously."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Level 3: Better systems representations"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "Revisit rules and heuristics we fixed to keep the search manageable. Open up new regions of design space."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "What's particularly interesting about World 3 is the possibility of jointly solving Type 1 and Type 2 problems. Today, we often optimize an implementation and separately verify it. But what if we can find optimized designs that are correct by construction?"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "## The extent of our own intelligence"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "In whichever world we live in, we’re approaching a moment where we can finally measure the extent of our intelligence. We can take our engineered designs of today and see how far they were from the optimum."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Maybe our current tools and heuristics are great. Or maybe we've spent generations engineering around the limitations of our own intelligence."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "But there's something bittersweet about engineering. Even if we eliminate computational intractability, we're still using mathematics to interact with physical reality. That’s lossy."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "An exact solver can only solve the problem we gave it. We're still limited by our ability to model physics."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "And even if we could model physics perfectly, we're still limited by physics itself. Heat doesn't disappear. Materials don't become infinitely strong. Signals don't propagate infinitely fast."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "What excites me about this period is the possibility of disentangling three things we've historically struggled to separate."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "- Our ability to navigate computational intractability"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "- Our ability to model physics"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "- Physics itself"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "As the algorithmic frontier moves, we may finally discover how much of the engineered world so far is a reflection of physical reality. And how much is a reflection of the intelligence that built it."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "I both want and don’t want to know."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "This was a fun article to write. Throwback to the algorithms classes I took in college. I'm approaching this as an engineer curious about what these results could mean for how we build things. Corrections and other perspectives are very welcome."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "Disclaimer: The views and opinions expressed in this article are my own and do not represent those of my employer."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "## Appendix: Computational complexity isn't straightforward"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "NP-complete: The hardest problems within NP. They act like master keys. A polynomial-time algorithm for any one of them gives us polynomial-time algorithms for every problem in NP."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "NP-hard: Problems at least as hard as every problem in NP, but which need not themselves belong to NP. Many optimization problems fall into this category."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "From decision to optimization"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "Consider the traveling salesman problem."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "- Does a tour visiting every city exist with total distance ≤ K? NP-complete."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "- What is the shortest possible tour? NP-hard."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "If we could efficiently solve the first problem, we could solve the second by progressively tightening K and recovering the corresponding route."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "This is why P=NP has implications far beyond decision problems."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "SAT: the canonical NP-complete problem"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "Boolean satisfiability (SAT) asks whether there exists an assignment of 0s and 1s that makes a Boolean expression true."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "With n variables, there are 2ⁿ possible assignments. Finding a satisfying assignment can be incredibly difficult. Checking one is easy."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "Its complement, UNSAT, is co-NP-complete. Instead of finding a satisfying assignment, we're establishing that none exists."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "Importantly, integer factoring, which underpins RSA, has decision formulations in NP ∩ co-NP and isn't known to be NP-complete."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "A practical P=NP algorithm would break RSA. But breaking RSA wouldn't imply P=NP."
+  }
+ ]
+}

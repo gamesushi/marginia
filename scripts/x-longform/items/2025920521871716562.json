@@ -1,0 +1,551 @@
+{
+ "id": "2025920521871716562",
+ "title": "OpenClaw + Codex/ClaudeCode Agent Swarm: The One-Person Dev Team [Full Setup]",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "I don't use Codex or Claude Code directly anymore."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "I use OpenClaw as my orchestration layer. My orchestrator, Zoe, spawns the agents, writes their prompts, picks the right model for each task, monitors progress, and pings me on Telegram when PRs are ready to merge."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Proof points from the last 4 weeks:"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "- 94 commits in one day. My most productive day - I had 3 client calls and didn't open my editor once. The average is around 50 commits a day."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "- 7 PRs in 30 minutes. Idea to production are blazing fast because coding and validations are mostly automated."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "- Commits → MRR: I use this for a real B2B SaaS I'm building — bundling it with founder-led sales to deliver most feature requests same-day. Speed converts leads into paying customers."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "My git history looks like I just hired a dev team. In reality it's just me going from managing claude code, to managing an openclaw agent that manages a fleet of other claude code and codex agents."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Success rate: The system one-shots almost all small to medium tasks without any intervention."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Cost: ~$100/month for Claude and $90/month for Codex, but you can start with $20."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Here's why this works better than using Codex or Claude Code directly:"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": ">Codex and Claude Code have very little context about your business."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "They see code. They don't see the full picture of your business."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "OpenClaw changes the equation. It acts as the orchestration layer between you and all agents — it holds all my business context (customer data, meeting notes, past decisions, what worked, what failed) inside my Obsidian vault, and translates historical context into precise prompts for each coding agent. The agents stay focused on code. The orchestrator stays at the high strategy level."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Here's how the system works at a high level:"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Last week Stripe wrote about their background agent system called \"Minions\" — parallel coding agents backed by a centralized orchestration layer. I accidentally built the same thing but it runs locally on my Mac mini."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Before I tell you how to set this up, you should know WHY you need an agent orchestrator."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "## Why One AI Can't Do Both"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Context windows are zero-sum. You have to choose what goes in."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Fill it with code → no room for business context. Fill it with customer history → no room for the codebase. This is why the two-tier system works: each AI is loaded with exactly what it needs."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "OpenClaw and Codex have drastically different context:"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Specialization through context, not through different models."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "## The Full 8-step Workflow"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Let me walk through a real example from last week."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Step 1: Customer Request → Scoping with Zoe"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "I had a call with an agency customer. They wanted to reuse configurations they've already set up across the team."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "After the call, I talked through the request with Zoe. Because all my meeting notes sync automatically to my obsidian vault, zero explanation was needed on my end. We scoped out the feature together — and landed on a template system that lets them save and edit their existing configurations."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Then Zoe does three things:"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "1. Tops up credits to unblock customer immediately — she has admin API access"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "1. Pulls customer config from prod database — she has read-only prod DB access (my codex agents will never have this) to retrieve their existing setup, which gets included in the prompt"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "1. Spawns a Codex agent — with a detailed prompt containing all the context"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Step 2: Spawn the Agent"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Each agent gets its own worktree (isolated branch) and tmux session:"
+  },
+  {
+   "i": 35,
+   "kind": "markdown",
+   "text": "```bash\n# Create worktree + spawn agent\ngit worktree add ../feat-custom-templates -b feat/custom-templates origin/main\ncd ../feat-custom-templates && pnpm install\n\ntmux new-session -d -s \"codex-templates\" \\\n  -c \"/Users/elvis/Documents/GitHub/medialyst-worktrees/feat-custom-templates\" \\\n  \"$HOME/.codex-agent/run-agent.sh templates gpt-5.3-codex high\"\n```"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "The agent runs in a tmux session with full terminal logging via a script."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Here's how we launch agents:"
+  },
+  {
+   "i": 38,
+   "kind": "markdown",
+   "text": "```bash\n# Codex\ncodex --model gpt-5.3-codex \\\n  -c \"model_reasoning_effort=high\" \\\n  --dangerously-bypass-approvals-and-sandbox \\\n  \"Your prompt here\"\n\n# Claude Code  \nclaude --model claude-opus-4.5 \\\n  --dangerously-skip-permissions \\\n  -p \"Your prompt here\"\n```"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "I used to use codex exec or claude -p, but switch to tmux recently:"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "tmux is far better because mid-task redirection is powerful. Agent going the wrong direction? Don't kill it:"
+  },
+  {
+   "i": 41,
+   "kind": "markdown",
+   "text": "```bash\n# Wrong approach:\ntmux send-keys -t codex-templates \"Stop. Focus on the API layer first, not the UI.\" Enter\n\n# Needs more context:\ntmux send-keys -t codex-templates \"The schema is in src/types/template.ts. Use that.\" Enter\n```"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "The task gets tracked in .clawdbot/active-tasks.json:"
+  },
+  {
+   "i": 43,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"id\": \"feat-custom-templates\",\n  \"tmuxSession\": \"codex-templates\",\n  \"agent\": \"codex\",\n  \"description\": \"Custom email templates for agency customer\",\n  \"repo\": \"medialyst\",\n  \"worktree\": \"feat-custom-templates\",\n  \"branch\": \"feat/custom-templates\",\n  \"startedAt\": 1740268800000,\n  \"status\": \"running\",\n  \"notifyOnComplete\": true\n}\n\n```"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "When complete, it updates with PR number and checks. (More on this in step 5)"
+  },
+  {
+   "i": 45,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"status\": \"done\",\n  \"pr\": 341,\n  \"completedAt\": 1740275400000,\n  \"checks\": {\n    \"prCreated\": true,\n    \"ciPassed\": true,\n    \"claudeReviewPassed\": true,\n    \"geminiReviewPassed\": true\n  },\n  \"note\": \"All checks passed. Ready to merge.\"\n}\n```"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Step 3: Monitoring in a loop"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "A cron job runs every 10 minutes to babysit all agents. This pretty much functions as an improved Ralph Loop, more on it later."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "But it doesn't poll the agents directly — that would be expensive. Instead, it runs a script that reads the JSON registry and checks:"
+  },
+  {
+   "i": 49,
+   "kind": "markdown",
+   "text": "```bash\n.clawdbot/check-agents.sh\n```"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "The script is 100% deterministic and extremely token-efficient:"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "- Checks if tmux sessions are alive\n- Checks for open PRs on tracked branches\n- Checks CI status via gh cli\n- Auto-respawns failed agents (max 3 attempts) if CI fails or critical review feedback\n- Only alerts if something needs human attention"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "I'm not watching terminals. The system tells me when to look."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Step 4: Agent Creates PR"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "The agent commits, pushes, and opens a PR via `gh pr create --fill`. At this point I do NOT get notified — a PR alone isn't done."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Definition of done (very important your agent knows this):"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "- PR created\n- Branch synced to main (no merge conflicts)\n- CI passing (lint, types, unit tests, E2E)\n- Codex review passed\n- Claude Code review passed\n- Gemini review passed\n- Screenshots included (if UI changes)"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "Step 5: Automated Code Review"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Every PR gets reviewed by three AI models. They catch different things:"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "- Codex Reviewer — Exceptional at edge cases. Does the most thorough review. Catches logic errors, missing error handling, race conditions. False positive rate is very low."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "- Gemini Code Assist Reviewer — Free and incredibly useful. Catches security issues, scalability problems other agents miss. And suggests specific fixes. No brainer to install."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "- Claude Code Reviewer — Mostly useless - tends to be overly cautious. Lots of \"consider adding...\" suggestions that are usually overengineering. I skip everything unless it's marked critical. It rarely finds critical issues on its own but validates what the other reviewers flag."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "All three post comments directly on the PR."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "Step 6: Automated Testing"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Our CI pipeline runs a heavy amount of automated tests:"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "- Lint and TypeScript checks\n- Unit tests\n- E2E tests\n- Playwright tests against a preview environment (identical to prod)"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "I added a new rule last week: if the PR changes any UI, it must include a screenshot in the PR description. Otherwise CI fails. This dramatically shortens review time — I can see exactly what changed without clicking through the preview."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "Step 7: Human Review"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Now I get the Telegram notification: \"PR #341 ready for review.\""
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "By this point:"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "- CI passed\n- Three AI reviewers approved the code\n- Screenshots show the UI changes\n- All edge cases are documented in review comments"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "My review takes 5-10 minutes. Many PRs I merge without reading the code — the screenshot shows me everything I need."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Step 8: Merge"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "PR merges. A daily cron job cleans up orphaned worktrees and task registry json."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "## The Ralph Loop V2"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "This is essentially the Ralph Loop, but better."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "The Ralph Loop pulls context from memory, generate output, evaluate results, save learnings. But most implementations run the same prompt each cycle. The distilled learnings improve future retrievals, but the prompt itself stays static."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Our system is different. When an agent fails, Zoe doesn't just respawn it with the same prompt. She looks at the failure with full business context and figures out how to unblock it:"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "- Agent ran out of context? \"Focus only on these three files.\""
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "- Agent went the wrong direction? \"Stop. The customer wanted X, not Y. Here's what they said in the meeting.\""
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "- Agent need clarification? \"Here's customer's email and what their company does.\""
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Zoe babysits agents through to completion. She has context the agents don't — customer history, meeting notes, what we tried before, why it failed. She uses that context to write better prompts on each retry."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "But she also doesn't wait for me to assign tasks. She finds work proactively:"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "- Morning: Scans Sentry → finds 4 new errors → spawns 4 agents to investigate and fix"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "- After meetings: Scans meeting notes → flags 3 feature requests customers mentioned → spawns 3 Codex agents"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "- Evening: Scans git log → spawns Claude Code to update changelog and customer docs"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "I take a walk after a customer call. Come back to Telegram: \"7 PRs ready for review. 3 features, 4 bug fixes.\""
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "When agents succeed, the pattern gets logged. \"This prompt structure works for billing features.\" \"Codex needs the type definitions upfront.\" \"Always include the test file paths.\""
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "The reward signals are: CI passing, all three code reviews passing, human merge. Any failure triggers the loop. Over time, Zoe writes better prompts because she remembers what shipped."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "## Choosing the Right Agent"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "Not all coding agents are equal. Quick reference:"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "Codex is my workhorse. Backend logic, complex bugs, multi-file refactors, anything that requires reasoning across the codebase. It's slower but thorough. I use it for 90% of tasks."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Claude Code is faster and better at frontend work. It also has fewer permission issues, so it's great for git operations. (I used to use this more to drive day to day, but Codex 5.3 is simply better and faster now)"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "Gemini has a different superpower — design sensibility. For beautiful UIs, I'll have Gemini generate an HTML/CSS spec first, then hand that to Claude Code to implement in our component system. Gemini designs, Claude builds."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Zoe picks the right agent for each task and routes outputs between them. A billing system bug goes to Codex. A button style fix goes to Claude Code. A new dashboard design starts with Gemini."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "## How to Set This Up"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "Copy this entire article into OpenClaw and tell it: \"Implement this agent swarm setup for my codebase.\""
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "It'll read the architecture, create the scripts, set up the directory structure, and configure cron monitoring. Done in 10 minutes."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "No course to sell you."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "## The Bottleneck Nobody Expects"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "Here's the ceiling I'm hitting right now: RAM."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "Each agent needs its own worktree. Each worktree needs its own `node_modules`. Each agent runs builds, type checks, tests. Five agents running simultaneously means five parallel TypeScript compilers, five test runners, five sets of dependencies loaded into memory."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "My Mac Mini with 16GB tops out at 4-5 agents before it starts swapping — and I need to be lucky they don't try to build at the same time."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "So I bought a Mac Studio M4 max with 128GB RAM ($3,500) to power this system. It arrives end of March and I'll share if it's worth it."
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "## Up Next: The One-Person Million-Dollar Company"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "We're going to see a ton of one-person million-dollar companies starting in 2026. The leverage is massive for those who understand how to build recursively self-improving agents."
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "This is what it looks like: an AI orchestrator as an extension of yourself (like what Zoe is to me), delegating work to specialized agents that handle different business functions. Engineering. Customer support. Ops. Marketing. Each agent focused on what it's good at. You maintain laser focus and full control."
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "The next generation of entrepreneurs won't hire a team of 10 to do what one person with the right system can do. They'll build like this — staying small, moving fast, shipping daily."
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "There's so much AI-generated slop right now. So much hype around agents and \"mission controls\" without building anything actually useful. Fancy demos with no real-world benefits."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "I'm trying to do the opposite: less hype, more documentation of building an actual business. Real customers, real revenue, real commits that ship to production, and real loss too."
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "What am I building? Agentic PR — a one-person company taking on the enterprise PR incumbents. Agents that help startups get press coverage without a $10k/month retainer."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "If you want to see how far I take this, follow along."
+  }
+ ]
+}

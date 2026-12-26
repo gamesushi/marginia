@@ -1,0 +1,127 @@
+{
+  "version": "1.0",
+  "note": "全站批注路由：文章 → 领域（按作者/标签）→ 批注人物（同领域 Skill）。由 scripts/plan-bulk-annotations.mjs 读取。",
+  "skip": {
+    "title_patterns": [
+      "^index$",
+      "索引"
+    ],
+    "reason": "纯索引页只是链接列表，没有可批注的观点段落",
+    "mirror_pages": "标题含「资料页」的是外站镜像：只在有 ≥3 个干净正文段落时批注，且一律按 peer（互评）处理，不算本人自注"
+  },
+  "domains": {
+    "business-investing": {
+      "label": "财经 / 商业 / 投资",
+      "tags": [
+        "财经",
+        "商业"
+      ],
+      "pool": [
+        "buffett",
+        "munger",
+        "duan-yongping",
+        "huang-zheng",
+        "zhang-yiming",
+        "taleb"
+      ]
+    },
+    "self-mastery": {
+      "label": "个人成长 / 创作",
+      "tags": [
+        "个人成长",
+        "成长",
+        "传播"
+      ],
+      "pool": [
+        "dan-koe",
+        "naval",
+        "paul-graham"
+      ]
+    },
+    "tech-ai": {
+      "label": "科技 / AI / 创业",
+      "tags": [
+        "AI",
+        "提示词（prompt）",
+        "Skill",
+        "教程",
+        "采访"
+      ],
+      "pool": [
+        "elon-musk",
+        "elad-gil",
+        "karpathy",
+        "paul-graham"
+      ]
+    }
+  },
+  "author_domain_override": {
+    "Noah | Anti Bear Thesis": "business-investing",
+    "Benjamin Chan": "business-investing",
+    "Deniz Sancar": "business-investing",
+    "Max | The Chart Guy": "business-investing",
+    "Kirill Oreshkin": "tech-ai",
+    "draven": "tech-ai",
+    "isma.": "tech-ai",
+    "Jake Castillo": "tech-ai",
+    "Pedro Pérez": "tech-ai"
+  },
+  "default_domain": "business-investing",
+  "persona_skill_paths": {
+    "buffett": [
+      "skills/warren-buffett/SKILL.md",
+      "skills/distilled/buffett/SKILL.md"
+    ],
+    "munger": [
+      "skills/charlie-munger/SKILL.md",
+      "skills/distilled/munger/SKILL.md"
+    ],
+    "duan-yongping": [
+      "skills/distilled/duan-yongping/SKILL.md"
+    ],
+    "huang-zheng": [
+      "skills/distilled/huang-zheng/SKILL.md"
+    ],
+    "zhang-yiming": [
+      "skills/zhang-yiming-skill/SKILL.md",
+      "skills/distilled/zhang-yiming/SKILL.md"
+    ],
+    "taleb": [
+      "skills/taleb-skill/SKILL.md"
+    ],
+    "dan-koe": [
+      "skills/distilled/dan-koe/SKILL.md"
+    ],
+    "naval": [
+      "skills/naval-skill/SKILL.md"
+    ],
+    "paul-graham": [
+      "skills/paul-graham-skill/SKILL.md"
+    ],
+    "elon-musk": [
+      "skills/elon-musk-skill/SKILL.md",
+      "skills/distilled/elon-musk/SKILL.md"
+    ],
+    "elad-gil": [
+      "skills/distilled/elad-gil/SKILL.md"
+    ],
+    "karpathy": [
+      "skills/karpathy-skill/SKILL.md"
+    ]
+  },
+  "persona_display": {
+    "buffett": "沃伦·巴菲特",
+    "munger": "查理·芒格",
+    "duan-yongping": "段永平",
+    "huang-zheng": "黄峥",
+    "zhang-yiming": "张一鸣",
+    "taleb": "纳西姆·塔勒布",
+    "dan-koe": "Dan Koe",
+    "naval": "纳瓦尔·拉维坎特",
+    "paul-graham": "保罗·格雷厄姆",
+    "elon-musk": "埃隆·马斯克",
+    "elad-gil": "Elad Gil",
+    "karpathy": "安德烈·卡帕西"
+  },
+  "munger_cutoff": "2023-11-28：芒格去世，之后发生的事件不替他表态（按文章年份 ≥2024 不分配芒格）"
+}

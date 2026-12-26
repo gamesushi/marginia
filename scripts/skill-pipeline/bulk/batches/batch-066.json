@@ -1,0 +1,422 @@
+{
+ "batch": "066",
+ "personas": [
+  {
+   "slug": "paul-graham",
+   "name": "保罗·格雷厄姆",
+   "skill_files": [
+    "skills/paul-graham-skill/SKILL.md"
+   ]
+  },
+  {
+   "slug": "elad-gil",
+   "name": "Elad Gil",
+   "skill_files": [
+    "skills/distilled/elad-gil/SKILL.md"
+   ]
+  },
+  {
+   "slug": "elon-musk",
+   "name": "埃隆·马斯克",
+   "skill_files": [
+    "skills/elon-musk-skill/SKILL.md",
+    "skills/distilled/elon-musk/SKILL.md"
+   ]
+  }
+ ],
+ "docs": [
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/garrytan/KOL合集/Thin_Harness_Fat_Skills.md",
+   "title": "薄 Harness,厚技能",
+   "author": "Garry Tan",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Garry Tan",
+    "insight",
+    "Skill"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "paul-graham",
+     "mode": "peer"
+    },
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：薄 Harness,厚技能\n- 作者：Garry Tan（@garrytan）\n- 发表日期：2026-04-11\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/garrytan/status/2042925773300908103)"
+    },
+    {
+     "i": 18,
+     "text": "瓶颈从来不是模型的智能。模型已经懂得如何推理、综合和写代码。它们失败,是因为不了解你的数据:你的数据结构、你的约定、你的问题的特殊形态。五个定义可以解决这个问题。"
+    },
+    {
+     "i": 31,
+     "text": "This is not prompt engineering. This is software design, using markdown as the programming language and human judgment as the runtime. Markdown is, in fact, a more perfect encapsulation of capability than rigid source code, because it describes process, judgment, and context in the language the model already thinks in."
+    },
+    {
+     "i": 46,
+     "text": "Claude Code 内置了 resolver。每个技能都有一个 description 字段,模型会自动把用户意图与技能描述匹配。你不必记得 /ship 这个命令存在。description 就是 resolver。"
+    },
+    {
+     "i": 59,
+     "text": "An LLM can seat 8 people at a dinner table, accounting for personalities and social dynamics. Ask it to seat 800 and it will hallucinate a seating chart that looks plausible but is completely wrong. That's a deterministic problem — combinatorial optimization — forced into latent space. The worst systems put the wrong work on the wrong side of this line. The best systems are ruthless about it."
+    },
+    {
+     "i": 75,
+     "text": "Your application sits on the bottom: QueryDB, ReadDoc, Search, Timeline — the deterministic foundation."
+    },
+    {
+     "i": 91,
+     "text": "The diarization output catches things no keyword search would find:"
+    },
+    {
+     "i": 102,
+     "text": "没有任何向量能捕捉到对 Kim 的重新归类。模型必须读完整份档案。"
+    },
+    {
+     "i": 114,
+     "text": "同样的模式可以迁移到各处:检索、阅读、归纳、计数、综合。然后:调查、探究、归纳、改写技能。"
+    },
+    {
+     "i": 129,
+     "text": "The system compounds. Build it once. It runs forever."
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/jasonbuildai/KOL合集/zh_2129495172031647916.md",
+   "title": "从0到100学习Agent Harness",
+   "author": "A Agent by CAT",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "A Agent by CAT",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "paul-graham",
+     "mode": "peer"
+    },
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：从0到100学习Agent Harness\n- 作者：A Agent by CAT（@jasonbuildai）\n- 发表日期：2026-12-06\n- 主题：X 中文长文 · 原文收录\n- 原文链接：[X 推文](https://x.com/jasonbuildai/status/2129495172031647916)"
+    },
+    {
+     "i": 8,
+     "text": "一个生产级 Agent Runtime Platform(说生产级显得很厉害,实际上意思就是一个完整项目)，至少具备以下能力："
+    },
+    {
+     "i": 16,
+     "text": "学习过程中，我个人建议始终按照以下架构理解 Agent 系统(跟上一篇帖子的内容是一致的)。"
+    },
+    {
+     "i": 25,
+     "text": "Infrastructure 为 Execution Environment 提供底层计算、网络、存储和 GPU 等资源。"
+    },
+    {
+     "i": 39,
+     "text": "理解 Agent = LLM + Harness 的核心思想，掌握 Agent Loop、工具调用、上下文管理、记忆、权限,Subagent协作和插件化架构。"
+    },
+    {
+     "i": 57,
+     "text": "推荐项目的主要价值是补充模块化和插件化 Harness 的架构设计，不要求重复深入研究 Pi 和 Codex CLI 已经覆盖的内容。"
+    },
+    {
+     "i": 84,
+     "text": "注意：Temporal 是通用 Durable Workflow Engine，不是专门的 Agent Runtime。"
+    },
+    {
+     "i": 100,
+     "text": "理解 Runtime 与实际执行环境之间的关系，掌握 Process、Container、Sandbox 和 MicroVM 的工程实现。"
+    },
+    {
+     "i": 124,
+     "text": "- 8.Execution Environment 如何基于容器或虚拟机创建？"
+    },
+    {
+     "i": 137,
+     "text": "后面我会开源一个自己开发的harness项目，目前已经20万行代码，1500个commit了，进度80%，大家可以关注一波，可以在此基础上二开。"
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/DanHollick/KOL合集/What_happens_if_P_NP.md",
+   "title": "如果 P = NP 会怎样？",
+   "author": "Dan Hollick",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Dan Hollick",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "paul-graham",
+     "mode": "peer"
+    },
+    {
+     "persona": "elad-gil",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：如果 P = NP 会怎样？\n- 作者：Dan Hollick（@DanHollick）\n- 发表日期：2026-11-27\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/DanHollick/status/2126247678971437136)"
+    },
+    {
+     "i": 7,
+     "text": "But there are some rumours floating around that there is a P versus NP proof on the way and the practical implications of this are much bigger. The way we communicate securely online is built on the assumption that there is a category of problem that computers can verify quickly but can't solve in a reasonable time, otherwise phrased as P ≠ NP."
+    },
+    {
+     "i": 18,
+     "text": "如果给我们电话簿里的一个号码，要找出对应的姓名，就难多了。唯一的办法是检查每一条记录，因为没有可以利用来加速的结构。它仍然是一个 P 问题，但求解变得更难，尽管验证答案很简单。"
+    },
+    {
+     "i": 29,
+     "text": "A 9×9 Sudoku is tiny for a computer, so imagine scaling it up to a 100×100 or 1,000×1,000 grid — checking a finished board is still quick, but finding the solution explodes exponentially. This is an NP (Nondeterministic polynomial time) problem, which basically means it’s hard to solve but easy to verify where P problems are both easy to solve and verify."
+    },
+    {
+     "i": 37,
+     "text": "我们的做法之一，是生成两把数学上相互关联的密钥，一把公钥，一把私钥。如果你想给我发消息，我把我的公钥通过开放网络发给你，你用它加密消息再发回来。因为它们是成对运作的，只有拥有我私钥的人才能解密消息。"
+    },
+    {
+     "i": 45,
+     "text": "The first step is to pick two prime numbers p and q and compute their product n. In practice these are very, very large to make it harder to reverse."
+    },
+    {
+     "i": 59,
+     "text": "我知道，很复杂。我们加密消息的方法是把它提升到 e 次幂，解密则是提升到 d 次幂。这一切之所以成立，是因为 d 是 e 的逆元，也就是说它能抵消 e，而 d 从不在网络上传输。"
+    },
+    {
+     "i": 70,
+     "text": "If P = NP it implies that there is a polynomial time method for working out p and q and every RSA key can be cracked potentially dissolving the concept of privacy on the internet. It wouldn't just be RSA keys but almost every cryptographic method (including post-quantum techniques) because there would be no such thing as a one-way function."
+    },
+    {
+     "i": 77,
+     "text": "它也不能证明我们的密码技术是安全的，所以并没有多少好处。分解（RSA）和离散对数（Diffie-Hellman）算法目前并未被证明属于 NP，它们可能属于 P，那同样会造成动荡。"
+    },
+    {
+     "i": 82,
+     "text": "Anyway, if you want to dive deeper into any of these things they come from the chapters in makingsoftware.com on cryptography, time complexity and quantum computing."
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/leaf_sanren/KOL合集/zh_2127390179979850070.md",
+   "title": "超详细｜Antigravity + Gemini 4 自动化剪辑教程 0-1",
+   "author": "Leaf Yeah",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "AI 视频",
+    "Leaf Yeah",
+    "insight",
+    "教程"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "paul-graham",
+     "mode": "peer"
+    },
+    {
+     "persona": "elon-musk",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：超详细｜Antigravity + Gemini 4 自动化剪辑教程 0-1\n- 作者：Leaf Yeah（@leaf_sanren）\n- 发表日期：2026-11-30\n- 主题：X 中文长文 · 原文收录\n- 原文链接：[X 推文](https://x.com/leaf_sanren/status/2127390179979850070)"
+    },
+    {
+     "i": 20,
+     "text": "这两只手，Opus、Codex 也有。Neon 真正领先的是它的眼睛。"
+    },
+    {
+     "i": 37,
+     "text": "另外说一个我的判断：这种剪法对模型的要求没那么高。它不用写代码，本质是按按钮，所以理论上能接 MCP 的 Agent 都能剪，强度也不用开太高。Neon 的优势在于它能看懂素材，知道哪段该放哪。"
+    },
+    {
+     "i": 54,
+     "text": "- 同一条轨道上的素材被吞掉： 素材实际时长比排的多 1 帧就会撞车。让它先量好每段真实时长，放素材时写明时长。"
+    },
+    {
+     "i": 70,
+     "text": "- 显卡特效（着色器）： 发光、粒子、玻璃折射、胶片颗粒这类复杂质感。"
+    },
+    {
+     "i": 84,
+     "text": "1. 满意就存档，换任务先清上下文。 让它 git 提交一次，再输入 /clear，前面做画面的对话不带进下一步。"
+    },
+    {
+     "i": 102,
+     "text": "- **字太小、机位太呆、画面一顿一顿，**这三个是第一版最常见的问题，看片的时候重点看。"
+    },
+    {
+     "i": 128,
+     "text": "其中黄底拼贴这种画法，狗哥自己把做法开源成了一个 skill（gbro-collage-broll），Neon 也去读了它的骨架："
+    },
+    {
+     "i": 142,
+     "text": "- 截图看不出卡顿和声画不同步。 终版渲完，让它把整条 MP4 从头看一遍，你自己也看一遍。"
+    },
+    {
+     "i": 167,
+     "text": "如果你也用 Gemini 4 剪出了好玩的片子，欢迎评论区甩给我看。"
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/addyosmani/KOL合集/Earning_Judgment.md",
+   "title": "赢得判断力",
+   "author": "Addy Osmani",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Addy Osmani",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "paul-graham",
+     "mode": "peer"
+    },
+    {
+     "persona": "elon-musk",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：赢得判断力\n- 作者：Addy Osmani（@addyosmani）\n- 发表日期：2026-07-16\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/addyosmani/status/2077600055159357548)"
+    },
+    {
+     "i": 10,
+     "text": "剧透：真正持久、无法被打分的东西，不是在已有标准答案的问题上做得更好，而是选择要做什么，并判断做出来的东西好不好。"
+    },
+    {
+     "i": 27,
+     "text": "Because the net and the entry level are two different questions. The optimists aren't wrong. Senior roles requiring judgment and critical thinking will grow substantially while junior roles will likely shrink. Indeed's numbers say the same. And [Goldman Sachs](https://fortune.com/2026/04/06/ai-tech-displacement-effect-gen-z-16000-jobs-per-month/), looking at 2026 payrolls, estimated a net loss of about 16,000 US jobs a month with Gen Z and entry-level roles hit hardest - the empirical answer to \"zero evidence.\""
+    },
+    {
+     "i": 35,
+     "text": "We now owe two debts: cognitive surrender and comprehension. When you first learn to code, a wise teacher told you not to copy and paste from Stack Overflow. Unfortunately, I think we've all violated that advice at some point, especially mid-career. The problem gets worse when we offload the copy-paste decision to an AI agent. [Shaw and Nave](https://knowledge.wharton.upenn.edu/podcast/ripple-effect/how-ai-is-reshaping-human-intuition-and-reasoning-gideon-nave-and-steven-shaw/) surveyed 1,372 participants over ~10,000 trials and found that they tended to accept incorrect AI output nearly 80% of the time. Their accuracy dropped ~15 points below the no-AI baseline, while confidence rose ~12%."
+    },
+    {
+     "i": 43,
+     "text": "- Read far more code than you generate. Hunt for logic errors, security holes, simple or subtle edge cases. On a regular basis, ask yourself about the code you read: Did I consider the right things?"
+    },
+    {
+     "i": 51,
+     "text": "- Learn to specify and verify separately. Spec-writing is clear thinking. Verification is evidence. Specification quality is the biggest lever."
+    },
+    {
+     "i": 60,
+     "text": "- 当心监督悖论。[Anthropic 的一份报告](https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic)说，他们只在自己已经知道答案时才用 AI 帮忙，并警告说，监督智能体恰恰需要那些因过度依赖智能体而退化的技能。对初级开发者来说，要有意识地培养这种心态，而不是盲目接受答案，需要付出努力。要谨慎地使用工具，同时有意识地加深对你所做系统的理解。"
+    },
+    {
+     "i": 68,
+     "text": "1. 完成最后一英里。自动化覆盖了软件工程中容易的 80–90%。最后一英里，也就是边界情况、架构和品味，才是全部的关键。当初稿变得免费，收尾就是产品，也是人与人拉开差距的地方。"
+    },
+    {
+     "i": 76,
+     "text": "直白地说：这个世界不缺机会；缺的是能找到对的问题、判断机器是否解决了它、并在机器停下的地方继续做完的人。"
+    },
+    {
+     "i": 85,
+     "text": "If you enjoyed reading this, you might also appreciate:"
+    }
+   ]
+  },
+  {
+   "document": "bookhub://bookhub/insights/X_Longform/DhravyaShah/KOL合集/I_reverse_engineered_Instinct_s_memory_Here_s_exactly_how_it_works.md",
+   "title": "我逆向分析了 Instinct 的记忆系统，它是这样运作的",
+   "author": "Dhravya Shah",
+   "tags": [
+    "洞察",
+    "KOL 合集",
+    "AI",
+    "Dhravya Shah",
+    "insight"
+   ],
+   "domain": "tech-ai",
+   "want": [
+    {
+     "persona": "paul-graham",
+     "mode": "peer"
+    },
+    {
+     "persona": "elon-musk",
+     "mode": "peer"
+    }
+   ],
+   "paragraphs": [
+    {
+     "i": 1,
+     "text": "- 标题：我逆向分析了 Instinct 的记忆系统，它是这样运作的\n- 作者：Dhravya Shah（@DhravyaShah）\n- 发表日期：2026-09-20\n- 主题：KOL 长文 · 中英双语对照\n- 原文链接：[X 推文](https://x.com/DhravyaShah/status/2101745550752428340)"
+    },
+    {
+     "i": 32,
+     "text": "> 我们通过大量提问试探、梳理常见假设再逐一验证，才还原并收集到这些证据。这里大部分内容应该相当准确，但由于我没有看过他们的代码，有些地方可能有误。"
+    },
+    {
+     "i": 58,
+     "text": "The best-supported reconstruction I could find here, is a derived summary of saved records. We do not know whether the generator reads all files, changed files, search results, earlier summaries, or independently stored facts. The generator (Or dreaming, learning) model, prompt, scheduling, conflict handling and response to forget requests remain unknown."
+    },
+    {
+     "i": 78,
+     "text": "据称文件使用结构化的头部，后面跟着正文和要点。下面是一个示例："
+    },
+    {
+     "i": 105,
+     "text": "- Shorten durable records while linking to fuller notes."
+    },
+    {
+     "i": 131,
+     "text": "目前，摄入大约每 24 小时运行一次。（这是我的推测，因为一条偏好从发出消息到被报告已提交，大约用了 23 小时 16 分钟。）顺便说一句，如果你在 24 小时内给 Instinct 发太多消息，它真的会让你明天再来（因为对话压缩不能超过某个 token 阈值）。"
+    },
+    {
+     "i": 157,
+     "text": "Memory is read only, atleast for the agent."
+    },
+    {
+     "i": 183,
+     "text": "- Implicit Personalization: ❌ (\"buy me a monitor\" -> it should know I'm a founder, new office, etc. and suggest premium choices)"
+    },
+    {
+     "i": 203,
+     "text": "https://supermemory.ai/docs/api-reference/recall-search/search-memory-entries"
+    },
+    {
+     "i": 222,
+     "text": "So yes, that's how Instinct's memory works, and how can implement instinct's memory system with supermemory completely!"
+    }
+   ]
+  }
+ ]
+}

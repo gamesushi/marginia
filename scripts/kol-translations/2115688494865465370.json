@@ -1,0 +1,25 @@
+{
+ "title_chs": "你很可能给 Claude 写了太多提示词",
+ "description": "作者建议对新一代 Claude 模型少写提示词:给出明确目标和验证方式、善用 /goal、云端会话、项目和代码审查,并定期清理为旧模型写的指令,适合日常使用 Claude Code 的开发者。",
+ "translations": {
+  "0": "较新的模型需要的提示词,比我们大多数人现在写的要少。",
+  "1": "对于 [Opus 5.5](https://claude.dev/blog/getting-the-most-out-of-opus-5-5/),可以试着只给 Claude 一条提示词,写清楚你想做什么、Claude 应该如何验证自己已经达成,然后让它去做。先用 /effort medium,再按需调整。",
+  "3": "如果你还不清楚自己要做什么,就让 Claude 采访你,直到它能写出一份规格说明(spec)。然后开一个新会话,用这份 spec 来构建你想要的东西。",
+  "4": "Claude 认为自己做完了,就会自己停下来。",
+  "5": "如果它能执行某种检查,结果是通过/失败或一个需要超越的数字,并且报告的形式它自己读得懂,那么 Claude 不需要你盯着也能一直做下去。",
+  "6": "对于长时间的后台任务,可以用 /goal 指定一个条件,由另一个模型在每一轮之后检查。",
+  "7": "较新版本的 Claude Code 也已将[自动模式作为默认值](https://claude.com/resources/articles/auto-mode-default-in-claude-code),作为交互式终端会话的起始模式。在该模式下,由分类器分析 Claude 的操作,而不是依赖常规的权限提示。这并不保证行为安全,盲目批准每一个提示同样如此。Claude 汇报时,让它把命令和输出或截图给你看。",
+  "8": "对于 Claude Opus 5 和 Claude Fable 5 这样的模型,[Claude Code 系统提示词的 80% 以上](https://x.com/trq212/status/2080710971228918066)已被删除,其编码评测没有出现可测量的下降。",
+  "9": "当 Opus 5.5 这样的新模型发布时,你可以用自己的指令做同样的实验:先删掉一部分,再只把模型遗漏的那些加回来。[/doctor prompt-audit](https://code.claude.com/docs/en/commands#:~:text=/doctor%20%5Bprompt%2Daudit%20%5Bpath%5D%5D) 命令会标出那些为旧模型写的指令。",
+  "11": "另一个可以减少你自己工作量的地方是[子智能体(subagents)](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop)。",
+  "12": "Claude 会自己委派给它们,所以你很少需要开口要求。只有在大块、独立的工作上才需要要求,比如长时间的审计或迁移,Opus 5.5 可以把这类工作拆给并行的子智能体。对于小任务,子智能体会成倍增加成本和延迟。子智能体可以并行化工作,或提供第二意见,但默认并不会让事情变得更聪明。",
+  "13": "对于你自己构建的智能体,据我所见,一个带有技能(skills)的单一智能体,在质量上往往可以胜过子智能体的设计,而且成本和延迟通常更低。",
+  "14": "当你想合上笔记本电脑时,就用 [Claude 云端会话](https://claude.dev/blog/claude-code-in-the-cloud/)。可以从 claude.ai/code、Claude 应用,或通过 claude --cloud 启动。云端会话运行在独立的虚拟机里,拥有你仓库的全新克隆,所以开始前务必先推送所有提交。你可以用手机查看进度,回答会话提出的问题,然后检查 diff 并创建 PR。如果任务需要只有你本机才有的资源,就让会话留在本地。",
+  "15": "只有当单个会话不需要你也能完成时,并行会话才划算。如果你在 Claude Code 中有[项目(Projects)](https://code.claude.com/docs/en/claude-projects),我认为你会觉得它们非常有用。没有项目时,你就是多个会话的管理者,必须自己记录每个会话在做什么、哪些已经完成。",
+  "17": "项目是一个长期运行的对话,替你完成大部分项目管理工作:出现问题和任务时,把它们贴进去,Claude 会为每一项创建一个单独的线程(通常是云端会话)并并行运行。你只需给一次指令,它们会应用到所有新线程。概览页会显示哪些任务已完成、哪些 PR 已就绪、哪些在等你的输入。",
+  "18": "项目目前在 Pro 和 Max 上处于[公开测试](https://x.com/ClaudeDevs/status/2100633571543367691),所以你可能还用不上,但希望很快就能用上!",
+  "19": "代码审查依然重要。不过在 Claude Code 团队里,大部分阅读工作已经自动化:大多数改动在请人来看之前,至少已经被 Claude 审查并修复过一次。",
+  "20": "在 Team 和 Enterprise 套餐上可以使用 [Code Review](https://claude.dev/blog/solving-code-review-at-anthropic/),也可以用更轻量的 /code-review,它会在一个没看过对话内容的子智能体里审查你的 diff。你也可以直接开一个新会话。这样做的话,把 spec 给它,并告诉它忽略风格方面的问题。",
+  "21": "每隔几个月,审视一下自己的工作方式,确保你不是在按旧模型的工作方式搭建东西。"
+ }
+}
