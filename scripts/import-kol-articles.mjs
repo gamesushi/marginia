@@ -14,6 +14,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { createClient } from '@supabase/supabase-js';
+import { interleaveMarkdown } from './lib/bilingual-layout.mjs';
 
 const INSIGHTS_DIR = '/Users/hebeihang/Documents/bookhub-4/content/insights';
 const SEED_USER_ID = '4a05f686-caf3-463d-8aaa-66954a1782da';
@@ -301,7 +302,8 @@ async function importOne(id) {
   const rel = `${reg.dir}/KOL合集/${reg.slug}.md`;
   const filePath = `${INSIGHTS_DIR}/${rel}`;
   const fileUrl = `bookhub://bookhub/insights/${rel}`;
-  const chapters = splitMarkdown(md);
+  // 双语排版规则：一段中文一段英文（buildMarkdown 已按块交替，这里再兜底一次）
+  const chapters = splitMarkdown(interleaveMarkdown(md));
   const paraTotal = chapters.reduce((a, c) => a + c.paragraphs.length, 0);
   console.log(`\n=== ${id} ${reg.author} ===`);
   console.log(`title: ${tr.title_chs}`);

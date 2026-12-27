@@ -5,7 +5,7 @@
  * 正文段落的 id 与内容都不改，所以已有批注（按 paragraph_id + 偏移定位）不受影响。
  * 只处理中英正文段数相等、能一一配对的章节；对不齐的章节跳过并列出。
  *
- * 输入：scripts/skill-pipeline/bulk/lang-separated.json（由 scripts/_lang-layout.mjs 生成）
+ * 输入：scripts/skill-pipeline/bulk/lang-separated.json（由 scripts/check-bilingual-layout.mjs 生成）
  * 备份：scripts/backups/interleave-<ts>.json（原顺序 + 新插入的标记段落 id，可用 --undo <file> 还原）
  *
  * 用法：node scripts/interleave-bilingual.mjs [--dry] [--only <docId>] | --undo <backup.json>

@@ -247,3 +247,15 @@ node scripts/reinforce-skill-pipeline.mjs --snapshot
 - **接入 LLM 自动化阶段 ③**：当前人工精撰质量最高。若接入外部模型，输入应为「原则原句 + 真实出处 + 目标段落 + `self`/`peer` 约束」，输出仍须经 `build-curated-annotations.mjs` 逐字校验后才能进 `curated-comments.json`。
 - **上游 Skill 版本跟进**：`skills/SOURCES.md` 记录了 GitHub 仓库与抓取日期；上游更新时可只替换对应目录，再重跑 `annotate-with-skills.mjs`。
 - **跨语言批注**：`generate-skill-annotations.mjs` 已内置中英概念别名对齐（`CONCEPT_ALIASES`），扩词表即可覆盖更多双语作者。
+
+
+## 双语排版规则（所有抓取 / 翻译 / 导入都适用）
+- 中英双语正文必须「一段中文、一段英文」交替：`:::lang chs` 中文段 `:::` → `:::lang eng` 对应英文段 `:::` → 下一对。
+- 不允许整篇中文块 + 整篇英文块分开排。图片、视频、代码等共享内容用 `:::lang common`，跟在所属段落后面。
+- 原文本来就是中文的长文按原文收录（不做对照）；只有一侧写完（如「English translation pending」）时不硬配。
+- 导入脚本已内置：`import-bookhub4.mjs`、`import-kol-articles.mjs` 导入前都会过 `scripts/lib/bilingual-layout.mjs` 的 `interleaveMarkdown()`。
+- 每次导入后必须复查：
+  ```bash
+  NO_PROXY='*' node scripts/check-bilingual-layout.mjs        # 退出码 1 = 有分开排的文档
+  NO_PROXY='*' node scripts/interleave-bilingual.mjs --align  # 只调段落顺序、补语言标记，正文和批注不动
+  ```

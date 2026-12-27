@@ -21,6 +21,13 @@
 NO_PROXY='*' node scripts/x-longform/fetch-x-articles.mjs
 ```
 
+## 二·五、导入并复查双语排版
+```bash
+NO_PROXY='*' node scripts/import-kol-articles.mjs <id> [<id> ...]
+NO_PROXY='*' node scripts/check-bilingual-layout.mjs || NO_PROXY='*' node scripts/interleave-bilingual.mjs --align
+NO_PROXY='*' node scripts/retag-boards.mjs
+```
+
 ## 三、以后补抓作者的其他长文
 ```bash
 node scripts/x-longform/author-queue.mjs            # 看到期作者
@@ -29,3 +36,15 @@ node scripts/x-longform/author-queue.mjs --js       # 生成浏览器脚本（�
 node scripts/x-longform/author-queue.mjs --mark h1,h2
 ```
 补抓间隔：最高阅读 ≥1000 万每 7 天，≥100 万每 14 天，其余每 30 天。
+
+
+## 双语排版规则（所有抓取 / 翻译 / 导入都适用）
+- 中英双语正文必须「一段中文、一段英文」交替：`:::lang chs` 中文段 `:::` → `:::lang eng` 对应英文段 `:::` → 下一对。
+- 不允许整篇中文块 + 整篇英文块分开排。图片、视频、代码等共享内容用 `:::lang common`，跟在所属段落后面。
+- 原文本来就是中文的长文按原文收录（不做对照）；只有一侧写完（如「English translation pending」）时不硬配。
+- 导入脚本已内置：`import-bookhub4.mjs`、`import-kol-articles.mjs` 导入前都会过 `scripts/lib/bilingual-layout.mjs` 的 `interleaveMarkdown()`。
+- 每次导入后必须复查：
+  ```bash
+  NO_PROXY='*' node scripts/check-bilingual-layout.mjs        # 退出码 1 = 有分开排的文档
+  NO_PROXY='*' node scripts/interleave-bilingual.mjs --align  # 只调段落顺序、补语言标记，正文和批注不动
+  ```

@@ -123,3 +123,4 @@
 - 第九批 141 篇英文 X 长文（`batch9.json`）翻译校验通过并导入；X 长文站内共 378 篇。英文候选池筛完，其余 177 篇按主题/质量规则不收。
 - 第三轮全站批注：68 批 636 条，覆盖新导入的 X 长文、Skill 页与镜像页；芒格只批 ≤2023 年或伯克希尔档案。生产库共 2338 条（自注 802 / 互评 1536），覆盖 1401 篇；对账 0 偏差。
 - 双语排版统一：122 篇整段中文加整段英文的文档改为一段中文一段英文交替（scripts/interleave-bilingual.mjs，只调顺序并补语言标记，正文与批注不动；备份在 scripts/backups/interleave-*.json）。复查 844 篇双语文档 0 篇分开排，188 条批注锚点 0 损坏。
+- 双语排版规则写入工作流：scripts/lib/bilingual-layout.mjs 供导入脚本调用（import-bookhub4、import-kol-articles 已接入），导入后跑 scripts/check-bilingual-layout.mjs 复查，分开排的用 interleave-bilingual.mjs --align 修。规则同步到 PIPELINE-MANUAL、BULK-WORKFLOW、x-longform/README 与 TRANSLATE-BRIEF。

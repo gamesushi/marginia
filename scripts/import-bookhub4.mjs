@@ -12,6 +12,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, basename, relative } from 'node:path';
 import { createHash } from 'node:crypto';
 import { createClient } from '@supabase/supabase-js';
+import { interleaveMarkdown } from './lib/bilingual-layout.mjs';
 
 const SOURCE = '/Users/hebeihang/Documents/bookhub-4/content';
 const INSIGHTS_DIR = join(SOURCE, 'insights');
@@ -175,7 +176,8 @@ async function importInsights() {
     }
 
     // parse + write chapters/paragraphs (keeps :::lang markers intact)
-    const chapters = splitMarkdown(text);
+    // 双语排版规则：一段中文一段英文（见 scripts/lib/bilingual-layout.mjs）
+    const chapters = splitMarkdown(interleaveMarkdown(text));
     for (const ch of chapters) {
       const { data: chRow, error: chErr } = await sb
         .from('chapters')
