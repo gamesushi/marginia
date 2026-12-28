@@ -1,0 +1,396 @@
+{
+ "id": "2072329149520232639",
+ "title": "Loop Engineering: The Karpathy Method - and the workflow that just made it 5x better",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Most people use AI the same way they used Google in 2005\n\n- Type something, read what comes back, type again\n\nThe AI sits there doing nothing until you push it - you are the engine - The AI is a wrench you pick up and put down between every turn."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "> That worked fine for two years. It does not work anymore."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "The people getting 10x more out of AI right now are not writing better prompts and not using secret models.\n\nThey are building loops. And the person who made this idea impossible to ignore is Andrej Karpathy\n\nThis article will explain: \n\n1 - from scratch what a loop is\n\n2 - show you how to use them the way Andrej Karpathy does\n\n3 -  then describe a method to improve this approach by a factor of 5\n\n4 - and provide tips for getting started."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "## Part 1 · The Basics"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "> 1.1 - What a loop actually is ?"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "A prompt is one instruction. You ask, you get an answer, you decide what to do next."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "A loop is a goal the AI keeps working toward until it gets there - without you sitting in the chair prompting every step"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "The AI discovers what needs doing, plans how to do it, does the work, checks the result, and if it is not there yet - feeds the result back in and goes again. You define the purpose once. \n\nThe loop handles the rest.\n\nThree parts make or break it:"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- A verifier is what turns repetition into progress. Without a real check on the result, you do not have a loop - you have the agent agreeing with itself on repeat. The check can be a test that passes or fails, a metric that goes up or down, a build that compiles or crashes. No gate means the agent grades its own homework."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- State is what makes the loop learn. Each pass, the AI has to know what it already tried. Without that, it repeats the same mistake every cycle. A small file on the side records what is done, what failed, what is next. Tomorrow's run resumes instead of starting from zero.\n\nA stop condition keeps it sane. A loop with no exit runs until it succeeds, breaks, or drains your account. Every working loop has two ways to stop: the goal is met, or a hard limit says \"after N tries, stop and report\""
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "> 2.2. Do you actually need one? Run this test first."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Most articles sell you the loop before they tell you when it is a mistake."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "A loop earns its cost only when all four of these are true. Miss one and it costs more than it returns."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "- The task repeats - at least weekly. Less than that and the setup cost never pays itself back. A one-time job is still better served by one good prompt."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "- Verification is automated - a test suite, a type checker, a linter, a build. Something that can fail the work without you in the room. No automated check means you are back reading every diff - the exact job the loop was supposed to remove."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "- Your token budget can absorb the waste - loops re-read context, retry, explore. That burns tokens whether the run ships anything or not. This scales with budget, which is why it reads as obvious to people with free tokens and reckless to people on a $20 plan."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "- The agent has real tools - logs, a reproduction environment, the ability to run the code it writes and see what breaks. Without that, the loop iterates blind.\n\nThe honest take: loop engineering is real, and most people do not need the heavy version yet. If you are on a consumer plan with limited tokens, a heavy loop will hit your rate limit or your wallet before the productivity gain arrives."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "## Part 2 · The Karpathy Loop"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "How Karpathy stopped prompting and started looping\n\nIn March 2026, Andrej Karpathy released a GitHub repo called AutoResearch."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "> Three files. About 630 lines of code."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Within a month it had 66,000+ stars and Fortune magazine gave it a name: The Karpathy Loop."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "- [karpathy autoresearch](https://github.com/karpathy/autoresearch) -"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "The setup is almost absurdly simple:"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "- train.py - the training script. The only file the agent is allowed to touch."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "- prepare.py - the evaluator that scores the model. The agent cannot touch it. If it could, it would just make the test easier instead of making the model better."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "- program.md - the instructions that tell the agent what to explore and what constraints to respect.\n\n\nThe agent runs in a loop:"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "> Read the code → propose a change → train for five minutes → check if the result improved → commit if it did, roll back if it did not → repeat."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "You go to sleep. You wake up to a log of experiments and hopefully a better model."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "The human never touches train.py. You write program.md. - the agent handles execution.\n\n - The results:"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Karpathy pointed it at a model he had already carefully tuned by hand over two decades of experience. He let it run for two days."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "- The agent ran 700 experiments"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "- Found 20 improvements he missed"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "- Things like a missing scalar multiplier in the attention mechanism that made attention too diffuse across heads"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "- Not a bug a fuzzer would catch - a subtle optimization that a careful human could have found but did not"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Because humans get tired after experiment number twelve. The agent does not get tired at all."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Shopify CEO Tobi Lutke tried it overnight on an internal model:"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "- He woke up to a 19% quality improvement"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "- The optimized model was half the size of his previous one"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "- A smaller model beating a bigger one - because the agent optimized for the hardware instead of defaulting to \"bigger is better\""
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "> [The Karpathy Loop Fortune](https://fortune.com/2026/03/17/andrej-karpathy-loop-autonomous-ai-agents-future/)\n\nKarpathy's core insight: if you have an objective metric, you should not be the one running the experiments. You are the bottleneck. Remove yourself from the loop and let it run."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "## Part 3 · The Building Blocks"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Five pieces that make a loop work"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Every working loop - whether you build it in Claude Code, Codex, or bash scripts - is assembled from five pieces. \nBoth Claude Code and Codex ship all five now."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "- Automation - the heartbeat. Something that fires the loop on a schedule, on an event, or on a trigger. \n\nIn Claude Code: /loop for cadence, /goal for running until a condition holds. In Codex: the Automations tab. Without the heartbeat, you ran a script once and forgot about it. That is not a loop."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "- A skill - stores project knowledge so the agent stops guessing every session. Your conventions, your build steps, the thing you do not do because of that one incident three months ago. \n\nWritten once in a markdown file, read by every run. \n\nWithout skills, the loop re-derives your entire project context from zero every cycle. With skills, intent compounds."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "- Sub-agents - split the maker from the checker. \n\nThe model that wrote the code is too generous grading its own homework. \n\nA second agent with different instructions catches the things the first one talked itself into. Your writer can be fast and cheap, your reviewer slow and strict. That separation is most of the quality."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "- Connectors - let the loop act inside your real environment. Read your issue tracker, open a PR, ping Slack, update a Linear ticket. \n\nThe difference between an agent that says \"here is the fix\" and a loop that ships the fix and tells you about it in the morning."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "- A verifier - the gate. The test, type check, or build that automatically rejects bad work. \n\nEverything else is plumbing. \n\nThis is the part that makes the loop real. Without it you are paying for an agent to agree with itself all night"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "## Part 4 · What Comes After Karpathy"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "The Bilevel - a Loop on top of the Loop\n\n- this is where it gets interesting, hehe xD"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "- In March 2026, two researchers published a paper on arxiv called \"Bilevel Autoresearch: Meta-Autoresearching Itself.\""
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "They took Karpathy's loop and asked a simple question:"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "If autoresearch is itself a form of research - can you autoresearch autoresearch?"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "> [Bilevel Autoresearch](https://arxiv.org/abs/2603.23420)"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "They built a second loop on top of the first one:"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "- Inner loop - does what Karpathy's original does: propose a change, train, evaluate, keep or discard"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "- Outer loop - watches the inner loop work, reads its code and traces, identifies where the search process itself is getting stuck, and generates new Python code that changes how the inner loop searches. \nThen it injects that code and lets the inner loop run again."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "- The result:"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "On Karpathy's GPT pretraining benchmark:"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "- 5x improvement over the standard single loop (-0.045 vs -0.009 val_bpb)"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "- Not 5% better. Five times better."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "- Both loops used the same LLM - you do not need a smarter model for the meta level"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "- The improvement comes from the architecture, not from raw intelligence"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "What the outer loop actually found: the inner loop kept falling into the same search patterns. The LLM has priors about what optimizations to try, and it keeps going back to those priors even when they stopped working. The outer loop broke those patterns by forcing exploration in directions the model's instincts avoided."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "> The paper ends with a line worth sitting with: \"If autoresearch can meta-autoresearch itself, it can in principle meta-autoresearch anything with a measurable objective.\""
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "## Part 5 · Try It Yourself"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "Run a loop right now - no tools needed\n\nYou do not need Claude Code or Codex to feel how this works. Paste this into any LLM and watch what happens:"
+  },
+  {
+   "i": 77,
+   "kind": "markdown",
+   "text": "```\nYou will work in a loop until the task meets the bar.\n\nTASK:\n[describe exactly what you want produced]\n\nSUCCESS CRITERIA (be strict):\n- [criterion 1]\n- [criterion 2]\n- [criterion 3]\n\nLOOP PROTOCOL, repeat every turn:\n1. PLAN   - state the single next step.\n2. DO     - produce or improve the work.\n3. VERIFY - score the result 1-10 on each criterion.\n            Be brutally honest. List exactly what is still weak.\n4. DECIDE - if every criterion is 8+, print FINAL and stop.\n            Otherwise print ITERATING and go again, fixing\n            the weakest point first.\n\nRULES:\n- Never call it done until every criterion is 8 or higher.\n- Each pass must fix the weakest score from the last VERIFY.\n- Do not ask me questions. Make a sensible assumption\n  and keep going.\n\nBegin.\n```"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "The model drafts, grades its own work against your criteria, finds the weak spot, rewrites, and repeats until it clears the bar."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "That is a loop. You just built one with a paragraph.\n\nIt is limited - you are still the trigger, there is no schedule, no persistent state, close the tab and it is gone. But it shows the core mechanic. The jump from this to a full autonomous loop is adding the automation, the state file, and the gate."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "## Part 6 · The Honest Part"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "What the loop does not fix"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "Loops change the work. They do not delete you from it."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "And two problems get sharper as the loop gets better - not easier:"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "- Comprehension debt. The faster the loop ships code you did not write, the larger the gap between what exists in your repo and what you actually understand. A smooth running loop charges compound interest on that gap. The day you have to debug a system nobody on the team has read will cost more than the tokens ever did."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "- Cognitive surrender. When the loop runs itself, it is tempting to stop forming an opinion and just accept whatever comes back. Designing the loop is the cure when you do it with judgment - and the accelerant when you do it to avoid thinking. Same action, opposite result."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "Two people can build the exact same loop and get completely opposite outcomes. One uses it to move faster on work they understand deeply. The other uses it to avoid understanding the work at all.\n\nThe loop does not know the difference. You do!"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "Karpathy stopped writing code. Cherny stopped prompting. Neither of them stopped thinking. If you take one thing from this, take that.\n\nstart use loop like engineer . @0xCodila"
+  }
+ ]
+}

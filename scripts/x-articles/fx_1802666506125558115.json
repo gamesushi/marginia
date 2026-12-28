@@ -1,0 +1,1521 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/systematicls/status/1802666506125558115",
+  "id": "1802666506125558115",
+  "text": "",
+  "raw_text": {
+   "text": "https://t.co/pDA44rKMPn",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "systematicls",
+   "url": "https://x.com/systematicls",
+   "id": "1779775861589504000",
+   "followers": 62797,
+   "following": 78,
+   "likes": 10141,
+   "media_count": 369,
+   "name": "sysls",
+   "description": "All in @openforage. I thrived in all of the largest hedge funds managing systematic investment processes.",
+   "raw_description": {
+    "text": "All in @openforage. I thrived in all of the largest hedge funds managing systematic investment processes.",
+    "facets": []
+   },
+   "location": "",
+   "banner_url": "https://pbs.twimg.com/profile_banners/1779775861589504000/1761637086",
+   "avatar_url": "https://pbs.twimg.com/profile_images/1982988371661336578/b0SV2XPc_200x200.jpg",
+   "joined": "Mon Apr 15 07:36:59 +0000 2024",
+   "protected": false,
+   "website": {
+    "url": "http://www.systematiclongshort.com",
+    "display_url": "systematiclongshort.com"
+   },
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 29,
+  "retweets": 84,
+  "likes": 905,
+  "bookmarks": 1923,
+  "quotes": 20,
+  "created_at": "Mon Jun 17 11:36:01 +0000 2024",
+  "created_timestamp": 1718624161,
+  "possibly_sensitive": false,
+  "views": 263008,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2024-06-17T11:36:01.000Z",
+   "modified_at": "2025-12-19T14:05:00.000Z",
+   "id": "1802626895852511232",
+   "title": "The Modern Spirit Of Statistical Arbitrage",
+   "preview_text": "Introduction\nIn this article, I would like to introduce statistical arbitrage (statarb) the way I understand it, as a practitioner at the forefront of the dark arts of statistical arbitrage.\nIf you",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABG8iYIxQawAAKAAIYswi3adtwAAAA",
+    "media_id": "2002017310794760192",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 99.2,
+        "rgb": {
+         "blue": 1,
+         "green": 1,
+         "red": 1
+        }
+       },
+       {
+        "percentage": 0.51,
+        "rgb": {
+         "blue": 206,
+         "green": 200,
+         "red": 198
+        }
+       },
+       {
+        "percentage": 0.12,
+        "rgb": {
+         "blue": 95,
+         "green": 99,
+         "red": 105
+        }
+       }
+      ]
+     },
+     "original_img_height": 499,
+     "original_img_url": "https://pbs.twimg.com/media/G8iYIxQawAAXJfl.jpg",
+     "original_img_width": 1248
+    },
+    "media_key": "3_2002017310794760192"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1lrc4",
+      "text": "Introduction",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "12qc3",
+      "text": "In this article, I would like to introduce statistical arbitrage (statarb) the way I understand it, as a practitioner at the forefront of the dark arts of statistical arbitrage.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5dcfv",
+      "text": "If you google \"statistical arbitrage\", you get the following from Wikipedia:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9gjhs",
+      "text": "In finance, statistical arbitrage is a class of short-term financial trading strategies that employ mean reversion models involving broadly diversified portfolios of securities held for short periods of time. These strategies are supported by substantial mathematical, computational, and trading platforms.  \n\nStatistical Arbitrage, Wikipedia",
+      "type": "blockquote"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fkf3q",
+      "text": "A little more googling and one shall find that the quintessential statistical arbitrage implementation is that of pairs-trading. However, neither the Wikipedia entry nor pairs trading is a complete representation of what statarb is. I would even argue that the Wikipedia entry represents a very dated view on what statarb can be.\n\nMy main gripe with these definitions of statarb is that they miss the crux of what statarb is about, and instead choose to focus on a very narrow definition of statarb - that of mean-reversion signals.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "as0qf",
+      "text": "Hence, today my goal is to provide an updated look at the essence of statarb, from the vantage point of a practitioner. If implementation details are sparse or vague, know that it is on purpose, you may PM me for clarifications, and I will likely selectively reply.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2oqvg",
+      "text": "Summary",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8elb9",
+      "text": "Statistical arbitrage is a class of strategy where we have ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e4rin",
+      "text": "A portfolio of signals that",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 9,
+        "offset": 43,
+        "style": "Bold"
+       },
+       {
+        "length": 76,
+        "offset": 114,
+        "style": "Bold"
+       }
+      ],
+      "key": "5o5ei",
+      "text": "assign weights to instruments based on the relative out-performance(under-performance) of instruments in a basket (when we say relative, it is to some central point of all other instruments)",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3l8f2",
+      "text": "for a specific space (returns, price, volume, flow, dividends, etc).",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dns6",
+      "text": "The basket is also constructed such that net factor exposures of that basket tend towards 0, and majority of returns of that basket should come from the idiosyncratic returns space",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3cau9",
+      "text": "This is the most updated definition of statistical arbitrage that encompasses all possibilities. I also believe that this is the definition of statistical arbitrage that is implied when interviewing for roles in podshops.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4vgpe",
+      "text": "A more explicit example is the following:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f2ehn",
+      "text": "Suppose there exists a dataset that provides predicted flow data for 3 stocks, NVDA, AMD, and AAPL. Let's say there is $100mm, $150mm and -$100mm of predicted flow for NVDA, AMD and AAPL respectively.\n\nAn index rebal PM will form a portfolio with weights equal to",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "2n7qc",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5tp9u",
+      "text": "And his rationale would be clear and intuitive, there is 100mm of flow for NVDA and AMD, so prices will be going up, and there's -100mm of flow for AAPL, so prices will be going down. We can then form a signal weighted by the magnitude of the flow. He will then purchase a hedging basket to dollar or factor neutralize his exposures to remove any unintended bets.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bnpnv",
+      "text": "A statarb PM will likely form a portfolio with weights equal to",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "1fbm1",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4hjj2",
+      "text": "See, from the statarb PM's vantage point, it doesn't matter that there is 100mm magnitude of flow for both NVDA (100mm) and AAPL (-100mm). What matters is that relative to AMD (150mm), NVDA has less flow (100mm), so NVDA should have less weight than AMD.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8v93n",
+      "text": "And although the magnitude of AAPL (-100mm) is smaller than AMD, relative to a central point (the mean in this case), AAPL is much further in displacement and hence should have more relative (in magnitude) underperformance, and therefore should be assigned a larger weight.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3sf85",
+      "text": "If he believes this portfolio has no factor exposure, then the signal construction process ends here, otherwise, he will also construct a hedging basket such that the factor exposure of the signal has been nulled.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a54tq",
+      "text": "I am not making a statement about whether or not this method of thinking is optimal. Only that this is the de facto approach for signals in the statarb space.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cur30",
+      "text": "Pairs Trading",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "edqgt",
+      "text": "How does pairs-trading fit into the modern definition? Is it wrong? Does it still hold?\n\nWell, of course it does. It still represents a really good introduction to statarb, and one that we can use to build intuition onto more complex representations.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9mcni",
+      "text": "Mapping pairs-trading onto our updated definition, it is a specific form of a generalized cross-sectional returns reversion signal. It assigns weights based on the relative out-performance of an instrument's displacement from the pair's mean in the returns space.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 2,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "275n2",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8qnq7",
+      "text": "There are possibly hundreds of guides to pairs trading, so I will not bore readers with more material on pairs trading. I will only use exactly what I need, and explain nothing more. If you find yourself wanting for more information on pairs trading, please consult the Hudson and Thames Pairs Trading guide - the most comprehensive guide on the most outdated form of statistical arbitrage.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8ggbj",
+      "text": "Pairs Trading: Visa And Masters Basket - Returns Space Signal",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 3,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "caqh7",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 4,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "9n8c7",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2b4pi",
+      "text": "We can construct a signal following the principle described above. The raw signal is the displacement of the 2D returns of an instrument from the pair's mean. If we (boldly) assume that visa and masters have similar factor loadings, we do not need to modify the existing weights, since being dollar neutral implies factor neutrality if the assumption holds. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 5,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "e22dc",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 6,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "3kv0p",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "avq95",
+      "text": "We can check how this signal would have done in the past.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 7,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "furhf",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 8,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "8njf9",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bjf6l",
+      "text": "Not too bad for a single pair. An annualized sharpe of 0.43, returns of 3.3%, and volatility of 7.5%; but this signal would not be tradeable on its own, as it has a high daily turnover of 36.8%.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 64,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "5msnb",
+      "text": "Generalizing Pairs Trading:  Banks Basket - Returns Space Signal",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "54qan",
+      "text": "There is nothing magical about a pair. There were probably computational limitations 20 years ago that made only pairs viable as a statarb basket, and even traversing the search space of viable pairs was considered to be computationally intensive then.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4slfl",
+      "text": "We can easily extend the same idea of betting on the relative displacement of the 2D returns of an instrument from the basket's mean. We now turn to look at 5 banking stocks, JPM, BAC, C, MS, and GS.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 9,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "cto22",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8dl6q",
+      "text": "We can extend the same signal to the 5 banking stocks, with the same assumptions.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 10,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "1i9su",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 11,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "c7iv5",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 12,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "4l49q",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 13,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "473pj",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9qfpi",
+      "text": "The signal has an annualized sharpe of 0.74, returns of 5.6%, and volatility of 7.5%, with a daily turnover of 19.5%.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4l06q",
+      "text": "Generalizing Banks Basket Into A Different Signal Space",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a0vh7",
+      "text": "Just like there is nothing special about the pair basket, there is nothing special about the returns space. We can easily generalize the signal into betting on the relative out-performance in another space.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cd6c8",
+      "text": "Suppose we have a hypothesis that instruments with higher autocorr in dollar volume will underperform as these instruments are getting an over-reaction that will correct.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6mftt",
+      "text": "We can then construct a signal in the dollar volume 20D auto-corr space.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 14,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "96p3d",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 15,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "bckrl",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 16,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "btrcq",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 17,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "a6g7c",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 18,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "7l93j",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 19,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "dqti2",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "34o31",
+      "text": "This signal is much more formidable than the other two, since it is in a space that is less contested than the 2D returns space, even for very large cap and well-known instruments.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ef747",
+      "text": "The signal has an annualized sharpe of 1, returns of 6.1%, and volatility of 6.1%, with a daily turnover of 6.9%. This is probably a signal that can be traded on its standalone.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 20,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "ce9mq",
+      "text": "The State Of The Art",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 1,
+        "offset": 7,
+        "style": "Bold"
+       }
+      ],
+      "key": "km5v",
+      "text": "From my vantage point, the state-of-the-art of statistical arbitrage is the traversal of the search space for sensible baskets where \"relative out-performance\" makes sense, and for sensible spaces where relative outperformance in that space translates to relative outperformance in the idiosyncratic returns space.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bhuv1",
+      "text": "The baskets are arbitrarily large, ranging from 2 instruments in the case of a pair, to 10000 instruments in the case of a global basket. Research is also being done on cross-asset baskets. The signal space is arbitrarily complex and can be constructed from multiple datasets.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 10,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "79hat",
+      "text": "Conclusion",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "clup",
+      "text": "Statistical arbitrage is about relative outperformance in any arbitrary sensible basket, in any arbitrary space, where a portfolio can be constructed such that factor returns are nullified and returns are majority idiosyncratic.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 16,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "8pn27",
+      "text": "Legal Disclaimer",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7gmio",
+      "text": "The content of this article is provided for educational purposes only and should not be construed as investment advice, financial advice, or any other type of professional advice. The information presented herein is based on personal opinion and experience and should not be considered as a recommendation to buy, sell, or hold any securities or other financial instruments.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "aldpq",
+      "text": "The strategies discussed, including but not limited to short-selling and leverage, are highly speculative and involve significant risk. These strategies are not suitable for all investors and could result in losses exceeding 100% of the invested capital. Investors should be fully aware of the risks associated with such strategies and are encouraged to conduct their own due diligence and seek professional advice.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2fb59",
+      "text": "The views expressed in this article are solely those of the author and do not represent the views of the author's employer or any affiliated organizations. The information provided is believed to be accurate at the time of writing, but no warranty is made as to its accuracy, completeness, or timeliness. The author assumes no liability for any losses or damages arising from the use of the information contained in this article.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8ncg1",
+      "text": "This article may contain forward-looking statements, which are subject to risks and uncertainties that could cause actual results to differ materially from those anticipated. The author does not undertake any obligation to update or revise any forward-looking statements.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "99trc",
+      "text": "Past performance is not indicative of future results. The financial markets are subject to various risks and uncertainties, and there is no guarantee that the strategies discussed will achieve the desired outcomes.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8gmfi",
+      "text": "Readers are strongly advised to consult with their professional investment advisor or financial planner before making any investment decisions. It is essential to evaluate your financial situation, risk tolerance, and investment objectives with the help of a qualified professional.",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "12",
+      "value": {
+       "data": {
+        "entityKey": "5fe4a229-235f-4b5b-be26-734252368abe",
+        "markdown": "```python\nbanks_rets_signal.shift(2).multiply(banks_rets).sum(axis=1).cumsum().plot(grid=True, figsize=(14, 6))\nplt.title('Banks 2D Returns Space Signal Cumulative Returns')\nplt.ylabel('Cumulative Returns')\nplt.show()\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "8",
+      "value": {
+       "data": {
+        "entityKey": "c261ab31-e3c6-4d05-aa58-33ef13d8ae3d",
+        "mediaItems": [
+         {
+          "localMediaId": "20",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "1802647785264881664"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "19",
+      "value": {
+       "data": {
+        "entityKey": "12b64718-ca77-472f-a9bf-44b8f769e39e",
+        "mediaItems": [
+         {
+          "localMediaId": "42",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "1802660631046447104"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "4",
+      "value": {
+       "data": {
+        "entityKey": "f64a32e1-6d41-46ab-9850-2d1bb2485b76",
+        "mediaItems": [
+         {
+          "localMediaId": "16",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "1802646759132590080"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "15",
+      "value": {
+       "data": {
+        "entityKey": "77f9bec4-ce2a-4f5c-8354-4e8eaa253a48",
+        "mediaItems": [
+         {
+          "localMediaId": "34",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "1802659344577892352"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "11",
+      "value": {
+       "data": {
+        "entityKey": "ea4b9878-a44b-48d9-8bfb-cd5414da7145",
+        "mediaItems": [
+         {
+          "localMediaId": "10",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "1802668208106991616"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "9",
+      "value": {
+       "data": {
+        "entityKey": "609c2ba4-aaff-453c-a549-9a83b256c8a9",
+        "mediaItems": [
+         {
+          "localMediaId": "24",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "1802652913619304448"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "13",
+      "value": {
+       "data": {
+        "entityKey": "8872d180-cfb4-4519-b1f1-3aa932635375",
+        "mediaItems": [
+         {
+          "localMediaId": "28",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "1802653657277808640"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "16",
+      "value": {
+       "data": {
+        "entityKey": "abc73c35-0a73-4046-8319-944cd97f24e1",
+        "markdown": "```python\nbanks_autocorr_signal = -(\n    banks_autocorr.subtract(\n        banks_autocorr.mean(axis=1),\n        axis=0\n    )\n)\nbanks_autocorr_signal = (\n    banks_autocorr_signal.divide(\n        banks_autocorr_signal.abs().sum(axis=1), \n        axis=0\n    )\n)\n\nbanks_autocorr_signal.plot(grid=True, figsize=(14, 6))\nplt.title('Banks 20D AutoCorr Space Signal')\nplt.ylabel('Signal')\nplt.show()\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "5",
+      "value": {
+       "data": {
+        "entityKey": "72ec60bc-d42c-4fa5-991e-774f70ac25bd",
+        "markdown": "```python\nvisa_masters_rets_signal = -(\n    visa_masters_rets.rolling(2).sum().subtract(\n        visa_masters_rets.rolling(2).sum().mean(axis=1),\n        axis=0\n    )\n)\nvisa_masters_rets_signal = (\n    visa_masters_rets_signal.divide(\n        visa_masters_rets_signal.abs().sum(axis=1), \n        axis=0\n    )\n)\n\nvisa_masters_rets_signal.plot(grid=True, figsize=(14, 6))\nplt.title('Visa vs Masters 2D Returns Space Signal')\nplt.ylabel('Signal')\nplt.show()\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "10",
+      "value": {
+       "data": {
+        "entityKey": "97acd932-72eb-4757-9c3e-e5b2044f6600",
+        "markdown": "```python\nbanks_rets_signal = -(\n    banks_rets.rolling(2).sum().subtract(\n        banks_rets.rolling(2).sum().mean(axis=1),\n        axis=0\n    )\n)\nbanks_rets_signal = (\n    banks_rets_signal.divide(\n        banks_rets_signal.abs().sum(axis=1), \n        axis=0\n    )\n)\n\nbanks_rets_signal.plot(grid=True, figsize=(14, 6))\nplt.title('Banks 2D Returns Space Signal')\nplt.ylabel('Signal')\nplt.show()\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "6",
+      "value": {
+       "data": {
+        "entityKey": "45128824-58a2-4054-aea0-ba278483d038",
+        "mediaItems": [
+         {
+          "localMediaId": "10",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "1802667220855930880"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "entityKey": "0a0d5c74-8222-481b-b215-4183f91e6c09",
+        "markdown": "```python\nstatarb_signal = [\n    100-((100+150-100)/3),\n    150-((100+150-100)/3),\n    -100-((100+150-100)/3)\n]\nstatarb_signal = [\n   w/np.sum(np.abs(statarb_signal )) for w in statarb_signal \n]\nstatarb_signal = [\n   0.167,\n   0.333,\n   -0.5\n]\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "17",
+      "value": {
+       "data": {
+        "entityKey": "00715f7b-bd39-45db-aa12-21dc15144681",
+        "mediaItems": [
+         {
+          "localMediaId": "40",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "1802660602697129984"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "14",
+      "value": {
+       "data": {
+        "entityKey": "c618ba2f-d72c-4df9-9222-59dc6992278f",
+        "markdown": "```python\nbanks_autocorr = banks.rolling(20).apply(lambda x: x.autocorr())\n\nbanks_autocorr.plot(grid=True, figsize=(14, 6))\nplt.title('Banks 20D AutoCorr Space')\nplt.ylabel('20D AutoCorr')\nplt.show()\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "entityKey": "afc76666-9a3b-4625-b711-3380a3f22ad0",
+        "markdown": "```python\nindex_rebal_signal = [\n    100/(100+150+100),\n    150/(100+150+100),\n    -100/(100+150+100)\n]\nindex_rebal_signal = [\n   0.286, \n   0.429, \n   -0.286\n]\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "entityKey": "1973cdec-3738-4f20-90ae-18921a73642f",
+        "markdown": "```python\ngeneralized_cross_sectional_signal = returns.mean(axis-1) - returns\ngeneralized_cross_sectional_signal = (\n   generalized_cross_sectional_signal.divide(\n      generalized_cross_sectional_signal.abs().sum(axis=1),\n      axis=0\n)\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "18",
+      "value": {
+       "data": {
+        "entityKey": "3a6fc334-bed4-402b-8959-6aa1d527f0ec",
+        "markdown": "```python\nbanks_autocorr_signal.shift(2).multiply(banks_rets).sum(axis=1).cumsum().plot(grid=True, figsize=(14, 6))\nplt.title('Banks 20D AutoCorr Space Signal Cumulative Returns')\nplt.ylabel('Cumulative Returns')\nplt.show()\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "7",
+      "value": {
+       "data": {
+        "entityKey": "bfdd52a3-1d65-4176-9d3c-be1e0ad27dab",
+        "markdown": "```python\nvisa_masters_rets_signal.shift(2).multiply(visa_masters_rets).sum(axis=1).cumsum().plot(grid=True, figsize=(14, 6))\nplt.title('Visa vs Masters 1D Returns Space Signal Cumulative Returns')\nplt.ylabel('Cumulative Returns')\nplt.show()\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "3",
+      "value": {
+       "data": {
+        "entityKey": "918ed907-ba49-4bf1-8c14-cc4dc78024cd",
+        "markdown": "```python\nvisa_masters_rets = visa_mastersclose.pct_change()\nvisa_masters_rets.plot(grid=True, figsize=(14, 6))\nplt.title('Visa vs Masters 1D Returns Space')\nplt.ylabel('1D Returns')\nplt.show()\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     }
+    ]
+   },
+   "media_entities": [
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABGQRVH3yakAAKAAIYswi3adtwAAAA",
+     "media_id": "1802659344577892352",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 73.28,
+         "rgb": {
+          "blue": 251,
+          "green": 251,
+          "red": 252
+         }
+        },
+        {
+         "percentage": 7.86,
+         "rgb": {
+          "blue": 149,
+          "green": 137,
+          "red": 198
+         }
+        },
+        {
+         "percentage": 4.61,
+         "rgb": {
+          "blue": 173,
+          "green": 132,
+          "red": 174
+         }
+        },
+        {
+         "percentage": 3.33,
+         "rgb": {
+          "blue": 169,
+          "green": 205,
+          "red": 169
+         }
+        },
+        {
+         "percentage": 2.77,
+         "rgb": {
+          "blue": 151,
+          "green": 184,
+          "red": 201
+         }
+        }
+       ]
+      },
+      "original_img_height": 487,
+      "original_img_url": "https://pbs.twimg.com/media/GQRVH3yakAAMdL-.jpg",
+      "original_img_width": 1168
+     },
+     "media_key": "3_1802659344577892352"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABGQRdLzAbcAAKAAIYswi3adtwAAAA",
+     "media_id": "1802668208106991616",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 42.04,
+         "rgb": {
+          "blue": 253,
+          "green": 253,
+          "red": 253
+         }
+        },
+        {
+         "percentage": 27.2,
+         "rgb": {
+          "blue": 167,
+          "green": 98,
+          "red": 153
+         }
+        },
+        {
+         "percentage": 8.68,
+         "rgb": {
+          "blue": 128,
+          "green": 95,
+          "red": 166
+         }
+        },
+        {
+         "percentage": 2.48,
+         "rgb": {
+          "blue": 112,
+          "green": 130,
+          "red": 158
+         }
+        },
+        {
+         "percentage": 2.26,
+         "rgb": {
+          "blue": 122,
+          "green": 168,
+          "red": 152
+         }
+        }
+       ]
+      },
+      "original_img_height": 487,
+      "original_img_url": "https://pbs.twimg.com/media/GQRdLzAbcAAzu_T.jpg",
+      "original_img_width": 1168
+     },
+     "media_key": "3_1802668208106991616"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABGQRcSVNbwAAKAAIYswi3adtwAAAA",
+     "media_id": "1802667220855930880",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 60.78,
+         "rgb": {
+          "blue": 29,
+          "green": 131,
+          "red": 248
+         }
+        },
+        {
+         "percentage": 34.6,
+         "rgb": {
+          "blue": 254,
+          "green": 254,
+          "red": 254
+         }
+        },
+        {
+         "percentage": 3.94,
+         "rgb": {
+          "blue": 125,
+          "green": 180,
+          "red": 243
+         }
+        },
+        {
+         "percentage": 0.9,
+         "rgb": {
+          "blue": 173,
+          "green": 204,
+          "red": 238
+         }
+        }
+       ]
+      },
+      "original_img_height": 487,
+      "original_img_url": "https://pbs.twimg.com/media/GQRcSVNbwAA_cZu.jpg",
+      "original_img_width": 1168
+     },
+     "media_key": "3_1802667220855930880"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABGQRWSwQa4AAKAAIYswi3adtwAAAA",
+     "media_id": "1802660631046447104",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.97,
+         "rgb": {
+          "blue": 254,
+          "green": 254,
+          "red": 254
+         }
+        }
+       ]
+      },
+      "original_img_height": 487,
+      "original_img_url": "https://pbs.twimg.com/media/GQRWSwQa4AA8GjT.jpg",
+      "original_img_width": 1156
+     },
+     "media_key": "3_1802660631046447104"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABGQRJrTWbcAAKAAIYswi3adtwAAAA",
+     "media_id": "1802646759132590080",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 88.84,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 5.5,
+         "rgb": {
+          "blue": 34,
+          "green": 133,
+          "red": 247
+         }
+        },
+        {
+         "percentage": 4.38,
+         "rgb": {
+          "blue": 150,
+          "green": 195,
+          "red": 244
+         }
+        },
+        {
+         "percentage": 0.55,
+         "rgb": {
+          "blue": 97,
+          "green": 165,
+          "red": 238
+         }
+        },
+        {
+         "percentage": 0.52,
+         "rgb": {
+          "blue": 91,
+          "green": 163,
+          "red": 246
+         }
+        }
+       ]
+      },
+      "original_img_height": 487,
+      "original_img_url": "https://pbs.twimg.com/media/GQRJrTWbcAAh_f5.jpg",
+      "original_img_width": 1176
+     },
+     "media_key": "3_1802646759132590080"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABGQRKnB/boAAKAAIYswi3adtwAAAA",
+     "media_id": "1802647785264881664",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.97,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        }
+       ]
+      },
+      "original_img_height": 487,
+      "original_img_url": "https://pbs.twimg.com/media/GQRKnB_boAAgUNF.jpg",
+      "original_img_width": 1168
+     },
+     "media_key": "3_1802647785264881664"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABGQRWRGpaoAAKAAIYswi3adtwAAAA",
+     "media_id": "1802660602697129984",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 51.03,
+         "rgb": {
+          "blue": 250,
+          "green": 250,
+          "red": 251
+         }
+        },
+        {
+         "percentage": 11.85,
+         "rgb": {
+          "blue": 156,
+          "green": 133,
+          "red": 187
+         }
+        },
+        {
+         "percentage": 5.57,
+         "rgb": {
+          "blue": 134,
+          "green": 165,
+          "red": 186
+         }
+        },
+        {
+         "percentage": 5.26,
+         "rgb": {
+          "blue": 120,
+          "green": 129,
+          "red": 202
+         }
+        },
+        {
+         "percentage": 4.82,
+         "rgb": {
+          "blue": 156,
+          "green": 194,
+          "red": 154
+         }
+        }
+       ]
+      },
+      "original_img_height": 487,
+      "original_img_url": "https://pbs.twimg.com/media/GQRWRGpaoAAlDNz.jpg",
+      "original_img_width": 1168
+     },
+     "media_key": "3_1802660602697129984"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABGQRPRimaAAAKAAIYswi3adtwAAAA",
+     "media_id": "1802652913619304448",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 89.99,
+         "rgb": {
+          "blue": 254,
+          "green": 254,
+          "red": 254
+         }
+        },
+        {
+         "percentage": 6.25,
+         "rgb": {
+          "blue": 183,
+          "green": 107,
+          "red": 155
+         }
+        },
+        {
+         "percentage": 1.98,
+         "rgb": {
+          "blue": 171,
+          "green": 149,
+          "red": 193
+         }
+        },
+        {
+         "percentage": 0.5,
+         "rgb": {
+          "blue": 169,
+          "green": 95,
+          "red": 156
+         }
+        },
+        {
+         "percentage": 0.44,
+         "rgb": {
+          "blue": 198,
+          "green": 225,
+          "red": 198
+         }
+        }
+       ]
+      },
+      "original_img_height": 487,
+      "original_img_url": "https://pbs.twimg.com/media/GQRPRimaAAARz9V.jpg",
+      "original_img_width": 1176
+     },
+     "media_key": "3_1802652913619304448"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABGQRP808aQAAKAAIYswi3adtwAAAA",
+     "media_id": "1802653657277808640",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.91,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        }
+       ]
+      },
+      "original_img_height": 487,
+      "original_img_url": "https://pbs.twimg.com/media/GQRP808aQAAKVYT.jpg",
+      "original_img_width": 1156
+     },
+     "media_key": "3_1802653657277808640"
+    }
+   ]
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

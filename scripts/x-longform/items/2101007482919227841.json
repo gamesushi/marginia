@@ -1,0 +1,561 @@
+{
+ "id": "2101007482919227841",
+ "title": "Jev Engineering: how to build the fastest AI Agent Brain in 10 Steps (Full-Setup)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Every agent you've built has the same problem. An LLM that costs $0.03 per call sits in a loop answering yes-or-no questions, picking the next worker, and scoring relevance."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Those decisions don't need generation. They need a model that was built to decide."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "This is the 10-step setup that gives your agents a dedicated decision brain. Install it once. Measure it. Then replace every expensive fork."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "The Jevons Paradox is a rule from 1865: when a steam engine uses coal more efficiently, total coal consumption goes up, not down."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "> Follow my Substack to get fresh AI alpha:[movez.substack.com](https://movez.substack.com/)"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "That is the global problem for AI. Tokens get cheaper every quarter. Usage explodes. The bill stays the same or grows. Jev by @typesafeai  is built to break this cycle."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "It is a System One model: you send it state and predefined questions, it returns typed answers with probabilities. No text generation. No chat. No autoregressive loop."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "It does one thing. It decides. And it does it 200x faster and 400x cheaper than an LLM doing the same job."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "## 01. Split - find the decisions, not the text"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Jev is TypeSafe AI's System One model. You provide information and predefined questions. It returns typed answers with probabilities. It cannot write your briefing, generate code, or explain its reasoning in prose."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Start with a job like this:"
+  },
+  {
+   "i": 15,
+   "kind": "markdown",
+   "text": "```python\nResearch three new AI-agent tools and draft tomorrow's briefing. Save \nthe draft for my review.\n\n\n```"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "That job contains several decisions: Do we have enough sources? Which worker goes next? Is the draft ready for review?"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Those are candidates for Jev. Fetching sources, writing paragraphs, and saving files still belong to your tools and generative models. An exact rule, such as stopping after ten actions, belongs in code."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "The split is simple. If the operation creates text, it stays with the LLM. If the operation picks an option from a list, scores a value, or answers yes/no, it goes to Jev."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "## 02. Playground - test one question before code"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Open the TypeSafe Playground. Sign in and complete the access process if your account requires it."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Use this as your state &  Add a question: \"Which worker should act next?\""
+  },
+  {
+   "i": 25,
+   "kind": "markdown",
+   "text": "```python\n{\n  \"goal\": \"Compare three AI-agent tools in a morning briefing.\",\n  \"completed_work\": \"No sources collected yet.\",\n  \"available_workers\": [\"Researcher\", \"Writer\"],\n  \"constraint\": \"Save drafts for review. Do not publish.\"\n}\n```"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "> Define three options:"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "- research for missing evidence,"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "- write for drafting from sufficient evidence"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "- review for unclear requests or completed work."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Run it. Then replace the completed-work field with actual research notes and compare the decision. This is the basic interaction described in the official Quickstart."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "## 03. SDK - install and connect the API"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "You need a TypeSafe account with API access enabled and a key from key settings. API calls are billed to that account."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Install Python 3.12 or newer, then open Terminal."
+  },
+  {
+   "i": 38,
+   "kind": "markdown",
+   "text": "```python\n$ mkdir jev-starter\n$ cd jev-starter\n$ python3 -m venv .venv\n$ .venv/bin/python -m pip install --upgrade typesafe-sdk\n```"
+  },
+  {
+   "i": 39,
+   "kind": "markdown",
+   "text": "```python\n> mkdir jev-starter\n> cd jev-starter\n> py -3 -m venv .venv\n> .\\.venv\\Scripts\\python.exe -m pip install --upgrade typesafe-sdk\n```"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "With Node.js/npm installed, add TypeSafe's official skill:"
+  },
+  {
+   "i": 42,
+   "kind": "markdown",
+   "text": "```python\nnpx skills add typesafe-ai/skills --skill typesafe-ai\n\n```"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Select your supported agent when prompted. The skill gives it integration instructions. Jev itself runs through the API."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "## 04. Handoff - save decisions as local JSON queues"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Create chief.py inside jev-starter, outside .venv. This is the standalone decision router: enter a job, let Jev choose its destination, save the handoff on your computer."
+  },
+  {
+   "i": 48,
+   "kind": "markdown",
+   "text": "```python\nimport json\nimport os\nfrom getpass import getpass\nfrom pathlib import Path\nfrom uuid import uuid4\nfrom typesafe_sdk import Choice, TypeSafeAPIError, TypeSafeClient\n\nif not os.environ.get(\"TYPESAFE_API_KEY\"):\n    os.environ[\"TYPESAFE_API_KEY\"] = getpass(\"TypeSafe API key: \").strip()\n\ngoal = input(\"Goal: \").strip()\nif not goal:\n    raise SystemExit(\"Enter a goal.\")\nnotes = input(\"Completed work: \").strip() or \"Nothing yet.\"\nstate = {\"goal\": goal, \"completed_work\": notes}\n\ntry:\n    with TypeSafeClient(model=\"jev-1.13.0\") as client:\n        result = client.system_one(\n            state=state,\n            questions={\n                \"next_worker\": Choice(\n                    instructions=\"Choose the next step for a research briefing.\",\n                    criteria={\n                        \"research\": \"Collect evidence still needed for the goal.\",\n                        \"write\": \"Draft the briefing from sufficient evidence.\",\n                        \"review\": \"Goal unclear, outside scope, or work complete.\",\n                    },\n                )\n            },\n        )\nexcept TypeSafeAPIError as error:\n    raise SystemExit(f\"API error {error.status}; see Step 8.\")\n\nanswer = result.choices[\"next_worker\"]\ndestination = \"review\"\nif answer.choice in {\"research\", \"write\"} and answer.confidence >= 0.85:\n    destination = answer.choice\n\nfolder = Path(__file__).resolve().parent / \"queue\" / destination\nfolder.mkdir(parents=True, exist_ok=True)\njob = folder / f\"{uuid4().hex}.json\"\npayload = dict(state, choice=answer.choice, confidence=answer.confidence,\n               destination=destination, status=\"queued\")\njob.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding=\"utf-8\")\nprint(\"Saved handoff:\", job)\n```"
+  },
+  {
+   "i": 49,
+   "kind": "markdown",
+   "text": "```python\n$ .venv/bin/python chief.py\nTypeSafe API key: ••••••••••\nGoal: Compare three AI-agent tools for tomorrow's briefing\nCompleted work: No sources collected yet\nSaved handoff: /Users/you/jev-starter/queue/research/a3f8...json\n```"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Open that JSON file. It contains your request, progress, Jev's choice, confidence, and destination. Each run creates a new file under queue/research, queue/write, or queue/review."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "These are local task queues. A saved job waits for a worker to consume it."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "The confidence threshold is set to 0.85. Adjust it using labeled examples from your workflow. Confidence is not an accuracy percentag\\"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "## 05. Questions - Choice, Score, and Noul"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "Jev gives you three question types, each built for a different kind of decision:"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "A useful detail: Jev does not see your question ID. Naming a field safe_to_publish contributes no instructions. Put the actual requirement in the question and describe each option clearly."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Also supply evidence. \"The researcher finished\" tells Jev less than the sources, findings, and remaining gaps. Keep those fields separate from the original request"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "System One models evaluate every question in a request in parallel. Adding questions barely changes the response time and costs only the tokens for the extra questions."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "## 06. Dynamic Menu - rebuild options every turn"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "A browser's available actions change after every click. Browser Use builds a fresh list of observed controls and lets Jev choose from that list. A small LLM generates text only when an input field needs filling."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "Apply that design to your Chief of Staff. Build the choices from workers that exist and are available now. Include the current source IDs when selecting research material."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Refresh the options after a tool changes the state. Otherwise your decision model is choosing from yesterday's menu."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "## 07. Parallel - batch questions in one call"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Your dispatcher may need a worker, an urgency score, and an approval check. If all three can inspect the same state, send them together."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "TypeSafe supports parallel questions and speculative branches: ask about possible next actions, then use only the answer relevant to the selected branch."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "Questions cannot read one another's answers. If a decision needs a fresh search result, perform the search first."
+  },
+  {
+   "i": 75,
+   "kind": "markdown",
+   "text": "```python\nresult = client.system_one(\n    state=state,\n    questions={\n        \"next_worker\": Choice(\n            instructions=\"Choose the next step.\",\n            criteria={...}\n        ),\n        \"urgency\": Score(\n            instructions=\"Rate request urgency.\",\n            labels=[\"low\", \"medium\", \"high\", \"critical\"]\n        ),\n        \"safe_to_run\": Noul(\n            instructions=\"The requested action is safe to execute without human review.\"\n        ),\n    },\n)\n```"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "The Browser Use example exposes another bottleneck. Its optimized runtime reduced median browser protocol calls from 1,092 to 101, while median task time fell 25% across three matched pairs. Both versions used the same models."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "The changes included collecting the page state in one read and avoiding fresh predictions for irrelevant animations. Inspect repeated tool calls before paying for a faster model."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "## 08. Guardrails - set limits and stop conditions"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "For a morning briefing, allow source collection and draft creation, then stop at review. Publishing should require a separate permission check."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "The application also needs an action limit, a spending limit, and saved progress. After an interruption, it should inspect the last completed action before repeating anything. A confident answer cannot prove that a file was saved or a message was sent."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "Browser Use independently checks the outcome after Jev selects DONE. Borrow that separation for your own completion checks."
+  },
+  {
+   "i": 84,
+   "kind": "markdown",
+   "text": "```python\nAGENT HANDOFF BRIEF\n\nRead the TypeSafe skill and inspect my worker interfaces. Connect \nchief.py's JSON queues to existing research and writing handlers. \n\nPrevent duplicate processing. Save progress after each action. Add \ncall and spending limits, review on uncertainty, and a draft-exists \ncompletion check. Keep publishing behind approval. Identify missing \nconnectors explicitly.\n```"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "If the starter fails, use the error to choose the fix:"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "> DEEP DIVE // THE JEV HARNESS"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "Agents run in a loop: an LLM decides what to do, a tool executes, a model evaluates the result, and the loop continues until the task is done. Two primitives made this easier: tool calling for structured requests and structured outputs for structured results."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "But even with those in place, every decision in that loop still costs a full model call."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "That is where the harness matters more than the model."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "> The harness is the difference between 78% and 42% on the same model. Same weights. Different loop engineering. The harness decides the performance."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Coding harnesses like Claude Code, Codex, and Cursor have shipped some kind of way to classify dangerous actions before they're taken."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "That classifier step has slowly helped build trust in agents. Until now, it was locked away in the closed-source parts of the harness."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "Now that a cheap and performant classifier model exists, you can take the same pattern and adopt it to all agents."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "> Same model. Same tools. Different harness. Different results."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "LangChain's AutoModeMiddleware uses Jev to check every tool call for risky decisions before the tool executes. One line of middleware. Zero generation tokens burned on safety checks."
+  },
+  {
+   "i": 101,
+   "kind": "markdown",
+   "text": "```python\nfrom langchain.agents import create_agent\nfrom langchain_typesafe.experimental.middleware import (\n    AutoModeMiddleware,\n)\n\n# Jev checks every tool call before execution\n# Blocks risky actions, approves safe ones\nguardrail = AutoModeMiddleware(tools=[\"bash\"])\n\nagent = create_agent(\"openai:gpt-5.6-luna\", middleware=[guardrail])\n```"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "The harness gives you two layers of Jev. The model router at the top picks the cheapest model that can handle the request. The Auto Mode gate at the bottom blocks dangerous tool calls before they execute."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "Neither layer generates text. Neither layer adds latency you can feel. Both run on the same $0.042-per-million pricing."
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "## 09. Cost - what $0.042 per million buys"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "Jev 1.13 costs $0.042 per million input tokens, with no output-token charge. At 1,000 billed input tokens per decision, 10,000 decisions cost $0.42 for Jev inference."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "The flight demo's reported $0.0039 fits its recorded 90,558 Jev input tokens plus the text helper's reported charge. Browser costs sit outside that calculation. Its roughly seven-second clock starts after the initial page observation and excludes fresh post-run verification."
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "It finds flight results. It does not book tickets."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "For a different workload, Vercel's fx team reported roughly 5-18x faster safety classification than GPT-5.6-Luna, alongside improved accuracy."
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "That comparison concerns the classifier, not the duration of an entire agent run."
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "Track the bill per completed task. A cheap decision that sends a worker down the wrong branch can cost more than the decision itself."
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "## 10. Deploy - five production use cases"
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "After the basic setup, Jev can already read the state of a task and choose between predefined options. Now you only need to decide which repeated decision to automate."
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "> 01. Control a Browser"
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "Browser Use used Jev to select the next action and the correct page element. The agent found flights in 7 seconds for $0.0039."
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "How to repeat:"
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "Run the official Browser Use project, add your TypeSafe and OpenRouter keys, then give the agent a website and a goal. Jev selects the action and target. The browser executes the decision."
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "> 02. Classify Research:"
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "Hassan used Jev to classify 1,018 AI research papers. The entire classification cost $0.08, with 256ms median end-to-end latency per paper."
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "How to repeat:"
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "Send the title and summary of each paper to Jev, then define your topics as Choice options. Save the selected category and send the strongest papers to your writing agent."
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "> 03. Triage Your Inbox:"
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "Riley Brown demonstrated how Jev can classify incoming emails and decide what should happen next. 500 emails classified for 3.5 cents."
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "How to repeat:"
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "Pass each email as the state, then add reply, research, wait, and review as Choice options. Connect each answer to the corresponding folder or email agent."
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "> 04. Route Tasks Between Models:"
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "LangChain uses Jev to choose between cheaper and more capable models based on the task. Simple tasks go to a fast model. Complex tasks go to a reasoning model."
+  },
+  {
+   "i": 140,
+   "kind": "markdown",
+   "text": "```python\nfrom langchain.agents import create_agent\nfrom langchain_typesafe.experimental.middleware import (\n    ModelChoice, ModelRouterMiddleware,\n)\n\nrouter = ModelRouterMiddleware(\n    choices={\n        \"fast\": ModelChoice(\n            model=\"openai:luna\",\n            criteria=\"Direct lookups, extraction, localized changes.\",\n        ),\n        \"powerful\": ModelChoice(\n            model=\"openai:sol\",\n            criteria=\"Architecture and high-stakes decisions.\",\n        ),\n    },\n    instructions=\"Choose the least costly model that can complete the task.\",\n)\n\nagent = create_agent(\"openai:gpt-5.6-luna\", middleware=[router])\n```"
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "> 05. Instant Context Compaction"
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "Tamara found the perfect use case: instant compaction. In 2026, why is compaction still a summarization prompt? Jev can make it instant by scoring every tool call and dropping what's irrelevant."
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "Alex Volkov tested it: 1 second to compact a Claude session from nearly 1M tokens to 86K. That is not a summarization pass. That is a relevance filter at Jev speed"
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "## Conclusion:"
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "Jev is not another chatbot. It is a fast decision layer that reads the current state of your system and chooses between the options you define."
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "And the real alpha is not the 7-second flight demo or the $0.08 paper classification."
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "The real alpha is realizing how many expensive LLM calls inside your agents never needed generation:"
+  },
+  {
+   "i": 153,
+   "kind": "text",
+   "text": "Let the LLM research, plan, and write.\nLet Jev route, score, approve, or escalate.\nLet code execute the decision."
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "That split changes the entire agent stack."
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "You now have the setup, the working decision router, and four real ways to deploy it. Start with one repeated decision. Measure it. Then replace the next one."
+  },
+  {
+   "i": 156,
+   "kind": "text",
+   "text": "Most builders will keep spending frontier-model tokens on every yes, no, route, and score."
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "The few who separate thinking from deciding will build faster agents at a fraction of the cost."
+  },
+  {
+   "i": 158,
+   "kind": "text",
+   "text": "Bookmark this before your next agent build."
+  }
+ ]
+}

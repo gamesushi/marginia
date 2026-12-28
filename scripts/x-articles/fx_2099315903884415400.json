@@ -1,0 +1,341 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/katelyn_lesse/status/2099315903884415400",
+  "id": "2099315903884415400",
+  "text": "Building secure agents comes down to one major architecture decision and a few important sandbox configuration decisions. https://x.com/i/article/2099306067918540800",
+  "raw_text": {
+   "text": "Building secure agents comes down to one major architecture decision and a few important sandbox configuration decisions. https://t.co/GtIMHYcLcd",
+   "display_text_range": [
+    0,
+    145
+   ],
+   "facets": [
+    {
+     "type": "url",
+     "indices": [
+      122,
+      145
+     ],
+     "original": "https://t.co/GtIMHYcLcd",
+     "replacement": "https://x.com/i/article/2099306067918540800",
+     "display": "x.com/i/article/2099…"
+    }
+   ]
+  },
+  "author": {
+   "screen_name": "katelyn_lesse",
+   "url": "https://x.com/katelyn_lesse",
+   "id": "499018916",
+   "followers": 30670,
+   "following": 87,
+   "likes": 4477,
+   "media_count": 13,
+   "name": "Katelyn Lesse",
+   "description": "head of platform @anthropicai. previously @stripe @betterment. lfgm.",
+   "raw_description": {
+    "text": "head of platform @anthropicai. previously @stripe @betterment. lfgm.",
+    "facets": []
+   },
+   "location": "",
+   "banner_url": "https://pbs.twimg.com/profile_banners/499018916/1753395335",
+   "avatar_url": "https://pbs.twimg.com/profile_images/1948503623769751556/U1BBp88H_200x200.jpg",
+   "joined": "Tue Feb 21 17:45:40 +0000 2012",
+   "protected": false,
+   "website": {
+    "url": "https://www.katelynlesse.com/",
+    "display_url": "katelynlesse.com"
+   },
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 53,
+  "retweets": 28,
+  "likes": 204,
+  "bookmarks": 293,
+  "quotes": 7,
+  "created_at": "Mon Sep 14 01:54:49 +0000 2026",
+  "created_timestamp": 1789350889,
+  "possibly_sensitive": false,
+  "views": 14193,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": "en",
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-09-14T01:54:49.000Z",
+   "modified_at": "2026-09-14T01:54:49.000Z",
+   "id": "2099306067918540800",
+   "title": "Secure agents: architecture and sandboxing ",
+   "preview_text": "If you’re building and running production agents, security is likely one of your most important requirements. You probably need to prove to internal teams and to your customers that your agents can’t",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABHSJDJWdaoAEKAAIAAAAAHb5spAAA",
+    "media_id": "2099314204234915841",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 99.49,
+        "rgb": {
+         "blue": 226,
+         "green": 240,
+         "red": 246
+        }
+       },
+       {
+        "percentage": 0.51,
+        "rgb": {
+         "blue": 131,
+         "green": 138,
+         "red": 141
+        }
+       }
+      ]
+     },
+     "original_img_height": 1000,
+     "original_img_url": "https://pbs.twimg.com/media/HSJDJWdaoAEcXj-.jpg",
+     "original_img_width": 2500
+    },
+    "media_key": "3_2099314204234915841"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ftco5",
+      "text": "If you’re building and running production agents, security is likely one of your most important requirements. You probably need to prove to internal teams and to your customers that your agents can’t take any harmful actions and that data & credentials remain protected. The incidents the industry has seen in the past year have largely been caused by a few problems - prompt injection, insecure credential access, and open network access.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3sevo",
+      "text": "The industry has learned a lot together about avoiding these incidents and building secure agents, and it turns out it’s simpler than you might think. It mostly comes down to one major architecture decision and a couple important sandbox configuration decisions.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 30,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "68dhl",
+      "text": "Split the brain from the hands",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1go0f",
+      "text": "An agent is a harness (loop that calls a model API, calls tools, and gets user input), a sandbox to execute generated code and shell commands, stored session state, and credentials like model API keys, git tokens, and OAuth tokens for SaaS tools the agent can call on a human’s behalf.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "33kor",
+      "text": "When agents were running mostly locally and not taking much autonomous action, nobody really thought that hard about how to architect them, and they were mostly just shoved together onto a laptop or other machine like a sandbox. The problem that emerged is that untrusted content ends up in the sandbox with the agent. Agents clone repos, read websites, parse tool output, and even install packages. Any of that can end up including text that a model might follow as instructions (prompt injection) or code that will end up running. Which is scary on its own, and add in the fact that a credential inside the sandbox with your agent is a credential that the agent can read, use, or send off somewhere - even scarier.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2b8cs",
+      "text": "The architectural fix that the industry is largely converging on is relatively simple: split the brain from the hands. The harness, session state, and credentials should live outside the sandbox on durable infrastructure that you trust. Then the sandbox just becomes a tool the agent can use for execution. Importantly, when code in the sandbox wants to talk to an external service, the request should go out through an egress (outbound) proxy, which injects any necessary credentials on the way out, scoped to just that specific destination. The sandbox could hold a placeholder that the proxy replaces with the real cred. Same idea for handling users’ OAuth tokens for their MCP tools. They should go in a vault-like service next to the harness and a proxy injects them when the agent calls those tools.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "aas4d",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 11,
+        "offset": 76
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "7qse3",
+      "text": "My team learned this through encountering challenges and iterating, which I wrote about previously. It's been good to see much of the industry converge on some version of this split over the last year.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b67sf",
+      "text": "If you choose to run a whole agent inside a box, it's just really hard to get equivalent security properties. Secrets have to enter the box, so you're relying on redaction and it’s not really foolproof. You’ve got a model API key hanging out with untrusted code. Your kill switch is basically inside the thing you're trying to kill. With brain/hands split architecture, these properties end up structural.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 14,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "84g5g",
+      "text": "Sandbox config",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2nume",
+      "text": "Brain/hands split architecture is a lot of the battle. But the sandbox where “untrusted” things are happening still needs the right config to make it safe and sound (ever wonder why it’s called a sandbox?).",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "sgim",
+      "text": "First there's isolation, and you can choose between 4 levels, weakest to strongest. Containers on the weak end share the host machine's operating system kernel, and shouldn't be treated as a security boundary for untrusted code. A user-space kernel like gVisor gives each sandbox its own kernel implemented in software, so untrusted code can never touch the host kernel directly, which is a nice step up. MicroVMs (e.g. Firecracker,) go even further: each sandbox is a small virtual machine that gets its own kernel. It's kept separate by the CPU's virtualization hardware, and they can still start fast enough that you can spin them up on demand. Full VMs or dedicated hosts are of course real hardware separation with no other tenants on the machine, which some regulated workloads might need.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5ubmt",
+      "text": "If you're optimizing for security and practicality, you most likely want microVMs. The boundary is physical, enforced by the CPU's virtualization support. A user-space kernel is also a solid choice, just with some performance tradeoffs. Running untrusted code in plain containers is the thing you likely want to avoid. But whichever you pick, a step up in security is to make sandboxes ephemeral and treat them like cattle instead of pets: spawn them when you need them, have hard limits on time and resources, and destroy them at the end. This means you don’t leave anything behind for an attacker. Plus, anything that goes wrong is contained to just that session.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "apmnp",
+      "text": "Next is egress, which is the outbound network configuration. If untrusted code in a sandbox runs while the network is open, it can send things out, which can be as innocuous as reading a web page or as bad as uploading a buggy package somewhere. So you should default-deny outbound traffic through a proxy, and have a limited allowlist for what your tasks will actually need to access. Be as specific as you can about hosts and HTTP methods, and DNS should be closed off too. Something to consider is doing dependency installs at the start of a session, and then lock everything down before the agent starts doing its work.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1okqg",
+      "text": "Lastly, you need monitoring and a kill switch. You should log tool calls, commands, and network access to somewhere the sandbox can’t access, so untrusted code can’t go turn your logging off. And build a kill switch that you can hit mid-session that will actually stop anything in your fleet on the spot.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "doc6",
+      "text": "If you're building agents and want to make them secure, first make the easy architecture choice - keep your harness, state, and credentials out of the box. Then configure the box well - strongly isolated, closed by default, and monitored from outside.",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "caption": "Reference architecture: Claude Managed Agents",
+        "entityKey": "dc59fc6d-d797-46c1-8fc3-29ed3a78242d",
+        "mediaItems": [
+         {
+          "localMediaId": "1",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2099306557939101696"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "url": "https://www.katelynlesse.com/blog/you-cant-avoid-the-hard-part"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     }
+    ]
+   },
+   "media_entities": [
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHSI8MRybsAAKAAIAAAAAHb5spAAA",
+     "media_id": "2099306557939101696",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.59,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 0.25,
+         "rgb": {
+          "blue": 191,
+          "green": 212,
+          "red": 249
+         }
+        },
+        {
+         "percentage": 0.15,
+         "rgb": {
+          "blue": 187,
+          "green": 221,
+          "red": 179
+         }
+        }
+       ]
+      },
+      "original_img_height": 1420,
+      "original_img_url": "https://pbs.twimg.com/media/HSI8MRybsAAN8w4.jpg",
+      "original_img_width": 3056
+     },
+     "media_key": "3_2099306557939101696"
+    }
+   ]
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

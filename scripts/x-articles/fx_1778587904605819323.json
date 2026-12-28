@@ -1,0 +1,587 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/mattshumer_/status/1778587904605819323",
+  "id": "1778587904605819323",
+  "text": "",
+  "raw_text": {
+   "text": "https://t.co/VmSDzWNIe5",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "mattshumer_",
+   "url": "https://x.com/mattshumer_",
+   "id": "1194889317388374016",
+   "followers": 411235,
+   "following": 1670,
+   "likes": 11193,
+   "media_count": 1029,
+   "name": "Matt Shumer",
+   "description": "Commander of the Swarm. Investor in @Etched @Spawn @DaytonaIO @OpenRouter + more. Prev: CEO @HyperWriteAI\n\nPartner: sponsor@somethingbig.ai",
+   "raw_description": {
+    "text": "Commander of the Swarm. Investor in @Etched @Spawn @DaytonaIO @OpenRouter + more. Prev: CEO @HyperWriteAI\n\nPartner: sponsor@somethingbig.ai",
+    "facets": []
+   },
+   "location": "",
+   "banner_url": "https://pbs.twimg.com/profile_banners/1194889317388374016/1605142094",
+   "avatar_url": "https://pbs.twimg.com/profile_images/1490950574090571778/BtgOaqUP_200x200.jpg",
+   "joined": "Thu Nov 14 08:06:43 +0000 2019",
+   "protected": false,
+   "website": {
+    "url": "https://intro.co/mattshumer",
+    "display_url": "intro.co/mattshumer"
+   },
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 12,
+  "retweets": 25,
+  "likes": 170,
+  "bookmarks": 125,
+  "quotes": 2,
+  "created_at": "Fri Apr 12 00:56:15 +0000 2024",
+  "created_timestamp": 1712883375,
+  "possibly_sensitive": false,
+  "views": 27792,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2024-04-12T00:56:15.000Z",
+   "modified_at": "2024-04-12T00:56:15.000Z",
+   "id": "1778557998937288704",
+   "title": "How to Prompt Mixtral-8x22B | Base Model Prompting Explained ",
+   "preview_text": "Mixtral 8x22B is here, and for the first time, we have a GPT-4-class, open-source, commercially usable model.\nBut—it's not an instruct-tuned model. It's a BASE model.\nThis means it needs to be",
+   "cover_media": {},
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b1fpa",
+      "text": "Mixtral 8x22B is here, and for the first time, we have a GPT-4-class, open-source, commercially usable model.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5b3fd",
+      "text": "But—it's not an instruct-tuned model. It's a BASE model.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3no4v",
+      "text": "This means it needs to be prompted completely differently.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "93nio",
+      "text": "It's much harder to do, but not impossible.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7mvor",
+      "text": "Here is a quick and dirty guide to prompting base models:",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fag77",
+      "text": "Base models require a different approach to prompting than instruct-tuned models like ChatGPT. Think of them as autocomplete on steroids. They're not designed to have a chat-like conversation; they're trained to complete any text you provide.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f8teg",
+      "text": "This distinction makes them much harder to prompt—but, it also enables a lot of possibilities!",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5hd8",
+      "text": "For one, base models are quite a bit more expressive. You know how you can often identify ChatGPT-written responses? That's due to the extensive tuning process it's gone through. Essentially, its style and behavior are somewhat 'locked in'. It's quite hard to get it to be creative outside of the way they were trained. But base models contain infinite possibilities - you just have to unlock them.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2gve4",
+      "text": "How to think about prompting base models:",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fbuj2",
+      "text": "When prompting base models, you have to think less about how you might describe to the model what you want it to do, and more about how to show it what you want it to do. You have to really step into the model's mind, and think about how it thinks.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1vnfv",
+      "text": "Base models are essentially mirrors into their training data. If you can internalize this, you can make magic happen.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 18,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "9i499",
+      "text": "Here's an example: if you want the model to write a journalistic article called 'The Impact of AI in Healthcare,' you should consider where it may have encountered journalistic-style articles in its training data. Probably on a news site, right?",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 75,
+        "offset": 161,
+        "style": "Bold"
+       }
+      ],
+      "key": "pn48",
+      "text": "With this in mind, you can construct a prompt that leverages this idea, by including similar elements to what a real article's page might have. For example:\n```\nHome | Top Stories | Opinion\nThe AI Times\n--\nThe Impact of AI in Healthcare\n```",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2g7o1",
+      "text": "You can see in the screenshot below that by placing the model in a situation similar to what it likely saw in its training data, it ends up writing an article!",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "9efe9",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9uplg",
+      "text": "But this approach isn't perfect. The writing isn't super fluid, and it's still not guaranteed to generate an article as the result.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9nfr1",
+      "text": "So how can we increase reliability?",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 19,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "bo7na",
+      "text": "By adding examples.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cdfj0",
+      "text": "Base models respond incredibly well to few-shot prompts. Let's add a couple of examples to the prompt. So I can do this quickly, I'll just pull a couple articles from the internet and add them to the top of the prompt (don't crucify me—this is just a demonstration -- it's not going into production!).",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "2jd2r",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b44vo",
+      "text": "You can see that with a few examples, the article turns out noticeably better.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ddi3b",
+      "text": "Let's talk about parsing:",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5nmj1",
+      "text": "A significant challenge when dealing with base models is parsing the output. With instruct models, you can easily prompt them to provide your output in a specific format that makes it easy to parse (for example, you can say \"Respond using JSON\"). But with base models, it's not that simple.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dralf",
+      "text": "One trick is what I call 'leading the model'.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fqhf2",
+      "text": "Suppose you want to generate a list of possible titles for an article. You can 'lead' the model to do this by describing what you want, and then adding the first two characters of an array at the end of the prompt, essentially forcing the model to respond in a list. Here's an example:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 2,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "co5g6",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ctv6r",
+      "text": "Notice how I ended the prompt with '[\"'. This one simple trick allows you to use a base model to generate parseable data!",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fduqb",
+      "text": "A more advanced approach:",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dodhl",
+      "text": "The above approaches are just some easy ways to leverage base models. There are many more powerful ways to get even better results.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bonc0",
+      "text": "One approach is to make the model think that it's a Python interpreter.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "h54q",
+      "text": "It's not super intuitive, but it works really well.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "73g7r",
+      "text": "For example, let's say we want to write a prompt that shortens some text. Take a look at the prompt in the screenshot to see what this approach looks like.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 3,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "chd8f",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e5vo3",
+      "text": "As you can see, we essentially wrote a prompt that looks like a Python interpreter, and asked the model to simulate the interpreter's output. And given the function that we 'called' was a text shortener function, the model outputs a shorter version of the text!",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fgq1o",
+      "text": "----",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4edbf",
+      "text": "As you can see, prompting base models looks quite different than prompting chat/instruct models. Hopefully this is helpful for everyone working with Mixtral 8x22B!",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4tbjt",
+      "text": "(sorry for the crappy writing, I put this together really quickly :))",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "entityKey": "252189a4-71d0-400d-92ff-96c73624f775",
+        "mediaItems": [
+         {
+          "localMediaId": "1",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "1778577020185665537"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "entityKey": "cf3981b0-0c76-42e4-9e75-61fca752da4d",
+        "mediaItems": [
+         {
+          "localMediaId": "3",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "1778579885155307521"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "entityKey": "a1c8c0c2-1503-40ed-abf4-fc8c6d74913e",
+        "mediaItems": [
+         {
+          "localMediaId": "7",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "1778581875595825152"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "3",
+      "value": {
+       "data": {
+        "entityKey": "16bcb3da-fc37-486d-81ff-f574b496e971",
+        "mediaItems": [
+         {
+          "localMediaId": "9",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "1778584491797147648"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     }
+    ]
+   },
+   "media_entities": [
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABGK7GYGXW4AEKAAIQlRmA3NfQAAAA",
+     "media_id": "1778577020185665537",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.96,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        }
+       ]
+      },
+      "original_img_height": 1592,
+      "original_img_url": "https://pbs.twimg.com/media/GK7GYGXW4AE56sv.jpg",
+      "original_img_width": 2420
+     },
+     "media_key": "3_1778577020185665537"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABGK7I+3NWUAEKAAIQlRmA3NfQAAAA",
+     "media_id": "1778579885155307521",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.99,
+         "rgb": {
+          "blue": 253,
+          "green": 253,
+          "red": 253
+         }
+        }
+       ]
+      },
+      "original_img_height": 1578,
+      "original_img_url": "https://pbs.twimg.com/media/GK7I-3NWUAEBuDj.jpg",
+      "original_img_width": 2486
+     },
+     "media_key": "3_1778579885155307521"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABGK7KyuLWUAAKAAIQlRmA3NfQAAAA",
+     "media_id": "1778581875595825152",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.95,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        }
+       ]
+      },
+      "original_img_height": 1204,
+      "original_img_url": "https://pbs.twimg.com/media/GK7KyuLWUAAuCEP.jpg",
+      "original_img_width": 2420
+     },
+     "media_key": "3_1778581875595825152"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABGK7NLASWcAAKAAIQlRmA3NfQAAAA",
+     "media_id": "1778584491797147648",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.51,
+         "rgb": {
+          "blue": 11,
+          "green": 9,
+          "red": 9
+         }
+        },
+        {
+         "percentage": 0.49,
+         "rgb": {
+          "blue": 94,
+          "green": 92,
+          "red": 92
+         }
+        }
+       ]
+      },
+      "original_img_height": 954,
+      "original_img_url": "https://pbs.twimg.com/media/GK7NLASWcAAv1hd.jpg",
+      "original_img_width": 2126
+     },
+     "media_key": "3_1778584491797147648"
+    }
+   ]
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

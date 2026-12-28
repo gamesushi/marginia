@@ -1,0 +1,996 @@
+{
+ "id": "2125577359269019791",
+ "title": "Gemini 4 Neon: Build an AI Agent team with the best Google model in 8 Steps ( Full-course )",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Gemini 4 Neon is the most underrated AI model of the month, and 99% of people are running it at a third of its power"
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "- half of them tried it in a chat window, got a decent answer and went back to Claude"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "- the other half run it solo on xhigh and watch their quota disappear by lunch"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Google shipped the model on November 18:"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "> Before the alpha, follow my Substack for more: [substack.com/@0xmovez](https://substack.com/@0xmovez)"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "If you think Neon is just Google's cheaper answer to Opus, you're not alone. I thought the same"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "But Neon wasn't built to be a chatbot. Google built it to be the boss of a team: plan the work, hand it out, check it, sign off"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Google's own numbers: the same model scores 12.8% on SWE-sweep alone and 39.0% inside its team harness. Same weights, 3x the result"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Theo ran it that way. In under 10 hours his Neon swarm beat a result another model had chased for 7+ days: a 5.95x smaller binary and a 48.6% faster test suite"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "In this article, I'll show you exactly how:"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- the 4 ways to get Neon, including the $19.99 plan and an API key route for Workspace accounts"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "- the Orchestrator setting that pairs Neon with workers at half its price"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "- your whole AI team written into one folder: planner, workers, verifier"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "- the /swarm prompt whose verifier caught 2 wrong findings before they shipped"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "- Gemini's newest tools (video, audio and docs as tool results, shipped Nov 23) inside Claude Code and Codex"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "- the same team as code with ADK, and a motion design studio on top"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "- 9 copy-paste prompts"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "One evening of setup. So bookmark this, you'll come back to it"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "## The map: who does what on a Neon team"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Google's own launch post describes the intended setup in one line: a fast, high-judgment Orchestrator directing parallel Hydrogen subagents."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Here are the seats:"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "- Gemini 4 Neon (High) - reads the repo, writes briefs, repairs the plan when a worker gets stuck, signs off."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "- Gemini 4 Hydrogen - one scoped job each, own working copy, sleep for free until mentioned."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "- Different model, fresh context -checks paths, line numbers, tests. Different model so it doesn't share the workers' blind spots."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "- gemini-api CLI - deep Research, images, video, voice, music. Any agent with a shell can call it."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "# 01. Install and pick your seat"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Neon reaches you through four doors, and the one you choose decides how you pay."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "- The Antigravity app and the agy CLI bill against your AI Pro or Ultra quota."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "- T3 Code drives the same Antigravity runtime through ACP, so it also uses your subscription."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "The Gemini API and ADK bill per token. Pick one main seat now. You can add the others later without redoing anything, because they all read the same .agents/ folder and AGENTS.md."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "> Option A · Antigravity app or CLI (subscription):"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "The desktop app is the easiest place to see a swarm. The CLI is the one you want on a server or over SSH."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Install the CLI either way, it is two minutes:"
+  },
+  {
+   "i": 40,
+   "kind": "markdown",
+   "text": "```python\n# macOS / Linux (installs to ~/.local/bin/agy)\ncurl -fsSL https://antigravity.google/cli/install.sh | bash\n\n# Windows PowerShell\nirm https://antigravity.google/cli/install.ps1 | iex\n\n# check and start\nagy --version\nagy\n```"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "In the app: New Project → Add Folder → Create, then pick Local or New worktree as the mode. On first launch it offers"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Bring over my setup from other Agentic Developer Tools. Say yes if you already have MCP servers, skills or rules in Claude Code, Codex, Cursor or Gemini CLI. It imports them instead of making you copy files by hand."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "> Option B · API key instead of a subscription"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "If you are on a Workspace account that can't buy AI Pro (the exact wall Richie hit, below), run the CLI on a paid Gemini API key."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Put this in ~/.gemini/antigravity-cli/settings.json:"
+  },
+  {
+   "i": 47,
+   "kind": "markdown",
+   "text": "```python\n{ \"modelProvider\": \"gemini\" }\n```"
+  },
+  {
+   "i": 48,
+   "kind": "markdown",
+   "text": "```python\nexport GEMINI_API_KEY=\"your-key\"\nagy   # header should now say \"Gemini API key\"\n```"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "> Option C · T3 Code (all labs in one window)"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Covered properly in Step 5."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "If T3 Code is already your daily driver, start there: Settings → Providers → Antigravity, install the runtime, sign in. Neon shows up in the same model list as your Claude and GPT seats."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "In Antigravity, Neon is rolling out to paid Google AI Pro and Ultra subscribers (and enterprise through Gemini for business)."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "/swarm itself works on all plans, so on a free plan you can still learn the workflow on the models you do see, then switch the Orchestrator to Neon once you upgrade."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "# 02. Set the brain: Orchestrator and thinking levels"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "The single most important setting is not a prompt. It is choosing \"Orchestrator\" in the model picker."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "Orchestrator runs two models in one session: Neon as the planner, Hydrogen as the executor. When Hydrogen hits friction, it hands control back to Neon to inspect the state, repair the plan and resume."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "You get Neon's judgment on the decisions and Hydrogen's price on the keystrokes."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Pick the pair"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "1. Open the model picker under the chat box and choose Orchestrator · Gemini 4 Neon High."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "1. To change the pair, go to Settings → Models → Orchestrator Settings. Planner options are Gemini 4 Neon (default), Carbon, Argon and Claude Opus 5.5. Executor options are Gemini 4 Hydrogen (default) and Claude Sonnet 5.5."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "1. Leave the defaults for your first week. Swap the planner to Carbon only for multi-day, long-horizon work."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "## Pick the thinking level by the job:"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Neon has four levels: low, medium, high (default) and xhigh."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "The old knobs are gone. Send thinking_budget or MINIMAL to the API and you get an HTTP 400, so delete them from any code you are migrating from Gemini 3.x."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "The cost curve is steeper than it looks. Adam Holter put cost per task relative to low at 1x, 2.5x, 5x and 8.6x."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Going from high to xhigh costs about 72% more per task and buys +4.3 on Terminal-Bench Science, +1.1 on FrontierCode, +0.1 on AutomationBench, and actually loses 5.4 points on GDP.pdf."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "Philipp Schmid from Google DeepMind gave the rule I use:"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "# 03. Write the team into .agents/"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "A swarm without written rules re-learns your repo on every run. Antigravity reads a fixed set of files before any agent starts, so this is where your team actually lives."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "It loads AGENTS.md and GEMINI.md from the repo root and parent folders, plus everything in .agents/. Personal defaults go in ~/.gemini/config/."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "> The folder:"
+  },
+  {
+   "i": 85,
+   "kind": "markdown",
+   "text": "```python\nyour-repo/\n├── AGENTS.md                 # shared rules: every agent, every tool\n├── GEMINI.md                 # Gemini-only notes (optional)\n└── .agents/\n    ├── agents/               # custom subagents, one .md each\n    │   ├── planner.md\n    │   ├── implementer.md\n    │   ├── verifier.md\n    │   └── motion-designer.md\n    ├── rules/*.md\n    ├── skills/<name>/SKILL.md\n    ├── hooks.json\n    └── mcp_config.json\n```"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "Antigravity scans one level deep. A subagent can also live in .agents/agents/<name>/agent.md if it needs helper files next to it."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "> AGENTS.md: write it for a swarm, not for a person"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "The swarm posts briefs with three parts: what a worker owns, what it must not touch, and when it is done."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "Write your rules in the same shape and every brief inherits them."
+  },
+  {
+   "i": 91,
+   "kind": "markdown",
+   "text": "```python\n# AGENTS.md\n\n## Project\n<one paragraph: what this repo is, stack, how to run it>\n\n## Commands (agents may run these without asking)\n- install: pnpm install\n- test: pnpm test\n- typecheck: pnpm tsc --noEmit\n- lint: pnpm lint\n\n## Ownership\n- app/(marketing)/  → landing work only\n- content/          → copy only, Markdown\n- lib/billing/      → nobody edits without @verifier sign-off\n\n## Done means\n- tests and typecheck pass\n- every claim in a report has a repo-relative path + 1-based line number\n- post \"@verifier [done]\" with a summary under 15 lines\n\n## Never\n- push, deploy or touch .env*\n- rewrite files outside your owned paths\n- invent numbers: if you did not measure it, say \"not measured\"\n```"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "> Custom subagents"
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Each file is YAML frontmatter plus a system prompt. Only name and description are required."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "Here is the verifier I use, because it is the one that pays for itself:"
+  },
+  {
+   "i": 96,
+   "kind": "markdown",
+   "text": "```python\n---\nname: verifier\ndescription: Read-only reviewer. Checks every path, line number and test claim in worker reports before anything is accepted.\ntools: [view_file, grep_search, find_by_name, run_command]\nmodel: pro\ncommandExecutionPolicy: sandbox\nskills: [skills/test-runner]\n---\nYou review, you never edit.\nFor each report you receive:\n1. Open every file path cited. If a path or 1-based line number is wrong, reply to the author with the exact mismatch.\n2. Re-run the commands the worker claims passed (test, typecheck). Paste the last 20 lines of output.\n3. Flag any number that has no command or file behind it.\nOnly post \"[accepted]\" when all three hold. Otherwise post \"[rejected]\" with a numbered list of fixes.\n```"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "The other fields worth knowing: mainAgent and subagent (where it can be used), mcpServers, and commandExecutionPolicy with off, auto, eager or sandbox (the default). Keep workers on sandbox until you trust them."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "Open Customizations in the sidebar. Your four agents appear under Agents. Type @verifier check README.md in chat and it should answer in its own context."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "# 04. Run your first verified /swarm"
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "Type /swarm, press Tab, then describe the work as separate tracks plus a verifier. Your conversation becomes @coordinator."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "It inspects the repo for about a minute, spawns named workers, and posts a public brief to each one on a shared board. Workers that are standing by burn no tokens. You watch the board, not twelve chat tabs."
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "Your first swarm should not edit anything."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "This is the exact prompt Flavio Copes ran on his own site after Kevin Hou recommended it, and it is a great template because it names the files, the output format and the verifier's job:"
+  },
+  {
+   "i": 110,
+   "kind": "markdown",
+   "text": "```python\n/swarm Audit three areas of flaviocopes.com with separate read-only workers:\n(1) scripts/check-internal-links.mjs and recent drafts for broken internal links,\n(2) scripts/audit-images.mjs and public/images/ for oversized or unused assets,\n(3) scripts/build-site.mjs and package.json for the biggest build-time bottlenecks.\nHave a verifier cross-check every reported file path and line number,\nthen post one ranked summary on the board.\n```"
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "Swap in your own three areas. Keep the shape: numbered tracks, read-only, verifier checks paths and lines, one ranked summary."
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "## What actually happened in that run"
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "Five members spawned: @links-auditor, @images-auditor, @build-auditor, @verifier and @monitor, all on gemini-4-hydrogen."
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "The workers reported back. Then the verifier flagged two wrong claims in report #7. The links auditor posted a corrected report 9 minutes 42 seconds later, the verifier signed off, and the coordinator posted a ranked 10-item summary as post #14."
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "The findings were real: 233 MiB of unused or shadowed assets, an image audit script that missed 3,021 of 3,646 images, a link checker blind to 79 paid apps, and a build running at concurrency 2 across roughly 8,721 artifacts."
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "A single chat would have reported the first two confidently and never checked them."
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "> Then let it write code"
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "Once the read-only run looks right, give it ownership. Two prompts adapted from the Antigravity docs:"
+  },
+  {
+   "i": 125,
+   "kind": "markdown",
+   "text": "```python\n/swarm Add input validation to the three API handlers in src/routes/users.ts,\nsrc/routes/orders.ts and src/routes/products.ts. Give each handler its own worker,\nadd tests next to each handler, and have a verifier run npm test when they finish.\n```"
+  },
+  {
+   "i": 126,
+   "kind": "markdown",
+   "text": "```python\n/swarm Add retry with exponential backoff to the HTTP client in pkg/httpclient\nand the webhook sender in pkg/webhooks. Run the verifier on a different model\nthan the workers, and have it check for race conditions and run go test -race ./...\n```"
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "That second line matters. By default workers run on the same model as your conversation."
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "Asking for the verifier on a different model gives you a second opinion that doesn't share the workers' blind spots."
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "# 05. Mix labs inside T3 Code"
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "The best Neon setups I found don't use Neon for everything. They give it the seats it wins and hand the rest to other labs, all through their own subscriptions."
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "T3 Code makes that easy because it runs each lab's native harness side by side: Claude Code, Codex, and now Antigravity through the official ACP agent (t3dotgg's PR #9348)."
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "Theo's casting is deliberate. Neon writes well and follows negative instructions. He tested it by telling it to ignore a skill's writing style and it did."
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "In code review it gave him 21 valid findings, 5 minor and 0 wrong. But in architecture questions it got 10 of 72 claims wrong. So: Neon writes and reviews, another model leads implementation, a third plays the user."
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "And it isn't only T3 Code. Neon is pulling people over from other editors too:"
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "> Connect Antigravity:"
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "1. Settings → Providers, enable Antigravity, click install runtime (Antigravity 1.5+ required, 1.5.12 recommended, about 1.25 GiB)."
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "1. Sign in with one of four methods: Google account, Gemini Enterprise, Gemini API key, or Agent Platform (Vertex). Workspace users who can't buy AI Pro should use the API key or Enterprise route."
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "1. Pick Gemini 4 Neon in the model list. The thinking level selector sits right beside it."
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "1. Native commands pass through: /plan, /compact, /goal. Skills load from .agents/skills, the same folder as Step 3."
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "> A casting that works:"
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "- Planner and reviewer: Neon on High. Strong judgment, good writing, cheap enough to run on every PR."
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "- Bulk implementation: Hydrogen through the Orchestrator, or your Claude seat if you already pay for it."
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "- Playtester: a different lab entirely. It should not have read the plan."
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "- 3D and shader-heavy work: not Neon as the only model. Theo called its 3D output weak, and the swarm demos that look great have a human-specified look."
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "Theo's setup story is the best proof of the \"team\" idea: he had Neon set up Antigravity with auth on his Windows machine, verify it inside T3 Code, and notify another thread, in 8 minutes."
+  },
+  {
+   "i": 153,
+   "kind": "text",
+   "text": "While doing that it found that T3 Code's Antigravity adapter was dropping html_render frames, worked around it and opened a PR."
+  },
+  {
+   "i": 156,
+   "kind": "text",
+   "text": "# 06. Give every agent Gemini's tools"
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "Two things shipped in the last 72 hours that change what a Neon team can touch."
+  },
+  {
+   "i": 158,
+   "kind": "text",
+   "text": "On Nov 23 the Gemini API started accepting video, audio and documents as function results. And on Nov 24 Google's open-source gemini-api CLI went viral, so now your Claude Code or Codex agent can call Gemini's whole media stack from its shell."
+  },
+  {
+   "i": 160,
+   "kind": "text",
+   "text": "The headline is wrong in a useful way. It's not goodbye to Antigravity. It's that the Gemini half of your team no longer has to live inside Antigravity."
+  },
+  {
+   "i": 162,
+   "kind": "text",
+   "text": "> Install gemini-api (v0.5.0, Nov 20):"
+  },
+  {
+   "i": 163,
+   "kind": "markdown",
+   "text": "```python\n# macOS / Linux\ncurl -fsSL https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.sh | bash\n# Windows PowerShell\niwr -useb https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.ps1 | iex\n# or with Go\ngo install github.com/google-gemini/gemini-api-cli/cmd/gemini-api@latest\n\n# store the key in your OS keychain, then check\ngemini-api configure --api-key \"YOUR_API_KEY\"\ngemini-api whoami\ngemini-api generate \"Hello from my agent\" --dry-run\n```"
+  },
+  {
+   "i": 165,
+   "kind": "text",
+   "text": "> Teach your agent it exists:"
+  },
+  {
+   "i": 166,
+   "kind": "text",
+   "text": "Paste this block from the README into AGENTS.md, CLAUDE.md or .cursorrules:"
+  },
+  {
+   "i": 167,
+   "kind": "markdown",
+   "text": "```python\nYou have access to gemini-api through the shell.\nUse it to call Gemini models, generate or edit media, analyze files, or launch managed agents.\n1. Inspect --help or --usage to choose a command, and --schema when building a --body JSON payload.\n2. Preview API calls with --dry-run (or --dry-run --output-format json).\n3. For discrete JSON output or --jq filtering on streaming commands (generate, agent run, agent status --stream), pass --stream=false --output-format json (--background on agent run returns a single interaction without streaming unless --stream is passed).\n4. Capture returned file paths (from media commands) and interaction IDs (from agent/model runs) to continue multi-step tasks.\n```"
+  },
+  {
+   "i": 168,
+   "kind": "text",
+   "text": "It is stateless by design. Your agent owns the plan and the context; gemini-api just makes the call and returns a file path or an interaction ID."
+  },
+  {
+   "i": 169,
+   "kind": "text",
+   "text": "The commands your team will use most:"
+  },
+  {
+   "i": 170,
+   "kind": "markdown",
+   "text": "```python\n# background Deep Research, returns an ID immediately\nID=$(gemini-api agent run \"Research competing pricing pages for dev tools and cite sources\" \\\n  --agent deep-research-preview-04-2026 --background --jq '.id')\ngemini-api agent status \"$ID\" --stream=false --output-format json\n\n# read a PDF / compare screenshots\ngemini-api analyze --input product-brief.pdf \"What should we build first, and why?\" > plan.md\ngemini-api analyze --input before.png --input after.png \"Summarize the visual design changes\"\n\n# media: Nano Banana 2.1, Omni 1.2 Flash, 3.8 Flash TTS, Lyria\ngemini-api image \"A friendly robot mascot, soft studio lighting\" --out ./assets/mascot.jpg\ngemini-api video \"A slow camera move through a sunlit workshop\" --out ./assets/\ngemini-api tts \"Welcome. Let's build something together.\" --out ./assets/welcome.wav\ngemini-api music \"Warm ambient music for a product walkthrough\" --out ./assets/\n```"
+  },
+  {
+   "i": 172,
+   "kind": "text",
+   "text": "## The Nov 23 release: tools can return video"
+  },
+  {
+   "i": 174,
+   "kind": "text",
+   "text": "Before this, a tool could only hand Neon text. Now a UI subagent can record a bug as an mp4 and return it as the function result, and Neon watches the clip itself instead of reading someone's description of it."
+  },
+  {
+   "i": 176,
+   "kind": "text",
+   "text": "Same for a call recording, a .docx spec or a spreadsheet tab. The rule that makes it work: keep the media inside the tool result. Don't paste it back as a new user turn, or you break the function-call chain."
+  },
+  {
+   "i": 179,
+   "kind": "text",
+   "text": "# 07. Ship the team as code with ADK"
+  },
+  {
+   "i": 180,
+   "kind": "text",
+   "text": "Antigravity is where you run the team for yourself. When the team has to run for other people (a Slack bot, a nightly job, an API), you rebuild the same graph in ADK 2.0 and deploy it to Cloud Run."
+  },
+  {
+   "i": 182,
+   "kind": "text",
+   "text": "The model roles stay the same: Neon plans and verifies, Hydrogen workers fan out, and a conditional edge sends rejected work back."
+  },
+  {
+   "i": 184,
+   "kind": "text",
+   "text": "> The smallest useful handoff: Interactions API:"
+  },
+  {
+   "i": 185,
+   "kind": "text",
+   "text": "Straight from Google's Neon developer guide. Neon plans, then Hydrogen picks up the same thread through previous_interaction_id, so you don't resend the plan:"
+  },
+  {
+   "i": 186,
+   "kind": "markdown",
+   "text": "```python\nfrom google import genai\n\nclient = genai.Client(enterprise=True, project=\"PROJECT_ID\", location=\"global\")\n\nplan_turn = client.interactions.create(\n    model=\"gemini-4-neon\",\n    input=\"Design a 3-step plan to migrate our REST order service to gRPC in Go.\",\n    store=True,\n)\nexec_turn = client.interactions.create(\n    model=\"gemini-4-hydrogen\",\n    input=\"Implement step 1 (.proto service definition) from the plan.\",\n    previous_interaction_id=plan_turn.id,\n)\nprint(exec_turn.output_text)\n```"
+  },
+  {
+   "i": 188,
+   "kind": "text",
+   "text": "> The full graph: ADK 2.0 Workflow:"
+  },
+  {
+   "i": 189,
+   "kind": "text",
+   "text": "ADK 2.0 workflows are edges between nodes. A tuple fans out, a JoinNode waits for every branch and hands the next node a dict keyed by node name, and a dict of routes makes an edge conditional."
+  },
+  {
+   "i": 190,
+   "kind": "text",
+   "text": "Loops are allowed as long as the edge back is conditional. Here is the team as a sketch you can adapt (check names against the ADK docs for your version):"
+  },
+  {
+   "i": 191,
+   "kind": "markdown",
+   "text": "```python\nfrom pydantic import BaseModel\nfrom google.adk import Agent, Workflow, Event\nfrom google.adk.workflow import START, JoinNode\nfrom google.genai import types\n\nHIGH = types.GenerateContentConfig(thinking_config=types.ThinkingConfig(thinking_level=\"HIGH\"))\n\nclass Verdict(BaseModel):\n    accepted: bool\n    fixes: list[str]\n\nplanner = Agent(name=\"planner\", model=\"gemini-4-neon\", generate_content_config=HIGH,\n    instruction=\"Split the request into api, ui and tests briefs. Each brief: owns / must not touch / done.\")\nworker_api   = Agent(name=\"worker_api\",   model=\"gemini-4-hydrogen\", instruction=\"Do only the api brief.\")\nworker_ui    = Agent(name=\"worker_ui\",    model=\"gemini-4-hydrogen\", instruction=\"Do only the ui brief.\")\nworker_tests = Agent(name=\"worker_tests\", model=\"gemini-4-hydrogen\", instruction=\"Do only the tests brief.\")\njoin = JoinNode(name=\"join\")\nverifier = Agent(name=\"verifier\", model=\"gemini-4-neon\", generate_content_config=HIGH,\n    output_schema=Verdict, instruction=\"Check every claim against the code. Reject anything unverified.\")\n\ndef check(node_input: Verdict):\n    yield Event(route=\"pass\" if node_input.accepted else \"revise\")\n\ndef respond(node_input):\n    return \"Done. Summary for the user.\"\n\nroot_agent = Workflow(\n    name=\"neon_team\",\n    edges=[\n        (START, planner, (worker_api, worker_ui, worker_tests), join, verifier, check),\n        (check, {\"pass\": respond, \"revise\": planner}),\n    ],\n)\n```"
+  },
+  {
+   "i": 192,
+   "kind": "text",
+   "text": "Inside a workflow, an Agent node defaults to mode=\"single_turn\", meaning it doesn't see the previous conversation."
+  },
+  {
+   "i": 193,
+   "kind": "text",
+   "text": "That is exactly what you want for workers: a clean brief, no leftover context. If you'd rather drive an actual Antigravity agent from ADK, there's AntigravityAgent in google.adk.labs.antigravity."
+  },
+  {
+   "i": 196,
+   "kind": "text",
+   "text": "# 08. Turn it into a motion design studio"
+  },
+  {
+   "i": 197,
+   "kind": "text",
+   "text": "The most shared Neon demos this week weren't apps, they were videos. And every good one was code: a single HTML file with Canvas, Three.js or WebGL, rendered to frames."
+  },
+  {
+   "i": 199,
+   "kind": "text",
+   "text": "That makes motion design a perfect job for a team, because a film written as code can be verified like code: duration, beats on cuts, no audio clipping."
+  },
+  {
+   "i": 201,
+   "kind": "text",
+   "text": "> What the creators actually typed:"
+  },
+  {
+   "i": 202,
+   "kind": "text",
+   "text": "- @IshanJX (Extra Effort): \"Build a 15s 60FPS motion graphics showreel in one pure code file (HTML/CSS/JS + WebGL/Canvas). Zero external libraries or assets. Go all out with 3D camera transitions, kinetic typography, procedural shaders, physics particles, and beat-synced SFX.\""
+  },
+  {
+   "i": 203,
+   "kind": "text",
+   "text": "- @atomtanstudio: \"Using only code create a dynamic motion graphics video introducing Gemini 4 Neon to the world... Go all out. No external assets.\""
+  },
+  {
+   "i": 204,
+   "kind": "text",
+   "text": "- @cfenghub had Neon write its own prompt, then the film: a single-page Three.js + GLSL ad, 15 seconds, bright high-key launch style, Gemini gradients. Zero human edits."
+  },
+  {
+   "i": 205,
+   "kind": "text",
+   "text": "- @Jonathascosta89 on XHIGH gave it just a project folder and \"make a presentation video of my project\". Nothing else."
+  },
+  {
+   "i": 207,
+   "kind": "text",
+   "text": "That rain scene is the pattern to steal. Nobody told Neon to fetch a depth model."
+  },
+  {
+   "i": 208,
+   "kind": "text",
+   "text": "It decided the image needed depth, got Depth Anything V2 Large, ran it locally, and built the layers. Give a team a goal and a verifier, and it builds its own tools."
+  },
+  {
+   "i": 210,
+   "kind": "text",
+   "text": "Noel's complaint is fair, and it's a brief problem. Neon defaults to its own gradients when you give it none. Put brand tokens and beat timings in the brief and the \"sense\" comes back."
+  },
+  {
+   "i": 212,
+   "kind": "text",
+   "text": "> The pipeline:"
+  },
+  {
+   "i": 214,
+   "kind": "text",
+   "text": "As a swarm, it looks like this. Save the brief as film/brief.md first:"
+  },
+  {
+   "i": 215,
+   "kind": "markdown",
+   "text": "```python\n/swarm Make a 20-second launch film for this repo from film/brief.md.\nWorkers:\n(1) @film writes film/film.html: one file, Canvas + Three.js, no external assets,\n    exposes window.seek(t) so frames can be rendered deterministically.\n(2) @copy writes film/script.md: 4 lines of voiceover, max 9 words each, timed to the beats in the brief.\n(3) @sound runs: gemini-api tts -f film/script.md --voice-prompt \"calm, warm narrator\" --out film/vo.wav\n    and gemini-api music \"minimal pulse, 120 bpm, 20 seconds\" --out film/\n(4) @render uses Playwright to call seek(t) at 60 fps, then ffmpeg to mux frames + vo + music into film/out.mp4.\nVerifier on a different model: duration 20.0s ±0.2s, every cut lands on a beat in the brief,\nbrand colors only from brief.md, audio peak below -1 dBFS. Reject with the scene number, not \"make it better\".\n```"
+  },
+  {
+   "i": 217,
+   "kind": "text",
+   "text": "# Prompt pack"
+  },
+  {
+   "i": 218,
+   "kind": "text",
+   "text": "Every prompt above plus the ones I keep in a snippets file. Placeholders in angle brackets."
+  },
+  {
+   "i": 220,
+   "kind": "text",
+   "text": "- 1 · Orchestrator kickoff"
+  },
+  {
+   "i": 221,
+   "kind": "text",
+   "text": "First message in any new repo. Gets a map before anything is touched."
+  },
+  {
+   "i": 222,
+   "kind": "markdown",
+   "text": "```python\nRead AGENTS.md and the repo. Don't edit anything yet.\nGive me: (1) a 10-line map of the codebase, (2) the 3 riskiest files and why, with paths and line numbers,\n(3) which commands prove the project works. Then propose how you would split <goal> into 2-4 worker tracks\nwith owned paths, forbidden paths and a done condition for each.\n```"
+  },
+  {
+   "i": 223,
+   "kind": "text",
+   "text": "- 2 · Read-only audit swarm"
+  },
+  {
+   "i": 224,
+   "kind": "markdown",
+   "text": "```python\n/swarm Audit <N> areas of <repo> with separate read-only workers:\n(1) <files> for <problem>, (2) <files> for <problem>, (3) <files> for <problem>.\nEvery finding needs a repo-relative path and 1-based line number.\nHave a verifier on a different model cross-check every path and line, then post one ranked summary.\n```"
+  },
+  {
+   "i": 225,
+   "kind": "text",
+   "text": "- 3 · Feature swarm with ownership"
+  },
+  {
+   "i": 226,
+   "kind": "markdown",
+   "text": "```python\n/swarm Build <feature>. One worker per track:\n@api owns <paths>, @ui owns <paths>, @tests owns <paths>. Nobody edits <shared files> without asking @coordinator.\nDone = <test command> and <typecheck command> pass.\nVerifier on a different model reads every diff and reruns both commands before accepting.\n```"
+  },
+  {
+   "i": 227,
+   "kind": "text",
+   "text": "- 4 · Verifier system prompt"
+  },
+  {
+   "i": 228,
+   "kind": "text",
+   "text": "The body from Step 3, short version for any harness."
+  },
+  {
+   "i": 229,
+   "kind": "markdown",
+   "text": "```python\nYou review, you never edit. Open every cited path. Re-run every command claimed to pass.\nReject any number without a command or file behind it. Reply \"[accepted]\" or \"[rejected]\" + numbered fixes\nnaming the file and line. Never write \"looks good\".\n```"
+  },
+  {
+   "i": 230,
+   "kind": "text",
+   "text": "- 5 · Worker brief"
+  },
+  {
+   "i": 231,
+   "kind": "markdown",
+   "text": "```python\nYou are @<name>. You own: <paths>. You must not touch: <paths>.\nTask: <one sentence>. Done when: <command> passes and <observable result>.\nWhen finished, post \"@verifier [done]\" with: files changed, commands run with last 10 lines of output,\nanything you could not verify marked \"not measured\". If blocked for more than 2 attempts, tag @coordinator.\n```"
+  },
+  {
+   "i": 232,
+   "kind": "text",
+   "text": "- 6 · Deep debugging"
+  },
+  {
+   "i": 233,
+   "kind": "text",
+   "text": "For one stubborn bug, not a swarm. This is the shape of Theo's VPS hunt, where Neon traced 3.8s of a 6.3s worktree delay to a disk he had formatted for spinning drives and missed for three weeks."
+  },
+  {
+   "i": 234,
+   "kind": "markdown",
+   "text": "```python\n<symptom with exact numbers> happens on <machine>, not on <other machine>.\nMeasure before you theorize: time each stage, show me the table, then rank causes by measured share of the delay.\nCheck the boring layers too (disk format, mount options, DNS, CPU governor). No fix until the cause is measured.\n```"
+  },
+  {
+   "i": 235,
+   "kind": "text",
+   "text": "- 7 · Landing page with Gemini media"
+  },
+  {
+   "i": 236,
+   "kind": "text",
+   "text": "The README's own example, works from any agent that read the AGENTS.md block in Step 6."
+  },
+  {
+   "i": 237,
+   "kind": "markdown",
+   "text": "```python\nBuild a landing page for this app. Use Gemini to create a mascot image and a welcome voiceover,\nand launch a managed research agent to investigate competing products.\nIncorporate the assets and findings into the page.\n```"
+  },
+  {
+   "i": 238,
+   "kind": "text",
+   "text": "- 8 · Motion film from a brief"
+  },
+  {
+   "i": 239,
+   "kind": "markdown",
+   "text": "```python\nWrite film/film.html: a <duration>s motion graphics film about <subject>, 1920x1080, 60 fps.\nOne file, Canvas + Three.js only, no external assets. Colors only from: <hex list>. Fonts: <font>.\nBeats at: <0.0, 2.4, 4.8 ...> seconds; every cut lands on a beat.\nExpose window.seek(t) that renders the exact frame at time t. Add a 2-line comment per scene with its time range.\n```"
+  },
+  {
+   "i": 240,
+   "kind": "text",
+   "text": "- 9 · Read the result once"
+  },
+  {
+   "i": 241,
+   "kind": "markdown",
+   "text": "```python\nSummarize this run for someone who saw none of it: what changed (files + one line each), what was verified\nand how, what was rejected and why, what is still unverified, and the one thing I should check by hand.\nMax 15 lines. No adjectives.\n```"
+  },
+  {
+   "i": 243,
+   "kind": "text",
+   "text": "## What it really costs"
+  },
+  {
+   "i": 244,
+   "kind": "text",
+   "text": "Two ways to pay, and they behave very differently."
+  },
+  {
+   "i": 245,
+   "kind": "text",
+   "text": "- Subscription (Antigravity app, agy, T3 Code): Google AI Pro is $19.99/month. The flat plan absorbs thinking tokens, which is why xhigh feels free there. It isn't: a swarm burns 4x to 5x the quota of one agent, and you can run out mid-run."
+  },
+  {
+   "i": 246,
+   "kind": "text",
+   "text": "- Gemini 4 Neon (API): $3.00 in, $15.00 out per 1M tokens, cached input $0.15 (a 95% discount). Implicit caching kicks in on prompts of 4,096+ tokens, so keep your AGENTS.md and briefs at the top of the prompt and stable."
+  },
+  {
+   "i": 247,
+   "kind": "text",
+   "text": "- Gemini 4 Hydrogen (API): $1.50 in, $7.50 out, cached $0.075. Your workers."
+  },
+  {
+   "i": 248,
+   "kind": "text",
+   "text": "- Gemini 4 Carbon (API): intro price $2 / $10 through Nov 30, then $4 / $20 from Dec 1. If you prototyped on Carbon this month, re-check your bill next week."
+  },
+  {
+   "i": 250,
+   "kind": "text",
+   "text": "Per-token price lies about per-answer price. Neon thinks a lot: on SimpleBench it averaged 2,385 output tokens per question against Opus 5.5's 575. So a full run cost $7.99 on Neon versus $2.74 on Opus 5.5, even though Neon's list price is lower."
+  },
+  {
+   "i": 252,
+   "kind": "text",
+   "text": "What that means in practice: run Neon on High for planning and review where the tokens buy judgment, put the volume on Hydrogen, and save xhigh for the evening you're stuck."
+  },
+  {
+   "i": 253,
+   "kind": "text",
+   "text": "That's the split Google's own number points at too: on High, Neon costs 32% less per task than Carbon."
+  },
+  {
+   "i": 255,
+   "kind": "text",
+   "text": "# Your first evening"
+  },
+  {
+   "i": 256,
+   "kind": "text",
+   "text": "1. 15 min: install agy or the app, sign in, select Orchestrator · Neon High."
+  },
+  {
+   "i": 257,
+   "kind": "text",
+   "text": "1. 10 min: run prompt 1 on your main repo and read the map it gives back."
+  },
+  {
+   "i": 258,
+   "kind": "text",
+   "text": "1. 25 min: write AGENTS.md with commands, ownership and \"done means\", plus .agents/agents/verifier.md."
+  },
+  {
+   "i": 259,
+   "kind": "text",
+   "text": "1. 30 min: run a read-only /swarm audit with three tracks. Read only the final summary, then spot-check two findings by hand."
+  },
+  {
+   "i": 260,
+   "kind": "text",
+   "text": "1. 15 min: install gemini-api, paste the AGENTS.md block, ask your usual agent for a Deep Research report on a competitor."
+  },
+  {
+   "i": 261,
+   "kind": "text",
+   "text": "1. 10 min: pick one finding from the audit and run your first writing swarm on it, verifier on a different model."
+  },
+  {
+   "i": 263,
+   "kind": "text",
+   "text": "# Conclusion:"
+  },
+  {
+   "i": 264,
+   "kind": "text",
+   "text": "Prompting is now staffing"
+  },
+  {
+   "i": 265,
+   "kind": "text",
+   "text": "The difference between 12.8% and 39.0% on the same model was the harness. The difference between Theo's 7 days and his 10 hours was a team with a target. The difference between Flavio's summary and a confident wrong one was a verifier that checked line numbers."
+  },
+  {
+   "i": 266,
+   "kind": "text",
+   "text": "Getting good with Neon used to mean writing a better prompt. This week it means writing a better org chart: who plans, who types, who checks, and what \"done\" means."
+  },
+  {
+   "i": 267,
+   "kind": "text",
+   "text": "Let Neon decide. Let Hydrogen type. Let a stranger check."
+  }
+ ]
+}

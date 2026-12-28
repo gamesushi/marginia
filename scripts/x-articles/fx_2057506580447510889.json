@@ -1,0 +1,968 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/hwchase17/status/2057506580447510889",
+  "id": "2057506580447510889",
+  "text": "",
+  "raw_text": {
+   "text": "https://t.co/IFXwxW8Oac",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "hwchase17",
+   "url": "https://x.com/hwchase17",
+   "id": "2728439146",
+   "followers": 152147,
+   "following": 613,
+   "likes": 17712,
+   "media_count": 721,
+   "name": "Harrison Chase",
+   "description": "@LangChain\n\nAlways hiring: https://www.langchain.com/careers",
+   "raw_description": {
+    "text": "@LangChain\n\nAlways hiring: https://t.co/D5Ut3loFO7",
+    "facets": [
+     {
+      "type": "url",
+      "indices": [
+       27,
+       50
+      ],
+      "original": "https://t.co/D5Ut3loFO7",
+      "replacement": "https://www.langchain.com/careers",
+      "display": "langchain.com/careers"
+     }
+    ]
+   },
+   "location": "",
+   "banner_url": "",
+   "avatar_url": "https://pbs.twimg.com/profile_images/1569345624935485442/R67C4wCQ_200x200.jpg",
+   "joined": "Tue Jul 29 19:22:50 +0000 2014",
+   "protected": false,
+   "website": null,
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 13,
+  "retweets": 22,
+  "likes": 169,
+  "bookmarks": 346,
+  "quotes": 10,
+  "created_at": "Thu May 21 16:59:30 +0000 2026",
+  "created_timestamp": 1779382770,
+  "possibly_sensitive": false,
+  "views": 86925,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-05-21T16:59:30.000Z",
+   "modified_at": "2026-05-21T16:59:30.000Z",
+   "id": "2057309362889326593",
+   "title": "How Auth Proxy secures network access for LangSmith agent sandboxes",
+   "preview_text": "If you’ve ever worked at a large enterprise, you have probably seen the standard corporate laptop setup.\nThere’s endpoint protection, browser filtering, device management, network controls,",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABHI0NowEaAAAKAAIAAAAAoqCtagAA",
+    "media_id": "2057315598527496192",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 81.71,
+        "rgb": {
+         "blue": 253,
+         "green": 253,
+         "red": 253
+        }
+       },
+       {
+        "percentage": 6.5,
+        "rgb": {
+         "blue": 169,
+         "green": 218,
+         "red": 255
+        }
+       },
+       {
+        "percentage": 4.47,
+        "rgb": {
+         "blue": 255,
+         "green": 215,
+         "red": 166
+        }
+       },
+       {
+        "percentage": 3.12,
+        "rgb": {
+         "blue": 231,
+         "green": 249,
+         "red": 195
+        }
+       },
+       {
+        "percentage": 2.79,
+        "rgb": {
+         "blue": 254,
+         "green": 191,
+         "red": 207
+        }
+       }
+      ]
+     },
+     "original_img_height": 846,
+     "original_img_url": "https://pbs.twimg.com/media/HI0NowEaAAAO6bC.jpg",
+     "original_img_width": 2116
+    },
+    "media_key": "3_2057315598527496192"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "32jtd",
+      "text": "If you’ve ever worked at a large enterprise, you have probably seen the standard corporate laptop setup.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dgmfr",
+      "text": "There’s endpoint protection, browser filtering, device management, network controls, certificate stores, secret scanners… a long list of tools whose job is to stop an otherwise trusted employee from accidentally leaking credentials, installing a malicious package, or visiting the wrong page.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6qfjl",
+      "text": "That tooling exists because developers have broad access. They run code, install dependencies, and copy data between systems. They authenticate to internal and external services. A lot of enterprise security is built around making that powerful, open-ended environment safer.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e1ugv",
+      "text": "Agents change the scale and shape of this problem. You’re not just giving one developer a laptop. You may be spawning thousands, or eventually millions, of “untrusted developers” that can write code, run commands, install packages, and make network requests on your behalf.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fml8b",
+      "text": "For human developers, the environment often needs to stay open by default. Developers need to explore, debug, install tools, and reach new services as their work changes. For agents, the default can be different. If the task is known, the network can be narrower. If the agent only needs GitHub and an LLM provider, it should not be able to talk to every random host on the internet. If it needs a credential, that credential should not have to exist inside the runtime at all.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fliaq",
+      "text": "This is where sandbox networking becomes a first-class part of the agent harness.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cn1pc",
+      "text": "Introducing the sandbox Auth Proxy",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 19,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "b3omf",
+      "text": "LangSmith Sandboxes give agents isolated environments for running code and interacting with filesystems without affecting your main infrastructure. But isolation is only one part of the story. Agents still need to call external APIs like model providers, GitHub, package registries, internal services, data APIs, and more.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 18,
+        "offset": 4
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "c68nb",
+      "text": "The sandbox auth proxy is a way to control the boundary between agent-generated behavior and the rest of the world.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fd2ef",
+      "text": "Instead of putting API keys into the sandbox as environment variables or files, the proxy sits on the outbound network path and controls how sandboxed code interacts with external services. It can enforce policy for which destinations are allowed, what authentication is applied, and how requests are shaped before they leave the sandbox. Sandbox code makes a normal request to an external API, while credentials and access rules are handled outside the sandbox at the network layer.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 2,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "el88i",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2jptt",
+      "text": "Three things become much easier with this model:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "14dv",
+      "text": "Credentials stay out of the runtime. The agent can use an API without being able to read the API key, which reduces the damage from prompt injection, malicious dependencies, accidental logging, and model mistakes.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a8484",
+      "text": "Network access becomes explicit. If an agent should only talk to OpenAI, Anthropic, GitHub, or an internal API, that should be encoded as infrastructure policy rather than left to the agent’s judgment.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8jm9v",
+      "text": "Teams get a cleaner separation of concerns: the agent focuses on the task, the sandbox provides isolation, the proxy handles network authorization and credential injection, and the application or auth service handles user-scoped access and token refresh.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2tf1r",
+      "text": "This separation is important because agents are untrusted and you can’t review every branch they will take ahead of time. The safer pattern is to give them constrained environments where the possible actions are bounded by infrastructure, so the auth proxy keeps credentials out of the sandbox entirely.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "brnb4",
+      "text": "How it works",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "51eqr",
+      "text": "At a high level, the auth proxy is a controlled intermediary for sandbox egress, which looks like this:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "226ut",
+      "text": "The agent or sandboxed code makes an outbound request.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "caiot",
+      "text": "The request passes through Auth Proxy.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "98n0g",
+      "text": "Auth Proxy checks the configured policy for that destination.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1fjlp",
+      "text": "The proxy can block the request, allow it, or attach headers.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dbtbt",
+      "text": "The request continues to the destination without exposing credentials to the runtime.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 48,
+         "text": "api.openai.com",
+         "toIndex": 62
+        },
+        {
+         "fromIndex": 197,
+         "text": "api.github.com",
+         "toIndex": 211
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "92gtd",
+      "text": "A simple rule might say: when the sandbox calls api.openai.com, inject an `Authorization` header whose value comes from a LangSmith workspace secret. Another rule might say: when the sandbox calls api.github.com on `/repos/*` or `/user`, inject a GitHub token.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5lsnm",
+      "text": "Because we control the network for the sandbox, this is completely transparent. This is not implemented by hoping every language, package manager, SDK, or subprocess respects `HTTP_PROXY`. Not all runtimes behave the same way, and agents often execute arbitrary code paths you didn’t write.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 3,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "4fbvt",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fkerg",
+      "text": "Authenticate without handing credentials to your agent",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7fqoq",
+      "text": "The proxy supports many different policy configurations. One powerful one is the ability to inject headers into requests that match certain characteristics.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c5jon",
+      "text": "Headers can be configured with different types:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3acd",
+      "text": "`workspace_secret`: references a secret stored in LangSmith workspace settings",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6cb0l",
+      "text": "`plaintext`: stored and returned as-is, for non-sensitive headers",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "capj4",
+      "text": "`opaque`: write-only, encrypted at rest, and never returned by the API",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b3t48",
+      "text": "For example, in the example of the OpenAI rule, we can inject:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 4,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "bmlp5",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9toeu",
+      "text": "The sandbox code does not need to know the API key. It does not need an `.env` file. It does not need a secret mounted into its filesystem. It just calls the API, and the proxy adds the right header when the destination matches the configured rule.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3ve1f",
+      "text": "This is a better default for agent systems. A human developer may need direct access to a credential to debug a new integration. An agent usually does not. The agent needs the effect of the credential — the ability to call a specific API — not possession of the credential itself.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3q7eh",
+      "text": "That distinction becomes more important as the number of agent runs grows. With a single sandbox, a leaked key is bad, but for a fleet of sandboxes, putting credentials directly into runtimes is a significant risk. Every tool call, package install, log line, and file write is a possible credential exposure path. Header injection moves the credential out of that blast radius.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "47c6i",
+      "text": "Locking down the network",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fuai9",
+      "text": "Credentials are only half the network problem; agents also need egress policy because they can install dependencies, fetch scripts, call APIs, and follow instructions from untrusted content. If every sandbox has open internet access, a compromised or confused agent can reach places it shouldn’t.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6fhds",
+      "text": "The same proxy boundary that injects headers can also become the place where teams define which destinations are expected, like:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2egn0",
+      "text": "allowing the model provider API and blocking everything else",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fkg10",
+      "text": "allowing GitHub API paths the agent needs, but not arbitrary GitHub-adjacent domains",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fr9dp",
+      "text": "allowing a package registry, but only the internal mirror",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2fddd",
+      "text": "blocking known malicious or untrusted package registries",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dn2ud",
+      "text": "preventing accidental calls to unauthorized third-party services",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "31gsg",
+      "text": "This is especially important for package management. If a coding agent can run `pip install`, `npm install`, or `curl | bash`, it can fetch and execute code. The security question is not just whether the sandbox can contain execution, but whether you can control where that code comes from and where it can send data.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9ph9a",
+      "text": "Dynamic credentials for real production auth",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cpgse",
+      "text": "While integrating sandboxes with LangSmith Fleet, we realized that for advanced use cases, static configuration may not be sufficient. Fleet agents may need delegated access and OAuth token refreshes while still keeping the actual credential handling outside the agent runtime.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a0usi",
+      "text": "Other examples of advanced use cases include:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fo33k",
+      "text": "short-lived OAuth access tokens",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5ll7h",
+      "text": "per-user-scoped tokens",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "58hjb",
+      "text": "credentials minted by an internal auth service",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "29a7g",
+      "text": "tokens that need to be refreshed based on the destination or current user context",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 5,
+        "length": 34,
+        "offset": 41
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "fovff",
+      "text": "For these cases, the auth proxy supports dynamic credentials with callbacks.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "538a7",
+      "text": "Instead of putting all credential material into static rules, you configure a callback under `proxy_config`. When the sandbox makes a request to a matching host and the proxy does not have a cached credential, the proxy calls your callback endpoint with the target host and port. Your endpoint returns the headers to inject, and the proxy caches the result for a configured TTL.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3oca4",
+      "text": "The contract is simple: the callback returns a JSON object like:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 6,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "9nbub",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9mjdq",
+      "text": "The proxy injects those headers into the outbound request. If the callback fails, returns malformed JSON, or responds with a non-2xx status, the proxy fails closed and rejects the sandbox request rather than sending it without credentials. This is the pattern lets the sandbox network layer participate in auth flows without exposing refresh tokens or long-lived credentials to the sandbox.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "advvp",
+      "text": "What this unlocks next",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3eboc",
+      "text": "Once you control the sandbox network path, the proxy can become more than a credential injector, and there are a few natural extensions.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dvtbp",
+      "text": "DNS remapping: a team may want requests to public package registries to resolve to an internal Artifactory or package mirror instead. You may want to point LLM API requests towards an internal gateway. The agent still runs normal install commands, but the network layer points those requests at approved infrastructure.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cv5o5",
+      "text": "Network logging: if agents are doing meaningful work over long horizons, teams will want to know which services they called, which packages they fetched, and which domains they attempted to reach. Network logs become part of the audit trail for agent behavior.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2g5nn",
+      "text": "Request transformation: since the proxy sees outbound requests, it can eventually become a place to apply deterministic transformations, such as redacting PII, adding organization metadata, enforcing request shape, or blocking payloads that violate policy.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7782s",
+      "text": "The broader point is that agent infrastructure needs control planes that live outside the runtime and aren’t exposed to agent instructions and decisions.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "amsil",
+      "text": "The new default for agent egress",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fvnel",
+      "text": "Agents need credentials and network access to do useful work, but those capabilities should not require putting long-lived secrets or unrestricted internet access inside the runtime. Auth Proxy gives sandboxed agents a safer default by keeping credentials outside the environment, routing outbound traffic through a controlled layer, and applying policy consistently across languages, SDKs, package managers, and CLIs.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "77c9f",
+      "text": "The result is a sandbox model that gives agents access to the systems they need, while keeping credentials and network policy under platform control.",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 25,
+         "text": "https://www.langchain.com/langsmith/sandboxes",
+         "toIndex": 70
+        }
+       ]
+      },
+      "entityRanges": [
+       {
+        "key": 7,
+        "length": 45,
+        "offset": 25
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "848tg",
+      "text": "Try LangSmith Sandboxes: https://www.langchain.com/langsmith/sandboxes",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 15,
+         "text": "https://docs.langchain.com/langsmith/sandboxes",
+         "toIndex": 61
+        }
+       ]
+      },
+      "entityRanges": [
+       {
+        "key": 8,
+        "length": 46,
+        "offset": 15
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "be814",
+      "text": "Read the docs: https://docs.langchain.com/langsmith/sandboxes",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "8",
+      "value": {
+       "data": {
+        "url": "https://docs.langchain.com/langsmith/sandboxes"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "4",
+      "value": {
+       "data": {
+        "markdown": "```\n{\n  \"name\": \"Authorization\",\n  \"type\": \"workspace_secret\",\n  \"value\": \"Bearer {OPENAI_API_KEY}\"\n}\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "5",
+      "value": {
+       "data": {
+        "url": "https://docs.langchain.com/langsmith/sandbox-auth-proxy#dynamic-credentials-with-callbacks"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "6",
+      "value": {
+       "data": {
+        "markdown": "```\n{\n  \"headers\": {\n    \"Authorization\": \"Bearer <token>\",\n    \"X-Org-Id\": \"...\"\n  }\n}\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "url": "https://docs.langchain.com/langsmith/sandbox-auth-proxy"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "url": "https://www.langchain.com/langsmith/sandboxes"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "entityKey": "ac7a1309-2116-4a78-9075-40e5b6ec5c05",
+        "mediaItems": [
+         {
+          "localMediaId": "1",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2057315208574775296"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "7",
+      "value": {
+       "data": {
+        "url": "https://www.langchain.com/langsmith/sandboxes"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "3",
+      "value": {
+       "data": {
+        "entityKey": "c406e2a3-6dfc-4bb7-8650-b093dbc0f1a6",
+        "mediaItems": [
+         {
+          "localMediaId": "3",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2057315399990235136"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     }
+    ]
+   },
+   "media_entities": [
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHI0NSDYbsAAKAAIAAAAAoqCtagAA",
+     "media_id": "2057315208574775296",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 81.84,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 18.11,
+         "rgb": {
+          "blue": 255,
+          "green": 200,
+          "red": 127
+         }
+        }
+       ]
+      },
+      "original_img_height": 544,
+      "original_img_url": "https://pbs.twimg.com/media/HI0NSDYbsAAI2iO.jpg",
+      "original_img_width": 1133
+     },
+     "media_key": "3_2057315208574775296"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHI0NdMdb0AAKAAIAAAAAoqCtagAA",
+     "media_id": "2057315399990235136",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 88.13,
+         "rgb": {
+          "blue": 253,
+          "green": 253,
+          "red": 253
+         }
+        },
+        {
+         "percentage": 7.8,
+         "rgb": {
+          "blue": 193,
+          "green": 235,
+          "red": 249
+         }
+        },
+        {
+         "percentage": 2.36,
+         "rgb": {
+          "blue": 251,
+          "green": 192,
+          "red": 206
+         }
+        },
+        {
+         "percentage": 0.63,
+         "rgb": {
+          "blue": 224,
+          "green": 227,
+          "red": 185
+         }
+        },
+        {
+         "percentage": 0.59,
+         "rgb": {
+          "blue": 153,
+          "green": 208,
+          "red": 245
+         }
+        }
+       ]
+      },
+      "original_img_height": 932,
+      "original_img_url": "https://pbs.twimg.com/media/HI0NdMdb0AAE7Pd.jpg",
+      "original_img_width": 2116
+     },
+     "media_key": "3_2057315399990235136"
+    }
+   ]
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

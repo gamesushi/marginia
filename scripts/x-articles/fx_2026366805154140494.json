@@ -1,0 +1,3253 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/nicbstme/status/2026366805154140494",
+  "id": "2026366805154140494",
+  "text": "",
+  "raw_text": {
+   "text": "https://t.co/S4t0P4oiLE",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "nicbstme",
+   "url": "https://x.com/nicbstme",
+   "id": "1482049781719388165",
+   "followers": 51959,
+   "following": 654,
+   "likes": 6729,
+   "media_count": 594,
+   "name": "Nicolas Bustamante",
+   "description": "AI at @microsoft\n\nprev. CEO @fintoolx (acq. Microsoft), CEO @doctrine (Acq. LexisNexis). Views are my own.",
+   "raw_description": {
+    "text": "AI at @microsoft\n\nprev. CEO @fintoolx (acq. Microsoft), CEO @doctrine (Acq. LexisNexis). Views are my own.",
+    "facets": []
+   },
+   "location": "San Francisco",
+   "banner_url": "",
+   "avatar_url": "https://pbs.twimg.com/profile_images/1859460270613200898/thqbDVjW_200x200.jpg",
+   "joined": "Fri Jan 14 17:59:51 +0000 2022",
+   "protected": false,
+   "website": {
+    "url": "https://www.nicolasbustamante.com/",
+    "display_url": "nicolasbustamante.com"
+   },
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 29,
+  "retweets": 33,
+  "likes": 344,
+  "bookmarks": 770,
+  "quotes": 6,
+  "created_at": "Tue Feb 24 18:41:09 +0000 2026",
+  "created_timestamp": 1771958469,
+  "possibly_sensitive": false,
+  "views": 78600,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-02-24T18:41:08.000Z",
+   "modified_at": "2026-02-24T19:48:45.000Z",
+   "id": "2026355266309287936",
+   "title": "Lessons from Reverse Engineering Excel AI Agents",
+   "preview_text": "How different are these systems really? How much do they diverge from just giving a general purpose agent access to a spreadsheet?\nExcel AI agents are everywhere right now. Every major platform is",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABHB8Pkj9bUAAKAAIUkUxsmtRQBQAA",
+    "media_id": "2026355478142603264",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 88.54,
+        "rgb": {
+         "blue": 250,
+         "green": 250,
+         "red": 251
+        }
+       },
+       {
+        "percentage": 11.44,
+        "rgb": {
+         "blue": 128,
+         "green": 160,
+         "red": 101
+        }
+       }
+      ]
+     },
+     "original_img_height": 935,
+     "original_img_url": "https://pbs.twimg.com/media/HB8Pkj9bUAAVhYW.jpg",
+     "original_img_width": 2339
+    },
+    "media_key": "3_2026355478142603264"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d9jpb",
+      "text": "How different are these systems really? How much do they diverge from just giving a general purpose agent access to a spreadsheet?",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e5745",
+      "text": "Excel AI agents are everywhere right now. Every major platform is shipping one, and the demos all look the same: type a prompt, get a spreadsheet. I kept seeing new ones pop up and started wondering: is there actually a tech edge here, or is this going to be a pure distribution play where the biggest platform wins regardless of architecture? ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1cebn",
+      "text": "I reverse engineered three production Excel AI agents: Claude in Excel (Anthropic), Microsoft's Copilot Excel Agent, and Shortcut AI. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d67dp",
+      "text": "I dug into their tool schemas, stress tested their error handling, mapped their verification loops, and pushed each one to its limits. It was a lot of fun!",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b7el7",
+      "text": "I learned a lot. Claude's tool design is genuinely impressive. Shortcut has ambitious scaffolding, some of it quite clever. Microsoft's Copilot is not where it should be yet, but the \"yet\" matters more than the current state. I think Microsoft is gonna win ultimately. They are moving fast and have a lot of distribution.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "63mac",
+      "text": "Interestingly, these agents are not wrappers around an LLM. They are tool-calling agents with structured schemas, Python sandboxes, overwrite protection protocols, and carefully designed verification loops. The differences between them reveal fundamental tradeoffs in agent design that apply to every AI agent being built today, not just Excel.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dbl3p",
+      "text": "Here's what I'll cover:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 23,
+        "offset": 2,
+        "style": "Bold"
+       }
+      ],
+      "key": "2bt04",
+      "text": "- The Three Architectures - 14 structured tools vs. 2 raw tools vs. 11 tools with a helper API",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 29,
+        "offset": 2,
+        "style": "Bold"
+       }
+      ],
+      "key": "91mmo",
+      "text": "- How They See Your Spreadsheet - Lazy loading vs. eager loading, and why it matters more than the model",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 33,
+        "offset": 2,
+        "style": "Bold"
+       }
+      ],
+      "key": "endl",
+      "text": "- The Overwrite Protection Spectrum - Tool-enforced vs. behavioral, and only one gets it right",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 27,
+        "offset": 2,
+        "style": "Bold"
+       }
+      ],
+      "key": "8238j",
+      "text": "- The Two-Tier Tool Hierarchy - Why every agent needs a safe path and an escape hatch",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 24,
+        "offset": 2,
+        "style": "Bold"
+       }
+      ],
+      "key": "7f132",
+      "text": "- The Blind Agents Problem - Two out of three can't see your spreadsheet",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 25,
+        "offset": 2,
+        "style": "Bold"
+       }
+      ],
+      "key": "3r5f1",
+      "text": "- The Python Sandbox Bridge - Two isolated worlds connected by one agent",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 27,
+        "offset": 2,
+        "style": "Bold"
+       }
+      ],
+      "key": "e4aeu",
+      "text": "- The Bloomberg Formula Trick - Writing formulas for add-ins you don't control",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 26,
+        "offset": 2,
+        "style": "Bold"
+       }
+      ],
+      "key": "5vbt4",
+      "text": "- The Self-Verification Loop - How each agent checks its own work",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 37,
+        "offset": 2,
+        "style": "Bold"
+       }
+      ],
+      "key": "dkt4s",
+      "text": "- Memory, Simulation, and What's Broken - Features that ship before they work",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 12,
+        "offset": 2,
+        "style": "Bold"
+       }
+      ],
+      "key": "78nim",
+      "text": "- The DCF Test - Same prompt, three agents, three very different models",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 32,
+        "offset": 2,
+        "style": "Bold"
+       }
+      ],
+      "key": "2b8tk",
+      "text": "- What This Means for Agent Design - Five questions every agent builder must answer",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 23,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "2rjoj",
+      "text": "The Three Architectures",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "acug0",
+      "text": "The first surprise: the model matters less than the tools.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3lfqi",
+      "text": "All three agents I tested use frontier models. Claude in Excel runs Claude, obviously the only one locked to a single model provider. Microsoft's Copilot Excel Agent routes between Claude and GPT. Shortcut AI uses a mix of Anthropic and OpenAI models with routing abstracted away. Smart move from Microsoft and Shortcut to stay model agnostic: the model layer is commoditizing fast, and the ability to swap providers without rearchitecting is a real advantage.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2erk1",
+      "text": "What's not equivalent is the tool architecture. And that's where the real differences live.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "8ml0",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1771q",
+      "text": "Let me show you what each agent actually has access to.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 62,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "8h50c",
+      "text": "Claude in Excel: 14 tools (11 spreadsheet + 3 non-spreadsheet)",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bv0t7",
+      "text": "Claude has the most opinionated tool design. Each operation gets its own tool with a specific schema:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "6glq7",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5busn",
+      "text": "Each tool has a typed schema. `set_cell_range` takes a `cells` parameter: a 2D array where each cell object can contain `value`, `formula`, `note`, `cellStyles`, and `borderStyles`. Plus `allow_overwrite`, `explanation` (shown in the UI), `copyToRange` (for pattern expansion with formula translation), and `resizeHeight`/`resizeWidth`. The tool validates every parameter before executing. If something is wrong, it returns a structured error, not a JavaScript stack trace.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 51,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "a5d3p",
+      "text": "Microsoft's Copilot Excel Agent: 2 tools, raw power",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "af34",
+      "text": "Microsoft took a radically different approach. Two tools total.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 2,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "53efp",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fid0i",
+      "text": "Every spreadsheet operation funnels through one generic tool that generates and executes raw Office.js. Write a value? Generate Office.js. Create a chart? Generate Office.js. Format cells? Generate Office.js. The tool schema itself is remarkably minimal: a single `program` parameter of type string. No timeout, no error handling mode, no return format options. The code string is the entire interface.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bp7co",
+      "text": "The system prompt does impose structure: a progressive pattern of load initial state, apply changes, verify results, return confirmation. But within that template, the actual operations are freeform JavaScript.",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 165,
+         "text": "Excel.run",
+         "toIndex": 174
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d4phn",
+      "text": "This makes Copilot the most token efficient architecture of the three for simple tasks. A single tool call can pack an entire section of a financial model into one `Excel.run` block: headers, values, formulas, formatting, all in one shot. Fewer LLM round trips, lower latency. But it comes at a real cost.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e8seq",
+      "text": "The problem with running everything through raw code generation is threefold. First, the agent has to produce syntactically correct Office.js every single time. No typed parameters, no schema validation, no structured error messages. When something fails, you get a JavaScript stack trace instead of a clear explanation of which parameter was wrong. Second, there is no way to enforce safety at the tool level. Overwrite protection, input validation, range checking: all of that has to live in the generated code itself or in the system prompt, neither of which is reliable across millions of agent sessions. Third, debugging is harder. A 40-line Office.js script that fails on line 32 gives you far less signal than a structured tool call that rejects bad input before execution.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3750d",
+      "text": "That said, the architecture is straightforward to improve. There is nothing fundamentally complex about adding structured tools, parameter validation, or tool-level safety on top of the existing Office.js execution layer. Microsoft owns both Excel and the Office.js API surface. That is a massive platform advantage, and closing the gap is engineering work, not a research problem.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 49,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "gcrr",
+      "text": "Shortcut AI: 11 tools, one generic + rich helpers",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "g9dh",
+      "text": "Shortcut sits in the middle, but with an interesting twist. They also have one generic execution tool for spreadsheets, but they've built a rich helper API on top of it. Plus ten support tools for everything else.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 3,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "6s1fq",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ev6jh",
+      "text": "The key architectural insight: where Claude has 13 separate tools for different spreadsheet operations, Shortcut has 1 generic `execute_code` tool with a rich TypeScript API layered on top. It's architecturally closer to Microsoft's raw Office.js approach, but with much better developer ergonomics.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dul2g",
+      "text": "Shortcut also has the best UX of the three. Plan mode breaks complex requests into structured steps before executing. Queries are queued, so you can fire off multiple requests without waiting. And follow-up interactions present structured options that let you steer without re-prompting. Small details individually, but in practice they make multi-step workflows noticeably smoother than the other two.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "980pj",
+      "text": "Here's what the same operation looks like across all three:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 28,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "31rlo",
+      "text": "WRITING \"Revenue\" TO CELL A1",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 6,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "50j8p",
+      "text": "Claude:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 4,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "f5n5m",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 10,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "5fol5",
+      "text": "Microsoft:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 5,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "21pre",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 8,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "94c63",
+      "text": "Shortcut:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 6,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "77r4s",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3jhje",
+      "text": "Three ways to write \"Revenue\" to a cell. The difference isn't the result. It's what happens when something goes wrong, and how many tokens it costs to get there.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "vl36",
+      "text": "Microsoft's approach is the most token efficient for simple operations: one tool call can write an entire section of a financial model. Claude's structured tools add overhead per operation but provide validation and automatic verification at every step, which pays off in complex models where a single wrong cell reference cascades across 50 formulas. Shortcut sits in between: cleaner developer ergonomics than raw Office.js, but without Claude's tool-level safety. For a quick formatting task, Copilot wins on speed. For a 500-row DCF with cross-sheet references, Claude's architecture is better suited to catch errors before they compound.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 29,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "6tlhu",
+      "text": "How They See Your Spreadsheet",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ed2h2",
+      "text": "Most people assume Excel AI agents can see your spreadsheet. They can't.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "68nl3",
+      "text": "When you open Claude in Excel and type \"analyze this data,\" Claude doesn't receive a snapshot of your workbook. It receives a tiny metadata summary. Sheet names, dimensions, which sheet is active, what cell you have selected. That's it. No values. No formulas. No formatting.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6ed4l",
+      "text": "WHAT CLAUDE ACTUALLY RECEIVES PER MESSAGE",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 7,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "b02gq",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e0buh",
+      "text": "This is lazy loading. Claude knows a sheet called \"DCF\" exists with 45 rows and 12 columns, but it has no idea what's in any of those cells until it explicitly calls `get_cell_ranges` or `get_range_as_csv`.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "724n5",
+      "text": "Microsoft's agent does the opposite. It gets eager loaded with a preview of actual values from the used ranges:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "38uu",
+      "text": "WHAT MICROSOFT'S AGENT RECEIVES PER MESSAGE",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 8,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "avis7",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4dapc",
+      "text": "Shortcut uses lazy loading like Claude: sheet names and used ranges, no values upfront.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3690n",
+      "text": "The tradeoff is real:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 9,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "auat9",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8m8mv",
+      "text": "For a quick \"what's in cell B5?\" question, eager loading wins. The agent already has the value. For a complex financial model with 50 sheets and 100K rows, lazy loading wins. You don't want 100K cells of context when the agent only needs to read 200 of them.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3g9gq",
+      "text": "This matters more than most people realize. Context isn't free. Every token costs money, adds latency, and past a certain point, actually makes the model dumber. I wrote about this in detail in my article on the LLM Context Tax. Lazy loading is a context management strategy disguised as a technical implementation detail.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 33,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "7lf7b",
+      "text": "The Overwrite Protection Spectrum",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "lk7g",
+      "text": "This is the most important design decision in the entire architecture, and the one that separates good agent design from bad.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e0u7p",
+      "text": "The question is simple: what happens when an AI agent tries to write data into cells that already contain data?",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7aoq7",
+      "text": "All three agents answer this question differently. The differences reveal fundamentally different philosophies about where safety should live in an AI system.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3oc7u",
+      "text": "OVERWRITE PROTECTION: THREE PHILOSOPHIES",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 10,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "fught",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f4njf",
+      "text": "Let me walk through Claude's protocol because it's the most sophisticated. When Claude calls `set_cell_range` to write to a range that already contains data:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 7,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "f0hk1",
+      "text": "Step 1: Claude calls `set_cell_range` with `allow_overwrite: false` (the default).",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 7,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "dko31",
+      "text": "Step 2: The tool detects existing data. Instead of writing, it returns an error: \"These cells contain data: A1='Revenue', A2=1500000, A3='=A2*1.1'. Cannot overwrite without permission.\"",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 7,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "1k76i",
+      "text": "Step 3: Claude reads the error, sees what's there, and presents it to the user: \"This range already contains a revenue projection. The values are [shows values]. Do you want me to overwrite them?\"",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 7,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "7qa23",
+      "text": "Step 4: User approves.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 7,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "21seg",
+      "text": "Step 5: Claude retries with `allow_overwrite: true`. Now the write succeeds.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "71pkn",
+      "text": "The critical insight: the blocking is in the tool, the consent is in the prompt. When `allow_overwrite` is omitted, the API physically refuses the write. But the tool doesn't check whether user consent was actually obtained. If Claude passed `allow_overwrite: true` without asking, the write would succeed. There's also an exception path: if the user's original request uses explicit overwrite language (\"replace\", \"overwrite\", \"change the existing value\"), Claude can skip the consent flow. Still, the default-deny at the API level means accidental overwrites require an active decision, not an accidental omission. This is the difference between a guardrail and a suggestion.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 61,
+        "offset": 79,
+        "style": "Italic"
+       },
+       {
+        "length": 70,
+        "offset": 155,
+        "style": "Italic"
+       }
+      ],
+      "key": "7lk6h",
+      "text": "Microsoft's agent currently has no overwrite protection. I asked it directly: \"When you write to cells that already have data, what happens?\" The answer: \"I just overwrite. There's no blocking mechanism or confirmation dialog.\"",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 108,
+        "offset": 31,
+        "style": "Italic"
+       }
+      ],
+      "key": "9mgqr",
+      "text": "Shortcut's system prompt says \"Do not overwrite existing data, especially existing user-filled data unless explicitly requested by the user.\" But the API itself will happily overwrite anything. The protection exists only in the model's compliance with a text instruction.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1aq0c",
+      "text": "If you're building any AI agent that modifies user data, this is the lesson: behavioral safety fails. Models skip instructions. They hallucinate. They get confused in long conversations. The only reliable safety is structural safety, baked into the tool interface itself.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 27,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "6rlrk",
+      "text": "The Two-Tier Tool Hierarchy",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6kka3",
+      "text": "Every Excel agent I tested has some version of the same pattern: a safe path for common operations and an escape hatch for everything else.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 11,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "86ks6",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a45q",
+      "text": "Claude's system prompt has an explicit hierarchy: always prefer structured tools, only escalate to `execute_office_js` when the structured tools can't do it. Conditional formatting, data validation, sorting, filtering, named ranges, those go through the escape hatch because there aren't structured tools for them yet.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ansg0",
+      "text": "Shortcut's version is subtler. They have one `execute_code` tool, but the helper API inside it creates a de facto two-tier system. `sheet.setCell()` and `sheet.addChart()` are the safe path: clean, validated, well-documented in the system prompt. Raw Office.js calls inside `execute_code` are the escape hatch. One subtle difference: raw Office.js errors include a `.code` property (e.g., `\"ItemNotFound\"`) that the helper API strips away, making the escape hatch slightly more debuggable for experienced developers but less user-friendly.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6qbem",
+      "text": "Microsoft operates entirely in escape hatch mode. There is no structured safe path yet. Every operation, from writing \"hello\" to cell A1 to building a 20-chart dashboard, goes through the same raw Office.js tool. The agent generates a full JavaScript program every single time.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7l4if",
+      "text": "This pattern isn't unique to Excel agents. It appears everywhere in agent design:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5tvd6",
+      "text": "THE TWO-TIER PATTERN ACROSS AI AGENTS",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 12,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "fnejt",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c2ufa",
+      "text": "The principle: constrained tools for common operations (with validation, safety checks, and structured responses). Raw power for edge cases (when the structured tools can't do it). The ratio matters. Too many structured tools and the agent gets slow, making many small calls. Too few and you lose the guardrails. Claude's 10 structured spreadsheet tools + 1 escape hatch is a deliberate bet that guardrails are worth the extra tool calls.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 24,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "dpsq5",
+      "text": "The Blind Agents Problem",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "228th",
+      "text": "I asked each agent: \"Can you see what the spreadsheet looks like? The formatting, the colors, the chart layouts?\"",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ft76d",
+      "text": "Claude: \"No. I work entirely from structured data representations. I cannot see colors, visual layouts, or the rendered appearance of charts.\"",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2rf5b",
+      "text": "Microsoft's agent: \"No. I can't see images or compare visually.\"",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a34iu",
+      "text": "Shortcut AI: \"Yes.\"",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5k6fg",
+      "text": "Wait, what?",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1kob2",
+      "text": "Shortcut has a `take_screenshot` tool that captures actual pixels from the workbook and sends them to a vision LLM (either gemini-3-flash-preview or claude-haiku-4-5-20251001, depending on routing). It can see formatting, colors, chart layouts, cell alignment, visual anomalies.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "36tbu",
+      "text": "THE VISION GAP",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 13,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "6s0pk",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {
+       "hashtags": [
+        {
+         "fromIndex": 88,
+         "text": "0000FF",
+         "toIndex": 95
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d0gb9",
+      "text": "Think about what blindness means in practice. Claude can tell you a cell has font color #0000FF (blue). It can't tell you the blue is nearly invisible against a dark background. It can create a chart with correct data. It can't tell you the chart is overlapping a table. It can apply formatting rules perfectly. It can't tell you the result looks wrong.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "44iq3",
+      "text": "When I asked both Claude and Microsoft's agent what their #1 desired improvement would be, both gave the same answer: visual feedback. They know they're blind. Shortcut's agent said its #1 wish is even more vision, the ability to look at the workbook after every action, not just on demand.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fupjb",
+      "text": "This is going to be a defining capability for the next generation of agents. Not just Excel agents. Any agent that modifies visual output (websites, documents, presentations, dashboards) needs to see the result. Structured data tells you what's there. Vision tells you if it's right.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 28,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "6rr6b",
+      "text": "## The Python Sandbox Bridge",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "be5pk",
+      "text": "Both Claude and Shortcut have Python sandboxes. Microsoft doesn't. This matters because some operations are dramatically easier in Python than in Excel formulas. Statistical analysis. PDF parsing. Data transformation. Complex calculations.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7vng7",
+      "text": "But here's the architectural challenge: the Python sandbox and the Excel environment are completely isolated from each other. They're two separate worlds.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "69o4a",
+      "text": "THE TWO WORLDS",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 14,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "b0anh",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9u21c",
+      "text": "Shortcut has a clean bridge mechanism using a `store` variable:",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 60,
+         "text": "store.data",
+         "toIndex": 70
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cmn2f",
+      "text": "1. `execute_code` (TypeScript) reads data from Excel, sets `store.data = someArray`",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "93r7b",
+      "text": "2. `bash_command` (Python) reads it via `from_store: {\"data\": \"input.json\"}` which materializes the data as a file at `/workspace/input.json`",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dq7i5",
+      "text": "3. Python processes it, writes output via `to_store: \"result\"` (saves stdout to store)",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9l987",
+      "text": "4. `execute_code` reads `store.result` and writes it back to Excel",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6kfbj",
+      "text": "Claude does the same thing but less formally. The agent reads data using structured tools, passes it to the Python sandbox via `bash_code_execution`, gets the result, and writes it back using structured tools. Claude is the intermediary shuttling data between two worlds that can't talk to each other.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3dgbo",
+      "text": "Microsoft has no sandbox yet. No Python, no pandas, no PDF parsing. If you ask it to process a PDF and put the data into Excel, it can't. If you ask it to run a statistical analysis more complex than what Excel formulas support, it can't. The sandbox is the single biggest capability gap between Microsoft and the other two.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5do6l",
+      "text": "An interesting detail: Shortcut's sandbox runs on GCS (Google Cloud Storage) infrastructure. The filesystem at `/workspace/`, `/skills/`, and `/memories/` is cloud-mounted, not local. This means no append operations. You can't use `>>` or `tee -a`. You have to read the entire file, modify it in memory, and overwrite. A small quirk that reveals the infrastructure underneath.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 27,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "b7de3",
+      "text": "The Bloomberg Formula Trick",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6v22k",
+      "text": "One of the cleverest patterns I found is how Claude handles financial data terminals. Bloomberg, FactSet, Capital IQ, and Refinitiv all have Excel add-ins that resolve proprietary formulas. Claude can't access these terminals directly. But it can write formulas that the user's own add-in will resolve.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "84ort",
+      "text": "The trick: Claude writes `=BDP(\"AAPL US Equity\", \"PX_LAST\")` into a cell. If the user has Bloomberg Terminal installed, the Bloomberg add-in resolves the formula and fills in Apple's last price. Claude doesn't need Bloomberg access. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 48,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "cmqlq",
+      "text": "It just needs to know the formula syntax. Smart!",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "693np",
+      "text": "If the formula errors out (because the user doesn't have Bloomberg), Claude automatically falls back to web search. The source hierarchy is strict and explicit in the system prompt: only company IR pages, official press releases, SEC filings, and regulatory disclosures are approved. Yahoo Finance, Seeking Alpha, Macrotrends, Wikipedia, and \"any website that is not the company itself or a regulatory filing system\" are rejected by default. Claude's system prompt also contains detailed formula documentation for Bloomberg (`=BDP`, `=BDH`, `=BDS`), FactSet (`=FDS`, `=FDSH`), Capital IQ (`=CIQ`, `=CIQH`), and Refinitiv (`=TR`), including field codes, usage limits, and syntax rules.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9v53i",
+      "text": "Shortcut supports 18+ financial data terminal syntaxes, each stored in dedicated skill files at `/skills/default/integrations/`: Bloomberg, FactSet, Capital IQ, Refinitiv, Morningstar, PitchBook, Preqin, AlphaSense/Tegus, Nasdaq Data Link, QuickFS, Calcbench, Visible Alpha, Moody's, ICE, and more. Microsoft's agent can also write Bloomberg formulas through raw Office.js, but without any of Claude's formula documentation or Shortcut's dedicated skill files. It can write `=BDP(...)` as a string to a cell, but it can't verify the add-in is installed, can't authenticate, and has no structured knowledge of terminal-specific syntax or field codes.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "djno5",
+      "text": "This pattern is more broadly interesting than it seems. It's an agent operating in an environment with other tools it can't directly control, writing instructions (formulas) that another system (Bloomberg) will execute. The agent is essentially programming another agent through the shared medium of the spreadsheet. We're going to see a lot more of this as agents start operating in environments populated by other agents.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 26,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "9b7ba",
+      "text": "The Self-Verification Loop",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8u5qv",
+      "text": "Financial models can't be wrong. A portfolio manager at a $2B fund who gets a wrong number from your AI agent doesn't come back. This makes verification architecture critical.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dn26t",
+      "text": "Each agent handles verification differently, and the differences reveal a lot about design maturity.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 49,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "m7gc",
+      "text": "Claude: Verification baked into the tool response",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "eddge",
+      "text": "When Claude writes formulas using `set_cell_range`, the tool automatically reads back the computed values and returns them as `formula_results`. Claude doesn't have to do anything extra. The verification data is right there in the response.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "g4ve",
+      "text": "CLAUDE'S VERIFICATION (ZERO EXTRA COST)",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 15,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "43oer",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {
+       "hashtags": [
+        {
+         "fromIndex": 79,
+         "text": "VALUE",
+         "toIndex": 85
+        },
+        {
+         "fromIndex": 90,
+         "text": "REF",
+         "toIndex": 94
+        },
+        {
+         "fromIndex": 99,
+         "text": "NAME",
+         "toIndex": 104
+        },
+        {
+         "fromIndex": 109,
+         "text": "DIV",
+         "toIndex": 113
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6b675",
+      "text": "The system prompt instructs Claude to check `formula_results` for errors like `#VALUE!`, `#REF!`, `#NAME?`, `#DIV/0!`, and unexpected values. This happens in the same round-trip as the write. No extra tool call. No extra latency. No extra tokens.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 35,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "enq56",
+      "text": "Shortcut: Manual verification cycle",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "47lhe",
+      "text": "Shortcut has to do it explicitly: write values, call `workbook.calculate()` to force Excel to recompute, then read back the values with a separate tool call to verify.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7fbh3",
+      "text": "SHORTCUT'S VERIFICATION (MANUAL BUT BATCHABLE)",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 16,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "8gres",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e23e3",
+      "text": "One to two tool calls, not three. The write, calculate, and read can share a single `execute_code` block since Shortcut's generic execution tool allows arbitrary code composition. Still manual and still requires the agent to choose to verify, but more efficient than separate tool calls.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 37,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "fc40i",
+      "text": "Microsoft: Verify if you remember to!",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 195,
+         "text": "Excel.run",
+         "toIndex": 204
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5no9d",
+      "text": "Microsoft's agent can verify within the same tool call. The system prompt instructs a progressive pattern: load initial state, apply changes, verify results, return confirmation, all inside one `Excel.run` block. A write followed by `range.load('values'); await context.sync();` gives you the computed results without a separate tool call.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bdtuu",
+      "text": "In practice, though, verification is optional and behavioral. The agent admitted it doesn't always verify: simple operations often skip the read-back step, and there's an implicit efficiency pressure since longer code means more potential for bugs in the code itself. With aggressive batching, verification often gets deprioritized in favor of speed.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dm7qj",
+      "text": "VERIFICATION APPROACHES COMPARED",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 17,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "22ioq",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "32guh",
+      "text": "Claude's approach is the most elegant because it makes the right thing the easy thing. The agent doesn't have to remember to verify. Verification happens automatically. This is the same principle as the overwrite protection: if a safety-critical behavior depends on the model choosing to do it, eventually it won't.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 37,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "bq9ls",
+      "text": "Memory, Simulation, and What's Broken",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9uf05",
+      "text": "Shortcut AI is the most ambitious of the three agents. It ships features that Claude and Microsoft don't have. Some of them work. Some of them don't.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 38,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "cd2do",
+      "text": "Persistent Memory: Real, but primitive",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5vn6m",
+      "text": "Both Claude and Microsoft's agent have zero memory across sessions. Close the chat, everything is gone.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "94mtq",
+      "text": "Shortcut has persistent memory. It's real. I verified it. But it's also the simplest possible implementation: writing to files.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "21lcl",
+      "text": "SHORTCUT'S MEMORY ARCHITECTURE",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b7lr8",
+      "text": "/memories/",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "mi6u",
+      "text": "├── MEMORY.md              Curated preferences and context",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "385k7",
+      "text": "├── 2026-02-21.md          Daily session notes",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "edf89",
+      "text": "└── traces/",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7kd3q",
+      "text": "└── {workbook_id}/",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7vq9",
+      "text": "└── {date}/",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "49tok",
+      "text": "└── {thread_id}.json   Raw conversation trace",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9j29g",
+      "text": "Three layers. `MEMORY.md` is curated, things the agent decides are worth remembering. Daily notes are automatic. Traces are raw JSON dumps of every conversation.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4425d",
+      "text": "The system prompt instruction is beautifully pragmatic: \"Your context is limited. If you want to remember something, WRITE IT TO A FILE.\" No fancy vector database. No embeddings. No semantic search. Just files. It works because the agent can read them back, and it's honest about the limitation it's solving.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 32,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "dbd4e",
+      "text": "Simulation: Real, and impressive",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a7nn4",
+      "text": "Shortcut can create a copy of your workbook on a headless server and run operations against it without touching your real data. The tool is `prepare_headless_session`. It creates a snapshot, gives a subagent read/write access to the copy, and the subagent can experiment freely.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "jlp8",
+      "text": "I verified this with a live demo. The simulation agent wrote data to cell C1 on the copy. The real workbook was unaffected. This is genuinely useful for complex operations where you want to test before committing.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1utiq",
+      "text": "Neither Claude nor Microsoft has anything like this so kudos to Shortcut!",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 37,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "7nf42",
+      "text": "Checkpoint/Restore: Ships, but broken",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bal0v",
+      "text": "Shortcut claims checkpoint/restore capability, the ability to save a workbook state and roll back if something goes wrong. The API exists: `general.restoreCheckpoint(id)`. But during live testing, the agent admitted that checkpoint IDs are not surfaced back after creation. You can call the API, but you never get the ID you'd need to actually restore anything.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "edb3u",
+      "text": "This is a feature that exists in the code but doesn't work in practice. I appreciate the honesty. Most products would have listed it as a feature on the marketing page without mentioning it's broken.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 37,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "3dp3q",
+      "text": "SEC EDGAR Pipeline: Surprisingly real",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1emak",
+      "text": "I was skeptical when Shortcut claimed \"SEC EDGAR integration.\" Most agents just do a web search and scrape whatever comes up. But Shortcut has a dedicated pipeline:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2ihk7",
+      "text": "SHORTCUT'S SEC EDGAR PIPELINE",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 18,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "dn7d2",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d81jp",
+      "text": "Pre-built skill file at `/skills/default/sec-edgar/` with a dedicated Python conversion script. Playwright with real Chrome (not Chromium, SEC blocks headless Chromium with 403s) for HTML-to-PDF conversion. Why not parse the HTML directly? SEC filings contain inline XBRL (HTML with embedded XML tags) that creates noise for LLMs. Around 34% of filings have XBRL tagging errors, and the narrative content (MD&A, Risk Factors) isn't captured in XBRL at all. Chrome rendering resolves all of this into a clean visual representation, and the document reader subagent extracts from that. Pragmatic and clever.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e39cq",
+      "text": "Neither Claude nor Microsoft has anything comparable. Claude falls back to web search for SEC filings. Microsoft can't process PDFs at all.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cidf8",
+      "text": "But the SEC pipeline is just one example of something bigger. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ei6ga",
+      "text": "Shortcut has a Skills library: a marketplace of community-created and default skills that encode domain expertise as reusable agent workflows. The default skills include SEC EDGAR, financial terminal integrations, PDF extraction, and PowerPoint creation. The community skills are where it gets interesting: `financial-modeling-skill` (254 installs), `formatting-refinement` (157 installs), `deck-builder` (120 installs), `lbo-best-practices` (99 installs), `model-grader` (97 installs), `excel-model-audit` (86 installs). ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f6kgl",
+      "text": "There are skills for amortization schedules under ASC 805, purchase price allocation, bank statement ETL, Chapter 11 bankruptcy time entries, and nonprofit NTEE code lookups. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ai5io",
+      "text": "Users can also upload their own templates which I like!",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a9bl9",
+      "text": "This is the most concrete example I found of what \"skills as moat\" actually looks like. Each skill is a structured workflow with domain-specific knowledge that makes the agent better at a narrow task than a general-purpose agent could ever be. And the install counts show compounding adoption: the more users install a skill, the more validated it becomes, the more new users trust it.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 54,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "km7p",
+      "text": "The DCF Test: Same Prompt, Three Very Different Models",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9vph3",
+      "text": "I gave each agent the same prompt on a blank workbook: \"Create a detailed 10-year DCF valuation model for Apple (AAPL). I need professional-grade output with assumptions, revenue build-up, free cash flow projections, terminal value, and an implied share price.\" Same starting point. No additional guidance.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 46,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "2e3k6",
+      "text": "Shortcut: The analyst who asks before building",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f1r5s",
+      "text": "Shortcut didn't start building. It asked three questions. Sheet layout: single sheet or multi-tab? Revenue granularity: segment-level or top-line only? Terminal value: perpetuity growth, exit multiple, or both? Each question came with a recommendation and a rationale.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3cccg",
+      "text": "The second question was the most telling. Shortcut recommended segment-level revenue (iPhone, Mac, iPad, Wearables, Services) over a blended top-line because \"Services is growing 2-3x hardware and carries ~70% gross margins vs ~36% for products. Modeling segments separately gives you a much more credible margin trajectory.\" That's not a generic suggestion. That's a real modeling insight that changes the output.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fe3ab",
+      "text": "After the Q&A, plan mode kicked in. A structured todo list appeared with 7 items. The agent researched Apple's financials, then built section by section: assumptions, segment revenue with individual growth rates per segment per year, income statement with product vs. services COGS split, FCF, terminal value, sensitivity table. It used FY2025 actuals as the base year ($416B revenue). After building, it took screenshots of the finished model and ran them through a vision LLM to verify the formatting looked correct. It saved my preferences to memory for next time.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5cf8r",
+      "text": "I opened the file and audited every formula. Zero errors. Every single formula independently verified correct. The sensitivity table is self-contained: each cell recalculates the entire DCF at its specific WACC and terminal growth rate, with proper discounting of both the FCF stream and terminal value. Standard financial border conventions throughout (thin top + double bottom for totals). The only issues are minor: no freeze panes, and interest expense is hardcoded at 0.7% of revenue rather than broken out as an explicit input.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d6p0v",
+      "text": "The implied share price: $187 vs. $263 current. The segment build is the reason this number is more defensible than the other two. Services revenue growing faster at higher margins drives a margin expansion story that a blended top-line assumption completely misses.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 30,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "cqov4",
+      "text": "Claude: The methodical auditor",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a1t80",
+      "text": "Claude also asked before building: seven clarifying questions covering base year data, growth rates, WACC, terminal growth, margin assumptions, buyback modeling, and sensitivity tables. Each came with a sensible default. I said \"go\" and let it run with defaults.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4hcga",
+      "text": "What followed was a long sequence of individual operations. Six web searches to nail down Apple's exact financials from official filings. Multiple calls to create sheets and get sheet IDs. Then section by section: title, assumptions header, assumptions values, projection headers, year headers, growth rates, revenue row, gross margin, COGS, operating expenses, EBIT, FCF bridge, discount factors, terminal value, equity bridge, sensitivity table. Each section was a separate `set_cell_range` call with schema validation.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "47to0",
+      "text": "The sensitivity table was where the architecture showed its seams. Claude's structured tools write to specific ranges. Building a 7x7 sensitivity matrix where each cell contains a formula that recalculates the entire DCF at different WACC and terminal growth combinations required complex cross-sheet formulas. The first attempt failed. Claude had to clear the range and rebuild with a different formula approach using Python to generate the correct formulas. This is the kind of complexity that structured tools aren't optimized for: the tool validates each cell, but it can't help the agent reason about the formula logic itself.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6gnrn",
+      "text": "At the end, Claude read back every key output to verify: Revenue $391B, EBIT $123B, Year 10 UFCF $166B, PV of FCFs $846B, PV of Terminal Value $1,022B, Enterprise Value $1,868B, Implied Price $118.43. Every number checked against expectations. The auto-verification from `formula_results` caught errors along the way, but the final read-back was the agent choosing to do a full audit pass, structural safety plus behavioral thoroughness.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "jbs6",
+      "text": "I audited the file. All formulas correct. The sensitivity table uses elegant SUMPRODUCT array formulas across two sheets, all 49 cells verified. One issue: Claude defined an \"Annual Share Buyback Rate = 2.5%\" as a blue input cell but never referenced it in any formula. Shares stay flat at 15,408mm for 10 years. For a company that buys back $90B+ annually, this meaningfully understates per-share value. The input exists, the wiring doesn't. This is the kind of bug that structured tools can't catch: the tool validated the cell write perfectly, but the agent forgot to use the value it created.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "flokm",
+      "text": "Implied share price: $118 vs. $265 current. Used FY2024 as base year and blended top-line growth tapering from 5% to 3%. No segment build means no Services mix shift, which explains why the valuation is lower than Shortcut's.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 41,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "bmm02",
+      "text": "Copilot: The fast builder who doesn't ask",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dr506",
+      "text": "Copilot didn't ask a single question. It went straight to building. No clarification on assumptions, no layout preferences, no methodology choice. It decided for you: top-line revenue, single sheet, perpetuity growth terminal value.",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 266,
+         "text": "Excel.run",
+         "toIndex": 275
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3svq0",
+      "text": "The build was fast. A handful of massive Office.js scripts, each one constructing an entire section of the model: assumptions and WACC calculation in one block, revenue projections in another, FCF build in another, terminal value and equity bridge in another. Each `Excel.run` block was a complete program that created headers, wrote values, applied formulas, and set formatting in a single transaction.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "19f23",
+      "text": "Copilot also added something the other two didn't: editorial commentary. After the model, it explained why Apple trades above DCF fair value, citing the $110B buyback program, 15%+ Services growth, ecosystem lock-in, and AI optionality. Useful context, but not what was asked for. It's a reminder that with no structured tools constraining the output, the agent decides what \"professional-grade\" means.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b17vd",
+      "text": "Then I opened the file and audited every formula. This is where the architecture differences become tangible.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 6,
+        "offset": 122,
+        "style": "Italic"
+       }
+      ],
+      "key": "20dhg",
+      "text": "The sensitivity table has a structural flaw. Each cell references `$B$77`, which is the sum of PV of FCFs computed at the *base* WACC of 9.04%. When the table varies WACC across rows, it only re-discounts the terminal value. The 10-year FCF stream stays frozen at the base WACC. This is a conceptual error: the table understates how sensitive the implied price is to WACC changes. A correct sensitivity table (like Shortcut's and Claude's) recalculates all 10 discount factors at each WACC. This would not pass a professional audit.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f2p96",
+      "text": "The methodology notes at the bottom of the model contradict the actual inputs. The notes say revenue growth is 5%/4%/3%, the model uses 6%/5%/3.5%. The notes say terminal growth is 2.5%, the model uses 3.0%. The notes say operating margin is 31.5%, the model uses 32%. Three mismatches. The model was likely adjusted after the notes were written, and without a verification pass, the inconsistency shipped.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1rb9s",
+      "text": "There's also a formula error in the FCF growth calculation (L58 divides by the current year instead of the prior year), the Bear/Bull scenario prices are hardcoded text strings rather than computed from the scenario assumptions above them, and the \"Projection Period = 10\" cell is formatted as a percentage, displaying as \"1000.00%\".",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "46tqp",
+      "text": "None of these are catastrophic individually. But collectively they paint a picture. Without auto-verification, without a Python sandbox to cross-check calculations, without vision to catch the formatting bug, errors accumulate. Copilot generates large Office.js programs that write entire sections at once. When a formula is wrong inside a 40-line script, nothing catches it. The tool executed successfully. The code ran. The values are just wrong.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bvi6n",
+      "text": "This isn't a fundamental limitation. Microsoft owns Excel and the Office.js API. Adding structured tools with parameter validation, auto-verification that returns computed values after writes, a Python sandbox for cross-checking, these are engineering investments, not research problems. The gap between Copilot's current output quality and what the other two produce will be closed fast imo.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8uubs",
+      "text": "Implied share price: $123 vs. $265 current. Similar to Claude's result because it also used blended top-line growth without a segment build.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 21,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "c1e8l",
+      "text": "What the test reveals",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d7ggl",
+      "text": "The three implied prices ($187, $118, $123) aren't right or wrong. They're outputs of different modeling choices. And the most important modeling choice, segment-level vs. top-line revenue, was only surfaced by the agent that asked before building.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9h7cm",
+      "text": "THE DCF TEST: HOW EACH AGENT WORKS",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 19,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "d7561",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4dnvi",
+      "text": "The segment build matters, but the file audit matters more. A finance professional reviewing these three outputs would notice the segment granularity first. Then they'd start checking formulas. Shortcut's model passes a cell-by-cell audit. Claude's model passes with one oversight (the unused buyback input). Copilot's model has a broken sensitivity table, mismatched notes, a formula error, and decorative features that don't compute.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6leq9",
+      "text": "The quality gap maps directly to the architecture. Shortcut's plan mode caught the modeling decision upfront. Its vision verified the output. Its structured todo list kept the build organized. Claude's auto-verification caught formula errors in real time via `formula_results`, and the agent chose to do a full audit read-back at the end. Copilot generated large Office.js scripts with no verification layer. When a formula inside a 40-line script is wrong, nothing in the architecture catches it. The tool executed successfully. The code ran without errors. The output is just incorrect.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "acik7",
+      "text": "Every architectural difference discussed in this article showed up in this one exercise. The agent with structured tools caught formula errors. The agent with vision caught formatting issues. The agent with memory will remember that I prefer segment-level builds next time. The agent without those capabilities was fastest but produced the least reliable output.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 32,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "3q8hj",
+      "text": "What This Means for Agent Design",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3k9gm",
+      "text": "These aren't just Excel agents. They're three different answers to five universal questions that every AI agent must answer:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bfdeh",
+      "text": "THE FIVE QUESTIONS EVERY AGENT MUST ANSWER",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 20,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "3mbhe",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ftv5v",
+      "text": "These questions apply whether you're building an Excel agent, a coding agent, a customer support agent, or a research agent. The answers define your agent's personality: cautious or fast, granular or batched, safe or powerful.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ei1e9",
+      "text": "I think about this differently because of what we build at Fintool. We output a lot of Excel today. But our bet is that the future is headless: the end user won't spend much time inside Excel or PowerPoint. These are delivery formats, not the workspace. That changes which tradeoffs matter. If the spreadsheet is the final product where users live and edit, tool-enforced safety and visual verification are critical. If the spreadsheet is an output artifact from a larger agentic workflow, token efficiency and raw speed matter more.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8h5i7",
+      "text": "Here's my take after digging into these architectures:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 56,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "4ed1",
+      "text": "Claude's tool-enforced safety is the most mature design. Overwrite protection that lives in the tool, not the prompt. Verification that happens automatically, not optionally. This is the approach that scales. When you're running millions of agent sessions, you can't rely on the model choosing to be careful every time. The architecture has to enforce it.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 58,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "1htco",
+      "text": "Shortcut's ambition points to where all agents are headed. Vision, persistent memory, simulation, multi-agent orchestration. These aren't gimmicks. An agent that can see its own output, remember your preferences, and test changes before committing them is fundamentally more capable than one that can't. Some of these features are half-baked today (checkpoint is broken, memory is file dumps). They won't be for long.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 58,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "fpimh",
+      "text": "Microsoft's simplicity is a starting point, not a ceiling. Two tools, raw Office.js, the fastest path from prompt to output and the lowest token cost. The gap between where Copilot is today and where Claude's tooling is can be closed with engineering execution. Microsoft owns the platform and the API surface. If they invest in structured tools, tool-level safety, and a Python sandbox, they can get there fast. That's why I think they will win big.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1vkil",
+      "text": "The future is probably Claude's safety architecture with Shortcut's feature set. Tool-enforced guardrails plus vision plus memory plus simulation. We're not there yet. But the Excel agents I tested are closer to this future than most people realize, and the underlying engineering is more accessible than it looks.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fptk9",
+      "text": "So back to the question I started with: tech edge or distribution play?",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a44ju",
+      "text": "Both, but not where you'd expect. The model is a commodity. All three agents run frontier models and the performance gap between them is negligible. The tool architecture, the schemas, validation layers, verification loops, overwrite protection, is impressive engineering and a moat today because most teams haven't built it yet. But it won't be for long. An elite team can build Claude's 14-tool architecture with auto-verification in a few months. The patterns are well understood. None of this is secret.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1rrmr",
+      "text": "The real moat is everything above the harness. Skills (like Shortcut's marketplace of community-created workflows: LBO modeling, DCF best practices, model auditing, ASC 805 purchase price allocation, each encoding domain expertise that took years to develop). Persistent memory that learns your preferences over hundreds of sessions. User data that compounds: your formatting conventions, your model templates, your formula patterns. The agents that accumulate this context will be the ones users can't leave. The defensible layer is the one that gets better the more you use it.",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "12",
+      "value": {
+       "data": {
+        "entityKey": "2bd7095e-da56-49ba-9573-8cca2dc0b0b7",
+        "mediaItems": [
+         {
+          "localMediaId": "24",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2026363078099742721"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "8",
+      "value": {
+       "data": {
+        "entityKey": "1207611a-04c2-41fa-a08c-5a47f88d5858",
+        "mediaItems": [
+         {
+          "localMediaId": "16",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2026358382857433090"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "19",
+      "value": {
+       "data": {
+        "entityKey": "f5efe6d6-1f79-4a94-8ccc-ef3b7040defa",
+        "mediaItems": [
+         {
+          "localMediaId": "36",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2026365453279571973"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "4",
+      "value": {
+       "data": {
+        "entityKey": "bee5a2fd-d533-4e76-a7bb-0371f4e81921",
+        "markdown": "```\nTool: set_cell_range\nParams: { sheet: \"Sheet1\", range: \"A1\", values: [[\"Revenue\"]] }\n→ Tool validates, writes, returns formula_results\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "15",
+      "value": {
+       "data": {
+        "entityKey": "c80e2645-c439-4baa-b356-6783cad34eb0",
+        "mediaItems": [
+         {
+          "localMediaId": "30",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2026364008811708416"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "11",
+      "value": {
+       "data": {
+        "entityKey": "2bd58853-c055-408d-9181-382bf1b4edc7",
+        "mediaItems": [
+         {
+          "localMediaId": "22",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2026362920280731648"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "9",
+      "value": {
+       "data": {
+        "entityKey": "918647c9-990d-4fae-8a98-7c12c0afda09",
+        "mediaItems": [
+         {
+          "localMediaId": "18",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2026358458426208257"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "13",
+      "value": {
+       "data": {
+        "entityKey": "702d3fcf-5cb7-4dca-be28-2b7267174e03",
+        "mediaItems": [
+         {
+          "localMediaId": "26",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2026363326985547777"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "16",
+      "value": {
+       "data": {
+        "entityKey": "3c3a448c-e08c-4281-be8f-2ef423141d46",
+        "markdown": "```\nSingle execute_code call:\n    sheet.setCell(\"B5\", \"=SUM(B2:B4)\");\n    workbook.calculate();\n    console.log(sheet.getCell(\"B5\")); // verify\n\n  Or split across 2 calls if writes are complex.\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "5",
+      "value": {
+       "data": {
+        "entityKey": "a3d0fc78-6a2e-4d65-a75c-4458805ccc59",
+        "markdown": "```\nTool: ExcelAgent_excel_interact_document\nCode: await Excel.run(async (ctx) => {\nconst sheet = ctx.workbook.worksheets.getItem(\"Sheet1\");\nsheet.getRange(\"A1\").values = [[\"Revenue\"]];\nawait ctx.sync();\n});\n→ Raw JavaScript, no validation layer\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "10",
+      "value": {
+       "data": {
+        "entityKey": "775b9e03-4e56-4c84-ae31-b511f060ecda",
+        "mediaItems": [
+         {
+          "localMediaId": "20",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2026358584364380160"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "6",
+      "value": {
+       "data": {
+        "entityKey": "a85951dc-898c-4306-b179-f4b59d1caf29",
+        "markdown": "```\nTool: execute_code\nCode: async function execute() {\nconst sheet = await workbook.getSheet(\"Sheet1\");\nawait sheet.setCell(\"A1\", \"Revenue\");\n}\n→ Helper API wraps Office.js, cleaner but still generic\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "entityKey": "d374bf9d-6923-44dc-849f-6f893041f576",
+        "mediaItems": [
+         {
+          "localMediaId": "8",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2026357259220168706"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "17",
+      "value": {
+       "data": {
+        "entityKey": "5e9caf14-6f73-43c8-b79d-85eda70d40d0",
+        "mediaItems": [
+         {
+          "localMediaId": "32",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2026364300135481344"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "14",
+      "value": {
+       "data": {
+        "entityKey": "94759045-4c13-41d4-b90a-0f5090e31c2e",
+        "mediaItems": [
+         {
+          "localMediaId": "28",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2026363696600207360"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "entityKey": "28dca415-7192-43cc-b770-5992dbd9a255",
+        "mediaItems": [
+         {
+          "localMediaId": "6",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2026356915551584256"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "20",
+      "value": {
+       "data": {
+        "entityKey": "0cfc37fa-2ca3-4619-83e0-4f6db4258f3f",
+        "mediaItems": [
+         {
+          "localMediaId": "38",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2026365673472143360"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "entityKey": "07324775-8a02-4ed8-b929-4b0304dfd9e7",
+        "mediaItems": [
+         {
+          "localMediaId": "10",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2026357411108495360"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "18",
+      "value": {
+       "data": {
+        "entityKey": "537d013e-d33a-4ec2-9b69-7eb0a255f5b2",
+        "mediaItems": [
+         {
+          "localMediaId": "34",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2026364629413408769"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "7",
+      "value": {
+       "data": {
+        "entityKey": "73f58168-b1d9-41fd-97ac-7b3224c79c2c",
+        "mediaItems": [
+         {
+          "localMediaId": "14",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2026358223067033602"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "3",
+      "value": {
+       "data": {
+        "entityKey": "1c3a354d-d9b8-4b48-9d9c-9dfc66da06df",
+        "mediaItems": [
+         {
+          "localMediaId": "12",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2026357517157384192"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     }
+    ]
+   },
+   "media_entities": [
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHB8YpMPaMAUKAAIUkUxsmtRQBQAA",
+     "media_id": "2026365453279571973",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 98.92,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 1.08,
+         "rgb": {
+          "blue": 141,
+          "green": 141,
+          "red": 141
+         }
+        }
+       ]
+      },
+      "original_img_height": 936,
+      "original_img_url": "https://pbs.twimg.com/media/HB8YpMPaMAU2ohp.png",
+      "original_img_width": 1080
+     },
+     "media_key": "3_2026365453279571973"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHB8Y2AhaMAAKAAIUkUxsmtRQBQAA",
+     "media_id": "2026365673472143360",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 97.53,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 2.47,
+         "rgb": {
+          "blue": 139,
+          "green": 139,
+          "red": 139
+         }
+        }
+       ]
+      },
+      "original_img_height": 608,
+      "original_img_url": "https://pbs.twimg.com/media/HB8Y2AhaMAA5Jmo.jpg",
+      "original_img_width": 924
+     },
+     "media_key": "3_2026365673472143360"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHB8SNo3aMAIKAAIUkUxsmtRQBQAA",
+     "media_id": "2026358382857433090",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 97.63,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 2.37,
+         "rgb": {
+          "blue": 137,
+          "green": 137,
+          "red": 137
+         }
+        }
+       ]
+      },
+      "original_img_height": 374,
+      "original_img_url": "https://pbs.twimg.com/media/HB8SNo3aMAIC36e.png",
+      "original_img_width": 898
+     },
+     "media_key": "3_2026358382857433090"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHB8XC8GaUAAKAAIUkUxsmtRQBQAA",
+     "media_id": "2026363696600207360",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 98.75,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 1.25,
+         "rgb": {
+          "blue": 140,
+          "green": 140,
+          "red": 140
+         }
+        }
+       ]
+      },
+      "original_img_height": 782,
+      "original_img_url": "https://pbs.twimg.com/media/HB8XC8GaUAAoZJC.jpg",
+      "original_img_width": 914
+     },
+     "media_key": "3_2026363696600207360"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHB8RMO/aMAIKAAIUkUxsmtRQBQAA",
+     "media_id": "2026357259220168706",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 97.78,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 2.22,
+         "rgb": {
+          "blue": 142,
+          "green": 142,
+          "red": 142
+         }
+        }
+       ]
+      },
+      "original_img_height": 772,
+      "original_img_url": "https://pbs.twimg.com/media/HB8RMO_aMAIxgHD.png",
+      "original_img_width": 970
+     },
+     "media_key": "3_2026357259220168706"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHB8SSCYaMAEKAAIUkUxsmtRQBQAA",
+     "media_id": "2026358458426208257",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 98.39,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 1.61,
+         "rgb": {
+          "blue": 138,
+          "green": 138,
+          "red": 138
+         }
+        }
+       ]
+      },
+      "original_img_height": 368,
+      "original_img_url": "https://pbs.twimg.com/media/HB8SSCYaMAEo8g-.png",
+      "original_img_width": 1004
+     },
+     "media_key": "3_2026358458426208257"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHB8X5PGaMAEKAAIUkUxsmtRQBQAA",
+     "media_id": "2026364629413408769",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 98.26,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 1.73,
+         "rgb": {
+          "blue": 140,
+          "green": 140,
+          "red": 140
+         }
+        }
+       ]
+      },
+      "original_img_height": 546,
+      "original_img_url": "https://pbs.twimg.com/media/HB8X5PGaMAEVxlG.jpg",
+      "original_img_width": 920
+     },
+     "media_key": "3_2026364629413408769"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHB8RVE0aIAAKAAIUkUxsmtRQBQAA",
+     "media_id": "2026357411108495360",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 98.62,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 1.38,
+         "rgb": {
+          "blue": 141,
+          "green": 141,
+          "red": 141
+         }
+        }
+       ]
+      },
+      "original_img_height": 460,
+      "original_img_url": "https://pbs.twimg.com/media/HB8RVE0aIAA_2zi.png",
+      "original_img_width": 968
+     },
+     "media_key": "3_2026357411108495360"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHB8SZXiaMAAKAAIUkUxsmtRQBQAA",
+     "media_id": "2026358584364380160",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.17,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 0.83,
+         "rgb": {
+          "blue": 140,
+          "green": 140,
+          "red": 140
+         }
+        }
+       ]
+      },
+      "original_img_height": 708,
+      "original_img_url": "https://pbs.twimg.com/media/HB8SZXiaMAASykT.png",
+      "original_img_width": 1076
+     },
+     "media_key": "3_2026358584364380160"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHB8RbP4bwAAKAAIUkUxsmtRQBQAA",
+     "media_id": "2026357517157384192",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 98.11,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 1.89,
+         "rgb": {
+          "blue": 141,
+          "green": 141,
+          "red": 141
+         }
+        }
+       ]
+      },
+      "original_img_height": 940,
+      "original_img_url": "https://pbs.twimg.com/media/HB8RbP4bwAAPlSG.png",
+      "original_img_width": 962
+     },
+     "media_key": "3_2026357517157384192"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHB8We8AaMAEKAAIUkUxsmtRQBQAA",
+     "media_id": "2026363078099742721",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 98.64,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 1.36,
+         "rgb": {
+          "blue": 138,
+          "green": 138,
+          "red": 138
+         }
+        }
+       ]
+      },
+      "original_img_height": 594,
+      "original_img_url": "https://pbs.twimg.com/media/HB8We8AaMAEiNXJ.png",
+      "original_img_width": 880
+     },
+     "media_key": "3_2026363078099742721"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHB8Q4OubwAAKAAIUkUxsmtRQBQAA",
+     "media_id": "2026356915551584256",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.39,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 0.61,
+         "rgb": {
+          "blue": 143,
+          "green": 143,
+          "red": 143
+         }
+        }
+       ]
+      },
+      "original_img_height": 472,
+      "original_img_url": "https://pbs.twimg.com/media/HB8Q4OubwAAOoLy.png",
+      "original_img_width": 1240
+     },
+     "media_key": "3_2026356915551584256"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHB8SEVmaMAIKAAIUkUxsmtRQBQAA",
+     "media_id": "2026358223067033602",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 98.7,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 1.3,
+         "rgb": {
+          "blue": 137,
+          "green": 137,
+          "red": 137
+         }
+        }
+       ]
+      },
+      "original_img_height": 656,
+      "original_img_url": "https://pbs.twimg.com/media/HB8SEVmaMAI3LWx.jpg",
+      "original_img_width": 904
+     },
+     "media_key": "3_2026358223067033602"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHB8WVwFbMAAKAAIUkUxsmtRQBQAA",
+     "media_id": "2026362920280731648",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 98.64,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 1.36,
+         "rgb": {
+          "blue": 138,
+          "green": 138,
+          "red": 138
+         }
+        }
+       ]
+      },
+      "original_img_height": 1032,
+      "original_img_url": "https://pbs.twimg.com/media/HB8WVwFbMAAcyjA.png",
+      "original_img_width": 932
+     },
+     "media_key": "3_2026362920280731648"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHB8WtbLaMAEKAAIUkUxsmtRQBQAA",
+     "media_id": "2026363326985547777",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 98.48,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 1.47,
+         "rgb": {
+          "blue": 139,
+          "green": 139,
+          "red": 139
+         }
+        }
+       ]
+      },
+      "original_img_height": 710,
+      "original_img_url": "https://pbs.twimg.com/media/HB8WtbLaMAEKL4v.png",
+      "original_img_width": 958
+     },
+     "media_key": "3_2026363326985547777"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHB8XmEcbwAAKAAIUkUxsmtRQBQAA",
+     "media_id": "2026364300135481344",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 98.81,
+         "rgb": {
+          "blue": 254,
+          "green": 254,
+          "red": 254
+         }
+        },
+        {
+         "percentage": 1.19,
+         "rgb": {
+          "blue": 138,
+          "green": 138,
+          "red": 138
+         }
+        }
+       ]
+      },
+      "original_img_height": 396,
+      "original_img_url": "https://pbs.twimg.com/media/HB8XmEcbwAAkFt6.jpg",
+      "original_img_width": 934
+     },
+     "media_key": "3_2026364300135481344"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHB8XVHLbwAAKAAIUkUxsmtRQBQAA",
+     "media_id": "2026364008811708416",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 98.59,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 1.41,
+         "rgb": {
+          "blue": 133,
+          "green": 133,
+          "red": 133
+         }
+        }
+       ]
+      },
+      "original_img_height": 422,
+      "original_img_url": "https://pbs.twimg.com/media/HB8XVHLbwAAkZqu.png",
+      "original_img_width": 870
+     },
+     "media_key": "3_2026364008811708416"
+    }
+   ]
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

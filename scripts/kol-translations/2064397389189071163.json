@@ -1,0 +1,30 @@
+{
+ "title_chs": "用 Fable 5 设计循环",
+ "description": "Anthropic 员工分享用 Fable 5 这类 Mythos 级模型的两个技巧：用目标或评分标准构建自我纠正循环，以及利用跨会话记忆，并给出实验对比，适合开发者。",
+ "translations": {
+  "0": "像 Claude Fable 5 这样的 Mythos 级模型，已经改变了我们 Anthropic 许多人的工作方式。我想分享两个技巧，帮助你充分发挥这类模型的能力。",
+  "1": "自我纠正循环",
+  "2": "最近大家对循环很感兴趣。@bcherny [提到过](https://x.com/sairahul1/status/2064279904989147577?s=20)“（他的）工作就是写循环”。让模型在评测上不断爬坡，是提升任务表现的常见做法：Claude Code 中的 [/goal](https://code.claude.com/docs/en/goal) 和 Claude Managed Agent 中的 [Outcomes](https://platform.claude.com/docs/en/managed-agents/define-outcomes)，就是让你把这个通用做法应用到具体任务上的基础组件。",
+  "3": "正如我们的[提示指南](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5)中所说，Fable 5 擅长在循环中自我纠正。设计良好的目标或评分标准，会为 Claude 所处的环境增加反馈。这让 Claude 可以运行、通过目标或评分标准收集反馈、自我纠正，并持续推进，直到目标或评分标准得到满足。",
+  "5": "我分享一个用来测试 Fable 的小例子：[Parameter Golf](https://github.com/openai/parameter-golf) 是一个开源的机器学习工程挑战，要求在 8 块 H100 上用不到 10 分钟训练出能装进 16MB 文件的最佳模型。",
+  "6": "它有点像 @karpathy 的 [autoresearch](https://github.com/karpathy/autoresearch) 项目：测试智能体能否编辑基础训练代码（单个 train_gpt.py 文件）、启动训练、轮询日志、读取分数，并决定下一步做什么实验。",
+  "7": "我用 [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)（CMA）在这个挑战上对比了 Fable 5 和 Opus 4.7。CMA 同时提供[智能体框架和托管沙箱](https://www.anthropic.com/engineering/managed-agents)，因此很适合用 Fable 5 做长时间运行的任务。对于 Parameter Golf，我让 CMA 以[自托管沙箱](https://platform.claude.com/docs/en/managed-agents/self-hosted-sandboxes)的方式使用 8 块 H100 GPU。",
+  "8": "一个微妙之处：由谁来评判很重要。我们发现模型在对自己的输出做自我批评时会遇到问题。Prithvi Rajasekaran 在我们的工程博客上写过这一点，见[这里](https://www.anthropic.com/engineering/harness-design-long-running-apps)。",
+  "10": "我们发现，对 Fable 5 来说，验证者子智能体[往往优于](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5)自我批评，因为评分是在独立的上下文窗口中完成的。CMA 中的 [Outcomes](https://platform.claude.com/docs/en/managed-agents/define-outcomes) 会替你启动一个评分子智能体来处理这件事。",
+  "11": "每次测试我都提供了一份评分标准（一个文件），包含九条可检查的标准（例如：运行基线、运行 20 次实验等）。然后我让 Parameter Golf 最多运行 8 小时。Outcomes 评分器在确认所有实验标准都已满足之后，才允许 Claude 停止工作。",
+  "12": "Fable 5 对训练流程的改进约为 Opus 4.7 的 6 倍。如果把实验分为结构性的（例如架构改动）和标量性的（例如调整一个常数），Fable 5 押注于更大的结构性改动，并表现出韧性（例如克服量化带来的退步，取得最大的一次提升）。",
+  "13": "Opus 4.7 的第一次实验取得了小幅提升，此后几乎所有实验都沿用同一模板：调整一个标量，测量，结果为正就保留。",
+  "14": "记忆",
+  "15": "记忆是 [Fable 擅长的另一个领域](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)。我们可以把它看作一个跨会话的外层循环：Claude 在会话中写入记忆，这些记忆可以在以后的会话中被检索。",
+  "16": "@pgasawa 及其团队最近发布了 Continual Learning Bench 1.0，所以我想在 Fable 5 和更早的模型上测试一下。",
+  "18": "我在该基准的一项任务上对比了 Fable 5、Opus 4.7 和 Sonnet 4.6：任务要求智能体在可访问 SQL 数据库的情况下回答一连串问题。每个问题是一次独立的智能体会话，并提供记忆。",
+  "19": "为此，我使用了带[记忆](https://platform.claude.com/docs/en/managed-agents/memory)功能的 CMA，它让每个智能体都能访问一个可跨会话共享的挂载文件系统。",
+  "21": "对这项任务来说，有效使用记忆得益于一个递进过程：失败（答错并记录）、调查（继续之前先弄清原因）、验证（把诊断变成经过检验的事实）、提炼（把验证变成通用规则）、查阅（读取规则，而不是重新推导）。",
+  "22": "Sonnet 4.6 大约停在第 1 步：它的记忆库是一串失败笔记和未解决的猜测（例如“也许是 prc 而不是 prc_usd？”）。它很少查阅之前的笔记。要提升表现，需要针对任务的记忆指令。",
+  "23": "Opus 4.7 大约停在第 3 步：它会创建一份标出不确定之处的模式参考（例如“prc 可能以美分计？待验证。”），但验证覆盖率很低：只覆盖 7% 到 33% 的问题（中位数约 17%）。",
+  "24": "Fable 5 往往能走完整个过程：在表现最好的几次运行中，验证覆盖率高达 73%（30 个中的 22 个），并且会把所学提炼成通用规则，帮助以后的任务。",
+  "26": "与其直接对 Fable 5 做提示和引导，往往更好的做法是设计循环，让模型能根据环境反馈（例如 /goal 或 Outcomes）自我纠正，并管理自己的上下文（例如通过记忆）。",
+  "27": "我分享的只是自己做的几个小规模实验，但值得你亲自在有挑战性的任务上测试 Fable 5，并使用循环来做自我纠正或记忆。",
+  "28": "入门可以参阅我们的[文档](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5)，也可以询问最新版本的 Claude Code，它可以使用我们内置的 [/claude-api](https://github.com/anthropics/skills/tree/main/skills/claude-api) 技能，向你介绍 Fable 5（例如提示的最佳实践）、/goal、Claude Managed Agents 或其他 API 功能。"
+ }
+}

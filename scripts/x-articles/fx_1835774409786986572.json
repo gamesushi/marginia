@@ -1,0 +1,517 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/cambridgemike/status/1835774409786986572",
+  "id": "1835774409786986572",
+  "text": "",
+  "raw_text": {
+   "text": "https://t.co/B9katAVBD8",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "cambridgemike",
+   "url": "https://x.com/cambridgemike",
+   "id": "22107793",
+   "followers": 13059,
+   "following": 2738,
+   "likes": 55753,
+   "media_count": 1524,
+   "name": "Mike",
+   "description": "VP Eng at @juicebox_work 👨🏻‍💻 previously eng lead at @x 🏔 happiest outside",
+   "raw_description": {
+    "text": "VP Eng at @juicebox_work 👨🏻‍💻 previously eng lead at @x 🏔 happiest outside",
+    "facets": []
+   },
+   "location": "SF / SLO",
+   "banner_url": "https://pbs.twimg.com/profile_banners/22107793/1563427830",
+   "avatar_url": "https://pbs.twimg.com/profile_images/1689632196422762496/XDP3CoAC_200x200.jpg",
+   "joined": "Fri Feb 27 04:36:31 +0000 2009",
+   "protected": false,
+   "website": null,
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 119,
+  "retweets": 289,
+  "likes": 3675,
+  "bookmarks": 3041,
+  "quotes": 92,
+  "created_at": "Mon Sep 16 20:15:00 +0000 2024",
+  "created_timestamp": 1726517700,
+  "possibly_sensitive": false,
+  "views": 1168053,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2024-09-16T20:15:00.000Z",
+   "modified_at": "2024-09-16T20:15:00.000Z",
+   "id": "1745875865760923648",
+   "title": "Rearchitecting core services at X",
+   "preview_text": "The following is an overview of how X’s Core Services team rearchitected the read path for Posts by splitting apart the read and write path for one of the most critical services, Tweetypie. One of the",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABGXn59lfXYAAKAAIAAAAAAVFWkQAA",
+    "media_id": "1835773159561191424",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 93.67,
+        "rgb": {
+         "blue": 66,
+         "green": 57,
+         "red": 48
+        }
+       },
+       {
+        "percentage": 3.94,
+        "rgb": {
+         "blue": 72,
+         "green": 91,
+         "red": 106
+        }
+       },
+       {
+        "percentage": 1.01,
+        "rgb": {
+         "blue": 105,
+         "green": 100,
+         "red": 64
+        }
+       },
+       {
+        "percentage": 0.87,
+        "rgb": {
+         "blue": 156,
+         "green": 147,
+         "red": 139
+        }
+       },
+       {
+        "percentage": 0.41,
+        "rgb": {
+         "blue": 80,
+         "green": 72,
+         "red": 121
+        }
+       }
+      ]
+     },
+     "original_img_height": 400,
+     "original_img_url": "https://pbs.twimg.com/media/GXn59lfXYAASbWK.jpg",
+     "original_img_width": 1000
+    },
+    "media_key": "3_1835773159561191424"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3jsqa",
+      "text": "The following is an overview of how X’s Core Services team rearchitected the read path for Posts by splitting apart the read and write path for one of the most critical services, Tweetypie. One of the oldest services in the code base, Tweetypie has evolved significantly over the years, making this refactor a challenging yet unique opportunity to redesign a core part of X’s infrastructure.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "65cg5",
+      "text": "X has grown substantially since Tweetypie was first built 15 years ago, now serving upwards of 60M Posts per second and running on over one million cpu cores across our data centers. This growth has not come without its challenges. After assessing the time spent maintaining this service, we decided to take a closer look at the tech stack and identified three key issues:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 18,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "21bv3",
+      "text": "Resource intensive",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d67hn",
+      "text": "Tweetypie is one of the largest services in our data centers, incurring a significant cost in compute resources. Additionally, large services have high operational complexity like job scheduling, metrics collection, deployment, and analysis.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 36,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "9n1d8",
+      "text": "Read and write traffic is unbalanced",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "caqmt",
+      "text": "The read path for Tweets is over 60M Posts per second, while the write path is only 60k per second. By splitting the write and read path into two separate services we can scale these clusters in a way that better suits their request patterns and use cases. For instance, the write path is bursty and has a lot of logical complexity, while the read path is very high qps and needs to be as low latency as possible. Decomposing Tweetypie into two services will also make it faster to iterate on, safer to deploy more frequently, and improve operational efficiency since the write path and read path will not impact each other.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 15,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "b1ic1",
+      "text": "Code Complexity",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dis75",
+      "text": "There are many levels of abstraction built into Tweetypie and the read path hydration is especially complex since it is coupled tightly with the write path and all of the downstream services which must be fetched in order to hydrate the Post. It is often the case that simple modifications take weeks or months to implement. This slows down development of new features and requires highly knowledgeable team members to make the changes. Moreover, a simple update to write path logic has a very large blast radius and can bring down the service by making reads unavailable.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f29qf",
+      "text": "In aggregate, Tweetypie has become a monolithic microservice. The current architecture looks like this, a single server that handles the read/write path and has dozens of downstream dependencies:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "1sol7",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "av854",
+      "text": "Design principles",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c96re",
+      "text": "The high level plan was to separate the read and write paths into two separate services. The read path will become a new service called Tweet Entity Service: providing granular, field level access to Post data. We will then migrate Tweetypie clients to the new Tweet Entity Service until all traffic is migrated and Tweetypie can be scaled down and serve solely as the write path.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cr9fd",
+      "text": "While designing Tweet Entity Service, we took the opportunity to reconsider the tech stack and design principles. A few of those decisions follow:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 21,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "u37c",
+      "text": "Improved RPC batching",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 6,
+        "offset": 141,
+        "style": "Italic"
+       },
+       {
+        "length": 6,
+        "offset": 240,
+        "style": "Italic"
+       }
+      ],
+      "key": "uoq1",
+      "text": "In the last few years, our Core Libraries team developed great Scala libraries for writing applications that run in a Distributed ecosystem. Stitch is an API that automatically handles RPC batching, which makes for a cleaner code base, and Arrows improves on the performance of Stitch due to several optimizations in how the query graph is constructed and executed.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fe2t7",
+      "text": "By adopting these libraries for our new service, we believe higher throughput is achievable which will lower the compute costs of serving Posts.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 34,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "c5maq",
+      "text": "Create a re-usable entity platform",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 15,
+        "offset": 380,
+        "style": "Italic"
+       }
+      ],
+      "key": "5of6m",
+      "text": "Over the last few years we observed that many entities (e.g., Posts, Notes, Articles, Spaces) on X follow the same patterns. They are accessed at high scale and must be implemented with performance in mind. They also have similar requirements around life cycle management, visibility filtering, and integration into internal tooling. We’ve taken this opportunity to develop a new entity platform, on which we have now built Notes, Posts, Users, and Articles. By sharing common components and design patterns, we will reduce the time it takes to launch a new service and create a consistent design pattern when moving between entities. An example snippet of using this entity service platform can be seen in the header image of this article, a simple configuration for exposing an endpoint that returns Article information for a post.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 39,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "b8lqo",
+      "text": "Build on top of our federated ecosystem",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 4,
+        "offset": 442
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "enrus",
+      "text": "The distributed ecosystem of X has also shifted in recent years. With the introduction of our Strato infrastructure, distributed services can request data from any service or backend through an abstraction layer. Requests are routed by the Strato Catalog either to Services registered in the catalog or Strato itself. Data is accessed at a granular per-field level and the API is abstracted. (A presentation on this architecture can be found here). This architecture makes it far more reasonable to push data relationship joining up to the GraphQL layer. So, instead of having Tweet Entity Service do all of the hydration and reflect the health of many backends, GraphQL will get back reference IDs and hydrate media, Notes, etc. directly from those services.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5ktc0",
+      "text": "Taking all of these principles into account, our architecture will now look like this:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 2,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "a16i9",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 17,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "7cutl",
+      "text": "Where are we now?",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ftghe",
+      "text": "While we are still far from our ultimate goal, we have hit a significant milestone: we have set up and scaled a highly performant system, Tweet Entity Service, that is capable of handling tens of millions of operations per second. We have migrated a two major use cases for fetching Posts: the ranking and serving of Posts you’re reading on the Timeline today.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "853p8",
+      "text": "We have a long tail of migrations ahead of us, but with efficiency wins and ease of developer integration, many teams have shown enthusiasm in migrating their own use cases and new use cases are adopting Tweet Entity Service as they are built.",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "caption": "Historic Tweetypie architecture diagram",
+        "entityKey": "8b96aa29-2edc-48da-8109-bfd768efa482",
+        "mediaItems": [
+         {
+          "localMediaId": "2",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "1835771701491060736"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "url": "https://about.sourcegraph.com/blog/graphql/graphql-at-twitter"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "caption": "Modern Post serving architecture diagram",
+        "entityKey": "4e1d94c7-94aa-472c-ac98-c5920dc859ca",
+        "mediaItems": [
+         {
+          "localMediaId": "4",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "1835772110624391169"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     }
+    ]
+   },
+   "media_entities": [
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABGXn4otwW0AAKAAIAAAAAAVFWkQAA",
+     "media_id": "1835771701491060736",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.62,
+         "rgb": {
+          "blue": 254,
+          "green": 254,
+          "red": 253
+         }
+        },
+        {
+         "percentage": 0.38,
+         "rgb": {
+          "blue": 144,
+          "green": 136,
+          "red": 128
+         }
+        }
+       ]
+      },
+      "original_img_height": 1124,
+      "original_img_url": "https://pbs.twimg.com/media/GXn4otwW0AAF4hK.jpg",
+      "original_img_width": 1432
+     },
+     "media_key": "3_1835771701491060736"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABGXn5Ah5WAAEKAAIAAAAAAVFWkQAA",
+     "media_id": "1835772110624391169",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.56,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 0.44,
+         "rgb": {
+          "blue": 146,
+          "green": 140,
+          "red": 136
+         }
+        }
+       ]
+      },
+      "original_img_height": 1064,
+      "original_img_url": "https://pbs.twimg.com/media/GXn5Ah5WAAENQug.jpg",
+      "original_img_width": 1432
+     },
+     "media_key": "3_1835772110624391169"
+    }
+   ]
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

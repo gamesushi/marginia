@@ -1,0 +1,626 @@
+{
+ "id": "2081762065392541951",
+ "title": "22580: From GPT2 to Kimi3, Explained",
+ "items": [
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Twenty-two thousand five hundred and eighty. That’s how many GPT-2 (2019) models fit inside KimiK3 (2026). We scaled up by a factor of 22,580 in seven years. But is it just... scale?"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "In this worklog, I’ll walk through how we got here and how much, or how little, has actually changed since then. We’ll trace the major architectural developments leading to KimiK3."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "# GPT-2"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "GPT-2 is a decoder-only architecture:"
+  },
+  {
+   "i": 6,
+   "kind": "markdown",
+   "text": "```python\ntok_emb = self.transformer.wte(idx) # token embeddings of shape (b, t, n_embd)\npos_emb = self.transformer.wpe(pos) # position embeddings of shape (t, n_embd)\nx = self.transformer.drop(tok_emb + pos_emb)\nfor block in self.transformer.h:\n    x = block(x)\nx = self.transformer.ln_f(x)\nlogits = self.lm_head(x)\nreturn logits\n```"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "The input receives token and positional embeddings:"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Each transformer block, zoomed in, looks like this:"
+  },
+  {
+   "i": 10,
+   "kind": "markdown",
+   "text": "```python\nclass Block(nn.Module):\n    def __init__(self, config):\n        super().__init__()\n        self.ln_1 = LayerNorm(config.n_embd, bias=config.bias)\n        self.attn = CausalSelfAttention(config)\n        self.ln_2 = LayerNorm(config.n_embd, bias=config.bias)\n        self.mlp = MLP(config)\n\n    def forward(self, x):\n        x = x + self.attn(self.ln_1(x))\n        x = x + self.mlp(self.ln_2(x))\n        return x\n```"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "The attention process:"
+  },
+  {
+   "i": 13,
+   "kind": "markdown",
+   "text": "```python\n        B, T, C = x.size() # batch size, sequence length, embedding dimensionality (n_embd)\n\n        # calculate query, key, values for all heads in batch and move head forward to be the batch dim\n        q, k, v  = self.c_attn(x).split(self.n_embd, dim=2)\n        k = k.view(B, T, self.n_head, C // self.n_head).transpose(1, 2) # (B, nh, T, hs)\n        q = q.view(B, T, self.n_head, C // self.n_head).transpose(1, 2) # (B, nh, T, hs)\n        v = v.view(B, T, self.n_head, C // self.n_head).transpose(1, 2) # (B, nh, T, hs)\n\n        # manual implementation of attention\n        att = (q @ k.transpose(-2, -1)) * (1.0 / math.sqrt(k.size(-1)))\n        att = att.masked_fill(self.bias[:,:,:T,:T] == 0, float('-inf'))\n        att = F.softmax(att, dim=-1)\n        att = self.attn_dropout(att)\n        y = att @ v # (B, nh, T, T) x (B, nh, T, hs) -> (B, nh, T, hs)\n        y = y.transpose(1, 2).contiguous().view(B, T, C) # re-assemble all head outputs side by side\n\n        # output projection\n        y = self.resid_dropout(self.c_proj(y))\n        return y\n```"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Once the final hidden-state matrix is produced, the language-model head maps it into vocabulary logits. During autoregressive decoding, only the logits at the final position are needed to select the next token."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "> This is an inefficiency of decoder-only generation: the model computes representations for every input position, but each decode step consumes only the final position’s logits. Without caching, much of that work would be repeated for the next token."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "The KV cache comes from a straightforward observation: after appending the generated token to the input, the model would otherwise recompute projections for all previous tokens. Storing their key and value vectors avoids that redundant work."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "That storage is the KV cache. It retains vectors for the previous N-1 tokens and can become large enough to create a memory-bandwidth bottleneck."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Overall, with about 50k possible tokens, 12 blocks, 12 heads, and an embedding dimension of 768, our baseline model is about 124M parameters."
+  },
+  {
+   "i": 20,
+   "kind": "markdown",
+   "text": "```python\nvocab_size: int = 50304 # GPT-2 vocab_size of 50257, padded up to nearest multiple of 64 for efficiency\nn_layer: int = 12\nn_head: int = 12\nn_embd: int = 768\n```"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "At 2.8 trillion parameters, one KimiK3 model contains roughly as many parameters as 22,580 GPT-2 models."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "# Linear Attention"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Softmax attention applies its nonlinearity after the q·k product, coupling every query to every key. Linear attention instead applies a feature map, such as ELU+1, to q and k separately. This makes the product re-associable, so the growing set of K and V vectors can be folded into a fixed D×D state."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "The paper’s O(N²) framing threw me off. It's not true that \"the cost per time-step for transformers scales with the square of the current sequence length\". That's what Flash Attention fixes...  then I saw that it was released in 2020."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "At the time, training commonly materialized the full N×N attention matrix, FlashAttention did not exist, and reference autoregressive implementations often recomputed the token history without a KV cache."
+  },
+  {
+   "i": 26,
+   "kind": "markdown",
+   "text": "```python\ndef forward(self, x, mask=None, past_kv=None):\n  # x is b,t,d\n  b,t,d=x.shape\n  d_head=d//self.num_heads\n  h=self.num_heads\n  qkv=self.qkv_proj(x)\n\n  q=qkv[:, :, :d].view(b,t,h,d_head).transpose(1,2)\n  k=qkv[:, :, d:2*d].view(b,t,h,d_head).transpose(1,2)\n  v=qkv[:, :, 2*d:].view(b,t,h,d_head).transpose(1,2)\n\n  # at prefill, q,k,v have shapes b,h,t,d\n  # at decode, shape is b, h, 1, d\n  # so i cat at the t dimension, dim(2)\n\n  if past_kv is not None:\n    k_past=past_kv[0]\n    v_past=past_kv[1]\n    k=torch.cat((k_past, k), dim=2)\n    v=torch.cat((v_past, v), dim=2)\n\n  scores=(q@k.transpose(-1,-2))/math.sqrt(d_head)\n  if past_kv is None: #we're in prefill and need to mask\n    causal_mask=torch.ones(t,t,dtype=bool, device=q.device)\n    causal_mask=torch.triu(causal_mask, diagonal=1)\n    scores=scores.masked_fill(causal_mask, float('-inf'))\n\n  if mask is not None:\n    scores=scores.masked_fill(~mask, float('-inf'))\n\n  #get attn (bhtt x bhtd)\n  attn=scores.softmax(-1)#bhtt\n  o=attn@v #bhtd\n  o=o.transpose(1,2).contiguous().view(b,t,d)  #b,t,d\n\n  # use x to get qkv\n  o_proj=self.o_proj(o)\n  past_kv=(k, v)\n  return o_proj, past_kv\n```"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "The same process is easier to see visually. Each decode step performs two ND reads and two 1D writes to HBM, while the KV cache grows linearly, in O(N), with the sequence length."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Notice the excessive reads and writes, which this paper replaces with:"
+  },
+  {
+   "i": 30,
+   "kind": "markdown",
+   "text": "```python\ndef forward(self, x, mask=None, cache=None):\n  # x is b,t,d\n  b,t,d=x.shape\n  d_head=d//self.num_heads\n  h=self.num_heads\n  qkv=self.qkv_proj(x)\n\n  q=qkv[:, :, :d].view(b,t,h,d_head).transpose(1,2)\n  k=qkv[:, :, d:2*d].view(b,t,h,d_head).transpose(1,2)\n  v=qkv[:, :, 2*d:].view(b,t,h,d_head).transpose(1,2)\n  \n  k=F.elu(k)+1 \n  k=k.transpose(-1,-2) \n  q=F.elu(q)+1\n \n  S,z=cache if cache is not None else (0.0, 0.0)\n  S=S+k@v\n  z=z+k\n      \n o=q@S #bhtd\n denom=q@z\n o_scaled=o/denom\n o_scaled=o_scaled.transpose(1,2).contiguous().view(b,t,d)\n o_proj=self.o_proj(o_scaled)\n cache=(S,z)\n \n return o_proj, cache\n```"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "There is a trade-off."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Here, we replace the exponential used by softmax with ELU+1 applied separately to q and k before they interact. Both approaches normalize the resulting scores, but the feature map used by linear attention is a less expressive approximation of the softmax kernel. That approximation can reduce fidelity, although the practical accuracy loss depends on the architecture and workload."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Notice that we still divide by the sum of qk, which is omitted from the diagram for simplicity. At a high level, attention consists of three steps:"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "1. Make the qk scores non-negative. Linear attention uses ELU+1, while softmax uses exponentiation."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "1. Divide by the sum."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "1. Compute the weighted average of the values."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "This preserves the basic attention contract, but uses a less expressive feature map to make the QK scores non-negative."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "# DeltaNet (Fast Weight Programmers)"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "A finite cache must overwrite or combine with information already stored. The state from token i-1 does not receive its own slot; it is added to the same D by D matrix. New queries can therefore no longer retrieve a perfectly isolated representation of each earlier token."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "That addition is also the source of the efficiency gain. Updating the cache additively rather than by concatenation prevents it from growing in O(N), but the same operation causes information to interfere. DeltaNet addresses this loss of recoverability."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Eloquently put by Schlag’s paper (Fast Weight Programmers): “when the sequence length exceeds storage capacity, the model may end up in an overcapacity regime. To properly operate under such a regime, the model should learn to dynamically interact with the memory contents and selectively decide which key-value associations to keep and which ones to delete. The purely additive instruction may be inappropriate for this purpose…. endlessly adding new associations to a memory of finite size, as in Eq. 17, inevitably will reach a limit.“"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "The regime that makes linear attention attractive, where N is much larger than D, also exposes its main limitation. Once the state exceeds its effective capacity, associations begin to interfere because the update is additive and nothing leaves the cache."
+  },
+  {
+   "i": 44,
+   "kind": "markdown",
+   "text": "```python\ndef forward(self, x, mask=None, cache=None):\n  # x is b,t,d\n  b,t,d=x.shape\n  d_head=d//self.num_heads\n  h=self.num_heads\n  qkv=self.qkv_proj(x)\n\n  q=qkv[:, :, :d].view(b,t,h,d_head).transpose(1,2)\n  k=qkv[:, :, d:2*d].view(b,t,h,d_head).transpose(1,2)\n  v=qkv[:, :, 2*d:].view(b,t,h,d_head).transpose(1,2)\n\n  q = F.normalize(F.silu(q), dim=-1)     \n  k = F.normalize(F.silu(k), dim=-1)     \n  beta = torch.sigmoid(self.w_beta(x)).view(b, 1, t, 1)   \n  # new: per-token write strength\n\n  S = cache if cache is not None else 0.0  \n\n  v_old = k @ S # read the board at this key\n  u = beta * (v - v_old) # the delta: only what's actually new\n  S = S + k.transpose(-1, -2) @ u # same outer-product write as before\n\n  o = q @ S # read, no denominator\n  o = o.transpose(1, 2).contiguous().view(b, t, d)\n  return self.o_proj(o), S\n\n```"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "A visual example makes this easier to follow."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Take a single association written as S = k.T @ v. If read back with the same key and you get k @ (k.T @ v), which is (k @ k.T) v, which is the squared norm of k times v. So read returns scaled by key's squared norm, and if normalize k to unit length, or just divide result by norm, get v back exactly."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Q is also a learned pointer. Wq and Wk read the same residual stream, and the query for a fact points at the key direction that fact was written into. The update first asks what information the current key retrieves from the cache. It subtracts that existing information from the value we want to store, multiplies the key by the difference, and adds the result back. Old information is removed and new information is written in its place."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "# DeltaNet (Parallelizing Linear Transformers with Delta Rule)"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "This is the most difficult section of the post. It took me about seven hours to develop a working understanding of it, so I will build the explanation from the implementation. In short, DeltaNet implements a first-order linear recurrence with generalized Householder transition matrices, enabling chunk-wise parallel forward passes for hardware-efficient linear-time training. It splits the inputs and outputs into several chunks of size C, and computes outputs for each chunk based on the final state of the previous chunk and the query key value blocks of the current chunk."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "The practical problem is prefill. A direct implementation of the Delta rule over a sequence of T tokens would look like this:"
+  },
+  {
+   "i": 52,
+   "kind": "markdown",
+   "text": "```python\nS = torch.zeros(b, h, dh, dh) if cache is None else cache\nouts = []\nfor i in range(t):\n    k_i = k[:, :, i:i+1]  \n    v_i = v[:, :, i:i+1]\n    b_i = beta[:, :, i:i+1]\n    v_old = k_i @ S                  \n    u_i  = b_i * (v_i - v_old)\n    S = S + k_i.transpose(-1, -2) @ u_i # write\n    outs.append(q[:, :, i:i+1] @ S)     \no = torch.cat(outs, dim=2)                 \n```"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Unlike standard attention, this formulation requires a correction at every key vector, so the path to a parallel matrix multiplication is not immediately obvious. Even without the Delta rule, a direct linear-attention prefill remains sequential:"
+  },
+  {
+   "i": 54,
+   "kind": "markdown",
+   "text": "```python\nS = torch.zeros(b, h, dh, dh) if cache is None else cache\nouts = []\nfor i in range(t):\n    q = q[:, :, i:i+1]  \n    k = k[:, :, i:i+1]  \n    v = v[:, :, i:i+1]\n\n    S=S_old+k@v\n\t  o=q@S #bhtd\n\t  o=self.norm(o)\n    o=o.transpose(1, 2).contiguous().view(b, t, d)\n\n    out=self.o_proj(o)\n    cache=S\n    outs.append(out)\n\no = torch.cat(outs, dim=2)\n```"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "A chunked formulation provides a more efficient approach. The mechanics are easier to understand through an example:"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "Setting C=N recovers standard O(N^2) attention, while C=1 gives regular linear attention. Intermediate values we interpolate between trade additional within-chunk work for better hardware utilization. In practice, C is often 64 or 128 because tensor-core instructions operate efficiently at that granularity; UMMA is one example."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "The intermediate tiles are folded into S as part of the state update:"
+  },
+  {
+   "i": 60,
+   "kind": "markdown",
+   "text": "```python\nS = torch.zeros(b, h, dh, dh) if cache is None else cache\nouts = []\nfor i in range(t//C):\n    q_c = q[:, :, i*C:(i+1)*C]  \n    k_c = k[:, :, i*C:(i+1)*C]  \n    v_c = v[:, :, i*C:(i+1)*C]\n\n\t  o_prev=q_c@S #this is everything up to this block\n\t  \n\t  attn=(q_c@k_c.transpose(-1,-2)).tril() #masked attention \n\t  o_curr=attn@v_c\n\t\t  \n\t\to=o_prev+o_curr\n    \n    S_new=k_c.transpose(-1,-2)@v_c #recurrent attention \n    S=S+S_new\n    outs.append(o)\n\no = torch.cat(outs, dim=2)\n```"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Within a block, we do q(kᵀv). This is score first, the normal attention order with masking. Across blocks, we follow (kᵀv)q, so we’re doing recurrent order, state first. Attention grows in O(N²) and this does not. Inside a block I do real attention (the masked QKᵀ times V), and across blocks I fold everything into the state and read it back with one matmul. So the cost splits in two. There's a fixed piece, 2Ld², which is the state work and doesn't care about C at all. And there's a growing piece, 2LCd, which is the score matrices sitting on the diagonal. Full attention is just the case where C equals L, and then that second term becomes 2L²d, quadratic. So the smaller I make C, the fewer FLOPs I do."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "C=1 is the cheapest option in pure FLOP terms, but not necessarily in wall-clock time. A GPU can complete more arithmetic faster when the work maps efficiently onto its matrix-multiply hardware."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "The next step is to extend the same approach to DeltaNet."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "The underlying issue is simple: the chunking method used for purely additive attention does not directly apply to the delta updates:"
+  },
+  {
+   "i": 66,
+   "kind": "markdown",
+   "text": "```python\nv_old = k_i @ S                  \nu_i  = b_i * (v_i - v_old)\n```"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "We need every single state in order to compute the information that needs to be subtracted out. We can't parallelize it the same way without some mathematical re-parameterization. The authors therefore rewrite the delta updates from:"
+  },
+  {
+   "i": 68,
+   "kind": "markdown",
+   "text": "```python\nu=v_new-v_old\nS_t= S_(t-1)+K.T@u\no=q@S_T\n```"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "Here, a sequential loop computes one delta per iteration. The reparameterized form is:"
+  },
+  {
+   "i": 70,
+   "kind": "markdown",
+   "text": "```python\nS_t = S_{t-1}(I − β_t k_t k_tᵀ)  +  β_t v_t k_tᵀ\no_t = S_t q_t\n```"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "This formulation allows the chunked code to compute all C deltas at once:"
+  },
+  {
+   "i": 72,
+   "kind": "markdown",
+   "text": "```python\ndef chunk_delta_rule_forward(Q, K, V, beta, C):\n\t\t# L: sequence length, d: head dimension\n\t\tL, d = Q.shape\n\t\t# chunking\n\t\tQ, K, V = map(lambda x: x.reshape(-1,C,d), [Q, K, V])\n\t\tbeta = beta.reshape(-1, C)\n\t\tK_beta = K * beta.unsqueeze(-1)\n\t\tV_beta = V * beta.unsqueeze(-1)\n\t\t\n\t\t# compute eq. 10 with vectorized forward substitution for fast inverse\n\t\tT = -(K_beta @ K.t()).tril(-1)\n\t\tfor i in range(1, C):\n\t\t\t\tT[i, :i] = T[i, :i] + (T[i, :, None] * T[:, :i]).sum(-2)\n\t\t\n\t\tT += torch.eye(C)\n\t\tW = T @ K_beta\n\t\tU = T @ V_beta\n\n\t\t# chunkwise parallel. Eq. 8-9\n\t\tS = torch.zeros(d, d)\n\t\tO = torch.empty_like(V)\n\t\t\n\t\tfor i in range(L//C):\n\t\t\t\tq_i, k_i, w_i = Q[i], K[i], W[i]\n\t\t\t\tu_i = U[i] - w_i @ S # the corrections, all of one chunk\n\t\t\t\to_inter = q_i @ S\n\t\t\t\tA_i = (q_i @ k_i.t()).tril() #qk.t\n\t\t\t\to_intra = A_i @ u_i # attention @ v (with corrections, so u)\n\t\t\t\tS += k_i.t() @ u_i # update state with addition \n\t\t\t\tO[i] = o_intra + o_inter #update output with flash + recurrent\n\t\treturn O.reshape(L, d)\n```"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "This gets us to our first comparison point: MHA vs DeltaNet Transformers:"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "# Gated Delta Net"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "We now have a method for making precise changes to the cache. With each new fact (each new key vector), we can look at exactly the old information stored at that point and replace it with the new information we want to attend to."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "However, this mechanism can forget only an association for which it has a specific replacement. It cannot efficiently clear multiple associations during a context switch or decay memory generally to free capacity."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "If we were doing purely additive linear attention:"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "Adding the ability to forget would be simple. We'd just need a parameter controlling the forgetful state:"
+  },
+  {
+   "i": 80,
+   "kind": "markdown",
+   "text": "```python\nS_old=cache\nS_new=k@v\n# cache=S_old+S_new\ncache=alpha * S_old + S_new\n```"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "This is the Mamba-2 contribution. We decay the previous cache, then add the new cache at full strength, preventing the state from growing without bound."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "Uniformly decaying all key-value associations at each time step by a dynamic ratio is a working approach, and it's what Mamba does. But it doesn't account for the varying importance of different key-value associations."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "That is, if the model needs to forget one specific association, all associations are forgotten equally. The Delta rule, in contrast, can update a single fact but has no way to make the rest of the facts decay."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "So the Gated Delta rule combines Mamba's gated update rule with the Delta rule. It adds a parameter, alpha, that switches to the pure Delta rule when set to one and clears the memory when set to zero. The challenge is implementing this with the same parallel-chunks method."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "The implementation uses the same DeltaNet reparameterization described in the previous section. The mathematics is nearly identical, with one addition: a data-dependent scalar between zero and one that controls the decay of the previous state. This combines effective key-value association learning with adaptive memory management."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "The corresponding code changes are shown below:"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "The γʳ/γⁱ term accounts for cumulative decay. A token written at time step x and read at x+t has been multiplied by αₓαₓ₊₁αₓ₊₂…αₓ₊ₜ. This is the multiplicative analogue of a prefix-sum calculation."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "The resulting architecture looks like this:"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "# KDA/Kimi Linear"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "At this point, researchers began experimenting with hybrid models that combine multiple forms of attention within one architecture, like Gated DeltaNet withM Mamba."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Kimi Linear drew attention for one central claim: under controlled comparisons, it outperformed full attention. The authors presented it as a drop-in architectural replacement with better quality and up to 6x higher decode throughput."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "Kimi Linear improves on Gated DeltaNet by introducing fine-grained gating. Instead of a single scalar decay, it learns a separate decay value for each channel."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "The KDA update rule remains similar, but the code now looks more like this:"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "Here, alpha.reshape(nb, C, d) captures the paper’s most significant contribution: fine-grained control over memory decay."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "Placed beside the DeltaNet Transformer, the Kimi Linear architecture introduces three major changes:"
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "1. It uses a hybrid system that interleaves Multi-head Latent Attention (MLA) layers."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "1. It replaces the MLP with a Mixture-of-Experts (MoE) layer."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "1. It adds capacity to DeltaNet through the alpha projection."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "The later sections cover MLA and MoE in more detail. For now, the important point is that this is not blind scaling. The additional capacity has a specific mathematical purpose: the per-channel scale gives the model finer control over memory decay."
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "Scaling laws remain relevant, but capacity must be added in the right place and in a form the system can use. Each architecture in this progression adds capacity to address a concrete limitation in the preceding system."
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "# Kimi K3"
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "Ultimately, the KimiK3 language backbone looks similar to the Kimi Linear model above. It contains 23 four-layer macrocycles. In each macrocycle, three layers use Kimi Delta Attention and the fourth uses Multi-head Latent Attention. The first layer uses a dense feed-forward network; every remaining layer uses a latent Mixture-of-Experts."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "At first glance, the changes from Kimi Linear appear modest:"
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "- A substantial increase in scale"
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "- Blockwise AttnRes every 12 layers"
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "- MLA query LoRA and output gating"
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "- Latent-space MoE"
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "- SiTU activations"
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "- Gated MLA"
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "KDA supplies constant-state recurrent memory, while periodic MLA layers retain full softmax retrieval over the context. The following simplified visualization provides a useful reference for the changes discussed below."
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "We will begin with the more direct changes: Gated MLA, latent-space MoE, and SiTU activations."
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "Gated MLA determines how much of each retrieved feature passes from MLA into the residual stream. It does this through element-wise multiplication with a gate projected from the input."
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "In a conventional MoE, a learned router uses dot-product similarity to send each token to a subset of expert networks. KimiK3 has 898 experts in total. Two are shared and process every token; of the remaining 896, the router selects 16 for each token."
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "KimiK3 also changes the expert activation. Instead of applying SiLU to the up projection, multiplying it element-wise by the gate, and then applying the down projection, it uses SiTU:"
+  },
+  {
+   "i": 122,
+   "kind": "markdown",
+   "text": "```\nd = x.shape[-1] // 2\ngate = x[..., :d].to(torch.float32)\nup = x[..., d:].to(torch.float32)\nsitu_a = self.beta * torch.tanh(gate / self.beta) * torch.sigmoid(gate)\nif self.linear_beta is not None:\n    up = self.linear_beta * torch.tanh(up / self.linear_beta)\nreturn (situ_a * up).to(x.dtype)\n```"
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "The model also down-projects inputs to the shared experts and up-projects their final sum:"
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "This illustrates a recurring challenge in model inference. Without a fused kernel, the new activation is almost 3x slower than the original path. One offsetting optimization is that the experts operate in a compressed latent space, which makes their forward pass much faster and nearly halves the FLOPs."
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "The remaining changes are MLA query LoRA, output gating, and blockwise Attention Residuals every 12 layers. AttnRes adds roughly 2% inference latency, but provides two important benefits:"
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "- Selective retrieval of earlier representations, which mitigates residual dilution and hidden-state growth"
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "- A 1.25x compute advantage"
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "AttnRes and MLA address the same underlying limitation from different directions. KDA layers operate with constant-size state and must inevitably discard information. MLA retrieves from the token context, while AttnRes retrieves from earlier depth-wise representations."
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "# AttnRes"
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "Thanks to @chloey3k for help with this section. In each forward pass, the input passes through a stack of layers. Here, each layer consists of an attention block (KDA or MLA) and an MLP or MoE block. Normally, the input to each layer is the sum of the original embedding and every preceding layer's output, all weighted equally."
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "Here, h_i is the input to layer i, h_1 is the embedding of the current token (the last token in the sequence so far), and f_i(h_i) is the output of layer i (an attention or MLP block)."
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "The problem is the lack of selective access. Different layer types receive the same aggregated state, even though they may benefit from different weightings. Because the recurrence is purely additive, later layers must also learn increasingly large outputs to influence the accumulated residual, which can destabilize training. Instead of treating all the layers equally, AttnRes multiplies each term of that sum by a specialized weight, which lets the model give more importance to whichever layers are most useful in context."
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "Each weight alpha_i is computed from a query-key dot product. The query is learned for each layer, while the keys and values come from earlier residual-stream states. The scores are normalized to sum to one, then used to form a weighted combination of those states."
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "The model therefore does not have to condition only on its immediate predecessor. AttnRes gives each layer selective access to earlier layer outputs, allowing its learned query to retrieve the representations most useful for the current computation."
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "The pseudocode below applies the same idea at block granularity. A block is the element-wise sum of the attention and MLP outputs accumulated across 12 decoder layers, stored as a single depth representation for later AttnRes mixing."
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "Applying residual attention at every layer would add too much training and inference cost. Applying it only at fixed block boundaries captures most of the benefit at a lower cost. In KimiK3, each boundary occurs after 12 decoder layers. Across 23 four-layer macrocycles, this produces eight AttnRes blocks, which increases our inference speed."
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "This is possibly the most important part of the block_attn_res function"
+  },
+  {
+   "i": 142,
+   "kind": "markdown",
+   "text": "```python\nV = torch.stack(blocks + [partial_block]) # [N+1, B, T, D]\nK = norm(V)\nlogits = torch.einsum('d, n b t d -> n b t', proj.weight.squeeze(), K)\nh = torch.einsum('n b t, n b t d -> b t d', logits.softmax(0), V)\nreturn h\n```"
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "This completes the progression from GPT-2 to KimiK3."
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "The central change is not scale alone. Each architectural step changes what the model stores, how it updates that state, or how it retrieves information that a fixed-size state cannot preserve."
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "KimiK3 combines constant-state recurrent memory, periodic softmax retrieval, sparse expert capacity, and selective depth-wise residual access. The result is a system that spends additional capacity where it has a specific functional role."
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "In essence, a fixed-capacity associative memory (fixed dimensions) needs an eviction policy, since a purely additive linear operation eventually adds interference once at capacity. To that end, learned selection, like gating, routing, or decay, is necessary, and attention is the most effective selective-read mechanism."
+  }
+ ]
+}

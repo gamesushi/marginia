@@ -1,0 +1,2501 @@
+{
+ "id": "2037250422403113188",
+ "title": "I want to build an AI agent today (full course):",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "No-one has made a full course so that anyone (yes, you) can create an AI agent from scratch."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "If you wanted to, you could read this article and create an agent that is useful for you to utilise today, because creating an agent for agents sake means nothing, it needs to be for a reason."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "So what did I do?"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "I took resources from Anthropic, OpenAI, and other experts on the internet who have given bits of information that is useful here and there, I took them all, put it together with my mate Claude, and created a full course for the layman (me) to understand so that we (me and you) can create an agent today."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "This is a long article, at the end of it, you will be able to build your first agent, just so to help you navigate this article the text that is CAPITALISED AND BOLD are the subheadings, there's 8 in total, each one will have an image so you can get to each part you want to:"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "1. How agents work"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "1. Five workflows"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "1. Building your agent"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "1. Utilising tools"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "1. Giving your agent memory"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "1. Making your agent work"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "1. Multiple agents"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "1. Wrapping it all up"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Okay, let's get straight into it here..."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "## 1: HOW AGENTS WORK"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "It's important to know this stuff, if you don't then you'll have no idea why you'll need one or not... so..."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "This is the core loop shared by all agents:"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "User input → LLM thinks → LLM decides (respond or call a tool) → if tool: execute it, feed result back → repeat"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "The LLM is the “brain” that reasons.  Tools are the “hands” that perform actions (calculator, web search, file I/O). Memory is the “notepad” that records what has happened so far. Whether you use LangGraph, CrewAI, Anthropic’s SDK or OpenAI’s Agents SDK, the frameworks wrap this loop with abstractions but do not change its essence."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Augmented LLMs"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "A plain LLM accepts text and emits text. An augmented LLM adds three capabilities:"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "- Tools: functions the model can call (calculators, databases, APIs, file operations, etc.). Anthropic and OpenAI expose tools via JSON schemas; Anthropic passes an input_schema while OpenAI wraps functions in a function object with parameters"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "- Retrieval: ability to pull relevant information from external sources (search engines, documents, vector databases)."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "- Memory: ability to retain information across interactions via a message history or other persistent storage."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Workflows vs. true agents"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "The distinction between workflows and agents matters when choosing an approach. Workflows are deterministic; your code controls execution and the same input always produces the same path. They are ideal for well‑defined tasks with fixed steps and are cheaper (fewer LLM calls). Agents are dynamic; the LLM decides the next step and may call tools repeatedly. They are best for open‑ended tasks but cost more. The process for you finding if you need to create an agent or not should start by using a simple workflow and then seeing whether or not you'll graduate that to become an autonomous agent."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "## 2: THE FIVE CORE WORKFLOW PATTERNS"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Because believe it or not, most problems can actually be solved without needing full autonomy. These five patterns, documented by Anthropic and widely adopted, cover common cases. Each pattern relies on an augmented LLM."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "> Pattern 1: Prompt chaining"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "What it is: Break a task into sequential steps. Each LLM call processes the output of the previous one. Add programmatic \"gates\" between steps to verify quality."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "When to use it: Tasks that decompose cleanly into fixed subtasks. You trade speed for accuracy by making each LLM call simpler."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Example use cases: Generate marketing copy then translate it. Write an outline, verify it covers key topics, then write the full document."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "> Pattern 2: Routing"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "What it is: Classify incoming input, then route it to a specialised handler. Each handler gets its own optimised prompt."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "When to use it: Different categories of input need fundamentally different treatment. Customer service triage is the classic example."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "> Pattern 3: Parallelisation"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "What it is: Run multiple LLM calls simultaneously. Sectioning splits a task into independent subtasks processed in parallel. Voting runs the same task multiple times and aggregates results for higher confidence."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "When to use it: When subtasks are independent (sectioning) or when you need consensus on a critical decision (voting)."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "> Pattern 4: Orchestrator-workers"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "What it is: A central LLM (the orchestrator) dynamically breaks down a task and delegates subtasks to worker LLMs. Unlike parallelisation, the subtasks are not predefined, the orchestrator decides them at runtime."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "When to use it: Complex tasks where you cannot predict the structure in advance. Code generation across multiple files, research tasks, and report writing."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "> Pattern 5: Evaluator-optimiser"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "What it is: One LLM generates output, another evaluates it and provides feedback. If evaluation fails, the feedback loops back. This repeats until quality criteria are met."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "When to use it: When clear evaluation criteria exist and iterative refinement adds measurable value. Translation, code generation, and writing tasks."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "## 3: BUILDING YOUR AGENT"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "This is the part of the article you came for... let's dive in:"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "So how do you turn \"I want an agent to do XYZ\" into something real?"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "The easiest way to think about it is this:"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "1. Write down the job"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "1. Decide what tools it needs"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "1. Tell the model how to behave"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "1. Test it on 5 real examples"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "1. Only add more complexity if it fails"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "You do not need to master five frameworks to build your first agent. For me and you the best starting point is:"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "- Anthropic if you want an agent that works like a capable operator with tools, files, shell commands, web actions, and strong coding workflows"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "- OpenAI if you want a clean developer SDK with hosted tools, handoffs, guardrails, and a simple path to production"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "This guide focuses mainly on those two."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "The simplest mental model"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "When building an agent, answer these four questions first:"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "1. What is the outcome?\nWhat should the agent actually produce?"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "Examples:"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "- “Research a topic and write a summary”"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "- “Read my notes and turn them into flashcards”"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "- “Look at support requests and route them correctly”"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "- “Compare products and give me the best option”"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "- “Review my content and rewrite it in my voice”"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "2. What information does it need?\nDoes it need web search, files, a database, a spreadsheet, a CRM, or just the user’s message?"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "3. What actions should it be allowed to take?\nCan it only answer?\nCan it search?\nCan it edit files?\nCan it send emails?\nCan it write code?\nCan it call your own functions?"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "4. What rules must it follow?\nTone, format, constraints, safety rules, what to do when uncertain, and what “good” looks like."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "If you can answer those four questions clearly, you can usually build the first version of your agent in a day."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "> Quick hack we'll dive into shortly, you can take your idea, give it to your LLM, ask it to think deeply, let it answer all the above questions for you."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "How to use AI itself to design the agent before you build it"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "A very practical move is to use Claude or ChatGPT before coding to help you define the agent."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "Paste something like this:"
+  },
+  {
+   "i": 81,
+   "kind": "markdown",
+   "text": "```markdown\nI want to build an AI agent.\n\nMy goal:\n[describe what you want it to do]\n\nThe user will ask things like:\n[add 5 realistic examples]\n\nThe agent should have access to:\n[web search / files / calculator / custom API / nothing else]\n\nIt must always:\n[list non-negotiable rules]\n\nIt must never:\n[list boundaries]\n\nPlease turn this into:\n1. A clear agent spec\n2. A system prompt\n3. A tool list\n4. A first version roadmap\n5. 10 test cases\n```"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "That one prompt can help a beginner turn a vague idea into a buildable plan."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "A beginner-friendly formula for agent design"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "Use this structure every time:"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "Agent = Role + Goal + Tools + Rules + Output format"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "Example:"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "- Role: Research assistant for crypto projects"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "- Goal: Find accurate information and summarise it clearly"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "- Tools: Web search, file search, calculator"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "- Rules: Cite sources, do not guess, flag uncertainty"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "- Output format: Summary, risks, opportunities, final verdict"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "That is the foundation of most useful agents."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Start with one of these five beginner agent types:"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "If you are new, do not start by building a multi-agent swarm. Start with one of these:"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "1. Research agent"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "Use when you want the agent to gather information and summarise it."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "Examples:"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "- “Research the best rehab exercises for ankle sprain”"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "- “Find the latest updates on a crypto protocol”"
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "- “Compare three laptops”"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "Needs:"
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "- Web search"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "- File search if you want it to use your own documents"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "- Clear output format"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "2. Content agent"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "Use when you want the agent to write, rewrite, summarise, or transform content."
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "Examples:"
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "- “Turn my notes into a newsletter”"
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "- “Rewrite this in my brand voice”"
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "- “Summarise this meeting transcript”"
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "Needs:"
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "- Usually just a strong system prompt"
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "- Optional file access"
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "- Examples of your preferred style"
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "3. Workflow agent"
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "Use when you want the agent to follow a repeatable business process."
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "Examples:"
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "- “Classify support tickets”"
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "- “Route leads to the right category”"
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "- “Check form submissions and create a response draft”"
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "Needs:"
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "- Clear categories"
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "- Rules"
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "- Sometimes custom tools or API calls"
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "4. Personal knowledge agent"
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "Use when you want the agent to answer questions using your documents."
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "Examples:"
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "- “Answer using my PDFs only”"
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "- “Search my notes and explain this topic”"
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "- “Find all references to this client”"
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "Needs:"
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "- File search or RAG"
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "- Clear instruction to stay grounded in provided material"
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "5. Operator agent"
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "Use when you want the agent to take actions in an environment."
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "Examples:"
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "- “Read these files and edit them”"
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "- “Search the web, gather findings, and save a report”"
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "- “Run shell commands and help me debug code”"
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "Needs:"
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "- Tools"
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "- Permissions"
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "- Strong safety boundaries"
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "Anthropic: the easiest way to think about building your first agent"
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "Anthropic’s agent tooling is especially helpful when you want the model to use tools and operate in an environment. Claude Code launched in February 2025, and the Claude Code SDK was later renamed the Claude Agent SDK in September 2025. The current GitHub release listed in March 2026 is v0.1.50."
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "When Anthropic is a good choice"
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "Choose Anthropic first if you want an agent that should:"
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "- read, write, and edit files"
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "- use shell commands"
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "- search the web"
+  },
+  {
+   "i": 153,
+   "kind": "text",
+   "text": "- use MCP tools"
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "- work well for coding and technical tasks"
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "- feel like a capable assistant operating step by step"
+  },
+  {
+   "i": 156,
+   "kind": "text",
+   "text": "What you are really doing with Anthropic"
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "At a beginner level, you are doing three things:"
+  },
+  {
+   "i": 158,
+   "kind": "text",
+   "text": "1. Giving Claude a job"
+  },
+  {
+   "i": 159,
+   "kind": "text",
+   "text": "1. Giving Claude tools"
+  },
+  {
+   "i": 160,
+   "kind": "text",
+   "text": "1. Letting Claude loop until the task is done"
+  },
+  {
+   "i": 161,
+   "kind": "text",
+   "text": "That is all."
+  },
+  {
+   "i": 162,
+   "kind": "text",
+   "text": "Beginner example: a research-and-summary agent"
+  },
+  {
+   "i": 163,
+   "kind": "text",
+   "text": "Let’s say you want:"
+  },
+  {
+   "i": 164,
+   "kind": "text",
+   "text": "> “An agent that researches a topic and writes me a clean report.”"
+  },
+  {
+   "i": 165,
+   "kind": "text",
+   "text": "Your build plan would be:"
+  },
+  {
+   "i": 166,
+   "kind": "text",
+   "text": "- Role: Senior research assistant"
+  },
+  {
+   "i": 167,
+   "kind": "text",
+   "text": "- Goal: Find accurate information and summarise it clearly"
+  },
+  {
+   "i": 168,
+   "kind": "text",
+   "text": "- Tools: Web search, maybe file access"
+  },
+  {
+   "i": 169,
+   "kind": "text",
+   "text": "- Rules: Cite sources, say when uncertain, keep it concise"
+  },
+  {
+   "i": 170,
+   "kind": "text",
+   "text": "- Output: Bullet summary + key risks + conclusion"
+  },
+  {
+   "i": 171,
+   "kind": "text",
+   "text": "That becomes your system prompt:"
+  },
+  {
+   "i": 172,
+   "kind": "markdown",
+   "text": "```python\nSYSTEM_PROMPT = '''\nYou are a careful research assistant.\n\nYour job is to help the user research topics accurately.\nUse tools when needed.\nDo not guess.\nIf information is uncertain or incomplete, say so clearly.\nAlways produce:\n1. Summary\n2. Key findings\n3. Risks or uncertainty\n4. Final conclusion\n'''\n```"
+  },
+  {
+   "i": 173,
+   "kind": "text",
+   "text": "Now the user can ask:"
+  },
+  {
+   "i": 174,
+   "kind": "text",
+   "text": "- “Research the latest AI agent SDKs”"
+  },
+  {
+   "i": 175,
+   "kind": "text",
+   "text": "- “Compare Anthropic and OpenAI for building a beginner agent”"
+  },
+  {
+   "i": 176,
+   "kind": "text",
+   "text": "- “Find three strong sources and summarise them”"
+  },
+  {
+   "i": 177,
+   "kind": "text",
+   "text": "That is already a real agent."
+  },
+  {
+   "i": 178,
+   "kind": "text",
+   "text": "Beginner example: a file-based writing agent"
+  },
+  {
+   "i": 179,
+   "kind": "text",
+   "text": "Maybe you want:"
+  },
+  {
+   "i": 180,
+   "kind": "text",
+   "text": "> “Read my notes and rewrite them into a clean article in my voice.”"
+  },
+  {
+   "i": 181,
+   "kind": "text",
+   "text": "Then your design becomes:"
+  },
+  {
+   "i": 182,
+   "kind": "text",
+   "text": "- Role: Writing assistant"
+  },
+  {
+   "i": 183,
+   "kind": "text",
+   "text": "- Goal: Turn rough notes into polished writing"
+  },
+  {
+   "i": 184,
+   "kind": "text",
+   "text": "- Tools: File read, maybe file write"
+  },
+  {
+   "i": 185,
+   "kind": "text",
+   "text": "- Rules: Preserve meaning, improve clarity, match tone"
+  },
+  {
+   "i": 186,
+   "kind": "text",
+   "text": "- Output: Final article + optional title ideas"
+  },
+  {
+   "i": 187,
+   "kind": "text",
+   "text": "That is much easier to build than a vague “content agent”."
+  },
+  {
+   "i": 188,
+   "kind": "text",
+   "text": "What you should ask AI before building the Anthropic agent:"
+  },
+  {
+   "i": 189,
+   "kind": "text",
+   "text": "Use your LLM to help you define the build:"
+  },
+  {
+   "i": 190,
+   "kind": "markdown",
+   "text": "```markdown\nHelp me design an Anthropic agent.\n\nMy goal is:\n[goal]\n\nI want the agent to be able to:\n[list actions]\n\nI want the agent to use these tools:\n[list tools]\n\nI want the final output to look like:\n[format]\n\nPlease create:\n1. A strong system prompt\n2. A minimal tool list\n3. A first version Python example\n4. 10 test prompts\n5. Suggestions to improve reliability\n```"
+  },
+  {
+   "i": 191,
+   "kind": "text",
+   "text": "That prompt will usually get you 80% of the way there."
+  },
+  {
+   "i": 193,
+   "kind": "text",
+   "text": "OpenAI: the easiest way to think about building your first agent"
+  },
+  {
+   "i": 194,
+   "kind": "text",
+   "text": "OpenAI launched its Agents SDK on 11 March 2025 alongside the Responses API and built-in tools for web search, file search, and computer use. The Python package openai-agents was at version 0.13.1 in March 2026."
+  },
+  {
+   "i": 195,
+   "kind": "text",
+   "text": "When OpenAI is a good choice"
+  },
+  {
+   "i": 196,
+   "kind": "text",
+   "text": "Choose OpenAI first if you want:"
+  },
+  {
+   "i": 197,
+   "kind": "text",
+   "text": "- a very clean agent API"
+  },
+  {
+   "i": 198,
+   "kind": "text",
+   "text": "- easy custom function tools"
+  },
+  {
+   "i": 199,
+   "kind": "text",
+   "text": "- built-in hosted tools"
+  },
+  {
+   "i": 200,
+   "kind": "text",
+   "text": "- handoffs between specialist agents"
+  },
+  {
+   "i": 201,
+   "kind": "text",
+   "text": "- guardrails and tracing"
+  },
+  {
+   "i": 202,
+   "kind": "text",
+   "text": "- a smooth path from prototype to production"
+  },
+  {
+   "i": 203,
+   "kind": "text",
+   "text": "What you are really doing with OpenAI"
+  },
+  {
+   "i": 204,
+   "kind": "text",
+   "text": "At a beginner level, the build is:"
+  },
+  {
+   "i": 205,
+   "kind": "text",
+   "text": "1. Create an Agent"
+  },
+  {
+   "i": 206,
+   "kind": "text",
+   "text": "1. Give it instructions"
+  },
+  {
+   "i": 207,
+   "kind": "text",
+   "text": "1. Add tools if needed"
+  },
+  {
+   "i": 208,
+   "kind": "text",
+   "text": "1. Run it with a real user request"
+  },
+  {
+   "i": 209,
+   "kind": "text",
+   "text": "That is it."
+  },
+  {
+   "i": 210,
+   "kind": "text",
+   "text": "Beginner example: a support triage agent"
+  },
+  {
+   "i": 211,
+   "kind": "text",
+   "text": "Suppose your goal is:"
+  },
+  {
+   "i": 212,
+   "kind": "text",
+   "text": "> “Read incoming support requests and decide whether they are billing, technical, or sales.”"
+  },
+  {
+   "i": 213,
+   "kind": "text",
+   "text": "That becomes:"
+  },
+  {
+   "i": 214,
+   "kind": "text",
+   "text": "- Role: Support triage assistant"
+  },
+  {
+   "i": 215,
+   "kind": "text",
+   "text": "- Goal: Categorise requests correctly"
+  },
+  {
+   "i": 216,
+   "kind": "text",
+   "text": "- Tools: None, maybe later a CRM tool"
+  },
+  {
+   "i": 217,
+   "kind": "text",
+   "text": "- Rules: Choose one category only, explain briefly"
+  },
+  {
+   "i": 218,
+   "kind": "text",
+   "text": "- Output: Category + reason"
+  },
+  {
+   "i": 219,
+   "kind": "text",
+   "text": "This would look like this:"
+  },
+  {
+   "i": 220,
+   "kind": "markdown",
+   "text": "```python\nfrom agents import Agent, Runner\n\nagent = Agent(\n    name=\"Support Triage Agent\",\n    instructions=\\\"\\\"\\\"\nYou classify customer requests.\nChoose exactly one category:\n- billing\n- technical\n- sales\n\nReply with:\n1. Category\n2. One sentence explaining why\n\\\"\\\"\\\",\n)\n\nresult = Runner.run_sync(agent, \"I was charged twice for my subscription this month.\")\nprint(result.final_output)\n```"
+  },
+  {
+   "i": 221,
+   "kind": "text",
+   "text": "That is already a useful agent."
+  },
+  {
+   "i": 222,
+   "kind": "text",
+   "text": "Beginner example: adding a custom tool"
+  },
+  {
+   "i": 223,
+   "kind": "text",
+   "text": "Now suppose you want:"
+  },
+  {
+   "i": 224,
+   "kind": "text",
+   "text": "> “Calculate values for the user when needed.”"
+  },
+  {
+   "i": 225,
+   "kind": "markdown",
+   "text": "```python\nfrom agents import Agent, Runner, function_tool\n\n@function_tool\ndef calculate(expression: str) -> str:\n    import math\n    allowed = {k: v for k, v in math.__dict__.items() if not k.startswith(\"__\")}\n    return str(eval(expression, {\"__builtins__\": {}}, allowed))\n\nagent = Agent(\n    name=\"Math Helper\",\n    instructions=\"Help the user solve maths problems. Use the calculator tool when needed.\",\n    tools=[calculate],\n)\n\nresult = Runner.run_sync(agent, \"What is compound growth on 10000 at 5 percent for 8 years?\")\nprint(result.final_output)\n```"
+  },
+  {
+   "i": 226,
+   "kind": "text",
+   "text": "Now the agent is not just chatting. It is taking actions through a tool."
+  },
+  {
+   "i": 227,
+   "kind": "text",
+   "text": "Beginner example: using hosted tools"
+  },
+  {
+   "i": 228,
+   "kind": "text",
+   "text": "The OpenAI Agents SDK also supports hosted tools like web search, file search, and code interpreter through helper functions in the SDK docs. A beginner can think of these as “prebuilt capabilities” you attach to the agent instead of writing everything from scratch."
+  },
+  {
+   "i": 229,
+   "kind": "text",
+   "text": "That means you can build agents like:"
+  },
+  {
+   "i": 230,
+   "kind": "text",
+   "text": "- “Research this topic from the web and summarise it”"
+  },
+  {
+   "i": 231,
+   "kind": "text",
+   "text": "- “Search my files and answer from them”"
+  },
+  {
+   "i": 232,
+   "kind": "text",
+   "text": "- “Run code to analyse this data”"
+  },
+  {
+   "i": 233,
+   "kind": "text",
+   "text": "What you should ask your LLM before building the OpenAI agent:"
+  },
+  {
+   "i": 234,
+   "kind": "markdown",
+   "text": "```markdown\nHelp me design an OpenAI agent.\n\nMy goal:\n[goal]\n\nThe tasks I want it to handle:\n[list tasks]\n\nThe tools I think it needs:\n[list tools]\n\nThe output should look like:\n[format]\n\nPlease give me:\n1. A clear agent instruction block\n2. The simplest first version\n3. A version with tools if needed\n4. 10 test prompts\n5. Common failure modes and how to fix them\n```"
+  },
+  {
+   "i": 235,
+   "kind": "text",
+   "text": "How to customise your agent so it actually does what you want"
+  },
+  {
+   "i": 236,
+   "kind": "text",
+   "text": "This is where beginners usually go wrong. They build a generic assistant instead of a specific agent."
+  },
+  {
+   "i": 237,
+   "kind": "text",
+   "text": "Use this checklist."
+  },
+  {
+   "i": 238,
+   "kind": "text",
+   "text": "1. Make the job narrow"
+  },
+  {
+   "i": 239,
+   "kind": "text",
+   "text": "Bad:"
+  },
+  {
+   "i": 240,
+   "kind": "text",
+   "text": "- “Help with business stuff”"
+  },
+  {
+   "i": 241,
+   "kind": "text",
+   "text": "Good:"
+  },
+  {
+   "i": 242,
+   "kind": "text",
+   "text": "- “Summarise sales calls into action points”"
+  },
+  {
+   "i": 243,
+   "kind": "text",
+   "text": "- “Categorise leads into hot, warm, cold”"
+  },
+  {
+   "i": 244,
+   "kind": "text",
+   "text": "- “Research crypto projects and output risks, catalysts, and verdict”"
+  },
+  {
+   "i": 245,
+   "kind": "text",
+   "text": "2. Define the output format"
+  },
+  {
+   "i": 246,
+   "kind": "text",
+   "text": "Bad:"
+  },
+  {
+   "i": 247,
+   "kind": "text",
+   "text": "- “Give me an answer”"
+  },
+  {
+   "i": 248,
+   "kind": "text",
+   "text": "Good:"
+  },
+  {
+   "i": 249,
+   "kind": "text",
+   "text": "- “Return: Summary, evidence, risks, next steps”"
+  },
+  {
+   "i": 250,
+   "kind": "text",
+   "text": "- “Return JSON with category, confidence, explanation”"
+  },
+  {
+   "i": 251,
+   "kind": "text",
+   "text": "- “Return a bullet list under 5 headings”"
+  },
+  {
+   "i": 252,
+   "kind": "text",
+   "text": "3. Give examples"
+  },
+  {
+   "i": 253,
+   "kind": "text",
+   "text": "If you want tone, structure, or classification quality, examples help a lot."
+  },
+  {
+   "i": 254,
+   "kind": "text",
+   "text": "Tell the model:"
+  },
+  {
+   "i": 255,
+   "kind": "text",
+   "text": "- “Here are 3 examples of good outputs”"
+  },
+  {
+   "i": 256,
+   "kind": "text",
+   "text": "- “Here are 5 examples of how to classify requests”"
+  },
+  {
+   "i": 257,
+   "kind": "text",
+   "text": "- “Write in this exact style”"
+  },
+  {
+   "i": 258,
+   "kind": "text",
+   "text": "4. Add tools only when needed"
+  },
+  {
+   "i": 259,
+   "kind": "text",
+   "text": "Do not add web search if the task is just rewriting notes.\nDo not add file access if the answer should come from the prompt alone.\nEvery extra tool adds complexity."
+  },
+  {
+   "i": 260,
+   "kind": "text",
+   "text": "5. Test with real prompts, not ideal ones"
+  },
+  {
+   "i": 261,
+   "kind": "text",
+   "text": "Use messy prompts like a real user would type."
+  },
+  {
+   "i": 262,
+   "kind": "text",
+   "text": "Instead of testing only:"
+  },
+  {
+   "i": 263,
+   "kind": "text",
+   "text": "- “Please classify this technical issue”"
+  },
+  {
+   "i": 264,
+   "kind": "text",
+   "text": "Also test:"
+  },
+  {
+   "i": 265,
+   "kind": "text",
+   "text": "- “my account is broken and i keep getting charged what do i do”"
+  },
+  {
+   "i": 266,
+   "kind": "text",
+   "text": "That is where you learn what your agent actually does."
+  },
+  {
+   "i": 268,
+   "kind": "text",
+   "text": "Here's your build path:"
+  },
+  {
+   "i": 269,
+   "kind": "text",
+   "text": "Step 1: Write one sentence describing the agent\nExample: “I want an agent that turns my rough notes into a clean weekly newsletter.”"
+  },
+  {
+   "i": 270,
+   "kind": "text",
+   "text": "Step 2: Ask Claude or ChatGPT to turn that into:"
+  },
+  {
+   "i": 271,
+   "kind": "text",
+   "text": "- an agent spec"
+  },
+  {
+   "i": 272,
+   "kind": "text",
+   "text": "- a system prompt"
+  },
+  {
+   "i": 273,
+   "kind": "text",
+   "text": "- a tool list"
+  },
+  {
+   "i": 274,
+   "kind": "text",
+   "text": "- 10 test prompts"
+  },
+  {
+   "i": 275,
+   "kind": "text",
+   "text": "Step 3: Build the smallest working version\nNo multi-agent setup. No complex memory. No RAG unless needed."
+  },
+  {
+   "i": 276,
+   "kind": "text",
+   "text": "Step 4: Test it on 10 real examples"
+  },
+  {
+   "i": 277,
+   "kind": "text",
+   "text": "Step 5: Improve one thing at a time"
+  },
+  {
+   "i": 278,
+   "kind": "text",
+   "text": "- prompt"
+  },
+  {
+   "i": 279,
+   "kind": "text",
+   "text": "- output structure"
+  },
+  {
+   "i": 280,
+   "kind": "text",
+   "text": "- examples"
+  },
+  {
+   "i": 281,
+   "kind": "text",
+   "text": "- tools"
+  },
+  {
+   "i": 282,
+   "kind": "text",
+   "text": "- memory"
+  },
+  {
+   "i": 283,
+   "kind": "text",
+   "text": "- retrieval"
+  },
+  {
+   "i": 284,
+   "kind": "text",
+   "text": "That order matters. Don't get bogged down by it all."
+  },
+  {
+   "i": 286,
+   "kind": "text",
+   "text": "Avoid this mistake:"
+  },
+  {
+   "i": 287,
+   "kind": "text",
+   "text": "The biggest mistake is trying to build an “all-purpose super agent”."
+  },
+  {
+   "i": 288,
+   "kind": "text",
+   "text": "Do not start with:"
+  },
+  {
+   "i": 289,
+   "kind": "text",
+   "text": "- web search"
+  },
+  {
+   "i": 290,
+   "kind": "text",
+   "text": "- file search"
+  },
+  {
+   "i": 291,
+   "kind": "text",
+   "text": "- database access"
+  },
+  {
+   "i": 292,
+   "kind": "text",
+   "text": "- memory"
+  },
+  {
+   "i": 293,
+   "kind": "text",
+   "text": "- multi-agent handoffs"
+  },
+  {
+   "i": 294,
+   "kind": "text",
+   "text": "- complex guardrails"
+  },
+  {
+   "i": 295,
+   "kind": "text",
+   "text": "- custom dashboards"
+  },
+  {
+   "i": 296,
+   "kind": "text",
+   "text": "- 20 tools"
+  },
+  {
+   "i": 297,
+   "kind": "text",
+   "text": "Start with:"
+  },
+  {
+   "i": 298,
+   "kind": "text",
+   "text": "- one job"
+  },
+  {
+   "i": 299,
+   "kind": "text",
+   "text": "- one agent"
+  },
+  {
+   "i": 300,
+   "kind": "text",
+   "text": "- one clear prompt"
+  },
+  {
+   "i": 301,
+   "kind": "text",
+   "text": "- one or two tools maximum"
+  },
+  {
+   "i": 302,
+   "kind": "text",
+   "text": "- five to ten real test cases"
+  },
+  {
+   "i": 303,
+   "kind": "text",
+   "text": "This is how you will succeed, by not overcomplicating it for yourself."
+  },
+  {
+   "i": 305,
+   "kind": "text",
+   "text": "Practical takeaway:"
+  },
+  {
+   "i": 306,
+   "kind": "text",
+   "text": "You're at the end of part 3 now, this was the section that is teaching you how to build your first agent, at the end of this section you should be able to say:"
+  },
+  {
+   "i": 307,
+   "kind": "text",
+   "text": "- I know what my agent is for"
+  },
+  {
+   "i": 308,
+   "kind": "text",
+   "text": "- I know what tools it needs"
+  },
+  {
+   "i": 309,
+   "kind": "text",
+   "text": "- I know what rules it should follow"
+  },
+  {
+   "i": 310,
+   "kind": "text",
+   "text": "- I know how the output should look"
+  },
+  {
+   "i": 311,
+   "kind": "text",
+   "text": "- I know whether to start with Anthropic or OpenAI"
+  },
+  {
+   "i": 312,
+   "kind": "text",
+   "text": "- I know how to use AI itself to help me design the first version"
+  },
+  {
+   "i": 314,
+   "kind": "text",
+   "text": "## 4: UTILISING TOOLS"
+  },
+  {
+   "i": 316,
+   "kind": "text",
+   "text": "Most people get this wrong."
+  },
+  {
+   "i": 317,
+   "kind": "text",
+   "text": "They think:"
+  },
+  {
+   "i": 318,
+   "kind": "text",
+   "text": "> “More tools = smarter agent”"
+  },
+  {
+   "i": 319,
+   "kind": "text",
+   "text": "Wrong."
+  },
+  {
+   "i": 320,
+   "kind": "text",
+   "text": "Better tools = smarter agent.\nFewer tools = more reliable agent."
+  },
+  {
+   "i": 322,
+   "kind": "text",
+   "text": "The simplest way to think about tools"
+  },
+  {
+   "i": 323,
+   "kind": "text",
+   "text": "A tool is just:"
+  },
+  {
+   "i": 324,
+   "kind": "text",
+   "text": "> “Something the AI can’t do on its own”"
+  },
+  {
+   "i": 325,
+   "kind": "text",
+   "text": "Examples:"
+  },
+  {
+   "i": 326,
+   "kind": "text",
+   "text": "- calculate numbers"
+  },
+  {
+   "i": 327,
+   "kind": "text",
+   "text": "- search the web"
+  },
+  {
+   "i": 328,
+   "kind": "text",
+   "text": "- read your files"
+  },
+  {
+   "i": 329,
+   "kind": "text",
+   "text": "- send an email"
+  },
+  {
+   "i": 330,
+   "kind": "text",
+   "text": "- query a database"
+  },
+  {
+   "i": 332,
+   "kind": "text",
+   "text": "Step 1: Ask yourself: \"Does this need a tool?\""
+  },
+  {
+   "i": 333,
+   "kind": "text",
+   "text": "Before adding anything, ask:"
+  },
+  {
+   "i": 334,
+   "kind": "text",
+   "text": "- Can the model answer this using just reasoning?"
+  },
+  {
+   "i": 335,
+   "kind": "text",
+   "text": "- Or does it need real-world data or actions?"
+  },
+  {
+   "i": 336,
+   "kind": "text",
+   "text": "Example:"
+  },
+  {
+   "i": 337,
+   "kind": "text",
+   "text": "No tool needed:"
+  },
+  {
+   "i": 338,
+   "kind": "text",
+   "text": "- “Rewrite this email”"
+  },
+  {
+   "i": 339,
+   "kind": "text",
+   "text": "- “Summarise this text”"
+  },
+  {
+   "i": 340,
+   "kind": "text",
+   "text": "- “Explain this concept”"
+  },
+  {
+   "i": 341,
+   "kind": "text",
+   "text": "Tool needed:"
+  },
+  {
+   "i": 342,
+   "kind": "text",
+   "text": "- “What’s the weather right now?”"
+  },
+  {
+   "i": 343,
+   "kind": "text",
+   "text": "- “Search the latest news”"
+  },
+  {
+   "i": 344,
+   "kind": "text",
+   "text": "- “Calculate compound interest”"
+  },
+  {
+   "i": 345,
+   "kind": "text",
+   "text": "- “Pull data from my spreadsheet”"
+  },
+  {
+   "i": 346,
+   "kind": "text",
+   "text": "👉 Rule:"
+  },
+  {
+   "i": 347,
+   "kind": "text",
+   "text": "> If it requires external data or action → use a tool\nIf not → don’t add one"
+  },
+  {
+   "i": 349,
+   "kind": "text",
+   "text": "Step 2: Use AI to help you with your tools:"
+  },
+  {
+   "i": 350,
+   "kind": "markdown",
+   "text": "```markdown\nI am building an AI agent.\n\nMy goal:\n[describe goal]\n\nHere is what I think the agent needs to do:\n[list actions]\n\nWhich of these require tools?\nWhat tools should I create?\nKeep them simple and minimal.\n\nReturn:\n1. Tool list\n2. Tool descriptions\n3. Inputs required for each tool\n```"
+  },
+  {
+   "i": 351,
+   "kind": "text",
+   "text": "This will save you a lot of time."
+  },
+  {
+   "i": 352,
+   "kind": "text",
+   "text": "Step 3: Keep it simple stupid"
+  },
+  {
+   "i": 353,
+   "kind": "text",
+   "text": "Bad tool:"
+  },
+  {
+   "i": 354,
+   "kind": "markdown",
+   "text": "```python\nmanage_files(action, file, destination, overwrite, format, permissions)\n```"
+  },
+  {
+   "i": 355,
+   "kind": "text",
+   "text": "Good tools:"
+  },
+  {
+   "i": 356,
+   "kind": "markdown",
+   "text": "```python\nread_file(path)\nwrite_file(path, content)\ndelete_file(path)\n```"
+  },
+  {
+   "i": 357,
+   "kind": "text",
+   "text": "👉 Rule:"
+  },
+  {
+   "i": 358,
+   "kind": "text",
+   "text": "> One tool = one clear job"
+  },
+  {
+   "i": 360,
+   "kind": "text",
+   "text": "Step 4: Tell the agent WHEN to use the tool"
+  },
+  {
+   "i": 361,
+   "kind": "text",
+   "text": "This is where most people fail."
+  },
+  {
+   "i": 362,
+   "kind": "text",
+   "text": "Bad:"
+  },
+  {
+   "i": 363,
+   "kind": "text",
+   "text": "> “Calculator tool”"
+  },
+  {
+   "i": 364,
+   "kind": "text",
+   "text": "Good:"
+  },
+  {
+   "i": 365,
+   "kind": "text",
+   "text": "> “Use this tool whenever maths is required. Never guess calculations.”"
+  },
+  {
+   "i": 367,
+   "kind": "text",
+   "text": "Step 5: Let the agent fail and fix it"
+  },
+  {
+   "i": 368,
+   "kind": "text",
+   "text": "Run real tests like:"
+  },
+  {
+   "i": 369,
+   "kind": "text",
+   "text": "- “what’s 2^16”"
+  },
+  {
+   "i": 370,
+   "kind": "text",
+   "text": "- “calculate 7% growth over 10 years”"
+  },
+  {
+   "i": 371,
+   "kind": "text",
+   "text": "If it:"
+  },
+  {
+   "i": 372,
+   "kind": "text",
+   "text": "- doesn’t use the tool → fix description"
+  },
+  {
+   "i": 373,
+   "kind": "text",
+   "text": "- uses it incorrectly → fix inputs"
+  },
+  {
+   "i": 374,
+   "kind": "text",
+   "text": "- hallucinates → make rules stricter"
+  },
+  {
+   "i": 376,
+   "kind": "text",
+   "text": "You're at the end of part 4 now, you should know:"
+  },
+  {
+   "i": 377,
+   "kind": "text",
+   "text": "- You don’t need many tools"
+  },
+  {
+   "i": 378,
+   "kind": "text",
+   "text": "- You can use AI to design them"
+  },
+  {
+   "i": 379,
+   "kind": "text",
+   "text": "- Simpler tools = better agents"
+  },
+  {
+   "i": 380,
+   "kind": "text",
+   "text": "- Tool instructions matter more than the tool itself"
+  },
+  {
+   "i": 381,
+   "kind": "text",
+   "text": "Okay, moving on..."
+  },
+  {
+   "i": 383,
+   "kind": "text",
+   "text": "## 5: GIVE YOUR AGENT MEMORY"
+  },
+  {
+   "i": 385,
+   "kind": "text",
+   "text": "People massively overcomplicate this."
+  },
+  {
+   "i": 386,
+   "kind": "text",
+   "text": "You only need to understand this:"
+  },
+  {
+   "i": 387,
+   "kind": "text",
+   "text": "> There are TWO types of memory"
+  },
+  {
+   "i": 388,
+   "kind": "text",
+   "text": "1. Short-term memory (conversation)"
+  },
+  {
+   "i": 389,
+   "kind": "text",
+   "text": "This is just:"
+  },
+  {
+   "i": 390,
+   "kind": "text",
+   "text": "> “What has been said so far”"
+  },
+  {
+   "i": 391,
+   "kind": "text",
+   "text": "You already get this by default."
+  },
+  {
+   "i": 392,
+   "kind": "text",
+   "text": "2. Long-term memory (external knowledge)"
+  },
+  {
+   "i": 393,
+   "kind": "text",
+   "text": "This is:"
+  },
+  {
+   "i": 394,
+   "kind": "text",
+   "text": "> “Stuff the agent can look up later”"
+  },
+  {
+   "i": 395,
+   "kind": "text",
+   "text": "Examples:"
+  },
+  {
+   "i": 396,
+   "kind": "text",
+   "text": "- your notes"
+  },
+  {
+   "i": 397,
+   "kind": "text",
+   "text": "- PDFs"
+  },
+  {
+   "i": 398,
+   "kind": "text",
+   "text": "- documents"
+  },
+  {
+   "i": 399,
+   "kind": "text",
+   "text": "- databases"
+  },
+  {
+   "i": 400,
+   "kind": "text",
+   "text": "When do you ACTUALLY need memory?"
+  },
+  {
+   "i": 401,
+   "kind": "text",
+   "text": "Ask:"
+  },
+  {
+   "i": 402,
+   "kind": "text",
+   "text": "- Does the agent need to remember things across messages? → yes → short-term"
+  },
+  {
+   "i": 403,
+   "kind": "text",
+   "text": "- Does it need to use external documents? → yes → long-term"
+  },
+  {
+   "i": 404,
+   "kind": "text",
+   "text": "- Otherwise → you probably don’t need it"
+  },
+  {
+   "i": 406,
+   "kind": "text",
+   "text": "Step 1: Let AI help you decide if you need it"
+  },
+  {
+   "i": 407,
+   "kind": "markdown",
+   "text": "```markdown\nI am building an AI agent.\n\nMy goal:\n[goal]\n\nDoes this agent need:\n1. Conversation memory?\n2. External knowledge (RAG)?\n\nIf yes, explain why.\nIf no, explain why not.\n\nKeep it simple.\n```"
+  },
+  {
+   "i": 408,
+   "kind": "text",
+   "text": "Step 2: You have three options..."
+  },
+  {
+   "i": 409,
+   "kind": "text",
+   "text": "Option A: No memory (start here)"
+  },
+  {
+   "i": 410,
+   "kind": "text",
+   "text": "- Best for most beginners"
+  },
+  {
+   "i": 411,
+   "kind": "text",
+   "text": "- Works for 70% of use cases"
+  },
+  {
+   "i": 412,
+   "kind": "text",
+   "text": "Option B: Conversation memory"
+  },
+  {
+   "i": 413,
+   "kind": "text",
+   "text": "- Already handled in most SDKs"
+  },
+  {
+   "i": 414,
+   "kind": "text",
+   "text": "- Just don’t reset messages"
+  },
+  {
+   "i": 415,
+   "kind": "text",
+   "text": "Option C: File-based memory (easy RAG)"
+  },
+  {
+   "i": 416,
+   "kind": "text",
+   "text": "- Upload documents"
+  },
+  {
+   "i": 417,
+   "kind": "text",
+   "text": "- Use file search tool"
+  },
+  {
+   "i": 418,
+   "kind": "text",
+   "text": "Step 3: Don't go full retard (overdo it)"
+  },
+  {
+   "i": 419,
+   "kind": "text",
+   "text": "Big mistake:"
+  },
+  {
+   "i": 420,
+   "kind": "text",
+   "text": "- adding vector DB"
+  },
+  {
+   "i": 421,
+   "kind": "text",
+   "text": "- embeddings"
+  },
+  {
+   "i": 422,
+   "kind": "text",
+   "text": "- complex pipelines"
+  },
+  {
+   "i": 423,
+   "kind": "text",
+   "text": "before you even know if you need them"
+  },
+  {
+   "i": 424,
+   "kind": "text",
+   "text": "👉 Rule:"
+  },
+  {
+   "i": 425,
+   "kind": "text",
+   "text": "> If your agent works without memory → don’t add it"
+  },
+  {
+   "i": 427,
+   "kind": "text",
+   "text": "Okay, you're at the end of part 5, now you should know:"
+  },
+  {
+   "i": 428,
+   "kind": "text",
+   "text": "- Most agents don’t need complex memory"
+  },
+  {
+   "i": 429,
+   "kind": "text",
+   "text": "- Start simple"
+  },
+  {
+   "i": 430,
+   "kind": "text",
+   "text": "- Add memory only when something breaks"
+  },
+  {
+   "i": 432,
+   "kind": "text",
+   "text": "## 6: MAKING YOUR AGENT WORK IRL"
+  },
+  {
+   "i": 434,
+   "kind": "text",
+   "text": "This is where agents end up either being shit, or goatee, and a lot of them are shit because of:"
+  },
+  {
+   "i": 435,
+   "kind": "text",
+   "text": "- bad prompts"
+  },
+  {
+   "i": 436,
+   "kind": "text",
+   "text": "- no testing"
+  },
+  {
+   "i": 437,
+   "kind": "text",
+   "text": "- unrealistic expectations"
+  },
+  {
+   "i": 438,
+   "kind": "text",
+   "text": "so..."
+  },
+  {
+   "i": 440,
+   "kind": "text",
+   "text": "Step 1: Use AI to create test cases"
+  },
+  {
+   "i": 441,
+   "kind": "markdown",
+   "text": "```markdown\nI built an AI agent with this goal:\n[goal]\n\nCreate 15 realistic user inputs:\n- messy\n- vague\n- real-world style\n\nAlso include:\n- edge cases\n- confusing inputs\n- bad inputs\n```"
+  },
+  {
+   "i": 442,
+   "kind": "text",
+   "text": "Step 2: Test like a real user"
+  },
+  {
+   "i": 443,
+   "kind": "text",
+   "text": "Don’t test:"
+  },
+  {
+   "i": 444,
+   "kind": "text",
+   "text": "> “Please classify this billing request”"
+  },
+  {
+   "i": 445,
+   "kind": "text",
+   "text": "Test:"
+  },
+  {
+   "i": 446,
+   "kind": "text",
+   "text": "> “why tf did i get charged again”"
+  },
+  {
+   "i": 447,
+   "kind": "text",
+   "text": "Step 3: Fix one thing at a time"
+  },
+  {
+   "i": 448,
+   "kind": "text",
+   "text": "When it fails, ask:"
+  },
+  {
+   "i": 449,
+   "kind": "text",
+   "text": "- Is the prompt unclear?"
+  },
+  {
+   "i": 450,
+   "kind": "text",
+   "text": "- Is the output format vague?"
+  },
+  {
+   "i": 451,
+   "kind": "text",
+   "text": "- Is a tool missing?"
+  },
+  {
+   "i": 452,
+   "kind": "text",
+   "text": "- Is a rule missing?"
+  },
+  {
+   "i": 453,
+   "kind": "text",
+   "text": "Step 4: Use AI to debug your agent"
+  },
+  {
+   "i": 454,
+   "kind": "markdown",
+   "text": "```markdown\nHere is my agent:\n\nHere is what I asked:\n[input]\n\nHere is the output:\n[output]\n\nWhat went wrong?\nHow do I fix it?\nBe specific.\n```"
+  },
+  {
+   "i": 455,
+   "kind": "text",
+   "text": "Step 5: Don’t go crazy too early"
+  },
+  {
+   "i": 456,
+   "kind": "text",
+   "text": "Do NOT add:"
+  },
+  {
+   "i": 457,
+   "kind": "text",
+   "text": "- multiple agents"
+  },
+  {
+   "i": 458,
+   "kind": "text",
+   "text": "- complex workflows"
+  },
+  {
+   "i": 459,
+   "kind": "text",
+   "text": "- automation pipelines"
+  },
+  {
+   "i": 460,
+   "kind": "text",
+   "text": "until:"
+  },
+  {
+   "i": 461,
+   "kind": "text",
+   "text": "- your simple version works consistently"
+  },
+  {
+   "i": 463,
+   "kind": "text",
+   "text": "You're at the end of part 6, you should now know:"
+  },
+  {
+   "i": 464,
+   "kind": "text",
+   "text": "- Testing is everything"
+  },
+  {
+   "i": 465,
+   "kind": "text",
+   "text": "- AI can help you debug itself"
+  },
+  {
+   "i": 466,
+   "kind": "text",
+   "text": "- Fix clarity before adding complexity"
+  },
+  {
+   "i": 467,
+   "kind": "text",
+   "text": "NEXT..."
+  },
+  {
+   "i": 469,
+   "kind": "text",
+   "text": "## 7: MULTIPLE AGENTS"
+  },
+  {
+   "i": 471,
+   "kind": "text",
+   "text": "You can go completely off track here easily."
+  },
+  {
+   "i": 472,
+   "kind": "text",
+   "text": "People think:"
+  },
+  {
+   "i": 473,
+   "kind": "text",
+   "text": "> “More agents = more powerful”"
+  },
+  {
+   "i": 474,
+   "kind": "text",
+   "text": "Wrong."
+  },
+  {
+   "i": 475,
+   "kind": "text",
+   "text": "Start with ONE agent"
+  },
+  {
+   "i": 476,
+   "kind": "text",
+   "text": "Always."
+  },
+  {
+   "i": 477,
+   "kind": "text",
+   "text": "Only add more when:"
+  },
+  {
+   "i": 478,
+   "kind": "text",
+   "text": "- the task is clearly split"
+  },
+  {
+   "i": 479,
+   "kind": "text",
+   "text": "- one agent is struggling"
+  },
+  {
+   "i": 480,
+   "kind": "text",
+   "text": "- roles are very different"
+  },
+  {
+   "i": 481,
+   "kind": "text",
+   "text": "The only 3 times you need multiple agents"
+  },
+  {
+   "i": 482,
+   "kind": "text",
+   "text": "1. Different skills"
+  },
+  {
+   "i": 483,
+   "kind": "text",
+   "text": "Example:"
+  },
+  {
+   "i": 484,
+   "kind": "text",
+   "text": "- Research agent"
+  },
+  {
+   "i": 485,
+   "kind": "text",
+   "text": "- Writing agent"
+  },
+  {
+   "i": 486,
+   "kind": "text",
+   "text": "2. Clear pipeline"
+  },
+  {
+   "i": 487,
+   "kind": "text",
+   "text": "Example:"
+  },
+  {
+   "i": 488,
+   "kind": "text",
+   "text": "- Input → Analyse → Write → Output"
+  },
+  {
+   "i": 489,
+   "kind": "text",
+   "text": "3. Different permissions"
+  },
+  {
+   "i": 490,
+   "kind": "text",
+   "text": "Example:"
+  },
+  {
+   "i": 491,
+   "kind": "text",
+   "text": "- One agent can read data"
+  },
+  {
+   "i": 492,
+   "kind": "text",
+   "text": "- One agent can execute actions"
+  },
+  {
+   "i": 494,
+   "kind": "text",
+   "text": "Step 1: Use AI to decide if you need multiple agents"
+  },
+  {
+   "i": 495,
+   "kind": "markdown",
+   "text": "```markdown\nI built an AI agent.\n\nHere is its job:\n[describe]\n\nShould this be:\n1. A single agent\n2. Multiple agents\n\nIf multiple:\n- what roles?\n- why?\n\nKeep it simple.\n```"
+  },
+  {
+   "i": 496,
+   "kind": "text",
+   "text": "The safest pattern to use:"
+  },
+  {
+   "i": 497,
+   "kind": "text",
+   "text": "Supervisor model:"
+  },
+  {
+   "i": 498,
+   "kind": "text",
+   "text": "User → Main agent → (calls others if needed)"
+  },
+  {
+   "i": 499,
+   "kind": "text",
+   "text": "Do NOT start with:"
+  },
+  {
+   "i": 500,
+   "kind": "text",
+   "text": "- swarm"
+  },
+  {
+   "i": 501,
+   "kind": "text",
+   "text": "- fully autonomous multi-agent systems"
+  },
+  {
+   "i": 502,
+   "kind": "text",
+   "text": "They break easily."
+  },
+  {
+   "i": 503,
+   "kind": "text",
+   "text": "Step 2: Keep roles simple stupid"
+  },
+  {
+   "i": 504,
+   "kind": "text",
+   "text": "Bad:"
+  },
+  {
+   "i": 505,
+   "kind": "text",
+   "text": "- “AI strategist agent with dynamic cognitive layering”"
+  },
+  {
+   "i": 506,
+   "kind": "text",
+   "text": "Good:"
+  },
+  {
+   "i": 507,
+   "kind": "text",
+   "text": "- “Research agent”"
+  },
+  {
+   "i": 508,
+   "kind": "text",
+   "text": "- “Writer agent”"
+  },
+  {
+   "i": 509,
+   "kind": "text",
+   "text": "Step 3: Add agents slowly"
+  },
+  {
+   "i": 510,
+   "kind": "text",
+   "text": "Start:"
+  },
+  {
+   "i": 511,
+   "kind": "text",
+   "text": "- 1 agent"
+  },
+  {
+   "i": 512,
+   "kind": "text",
+   "text": "Then:"
+  },
+  {
+   "i": 513,
+   "kind": "text",
+   "text": "- 2 agents max"
+  },
+  {
+   "i": 514,
+   "kind": "text",
+   "text": "Only expand if:"
+  },
+  {
+   "i": 515,
+   "kind": "text",
+   "text": "- you see real benefit"
+  },
+  {
+   "i": 517,
+   "kind": "text",
+   "text": "The takeaway for part 7?"
+  },
+  {
+   "i": 518,
+   "kind": "text",
+   "text": "- Most people do NOT need multiple agents"
+  },
+  {
+   "i": 519,
+   "kind": "text",
+   "text": "- Single agent + good tools = enough"
+  },
+  {
+   "i": 520,
+   "kind": "text",
+   "text": "- Add complexity only when forced"
+  },
+  {
+   "i": 521,
+   "kind": "text",
+   "text": "## 8: WRAPPING THIS ARTICLE UP!"
+  },
+  {
+   "i": 522,
+   "kind": "text",
+   "text": "The most important insight from this guide is that agents are conceptually simple but operationally demanding. The core loop, LLM thinks, calls tools, repeats, fits in 50 lines of Python. The real work is in tool design, error handling, evaluation, and knowing when simpler patterns (prompt chaining, routing) will outperform autonomous agents."
+  },
+  {
+   "i": 523,
+   "kind": "text",
+   "text": "Three actionable takeaways for getting started:"
+  },
+  {
+   "i": 524,
+   "kind": "text",
+   "text": "1. Build the from-scratch agent first. Understanding the raw loop makes every framework transparent rather than magical. You will debug issues faster and choose tools more wisely."
+  },
+  {
+   "i": 525,
+   "kind": "text",
+   "text": "1. Start with the simplest pattern that works. A prompt chain handles most multi-step tasks. A routing pattern handles most classification-then-action workflows. Graduate to autonomous agents only when you need the LLM to decide the execution path dynamically."
+  },
+  {
+   "i": 526,
+   "kind": "text",
+   "text": "1. Invest in tool design and evaluation early. Well-designed tools with clear names, precise descriptions, and structured error messages will improve agent performance more than switching models or frameworks. And 20 good test cases will catch more bugs than any amount of manual testing."
+  },
+  {
+   "i": 527,
+   "kind": "text",
+   "text": "The field is moving fast, MCP became a universal standard in under a year, both major providers shipped Agent SDKs, and new frameworks appear monthly. But the fundamentals in this guide are stable: the agentic loop, the five workflow patterns, the principles of good tool design, and the discipline of starting simple. Master these, and you can adapt to whatever comes next."
+  },
+  {
+   "i": 528,
+   "kind": "text",
+   "text": "YOU CAN NOW BUILD AN AGENT."
+  },
+  {
+   "i": 529,
+   "kind": "text",
+   "text": "and finally..."
+  },
+  {
+   "i": 530,
+   "kind": "text",
+   "text": "A LITTLE PLUG TO MY NEWSLETTER:"
+  },
+  {
+   "i": 532,
+   "kind": "text",
+   "text": "let's cook..."
+  }
+ ]
+}

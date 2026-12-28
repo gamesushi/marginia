@@ -1,0 +1,341 @@
+{
+ "id": "2101243146596384854",
+ "title": "The Jev Setup Guide: How to Get Maximum Quality for Minimum Cost (Exact Config Inside)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Jev shipped this week at $0.042 per million tokens. Output is free. Most people will reach for it like a cheap LLM."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Inside: why the cost math on Jev runs backwards, the request pattern that's 12.2x cheaper, and the nine things its own docs say it can't do."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Get the shape right and a thousand decisions cost less than one Astra call."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Here's the full setup 👇"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Before we dive in, I break down new models, test the configs and share what works on my Substack: https://zodchiii.substack.com/ 🧠"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "## The price sheet"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "- $0.042 per million input tokens. Output tokens are free"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "- Rate limits: 250,000 tokens per second, 1,200 requests per minute, and TypeSafe says both can change without notice while they scale"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "- Context: 64k tokens per request total, 32k for the state plus your longest single question"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- Input: text only. Strings, JSON, arrays of text. No images, no audio"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Put that against Astra at $10 per million input:"
+  },
+  {
+   "i": 12,
+   "kind": "markdown",
+   "text": "```\n10k token state x 1,000 decisions\n\nAstra:  10M tokens x $10.00/M   = $100.00\nJev:    10M tokens x $0.042/M   =   $0.42\n\n```"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "That ratio is why the API bill is not where you'll lose money. You'll lose it on architecture."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "## The setting that decides your bill: questions per call"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Every question in a request is evaluated in parallel against the same state. Adding questions barely moves latency, and the state is charged once, not once per question."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "So the expensive mistake is one call per question."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "TypeSafe's own cookbook ran a 13-question briefing both ways: batched into one call was 12.2x cheaper and 10.0x faster with no change in answers."
+  },
+  {
+   "i": 19,
+   "kind": "markdown",
+   "text": "```python\nfrom typesafe_sdk import TypeSafeClient, Choice, Score, Noul\n\nclient = TypeSafeClient(model=\"jev-1.13.0\")   # pin the version, not the alias\n\nresponse = client.system_one(\n    state=ticket_text,\n    questions={\n        \"category\": Choice(\n            instructions=\"Determine the broad category of this support ticket\",\n            criteria={\n                \"bug_report\": \"Something is broken or producing errors\",\n                \"billing\": \"Charges, invoices, refunds, subscriptions\",\n                \"feature_request\": \"The user is requesting new functionality\",\n                \"account\": \"Login, permissions, profile, security\",\n            },\n        ),\n        \"bug_severity\": Score(\n            instructions=\"How severe is the reported issue\",\n            criteria=[\n                \"Cosmetic, no impact to functionality\",\n                \"Broken or degraded feature, workaround exists\",\n                \"Blocking issue, no workaround\",\n            ],\n        ),\n        \"refund_requested\": Noul(\n            instructions=\"The user is explicitly asking for a refund or credit\",\n        ),\n        \"frustration\": Score(\n            instructions=\"How frustrated the user appears\",\n            criteria=[\"Calm\", \"Frustrated but civil\", \"Very angry\"],\n        ),\n    },\n)\n```"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Ask the speculative ones too. If the ticket turns out to be a feature request, bug_severity cost you nothing and you ignore it in code."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "That's the pattern: fan out every question you might need, route in code afterwards."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "## Confidence is the second axis"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Every Choice and Score answer carries confidence, a 0 to 1 number derived from how concentrated the probabilities are. Flat distribution, low confidence."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "The answer tells you what. Confidence tells you whether to act."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Three tiers, and the threshold moves with the stakes:"
+  },
+  {
+   "i": 27,
+   "kind": "markdown",
+   "text": "```python\naction = response.answers[\"category\"]\n\nif action.confidence < 0.5:\n    route_to_human(ticket_id)              # model is genuinely unsure\n\nelif action.choice == \"bug_report\":\n    sev = response.answers[\"bug_severity\"]\n    if sev.score >= 2 and sev.confidence > 0.8:\n        escalate_to_engineering(ticket_id)  # high stakes, needs high confidence\n    else:\n        add_to_backlog(ticket_id)           # low stakes, act on any read\n\nelif action.choice == \"billing\":\n    if response.answers[\"refund_requested\"].noul > 0.7:\n        route_to_billing(ticket_id, refund_likely=True)\n\n```"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "A read-only action can run on a 0.5. A destructive one waits for 0.9. Your code encodes the risk tolerance, and TypeSafe hands you the full probabilities array if you want your own confidence measure instead of theirs."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "## Six things that aren't in the quickstart"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Pulled from TypeSafe's own agent skill and the first week of people shipping on it."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "- Questions can't read each other's answers. They run in parallel against the same state. If the next decision needs a fresh search result, that's a second request, not a bigger first one."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "- Rebuild the menu every step. Build Choice options from what actually exists right now, not from yesterday's list. A Choice takes up to 255 options and a Score runs 2 to 10 levels, so for long lists: filter the obvious misses in code, score the rest, choose from the shortlist."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "- Confidence isn't permission. It summarizes how concentrated the probabilities are. It says nothing about whether the workflow is correct or whether the side effect happened. A confident \"done\" doesn't prove the file was saved. Check outcomes separately, in code."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "- A Noul at 0.5 means \"as likely yes as no.\" Not \"medium.\" Don't read it as intensity."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "- Send evidence, not summaries. \"The researcher finished\" tells Jev less than the sources, the findings and the gaps. Keep those fields separate from the original request."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "- The type guarantee and the correctness guarantee are different. An answer can only be one of your options, so it can't be malformed. It can still be wrong. Design for the second, the first comes free."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "## What Jev can't do, from its own docs"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "TypeSafe publishes a jaggedness page for the current version. Read it before you design anything, because most of it is about work that belongs in code, not in the model."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "- It reads literally. It answers the question you wrote, not the one you meant. When you catch yourself explaining what you really meant, that explanation is the missing half of the instruction"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "- It doesn't count and doesn't do arithmetic. If a regex or a parser can find the unit, count in code. Ask one Noul per item and sum the results yourself"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "- It reads dates as text. Which comes first, how far apart, inside a window: all unreliable. Extract the parts as Choices over closed sets, assemble and compare in code"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "- Large state costs accuracy. Irrelevant detail is a distractor. Filter first, send only what the question needs"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "- State is not treated as hostile. Injected instructions inside the state can move the answer. Test edge cases before you ship"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "- Structural identities don't hold. A Noul and a yes/no Choice on the same question return different numbers. P(refund) and 1 - P(not refund) won't sum to one. Never carry a threshold from one primitive to the other"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "- It doesn't generate. Bounded answer space? Turn extraction into a Choice over options. Need text? Use a different model"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "That last section is worth a second read. The failures are all the same shape: something that should have been code got handed to the model."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "## The full call, wired"
+  },
+  {
+   "i": 49,
+   "kind": "markdown",
+   "text": "```python\nfrom typesafe_sdk import TypeSafeClient, Choice, Score, Noul\n\nclient = TypeSafeClient(model=\"jev-1.13.0\")\n\ndef triage(ticket_id: str, text: str):\n    # 1. filter in code first. only the fields the questions need\n    state = extract_relevant(text)\n\n    # 2. one call, every question you might need\n    r = client.system_one(state=state, questions=QUESTIONS)\n\n    # 3. log the versioned model that answered, aliases move\n    log(ticket_id, model=r.model, usage=r.usage)\n\n    # 4. route on answer AND confidence\n    cat = r.answers[\"category\"]\n    if cat.confidence < 0.5:\n        return route_to_human(ticket_id)\n\n    return HANDLERS[cat.choice](ticket_id, r)\n```"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Two lines in there that matter more than they look. The model is pinned to jev-1.13.0 because jev-latest moves when a new release ships, and thresholds you tuned on one version don't transfer."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "And r.model is logged on every call for the same reason: when answers shift, you want to know whether the model did."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "## Common mistakes"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "- One call per question. The state gets charged every time. Fan out, then route in code. The docs put the difference at 12.2x."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "- Shipping the whole document as state. Accuracy drops with irrelevant detail and you can't tell which part produced a wrong answer. Retrieve and filter first."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "- Asking the model to do math. Dates, counts, comparisons, magnitudes. All of it belongs in code. The model is for the judgment, not the arithmetic."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "- Tuning thresholds on jev-latest. The alias moves. Pin the version, log what answered, migrate on your own schedule."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "- Assuming Noul and Choice agree. They answer different questions. Choice is relative, which option wins. Noul is absolute, and can be low for all of them."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "## The 10-minute setup"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "1. pip install typesafe-sdk, set TYPESAFE_API_KEY, pin jev-1.13.0 (2 min)"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "1. Write your questions as one dict, including the speculative ones (3 min)"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "1. Filter your state in code before the call, send only the fields the questions read (2 min)"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "1. Set a 0.5 confidence floor and route below it to a human (1 min)"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "1. Log r.model and r.usage on every call (2 min)"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "If you build with a coding agent, install TypeSafe's official skill first. It carries the three primitives, the patterns and the question-writing rules, so the agent stops guessing at the API:"
+  },
+  {
+   "i": 65,
+   "kind": "markdown",
+   "text": "```bash\n# Claude Code\nclaude plugin marketplace add typesafe-ai/skills\nclaude plugin install typesafe@typesafe-ai\n# then /typesafe:typesafe-ai in a session\n\n# Codex and other agents\nnpx skills add typesafe-ai/skills --skill typesafe-ai\n```"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "TypeSafe's own note on this is worth keeping: agents aren't great at writing questions, so expect to edit them together, and keep the questions and thresholds in one file so they're easy to review."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "Then read the jaggedness page once, properly. It's the shortest and most useful document TypeSafe has published."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "The price is cheap enough that you'll stop thinking about it. The architecture isn't, and it's the only lever left."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "Thanks for reading!"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Full guides like this one land on Substack first: https://zodchiii.substack.com/ 🧠"
+  }
+ ]
+}

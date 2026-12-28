@@ -1,0 +1,448 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/ericzakariasson/status/2036762680401223946",
+  "id": "2036762680401223946",
+  "text": "",
+  "raw_text": {
+   "text": "https://t.co/eeNzE73kRq",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "ericzakariasson",
+   "url": "https://x.com/ericzakariasson",
+   "id": "505835394",
+   "followers": 108310,
+   "following": 621,
+   "likes": 14384,
+   "media_count": 764,
+   "name": "eric zakariasson",
+   "description": "tinkering @spacexsi, prev @cursor_ai",
+   "raw_description": {
+    "text": "tinkering @spacexsi, prev @cursor_ai",
+    "facets": []
+   },
+   "location": "San Francisco, CA",
+   "banner_url": "https://pbs.twimg.com/profile_banners/505835394/1737894291",
+   "avatar_url": "https://pbs.twimg.com/profile_images/1841151626456801283/HnXqy3TQ_200x200.jpg",
+   "joined": "Mon Feb 27 13:09:35 +0000 2012",
+   "protected": false,
+   "website": {
+    "url": "https://anyblockers.com",
+    "display_url": "anyblockers.com"
+   },
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 74,
+  "retweets": 145,
+  "likes": 1805,
+  "bookmarks": 3096,
+  "quotes": 46,
+  "created_at": "Wed Mar 25 11:10:38 +0000 2026",
+  "created_timestamp": 1774437038,
+  "possibly_sensitive": false,
+  "views": 498367,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-03-25T11:10:38.000Z",
+   "modified_at": "2026-03-25T11:10:38.000Z",
+   "id": "2036387800119975936",
+   "title": "Building CLIs for agents",
+   "preview_text": "If you've ever watched an agent try to use a CLI, you've seen it get stuck on an interactive prompt it can't answer, or parse a help page with no examples. Most CLIs were built assuming a human is at",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABHEK3DjWboAAKAAIAAAAAHiZvggAA",
+    "media_id": "2036391253181702144",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 59.88,
+        "rgb": {
+         "blue": 0,
+         "green": 0,
+         "red": 0
+        }
+       },
+       {
+        "percentage": 36.53,
+        "rgb": {
+         "blue": 190,
+         "green": 207,
+         "red": 221
+        }
+       },
+       {
+        "percentage": 1.9,
+        "rgb": {
+         "blue": 97,
+         "green": 110,
+         "red": 117
+        }
+       },
+       {
+        "percentage": 0.6,
+        "rgb": {
+         "blue": 184,
+         "green": 219,
+         "red": 240
+        }
+       },
+       {
+        "percentage": 0.17,
+        "rgb": {
+         "blue": 84,
+         "green": 193,
+         "red": 47
+        }
+       }
+      ]
+     },
+     "original_img_height": 346,
+     "original_img_url": "https://pbs.twimg.com/media/HEK3DjWboAAMl39.jpg",
+     "original_img_width": 866
+    },
+    "media_key": "3_2036391253181702144"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cq492",
+      "text": "If you've ever watched an agent try to use a CLI, you've seen it get stuck on an interactive prompt it can't answer, or parse a help page with no examples. Most CLIs were built assuming a human is at the keyboard. Here are some things I've found that make them work better for agents:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 24,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "fohod",
+      "text": "Make it non-interactive. If your CLI drops into a prompt mid-execution, an agent is stuck. It can't press arrow keys or type \"y\" at the right moment. Every input should be passable as a flag. Keep interactive mode as a fallback when flags are missing, not the primary path.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "5sqs0",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 33,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "50lah",
+      "text": "Don't dump all your docs upfront. An agent runs mycli, sees subcommands, picks one, runs mycli deploy --help, gets what it needs. No wasted context on commands it won't use. Let it discover things as it goes.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 28,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "62hfs",
+      "text": "Make --help actually useful. Every subcommand gets a --help, and every --help includes examples. The examples do most of the work. An agent pattern-matches off mycli deploy --env staging --tag v1.2.3 faster than it reads a description.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "3khom",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 38,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "ashqj",
+      "text": "Accept flags and stdin for everything. Agents think in pipelines. They want to chain commands and pipe output between tools. Don't require positional args in weird orders or fall back to interactive prompts for missing values.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 2,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "3lico",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 33,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "7iqlq",
+      "text": "Fail fast with actionable errors. If a required flag is missing, don't hang. Error immediately and show the correct invocation. Agents are good at self-correcting when you give them something to work with.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 3,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "1hb8j",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 25,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "a0p25",
+      "text": "Make commands idempotent. Agents retry constantly. Network timeouts, context getting lost mid-task. Running the same deploy twice should return \"already deployed, no-op\", not create a duplicate.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 38,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "6iqgt",
+      "text": "Add --dry-run for destructive actions. Agents should be able to preview what a deploy or deletion would do before committing. Let them validate the plan, then run it for real.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 4,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "btsi5",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 38,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "2n4gm",
+      "text": "--yes / --force to skip confirmations. Humans get \"are you sure?\" and agents pass --yes to bypass it. Make the safe path the default but allow bypassing.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 30,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "1qjem",
+      "text": "Predictable command structure. If an agent learns `mycli service list`, it should be able to guess `mycli deploy list` and `mycli config list`. Pick a pattern (resource + verb) and use it everywhere.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 23,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "46bfi",
+      "text": "Return data on success.  Show the deploy ID and the URL. Emojis are cute, but not really needed.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 5,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "24ge0",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f3ks1",
+      "text": "If you're building CLIs that agents will use, these patterns save a lot of debugging time. Most of the work is just making explicit what humans figured out implicitly!",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ea02j",
+      "text": "I bet there are many more things that I've forgotten, let me know!",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "4",
+      "value": {
+       "data": {
+        "entityKey": "9c6e49bd-c8ae-43c7-a118-614d7b9eaf8d",
+        "markdown": "```bash\n$ mycli deploy --env production --tag v1.2.3 --dry-run\nWould deploy v1.2.3 to production\n  - Stop 3 running instances\n  - Pull image registry.io/app:v1.2.3\n  - Start 3 new instances\nNo changes made.\n\n$ mycli deploy --env production --tag v1.2.3\n✓ Deployed v1.2.3 to production\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "5",
+      "value": {
+       "data": {
+        "entityKey": "2cc08edb-f3f5-42fb-8c55-a0c45004bf38",
+        "markdown": "```bash\ndeployed v1.2.3 to staging\nurl: https://staging.myapp.com\ndeploy_id: dep_abc123\nduration: 34s\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "entityKey": "c2124df1-908c-4987-b38a-e7d056fa94bf",
+        "markdown": "```\n$ mycli deploy --help\nOptions:\n  --env     Target environment (staging, production)\n  --tag     Image tag (default: latest)\n  --force   Skip confirmation\n\nExamples:\n  mycli deploy --env staging\n  mycli deploy --env production --tag v1.2.3\n  mycli deploy --env staging --force\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "entityKey": "d683a0b8-7f5a-4e90-b7e8-4409bbb63101",
+        "markdown": "```bash\n# this blocks an agent\n$ mycli deploy\n? Which environment? (use arrow keys)\n\n# this works\n$ mycli deploy --env staging\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "entityKey": "20629f7e-443b-44c3-8bec-f5d5902f31e3",
+        "markdown": "```bash\ncat config.json | mycli config import --stdin\nmycli deploy --env staging --tag $(mycli build --output tag-only)\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "3",
+      "value": {
+       "data": {
+        "entityKey": "412112c7-7a3c-44ac-a392-cac104ecf86f",
+        "markdown": "```bash\nError: No image tag specified.\n  mycli deploy --env staging --tag <image-tag>\n  Available tags: mycli build list --output tags\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     }
+    ]
+   },
+   "media_entities": []
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

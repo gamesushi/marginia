@@ -1,0 +1,693 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/karpathy/status/2002118205729562949",
+  "id": "2002118205729562949",
+  "text": "",
+  "raw_text": {
+   "text": "https://t.co/Lb6T42n5jl",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "karpathy",
+   "url": "https://x.com/karpathy",
+   "id": "33836629",
+   "followers": 4580339,
+   "following": 1155,
+   "likes": 26341,
+   "media_count": 872,
+   "name": "Andrej Karpathy",
+   "description": "",
+   "raw_description": {
+    "text": "",
+    "facets": []
+   },
+   "location": "Earth",
+   "banner_url": "https://pbs.twimg.com/profile_banners/33836629/1407117611",
+   "avatar_url": "https://pbs.twimg.com/profile_images/1296667294148382721/9Pr6XrPB_200x200.jpg",
+   "joined": "Tue Apr 21 06:49:15 +0000 2009",
+   "protected": false,
+   "website": null,
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 370,
+  "retweets": 2874,
+  "likes": 15431,
+  "bookmarks": 17429,
+  "quotes": 485,
+  "created_at": "Fri Dec 19 20:45:52 +0000 2025",
+  "created_timestamp": 1766177152,
+  "possibly_sensitive": false,
+  "views": 3015204,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2025-12-19T20:45:52.000Z",
+   "modified_at": "2025-12-19T20:45:52.000Z",
+   "id": "2002114638226522112",
+   "title": "2025 LLM Year in Review",
+   "preview_text": "2025 has been a strong and eventful year of progress in LLMs. The following is a list of personally notable and mildly surprising \"paradigm changes\" - things that altered the landscape and stood out",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABG8jw86Fa8AAKAAIAAAAAAgROVQAA",
+    "media_id": "2002114963540996096",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 81.86,
+        "rgb": {
+         "blue": 58,
+         "green": 45,
+         "red": 37
+        }
+       },
+       {
+        "percentage": 9.48,
+        "rgb": {
+         "blue": 146,
+         "green": 113,
+         "red": 70
+        }
+       },
+       {
+        "percentage": 2.9,
+        "rgb": {
+         "blue": 122,
+         "green": 83,
+         "red": 60
+        }
+       },
+       {
+        "percentage": 2.79,
+        "rgb": {
+         "blue": 71,
+         "green": 59,
+         "red": 107
+        }
+       },
+       {
+        "percentage": 0.75,
+        "rgb": {
+         "blue": 116,
+         "green": 60,
+         "red": 91
+        }
+       }
+      ]
+     },
+     "original_img_height": 398,
+     "original_img_url": "https://pbs.twimg.com/media/G8jw86Fa8AAixGt.jpg",
+     "original_img_width": 995
+    },
+    "media_key": "3_2002114963540996096"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ao0fl",
+      "text": "2025 has been a strong and eventful year of progress in LLMs. The following is a list of personally notable and mildly surprising \"paradigm changes\" - things that altered the landscape and stood out to me conceptually.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 56,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "7sogf",
+      "text": "1. Reinforcement Learning from Verifiable Rewards (RLVR)",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "atvq6",
+      "text": "At the start of 2025, the LLM production stack in all labs looked something like this:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "crk1c",
+      "text": "Pretraining (GPT-2/3 of ~2020)",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2u13l",
+      "text": "Supervised Finetuning (InstructGPT ~2022) and",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2s8m4",
+      "text": "Reinforcement Learning from Human Feedback (RLHF ~2022)",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1vjeu",
+      "text": "This was the stable and proven recipe for training a production-grade LLM for a while. In 2025, Reinforcement Learning from Verifiable Rewards (RLVR) emerged as the de facto new major stage to add to this mix. By training LLMs against automatically verifiable rewards across a number of environments (e.g. think math/code puzzles), the LLMs spontaneously develop strategies that look like \"reasoning\" to humans - they learn to break down problem solving into intermediate calculations and they learn a number of problem solving strategies for going back and forth to figure things out (see DeepSeek R1 paper for examples). These strategies would have been very difficult to achieve in the previous paradigms because it's not clear what the optimal reasoning traces and recoveries look like for the LLM - it has to find what works for it, via the optimization against rewards. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6tpbe",
+      "text": "Unlike the SFT and RLHF stage, which are both relatively thin/short stages (minor finetunes computationally), RLVR involves training against objective (non-gameable) reward functions which allows for a lot longer optimization. Running RLVR turned out to offer high capability/$, which gobbled up the compute that was originally intended for pretraining. Therefore, most of the capability progress of 2025 was defined by the LLM labs chewing through the overhang of this new stage and overall we saw ~similar sized LLMs but a lot longer RL runs. Also unique to this new stage, we got a whole new knob (and and associated scaling law) to control capability as a function of test time compute by generating longer reasoning traces and increasing \"thinking time\". OpenAI o1 (late 2024) was the very first demonstration of an RLVR model, but the o3 release (early 2025) was the obvious point of inflection where you could intuitively feel the difference.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 43,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "bgjl3",
+      "text": "2. Ghosts vs. Animals / Jagged Intelligence",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3rhjq",
+      "text": "2025 is where I (and I think the rest of the industry also) first started to internalize the \"shape\" of LLM intelligence in a more intuitive sense. We're not \"evolving/growing animals\", we are \"summoning ghosts\". Everything about the LLM stack is different (neural architecture, training data, training algorithms, and especially optimization pressure) so it should be no surprise that we are getting very different entities in the intelligence space, which are inappropriate to think about through an animal lens. Supervision bits-wise, human neural nets are optimized for survival of a tribe in the jungle but LLM neural nets are optimized for imitating humanity's text, collecting rewards in math puzzles, and getting that upvote from a human on the LM Arena. As verifiable domains allow for RLVR, LLMs \"spike\" in capability in the vicinity of these domains and overall display amusingly jagged performance characteristics - they are at the same time a genius polymath and a confused and cognitively challenged grade schooler, seconds away from getting tricked by a jailbreak to exfiltrate your data.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "fi558",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2vv5",
+      "text": "Related to all this is my general apathy and loss of trust in benchmarks in 2025. The core issue is that benchmarks are almost by construction verifiable environments and are therefore immediately susceptible to RLVR and weaker forms of it via synthetic data generation. In the typical benchmaxxing process, teams in LLM labs inevitably construct environments adjacent to little pockets of the embedding space occupied by benchmarks and grow jaggies to cover them. Training on the test set is a new art form.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "80eml",
+      "text": "What does it look like to crush all the benchmarks but still not get AGI?",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e024c",
+      "text": "I have written a lot more on the topic of this section here:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 18,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "cacfk",
+      "text": "Animals vs. Ghosts",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 2,
+        "length": 13,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "8esqf",
+      "text": "Verifiability",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 3,
+        "length": 18,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "6b7ad",
+      "text": "The Space of Minds",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 33,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "6g211",
+      "text": "3. Cursor / new layer of LLM apps",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 4,
+        "length": 10,
+        "offset": 239
+       },
+       {
+        "key": 5,
+        "length": 5,
+        "offset": 254
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "f7ns0",
+      "text": "What I find most notable about Cursor (other than its meteoric rise this year) is that it convincingly revealed a new layer of an \"LLM app\" - people started to talk about \"Cursor for X\". As I highlighted in my Y Combinator talk this year (transcript and video), LLM apps like Cursor bundle and orchestrate LLM calls for specific verticals:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "crl9u",
+      "text": "They do the \"context engineering\"",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "779v",
+      "text": "They orchestrate multiple LLM calls under the hood strung into increasingly more complex DAGs, carefully balancing performance and cost tradeoffs.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "25fd",
+      "text": "They provide an application-specific GUI for the human in the loop",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6dh4",
+      "text": "They offer an \"autonomy slider\"",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "30ej9",
+      "text": "A lot of chatter has been spent in 2025 on how \"thick\" this new app layer is. Will the LLM labs capture all applications or are there green pastures for LLM apps? Personally I suspect that LLM labs will trend to graduate the generally capable college student, but LLM apps will organize, finetune and actually animate teams of them into deployed professionals in specific verticals by supplying private data, sensors and actuators and feedback loops.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 47,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "alkos",
+      "text": "4. Claude Code / AI that lives on your computer",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2b96h",
+      "text": "Claude Code (CC) emerged as the first convincing demonstration of what an LLM Agent looks like - something that in a loopy way strings together tool use and reasoning for extended problem solving. In addition, CC is notable to me in that it runs on your computer and with your private environment, data and context. I think OpenAI got this wrong because I think they focused their codex / agent efforts on cloud deployments in containers orchestrated from ChatGPT instead of `localhost`. And while agent swarms running in the cloud feels like the \"AGI endgame\", we live in an intermediate and slow enough takeoff world of jagged capabilities that it makes more sense to simply run the agents on the computer, hand in hand with developers and their specific setup. CC got this order of precedence correct and packaged it into a beautiful, minimal, compelling CLI form factor that changed what AI looks like - it's not just a website you go to like Google, it's a little spirit/ghost that \"lives\" on your computer. This is a new, distinct paradigm of interaction with an AI.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 14,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "6dcoh",
+      "text": "5. Vibe coding",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 6,
+        "length": 29,
+        "offset": 212
+       },
+       {
+        "key": 7,
+        "length": 69,
+        "offset": 476
+       },
+       {
+        "key": 8,
+        "length": 7,
+        "offset": 1150
+       },
+       {
+        "key": 9,
+        "length": 11,
+        "offset": 1159
+       },
+       {
+        "key": 10,
+        "length": 7,
+        "offset": 1172
+       },
+       {
+        "key": 11,
+        "length": 15,
+        "offset": 1181
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "fphfp",
+      "text": "2025 is the year that AI crossed a capability threshold necessary to build all kinds of impressive programs simply via English, forgetting that the code even exists. Amusingly, I coined the term \"vibe coding\" in this shower of thoughts tweet totally oblivious to how far it would go :). With vibe coding, programming is not strictly reserved for highly trained professionals, it is something anyone can do. In this capacity, it is yet another example of what I wrote about in Power to the people: How LLMs flip the script on technology diffusion, on how (in sharp contrast to all other technology so far) regular people benefit a lot more from LLMs compared to professionals, corporations and governments. But not only does vibe coding empower regular people to approach programming, it empowers trained professionals to write a lot more (vibe coded) software that would otherwise never be written. In nanochat, I vibe coded my own custom highly efficient BPE tokenizer in Rust instead of having to adopt existing libraries or learn Rust at that level. I vibe coded many projects this year as quick app demos of something I wanted to exist (e.g. see menugen, llm-council, reader3, HN time capsule). And I've vibe coded entire ephemeral apps just to find a single bug because why not - code is suddenly free, ephemeral, malleable, discardable after single use. Vibe coding will terraform software and alter job descriptions.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 24,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "aeaab",
+      "text": "6. Nano banana / LLM GUI",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b2g75",
+      "text": "Google Gemini Nano banana is one of the most incredible, paradigm-shifting models of 2025. In my world view, LLMs are the next major computing paradigm similar to computers of the 1970s, 80s, etc. Therefore, we are going to see similar kinds of innovations for fundamentally similar kinds of reasons. We're going to see equivalents of personal computing, of microcontrollers (cognitive core), or internet (of agents), etc etc. In particular, in terms of the UIUX, \"chatting\" with LLMs is a bit like issuing commands to a computer console in the 1980s. Text is the raw/favored data representation for computers (and LLMs), but it is not the favored format for people, especially at the input. People actually dislike reading text - it is slow and effortful. Instead, people love to consume information visually and spatially and this is why the GUI has been invented in traditional computing. In the same way, LLMs should speak to us in our favored format - in images, infographics, slides, whiteboards, animations/videos, web apps, etc. The early and present version of this of course are things like emoji and Markdown, which are ways to \"dress up\" and lay out text visually for easier consumption with titles, bold, italics, lists, tables, etc. But who is actually going to build the LLM GUI? In this world view, nano banana is a first early hint of what that might look like. And importantly, one notable aspect of it is that it's not just about the image generation itself, it's about the joint capability coming from text generation, image generation and world knowledge, all tangled up in the model weights.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dq2lv",
+      "text": "---",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 12,
+        "length": 12,
+        "offset": 449
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 4,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "rvud",
+      "text": "TLDR. 2025 was an exciting and mildly surprising year of LLMs. LLMs are emerging as a new kind of intelligence, simultaneously a lot smarter than I expected and a lot dumber than I expected. In any case they are extremely useful and I don't think the industry has realized anywhere near 10% of their potential even at present capability. Meanwhile, there are so many ideas to try and conceptually the field feels wide open. And as I mentioned on my Dwarkesh pod earlier this year, I simultaneously (and on the surface paradoxically) believe that we will both see rapid and continued progress *and* that yet there is a lot of work to be done. Strap in.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 13,
+        "length": 4,
+        "offset": 39
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 3,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "1nfae",
+      "text": "URL: I cross-posted this article to my blog, which I think looks and feels a bit better and less clunky.",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "12",
+      "value": {
+       "data": {
+        "url": "https://www.dwarkesh.com/p/andrej-karpathy"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "8",
+      "value": {
+       "data": {
+        "url": "https://karpathy.bearblog.dev/vibe-coding-menugen"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "4",
+      "value": {
+       "data": {
+        "url": "https://www.donnamagi.com/articles/karpathy-yc-talk"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "11",
+      "value": {
+       "data": {
+        "url": "https://github.com/karpathy/hn-time-capsule"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "9",
+      "value": {
+       "data": {
+        "url": "https://github.com/karpathy/llm-council"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "13",
+      "value": {
+       "data": {
+        "url": "https://karpathy.bearblog.dev/year-in-review-2025/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "5",
+      "value": {
+       "data": {
+        "url": "https://www.youtube.com/watch?v=LCEmiRjPEtQ"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "10",
+      "value": {
+       "data": {
+        "url": "https://github.com/karpathy/reader3"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "6",
+      "value": {
+       "data": {
+        "url": "https://x.com/karpathy/status/1886192184808149383"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "url": "https://karpathy.bearblog.dev/animals-vs-ghosts/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "caption": "human intelligence: blue, AI intelligence: red. I like this version of the meme (I'm sorry I lost the reference to its original post on X) for pointing out that human intelligence is also jagged in its own different way.",
+        "entityKey": "3cafe2c4-30a7-4b27-bad1-9597d55d5d95",
+        "mediaItems": [
+         {
+          "localMediaId": "4",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2002115563011588096"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "url": "https://karpathy.bearblog.dev/verifiability/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "7",
+      "value": {
+       "data": {
+        "url": "https://karpathy.bearblog.dev/power-to-the-people/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "3",
+      "value": {
+       "data": {
+        "url": "https://karpathy.bearblog.dev/the-space-of-minds"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     }
+    ]
+   },
+   "media_entities": [
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABG8jxfzSWQAAKAAIAAAAAAgROVQAA",
+     "media_id": "2002115563011588096",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.89,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        }
+       ]
+      },
+      "original_img_height": 340,
+      "original_img_url": "https://pbs.twimg.com/media/G8jxfzSWQAAqhII.jpg",
+      "original_img_width": 1200
+     },
+     "media_key": "3_2002115563011588096"
+    }
+   ]
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

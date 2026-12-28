@@ -1,0 +1,746 @@
+{
+ "id": "2028148844891152554",
+ "title": "17 Best Practices That Make Claude Cowork 100x More Powerful",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "I’ve been using Claude Cowork since January 12, the day it launched."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "In seven weeks, I’ve run over 400 Cowork sessions. I’ve tested every plugin, every connector, every slash command. I’ve broken it in ways Anthropic probably hasn’t seen. And I’ve figured out the exact practices that separate people who think Cowork is “kind of cool” from people who’ve replaced half their software stack with it."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "The gap is enormous. And it has nothing to do with prompting skill."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "It’s about setup. Structure. And seventeen specific practices that most users will never discover on their own because Anthropic doesn’t document them."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "I tested each one. Measured the difference. Here’s the complete list — ranked by impact."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "# Part 1: Context architecture (practices 1–5)"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "These five practices alone will transform your Cowork experience. Everything else builds on this foundation."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "## 1. Build a _MANIFEST.md for every working folder"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "This is the single highest-impact practice nobody talks about."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Here’s the problem. When you point Cowork at a folder, Claude reads everything. Every file. Every subfolder. Every outdated draft and superseded version. A developer on DEV Community documented this after a 462-file consulting folder started producing contradictory output — Claude was pulling context from pricing models that had been replaced three months earlier."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "The fix: a _MANIFEST.md file you drop into any working folder. It tells Claude which documents are the source of truth, which subfolders map to which domains, and what to skip entirely."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Structure it in three tiers:"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Tier 1 (Canonical): The source-of-truth documents Claude must read first. Your brand guidelines. Your project brief. Your current strategy document."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Tier 2 (Domain): Subfolders mapped to specific topics. Claude only loads these when the task touches that domain. “/pricing → pricing models and rate cards” or “/research → competitor analysis.”"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Tier 3 (Archival): Old drafts, superseded versions, reference material. Claude ignores these unless you explicitly ask."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "The underscore prefix keeps it sorted to the top of your folder. Takes five minutes to fill out. Saves hours of confused output. For folders under ten files, you don’t need one. For anything bigger and especially project folders that accumulate files over weeks this is non-negotiable."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "## 2. Use Global Instructions as your permanent operating system"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Settings → Cowork → Edit next to Global Instructions."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Most people leave this blank. That’s like buying a car and never adjusting the mirrors."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Global Instructions load before everything else before your files, before your prompt, before Claude even looks at your folder. They’re the baseline behavior that applies to every single session."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Mine says: “I’m [name], a [role]. Before starting any task, look for _MANIFEST.md and read Tier 1 files first. Always ask clarifying questions before executing. Show a brief plan before taking action. Default output format: .docx. Never use filler language. Never pad outputs. Quality bar: every deliverable should be client-ready without editing. If confidence is low, say so.”"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "This means even my laziest, most rushed prompt still produces calibrated output. Claude always knows who I am. Always reads the right files first. Always asks before"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "guessing. The Global Instructions handle the baseline. Your prompt just handles the task."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "## 3. Create three persistent context files"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "I covered this in depth in my previous article, but it’s too important not to repeat here."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Create a folder called “Claude Context” (or “00_Context” so it sorts first). Add three files:"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "about-me.md Your professional identity. Not your resume. What you actually do, who you serve, what your current priorities are, and one or two examples of your best work."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "brand-voice.md — Your communication style. Tone descriptors, words you use, words you never use, formatting preferences, and two to three paragraphs of your actual writing as reference."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "working-style.md How Claude should behave. Collaboration rules, output format defaults, quality standards, and a list of things to avoid."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "These three files eliminate the “generic AI output” problem overnight. Without them, every session starts cold. With them, Claude starts every session already knowing your voice, your standards, and your preferences."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "The key insight most people miss: these files compound. Refine them weekly. Every time Claude produces something you don’t like, ask yourself whether it’s a prompt problem or a context problem. Nine times out of ten, it’s context. Add one line to one file. Permanent fix."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "## 4. Use Folder Instructions for project-specific context"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Global Instructions are the same for every session. Folder Instructions are specific to whatever folder you’re working in."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "When you select a folder in Cowork, Claude can read and update Folder Instructions automatically. But you can also set them manually. This is where you put project-specific rules: client name, project goals, specific terminology, deliverable formats, review deadlines."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "The layering matters. Global Instructions set universal behavior. Folder Instructions add project context. Your prompt specifies the task. Three layers, each one more specific than the last. This is how you go from “generic AI” to “this sounds like it came from someone who’s been on my team for six months.”"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "## 5. Never let Claude read everything scope your context deliberately"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "This is the practice that separates power users from everyone else."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Claude’s context window is enormous over a million tokens on Opus 4.6. But bigger context doesn’t mean better output. In fact, the opposite is often true. The more irrelevant files Claude reads, the more noise enters its reasoning, and the worse your output gets."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Tell Claude what to read. In your Global Instructions, add: “When starting any task, look for _MANIFEST.md first. Load Tier 1 files. Only load Tier 2 files when the task explicitly touches that domain. Never load Tier 3 files unless I specifically ask.”"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "If you’re using subagents, scope them even tighter: “When decomposing tasks into subagents, give each subagent only the minimum context it needs for its specific subtask.”"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Deliberate context management is the single biggest differentiator between Cowork users who get inconsistent results and Cowork users who get reliable, high-quality output every time."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "# Part 2: Task design (practices 6–10)"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "How you frame a task determines whether Cowork delivers a finished product or an expensive rough draft."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "## 6. Define the end state, not the process"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "This is the mindset shift that changes everything. Cowork isn’t a chatbot. It’s a coworker. You don’t tell a coworker how to do their job step by step. You tell them what “done” looks like."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Bad prompt: “Help me with my files.”"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Good prompt: “Organize all files in this folder into subfolders by client name. Use the format YYYY-MM-DD-descriptive-name for all filenames. Create a summary log documenting every change. Don’t delete anything. If a file could belong to multiple clients, put it in /needs-review.”"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "The second prompt defines the end state (organized folders), the naming convention, the output artifact (summary log), the safety constraint (no deletion), and the uncertainty protocol (needs-review folder). Claude can now execute autonomously and you can walk away."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Every task prompt should answer three questions: What does “done” look like? What are the constraints? What should Claude do when it’s uncertain?"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "## 7. Always request a plan before execution"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Add this to your Global Instructions: “Show a brief plan before taking action on any task. Wait for my approval before executing.”"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "This single line prevents 90% of Cowork disasters. Without it, Claude reads your prompt and immediately starts executing. Sometimes it’s exactly right. Sometimes it misinterprets one word and reorganizes three months of files in the wrong direction."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "With the plan step, you get a 30-second review window. “I’m going to create these six subfolders, move these files, rename them using this convention, and save a log here. Proceed?” You scan it. It looks right. You approve. Claude executes."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "The cost: an extra 30 seconds per task. The benefit: you never have to undo a 20-minute autonomous mistake."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "## 8. Tell Claude what to do with uncertainty"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "This is the most underrated practice in the entire list."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Most people give Claude clear instructions for the happy path but say nothing about edge cases. What happens when a receipt image is blurry? When a file could belong to two categories? When a data source is incomplete?"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "Claude will guess. And Claude’s guesses are often wrong not because it’s stupid, but because it doesn’t know your preferences for ambiguous situations."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "Build uncertainty handling into every task: “If a date isn’t clear, mark it as VERIFY. If a file could go in multiple folders, put it in /needs-review. If you’re less than 80% confident in a classification, flag it instead of guessing.”"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "This transforms Cowork from a tool that sometimes produces errors into a tool that tells you exactly where it needs your judgment. That’s a fundamentally different value proposition."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "## 9. Batch related work into single sessions"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Every Cowork session has startup cost. Claude reads your files, loads your context, processes your folder structure. That’s compute you’re paying for."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Don’t run five separate sessions for five related tasks. Run one session: “I need to process this month’s expense receipts, update the budget spreadsheet, generate a summary report, draft an email to finance, and save everything to /monthly-reports/february.”"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "Claude plans all five tasks, shares context across them (the receipt data feeds into the budget which feeds into the report which feeds into the email), and produces five connected deliverables in one run. Faster. Cheaper. Higher quality because the context from each task informs the next."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "If you’re hitting usage limits, this is usually the fix. Fewer sessions with more tasks per session is almost always better than many sessions with one task each."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "## 10. Use subagents deliberately by asking for parallel processing"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Cowork’s most powerful feature is one most users never trigger."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "When you give Cowork a task with independent parts, it can spin up multiple subagents to work on them simultaneously. Each subagent gets fresh context, tackles its piece, and hands results back to the main agent for synthesis."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "How to trigger it: include “Spin up subagents to...” or “Work on these in parallel using subagents” in your prompt."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "Example: “I’m evaluating four vendors. Spin up subagents to research each one’s pricing, support reputation, and integration options. Give me a comparison table.” Instead of researching sequentially  vendor A, then B, then C, then D  Cowork launches four parallel agents. The task that used to take 40 minutes takes 10."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Use it for: competitive analysis, multi-source research, processing batches of files, evaluating options from different angles (financial, operational, customer experience), and any task where subtasks don’t depend on each other."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "Caveat: subagents work best on Opus 4.6 and consume more tokens. Use them for complex tasks where the time savings justify the cost. Don’t use them to organize your Downloads folder."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "# Part 3: Automation and scheduling (practices 11–13)"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "This is where Cowork goes from productivity tool to autonomous system."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "## 11. Schedule recurring tasks with /schedule"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "Type /schedule in any Cowork task. Claude walks you through setting up a task that runs automatically daily, weekly, monthly, or on demand."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "The best scheduled tasks I’ve set up:"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "Monday morning briefing: “Every Monday at 7 AM, check my Slack channels and calendar for the week. Summarize what’s coming up, flag anything that needs prep, and save a briefing to /weekly-briefings.”"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "Friday status report: “Every Friday at 4 PM, pull my completed tasks from Asana, summarize what I shipped this week, draft a status update, and save to /reports.”"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "Daily competitor tracking: “Every day at 9 AM, research [competitor names] for news, product updates, or pricing changes. Save a summary only if there’s something new.”"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Critical limitation: scheduled tasks only run when your computer is awake and Claude Desktop is open. If your machine is asleep when a task is due, Cowork catches up when you’re back and notifies you. Plan around this."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "## 12. Build once, run weekly  externalize everything to files"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "Cowork has no memory between sessions. This is simultaneously its biggest limitation and its greatest design feature."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "No memory means no context bleed. No hallucinated recollections from three weeks ago. Every session starts clean. But it also means you can’t rely on “Claude remembers how I like this done.”"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "The solution: externalize everything to files. Your preferences live in context files. Your project plans live in markdown documents. Your standard operating procedures live in skill files. Your decisions and outcomes live in log files."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "One power user documented building a weekly review system: 1,500+ lines across five specialized subagent instructions. Built once. Runs weekly. Claude reads the instructions, spins up five parallel agents, each with scoped permissions and defined outputs, and produces a complete weekly review without any new input."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "If you want continuity, you have to build it into files. But the upside is massive: a well-documented workflow is portable, shareable, and version-controlled. It doesn’t live in one AI’s memory. It lives in your system."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "## 13. Use the /schedule + connectors combo for real automation"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "Scheduled tasks become genuinely powerful when combined with connectors."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "Connect Gmail, Slack, Google Drive, Notion, Asana, or any of the 50+ available integrations. Then schedule tasks that pull live data:"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "“Every Monday, pull all unread Slack messages from #product-feedback, categorize them by theme, and create a summary in Google Drive.”"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "“Every morning, check my Gmail for invoices, extract amounts and dates, and update the expenses spreadsheet in my local /finance folder.”"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "This is where Cowork stops being a task executor and starts being an autonomous system. The scheduled task runs. The connector pulls live data. Claude processes it. The output appears in your folder or your connected tool. You review when you’re ready."
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "Settings → Connectors → Browse connectors to see what’s available. Start with Slack and Gmail. Those two alone will save you hours per week."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "# Part 4: Plugins and skills (practices 14–16)"
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "Plugins are Cowork’s modular brain. Skills are its playbook. Most users install one plugin and never look back. That’s leaving 80% of the value on the table."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "## 14. Stack plugins for compound capability"
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "Each plugin is a bundle of skills, slash commands, and subagent configurations designed for a specific domain Sales, Legal, Finance, Product Management, Data Analysis, and so on."
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "But here’s what most people miss: plugins are composable. You can install multiple plugins and use capabilities from all of them in a single task."
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "Example: Install the Data Analysis plugin and the Sales plugin. Then: “Analyze our Q1 pipeline data (use Data Analysis), identify the three weakest deals, and draft personalized follow-up emails for each (use Sales).” Claude uses capabilities from both plugins in one workflow."
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "My current stack: Productivity (always on), Data Analysis (always on), Sales (for outreach weeks), and Marketing (for content weeks). Rotate the last two based on what I’m focused on."
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "Start with the tier list I published install the S-tier and A-tier plugins that match your role. Then experiment with combinations."
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "## 15. Build custom skills for your specific workflows"
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "A skill is a markdown file that teaches Claude how to approach a specific, repeatable task. Plugins bundle many skills. But you can also create your own."
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "Structure of a custom skill file:"
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "# [Skill Name]"
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "## Purpose: What this skill does."
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "## Inputs: What information Claude needs."
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "## Process: Step-by-step instructions."
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "## Output: What the finished deliverable looks like."
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "## Constraints: Rules and guardrails."
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "Example: I created a “Weekly Article Drafting” skill. Purpose: Draft a 2,000-word article from a topic and outline. Inputs: topic, outline, target audience, key evidence. Process: research using web search, draft sections, match brand-voice.md, generate VISUAL SUGGESTIONS and QUOTABLE LINES. Output: .docx file in /articles/drafts. Constraints: no AI semantic language, no filler phrases, minimum 8 evidence points."
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "Now I say “Run my article drafting skill on [topic]” and get a publication-ready draft. The skill encodes everything I’d normally spend 20 minutes explaining in a prompt."
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "Save custom skills as .md files in your working folder or upload them through the Customize menu. Claude reads them at the start of every relevant session."
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "## 16. Use the Plugin Management plugin to build plugins conversationally"
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "This is the most meta feature in Cowork and the most underused."
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "Install the Plugin Management plugin. Then say: “Help me create a plugin for [your workflow].” Claude walks you through defining skills, slash commands, and"
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "configuration conversationally. No code. No GitHub. No markdown syntax you need to learn."
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "You describe what you want. Claude builds the plugin. You test it. You refine it. In under an hour, you have a custom plugin that codifies your specific workflow, your specific standards, and your specific terminology."
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "For teams, this is transformative. One person builds a plugin for your team’s standard processes. Everyone installs it. Suddenly the whole team produces consistent, on-brand, process-compliant output because the standards live in the plugin, not in individual memory."
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "Enterprise teams: Anthropic launched a private plugin marketplace in February. Admins can create, curate, and distribute custom plugins across the organization. Build once. Deploy to hundreds."
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "# Part 5: Safety and efficiency (practice 17)"
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "## 17. Treat Cowork like a powerful employee, not a toy"
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "Cowork has real file system access. It can create, move, rename, and with your permission delete files on your actual computer. It can browse the web. It can interact with connected tools. It can run for hours unsupervised."
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "That power demands respect. Here are the non-negotiable safety practices:"
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "Back up before experimenting. Especially with file organization tasks. Cowork gets it right most of the time. “Most of the time” isn’t good enough for your client contracts."
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "Keep sensitive files in separate folders. Financial documents, passwords, personal information put them in folders Cowork never touches. Don’t grant access to your entire Documents directory. Scope tightly."
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "Always add “Don’t delete anything” unless you specifically want deletions. Even with deletion protection (Claude asks before deleting), it’s better to prevent the request entirely."
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "Monitor the first few runs of any new workflow. Watch what Claude does. Read the plan. Check the output. Once you trust a workflow, you can step away. But earn that trust first."
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "Be aware of prompt injection risk. If Claude reads a malicious document or website, hidden instructions could alter its behavior. Don’t point Cowork at untrusted file sources or unfamiliar URLs without reviewing them first."
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "Track your usage. Cowork consumes significantly more of your allocation than regular chat. Complex, multi-step tasks with subagents are compute-intensive. If you’re hitting limits, batch related work, use “revise section 2 only” instead of “redo everything,” and pre-load context through files instead of re-explaining in chat."
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "# The pattern behind all 17 practices"
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "If you zoom out, every practice on this list follows the same principle:"
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "Invest in setup. Reduce prompting."
+  },
+  {
+   "i": 153,
+   "kind": "text",
+   "text": "The people struggling with Cowork are writing long, detailed prompts for every task and getting inconsistent results. The people thriving with Cowork spent an afternoon building their context architecture manifest files, global instructions, context files, folder instructions, custom skills and now write ten-word prompts that produce client-ready deliverables."
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "This is the fundamental shift from ChatGPT-era thinking to Cowork-era thinking. ChatGPT rewarded prompt engineering. Cowork rewards system engineering."
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "The prompt is the least important part of a Cowork session. The context, the structure, the skills, and the constraints you’ve built around it that’s where the output quality comes from."
+  },
+  {
+   "i": 156,
+   "kind": "text",
+   "text": "As one Substack writer who runs five parallel workflows before breakfast put it: “It feels less like a conversation and more like leaving tasks for a capable coworker.”"
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "That’s the target. Not a chatbot. Not a prompt-and-respond tool. A coworker who already knows your standards, your voice, your projects, and your preferences because you built that knowledge into files it reads every single time."
+  },
+  {
+   "i": 159,
+   "kind": "text",
+   "text": "# Your implementation checklist"
+  },
+  {
+   "i": 160,
+   "kind": "text",
+   "text": "Do these in order. Each one compounds on the last."
+  },
+  {
+   "i": 161,
+   "kind": "text",
+   "text": "Today (30 minutes): Create your three context files and set your Global Instructions. This alone puts you ahead of 95% of Cowork users."
+  },
+  {
+   "i": 162,
+   "kind": "text",
+   "text": "This week: Add a _MANIFEST.md to your most-used project folder. Install two to three plugins that match your role. Set up one scheduled task."
+  },
+  {
+   "i": 163,
+   "kind": "text",
+   "text": "This month: Build your first custom skill for your most repeated workflow. Experiment with subagents on a complex research task. Refine your context files based on output quality."
+  },
+  {
+   "i": 164,
+   "kind": "text",
+   "text": "By the end of month one, you’ll have a Cowork setup that produces higher-quality output in less time than any AI tool you’ve used before."
+  },
+  {
+   "i": 165,
+   "kind": "text",
+   "text": "The difference between Cowork as a toy and Cowork as a system is seventeen practices and about two hours of setup."
+  },
+  {
+   "i": 166,
+   "kind": "text",
+   "text": "The gap between people who know these practices and people who don’t is already massive."
+  },
+  {
+   "i": 167,
+   "kind": "text",
+   "text": "In six months, it’ll be a canyon."
+  }
+ ]
+}

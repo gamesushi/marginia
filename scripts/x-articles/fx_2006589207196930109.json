@@ -1,0 +1,1773 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/LangChain/status/2006589207196930109",
+  "id": "2006589207196930109",
+  "text": "",
+  "raw_text": {
+   "text": "https://t.co/7K4z3KYuBC",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "LangChain",
+   "url": "https://x.com/LangChain",
+   "id": "1589007443853340672",
+   "followers": 284220,
+   "following": 220,
+   "likes": 6773,
+   "media_count": 3494,
+   "name": "LangChain",
+   "description": "Own your intelligence.\n\nMakers of LangSmith, @LangChain_OSS, and @LangChain_JS.",
+   "raw_description": {
+    "text": "Own your intelligence.\n\nMakers of LangSmith, @LangChain_OSS, and @LangChain_JS.",
+    "facets": []
+   },
+   "location": "",
+   "banner_url": "https://pbs.twimg.com/profile_banners/1589007443853340672/1798001316",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2028336270431453184/jRRpLAdG_200x200.jpg",
+   "joined": "Sat Nov 05 21:31:18 +0000 2022",
+   "protected": false,
+   "website": {
+    "url": "https://www.langchain.com/",
+    "display_url": "langchain.com"
+   },
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "organization"
+   },
+   "avatar_color": null
+  },
+  "replies": 12,
+  "retweets": 63,
+  "likes": 400,
+  "bookmarks": 516,
+  "quotes": 7,
+  "created_at": "Thu Jan 01 04:52:02 +0000 2026",
+  "created_timestamp": 1767243122,
+  "possibly_sensitive": false,
+  "views": 59279,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-01-01T04:52:02.000Z",
+   "modified_at": "2026-01-01T04:52:02.000Z",
+   "id": "2006583729544900608",
+   "title": "Evaluating Deep Agents: Our Learnings",
+   "preview_text": "Over the past month at LangChain, we shipped four applications on top of the Deep Agents harness:\nDeepAgents CLI: a coding agent\nLangSmith Assist: an in-app agent to help with various things in",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABG9jRhf0aYAAKAAIWDUnZ7FRwAAAA",
+    "media_id": "2006584007400775680",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 97.55,
+        "rgb": {
+         "blue": 253,
+         "green": 247,
+         "red": 248
+        }
+       },
+       {
+        "percentage": 1.56,
+        "rgb": {
+         "blue": 170,
+         "green": 169,
+         "red": 156
+        }
+       },
+       {
+        "percentage": 0.54,
+        "rgb": {
+         "blue": 81,
+         "green": 80,
+         "red": 52
+        }
+       },
+       {
+        "percentage": 0.26,
+        "rgb": {
+         "blue": 168,
+         "green": 147,
+         "red": 196
+        }
+       }
+      ]
+     },
+     "original_img_height": 499,
+     "original_img_url": "https://pbs.twimg.com/media/G9jRhf0aYAA01Wq.jpg",
+     "original_img_width": 1248
+    },
+    "media_key": "3_2006584007400775680"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "252p",
+      "text": "Over the past month at LangChain, we shipped four applications on top of the Deep Agents harness:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 14,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "2hcph",
+      "text": "DeepAgents CLI: a coding agent",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1fj27",
+      "text": "LangSmith Assist: an in-app agent to help with various things in LangSmith",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "enscr",
+      "text": "Personal Email Assistant: an email assistant that learns from interactions with each user",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 13,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "35riv",
+      "text": "Agent Builder: a no-code agent building platform powered by meta deep agents",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3sr1k",
+      "text": "Building and shipping these agents meant adding evals for each of them, and we learned a lot along the way! In this post, we’ll be diving deep into the following patterns for evaluating deep agents.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 57,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "dd72q",
+      "text": "Deep agents require bespoke test logic for each datapoint — each test case has its own success criteria.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 38,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "fsg0o",
+      "text": "Running a deep agent for a single-step is great for validating decision-making in specific scenarios (and saves tokens too!)",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 16,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "5tog",
+      "text": "Full agent turns are great for testing assertions about the agent’s “end state”.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 57,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "ckogo",
+      "text": "Multiple agent turns simulate realistic user interactions but need to be kept on rails.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 25,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "7150n",
+      "text": "Environment setup matters — Deep Agents need clean, reproducible test environments",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 8,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "1m0qr",
+      "text": "Glossary",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fcd8v",
+      "text": "Before diving in, we’ll define a few terms we use throughout this post.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 21,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "4h3m9",
+      "text": "Ways to run an agent:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 12,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "efqm2",
+      "text": "Single step: Constrain the core agent loop to run for only one turn, determining the next action the agent will take.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 10,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "f3bb8",
+      "text": "Full turn: Run the agent in its entirety on a single input, which can consist of multiple tool-calling iterations.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 15,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "abj1n",
+      "text": "Multiple turns: Run the agent multiple times in its entirety. Often used to simulate a “multi-turn” conversation between an agent and a user with several back-and-forth interactions.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 2,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "dq059",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 19,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "b7u5j",
+      "text": "Things we can test:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 11,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "fb6df",
+      "text": "Trajectory: The sequence of tools that are called by the agent, and the specific tool arguments the agent generates.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 15,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "4lhni",
+      "text": "Final response: The final returned response from the agent to the user.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 12,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "2mkrv",
+      "text": "Other state: Other values that the agent generated while running (e.g. files, other artifacts)",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 3,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "dguka",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4o7q2",
+      "text": "#1: Deep Agents require more bespoke test logic (code) for each datapoint",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "q4ae",
+      "text": "Traditional LLM evaluation is straightforward:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b8q9l",
+      "text": "1) Build a dataset of examples",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fhjoi",
+      "text": "2) Write an evaluator",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "391ee",
+      "text": "3) Run your application over the dataset to produce outputs, and score those outputs with your evaluator",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4u23f",
+      "text": "Every data point is treated identically — run through the same application logic, scored by the same evaluator.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 4,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "5rgq9",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5b5mn",
+      "text": "Deep Agents breaks this assumption. You’ll want to test more than just the final message. The “success criteria” may be also more specific to each datapoint, and may involve specific assertions against the agent’s trajectory and state.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "89ie8",
+      "text": "Consider this example:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 5,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "edd8b",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5803o",
+      "text": "We have a calendar scheduling deep agent that has the ability to remember user preferences. A user asks their agent to \"remember to never schedule meetings before 9am\". We want to assert that the calendar scheduling agent updates its own memories in its filesystem to remember this information.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1dr13",
+      "text": "In order to test this, we might want to write assertions to verify that:",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 37,
+         "text": "memories.md",
+         "toIndex": 48
+        }
+       ]
+      },
+      "entityRanges": [
+       {
+        "key": 6,
+        "length": 11,
+        "offset": 37
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 11,
+        "offset": 37,
+        "style": "Italic"
+       }
+      ],
+      "key": "k418",
+      "text": "1) The agent called edit_file on the memories.md file path",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9v7mr",
+      "text": "2) The agent communicated the memory update to the user in its final message",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 7,
+         "text": "memories.md",
+         "toIndex": 18
+        }
+       ]
+      },
+      "entityRanges": [
+       {
+        "key": 7,
+        "length": 11,
+        "offset": 7
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 11,
+        "offset": 7,
+        "style": "Italic"
+       }
+      ],
+      "key": "18adj",
+      "text": "3) The memories.md file actually contains information about not scheduling early meetings. You could:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1embp",
+      "text": "Use regex to look for a mention of “9am”",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fom2r",
+      "text": "Or use an LLM-as-judge with specific success criteria for a more holistic analysis of the file update",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a69e6",
+      "text": "LangSmith’s Pytest and Vitest integrations support this type of bespoke testing. You can make different assertions about the agent’s trajectory, final message, and state for each test case.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 8,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "2d4fh",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 9,
+        "length": 10,
+        "offset": 59
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "73pl2",
+      "text": "For a general code snippet of how to use Pytest, check out these docs:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "98u1u",
+      "text": "This LangSmith integration automatically logs all test cases to an experiment, so you can view traces for a failed test case (to debug what went wrong) and track results over time.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "53d2p",
+      "text": "#2: Single step evals are valuable and efficient",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 10,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "c2b8s",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1aeqh",
+      "text": "When running our evals for Deep Agents, about half of our test cases looked like single step evals, i.e. what did the LLM decide to do immediately after a specific series of input messages?",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ahc2m",
+      "text": "This is especially useful for validating that the agent called the correct tool with the correct arguments in a specific scenario. Common test cases include:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6vqhp",
+      "text": "Did it call the right tool to search for meeting times?",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e1540",
+      "text": "Did it inspect the right directory contents?",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "400sp",
+      "text": "Did it update its memories?",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7p0lj",
+      "text": "Regressions often occur at individual decision points rather than across full execution sequences. If using LangGraph, its streaming capabilities allow you to interrupt the agent after a single tool call to inspect the output — so you can catch issues early without the overhead of a complete agent sequence.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fdi51",
+      "text": "In the code snippet below, we manually introduce a break point before the tools node, allowing us to easily run the agent for a single step. We can then inspect and make assertions about the state after that single step.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 11,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "dc1ka",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6gjtl",
+      "text": "#3: Full agent turns give you a complete picture",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 12,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "477fh",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6sthv",
+      "text": "Think of single-step evals as your “unit tests” that ensure the agent takes the expected action in a specific scenario. Meanwhile, full agent turns are also valuable — they show you a complete picture of the end-to-end actions that your agent takes.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fj8rs",
+      "text": "Full agent turns let you test agent behavior in multiple ways:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 15,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "9a8ug",
+      "text": "1) Trajectory: A very common way to evaluate a full trajectory is to ensure that a particular tool was called at some point during action, but it doesn’t matter exactly when. In our calendar scheduler example, the scheduler might need multiple tool calls to find a suitable time slot that works for all parties.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 13,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "5lm28",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 18,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "ro1",
+      "text": "2) Final Response: In some cases, the quality of the final output matters more than the specific path taken by the agent. We found this to be true for more open-ended tasks like coding and research.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 14,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "826rv",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 15,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "e1chb",
+      "text": "3) Other State: Evaluating other state is very similar to evaluating an agent’s final response. Some agents will create artifacts instead of responding to the user in a chat format. Examining and testing these artifacts is easy by examining an agent’s state in LangGraph.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4v9sv",
+      "text": "For a coding agent → read and then test the files that the agent wrote.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "121jv",
+      "text": "For a research agent → assert the agent found the right links or sources.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d800l",
+      "text": "Full agent turns give you a complete picture of your agent execution. LangSmith makes it really easy to view your full agent turns as traces, where you can see high level metrics like latency and token use, while also analyzing specific steps down to each model call or tool invocation.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "45mbr",
+      "text": "#4: Running an agent across multiple turns simulates full user interactions",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 15,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "flhpg",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "94b6g",
+      "text": "Some scenarios require testing agents across multi-turn conversations that have multiple sequential user inputs. The challenge is that if you naively hardcode a sequence of inputs and the agent deviates from the expected path, the subsequent hardcoded user input may not make sense.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2gio9",
+      "text": "We addressed this by adding conditional logic in our Pytest and Vitest tests. For example, we would:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f465b",
+      "text": "Run the first turn, and then check the agent output.If the output was expected, run the next turn.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1kuqv",
+      "text": "If it was not expected, fail the test early. (This was possible because we had the flexibility to add checks after each step.)",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "333lh",
+      "text": "This approach let us run multi-turn evals without having to model every possible agent branch. If we wanted to test the second or third turn in isolation, we simply set up a test starting from that point with appropriate initial state.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9f6sc",
+      "text": "#5: Setting up the right eval environment is important",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bhdq2",
+      "text": "Deep Agents are stateful and designed to tackle complex, long-running tasks — often requiring more complex environments to evaluate in.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cg2j1",
+      "text": "Unlike simpler LLM evals where the environment is limited to a few usually stateless tools, Deep Agents need a fresh, clean environment for each eval run in order to ensure reproducible results.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 16,
+        "length": 6,
+        "offset": 39
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "189l4",
+      "text": "Coding agents illustrate this clearly. Harbor provides an evaluation environment for TerminalBench that runs inside a dedicated Docker container or sandbox. For DeepAgents CLI, we use a more lightweight approach: we create a temporary directory and run the agent inside it for each test case.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4961t",
+      "text": "The broader point: Deep Agent evals require environments that resets per test -- otherwise your evals become flaky and difficult to reproduce.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 31,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "2alti",
+      "text": "Tip: Mock out your API requests",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 17,
+        "length": 3,
+        "offset": 223
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "eu7qh",
+      "text": "LangSmith Assist requires connecting to real LangSmith APIs. Running evals against live services can be slow and expensive. Instead, record HTTP requests into a filesystem and replay them during test execution. For Python, vcr works well; for JS, we proxy fetch requests through a Hono app works.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2ndrr",
+      "text": "Mocking or replaying API requests makes Deep Agent evals faster and easier to debug, especially when the agent depends heavily on external system state.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "anpqk",
+      "text": "Evaluate Deep Agents with LangSmith",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 18,
+        "length": 32,
+        "offset": 351
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "r7f3",
+      "text": "The above techniques are common patterns we saw when writing our own test suites for deep agents powered applications. You likely only need a subset of the above patterns for your specific application — and as such, it’s important for your evaluation framework to be flexible. If you’re building a deep agent and getting started with evals, check out LangSmith’s testing integrations!",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "12",
+      "value": {
+       "data": {
+        "entityKey": "1e998371-7549-4566-abbc-a72abe492b29",
+        "mediaItems": [
+         {
+          "localMediaId": "12",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2006584491486359552"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "8",
+      "value": {
+       "data": {
+        "markdown": "```python\n# Mark as a LangSmith test case\n@pytest.mark.langsmith\ndef test_remember_no_early_meetings() -> None:\n    user_input = \"I don't want any meetings scheduled before 9 AM ET\"\n    # We can log the input to the agent to LangSmith\n    t.log_inputs({\"question\": user_input})\n    \n    response = run_agent(user_input)\n    # We can log the output of the agent to LangSmith\n    t.log_outputs({\"outputs\": response})\n    \n    agent_tool_calls = get_agent_tool_calls(response)\n    \n    # We assert that the agent called the edit_file tool to update its memories\n    assert any([tc[\"name\"] == \"edit_file\" and tc[\"args\"][\"path\"] == \"memories.md\" for tc in agent_tool_calls])\n    \n\t\t# We log feedback from an llm-as-judge that the final message confirmed the memory update\n\t\tcommunicated_to_user = llm_as_judge_A(response)\n    t.log_feedback(key=\"communicated_to_user\", score=communicated_to_user)\n    \n    # We log feedback from an llm-as-judge that the memories file now contains the right info\n    memory_updated = llm_as_judge_B(response)\n    t.log_feedback(key=\"memory_updated\", score=memory_updated)\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "4",
+      "value": {
+       "data": {
+        "entityKey": "d5261db0-fa3c-46a2-a695-a5213b76782f",
+        "mediaItems": [
+         {
+          "localMediaId": "6",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2006584264062849024"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "15",
+      "value": {
+       "data": {
+        "entityKey": "ba376f0a-43ef-4f17-a189-d80fcb62e0d0",
+        "mediaItems": [
+         {
+          "localMediaId": "18",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2006584727038472193"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "11",
+      "value": {
+       "data": {
+        "markdown": "```python\n@pytest.mark.langsmith\ndef test_single_step() -> None:\n\tstate_before_tool_execution = await agent.ainvoke(\n\t    inputs,\n\t    # interrupt_before specifies nodes to stop before\n\t    # interrupting before the tool node allows us to inspect the tool call args\n\t    interrupt_before=[\"tools\"]\n\t)\n\t# We can see the message history of the agent, including the latest tool call\n\tprint(state_before_tool_execution[\"messages\"])\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "9",
+      "value": {
+       "data": {
+        "url": "https://docs.langchain.com/langsmith/pytest?ref=blog.langchain.com&ajs_aid=9b757f3a-8cab-47f2-b8f5-67efd14b7577&ajs_uid=ee125993-91df-4563-86e5-d03703accebd#how-to-run-evaluations-with-pytest-beta"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "13",
+      "value": {
+       "data": {
+        "entityKey": "d150a128-d270-42a6-b58b-45613a1588e8",
+        "mediaItems": [
+         {
+          "localMediaId": "14",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2006584619517554688"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "16",
+      "value": {
+       "data": {
+        "url": "https://harborframework.com/?ref=blog.langchain.com"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "5",
+      "value": {
+       "data": {
+        "entityKey": "473e3853-9852-4dbd-a483-adc46e1a47af",
+        "mediaItems": [
+         {
+          "localMediaId": "8",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2006584330114707458"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "10",
+      "value": {
+       "data": {
+        "entityKey": "854b5420-7ea0-4d2d-b5c5-d82452136b18",
+        "mediaItems": [
+         {
+          "localMediaId": "10",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2006584415628259328"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "6",
+      "value": {
+       "data": {
+        "url": "http://memories.md/?ref=blog.langchain.com"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "url": "https://blog.langchain.com/langsmith-agent-builder-now-in-public-beta/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "17",
+      "value": {
+       "data": {
+        "url": "https://github.com/vcr/vcr?ref=blog.langchain.com"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "14",
+      "value": {
+       "data": {
+        "entityKey": "ca98411d-4680-458e-8c30-b9eceeca5c77",
+        "mediaItems": [
+         {
+          "localMediaId": "16",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2006584657908002816"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "url": "https://blog.langchain.com/introducing-deepagents-cli/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "entityKey": "5e75762e-0821-4528-bfc3-1b147247ee13",
+        "mediaItems": [
+         {
+          "localMediaId": "2",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2006584093883117574"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "18",
+      "value": {
+       "data": {
+        "url": "https://docs.langchain.com/langsmith/pytest?ref=blog.langchain.com&ajs_aid=9b757f3a-8cab-47f2-b8f5-67efd14b7577&ajs_uid=ee125993-91df-4563-86e5-d03703accebd"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "7",
+      "value": {
+       "data": {
+        "url": "http://memories.md/?ref=blog.langchain.com"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "3",
+      "value": {
+       "data": {
+        "entityKey": "c0008ada-aa5f-4bb6-99c8-97da58a5dd97",
+        "mediaItems": [
+         {
+          "localMediaId": "4",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2006584166687936512"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     }
+    ]
+   },
+   "media_entities": [
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABG9jSFIIbMAAKAAIWDUnZ7FRwAAAA",
+     "media_id": "2006584619517554688",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 88.92,
+         "rgb": {
+          "blue": 43,
+          "green": 43,
+          "red": 43
+         }
+        },
+        {
+         "percentage": 5.73,
+         "rgb": {
+          "blue": 127,
+          "green": 33,
+          "red": 129
+         }
+        },
+        {
+         "percentage": 4.97,
+         "rgb": {
+          "blue": 139,
+          "green": 115,
+          "red": 173
+         }
+        },
+        {
+         "percentage": 0.66,
+         "rgb": {
+          "blue": 161,
+          "green": 140,
+          "red": 192
+         }
+        }
+       ]
+      },
+      "original_img_height": 623,
+      "original_img_url": "https://pbs.twimg.com/media/G9jSFIIbMAAJcBx.jpg",
+      "original_img_width": 1600
+     },
+     "media_key": "3_2006584619517554688"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABG9jRqxNbkAAKAAIWDUnZ7FRwAAAA",
+     "media_id": "2006584166687936512",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 93.83,
+         "rgb": {
+          "blue": 43,
+          "green": 43,
+          "red": 43
+         }
+        },
+        {
+         "percentage": 2.58,
+         "rgb": {
+          "blue": 127,
+          "green": 32,
+          "red": 129
+         }
+        },
+        {
+         "percentage": 1.8,
+         "rgb": {
+          "blue": 145,
+          "green": 120,
+          "red": 182
+         }
+        },
+        {
+         "percentage": 0.85,
+         "rgb": {
+          "blue": 254,
+          "green": 254,
+          "red": 254
+         }
+        },
+        {
+         "percentage": 0.26,
+         "rgb": {
+          "blue": 161,
+          "green": 139,
+          "red": 193
+         }
+        }
+       ]
+      },
+      "original_img_height": 1429,
+      "original_img_url": "https://pbs.twimg.com/media/G9jRqxNbkAAIcEU.jpg",
+      "original_img_width": 1600
+     },
+     "media_key": "3_2006584166687936512"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABG9jR5QlbcAAKAAIWDUnZ7FRwAAAA",
+     "media_id": "2006584415628259328",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 91.37,
+         "rgb": {
+          "blue": 43,
+          "green": 43,
+          "red": 43
+         }
+        },
+        {
+         "percentage": 2.62,
+         "rgb": {
+          "blue": 253,
+          "green": 253,
+          "red": 253
+         }
+        },
+        {
+         "percentage": 2.59,
+         "rgb": {
+          "blue": 145,
+          "green": 120,
+          "red": 182
+         }
+        },
+        {
+         "percentage": 2.55,
+         "rgb": {
+          "blue": 127,
+          "green": 32,
+          "red": 129
+         }
+        }
+       ]
+      },
+      "original_img_height": 562,
+      "original_img_url": "https://pbs.twimg.com/media/G9jR5QlbcAAhzIe.jpg",
+      "original_img_width": 1600
+     },
+     "media_key": "3_2006584415628259328"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABG9jSHXJa8AAKAAIWDUnZ7FRwAAAA",
+     "media_id": "2006584657908002816",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 90.62,
+         "rgb": {
+          "blue": 43,
+          "green": 43,
+          "red": 43
+         }
+        },
+        {
+         "percentage": 3.82,
+         "rgb": {
+          "blue": 127,
+          "green": 32,
+          "red": 129
+         }
+        },
+        {
+         "percentage": 2.45,
+         "rgb": {
+          "blue": 144,
+          "green": 120,
+          "red": 181
+         }
+        },
+        {
+         "percentage": 2.27,
+         "rgb": {
+          "blue": 253,
+          "green": 253,
+          "red": 253
+         }
+        },
+        {
+         "percentage": 0.25,
+         "rgb": {
+          "blue": 164,
+          "green": 143,
+          "red": 195
+         }
+        }
+       ]
+      },
+      "original_img_height": 910,
+      "original_img_url": "https://pbs.twimg.com/media/G9jSHXJa8AAEy9h.jpg",
+      "original_img_width": 1600
+     },
+     "media_key": "3_2006584657908002816"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABG9jRwb9a0AAKAAIWDUnZ7FRwAAAA",
+     "media_id": "2006584264062849024",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 88.23,
+         "rgb": {
+          "blue": 43,
+          "green": 43,
+          "red": 43
+         }
+        },
+        {
+         "percentage": 4.13,
+         "rgb": {
+          "blue": 254,
+          "green": 178,
+          "red": 189
+         }
+        },
+        {
+         "percentage": 4.04,
+         "rgb": {
+          "blue": 127,
+          "green": 33,
+          "red": 129
+         }
+        },
+        {
+         "percentage": 2.34,
+         "rgb": {
+          "blue": 130,
+          "green": 166,
+          "red": 245
+         }
+        },
+        {
+         "percentage": 0.89,
+         "rgb": {
+          "blue": 77,
+          "green": 39,
+          "red": 79
+         }
+        }
+       ]
+      },
+      "original_img_height": 525,
+      "original_img_url": "https://pbs.twimg.com/media/G9jRwb9a0AA4cGx.jpg",
+      "original_img_width": 1600
+     },
+     "media_key": "3_2006584264062849024"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABG9jRmh/aMAYKAAIWDUnZ7FRwAAAA",
+     "media_id": "2006584093883117574",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 89.87,
+         "rgb": {
+          "blue": 43,
+          "green": 43,
+          "red": 43
+         }
+        },
+        {
+         "percentage": 4.32,
+         "rgb": {
+          "blue": 127,
+          "green": 32,
+          "red": 129
+         }
+        },
+        {
+         "percentage": 2.36,
+         "rgb": {
+          "blue": 145,
+          "green": 120,
+          "red": 182
+         }
+        },
+        {
+         "percentage": 1.97,
+         "rgb": {
+          "blue": 254,
+          "green": 254,
+          "red": 254
+         }
+        },
+        {
+         "percentage": 0.53,
+         "rgb": {
+          "blue": 72,
+          "green": 39,
+          "red": 73
+         }
+        }
+       ]
+      },
+      "original_img_height": 1429,
+      "original_img_url": "https://pbs.twimg.com/media/G9jRmh_aMAYOs1F.jpg",
+      "original_img_width": 1600
+     },
+     "media_key": "3_2006584093883117574"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABG9jSLYraMAEKAAIWDUnZ7FRwAAAA",
+     "media_id": "2006584727038472193",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 89.96,
+         "rgb": {
+          "blue": 43,
+          "green": 43,
+          "red": 43
+         }
+        },
+        {
+         "percentage": 4.34,
+         "rgb": {
+          "blue": 127,
+          "green": 32,
+          "red": 129
+         }
+        },
+        {
+         "percentage": 2.35,
+         "rgb": {
+          "blue": 145,
+          "green": 120,
+          "red": 182
+         }
+        },
+        {
+         "percentage": 1.97,
+         "rgb": {
+          "blue": 254,
+          "green": 254,
+          "red": 254
+         }
+        },
+        {
+         "percentage": 0.62,
+         "rgb": {
+          "blue": 72,
+          "green": 39,
+          "red": 72
+         }
+        }
+       ]
+      },
+      "original_img_height": 1429,
+      "original_img_url": "https://pbs.twimg.com/media/G9jSLYraMAEQ6sc.jpg",
+      "original_img_width": 1600
+     },
+     "media_key": "3_2006584727038472193"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABG9jR9rLaMAAKAAIWDUnZ7FRwAAAA",
+     "media_id": "2006584491486359552",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 90.87,
+         "rgb": {
+          "blue": 43,
+          "green": 43,
+          "red": 43
+         }
+        },
+        {
+         "percentage": 4.05,
+         "rgb": {
+          "blue": 127,
+          "green": 32,
+          "red": 129
+         }
+        },
+        {
+         "percentage": 2.84,
+         "rgb": {
+          "blue": 145,
+          "green": 120,
+          "red": 182
+         }
+        },
+        {
+         "percentage": 1.3,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 0.63,
+         "rgb": {
+          "blue": 76,
+          "green": 39,
+          "red": 76
+         }
+        }
+       ]
+      },
+      "original_img_height": 944,
+      "original_img_url": "https://pbs.twimg.com/media/G9jR9rLaMAAB6Z7.jpg",
+      "original_img_width": 1600
+     },
+     "media_key": "3_2006584491486359552"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABG9jR0SBaMAIKAAIWDUnZ7FRwAAAA",
+     "media_id": "2006584330114707458",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 86.84,
+         "rgb": {
+          "blue": 43,
+          "green": 43,
+          "red": 43
+         }
+        },
+        {
+         "percentage": 4.3,
+         "rgb": {
+          "blue": 127,
+          "green": 32,
+          "red": 129
+         }
+        },
+        {
+         "percentage": 2.88,
+         "rgb": {
+          "blue": 247,
+          "green": 165,
+          "red": 179
+         }
+        },
+        {
+         "percentage": 2.65,
+         "rgb": {
+          "blue": 138,
+          "green": 115,
+          "red": 173
+         }
+        },
+        {
+         "percentage": 2.25,
+         "rgb": {
+          "blue": 254,
+          "green": 254,
+          "red": 254
+         }
+        }
+       ]
+      },
+      "original_img_height": 636,
+      "original_img_url": "https://pbs.twimg.com/media/G9jR0SBaMAITpvl.jpg",
+      "original_img_width": 1600
+     },
+     "media_key": "3_2006584330114707458"
+    }
+   ]
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

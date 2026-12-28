@@ -1,0 +1,531 @@
+{
+ "id": "2013045749580259680",
+ "title": "obsidian + claude code 101",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "ive spent the last year building an operating system for thinking with ai. claude code runs my obsidian vaults"
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "it extracts the key concepts, connects them to what you already figured out, and builds a living representation of your thinking"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "i find myself only working in the vault now"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "the markdown files know everything ive discovered, nicely structured and with automatic situational context injection for in-context learning"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "i use a vault index that helps the agent decide what notes to pull in, same pattern as how claude code decides which skills to load"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "(if you think about it, every note is basically a skill in some sense... highly curated knowledge that gets injected when relevant)"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "the deeper thing is that a vault encodes how you think, not just what you thought about. the methodology becomes part of the system\n\nits all just markdown files, you own it completely. this is ai as thinking partner, not as a writing assistant"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "## knowledge = code?"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "i realized: knowledge bases and codebases have a lot in common"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "theyre both folders of text files with relationships between them, they both have conventions and patterns, and they both benefit from agents that can navigate and operate them"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "vibe coding changed how we write software by letting ai handle implementation while you focus on direction, and the same shift applies to knowledge work"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "you dont take notes anymore. you operate a system that takes notes"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "## what is a vault?"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "a vault is a folder of markdown files that link to each other:"
+  },
+  {
+   "i": 14,
+   "kind": "markdown",
+   "text": "```markdown\n\nmy-vault/\n├── 00_inbox/           # capture zone, zero friction\n├── 01_thinking/        # your notes and synthesis\n│   └── notes/          # individual thinking notes\n├── 02_reference/       # external knowledge\n│   ├── tools/          # tool documentation\n│   ├── approaches/     # methods and patterns\n│   └── sources/        # external knowledge\n├── 03_creating/        # content in progress\n│   └── drafts/\n├── 04_published/       # finished work archive\n├── 05_archive/         # inactive content\n├── 06_system/          # templates and scripts\n├── CLAUDE.md           # teaches the ai your system\n└── attachments/        # images and files\n\n```"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "files connect using [[wiki links]] which build a network of ideas"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "when you write [[quality is the hard part]] in one note, it creates a clickable link to another note with that title"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "the agent can follow these links to jump between related ideas, discovering connections you forgot existed"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "## how to write good notes"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "how you write those links matters"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "most people put references at the bottom like footnotes. instead, weave links into your sentences"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "dont write \"this relates to quality, see: quality-note\". write \"because [[quality is the hard part]] we need to focus on curation\""
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "the link becomes part of your thought, and the agent can follow your reasoning by following the links"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "also write notes that stand alone and are composable"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "if someone lands on a note from a link, they shouldnt need to read five other notes first to understand it"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "think of notes like lego blocks"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "each one is complete on its own, but they connect to build bigger structures"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "when your notes work this way, the network itself becomes valuable"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "the thing is, ai doesnt automatically understand your philosophy. you have to teach it"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "watching an ai completely disrespect my philosophies taught me this the hard way"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "when you need to teach claude how you think, you realize how much implicit knowledge you carry around. suddenly you have to textualize everything"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "my claudemd is around 2000 lines now because i keep refining what works and what doesnt"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "## every vault needs its own philosophy"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "heres what most guides get wrong. they give you a system and say follow this but every vault serves a different purpose and needs different principles"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "same as codebases really"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "you wouldnt use the same folder structure for a cli tool and a web app"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "i run multiple vaults. one is for thinking about ai and knowledge management, which is the example ill share"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "another is for work, which tracks projects and clients with completely different rules. the philosophy changes based on purpose"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "same underlying pattern, different rules. the pattern is:"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "1. markdown files with links that any ai can read"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "1. a CLAUDE.md file that teaches the agent your specific system"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "1. structure that lets the agent orient quickly"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "1. conventions written as instructions so the ai stays consistent"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "what goes in those instructions depends entirely on your purpose"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "## what this could be"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "a work vault might emphasize:"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "- capture first, structure later"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "- project folders with meetings and outputs"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "- client context for ai consumption"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "a research vault might emphasize:"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "- source tracking and citations"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "- literature notes"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "- claim verification"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "a creative vault might emphasize:"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "- idea capture and incubation"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "- draft progression"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "- reference organization"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "## the thinking vault example"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "the vault im sharing focuses on developing understanding. the philosophy comes from the claude md file:"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "i can feel the difference when the vault is well maintained versus full of noise. depth matters more than breadth"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "here is a snippet from the claude md to emphasize on this:"
+  },
+  {
+   "i": 61,
+   "kind": "markdown",
+   "text": "```markdown\ndepth over breadth. quality over speed. tokens are free.\n\nthis is not about efficiency. this is about excellence. when you pick a task, you are committing to understanding it completely and leaving behind work that future agents can build on.\n```"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "## how claude finds things"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "when claude starts a session it needs to understand what exists without reading every file"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "thats impossible with thousands of notes. so my system has layers that let the agent orient quickly:"
+  },
+  {
+   "i": 65,
+   "kind": "markdown",
+   "text": "```json\n\"hooks\": {\n    \"SessionStart\": [{\n        \"hooks\": [{\n            \"type\": \"command\",\n            \"command\": \"tree -L 3 -a -I '.git|.obsidian' --noreport\"\n        }]\n    }]\n}\n```"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "1. claude sees the folder structure. a hook automatically shows what folders and files exist at session start"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "1. an index file that lists every note with a one sentence description. claude can scan 50 notes in seconds without opening them"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "1. topic pages (MOCs) that link to related notes these act like tables of contents for each subject"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "they also contain notes that claude leaves for itself about what it learned while traversing the graph, leaving breadcrumbs for future sessions"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "the ai starts broad, narrows to whats relevant, then follows links to build understanding"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "## core principles"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "these are the rules that work for my thinking vault. other vault types might need different ones:"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "1. can this note be linked from elsewhere and still make sense? if linking to it forces you to explain three other things first, split it up. thats composability"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "1. i stopped naming notes like topics and started naming them like claims. instead of \"thoughts on ai slop\" you write \"quality is the hard part\". when you link to it, the title becomes part of your sentence naturally (this also forces claude to think differently when building sentences, which i believe is beneficial because it requires understanding)"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "1. insight that individual notes matter less than their relationships. a note with many incoming links is more valuable than an isolated note because every link creates a new reading path. the network is the knowledge"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "## how the agent operates"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "every task starts with orientation. claude scans the structure, checks the index for relevant notes, reads the topic page before making changes"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "it follows links to build understanding and makes no changes without context"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "when claude discovers something useful about navigating a topic, it records that in the topic page"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "future sessions read those notes and learn from past navigation. this is how the vault remembers how to think through itself"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "sometimes two notes interact in interesting ways. claude creates a new note capturing the insight that emerges from combining them"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "every new capture triggers a search for related notes. claude adds links with context"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "## folder architecture"
+  },
+  {
+   "i": 84,
+   "kind": "markdown",
+   "text": "```markdown\nvault/\n├── 00_inbox/           # capture zone\n├── 01_thinking/        # your notes and topic pages\n│   ├── knowledge-work.md    # example topic page\n│   └── notes/               # individual notes\n├── 02_reference/       # stuff from others\n├── 03_creating/        # drafts in progress\n├── 04_published/       # finished work\n├── 05_archive/         # old stuff\n└── 06_system/          # templates and config\n```"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "this structure works for a personal thinking vault. a work vault might have projects and clients"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "the point isnt the specific folders but that folder location tells you what something is"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "markdown is the system. tools like obsidian are just windows into it. the vault could survive any app disappearing"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "everything is plain text that any editor can read and any ai can process. you own your data completely"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "## how to start"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "1. create a folder with subfolders that match your purpose. think about what you actually need to organize"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "1. write a claude md that explains your system. start simple and evolve it as you learn what works"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "1. let claude operate. capture something and ask claude to find connections. let it navigate and discover relationships and suggest where things belong"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "ALWAYS review what it produces and edit for quality"
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "youre not taking notes anymore but directing a system that takes notes. your job becomes judgment, which means deciding what matters"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "the human role evolves from writer to editor and from creator to curator"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "## tldr"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "- vibe coding changed how we write software. vibe note taking changes how we think"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "- a vault is just markdown files that link to each other"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "- llms have no memory, so vaults give them one"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "- claude md teaches the ai how your system works"
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "- every vault needs its own philosophy based on purpose"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "- what stays constant: markdown, links, ai operates while you provide judgment"
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "if you want to see how this evolves, follow along. im open sourcing my notes soon"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "heinrich"
+  }
+ ]
+}

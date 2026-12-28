@@ -1,0 +1,1879 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/hwchase17/status/2011814697889316930",
+  "id": "2011814697889316930",
+  "text": "",
+  "raw_text": {
+   "text": "https://t.co/jdRy8zdaoU",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "hwchase17",
+   "url": "https://x.com/hwchase17",
+   "id": "2728439146",
+   "followers": 152147,
+   "following": 613,
+   "likes": 17712,
+   "media_count": 721,
+   "name": "Harrison Chase",
+   "description": "@LangChain\n\nAlways hiring: https://www.langchain.com/careers",
+   "raw_description": {
+    "text": "@LangChain\n\nAlways hiring: https://t.co/D5Ut3loFO7",
+    "facets": [
+     {
+      "type": "url",
+      "indices": [
+       27,
+       50
+      ],
+      "original": "https://t.co/D5Ut3loFO7",
+      "replacement": "https://www.langchain.com/careers",
+      "display": "langchain.com/careers"
+     }
+    ]
+   },
+   "location": "",
+   "banner_url": "",
+   "avatar_url": "https://pbs.twimg.com/profile_images/1569345624935485442/R67C4wCQ_200x200.jpg",
+   "joined": "Tue Jul 29 19:22:50 +0000 2014",
+   "protected": false,
+   "website": null,
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 32,
+  "retweets": 173,
+  "likes": 1194,
+  "bookmarks": 2234,
+  "quotes": 36,
+  "created_at": "Thu Jan 15 14:56:16 +0000 2026",
+  "created_timestamp": 1768488976,
+  "possibly_sensitive": false,
+  "views": 282652,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-01-15T14:56:16.000Z",
+   "modified_at": "2026-01-15T17:47:28.000Z",
+   "id": "2011663912245346305",
+   "title": "How we built Agent Builder’s memory system",
+   "preview_text": "We launched LangSmith Agent Builder this week as a no-code way to build agents. A key part of Agent builder is it’s memory system. In this blog we cover our rationale for prioritizing a memory system,",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABG+tmoaVbQAAKAAIAAAAAoqCtagAA",
+    "media_id": "2011814503001047040",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 90.17,
+        "rgb": {
+         "blue": 32,
+         "green": 32,
+         "red": 32
+        }
+       },
+       {
+        "percentage": 6.22,
+        "rgb": {
+         "blue": 93,
+         "green": 69,
+         "red": 51
+        }
+       },
+       {
+        "percentage": 3.84,
+        "rgb": {
+         "blue": 101,
+         "green": 102,
+         "red": 102
+        }
+       },
+       {
+        "percentage": 0.25,
+        "rgb": {
+         "blue": 64,
+         "green": 83,
+         "red": 53
+        }
+       },
+       {
+        "percentage": 0.17,
+        "rgb": {
+         "blue": 82,
+         "green": 59,
+         "red": 46
+        }
+       }
+      ]
+     },
+     "original_img_height": 960,
+     "original_img_url": "https://pbs.twimg.com/media/G-tmoaVbQAAtBAl.jpg",
+     "original_img_width": 2400
+    },
+    "media_key": "3_2011814503001047040"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 23,
+        "offset": 12
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "54g2c",
+      "text": "We launched LangSmith Agent Builder this week as a no-code way to build agents. A key part of Agent builder is it’s memory system. In this blog we cover our rationale for prioritizing a memory system, technical details of how we built it, learnings from building the memory system, what the memory system enables, and discuss future work.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1hp0s",
+      "text": "What is LangSmith Agent Builder",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 23,
+        "offset": 0
+       },
+       {
+        "key": 2,
+        "length": 19,
+        "offset": 77
+       },
+       {
+        "key": 3,
+        "length": 16,
+        "offset": 138
+       },
+       {
+        "key": 4,
+        "length": 15,
+        "offset": 309
+       },
+       {
+        "key": 5,
+        "length": 20,
+        "offset": 330
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "anvhf",
+      "text": "LangSmith Agent Builder is a no-code agent builder. It’s built on top of the Deep Agents harness. It is a hosted web solution targeted at technically lite citizen developers. In LangSmith Agent Builder, builders will create an agent to automate a particular workflow or part of their day. Examples include an email assistant, and documentation helper, etc.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 6,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "2mp5r",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 7,
+        "length": 31,
+        "offset": 204
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "3l9bf",
+      "text": "Early on we made a conscious choice to prioritize memory as a part of the platform. This was not an obvious choice - most AI products launch initially without any form of memory, and even if adding it in hasn’t yet transformed products like some may expect. The reason we prioritized it was due to the usage patterns of our users.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "146ah",
+      "text": "Unlike ChatGPT or Claude or Cursor, LangSmith Agent Builder is not a general purpose agent. Rather, it is specifically designed to let builders customize agents for particular tasks. In general purpose agents, you are doing a wide variety of tasks that may be completely unrelated, so learnings from one session with the agent may not be relevant for the next. When a LangSmith Agent is doing a task, it is doing the same task over and over again. Lessons from one session translate to the next at a much higher rate. In fact, it would be a bad user experience if memory is not present - that would mean you would have to repeat yourself over and over to the agent in different sessions.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 8,
+        "length": 11,
+        "offset": 131
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "car4f",
+      "text": "When thinking about what exactly memory would even mean for LangSmith Agents, we turned to a third party definition of memory. The COALA paper defines memory for agents in three categories:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6e22d",
+      "text": "Procedural: the set of rules that can be applied to working memory to determine the agent’s behavior",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7ep13",
+      "text": "Semantic: facts about the world",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7s7mi",
+      "text": "Episodic: sequences of the agent’s past behavior",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 9,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "3hjc3",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4s00u",
+      "text": "How we built our memory system",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 10,
+        "length": 25,
+        "offset": 132
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "96ksr",
+      "text": "We represent memory in Agent Builder as a set of files. This is an intentional choice to take advantage of the fact that models are good at using filesystems. In this way, we could easily let the agent read and modify its memory without having to give it specialized tools - we just give it access to the filesystem!",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 56,
+         "text": "AGENTS.md",
+         "toIndex": 65
+        }
+       ]
+      },
+      "entityRanges": [
+       {
+        "key": 11,
+        "length": 9,
+        "offset": 56
+       },
+       {
+        "key": 12,
+        "length": 12,
+        "offset": 123
+       },
+       {
+        "key": 13,
+        "length": 29,
+        "offset": 255
+       },
+       {
+        "key": 14,
+        "length": 3,
+        "offset": 290
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "4m6ld",
+      "text": "When possible, we try to use industry standards. We use AGENTS.md to define the core instruction set for the agent. We use agent skills to give the agents particular specialized instructions for specific tasks. There is no subagent standard, but we use a similar format to Claude Code. For MCP access, we use a custom tools.json file. The reason we use a custom tools.json file and not the standard mcp.json is that we want to allow users to give the agent only a subset of the tools in an MCP server to avoid context overflow.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 15,
+        "length": 15,
+        "offset": 239
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "3n13g",
+      "text": "We also allow users (and agents themselves) to write other files to an agent’s memory folder. These files can contain arbitrary knowledge as well, that the agent can reference as it runs. The agent would edit these files as it’s working, “in the hot path”.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 16,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "drfs3",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 17,
+        "length": 32,
+        "offset": 342
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "nblk",
+      "text": "We actually do not use a real filesystem to store these files. Rather, we store them in Postgres and but expose them to the agent in the shape of a filesystem. We do this because LLMs are great at working with filesystems, but from an infrastructure perspective it is easier and more efficient to use a database. This “virtual filesystem” is natively supported by DeepAgents - and is completely pluggable so you could bring any storage layer you want (s3, MySQL, etc).",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 18,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "9sn20",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 19,
+        "length": 13,
+        "offset": 251
+       },
+       {
+        "key": 20,
+        "length": 20,
+        "offset": 266
+       },
+       {
+        "key": 21,
+        "length": 8,
+        "offset": 292
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "59ksa",
+      "text": "The reason it is possible to build complicated agents without any code or any domain specific language (DSL) is that we use a generic agent harness like Deep Agents under the hood. Deep Agents abstracts away a lot of complex context engineering (like summarization, tool call offloading, and planning) and let you steer your agent with relatively simple configuration.",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 136,
+         "text": "AGENTS.md",
+         "toIndex": 145
+        }
+       ]
+      },
+      "entityRanges": [
+       {
+        "key": 22,
+        "length": 9,
+        "offset": 136
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "7smke",
+      "text": "These files map nicely on to the memory types defined in the COALA paper. Procedural memory - what drives the core agent directive - is AGENTS.md and tools.json. Semantic memory is agent skills and other knowledge files. The only type of memory missing is episodic memory, which we didn’t think was as important for these types of agents as the other two.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 45,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "cujud",
+      "text": "What agent memory in a file system looks like",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7oev9",
+      "text": "We can look at a real agent we’ve been using internally - a LinkedIn recruiter - built on LangSmith Agent Builder.",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 0,
+         "text": "AGENTS.md",
+         "toIndex": 9
+        }
+       ]
+      },
+      "entityRanges": [
+       {
+        "key": 23,
+        "length": 9,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "fpfd",
+      "text": "AGENTS.md: defines the core agents instructions",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e8cb1",
+      "text": "subagents/ : defines only one subagentlinkedin_search_worker: after the main agent is calibrated on a search, it will kick off this agent to source ~50 candidates.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "87cdo",
+      "text": "tools.json : defines an MCP server with access to a LinkedIn search tool",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "acoc7",
+      "text": "There are also currently 3 other files in the memory, representing JDs for different candidates. As we’ve worked with the agent on these searches, it has updated and maintained those JDs.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 24,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "2vpia",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 44,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "449pk",
+      "text": "How memory editing works: a concrete example",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6fe2l",
+      "text": "To make it more concrete how memory works, we can walk through an illustrative example.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 6,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "2kfsc",
+      "text": "Start:",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 24,
+         "text": "AGENTS.md",
+         "toIndex": 33
+        }
+       ]
+      },
+      "entityRanges": [
+       {
+        "key": 25,
+        "length": 9,
+        "offset": 24
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "a7g63",
+      "text": "You start with a simple AGENTS.md:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "oiql",
+      "text": "Summarize meeting notes.",
+      "type": "blockquote"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 7,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "5lued",
+      "text": "Week 1:",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 104,
+         "text": "AGENTS.md",
+         "toIndex": 113
+        }
+       ]
+      },
+      "entityRanges": [
+       {
+        "key": 26,
+        "length": 9,
+        "offset": 104
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "e0m3j",
+      "text": "The agent produces paragraph summaries. You correct it: \"Use bullet points instead.\" The agent edits it AGENTS.md to be:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5ei5j",
+      "text": "# Formatting Preferences\nUser prefers bullet points for summaries, not paragraphs.",
+      "type": "blockquote"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 7,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "6pu0g",
+      "text": "Week 2:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2vnj3",
+      "text": "You ask the agent to summarize a different meeting. It reads its memory and uses bullet points automatically. No reminder needed. During this session: \"Extract action items separately at the end.\" Memory updates:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dvi89",
+      "text": "# Formatting Preferences\nUser prefers bullet points for summaries, not paragraphs.\nExtract action items in separate section at end.",
+      "type": "blockquote"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 7,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "dr8n",
+      "text": "Week 4:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "48giv",
+      "text": "Both patterns apply automatically. You continue adding refinements as new edge cases surface.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 8,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "dveq5",
+      "text": "Month 3:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "gud9",
+      "text": "The agent's memory includes a lot more preferences, terminology, distinctions, repeated concepts, meeting handling, and edge case corrections accumulated through use. The memory file might look like:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "180g7",
+      "text": "# Meeting Summary Preferences\n\n## Format\n- Use bullet points, not paragraphs\n- Extract action items in separate section at end\n- Use past tense for decisions\n- Include timestamp at top\n\n## Meeting Types\n- Engineering meetings: highlight technical decisions and rationale\n- Planning meetings: emphasize priorities and timelines\n- Customer meetings: redact sensitive information\n- Short meetings (<10 min): just key points\n\n## People\n- Sarah Chen (Engineering Lead) - focus on technical details\n- Mike Rodriguez (PM) - focus on business impact\n...",
+      "type": "blockquote"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 4,
+         "text": "AGENTS.md",
+         "toIndex": 13
+        },
+        {
+         "fromIndex": 200,
+         "text": "AGENTS.md",
+         "toIndex": 209
+        }
+       ]
+      },
+      "entityRanges": [
+       {
+        "key": 27,
+        "length": 9,
+        "offset": 4
+       },
+       {
+        "key": 28,
+        "length": 9,
+        "offset": 200
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "109im",
+      "text": "The AGENTS.md built itself through corrections, not through upfront documentation. We arrived iteratively at an appropriately detailed agent specification, without the user ever manually changing the AGENTS.md.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a5b83",
+      "text": "Learnings from building this memory system",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3vhvl",
+      "text": "There are several lessons we learned along the way.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 29,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "ahvsk",
+      "text": "The hardest part is prompting",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dtmts",
+      "text": "The hardest part of building an agent that could remember things is prompting. In almost all cases where the agent was not performing well, the solution was to improve the prompt. Examples of issues that were solved this way:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "95ll9",
+      "text": "The agent was not remembering when it should",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4qa8k",
+      "text": "The agent was remembering when it should not",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 34,
+         "text": "AGENTS.md",
+         "toIndex": 43
+        }
+       ]
+      },
+      "entityRanges": [
+       {
+        "key": 29,
+        "length": 9,
+        "offset": 34
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "dlqb4",
+      "text": "The agent was writing too much to AGENTS.md instead of to skills",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4noth",
+      "text": "The agent did not know the right format for skills files",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8ccqu",
+      "text": "… many more",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cjgds",
+      "text": "We had one person working full time on prompting for memory (which was a large percentage of the team).",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 19,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "fv1rv",
+      "text": "Validate file types",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9vjh5",
+      "text": "Several files have specific schemas they need to abide by (tools.json needs to have valid MCP servers, skills needs to have proper frontmatter, etc). We saw that Agent Builder sometimes forgot this, and as a result generated invalid files. We added a step to explicitly validate these custom shapes, and, if validation failed, throw any errors back to the LLM instead of committing the file.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 62,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "evmp5",
+      "text": "Agents were good at adding things to files, but didn’t compact",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b1n1h",
+      "text": "Agents were editing their memory as they worked. They were pretty good at adding specific things to files. One thing they were not good at, however, was realizing when to compact learnings. For example: my email assistant at one point started listing out all specific vendors it should ignore cold outreach from, instead of updating itself to ignore all cold outreach.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 56,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "9bedn",
+      "text": "Explicit prompting still sometimes useful as an end user",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dh9a7",
+      "text": "Even with the agent being able to update its memory as it worked, there were still several cases where (as an end user) we found it useful to prompt the agent explicitly to manage its memory. One such case was at the end of its work to reflect on the conversation and update its memory for any things it may have missed. Another case was to prompt it to compact its memory, to solve for the case where it was remembering specific cases but not generalizing.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 17,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "60vmk",
+      "text": "Human-in-the-loop",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7ljnh",
+      "text": "We made all edits to memory human-in-the-loop - that is, require explicit human approval before updating. This was largely done to minimize the potential attack vector of prompt injection. We do expose a way for users to turn this off (”yolo mode”) in cases where they aren’t as worried about this.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2j4fc",
+      "text": "What this enables",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "16it2",
+      "text": "Besides a better product experience, representing memory in this way enables a number of things.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 18,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "3nuom",
+      "text": "No-code experience",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1uof4",
+      "text": "One of the issues with no-code builders is that they require you to learn an unfamiliar DSL that does not scale well with complexity. By representing the agent as markdown and json files, the agent is now in a format that (a) is familiar to most technically-lite people, (b) more scalable.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 21,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "74sk",
+      "text": "Better agent building",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "10j9a",
+      "text": "Memory actually allows for a better agent building experience. Agent building is very iterative - in large part because you don’t know what the agent will do until you try it. Memory makes iteration easier, because rather than manually updating the agent configuration every time, you can just give feedback in natural language and it will update itself.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 15,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "fppit",
+      "text": "Portable agents",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "41s4v",
+      "text": "Files are very portable! This allows you to easily to port agents built in agent builder to other harnesses (as long as they use the same file conventions). We tried to use as many standard conventions as possible for this reason. We want to make it easy to use agents built in agent builder in the Deep Agents CLI, for example. Or other agent harnesses completely, like Claude Code or OpenCode.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fkvcs",
+      "text": "Future directions",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dou6o",
+      "text": "There are a lot of memory improvements we want to get to that we did not have time or enough confidence to get in before the launch.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 15,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "bjoun",
+      "text": "Episodic memory",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b7tg5",
+      "text": "The one COALA memory type Agent Builder is missing is episodic memory: sequences of the agent’s past behavior. We plan to do this by exposing previous conversations as files in the filesystem that the agent can interact with.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 27,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "52ki2",
+      "text": "Background memory processes",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bnlo4",
+      "text": "Right now, all memory is update “in the hot path”; that is, as the agent runs. We want to add a process that runs in the background (probably some cron job, running once a day or so) to reflect over all conversations and update memory. We think this will catch items that the agent fails to recognize in the moment, and will be particularly useful for generalizing specific learnings.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 30,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "gfkn",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 9,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "2d81u",
+      "text": "/remember",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3inab",
+      "text": "We want to expose an explicit /remember command so you can prompt the agent to reflect on the conversation and update its memory. We found ourselves doing this occasionally with great benefits, and so want to make it easier and more encouraged.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 15,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "8a23f",
+      "text": "Semantic search",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ddlfa",
+      "text": "While being able to search memories with glob and grep is a great starting point, there are some situations where allowing the agent to do a semantic search over its memory would provide some gains.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 26,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "7n3mq",
+      "text": "Different levels of memory",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f348m",
+      "text": "Right now, all memory is specific for that agent. We have no concept of user-level or org-level memory. We plan to do this by exposing specific directories to the agent that represent these types of memory, and prompting the agent to use and update those memories accordingly.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2pfcr",
+      "text": "Conclusion",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 31,
+        "length": 23,
+        "offset": 71
+       },
+       {
+        "key": 32,
+        "length": 13,
+        "offset": 145
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "e19v8",
+      "text": "If building agents that have memory sounds interesting, please try out LangSmith Agent Builder. If you want to help us build this memory system, we are hiring.",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "12",
+      "value": {
+       "data": {
+        "entityKey": "365b2170-3672-4530-b122-0f6d0648baa1",
+        "url": "https://agentskills.io/home"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "8",
+      "value": {
+       "data": {
+        "entityKey": "a908bcea-e6de-4dec-b473-492d089b3739",
+        "url": "https://arxiv.org/abs/2309.02427"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "19",
+      "value": {
+       "data": {
+        "entityKey": "0c116576-741a-4650-acca-2ee04adb4b4b",
+        "url": "https://docs.langchain.com/oss/python/deepagents/harness#conversation-history-summarization"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "23",
+      "value": {
+       "data": {
+        "entityKey": "1269f760-3ca0-47c2-a6a3-53bf203d7889",
+        "url": "http://agents.md/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "4",
+      "value": {
+       "data": {
+        "entityKey": "4649c607-4762-4f7e-a288-44c363d9e181",
+        "url": "https://x.com/hwchase17/status/2011126016287113681?s=20"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "15",
+      "value": {
+       "data": {
+        "entityKey": "7ac464e4-e50a-43dc-a72d-2a39bab0959b",
+        "url": "https://docs.langchain.com/oss/python/concepts/memory#in-the-hot-path"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "11",
+      "value": {
+       "data": {
+        "entityKey": "ecc8e51b-2caa-47f0-b07f-c3b93dcf9b2c",
+        "url": "http://agents.md/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "9",
+      "value": {
+       "data": {
+        "entityKey": "0ebb9586-9107-4ba5-87fb-78829bc4e788",
+        "mediaItems": [
+         {
+          "localMediaId": "4",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2011664292127653889"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "22",
+      "value": {
+       "data": {
+        "entityKey": "51c11b42-ea45-4343-bc33-1aef81e28563",
+        "url": "http://agents.md/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "26",
+      "value": {
+       "data": {
+        "entityKey": "04d95fcd-14aa-45ce-9950-6b875b34a14b",
+        "url": "http://agents.md/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "13",
+      "value": {
+       "data": {
+        "entityKey": "77c33b96-9b67-438b-b7fc-e7c739bebc38",
+        "url": "https://code.claude.com/docs/en/sub-agents"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "24",
+      "value": {
+       "data": {
+        "entityKey": "1555aecf-38e9-4f0d-8a1f-e5bfb3fb77df",
+        "mediaItems": [
+         {
+          "localMediaId": "10",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2011664726909235200"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "16",
+      "value": {
+       "data": {
+        "entityKey": "5289a1d0-cd37-4001-bd7b-c3fc7849ddce",
+        "mediaItems": [
+         {
+          "localMediaId": "7",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2011814564107862020"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "5",
+      "value": {
+       "data": {
+        "entityKey": "170914f7-41c3-4b9c-a0e5-0be47fcbead5",
+        "url": "https://x.com/docs_plz/status/2011536177556570203?s=20"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "10",
+      "value": {
+       "data": {
+        "entityKey": "abd34107-3ad7-4c49-adc4-261fb9928253",
+        "url": "https://www.blog.langchain.com/how-agents-can-use-filesystems-for-context-engineering/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "21",
+      "value": {
+       "data": {
+        "entityKey": "db257d2f-4985-4976-88da-11b6ee1e3361",
+        "url": "https://docs.langchain.com/oss/python/deepagents/harness#to-do-list-tracking"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "32",
+      "value": {
+       "data": {
+        "entityKey": "9a876eae-7aa3-4bda-b95e-d8ba6274e10a",
+        "url": "https://www.langchain.com/careers"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "6",
+      "value": {
+       "data": {
+        "entityKey": "46834618-c36f-4883-9ee3-5d38ddff33fb",
+        "mediaItems": [
+         {
+          "localMediaId": "2",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2011664123214643201"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "entityKey": "aa93baf6-8dab-4bff-be9c-ffaa48dad47b",
+        "url": "https://smith.langchain.com/agents?skipOnboarding=true"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "17",
+      "value": {
+       "data": {
+        "url": "https://docs.langchain.com/oss/python/deepagents/backends"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "25",
+      "value": {
+       "data": {
+        "entityKey": "af3c57ba-a583-4bfc-ad6f-2651110976a6",
+        "url": "http://agents.md/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "14",
+      "value": {
+       "data": {
+        "entityKey": "1ed65a12-4ea5-4648-8665-847c32e5818a",
+        "url": "https://modelcontextprotocol.io/docs/getting-started/intro"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "31",
+      "value": {
+       "data": {
+        "entityKey": "cb336fa1-1cee-4fc4-847a-62b01951a0c8",
+        "url": "https://smith.langchain.com/agents?skipOnboarding=true"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "entityKey": "4ad632bd-eebc-4e63-b85c-c5307f852daf",
+        "url": "https://smith.langchain.com/agents?skipOnboarding=true"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "20",
+      "value": {
+       "data": {
+        "entityKey": "09260a65-4099-4e7f-a5dd-daa307e6a9a4",
+        "url": "https://docs.langchain.com/oss/python/deepagents/harness#large-tool-result-eviction"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "27",
+      "value": {
+       "data": {
+        "entityKey": "b300c944-fd30-4c5e-8f9c-bb0692b3a410",
+        "url": "http://agents.md/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "entityKey": "e6a096f0-10e2-4d2d-aada-9b0a4d1334a5",
+        "url": "https://docs.langchain.com/oss/python/deepagents/overview"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "18",
+      "value": {
+       "data": {
+        "entityKey": "79906f4b-109e-42ce-91c5-ace871546349",
+        "mediaItems": [
+         {
+          "localMediaId": "9",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2011857725869965312"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "30",
+      "value": {
+       "data": {
+        "entityKey": "865c9191-1260-43a2-b07d-1d3435f1a946",
+        "mediaItems": [
+         {
+          "localMediaId": "13",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2011665382118162432"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "7",
+      "value": {
+       "data": {
+        "entityKey": "787dcc72-1a64-410e-ac5c-597134fee85c",
+        "url": "https://simonwillison.net/2025/May/21/chatgpt-new-memory/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "29",
+      "value": {
+       "data": {
+        "entityKey": "01d26f23-83ac-4ad7-8300-c46a158e1c2d",
+        "url": "http://agents.md/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "3",
+      "value": {
+       "data": {
+        "entityKey": "c34933f1-a4aa-42c6-bfa9-468317d08b32",
+        "url": "https://x.com/ericzakariasson/status/1996347523880165857?s=20"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "28",
+      "value": {
+       "data": {
+        "entityKey": "5e57a8c2-5314-4663-b301-48f5f130e3ce",
+        "url": "http://agents.md/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     }
+    ]
+   },
+   "media_entities": [
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABG+rfAbwagAAKAAIAAAAAoqCtagAA",
+     "media_id": "2011665382118162432",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 91.44,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 4.87,
+         "rgb": {
+          "blue": 193,
+          "green": 194,
+          "red": 233
+         }
+        },
+        {
+         "percentage": 1.93,
+         "rgb": {
+          "blue": 177,
+          "green": 212,
+          "red": 172
+         }
+        },
+        {
+         "percentage": 1.1,
+         "rgb": {
+          "blue": 219,
+          "green": 186,
+          "red": 157
+         }
+        },
+        {
+         "percentage": 0.2,
+         "rgb": {
+          "blue": 164,
+          "green": 189,
+          "red": 197
+         }
+        }
+       ]
+      },
+      "original_img_height": 405,
+      "original_img_url": "https://pbs.twimg.com/media/G-rfAbwagAAFgS_.png",
+      "original_img_width": 829
+     },
+     "media_key": "3_2011665382118162432"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABG+reA/ObQAEKAAIAAAAAoqCtagAA",
+     "media_id": "2011664292127653889",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 94.62,
+         "rgb": {
+          "blue": 250,
+          "green": 250,
+          "red": 250
+         }
+        },
+        {
+         "percentage": 5.11,
+         "rgb": {
+          "blue": 136,
+          "green": 136,
+          "red": 136
+         }
+        },
+        {
+         "percentage": 0.27,
+         "rgb": {
+          "blue": 32,
+          "green": 32,
+          "red": 32
+         }
+        }
+       ]
+      },
+      "original_img_height": 290,
+      "original_img_url": "https://pbs.twimg.com/media/G-reA_ObQAEOPae.png",
+      "original_img_width": 381
+     },
+     "media_key": "3_2011664292127653889"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABG+rd3J+bQAEKAAIAAAAAoqCtagAA",
+     "media_id": "2011664123214643201",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 79.41,
+         "rgb": {
+          "blue": 21,
+          "green": 19,
+          "red": 19
+         }
+        },
+        {
+         "percentage": 16.37,
+         "rgb": {
+          "blue": 165,
+          "green": 140,
+          "red": 189
+         }
+        },
+        {
+         "percentage": 2.88,
+         "rgb": {
+          "blue": 220,
+          "green": 165,
+          "red": 180
+         }
+        },
+        {
+         "percentage": 1.06,
+         "rgb": {
+          "blue": 104,
+          "green": 102,
+          "red": 102
+         }
+        },
+        {
+         "percentage": 0.14,
+         "rgb": {
+          "blue": 251,
+          "green": 250,
+          "red": 251
+         }
+        }
+       ]
+      },
+      "original_img_height": 623,
+      "original_img_url": "https://pbs.twimg.com/media/G-rd3J-bQAEXZYQ.jpg",
+      "original_img_width": 1000
+     },
+     "media_key": "3_2011664123214643201"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABG+uN8UEawAAKAAIAAAAAoqCtagAA",
+     "media_id": "2011857725869965312",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.41,
+         "rgb": {
+          "blue": 15,
+          "green": 13,
+          "red": 12
+         }
+        },
+        {
+         "percentage": 0.59,
+         "rgb": {
+          "blue": 97,
+          "green": 98,
+          "red": 96
+         }
+        }
+       ]
+      },
+      "original_img_height": 1120,
+      "original_img_url": "https://pbs.twimg.com/media/G-uN8UEawAAX6tV.jpg",
+      "original_img_width": 1382
+     },
+     "media_key": "3_2011857725869965312"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABG+tmr9+bQAQKAAIAAAAAoqCtagAA",
+     "media_id": "2011814564107862020",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 89.75,
+         "rgb": {
+          "blue": 31,
+          "green": 31,
+          "red": 31
+         }
+        },
+        {
+         "percentage": 3.46,
+         "rgb": {
+          "blue": 53,
+          "green": 66,
+          "red": 47
+         }
+        },
+        {
+         "percentage": 2.99,
+         "rgb": {
+          "blue": 100,
+          "green": 101,
+          "red": 102
+         }
+        },
+        {
+         "percentage": 2.08,
+         "rgb": {
+          "blue": 46,
+          "green": 46,
+          "red": 75
+         }
+        },
+        {
+         "percentage": 1.72,
+         "rgb": {
+          "blue": 90,
+          "green": 65,
+          "red": 50
+         }
+        }
+       ]
+      },
+      "original_img_height": 1792,
+      "original_img_url": "https://pbs.twimg.com/media/G-tmr9-bQAQJhp6.jpg",
+      "original_img_width": 2400
+     },
+     "media_key": "3_2011814564107862020"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABG+reaS6bsAAKAAIAAAAAoqCtagAA",
+     "media_id": "2011664726909235200",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 94.13,
+         "rgb": {
+          "blue": 33,
+          "green": 32,
+          "red": 32
+         }
+        },
+        {
+         "percentage": 3.08,
+         "rgb": {
+          "blue": 77,
+          "green": 68,
+          "red": 47
+         }
+        },
+        {
+         "percentage": 2.06,
+         "rgb": {
+          "blue": 100,
+          "green": 97,
+          "red": 96
+         }
+        },
+        {
+         "percentage": 0.49,
+         "rgb": {
+          "blue": 47,
+          "green": 80,
+          "red": 64
+         }
+        },
+        {
+         "percentage": 0.17,
+         "rgb": {
+          "blue": 132,
+          "green": 113,
+          "red": 71
+         }
+        }
+       ]
+      },
+      "original_img_height": 298,
+      "original_img_url": "https://pbs.twimg.com/media/G-reaS6bsAAmBdv.png",
+      "original_img_width": 686
+     },
+     "media_key": "3_2011664726909235200"
+    }
+   ]
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

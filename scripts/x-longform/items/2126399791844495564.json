@@ -1,0 +1,156 @@
+{
+ "id": "2126399791844495564",
+ "title": "Will Bitcoin inevitably go to zero?",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "A month ago on the Moonshots podcast, I was asked for my view on crypto, given the meteoric rise of superintelligence."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "I said that crypto and Bitcoin are capped."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "That comment drew strong reactions, so I asked my team to review my reasoning, double-check it with experts, and share a complete answer for our paid readers."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Hope you enjoy this holiday reading."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Nothing on the internet is truly 100% secure."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "A digital system is considered \"secure\" simply because the fastest method anyone knows for breaking into the system would take an impractically long time to complete."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "With everything mathematicians currently know, recovering a secret key today from a public one takes an astronomical number of computing steps."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "But new mathematics, uncovered by rapidly unearthing the mathematics beneath a problem, could reveal novel methods that cut the work needed to break a lock by many orders of magnitude."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "And suddenly the impractical could become practical."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "> How a 129-digit lock made from two prime numbers was broken in 1994:\n\nThe core idea behind public-key cryptography is that creating the lock is easy, but the unscrambling process is extremely computationally expensive for anyone who doesn't know the key.\n\nFor instance, multiplying two primes, 53 × 61 = 3,233, is easy, but going backward (via factoring) is hard. If you only see the product (3,233), the simplest way to find 53 and 61 is to divide the product by 2, 3, 5, 7, and so on until one of these numbers divides it without a remainder, which takes 16 tries.\n\nNow imagine a 600-digit number.\n\nAt 600 digits, even the best known method for finding the primes would take longer than any computer can run.\n\nRSA, invented in 1977, is built on this idea. Bitcoin's signatures rest on a different mathematical problem, based on elliptic curves rather than prime numbers, but the core idea is the same.\n\nIn 1977, one of RSA's inventors estimated that factoring a 125-digit product would take 40 quadrillion years. But in 1994, volunteers factored a 129-digit product in eight months, about 17 orders of magnitude faster, even though the number was larger, thanks to a method invented in 1981 and far more computing power."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "In other words, a digital system's level of security assumes that the tapestry of mathematical and computational knowledge grows slowly enough that it takes years, if not decades, to ultimately uncover new techniques that are orders of magnitude more effective."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "This assumption may be in the process of breaking, as large numbers of AI agents working together have now tackled previously extremely difficult mathematical problems like the Riemann hypothesis and a 27-year-old conjecture in computer science about how fast certain problems can be solved (the exponential time hypothesis)."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Even though these two problems have no direct relation to Bitcoin, the point is that AI agents, working with mathematicians, are now settling problems that even top mathematicians had failed to solve for generations, and checking every step in software that verifies their proofs."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "This is a period of alien mathematics, not necessarily because the proofs are long, but because they contain so many ideas no one expected. Claude produced the proof of the Riemann hypothesis working with the mathematician Levent Alpöge over about six weeks."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "And AI agents have also already started working on cryptography directly. In July 2026, Anthropic reported that Claude Mythos Preview, running largely on its own for about a week, produced an attack on a reduced version of the AES-128 cipher (7 of its 10 rounds) that runs 200 to 800 times faster than the previous best. Anthropic says the result has no practical effect on systems in use today."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "This suggests that the mathematics behind much faster techniques for breaking modern cryptography, if such techniques exist, could be discovered in the near future, rather than the decades that the teams who designed today's security systems assumed."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Almost everything above applies to digital security in general, from banks to messaging apps. Bitcoin is, in some sense, the most archetypal test of this risk, because Bitcoin is entirely self-enforcing via code, and nothing stands behind Bitcoin except the code that checks it."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Will large numbers of super-intelligent AI agents inevitably crack Bitcoin? And if so, is there a way to patch Bitcoin so that it can defend against these attacks?"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "To answer these questions, we'll first review how Bitcoin's security is designed, look at what would be required to hack each aspect of Bitcoin's design, and then discuss whether Bitcoin can be patched to address this risk."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "How Bitcoin is designed"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "What's the brilliance of Bitcoin's design, from a cryptographic perspective?"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "First, Bitcoin didn't introduce a new kind of cryptographic lock."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Every lock Bitcoin uses was created decades ago and is the same kind of lock (cryptographic hash functions such as SHA-256, and digital signatures such as ECDSA, both explained later) still used today throughout the internet to confirm who sent a message between phones, prove that a bank's website is genuine, and check that a software update really came from its maker."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "The genius of Bitcoin was the clever arrangement of the locks, together with a logically tight process for how Bitcoin rewards the computers that continually maintain the ledger, in such a way that strangers can agree on and trust a shared ledger over time, all without a bank."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "There are three key aspects of this system:"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "1) The arrangement of the locks"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "2) The locks within the arrangement"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "3) The process by which computers continually maintain the ledger (proof of work)"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "We'll walk through (1), (2), and (3), and look at whether AI agents could break each aspect of this system. The full write-up is available for our readers at:"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "[https://research.socialcapital.com/p/will-bitcoin-inevitably-go-to-zero](https://research.socialcapital.com/go/will-bitcoin-inevitably-go-to-zero/x/20261127-article-post/chamath)"
+  }
+ ]
+}

@@ -125,3 +125,17 @@
 - 双语排版统一：122 篇整段中文加整段英文的文档改为一段中文一段英文交替（scripts/interleave-bilingual.mjs，只调顺序并补语言标记，正文与批注不动；备份在 scripts/backups/interleave-*.json）。复查 844 篇双语文档 0 篇分开排，188 条批注锚点 0 损坏。
 - 双语排版规则写入工作流：scripts/lib/bilingual-layout.mjs 供导入脚本调用（import-bookhub4、import-kol-articles 已接入），导入后跑 scripts/check-bilingual-layout.mjs 复查，分开排的用 interleave-bilingual.mjs --align 修。规则同步到 PIPELINE-MANUAL、BULK-WORKFLOW、x-longform/README 与 TRANSLATE-BRIEF。
 - 待定（2026-12-27 评估后暂缓）：双语同义词同色下划线对照。约 12 万对段落；建议做法为 X 长文与 Dan Koe 约 400 篇试点 + AI 配对、每段 3–6 个关键词、其余按需生成；需新建对齐表（手动 SQL）、前端 3–4 天。
+- 规则：长文不能涉政。新增 scripts/x-longform/screen-topics.mjs 选文筛查；已入库的 18 篇涉政 X 长文改为 private（清单 scripts/x-longform/political-hidden.json）。
+
+## batch11（中文 550 篇，same_lang）
+- 导入 550/550 成功，日志 `scripts/x-longform/import11.log`。
+- retag-boards 更新 226 篇。
+- 新增 `scripts/x-longform/hide-articles.mjs`（设 private，`--undo` 可恢复）。
+- 隐藏 4 篇擦边/买号/中转站类：见 `scripts/x-longform/offtopic-hidden.json`。
+
+## batch10（英文 136 篇，中英交替）
+- 72 个子任务翻译，check-translation 136/136 ✓。
+- 导入 136/136 成功，日志 `scripts/x-longform/import10.log`。
+- check-bilingual-layout：980 篇双语，0 篇分开。
+- retag-boards 更新 35 篇。
+- X 长文累计约 1064 篇（含隐藏 22 篇）。

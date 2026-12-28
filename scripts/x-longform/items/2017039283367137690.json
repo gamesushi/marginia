@@ -1,0 +1,171 @@
+{
+ "id": "2017039283367137690",
+ "title": "We added supermemory to Claude Code. It's INSANELY powerful now...",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Today, we are launching the Supermemory plugin for Claude Code!"
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "> TLDR: You can use supermemory in claude code now. - https://github.com/supermemoryai/claude-supermemory"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Claude code has genuinely changed how I work. But there's this one thing that drives me crazy... Every day, I have to explain the same exact things to claude code. I have to keep repeating my coding style, preferences, etc."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "\"The user service connects to Postgres, not MySQL.\"\n\"Don't refactor that function—I know it looks ugly but there's a reason it's like that.\""
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Claude writes great code. Then I close the session, and it forgets everything."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Next day? Groundhog Day. Again. We have built all of these workarounds - Massive CLAUDE.md files, copy pasting the context at the start of every prompt, maintaining \"memory\" documents that feel like the agent is never looking at them..\n\nAfter our success with the [clawd bot plugin](https://x.com/DhravyaShah/status/2016308406701981731?s=20) and the [opencode plugins](https://x.com/supermemory/status/2005030082063257765?s=20), we knew that we're in the right spot to do something about it."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "So we built something."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "At Supermemory, we've been working on memory infrastructure for AI agents for a while now. We power memory for tens of thousands of AI applications. And we kept hearing the same thing from developers: \"I wish my coding agent actually remembered stuff.\""
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Today we're launching a Supermemory plugin for Claude Code."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "The idea is simple: Claude Code should know you. Not just for this session—forever. It should know your codebase, your preferences, your team's decisions, and the context from every tool you use."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Here's what that actually looks like in practice:"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "## it remembers where you left off"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "We utilize user profiles in supermemory to create a profile of you, which contains both episodic content about you, as well as the \"static\" information. Claude knows that this week, your entire goal is to drive the costs down and migrate to another postgres provider."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "## it learns your style"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Instead of writing slop code just like everyone else, it will learn as you use it - like \"Use less useEffects!!!\".  https://x.com/DhravyaShah/status/2016027476787679598?s=20"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Claude code will now remember exactly how you fixed an error last time, and this knowledge compounds into an agent that feels truly insanely customized for your use case... slowly."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "## it knows YOU"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "It knows that you're a founder, or college student, or a system engineer, and will suggest tools and practices accordingly. Claude code learns your requirements, your style, your taste. Because taste is the #1 thing that differentiates good engineering vs bad."
+  },
+  {
+   "i": 19,
+   "kind": "markdown",
+   "text": "```\nDeveloper: \"I need to add rate limiting to this endpoint\"\nAgent: \"Based on the rate limiting you implemented in the payments-api \nlast month (using sliding window with Redis), and your preference for \nthe express-rate-limit middleware, here's an approach that matches \nyour existing patterns...\"\n```"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "---"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "The technical piece that makes this work is what we call hybrid memory."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Most \"memory\" solutions for AI are just RAG—retrieve some similar documents and stuff them in the context. That works for knowledge bases. It doesn't work for memory."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Memory isn't just \"find similar stuff.\" It's understanding that when you say \"the auth bug,\" you mean the specific issue you've been debugging for three days. It's knowing that your preferences have evolved—you used to like classes, now you prefer functions. It's tracking that a decision was made, then revisited, then changed."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "We built a system that actually extracts facts, tracks how they change over time, builds a profile of you that's always current, and retrieves the right context at the right moment. Not just similar context—relevant context."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "The benchmark we use for this (LongMemEval) puts us at 81.6%. For comparison, most RAG systems score in the 40-60% range on memory-specific tasks."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "## How is this different from the MCP?"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "The supermemory MCP is great for things like this, but comes with one big limitation: We cannot control when claude code chooses to run the tools. This means that we have no control / data point to learn things from, and a memory system is only good if there's things to recall later."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "This plugin adds:"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "- Context Injection: On session start, a User Profile is automatically injected into Claude's context"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "- Automatic Capture: Conversation turns are captured and stored for future context"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Both of these things were not possible with the MCP before."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "So, go ahead and install it! Instructions here https://github.com/supermemoryai/claude-supermemory"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Feel free to let us know if you like it, you can also join our community https://supermemory.link/discord for any feedback!"
+  }
+ ]
+}

@@ -1,0 +1,226 @@
+{
+ "id": "1981644831790379245",
+ "title": "Tesla's approach to Autonomy",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "I had the pleasure of presenting some of the recent work on behalf of the @Tesla_AI team at the International Conference of Computer Vision this week. In this abridged version of the talk, we will go over some of the essentials of Tesla's approach to solving autonomy."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "As many of you know, Tesla utilizes an end-to-end neural network to achieve self-driving. This end-to-end neural network consumes pixels from the various cameras, kinematic signals (such as the vehicle speed), audio, maps and navigation to produce the control commands that drive the car."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "# Why end-to-end?"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Even though Tesla strongly believes in end-to-end neural networks, it is by no means the consensus approach to self-driving. Most other entities developing self-driving have a sensor-heavy, modular approach to driving. While such systems may be easier to develop and debug in the beginning, there are several complexities with such a system. The end-to-end approach offers several benefits over that baseline. To name a few:"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "- Codifying human values is incredibly difficult. It is easier to learn them from data."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "- Interface between perception, prediction and planning is ill-defined. In end-to-end, the gradients flow all the way from controls to sensor inputs, thus optimizing the entire network holistically."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "- Easily scalable to handle the fat and long tail of real-world robotics."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "- Homogenous compute with deterministic latency."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "- Overall, on the correct side of scaling w.r.t. the bitter lesson."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Here are a few examples that illustrate this."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Example 1:"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "In the below example, the AI needs to decide between going over the large puddle or entering the oncoming lane. Typically, entering oncoming lanes can be very bad and potentially dangerous. However, in this situation there's enough visibility to know that there wouldn't be an oncoming car in the foreseeable future. Secondly, that the puddle is rather large and is better avoided. Such trade-offs cannot be easily written down in traditional programming logic, whereas it's rather straightforward for a human looking at the scene."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "The classic trolley problem is conventionally considered as a rare problem that self-driving cars would seldom face. However, the opposite is what's true. Self-driving cars are constantly subject to mini-trolley problems such as the one above. By training on human data, the robots learn values that are aligned with what humans value."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Example 2:"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "It's hard to have a clear interface between \"perception\" and \"planning\". In the below two clips, in one the chickens want to cross the road and in the other the geese just want to hang out. It is quite difficult to create an ontology for this between these modular blocks. This kind of soft intent is best communicated in an end-to-end latent fashion instead."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "For all these reasons, and more, Tesla uses an end-to-end architecture for self-driving. That said, there are a lot of challenges to overcome for one to produce such a system. We will discuss a few of the challenges next."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "# 1. Curse of dimensionality"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Safely operating in the real-world requires high-frame-rate, high-resolution, long context inputs to be processed. If we made some reasonable assumptions for \"input token\" size, say a 5x5 pixel patch, we would end up with the following number of tokens."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "- 7 cameras x 36 FPS x 5 Megapixels x 30s history / (5x5 pixel patch)"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "- Navigation maps and route for next few miles"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "- 100 Hz kinematic data such as speed, IMU, odometry, etc"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "- 48 KHz audio data"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "This amounts to around 2 billion input tokens. The neural network needs to learn the correct causal mapping that reduces these 2 billion tokens down to 2 tokens, the next steering and acceleration of the vehicle. Learning the correct causation for this without learning spurious correlations is an extremely tricky problem."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "Luckily, Tesla has access to the Niagara Falls of data with its fleet of vehicles. The fleet can collectively produce the equivalent of 500 years of driving every single day.  Not all data is interesting, nor is it practical to ingest everything. Hence, Tesla uses sophisticated data engine pipelines to curate the most interesting, diverse and high-quality data samples. Below is a small set of what such data might look like."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "If you train on such data, you get extreme generalization to corner cases that is otherwise difficult to achieve. Here's one example of how the AI model has learnt to proactively avoid a possible collision. The impressive thing in the video is that the AI reacts around the 5-second mark when it's far from obvious that the situation could escalate into a collision. The AI needs to understand that it's drizzling outside, the lead vehicle is probably spinning out, it might hit the barrier and then ricochet back into the path of the ego vehicle and hence it's prudent to brake now. Only a very capable AI system can predict such second order effects that much in advance."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "# 2. Interpretability and safety guarantees"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Debugging such an end-to-end system could be difficult if and when the vehicle doesn't behave as expected. In practice, this is not a huge problem since the model can also produce interpretable intermediate tokens. These intermediate tokens can also be used as reasoning tokens depending on the situation."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "One such task is Tesla's Generative Gaussian Splatting. While 3D Gaussian Splatting has made large strides in computer vision in recent years, it depends on camera views with large baseline for good performance. Typical vehicle motion, unfortunately, is quite linear, and running traditional Gaussian Splatting results in poor reconstruction quality, especially from novel viewpoints. These 3D Gaussian Splats also require good initialization from other pipelines and the total optimization time can be on the order of 10s of minutes."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Tesla's Generative Gaussian Splatting on the other hand has great generalization, runs in ~220 ms, doesn't require initialization, can model dynamic objects and can be jointly trained with the end-to-end AI model. It's notable that all of these gaussians are generated based on the production vehicle configuration's cameras."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "In addition to 3D geometry, reasoning can be done in natural language along with video grounding. A small version of this reasoning model is already running in the FSD v14.x release."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "# 3. Evaluation"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "The last and most difficult challenge is the evaluation. Even with a high quality dataset, loss on open-loop predictions might not correlate to great performance in the real-world. The evaluation needs to be diverse and mode covering to allow for fast development iteration. This work is tedious and a tremendous amount of effort goes into producing high signal-to-noise ratio in the evaluation metrics."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "This is why, at Tesla, we have developed a neural world simulator. This simulator is trained on the same massive dataset that we have curated. However, instead of predicting the actions given state, the neural world sim synthesizes future state given current state and next action. This can then be connected together with the agent or the policy AI models to run in a closed-loop fashion to evaluate the performance."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "The world simulator is trained entirely by Tesla to produce all of the vehicle's cameras and other sensor data. It is causal, and responds to commands of the driving policy model. It is fast and yet is able to synthesize high-resolution, high-frame-rate, and high-quality sensor data."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Here's an example minute-long rollout of the model of this neural simulator."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Such simulation can be used to validate newer driving models against historical data."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "In addition, we can also synthetically create new adversarial scenarios to test additional corner case situations."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "By adjusting the amount of test-time compute used, the same model can simulate the world in real-time. Below is an example, where a person is able to drive around for more than 6 minutes with a neural network synthetically producing the frames of all 8 cameras with 24 frames per second. You can notice that the details are quite realistic over even such long generation."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "The great thing about all the above points is that, they not just solve for vehicle autonomy, but also seamlessly transfer to Optimus, the Tesla humanoid robot. Here's an example of such transfer."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "The same video generation models also work for Optimus robots navigating the Tesla gigafactory."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "Obviously, all of the video generation above is not limited to evaluation. It can be used to perform large-scale reinforcement learning in closed-loop to achieve superhuman performance."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "# Join us"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Tesla is THE place to solve real-world robotics. The team is extremely talented, determined and motivated. The technology that is already developed is cutting-edge and the roadmap is exhilarating. The work done here will tremendously benefit all of humanity. Hence, we believe that this is the best place to work on AI in the entire planet currently.  Join us and let's bring millions of intelligent, friendly and useful robots to life."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "tesla.com/AI"
+  }
+ ]
+}

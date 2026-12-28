@@ -1,0 +1,2241 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/UberEng/status/2133247173173408237",
+  "id": "2133247173173408237",
+  "text": "Seven models shared the top rank on Uber’s Go coding benchmark, while our internal cost per task varied by more than 5×.\n\nUberBench turns merged PRs into coding-agent evals, making model selection a measured engineering decision. https://x.com/i/article/2124992042837442560",
+  "raw_text": {
+   "text": "Seven models shared the top rank on Uber’s Go coding benchmark, while our internal cost per task varied by more than 5×.\n\nUberBench turns merged PRs into coding-agent evals, making model selection a measured engineering decision. https://t.co/0r2X5IumDr",
+   "display_text_range": [
+    0,
+    253
+   ],
+   "facets": [
+    {
+     "type": "url",
+     "indices": [
+      230,
+      253
+     ],
+     "original": "https://t.co/0r2X5IumDr",
+     "replacement": "https://x.com/i/article/2124992042837442560",
+     "display": "x.com/i/article/2124…"
+    }
+   ]
+  },
+  "author": {
+   "screen_name": "UberEng",
+   "url": "https://x.com/UberEng",
+   "id": "2573880420",
+   "followers": 92234,
+   "following": 5250,
+   "likes": 18686,
+   "media_count": 1547,
+   "name": "Uber Engineering",
+   "description": "Engineering @Uber, from practice to people.  \nhttp://eng.uber.com ✨",
+   "raw_description": {
+    "text": "Engineering @Uber, from practice to people.  \nhttps://t.co/iIenzuSNxH ✨",
+    "facets": [
+     {
+      "type": "url",
+      "indices": [
+       46,
+       69
+      ],
+      "original": "https://t.co/iIenzuSNxH",
+      "replacement": "http://eng.uber.com",
+      "display": "eng.uber.com"
+     }
+    ]
+   },
+   "location": "Global",
+   "banner_url": "https://pbs.twimg.com/profile_banners/2573880420/1722012204",
+   "avatar_url": "https://pbs.twimg.com/profile_images/1192909783856103427/6A4s8gW2_200x200.png",
+   "joined": "Wed Jun 18 01:32:29 +0000 2014",
+   "protected": false,
+   "website": null,
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "organization"
+   },
+   "avatar_color": null
+  },
+  "replies": 99,
+  "retweets": 49,
+  "likes": 624,
+  "bookmarks": 801,
+  "quotes": 53,
+  "created_at": "Wed Dec 16 17:05:34 +0000 2026",
+  "created_timestamp": 1797440734,
+  "possibly_sensitive": false,
+  "views": 159079,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": "en",
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-12-16T17:05:34.000Z",
+   "modified_at": "2026-12-16T22:51:46.000Z",
+   "id": "2124992042837442560",
+   "title": "Uber SWE Benchmark: Scoring Coding Agents on Our Own Merged Pull Requests",
+   "preview_text": "Summary\nMore than 70% of pull requests at Uber are now attributed to local or cloud coding agents, and weekly agentic requests grew 15 times between February and October 2026. Each of those sessions",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABHZNo312aQAEKAAIAAAAAmWpMZAAA",
+    "media_id": "2131162357233762305",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 98.36,
+        "rgb": {
+         "blue": 251,
+         "green": 251,
+         "red": 251
+        }
+       },
+       {
+        "percentage": 0.72,
+        "rgb": {
+         "blue": 130,
+         "green": 128,
+         "red": 128
+        }
+       },
+       {
+        "percentage": 0.6,
+        "rgb": {
+         "blue": 173,
+         "green": 198,
+         "red": 139
+        }
+       },
+       {
+        "percentage": 0.23,
+        "rgb": {
+         "blue": 130,
+         "green": 173,
+         "red": 76
+        }
+       }
+      ]
+     },
+     "original_img_height": 526,
+     "original_img_url": "https://pbs.twimg.com/media/HZNo312aQAEaqR1.jpg",
+     "original_img_width": 1314
+    },
+    "media_key": "3_2131162357233762305"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ok4d",
+      "text": "Summary",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c71nc",
+      "text": "More than 70% of pull requests at Uber are now attributed to local or cloud coding agents, and weekly agentic requests grew 15 times between February and October 2026. Each of those sessions runs on a model someone chose, and public leaderboards can’t say which model is best on our code. We built the Uber SWE Benchmark from pull requests that our own engineers merged in 3 Uber monorepos, scored 19 models from 4 vendors on 1,075 tasks, and measured cost per task next to score. Four findings apply to any company making this choice.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 22,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "4uu17",
+      "text": "Test on your own tasks. Each task replays a real change in a sandbox, and the agent's patch must build, pass the original tests, break nothing else, and stay in scope before its quality is reviewed.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 28,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "mlit",
+      "text": "There’s no single best model. On go-code, 7 models share the top rank, and while enterprise rates vary, our internal cost per task swung by more than a factor of 5, for scores that can’t be told apart.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 46,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "mlmf",
+      "text": "List price doesn’t tell you what a task costs. In our data, one model lists at twice the price of another and costs less per task, because it reads about half as many tokens, at a similar score. Cost per task has to be measured alongside quality.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 60,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "7vcj8",
+      "text": "Testing speed matters because models change every few weeks. Benchmarking one model took about 3 days on developer machines. It now takes under 2 hours.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8lpto",
+      "text": "Introduction",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "16mgl",
+      "text": "More than 70% of pull requests at Uber are now attributed to local or cloud coding agents, and weekly agentic requests grew 15 times between February and October 2026. Engineers use them interactively in Claude Code™, OpenAI Codex™ and OpenCode™, and a growing set of managed agents opens pull requests, reviews code, and triage alerts with an engineer reviewing the result. Each of those sessions runs on a model someone chose, and new models from several labs arrive every few weeks. Each new model changes score, cost, and speed at the same time.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 9,
+        "offset": 289,
+        "style": "Italic"
+       }
+      ],
+      "key": "324f2",
+      "text": "Public leaderboards answer part of the question. Their tasks come from open-source repositories that are a small fraction of the size of our monorepos, they don’t use our build system, and most of them grade a patch only on whether tests pass. We built the Uber SWE Benchmark, also called UberBench, to score coding agents on the work our engineers do, in the repositories where they do it.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9ov8b",
+      "text": "UberBench has 1,075 tasks mined from merged pull requests across 3 Uber monorepos: 34% in go-code (Go), 39% in java-code (Java), and 28% in uber-one (Python). Each task replays a real change from its base commit inside a sandbox. The agent's patch must build, pass the hidden tests from the original pull request, break nothing else and stay in scope, and then its quality is reviewed. We have run 19 models from 4 vendors on all 3 repositories and swept reasoning effort across over 60 model and effort settings on go-code.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8chdb",
+      "text": "This blog covers why we built the benchmark, how tasks are built, how patches are graded and scored, how the benchmark runs, what the results show, and how we use them.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fahnu",
+      "text": "Results are from the benchmark dashboards as of November 7, 2026. Costs for other vendors are list price multiplied by tokens used, which is a lower bound, and are marked with an asterisk (*). Model names are the vendors' public names.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8ujch",
+      "text": "Why We Built Our Own Benchmark",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 40,
+        "offset": 86
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "elc89",
+      "text": "Agent sessions at Uber run in four layers, described in more detail in our blog about running the software factory efficiently. Table 2 lists them. In the specialized layer, each agent has a defined unit of work, so each has a cost per unit of work.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "69rmc",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5v4h",
+      "text": "As more work moves into managed agents, the choice of model moves from the engineer to the agent. That choice has to be made per task type. For each specialized agent, we take the narrowest task it performs, build a benchmark for that task, and run the model on the Pareto frontier of score and cost. UberBench is the benchmark for the code-generation task.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4hg6g",
+      "text": "Why a Coding Benchmark Is Hard to Build",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cop9u",
+      "text": "A typical language-model evaluation sends one prompt, receives one answer, and compares it with a reference or asks a judge. It runs in seconds and needs no environment. A coding-agent task is a full engineering session. Table 3 compares the two.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 2,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "1n0d1",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cieu",
+      "text": "The massive scale of our repositories adds to the cost of every run. Across our three main monorepos (Go, Java, and Python), we track millions of files and tens of gigabytes of code. For example, a single go-code working tree is over 40 GB, meaning just setting up a clean environment takes significant time. The tasks themselves are also substantial: more than half of our measured go-code tasks changed over 100 lines of code.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 3,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "2j5oa",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3s339",
+      "text": "How We Build the Benchmark",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "23ips",
+      "text": "Every task starts as a change an Uber engineer merged. Figure 3 shows the six steps that turn it into a graded task.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 4,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "b33ts",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 23,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "d4kb9",
+      "text": "Selecting Pull Requests",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a635v",
+      "text": "A merged pull request gives a base commit and a gold diff. For go-code, selection started from about 50,000 coding-agent sessions, which produced about 1,075 candidate pull requests. Only merged pull requests were kept, and pull requests with no human review comment were dropped, so every task has passed human review once already. The go-code corpus has 363 tasks: 243 from coding-agent sessions and 120 mined from pull request history. java-code has 416 tasks and uber-one has 296, and both are built with the same method as go-code.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 25,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "2gsv1",
+      "text": "Rewriting the Instruction",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7pk5r",
+      "text": "A pull request description usually describes the solution, so it’s rewritten as what a teammate would be told before starting: the goal and not the method. For example, a description that names the new entity, its fields and the method to add becomes an instruction that states only the behavior to build. However, when a hidden test calls a new exported name, the instruction can’t reveal it, so the agent has to choose a compatible name.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 25,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "cs49c",
+      "text": "Isolating the Environment",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "eu43v",
+      "text": "Each task gets a pinned environment: the repository at its base commit, the toolchain, and dependency caches. Our first runs used git worktrees on shared developer machines, and four shards sharing one machine hit stale git index locks. Each run now gets its own clean environment, described later.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 40,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "acmde",
+      "text": "Extracting Tests and Validating the Task",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5ala1",
+      "text": "The gold diff is split into the fix, which is held out, and the tests, which become the oracle. Scope limits on files and lines are recorded, and each changed package gets one Bazel test target.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "94ikj",
+      "text": "Before a task enters the corpus, it must pass a validity check on a clean checkout at the base commit. The gold tests alone must fail, or the oracle proves nothing; this check caught a pull request whose test only renamed fixtures. The full gold patch must then build, test, and lint clean. Each check is a Bazel round trip of 5 to 20 minutes on a cold target, which makes validation the main cost of building tasks.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 22,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "a3soh",
+      "text": "Guarding Against Leaks",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f5fm",
+      "text": "Two kinds of leak would inflate scores. The first is the answer itself. The gold tests are held out from the agent, and gate B3 fails any patch that edits tests. The checkout sits at the base commit, but the solution commit is still reachable in git history, so runs block the git commands that reveal it: log, reflog, rev-list, blame, listing other branches, and showing any commit other than HEAD. We added the block after an early run showed a model reading the solution commit that way. In the plan evaluation, the coders receive neither the gold patch nor the git history.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4ulgl",
+      "text": "The second is training data. The tasks come from private repositories and aren’t published, so they aren’t in public datasets. We can’t inspect what a vendor's model saw in training, so we do not claim that every model is seeing the tasks for the first time.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9gisk",
+      "text": "Grading and Scoring",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "eusfk",
+      "text": "A model's patch is graded in two stages. Machine-checked gates decide whether the patch is correct, and a quality review scores how good a correct patch is. Figure 4 shows how the two combine into one score.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 5,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "d6se0",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 5,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "f9r6s",
+      "text": "Gates",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "choup",
+      "text": "Table 4 lists the gates. Four run on every model patch, and a patch that fails any of them scores zero, however clean the code is. The fifth, B4, checks the task itself once, before any model runs, as described in the validation step above.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 6,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "dipa3",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 14,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "89oq2",
+      "text": "Quality Review",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7a9gj",
+      "text": "A patch that clears the gates is scored for quality in two ways. A uReview checklist review applies the same checks our code review agent applies to engineers' pull requests. An LLM judge compares the patch with the gold patch. The first rubric had four items, shown in Table 5. Each item is scored 1 to 5 and normalized, and the result is the median of three judge votes.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 7,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "g0f5",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8scp",
+      "text": "The judge reads the task instruction, the gold patch and the candidate patch, and decides whether the candidate solves the same underlying problem, even when the implementation differs. It returns one of four verdicts and a score from 0 to 1:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 10,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "60c5j",
+      "text": "Equivalent: the patch is fully equivalent to the gold patch",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 7,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "f4oom",
+      "text": "Partial: the patch addresses only part of the problem",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 28,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "8kpp7",
+      "text": "Different but valid approach: the patch solves the problem in a different way that’s still correct",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 11,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "8qmrd",
+      "text": "Incorrect: the patch doesn’t solve the problem",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4vikd",
+      "text": "Each patch's quality is the geometric mean of its uReview score and its judge score, so a patch has to do well on both. The judge's score is used as returned, except that a different but valid approach counts as 1.0, so a patch isn’t marked down for differing from the human solution. A patch the judge marks incorrect scores low on quality but isn’t zeroed, because only the gates can zero a patch.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 19,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "d07st",
+      "text": "The Composite Score",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "aink5",
+      "text": "The leaderboard metric is the composite score S, the gate pass rate multiplied by the mean quality of passing patches:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ch30d",
+      "text": "S = P̂ × Q̄",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1lhau",
+      "text": "gate pass rate × mean quality of passing patches",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7ikj5",
+      "text": "A model that passes more tasks with lower-quality patches can score the same as a model that passes fewer tasks with better patches, so we report the gate pass rate and the mean quality next to S. Table 6 shows three tasks from the pilot.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 8,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "69hon",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 20,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "683ho",
+      "text": "Confidence and Ranks",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1kpbd",
+      "text": "We compute a 95% bootstrap confidence interval for every score. On go-code the interval on S is about ±0.035, so two scores need to differ by about 0.07 before their intervals separate, and smaller gaps shouldn’t be read as a difference. Ranks follow the rule that Chatbot Arena and Scale use: a model ranks above another only when its lower confidence bound is above the other's upper bound. Models whose intervals overlap share a rank.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5k6fe",
+      "text": "Two limits apply to every score. The judge is a Claude model and may favor output from Claude models; on go-code, though, GPT-6.2 Astra has the highest mean quality on passing patches (0.850, with Gemini 4 Neon at 0.849), ahead of Opus 5.5 (0.802), and GPT-5.6 Sol leads on uber-one. Run-to-run flakiness is about 3.8%.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "285i1",
+      "text": "Running the Benchmark at Scale",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 9,
+        "length": 12,
+        "offset": 12
+       },
+       {
+        "key": 10,
+        "length": 7,
+        "offset": 64
+       },
+       {
+        "key": 11,
+        "length": 27,
+        "offset": 107
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "bch35",
+      "text": "We build on Michelangelo, Uber's open-source ML platform, using Uniflow for workflow orchestration and the Michelangelo job controller to launch and track runs. Figure 5 shows the runtime. The job controller submits each run to Uber's Kubernetes® clusters as an ephemeral agent job. Each job runs the AES (Agent Execution Service) runtime, which provides the harness (Claude Code, Codex or OpenCode), the sandbox, credential isolation, sessions and tracing. Model calls go through our model gateway, and tool calls go through MCP and internal services.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "492av",
+      "text": "One full pass of one model across the entire benchmark is 1075 agent sessions, each needing its own sandbox. The benchmark has to scale with tasks × models × harnesses × repeats, give every run a clean and reproducible environment, compare models fairly as models, harnesses, skills, and MCP servers change, and run agent-written code securely, because that code is untrusted.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2qmqo",
+      "text": "Figure 5 shows the runtime. A job controller submits runs to Uber's Kubernetes® clusters. Each run is an ephemeral agent job running the AES (Agent Execution Service) runtime, which provides the harness (Claude Code, Codex or OpenCode), the sandbox, credential isolation, sessions, and tracing. Model calls go through our model gateway, and tool calls go through MCP and internal services.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 12,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "94gho",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7l9mb",
+      "text": "Before this runtime, runs were replayed on developer machines with git worktrees, and one model took about 3 days. A full model run now takes under 2 hours. Batch infrastructure errors are below 2%, and a parity check showed gate agreement of 95% or better with the earlier published runs.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2s1du",
+      "text": "What the Results Show",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f87l",
+      "text": "Reasoning-effort sweeps have only been run on go-code. Across all three repositories we have one setting per model: the effort level each model ran at on each repository, mostly medium or high. Figure 6 plots the combined score over all 1,075 tasks against cost per task, weighted by the number of tasks in each repository, and marks the models on the frontier.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 13,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "f1iq4",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 47,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "6bpio",
+      "text": "Rankings Change from One Repository to the Next",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5b4js",
+      "text": "Figure 7 shows the 19 models measured on all three repositories, plus GPT-6.3 Astra, whose java-code and uber-one scores are projected. Scores are lower outside go-code: with model strength held fixed, java-code scores come out at 0.62 times and uber-one at 0.65 times the go-code level.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 14,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "cv3gj",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 42,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "7lc7u",
+      "text": "Token Price Does Not Predict Cost per Task",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "37kgf",
+      "text": "Figure 8 lists the go-code models in order of cost per task, next to their list prices. Ranked by token price and ranked by cost per task, the broad order holds (Spearman rank correlation 0.73), but models at the same token price land far apart.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 15,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "4moct",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 16,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "41b65",
+      "text": "Reasoning Effort",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "eufhq",
+      "text": "The frontier in Figure 6 mixes models and effort levels. Figure 9 holds the model fixed and shows score, cost , and time by effort level for three models from three vendors.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 16,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "k4qd",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 9,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "7i06l",
+      "text": "Opus 5.5. Low to medium adds 0.059 for $0.33 more per task and under a minute. Medium to max adds 0.037 for 6.8 times the cost, 4.5 times the time, and 8.4 times the output tokens.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 14,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "crosu",
+      "text": "GPT-6.3 Astra. Max scores highest, at 0.764. It costs 2.1 times as much as high, which scores 0.751.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 14,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "cdio2",
+      "text": "GLM 5.3-flash. Low to medium adds 0.047 for $0.04. High scores the same as medium at the same cost.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3ntgv",
+      "text": "With a ±0.035 interval, the differences above medium effort for GPT-6.3 Astra and GLM 5.3-flash may be noise. Opus 5.5 at medium effort scores 0.037 below its best setting, within the intervals of both, at a seventh of the cost.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1is2k",
+      "text": "How We Use the Benchmark Today",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "51ra0",
+      "text": "Today, we use the benchmark for:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 15,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "c92oe",
+      "text": "Model guidance. Our internal model guidance pages draw on UberBench to advise on the most appropriate models for different use cases.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 17,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "o1tm",
+      "text": "Access decisions. Cost and other considerations are taken into account when determining access policies for different tools.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 13,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "ftg8b",
+      "text": "Cost reviews. Cost per task from the benchmark feeds our regular AI cost reviews.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9fo92",
+      "text": "What's Next?",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b3j8g",
+      "text": "Next, we plan to develop:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 20,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "bp2h0",
+      "text": "Managed-agent tasks. We’re adding Minion pull requests as tasks, so model choices for Minion and our other managed agents can be made on tasks like theirs, alongside the A/B tests they run today.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 15,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "a8kum",
+      "text": "Plan plus code. We’re adding more plan writers and coders to the plan evaluation.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 8,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "e5sj7",
+      "text": "Grading. We’re building per-task rubrics from each pull request's review thread in place of the four generic rubric items, and a panel of judges in place of a single Claude judge.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 13,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "8e1j5",
+      "text": "New entrants. We’re testing four products for fit in our software factory, each scored the same way.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cs895",
+      "text": "Conclusion",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "549e",
+      "text": "Model choice at Uber is now a measured engineering decision made per task type. As managed agents take on more of the software life cycle, each gets a benchmark built from its own unit of work and runs the model on the frontier for that work. UberBench gives the code generation task that benchmark, built from our own merged pull requests and graded to the standard our engineers apply in review. We’ll extend the same method to the other stages of the life cycle.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bae8l",
+      "text": "Acknowledgments",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 113,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "6p8j",
+      "text": "Anthropic® is a registered trademark of Anthropic PBC. Claude Code™ and Claude® are trademarks of Anthropic, PBC.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 52,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "bhkb1",
+      "text": "Cursor® is a registered trademark of Anysphere, Inc.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 55,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "349vu",
+      "text": "Google Gemini® is a registered trademark of Google LLC.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 195,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "7bgh5",
+      "text": "Kubernetes®, and its logo are registered trademarks of The Linux Foundation® in the United States and other countries. No endorsement by The Linux Foundation is implied by the use of these marks.",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 0,
+         "text": "Moderne.ai",
+         "toIndex": 10
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 131,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "1rekl",
+      "text": "Moderne.ai™ is a trademark of Moderne, Inc. All other product names, logos, and brands are the property of their respective owners.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 73,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "242f9",
+      "text": "Microsoft is a  registered trademark of the Microsoft group of companies.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 8,
+        "offset": 0,
+        "style": "Italic"
+       },
+       {
+        "length": 44,
+        "offset": 9,
+        "style": "Italic"
+       }
+      ],
+      "key": "cbhmg",
+      "text": "OpenCode™ is a trademark of Anomaly Innovations, Inc.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 21,
+        "offset": 0,
+        "style": "Italic"
+       },
+       {
+        "length": 51,
+        "offset": 24,
+        "style": "Italic"
+       }
+      ],
+      "key": "5eno7",
+      "text": "OpenAI®, OpenAI Codex™, and its logos are registered trademarks of OpenAI®.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 36,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "dje4h",
+      "text": "xAI™ is a trademark of SpaceXAI LLC.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a9ev5",
+      "text": "Written By:",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 20,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "3nli8",
+      "text": "Uday Kiran Medisetty is a VP, Distinguished Engineer at Uber, where he leads initiatives for engineering productivity (agentic coding, AI debugging, code reviews, and large-scale refactoring). He also co-leads the company-wide engineering community shaping Uber's architecture, culture, and standards.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 16,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "9uugs",
+      "text": "Johannes Gehrke is a Technical Fellow for AI at Uber, where he leads AI initiatives across the company. He is an ACM and IEEE Fellow and received the 2021 ACM SIGKDD Innovation Award.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 12,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "c38jl",
+      "text": "Qiushen Wang is a Senior Staff Engineer on the Uber AI Platform team, Michelangelo, building infrastructure for the ML platform across generative AI and core ML. Qiushen built the UberBench task corpus, scoring pipeline and dashboards.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 8,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "q9sv",
+      "text": "Peng Liu is a Staff Engineer on Uber Developer Platform, where he works on uReview, the agentic code review service, which is also used as scoring logic in UberBench, and on agentic bug fixing such as flaky test fixing, which contributes the hard task categories to UberBench. He also conducts research on agentic development more broadly.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 10,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "7bk9p",
+      "text": "Zheng Tang is a Senior Engineer on the Uber AI Platform team, Michelangelo, leading the GenAI evaluation platform, covering both Uber external-facing agents and internal agents. He builds scalable, reliable, and cost-efficient batch evaluation pipelines that power UberBench and enable large-scale agent evaluation across Uber.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 10,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "7odkl",
+      "text": "Daniel Yao is a Senior Engineer on Uber's AI Platform team, Michelangelo. He built the Agent Execution Service (AES), the runtime that runs each benchmark task as a scalable, reliable and cost-efficient batch job and powers large-scale agent evaluation across Uber.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 0,
+         "text": "https://www.uber.com/us/en/blog/uber-swe-benchmark/",
+         "toIndex": 51
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ekmn1",
+      "text": "https://www.uber.com/us/en/blog/uber-swe-benchmark/ ",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "12",
+      "value": {
+       "data": {
+        "entityKey": "9b260f2c-a047-402c-81aa-a83b7dfab63c",
+        "mediaItems": [
+         {
+          "localMediaId": "28",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2133333741045202944"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "8",
+      "value": {
+       "data": {
+        "entityKey": "db63c6c0-97b9-4d54-9cfa-b636611b2469",
+        "mediaItems": [
+         {
+          "localMediaId": "34",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2133065455036432384"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "4",
+      "value": {
+       "data": {
+        "entityKey": "ef8ab183-3a9e-40cc-bdc0-e2f9e84d85e0",
+        "mediaItems": [
+         {
+          "localMediaId": "22",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2133333487482777600"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "15",
+      "value": {
+       "data": {
+        "entityKey": "0c7b68c0-7bfe-4c2a-93c0-7a1b1a68f720",
+        "mediaItems": [
+         {
+          "localMediaId": "34",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2133334127726514176"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "11",
+      "value": {
+       "data": {
+        "entityKey": "1a15a084-5617-4f33-9e56-6eaf7405ddbc",
+        "url": "https://michelangelo-ai.org/docs/operator-guides/jobs/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "9",
+      "value": {
+       "data": {
+        "entityKey": "b81f7837-622a-42ec-a873-505836cf0cc3",
+        "url": "https://michelangelo-ai.org/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "13",
+      "value": {
+       "data": {
+        "entityKey": "28671942-7031-4d0b-ac43-349bc3540a98",
+        "mediaItems": [
+         {
+          "localMediaId": "30",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2133333905948426240"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "16",
+      "value": {
+       "data": {
+        "entityKey": "6a820acd-42cc-4a31-9ac6-ecce0b381ae2",
+        "mediaItems": [
+         {
+          "localMediaId": "36",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2133334220298977280"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "5",
+      "value": {
+       "data": {
+        "entityKey": "80cae006-451f-4652-8858-e9b83114c806",
+        "mediaItems": [
+         {
+          "localMediaId": "18",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2133254554976497665"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "10",
+      "value": {
+       "data": {
+        "entityKey": "2bea0db4-e8d3-4f5d-8628-f4d502d94eac",
+        "url": "https://michelangelo-ai.org/docs/user-guides/getting-started/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "6",
+      "value": {
+       "data": {
+        "entityKey": "0d402642-9231-4b55-9f14-20527da8e3cd",
+        "mediaItems": [
+         {
+          "localMediaId": "28",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2133064167263461376"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "entityKey": "60197091-a3b7-4102-b755-5ecaa7679a12",
+        "mediaItems": [
+         {
+          "localMediaId": "32",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2133064958326022144"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "14",
+      "value": {
+       "data": {
+        "entityKey": "d4e35d3d-2b6b-4519-9340-fdf8c25e3e90",
+        "mediaItems": [
+         {
+          "localMediaId": "32",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2133334024848539649"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "entityKey": "b6199f48-f02c-4169-bc83-65e603fcc840",
+        "url": "https://www.uber.com/us/en/blog/efficient-software-factory/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "caption": "Table 2: A typical model evaluation compared with a coding-agent benchmark task.",
+        "entityKey": "583d6697-1864-4afd-bbd3-a2f36c9313de",
+        "mediaItems": [
+         {
+          "localMediaId": "30",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2133064720051826688"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "7",
+      "value": {
+       "data": {
+        "entityKey": "9cf613c5-5427-4aad-b06c-5e94cd3d2149",
+        "mediaItems": [
+         {
+          "localMediaId": "26",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2133063911549399040"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "3",
+      "value": {
+       "data": {
+        "entityKey": "81927851-d739-4059-8f53-28b580e81e5b",
+        "mediaItems": [
+         {
+          "localMediaId": "18",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2133333056484503552"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     }
+    ]
+   },
+   "media_entities": [
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHZsfgQTbMAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2133333487482777600",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.59,
+         "rgb": {
+          "blue": 252,
+          "green": 248,
+          "red": 246
+         }
+        },
+        {
+         "percentage": 0.41,
+         "rgb": {
+          "blue": 137,
+          "green": 137,
+          "red": 137
+         }
+        }
+       ]
+      },
+      "original_img_height": 846,
+      "original_img_url": "https://pbs.twimg.com/media/HZsfgQTbMAAircP.jpg",
+      "original_img_width": 1660
+     },
+     "media_key": "3_2133333487482777600"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHZorRzPbIAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2133064958326022144",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 98.97,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 1.03,
+         "rgb": {
+          "blue": 129,
+          "green": 129,
+          "red": 129
+         }
+        }
+       ]
+      },
+      "original_img_height": 1278,
+      "original_img_url": "https://pbs.twimg.com/media/HZorRzPbIAAgtR1.png",
+      "original_img_width": 1552
+     },
+     "media_key": "3_2133064958326022144"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHZsfvA5awAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2133333741045202944",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 98.91,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 0.7,
+         "rgb": {
+          "blue": 185,
+          "green": 210,
+          "red": 168
+         }
+        },
+        {
+         "percentage": 0.2,
+         "rgb": {
+          "blue": 140,
+          "green": 140,
+          "red": 140
+         }
+        },
+        {
+         "percentage": 0.19,
+         "rgb": {
+          "blue": 236,
+          "green": 191,
+          "red": 169
+         }
+        }
+       ]
+      },
+      "original_img_height": 814,
+      "original_img_url": "https://pbs.twimg.com/media/HZsfvA5awAAN2m9.jpg",
+      "original_img_width": 1574
+     },
+     "media_key": "3_2133333741045202944"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHZsgFhZbUAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2133334127726514176",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 98.07,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 0.95,
+         "rgb": {
+          "blue": 182,
+          "green": 205,
+          "red": 227
+         }
+        },
+        {
+         "percentage": 0.47,
+         "rgb": {
+          "blue": 241,
+          "green": 205,
+          "red": 187
+         }
+        },
+        {
+         "percentage": 0.18,
+         "rgb": {
+          "blue": 190,
+          "green": 102,
+          "red": 122
+         }
+        },
+        {
+         "percentage": 0.13,
+         "rgb": {
+          "blue": 70,
+          "green": 120,
+          "red": 190
+         }
+        }
+       ]
+      },
+      "original_img_height": 862,
+      "original_img_url": "https://pbs.twimg.com/media/HZsgFhZbUAAdzgC.jpg",
+      "original_img_width": 1620
+     },
+     "media_key": "3_2133334127726514176"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHZsf/iJaAAEKAAIAAAAAmWpMZAAA",
+     "media_id": "2133334024848539649",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.28,
+         "rgb": {
+          "blue": 254,
+          "green": 253,
+          "red": 253
+         }
+        },
+        {
+         "percentage": 0.32,
+         "rgb": {
+          "blue": 160,
+          "green": 186,
+          "red": 219
+         }
+        },
+        {
+         "percentage": 0.23,
+         "rgb": {
+          "blue": 238,
+          "green": 188,
+          "red": 167
+         }
+        },
+        {
+         "percentage": 0.13,
+         "rgb": {
+          "blue": 167,
+          "green": 195,
+          "red": 153
+         }
+        }
+       ]
+      },
+      "original_img_height": 1288,
+      "original_img_url": "https://pbs.twimg.com/media/HZsf_iJaAAEVOWG.jpg",
+      "original_img_width": 1544
+     },
+     "media_key": "3_2133334024848539649"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHZorD7mbcAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2133064720051826688",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 98.28,
+         "rgb": {
+          "blue": 254,
+          "green": 253,
+          "red": 253
+         }
+        },
+        {
+         "percentage": 1.72,
+         "rgb": {
+          "blue": 140,
+          "green": 137,
+          "red": 136
+         }
+        }
+       ]
+      },
+      "original_img_height": 1096,
+      "original_img_url": "https://pbs.twimg.com/media/HZorD7mbcAA2VbW.jpg",
+      "original_img_width": 1194
+     },
+     "media_key": "3_2133064720051826688"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHZsgK6QbAAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2133334220298977280",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 98.56,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 1.06,
+         "rgb": {
+          "blue": 187,
+          "green": 209,
+          "red": 230
+         }
+        },
+        {
+         "percentage": 0.24,
+         "rgb": {
+          "blue": 218,
+          "green": 180,
+          "red": 163
+         }
+        }
+       ]
+      },
+      "original_img_height": 750,
+      "original_img_url": "https://pbs.twimg.com/media/HZsgK6QbAAABB5P.jpg",
+      "original_img_width": 1642
+     },
+     "media_key": "3_2133334220298977280"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHZsf4nNaQAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2133333905948426240",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.24,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 0.27,
+         "rgb": {
+          "blue": 185,
+          "green": 206,
+          "red": 229
+         }
+        },
+        {
+         "percentage": 0.2,
+         "rgb": {
+          "blue": 239,
+          "green": 196,
+          "red": 177
+         }
+        },
+        {
+         "percentage": 0.11,
+         "rgb": {
+          "blue": 146,
+          "green": 146,
+          "red": 146
+         }
+        }
+       ]
+      },
+      "original_img_height": 1062,
+      "original_img_url": "https://pbs.twimg.com/media/HZsf4nNaQAAQTCp.jpg",
+      "original_img_width": 1630
+     },
+     "media_key": "3_2133333905948426240"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHZoqjwTaYAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2133064167263461376",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.75,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 0.25,
+         "rgb": {
+          "blue": 137,
+          "green": 137,
+          "red": 137
+         }
+        }
+       ]
+      },
+      "original_img_height": 1342,
+      "original_img_url": "https://pbs.twimg.com/media/HZoqjwTaYAA3tOG.png",
+      "original_img_width": 1556
+     },
+     "media_key": "3_2133064167263461376"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHZrXtxzbsAEKAAIAAAAAmWpMZAAA",
+     "media_id": "2133254554976497665",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 98.88,
+         "rgb": {
+          "blue": 253,
+          "green": 253,
+          "red": 253
+         }
+        },
+        {
+         "percentage": 0.47,
+         "rgb": {
+          "blue": 133,
+          "green": 133,
+          "red": 133
+         }
+        },
+        {
+         "percentage": 0.47,
+         "rgb": {
+          "blue": 235,
+          "green": 192,
+          "red": 168
+         }
+        },
+        {
+         "percentage": 0.15,
+         "rgb": {
+          "blue": 173,
+          "green": 203,
+          "red": 157
+         }
+        }
+       ]
+      },
+      "original_img_height": 782,
+      "original_img_url": "https://pbs.twimg.com/media/HZrXtxzbsAECgdt.jpg",
+      "original_img_width": 1794
+     },
+     "media_key": "3_2133254554976497665"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHZoqU3sbcAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2133063911549399040",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.73,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 0.27,
+         "rgb": {
+          "blue": 118,
+          "green": 118,
+          "red": 118
+         }
+        }
+       ]
+      },
+      "original_img_height": 860,
+      "original_img_url": "https://pbs.twimg.com/media/HZoqU3sbcAATSYp.png",
+      "original_img_width": 1564
+     },
+     "media_key": "3_2133063911549399040"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHZsfHKtbcAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2133333056484503552",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 93.85,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 2.07,
+         "rgb": {
+          "blue": 234,
+          "green": 109,
+          "red": 59
+         }
+        },
+        {
+         "percentage": 1.48,
+         "rgb": {
+          "blue": 100,
+          "green": 153,
+          "red": 80
+         }
+        },
+        {
+         "percentage": 1.34,
+         "rgb": {
+          "blue": 36,
+          "green": 93,
+          "red": 180
+         }
+        },
+        {
+         "percentage": 0.77,
+         "rgb": {
+          "blue": 238,
+          "green": 158,
+          "red": 123
+         }
+        }
+       ]
+      },
+      "original_img_height": 630,
+      "original_img_url": "https://pbs.twimg.com/media/HZsfHKtbcAA2pg5.jpg",
+      "original_img_width": 1656
+     },
+     "media_key": "3_2133333056484503552"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHZorutoagAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2133065455036432384",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.45,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 0.55,
+         "rgb": {
+          "blue": 137,
+          "green": 137,
+          "red": 137
+         }
+        }
+       ]
+      },
+      "original_img_height": 856,
+      "original_img_url": "https://pbs.twimg.com/media/HZorutoagAAeVmT.png",
+      "original_img_width": 1554
+     },
+     "media_key": "3_2133065455036432384"
+    }
+   ]
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

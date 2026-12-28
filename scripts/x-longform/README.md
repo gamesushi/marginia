@@ -48,3 +48,13 @@ node scripts/x-longform/author-queue.mjs --mark h1,h2
   NO_PROXY='*' node scripts/check-bilingual-layout.mjs        # 退出码 1 = 有分开排的文档
   NO_PROXY='*' node scripts/interleave-bilingual.mjs --align  # 只调段落顺序、补语言标记，正文和批注不动
   ```
+
+
+## 选文规则：长文不能涉政
+- 不收：政治、选举、政党与领导人、战争与地缘冲突、国际关系、贸易战与关税政策、移民与族群议题、政治评论；也不收色情、八卦、翻墙/VPN、绕过平台规则、币圈喊单。
+- 宏观经济、债务周期、央行数据这类纯经济分析可以收；拿不准就不收。
+- 选文前先跑筛查，命中的逐篇人工确认：
+  ```bash
+  node scripts/x-longform/screen-topics.mjs --file <候选 id 列表.json>
+  ```
+- 已入库但涉政的文章改为 `visibility='private'`（不删，批注保留），清单在 `scripts/x-longform/political-hidden.json`。

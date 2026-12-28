@@ -1,0 +1,1031 @@
+{
+ "id": "2080557574764798035",
+ "title": "How to Build a $10K/Month AI Bug Bounty Machine",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Everyone is using AI to write code."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Almost nobody is using AI to break it."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "That's where the money is."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Bug bounty programs pay $500 to $500,000 for vulnerabilities that take hours to find, not months."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Companies like Google, Meta, Apple, and thousands of startups are running programs right now with money sitting unclaimed."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Most developers walk past this every day without realizing it."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "This is the playbook."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "## Opportunity nobody is talking about"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Security is the only field where finding one bug pays more than building an entire SaaS."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "→ A critical SQL injection: $5,000–$50,000"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "→ An authentication bypass: $10,000–$100,000"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "→ A remote code execution: $50,000–$500,000"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "These are not theoretical numbers."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Google paid out $12 million in bug bounties last year alone. Meta paid $2.3 million."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Apple, Microsoft, and hundreds of SaaS companies run programs year-round."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "And most of thos"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "e bugs are hiding in plain sight inside codebases that nobody has audited properly."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "AI changes the economics completely."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Before AI: one security engineer reviews 200 lines of code per hour."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "After AI: one person with the right workflow reviews 50,000 lines per day."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "That gap is your opportunity."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "## Why most developers miss this"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Bug bounty hunting sounds like a niche skill."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "It is not."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "If you can read code, you can find bugs."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "If you can find bugs, you can get paid."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "AI handles the hard parts:"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "→ Reading thousands of lines fast"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "→ Knowing what patterns to look for"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "→ Understanding CVEs and exploit chains"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "→ Writing professional vulnerability reports"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "→ Suggesting fixes that actually work"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "You bring: the target, the authorization, and the judgment."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "AI brings: the speed, the pattern recognition, and the documentation."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "This is not hacking in the movies sense."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Bug bounty is a legitimate, well-paying profession."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Companies invite you to test their systems. You find real issues. You report them responsibly. They pay you."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "That's the entire business model."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "## AI security stack"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Different tools for different parts of the workflow."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Planning and reconnaissance: Use Claude or GPT for threat modeling, understanding the attack surface, and planning the review strategy. These models excel at reasoning about what could go wrong before you look at a single line of code."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Deep code review: Use Kimi K3. This is where Kimi genuinely stands apart. It handles large codebases, follows long exploit chains across multiple files, and doesn't stop at surface-level findings. Feed it 10,000 lines and it maps the entire authentication flow, spots the edge case in file 47 that interacts with the validation logic in file 3, and explains exactly how an attacker exploits the chain."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Static analysis: Semgrep and CodeQL run automated pattern matching. They find the obvious issues. Your AI stack finds what they miss — the business logic flaws, the subtle auth bypasses, the multi-step exploit chains that no scanner catches."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Dynamic testing: Burp Suite for intercepting and replaying requests. When Kimi identifies a potential IDOR or SSRF from code review, Burp is how you confirm it's real."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Report writing: Claude writes professional vulnerability reports. Clear severity ratings, reproduction steps, impact analysis, and remediation recommendations — formatted exactly the way HackerOne and Bugcrowd want to receive them."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "## Actual workflow: from target to payout"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "This is the repeatable system."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Run this on every target."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "## Step 1: Pick your target"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Start with HackerOne and Bugcrowd. Both have hundreds of active programs with defined scopes and clear payout tables."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "Best targets for AI-assisted review:"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "→ AI startups with public GitHub repos"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "→ SaaS companies with API documentation"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "→ Open-source projects with large user bases"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "→ Browser extensions (often overlooked, often vulnerable)"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "→ MCP servers (brand new attack surface, almost nobody is looking here)"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "→ Smart contracts (highest payouts per bug)"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "→ OAuth implementations"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "→ Payment systems"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "## Step 2: Index the codebase"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "Clone or download the target code. Feed it to Kimi K3 with this opening prompt:"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "\"You are a senior penetration tester conducting an authorized security audit."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "I'm sharing a codebase from [target]. I have written authorization to test this system."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "First, index the entire codebase. Map: - All authentication endpoints - All authorization checks - All file upload handlers - All database queries - All external API calls - All user input entry points - All cryptographic operations - All session management logic"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Do not analyze yet. Just map everything. I want the full attack surface before we start.\""
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "Kimi returns a complete map of every security-relevant component."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "You now know where to look before you start looking."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "## Step 3: Run the threat model"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Take the map Kimi produced and paste it into Claude:"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "\"Here is the attack surface map of [target]."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "You are a threat modeling expert."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Based on this map, identify: 1. The 5 most likely critical vulnerabilities given this architecture 2. The 3 most common vulnerability patterns for this type of application 3. Which components an attacker would target first and why 4. Any immediate red flags in the architecture"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "Rank your findings by likelihood × impact.\""
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "Claude returns a prioritized list of where to spend your time."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "You are not guessing anymore."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "You have a roadmap."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "## Step 4: Deep review with Kimi K3"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "Now run Kimi through each high-priority area with specific prompts."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "Authentication review:"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "\"Review the entire authentication system in this codebase."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Look for: - JWT implementation flaws (weak secrets, algorithm confusion, missing validation) - Session fixation and session hijacking possibilities - Password reset flow vulnerabilities - Account enumeration - Brute force protection gaps - OAuth misconfigurations - Multi-factor authentication bypasses"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "For each finding: show the exact vulnerable code, explain the exploit path, rate severity (Critical/High/Medium/Low), and estimate the attack difficulty."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Do not stop after one finding. Audit the entire auth system.\""
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "Business logic review:"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "\"Review the business logic in this application."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "Look for: - IDOR (Insecure Direct Object Reference) — can user A access user B's data? - Privilege escalation — can a regular user perform admin actions? - Race conditions — what happens if two requests hit simultaneously? - Price manipulation — can order amounts be tampered with? - Workflow bypass — can required steps be skipped? - Mass assignment — can users set fields they shouldn't control?"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "For each finding: exact code location, reproduction steps, impact, severity.\""
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "API security review:"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "\"Audit every API endpoint in this codebase."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "For each endpoint check: - Is authentication enforced? - Is authorization checked at the object level (not just role level)? - Is input validated and sanitized? - Are there injection points (SQL, NoSQL, command, LDAP)? - Are there SSRF possibilities in URL parameters? - Are rate limits implemented? - Does the response leak sensitive data?"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "List every endpoint. Flag every issue. Show the code.\""
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "## Step 5: Confirm findings"
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "Not every finding Kimi identifies is exploitable."
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "Take Kimi's findings into Burp Suite."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "Replay the requests. Confirm the vulnerability is real. Document the reproduction steps."
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "A finding you can reproduce is worth 10x a theoretical finding."
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "## Step 6: Generate the report"
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "Take your confirmed findings and Kimi's analysis into Claude:"
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "\"Write a professional vulnerability disclosure report for submission to [platform]."
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "Vulnerability: [paste Kimi's finding] Reproduction steps: [paste your Burp confirmation] Target: [name]"
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "Format: - Executive Summary (2 sentences) - Vulnerability Description - Impact Analysis - CVSS Score with justification - Steps to Reproduce (numbered, exact) - Proof of Concept (code or screenshots) - Remediation Recommendations - References"
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "Tone: professional, clear, non-threatening. The goal is to help the company fix this, not alarm them.\""
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "Claude returns a submission-ready report."
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "Copy. Paste. Submit."
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "## Highest ROI targets"
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "Not all bug bounty programs are equal."
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "These categories pay the most and have the weakest existing security:"
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "AI startups (best right now)"
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "Most are 6-18 months old. Moving fast. Security is an afterthought. Often have open GitHub repos. Prompt injection, insecure model outputs, data leakage across users."
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "Average payout: $1,000–$15,000 per critical finding. Competition: almost none. Security researchers haven't caught up with AI apps yet."
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "MCP servers (almost no competition)"
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "A brand new attack surface. Dozens of new MCP servers launching every week. Command injection, path traversal, authentication gaps."
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "Average payout: varies, but first movers clean up."
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "OAuth implementations"
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "One of the most consistently broken things in software. Open redirect chaining, CSRF on OAuth flows, token leakage."
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "Average payout: $2,000–$20,000."
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "Payment systems"
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "Any endpoint touching money gets the highest payouts. Price manipulation, coupon stacking, currency confusion, rounding exploits."
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "Average payout: $5,000–$100,000+."
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "Smart contracts"
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "Highest payouts in the industry. Immunefi runs programs paying $1M+ for critical findings. Reentrancy, integer overflow, access control, flash loan attacks."
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "Average payout: $10,000–$1,000,000."
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "## Kimi K3 prompts that find real bugs"
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "These are the actual prompts I use."
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "Copy them. Run them on your target."
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "IDOR (Insecure Direct Object Reference):"
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "Review this codebase for IDOR vulnerabilities.\n\nFor every endpoint that returns user-specific data:\n1. Is the object ID coming from the request (URL, body, header)?\n2. Is there a check that the requesting user OWNS this object?\n3. Is the check implemented at the database query level or application level?\n4. Can the ID be predicted or enumerated?\n\nShow me every endpoint where a user could access another user's data by \nchanging an ID. Include the exact code, the attack path, and a curl \ncommand demonstrating the exploit."
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "SSRF (Server-Side Request Forgery):"
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "Find every place in this codebase where user-supplied input is used \nto make an outbound HTTP request.\n\nLook for:\n- URL parameters fetched server-side\n- Webhook URL configurations\n- Import/export from URL features\n- PDF generation from URLs\n- Image loading from user URLs\n- Any fetch(), axios, requests, curl calls with user input\n\nFor each finding: show the code, explain how an attacker uses it to \nreach internal services (AWS metadata, internal APIs, [localhost](http://localhost)), \nand rate the severity."
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "Authentication bypass:"
+  },
+  {
+   "i": 153,
+   "kind": "text",
+   "text": "I want to find ways to bypass authentication in this application.\n\nMap every authentication check in the codebase.\nThen find:\n1. Endpoints that should require auth but don't\n2. Auth checks that can be bypassed by manipulating request headers\n3. JWT implementation weaknesses\n4. Cookie security issues\n5. Any path confusion that routes around auth middleware\n\nShow me the code for every bypass you find. If you find a chain \nthat leads to account takeover, walk through the full exploit step by step."
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "Business logic:"
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "You are auditing the business logic of this application.\n\nFind vulnerabilities that automated scanners miss:\n- Can free tier users access paid features?\n- Can users modify prices, quantities, or amounts in requests?\n- Are there race conditions in checkout, transfers, or points systems?\n- Can referral codes be self-applied or exploited?\n- Are there negative number / zero value edge cases?\n- Can required workflow steps be skipped?\n\nFor each finding: show the vulnerable code, describe a realistic attack \nscenario, and estimate the financial impact if exploited."
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "## Money math"
+  },
+  {
+   "i": 159,
+   "kind": "text",
+   "text": "Let's be honest about the numbers."
+  },
+  {
+   "i": 160,
+   "kind": "text",
+   "text": "You are not finding $500,000 bugs on day one."
+  },
+  {
+   "i": 161,
+   "kind": "text",
+   "text": "Here is the realistic progression:"
+  },
+  {
+   "i": 162,
+   "kind": "text",
+   "text": "Month 1-2: Learning the workflow"
+  },
+  {
+   "i": 163,
+   "kind": "text",
+   "text": "→ 5 targets reviewed"
+  },
+  {
+   "i": 164,
+   "kind": "text",
+   "text": "→ 3-5 low/medium findings submitted ($200-$500 each)"
+  },
+  {
+   "i": 165,
+   "kind": "text",
+   "text": "→ Revenue: $600-$2,500"
+  },
+  {
+   "i": 166,
+   "kind": "text",
+   "text": "→ Goal: learn the workflow, not the money"
+  },
+  {
+   "i": 167,
+   "kind": "text",
+   "text": "Month 3-4: Getting faster"
+  },
+  {
+   "i": 168,
+   "kind": "text",
+   "text": "→ 15-20 targets reviewed"
+  },
+  {
+   "i": 169,
+   "kind": "text",
+   "text": "→ First high severity finding"
+  },
+  {
+   "i": 170,
+   "kind": "text",
+   "text": "→ Revenue: $2,000-$5,000/month"
+  },
+  {
+   "i": 171,
+   "kind": "text",
+   "text": "→ Goal: find your first $1,000+ payout"
+  },
+  {
+   "i": 172,
+   "kind": "text",
+   "text": "Month 5-6: Specialization"
+  },
+  {
+   "i": 173,
+   "kind": "text",
+   "text": "→ Pick one target category (AI startups, OAuth, smart contracts)"
+  },
+  {
+   "i": 174,
+   "kind": "text",
+   "text": "→ Build deep pattern recognition in that niche"
+  },
+  {
+   "i": 175,
+   "kind": "text",
+   "text": "→ 2-3 high severity per month + multiple mediums"
+  },
+  {
+   "i": 176,
+   "kind": "text",
+   "text": "→ Revenue: $5,000-$10,000/month"
+  },
+  {
+   "i": 177,
+   "kind": "text",
+   "text": "Month 7-12: Compound returns"
+  },
+  {
+   "i": 178,
+   "kind": "text",
+   "text": "→ Reputation on HackerOne/Bugcrowd attracts private invites"
+  },
+  {
+   "i": 179,
+   "kind": "text",
+   "text": "→ Private programs pay 2-5x public programs"
+  },
+  {
+   "i": 180,
+   "kind": "text",
+   "text": "→ Direct consulting requests start arriving → Revenue: $10,000-$30,000/month"
+  },
+  {
+   "i": 181,
+   "kind": "text",
+   "text": "The security researchers making $500K/year are not finding $500K bugs."
+  },
+  {
+   "i": 182,
+   "kind": "text",
+   "text": "They are finding 50 bugs at $10K each."
+  },
+  {
+   "i": 183,
+   "kind": "text",
+   "text": "Consistency over lottery tickets."
+  },
+  {
+   "i": 185,
+   "kind": "text",
+   "text": "## How to scale beyond bounties"
+  },
+  {
+   "i": 186,
+   "kind": "text",
+   "text": "Bug bounty is the training ground."
+  },
+  {
+   "i": 187,
+   "kind": "text",
+   "text": "The real money is what comes after."
+  },
+  {
+   "i": 188,
+   "kind": "text",
+   "text": "Once you have 3-5 confirmed CVEs or HackerOne submissions, you have proof of skill."
+  },
+  {
+   "i": 189,
+   "kind": "text",
+   "text": "That proof unlocks:"
+  },
+  {
+   "i": 190,
+   "kind": "text",
+   "text": "Security consulting ($150-$400/hour)"
+  },
+  {
+   "i": 191,
+   "kind": "text",
+   "text": "Startups need security reviews before fundraising, before launch, before enterprise sales. A 20-hour security audit = $3,000-$8,000. One client per month doubles your bug bounty income."
+  },
+  {
+   "i": 192,
+   "kind": "text",
+   "text": "Recurring security retainers ($2,000-$8,000/month)"
+  },
+  {
+   "i": 193,
+   "kind": "text",
+   "text": "Companies want ongoing review as they ship code. Monthly retainer. Monthly AI-assisted audit. 10 hours of work. $3,000-$5,000 per client. 5 clients = $15,000-$25,000/month recurring."
+  },
+  {
+   "i": 194,
+   "kind": "text",
+   "text": "Open source audits (reputation + bounties)"
+  },
+  {
+   "i": 195,
+   "kind": "text",
+   "text": "Major open-source projects run security programs. Finding a CVE in a widely-used library builds public reputation fast. That reputation attracts private consulting at premium rates."
+  },
+  {
+   "i": 196,
+   "kind": "text",
+   "text": "AI product security (emerging and almost no competition)"
+  },
+  {
+   "i": 197,
+   "kind": "text",
+   "text": "Every AI company is shipping agents, MCP servers, RAG systems, and LLM APIs. Almost none have had proper security audits. Prompt injection, insecure tool use, data exfiltration across users. First movers in AI security consulting are charging $10,000-$50,000 per engagement."
+  },
+  {
+   "i": 199,
+   "kind": "text",
+   "text": "## Where to start tonight"
+  },
+  {
+   "i": 200,
+   "kind": "text",
+   "text": "You do not need to learn everything before you start."
+  },
+  {
+   "i": 201,
+   "kind": "text",
+   "text": "You need one target and one workflow."
+  },
+  {
+   "i": 202,
+   "kind": "text",
+   "text": "Step 1: Create a free account on HackerOne ([hackerone.com](http://hackerone.com))."
+  },
+  {
+   "i": 203,
+   "kind": "text",
+   "text": "Step 2: Filter programs by \"Managed Bug Bounty\" and scope that includes \"Web Application.\""
+  },
+  {
+   "i": 204,
+   "kind": "text",
+   "text": "Step 3: Pick a program that has public repositories or visible API documentation."
+  },
+  {
+   "i": 205,
+   "kind": "text",
+   "text": "Step 4: Clone their public repo (or use their staging environment if in scope)."
+  },
+  {
+   "i": 206,
+   "kind": "text",
+   "text": "Step 5: Run this prompt in Kimi K3:"
+  },
+  {
+   "i": 207,
+   "kind": "text",
+   "text": "I have written authorization to security test [company name] as part of \ntheir HackerOne bug bounty program.\n\nHere is their codebase: [paste code or file list]\n\nAct as a senior penetration tester.\n\nStep 1: Map the entire attack surface — every endpoint, every auth check, \nevery place user input is processed, every external service connection.\n\nStep 2: Identify the 5 highest risk areas based on the architecture.\n\nStep 3: Deep dive into authentication — look for JWT flaws, session issues,\nOAuth misconfigurations, account takeover paths.\n\nStep 4: Check every endpoint for IDOR — can user A access user B's data?\n\nStep 5: Look for injection points — SQL, command, SSRF, template injection.\n\nShow your full analysis. Show exact code for every finding.\nRate each finding: Critical / High / Medium / Low.\nDo not stop until you have reviewed everything in scope."
+  },
+  {
+   "i": 208,
+   "kind": "text",
+   "text": "Step 6: Take any High or Critical finding into Burp Suite to confirm it's real."
+  },
+  {
+   "i": 209,
+   "kind": "text",
+   "text": "Step 7: Run Claude to generate the professional disclosure report."
+  },
+  {
+   "i": 210,
+   "kind": "text",
+   "text": "Step 8: Submit."
+  },
+  {
+   "i": 211,
+   "kind": "text",
+   "text": "The first one takes a full day."
+  },
+  {
+   "i": 212,
+   "kind": "text",
+   "text": "By month three it takes three hours."
+  },
+  {
+   "i": 214,
+   "kind": "text",
+   "text": "## What the full system looks like"
+  },
+  {
+   "i": 215,
+   "kind": "text",
+   "text": "Before: security research required years of specialized knowledge."
+  },
+  {
+   "i": 216,
+   "kind": "text",
+   "text": "After: AI handles pattern recognition across 50,000 lines in hours."
+  },
+  {
+   "i": 217,
+   "kind": "text",
+   "text": "Before: writing vulnerability reports took half a day."
+  },
+  {
+   "i": 218,
+   "kind": "text",
+   "text": "After: Claude generates a submission-ready report in minutes."
+  },
+  {
+   "i": 219,
+   "kind": "text",
+   "text": "Before: one person could review 3-4 targets per month."
+  },
+  {
+   "i": 220,
+   "kind": "text",
+   "text": "After: one person with this stack reviews 15-20 targets per month."
+  },
+  {
+   "i": 221,
+   "kind": "text",
+   "text": "Before: bug bounty felt like a lottery."
+  },
+  {
+   "i": 222,
+   "kind": "text",
+   "text": "After: consistent findings from consistent workflow = consistent income."
+  },
+  {
+   "i": 223,
+   "kind": "text",
+   "text": "Security is one of the last fields where skill still beats scale."
+  },
+  {
+   "i": 224,
+   "kind": "text",
+   "text": "A solo developer with the right AI stack can outpace a team of security engineers who aren't using AI."
+  },
+  {
+   "i": 225,
+   "kind": "text",
+   "text": "That gap is open right now."
+  },
+  {
+   "i": 226,
+   "kind": "text",
+   "text": "It will not stay open forever."
+  },
+  {
+   "i": 228,
+   "kind": "text",
+   "text": "If this was useful:"
+  },
+  {
+   "i": 229,
+   "kind": "text",
+   "text": "→ Repost to share it with every developer who builds software"
+  },
+  {
+   "i": 230,
+   "kind": "text",
+   "text": "→ Follow @sairahul1 for more systems like this"
+  },
+  {
+   "i": 231,
+   "kind": "text",
+   "text": "→ Bookmark the prompt library — run it on your next project tonight"
+  },
+  {
+   "i": 232,
+   "kind": "text",
+   "text": "Subscribe to [theaibuilders.co](http://theaibuilders.co) for more such interesting articles"
+  },
+  {
+   "i": 233,
+   "kind": "text",
+   "text": "I write about AI, building products, and systems that generate while you sleep."
+  }
+ ]
+}

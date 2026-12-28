@@ -1,0 +1,837 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/ericzakariasson/status/2041897427431563613",
+  "id": "2041897427431563613",
+  "text": "",
+  "raw_text": {
+   "text": "https://t.co/17g6RIGe3e",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "ericzakariasson",
+   "url": "https://x.com/ericzakariasson",
+   "id": "505835394",
+   "followers": 108310,
+   "following": 621,
+   "likes": 14384,
+   "media_count": 764,
+   "name": "eric zakariasson",
+   "description": "tinkering @spacexsi, prev @cursor_ai",
+   "raw_description": {
+    "text": "tinkering @spacexsi, prev @cursor_ai",
+    "facets": []
+   },
+   "location": "San Francisco, CA",
+   "banner_url": "https://pbs.twimg.com/profile_banners/505835394/1737894291",
+   "avatar_url": "https://pbs.twimg.com/profile_images/1841151626456801283/HnXqy3TQ_200x200.jpg",
+   "joined": "Mon Feb 27 13:09:35 +0000 2012",
+   "protected": false,
+   "website": {
+    "url": "https://anyblockers.com",
+    "display_url": "anyblockers.com"
+   },
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 13,
+  "retweets": 42,
+  "likes": 632,
+  "bookmarks": 1093,
+  "quotes": 5,
+  "created_at": "Wed Apr 08 15:14:17 +0000 2026",
+  "created_timestamp": 1775661257,
+  "possibly_sensitive": false,
+  "views": 49797,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-04-08T15:14:17.000Z",
+   "modified_at": "2026-04-08T15:14:17.000Z",
+   "id": "2041889343292190720",
+   "title": "Optimizing your dev environment for coding agents",
+   "preview_text": "If you want agents to do the work humans do, give them what humans get on day one: a machine, credentials, Slack, Linear, Notion, Datadog, the GitHub org.\nThis also means that your job shifts. You're",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABHFZB2VBWwAAKAAIAAAAAHiZvggAA",
+    "media_id": "2041891882670669824",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 93.81,
+        "rgb": {
+         "blue": 237,
+         "green": 241,
+         "red": 242
+        }
+       },
+       {
+        "percentage": 6.16,
+        "rgb": {
+         "blue": 138,
+         "green": 134,
+         "red": 139
+        }
+       }
+      ]
+     },
+     "original_img_height": 463,
+     "original_img_url": "https://pbs.twimg.com/media/HFZB2VBWwAAG3t7.jpg",
+     "original_img_width": 1158
+    },
+    "media_key": "3_2041891882670669824"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3jpka",
+      "text": "If you want agents to do the work humans do, give them what humans get on day one: a machine, credentials, Slack, Linear, Notion, Datadog, the GitHub org.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "512n9",
+      "text": "This also means that your job shifts. You're less the person writing every line and more the person building the system that tells agents what good and bad looks like. This is mostly the same work as building good developer experience for humans.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2eghi",
+      "text": "This post outlines some things to think about when optimizing the environment where you run your coding agents.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "e7sda",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3218l",
+      "text": "Primitives, guardrails, and enablers",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6cktt",
+      "text": "Names are a work in progress, don't quote me on these in six months. But here's a first attempt at carving up the space.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 23,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "5s24d",
+      "text": "Primitives and patterns are the building blocks agents reach for instead of inventing their own.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 16,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "8h8mp",
+      "text": "Co-located code. When the thing an agent needs is next to the thing it's editing, it finds it. Three directories away behind an abstraction, it doesn't.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 15,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "fg5ee",
+      "text": "Usage patterns. How you encode \"this is how we do it here.\" An NPM script that ships with your package, an example in the README etc",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 10,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "6lmu8",
+      "text": "Guardrails tell agents whether they're on track.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 6,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "2k206",
+      "text": "Rules. Proactive. They shape behavior before the agent acts. A Bugbot rule for database migrations can catch the unsafe pattern before it gets written.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 6,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "3eaa0",
+      "text": "Hooks. Reactive. Edits to specific files trigger a tool or block the change outright.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 6,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "13v56",
+      "text": "Tests. If the agent can't verify its own work, you're the bottleneck.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 8,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "69gg1",
+      "text": "Enablers are what let agents run longer without a human in the loop",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 7,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "1v060",
+      "text": "Skills. Package up repeated work. Adding a feature flag, scaffolding a new endpoint, anything you've explained more than twice.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 5,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "7u6r9",
+      "text": "MCPs. Connect agents to systems your team already lives in. Slack for context, Datadog for logs.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 24,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "coc41",
+      "text": "Testing your environment",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fr4ef",
+      "text": "The only real way to know where you stand is to run an agent and watch what happens.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 36,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "9q68q",
+      "text": "Can it start your local environment? Most codebases have setup steps that live as tribal knowledge and have never been written down. Agents have no tribe (yet)",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "179u4",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 46,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "9p7p9",
+      "text": "Can it run tests and make sense of the output? If the output is noisy or the failures are cryptic, the agent guesses. Your teammates probably guess too, they're just better at it.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 2,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "39io2",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 29,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "fol17",
+      "text": "Can it pull external context? Logs, issues, tasks, version history. If it hits a dead end the moment it needs information from another system, you're going to be the human in the loop forever.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 3,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "8alca",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 30,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "5cjb3",
+      "text": "Can it verify its own changes? Tests, type checks, a dev server it can hit, screenshots from a headless browser. If the agent has no way to confirm its own work, you become the verification step, and the loop only moves as fast as you do.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 4,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "6k7e",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4g0ob",
+      "text": "Why it makes sense now",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bj6ee",
+      "text": "This kind of work was always hard to justify on small teams. You'd spend a week optimizing the process of doing the thing instead of just doing the thing. Whatever you put into setup compounds across every parallel agent you run, and you can run a lot of them.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f4ae4",
+      "text": "Models are getting better. If you believe that (I very much do) the codebases and environments that are ready will pull ahead fast.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 9,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "fr1c3",
+      "text": "Next step",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9daru",
+      "text": "Once the environment is in shape, the next step is giving agents their own machines.  This is what we've trying to do with cloud agents at Cursor where each agent runs on its own isolated VM with a full dev environment, and can verify its own work before handing back a PR with screenshots, videos, and logs.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4c3fn",
+      "text": "There's so much to do in this space, and at Cursor we're heavily dogfooding our cloud agents to understand where the next challenges and bottlenecks will be let more agents run for longer.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "eo6nl",
+      "text": "Let me know what I missed!",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "4",
+      "value": {
+       "data": {
+        "entityKey": "ba16e968-54fc-4eed-8b9d-e16296291eb7",
+        "mediaItems": [
+         {
+          "localMediaId": "9",
+          "mediaCategory": "AmplifyVideo",
+          "mediaId": "2041890847449559040"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "entityKey": "868015fd-e01f-4c90-938c-6fccec298411",
+        "mediaItems": [
+         {
+          "localMediaId": "3",
+          "mediaCategory": "AmplifyVideo",
+          "mediaId": "2041890417302761474"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "entityKey": "9ec1d90d-c061-427d-86b2-180656dfe312",
+        "mediaItems": [
+         {
+          "localMediaId": "1",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2041889617679364098"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "entityKey": "38e09f64-5bdc-4f70-8bc0-512861aed586",
+        "mediaItems": [
+         {
+          "localMediaId": "5",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2041890643341869056"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "3",
+      "value": {
+       "data": {
+        "entityKey": "fe8f19db-3558-49a2-911a-2e50542fd02a",
+        "mediaItems": [
+         {
+          "localMediaId": "7",
+          "mediaCategory": "AmplifyVideo",
+          "mediaId": "2041890690192568326"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     }
+    ]
+   },
+   "media_entities": [
+    {
+     "id": "QXBpTWVkaWE6DAAECgABHFZAw6sa8AYKAAIAAAAAAAAAAAAA",
+     "media_id": "2041890690192568326",
+     "media_info": {
+      "__typename": "ApiVideo",
+      "aspect_ratio": {
+       "denominator": 403,
+       "numerator": 680
+      },
+      "duration_millis": 6623,
+      "preview_image": {
+       "color_info": {
+        "palette": [
+         {
+          "percentage": 99.96,
+          "rgb": {
+           "blue": 230,
+           "green": 230,
+           "red": 230
+          }
+         }
+        ]
+       },
+       "original_img_height": 806,
+       "original_img_url": "https://pbs.twimg.com/amplify_video_thumb/2041890690192568326/img/n-wZPMff5cRTeLAy.jpg",
+       "original_img_width": 1360
+      },
+      "variants": [
+       {
+        "bit_rate": 10368000,
+        "content_type": "video/mp4",
+        "url": "https://video.twimg.com/amplify_video/2041890690192568326/vid/avc1/1360x806/Nnj3dUXyVLLZ1LTF.mp4?tag=21"
+       },
+       {
+        "content_type": "application/x-mpegURL",
+        "url": "https://video.twimg.com/amplify_video/2041890690192568326/pl/COgaD3cKCAtrDdwm.m3u8?tag=21"
+       },
+       {
+        "bit_rate": 2176000,
+        "content_type": "video/mp4",
+        "url": "https://video.twimg.com/amplify_video/2041890690192568326/vid/avc1/1214x720/MBLwTjcPuzzATsUj.mp4?tag=21"
+       },
+       {
+        "bit_rate": 832000,
+        "content_type": "video/mp4",
+        "url": "https://video.twimg.com/amplify_video/2041890690192568326/vid/avc1/606x360/FxDOoBnNZkr04XwE.mp4?tag=21"
+       },
+       {
+        "bit_rate": 256000,
+        "content_type": "video/mp4",
+        "url": "https://video.twimg.com/amplify_video/2041890690192568326/vid/avc1/454x270/a8lKPtrQtDitVKor.mp4?tag=21"
+       }
+      ]
+     },
+     "media_key": "13_2041890690192568326"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAECgABHFZAhCGa8AIKAAIAAAAAAAAAAAAA",
+     "media_id": "2041890417302761474",
+     "media_info": {
+      "__typename": "ApiVideo",
+      "aspect_ratio": {
+       "denominator": 270,
+       "numerator": 461
+      },
+      "duration_millis": 8333,
+      "preview_image": {
+       "color_info": {
+        "palette": [
+         {
+          "percentage": 99.98,
+          "rgb": {
+           "blue": 226,
+           "green": 232,
+           "red": 231
+          }
+         }
+        ]
+       },
+       "original_img_height": 1080,
+       "original_img_url": "https://pbs.twimg.com/amplify_video_thumb/2041890417302761474/img/bgKLDz4dVd5ULGUp.jpg",
+       "original_img_width": 1844
+      },
+      "variants": [
+       {
+        "bit_rate": 256000,
+        "content_type": "video/mp4",
+        "url": "https://video.twimg.com/amplify_video/2041890417302761474/vid/avc1/460x270/gNekfir_8LZ_waKV.mp4?tag=21"
+       },
+       {
+        "bit_rate": 10368000,
+        "content_type": "video/mp4",
+        "url": "https://video.twimg.com/amplify_video/2041890417302761474/vid/avc1/1844x1080/uzi-DMNnLAFuINP4.mp4?tag=21"
+       },
+       {
+        "bit_rate": 832000,
+        "content_type": "video/mp4",
+        "url": "https://video.twimg.com/amplify_video/2041890417302761474/vid/avc1/614x360/ERkw7XYMeC_eGCBZ.mp4?tag=21"
+       },
+       {
+        "content_type": "application/x-mpegURL",
+        "url": "https://video.twimg.com/amplify_video/2041890417302761474/pl/2S_-b2LIqfmFWvoP.m3u8?tag=21"
+       },
+       {
+        "bit_rate": 2176000,
+        "content_type": "video/mp4",
+        "url": "https://video.twimg.com/amplify_video/2041890417302761474/vid/avc1/1228x720/1yWKCVt32HxV2EP2.mp4?tag=21"
+       }
+      ]
+     },
+     "media_key": "13_2041890417302761474"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHFZAuMKWAAAKAAIAAAAAHiZvggAA",
+     "media_id": "2041890643341869056",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 100,
+         "rgb": {
+          "blue": 243,
+          "green": 248,
+          "red": 247
+         }
+        }
+       ]
+      },
+      "original_img_height": 588,
+      "original_img_url": "https://pbs.twimg.com/media/HFZAuMKWAAApRNU.jpg",
+      "original_img_width": 1358
+     },
+     "media_key": "3_2041890643341869056"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHFY/yfRWMAIKAAIAAAAAHiZvggAA",
+     "media_id": "2041889617679364098",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.56,
+         "rgb": {
+          "blue": 230,
+          "green": 234,
+          "red": 235
+         }
+        },
+        {
+         "percentage": 0.44,
+         "rgb": {
+          "blue": 139,
+          "green": 163,
+          "red": 225
+         }
+        }
+       ]
+      },
+      "original_img_height": 696,
+      "original_img_url": "https://pbs.twimg.com/media/HFY_yfRWMAIYKfk.jpg",
+      "original_img_width": 1564
+     },
+     "media_key": "3_2041889617679364098"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAECgABHFZA6EhaMAAKAAIAAAAAAAAAAAAA",
+     "media_id": "2041890847449559040",
+     "media_info": {
+      "__typename": "ApiVideo",
+      "aspect_ratio": {
+       "denominator": 539,
+       "numerator": 960
+      },
+      "duration_millis": 17866,
+      "preview_image": {
+       "color_info": {
+        "palette": [
+         {
+          "percentage": 88.83,
+          "rgb": {
+           "blue": 235,
+           "green": 241,
+           "red": 240
+          }
+         },
+         {
+          "percentage": 10.19,
+          "rgb": {
+           "blue": 129,
+           "green": 126,
+           "red": 128
+          }
+         },
+         {
+          "percentage": 0.63,
+          "rgb": {
+           "blue": 184,
+           "green": 154,
+           "red": 136
+          }
+         },
+         {
+          "percentage": 0.31,
+          "rgb": {
+           "blue": 84,
+           "green": 108,
+           "red": 116
+          }
+         }
+        ]
+       },
+       "original_img_height": 2156,
+       "original_img_url": "https://pbs.twimg.com/amplify_video_thumb/2041890847449559040/img/DfHwJLSM_717hXBF.jpg",
+       "original_img_width": 3840
+      },
+      "variants": [
+       {
+        "bit_rate": 10368000,
+        "content_type": "video/mp4",
+        "url": "https://video.twimg.com/amplify_video/2041890847449559040/vid/avc1/1922x1080/plshVnBIX9lSV6jJ.mp4?tag=21"
+       },
+       {
+        "content_type": "application/x-mpegURL",
+        "url": "https://video.twimg.com/amplify_video/2041890847449559040/pl/zApqzeb_GlwHN9YV.m3u8?tag=21"
+       },
+       {
+        "bit_rate": 25128000,
+        "content_type": "video/mp4",
+        "url": "https://video.twimg.com/amplify_video/2041890847449559040/vid/avc1/3840x2156/pmGTNnkyAbF_swlu.mp4?tag=21"
+       },
+       {
+        "bit_rate": 256000,
+        "content_type": "video/mp4",
+        "url": "https://video.twimg.com/amplify_video/2041890847449559040/vid/avc1/480x270/knmA4LwxCalG099d.mp4?tag=21"
+       },
+       {
+        "bit_rate": 832000,
+        "content_type": "video/mp4",
+        "url": "https://video.twimg.com/amplify_video/2041890847449559040/vid/avc1/640x360/X4eM4QFP0C17w53h.mp4?tag=21"
+       },
+       {
+        "bit_rate": 2176000,
+        "content_type": "video/mp4",
+        "url": "https://video.twimg.com/amplify_video/2041890847449559040/vid/avc1/1282x720/R58EV44Mo59Nw7D3.mp4?tag=21"
+       }
+      ]
+     },
+     "media_key": "13_2041890847449559040"
+    }
+   ]
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

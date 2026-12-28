@@ -1,0 +1,1491 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/Vincent_AINotes/status/2074314985455734991",
+  "id": "2074314985455734991",
+  "text": "",
+  "raw_text": {
+   "text": "https://t.co/X3Goks3vDL",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "Vincent_AINotes",
+   "url": "https://x.com/Vincent_AINotes",
+   "id": "1861449351328854016",
+   "followers": 61672,
+   "following": 363,
+   "likes": 487,
+   "media_count": 3410,
+   "name": "Vincent",
+   "description": "AI",
+   "raw_description": {
+    "text": "AI",
+    "facets": []
+   },
+   "location": "",
+   "banner_url": "https://pbs.twimg.com/profile_banners/1861449351328854016/1783144204",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2010360210008023040/tDA3CwgH_200x200.jpg",
+   "joined": "Tue Nov 26 16:38:22 +0000 2024",
+   "protected": false,
+   "website": null,
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 0,
+  "retweets": 0,
+  "likes": 4,
+  "bookmarks": 3,
+  "quotes": 0,
+  "created_at": "Tue Jul 07 02:10:06 +0000 2026",
+  "created_timestamp": 1783390206,
+  "possibly_sensitive": false,
+  "views": 1692,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-07-07T02:10:06.000Z",
+   "modified_at": "2026-07-07T02:10:06.000Z",
+   "id": "2074314674540277760",
+   "title": "Claude Code 的 Loop 到底是什么？四种循环，把 Prompt 变成持续工作的系统",
+   "preview_text": "最近有一种很流行的说法：\n与其继续研究怎么给编程 Agent 写 Prompt，不如开始“设计 Loop”。\n听起来很高级。问题是，大家嘴里的 Loop 往往不是同一件事。",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABHMlyc/hbsAAKAAIZ1TJSmVZwAAAA",
+    "media_id": "2074314945794387968",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 84.27,
+        "rgb": {
+         "blue": 176,
+         "green": 197,
+         "red": 213
+        }
+       },
+       {
+        "percentage": 14.2,
+        "rgb": {
+         "blue": 79,
+         "green": 94,
+         "red": 104
+        }
+       },
+       {
+        "percentage": 1.26,
+        "rgb": {
+         "blue": 105,
+         "green": 150,
+         "red": 193
+        }
+       }
+      ]
+     },
+     "original_img_height": 793,
+     "original_img_url": "https://pbs.twimg.com/media/HMlyc_hbsAAqJFP.jpg",
+     "original_img_width": 1983
+    },
+    "media_key": "3_2074314945794387968"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7ie13",
+      "text": "最近有一种很流行的说法：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4se99",
+      "text": "与其继续研究怎么给编程 Agent 写 Prompt，不如开始“设计 Loop”。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2v9f6",
+      "text": "听起来很高级。问题是，大家嘴里的 Loop 往往不是同一件事。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1vvbs",
+      "text": "有人指多轮对话，有人指失败后自动重试，还有人把定时任务、多 Agent 工作流也叫 Loop。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bcbob",
+      "text": "Claude Code 团队给出的定义很直接：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 33,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "1vq8p",
+      "text": "Loop，就是 Agent 重复执行一轮轮工作，直到满足停止条件。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a4os4",
+      "text": "真正值得设计的也不是“让 Agent 一直跑”，而是四件事：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "46gvj",
+      "text": "什么触发下一轮？",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "171kp",
+      "text": "什么情况必须停止？",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2qa2r",
+      "text": "谁来判断结果是否合格？",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1ut9m",
+      "text": "你愿意为它花多少 Token？",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3thtr",
+      "text": "把这四个问题说明白，Prompt 才可能从一次性指令，变成能稳定运转的系统。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "78fcs",
+      "text": "第一种：回合式循环",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "85gbv",
+      "text": "这是所有人都在使用、却很少被称为 Loop 的形式。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "envfo",
+      "text": "你输入一条 Prompt，Claude 收集上下文、修改代码、运行测试，然后返回结果。你检查以后，再决定下一步。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2po7e",
+      "text": "触发下一轮的人是你。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6s4oi",
+      "text": "适合的场景包括：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b0hoo",
+      "text": "需求还在探索；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a94us",
+      "text": "每一步都需要人工判断；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "avgsb",
+      "text": "任务较短，不会周期性重复；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2nu14",
+      "text": "出错成本较高，需要人盯着。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5oshb",
+      "text": "比如你让 Claude 添加一个点赞按钮。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ahhi4",
+      "text": "它读取代码、完成修改、运行测试，然后告诉你已经做完。你打开页面点一下，发现按钮状态不会保存，于是继续要求它修复。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dr0nh",
+      "text": "这个过程已经构成一个 Loop：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5538v",
+      "text": "Claude 执行 → 你检查 → 提供反馈 → Claude 继续执行",
+      "type": "blockquote"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "99r8f",
+      "text": "回合式循环的问题，是大量验证工作仍然留在你身上。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "62dic",
+      "text": "一个更好的办法，是把重复检查步骤写进 SKILL.md。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ehf2h",
+      "text": "例如，前端修改不能只以“代码成功写入”为完成标准。Claude 还应该：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2cjb4",
+      "text": "启动开发服务器；",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5queg",
+      "text": "在浏览器里打开页面；",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "40ivp",
+      "text": "实际点击新增控件；",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "14st6",
+      "text": "检查状态变化和控制台错误；",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1p59b",
+      "text": "失败后修复并重新验证。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5l1l0",
+      "text": "这样，你不是给 Prompt 增加更多形容词，而是在给 Agent 增加“眼睛”和验收规则。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "aj4e7",
+      "text": "第二种：目标式循环 /goal",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f1ib0",
+      "text": "有些任务的完成标准很清楚，但一轮肯定做不完。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "62sl8",
+      "text": "这时可以使用 /goal。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "veqt",
+      "text": "例如：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "86g2g",
+      "text": "/goal get the homepage Lighthouse score to 90 or above, stop after 5 tries.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "62bi2",
+      "text": "意思是：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "an4np",
+      "text": "把首页 Lighthouse 分数提升到 90 以上，最多尝试 5 次。",
+      "type": "blockquote"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "63gdu",
+      "text": "普通任务中，Claude 会自己判断什么时候“差不多完成”。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9qjfr",
+      "text": "使用 /goal 后，每当 Claude 准备停止，一个独立的小模型会检查目标是否已经满足。如果没有，它会带着评估理由进入下一轮。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 16,
+        "offset": 3
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "8cu1d",
+      "text": "根据 Claude Code 官方文档，/goal 适合拥有可验证终点的任务，例如：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ec0gj",
+      "text": "所有测试通过；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4aeha",
+      "text": "编译错误归零；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5enm1",
+      "text": "文件拆分到指定大小以下；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a3qsk",
+      "text": "一组验收条件全部满足；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a3l71",
+      "text": "issue 队列已经清空。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "22nf6",
+      "text": "写 /goal 时，最重要的不是目标有多宏大，而是它能不能被判断为“是”或“否”。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "45ajk",
+      "text": "“把代码优化到最好”几乎无法验证。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3ee37",
+      "text": "“所有测试通过，P95 延迟低于 200ms，最多尝试 5 次”就清楚得多。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "42fng",
+      "text": "回合上限也不能省。没有预算边界的目标循环，很容易为了最后一点提升反复消耗 Token。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7oejn",
+      "text": "第三种：时间式循环 /loop",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9idc",
+      "text": "/goal 在上一轮结束后立即判断要不要继续。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "35fdg",
+      "text": "/loop 等待一个时间间隔，再执行同一项工作。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e16u9",
+      "text": "例如：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "jrki",
+      "text": "/loop 5m check my PR, address review comments, and fix failing CI",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "euisn",
+      "text": "Claude 会每隔 5 分钟检查一次 PR：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "evllj",
+      "text": "出现新评审意见，就处理；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bodgo",
+      "text": "CI 失败，就查看日志并尝试修复；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "50fpd",
+      "text": "没有变化，就等待下一轮。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fjg1k",
+      "text": "它适合任务本身不变、外部状态持续变化的场景：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bnqnf",
+      "text": "等待 CI；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6blhd",
+      "text": "跟进 PR 评论；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "19tg1",
+      "text": "观察部署状态；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bptp6",
+      "text": "定期整理消息；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bsusk",
+      "text": "检查任务队列。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "44jg",
+      "text": "/loop 运行在当前 Claude Code 会话中。电脑关机或会话关闭后，它不会继续工作。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 6,
+        "offset": 3
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "2eupq",
+      "text": "最新的定时任务文档还支持更灵活的方式：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "88je6",
+      "text": "/loop check whether CI passed and address any review comments",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5i6fl",
+      "text": "省略时间间隔后，Claude 可以根据当前状态自行决定下一次检查时间。构建还在运行时短一点，PR 长时间没动静时就等久一点。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fadpq",
+      "text": "这通常比固定每分钟轮询更省 Token。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ctndl",
+      "text": "你也可以直接输入：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5muk9",
+      "text": "/loop",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9u883",
+      "text": "它会继续未完成工作，照看当前分支的 PR；如果没有待处理事项，再执行有限的维护任务。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e2apm",
+      "text": "第四种：主动式循环 /schedule",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6n31s",
+      "text": "如果任务必须在你合上电脑后继续运行，就不该依赖本地 /loop。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6ncql",
+      "text": "这时使用 /schedule 创建云端 Routine。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1b3h9",
+      "text": "例如：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b7qqn",
+      "text": "/schedule every morning: summarize yesterday's merged PRs and update the changelog.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b20ko",
+      "text": "Routine 可以按时间、事件或 API 调用触发，在 Claude Code 的云端基础设施上执行。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "lc8i",
+      "text": "它适合已经稳定、重复发生的工作：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1mm4a",
+      "text": "bug 报告分诊；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b632f",
+      "text": "issue 队列整理；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8gi6e",
+      "text": "依赖升级；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "34cob",
+      "text": "文档同步；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f56b2",
+      "text": "定期迁移；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bsdhn",
+      "text": "每日或每周报告。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9gssl",
+      "text": "这里有一个很重要的区别：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 46,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "1rcvh",
+      "text": "/loop 关注“隔多久再检查一次”，/schedule 关注“这套工作什么时候自动启动”。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "42im8",
+      "text": "如果工作本身复杂，还可以把多个能力组合起来：",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "hashtags": [
+        {
+         "fromIndex": 28,
+         "text": "project",
+         "toIndex": 36
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "33l57",
+      "text": "/schedule every hour: check #project-feedback for bug reports.\n\n/goal: don't stop until every report found this run is triaged,\nactioned, and responded to.\n\nWhen fixing a bug, create a workflow that explores three solutions\nin parallel worktrees and uses an independent reviewer.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ctc41",
+      "text": "这套系统中：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bvk64",
+      "text": "/schedule 负责触发；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "79tmq",
+      "text": "/goal 负责停止；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bdpoc",
+      "text": "Skill 负责验收；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bakju",
+      "text": "Dynamic Workflow 负责并行分工；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9406a",
+      "text": "Auto Mode 减少执行时的权限中断。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 2,
+        "length": 7,
+        "offset": 81
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "dk00p",
+      "text": "原稿将 Dynamic Workflows 标为研究预览，但当前官方公告显示，它已经正式可用。它能动态拆分任务，并调用多个 Subagent 并行探索和互相审查。官方也明确提醒：这种模式的 Token 消耗会明显高于普通会话。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "34k12",
+      "text": "所以，能用不等于每次都该用。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3l47l",
+      "text": "普通按钮修改不需要五个 Agent 开会。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "agr1s",
+      "text": "四种 Loop 应该怎么选？",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1jrd4",
+      "text": "可以用一个很简单的判断顺序。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "eeqjj",
+      "text": "你还不知道正确方向",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dje70",
+      "text": "使用回合式循环。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c8o0l",
+      "text": "让 Claude 执行一小步，你检查，再决定下一步。不要过早自动化一个尚未稳定的流程。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b59gn",
+      "text": "你知道“完成”长什么样",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6f079",
+      "text": "使用 /goal。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a5ks2",
+      "text": "把测试、分数、数量和验收条件写清楚，同时设置最大回合数。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c6r5",
+      "text": "工作取决于外部状态",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "jfcs",
+      "text": "使用 /loop。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cfq8g",
+      "text": "让 Claude 等待 CI、评论、部署或队列变化。检查频率应该接近外部状态真正变化的频率。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4ooij",
+      "text": "工作已经稳定，而且长期重复",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c9kss",
+      "text": "使用 /schedule。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "anhsj",
+      "text": "必要时再组合 /goal、Skills 和 Dynamic Workflows，把它升级成云端 Routine。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "egsit",
+      "text": "类型你交给 Claude 的核心内容适合场景主要能力回合式检查步骤探索、人工决策验证 Skill目标式停止条件有明确终点的复杂任务/goal时间式触发间隔外部状态持续变化/loop主动式完整工作流程稳定、长期重复的任务/schedule + Workflow",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "43jon",
+      "text": "Loop 最容易放大的三个问题",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1hkur",
+      "text": "Loop 不会自动改善一个糟糕的流程。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f7996",
+      "text": "它只会让这个流程运行更多次。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "eohf9",
+      "text": "没有可靠的验证",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c98gu",
+      "text": "如果 Agent 只能检查“文件是否修改”，它可能连续十轮都在优化错误的方向。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8sp3a",
+      "text": "验证最好尽量接近真实结果：运行测试、打开页面、读取日志、比较截图或测量性能。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6lcar",
+      "text": "没有停止条件",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6k1eu",
+      "text": "“继续改进”不是停止条件。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7hj0t",
+      "text": "一个 Loop 至少应该说明：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dhrnm",
+      "text": "什么结果算完成；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b3ise",
+      "text": "最多执行多少轮；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "eejmf",
+      "text": "哪些错误必须立刻停下；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "56mnd",
+      "text": "什么时候需要交回人工判断。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "au258",
+      "text": "把不确定任务过早自动化",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "vr40",
+      "text": "流程还没跑顺，就急着加 /schedule 和几十个 Subagent，通常只会得到一套更贵、更难排查的混乱系统。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "33qgq",
+      "text": "先手动跑通一次。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ec4ub",
+      "text": "再编码验证。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "augpt",
+      "text": "最后才增加自动化程度。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "551g8",
+      "text": "怎样控制 Token 消耗？",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "55ngr",
+      "text": "长时间运行不是问题，无边界运行才是。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fvkau",
+      "text": "我会遵循下面几条原则：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 13,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "ebg7t",
+      "text": "先使用最简单的 Loop。 一轮能解决，就不要上 /goal；一个 Agent 能解决，就不要启动 Workflow。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 10,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "6a9a2",
+      "text": "确定性工作交给脚本。 格式转换、静态检查和固定数据处理，不需要模型每次重新推理。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 11,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "2rm4k",
+      "text": "把判断任务留给强模型。 轮询、分类和简单检查可以交给更快、更便宜的模型。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 7,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "2ufh7",
+      "text": "先小规模试跑。 批量处理前，用几个样本检查质量和实际消耗。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 11,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "5ke4r",
+      "text": "降低无意义的检查频率。 CI 平均需要十分钟，就没有必要每分钟问一次。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 7,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "c7vlr",
+      "text": "查看真实用量。 /usage 可以按 Skills、Subagents 和 MCP 拆分近期消耗；/goal 不带参数时会显示当前回合数和 Token 用量；/workflows 可以查看并停止各个 Agent。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9uigu",
+      "text": "真正应该设计的不是 Loop，而是反馈系统",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "57sm5",
+      "text": "Prompt 仍然重要。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fbo53",
+      "text": "Loop 也没有替代 Prompt。它只是给一次性指令增加了时间、反馈和重试能力。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "77ank",
+      "text": "真正决定结果的是 Loop 周围的系统：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2gb34",
+      "text": "代码库是否干净；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e826i",
+      "text": "文档是否容易获取；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bl2kk",
+      "text": "Agent 能否看到真实结果；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7h69p",
+      "text": "验收标准是否稳定；",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "19i7f",
+      "text": "失败能否沉淀进 Skill、测试或脚本。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5qso",
+      "text": "某次结果不合格时，不要只补一句 Prompt。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1rq49",
+      "text": "问问自己：这个错误能不能变成一条测试、一项验证规则，或者一个确定性的工具？",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fe0k1",
+      "text": "如果能，下一次 Loop 就不需要重新犯错。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e9qn2",
+      "text": "这才是“设计循环”真正有价值的地方。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "17ub8",
+      "text": "你最想先自动化哪一种工作：PR 跟进、CI 修复，还是定期的 issue 分诊？",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c1174",
+      "text": "",
+      "type": "header-two"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "url": "https://code.claude.com/docs/en/goal"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "url": "https://code.claude.com/docs/en/scheduled-tasks"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "url": "https://claude.com/blog/introducing-dynamic-workflows-in-claude-code"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     }
+    ]
+   },
+   "media_entities": []
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

@@ -1,0 +1,1671 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/Vincent_AINotes/status/2074693766716551576",
+  "id": "2074693766716551576",
+  "text": "",
+  "raw_text": {
+   "text": "https://t.co/Q5qceln3Rx",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "Vincent_AINotes",
+   "url": "https://x.com/Vincent_AINotes",
+   "id": "1861449351328854016",
+   "followers": 61672,
+   "following": 363,
+   "likes": 487,
+   "media_count": 3410,
+   "name": "Vincent",
+   "description": "AI",
+   "raw_description": {
+    "text": "AI",
+    "facets": []
+   },
+   "location": "",
+   "banner_url": "https://pbs.twimg.com/profile_banners/1861449351328854016/1783144204",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2010360210008023040/tDA3CwgH_200x200.jpg",
+   "joined": "Tue Nov 26 16:38:22 +0000 2024",
+   "protected": false,
+   "website": null,
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 1,
+  "retweets": 0,
+  "likes": 1,
+  "bookmarks": 5,
+  "quotes": 0,
+  "created_at": "Wed Jul 08 03:15:14 +0000 2026",
+  "created_timestamp": 1783480514,
+  "possibly_sensitive": false,
+  "views": 1970,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-07-08T03:15:14.000Z",
+   "modified_at": "2026-07-08T03:15:14.000Z",
+   "id": "2074693552966377472",
+   "title": "给 Claude Code 的系统上下文“瘦身”：少带工具，少烧 Token ",
+   "preview_text": "你在 Claude Code 里只输入了一句话，但发送给模型的内容远不止这一句话。\n系统指令、工具定义、MCP、Skills、CLAUDE.md、项目记忆和历史消息，都可能占用上下文。\n如果配置长期累积，Claude Code",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABHMrK9vOb0AAKAAIZ1TJSmVZwAAAA",
+    "media_id": "2074693740355375104",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 88.51,
+        "rgb": {
+         "blue": 206,
+         "green": 221,
+         "red": 234
+        }
+       },
+       {
+        "percentage": 6.6,
+        "rgb": {
+         "blue": 69,
+         "green": 74,
+         "red": 77
+        }
+       },
+       {
+        "percentage": 0.55,
+        "rgb": {
+         "blue": 108,
+         "green": 148,
+         "red": 205
+        }
+       }
+      ]
+     },
+     "original_img_height": 793,
+     "original_img_url": "https://pbs.twimg.com/media/HMrK9vOb0AAhw1W.jpg",
+     "original_img_width": 1983
+    },
+    "media_key": "3_2074693740355375104"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "qbs5",
+      "text": "你在 Claude Code 里只输入了一句话，但发送给模型的内容远不止这一句话。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bcac9",
+      "text": "系统指令、工具定义、MCP、Skills、CLAUDE.md、项目记忆和历史消息，都可能占用上下文。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "70er5",
+      "text": "如果配置长期累积，Claude Code 每轮都要背着一只越来越重的行李箱工作。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "49neb",
+      "text": "不过，“每轮节省上万 Token”并不是固定收益。具体能省多少，取决于你启用了多少工具、连接器和自定义配置。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8l9sn",
+      "text": "正确做法不是盲目复制一份“极简配置”，而是：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 18,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "7ovi",
+      "text": "先测量，再删除，最后用相同任务验证。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2c2ic",
+      "text": "先理解：上下文 Token 不等于原价账单",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d9qoi",
+      "text": "Claude Code 会使用 Prompt Caching，重复出现的系统指令和工具定义通常可以命中缓存，缓存输入的计费低于普通输入。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ch6dp",
+      "text": "因此，从上下文中减少 10,000 Token，不代表每轮都能减少 10,000 个原价输入 Token。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bdej9",
+      "text": "但精简上下文仍然有三项实际价值：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3vhq8",
+      "text": "减少输入与缓存成本",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8l1ej",
+      "text": "给代码、日志和对话历史留出更多空间",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cptt5",
+      "text": "降低大量无关工具对模型决策的干扰",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 53,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "cids7",
+      "text": "优化目标不应该只是让 /context 的数字更小，而是降低完成同一个任务所需的总 Token 和总成本。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f0l09",
+      "text": "第一步：给当前上下文“称重”",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9ljmr",
+      "text": "在 Claude Code 中运行：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6h0g8",
+      "text": "/context all",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "birb0",
+      "text": "/context 会用可视化方式展示当前上下文的使用情况，并提示哪些工具、记忆或配置占用较多空间。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fdcgo",
+      "text": "建议记录：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dkg9g",
+      "text": "当前上下文总量",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f3fpi",
+      "text": "系统指令占用",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dn1oo",
+      "text": "工具与 MCP 占用",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fij2i",
+      "text": "Skills 和命令目录占用",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3rcvj",
+      "text": "CLAUDE.md 与项目记忆占用",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5dtjg",
+      "text": "对话历史占用",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "123gc",
+      "text": "然后再运行：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "aioa9",
+      "text": "/usage",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dr998",
+      "text": "/context 更适合观察“窗口里装了什么”，/usage 更适合观察实际用量和成本。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bpas5",
+      "text": "优化前先保存截图。否则改完配置后，你只会得到一种“好像变快了”的感觉，没有可比较的数据。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b5rno",
+      "text": "第二步：找到真正的 Token 大户",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "980j1",
+      "text": "常见的上下文来源包括：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9hd6c",
+      "text": "1. 过长的 CLAUDE.md",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "asqpk",
+      "text": "CLAUDE.md 会在会话开始时进入上下文。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "49tmj",
+      "text": "如果里面放了大量只在特定任务中才使用的说明，例如发布流程、数据库迁移规范或 PR 审查清单，那么即使你只是修一个小 Bug，它们也会跟着进入上下文。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bevot",
+      "text": "Anthropic 官方建议把 CLAUDE.md 控制在约 200 行以内，只保留全局且高频的规则。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2ih6l",
+      "text": "低频、专项知识更适合放进按需加载的 Skills。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "240l3",
+      "text": "2. 不再使用的 MCP Server",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d5e51",
+      "text": "MCP 会给 Claude Code 增加外部工具。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "vmvv",
+      "text": "目前 MCP 工具定义默认会延迟加载，初始上下文通常只放工具名称，而不是一次性塞入所有完整 Schema。因此，MCP 的基础开销可能没有旧版本那么夸张。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "82vho",
+      "text": "但长期不用的 Server 仍然应该关闭。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cikp9",
+      "text": "运行：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7d6la",
+      "text": "/mcp",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bbnhk",
+      "text": "检查当前连接，只保留正在使用的服务。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "96api",
+      "text": "能用 gh、aws、gcloud 等 CLI 完成的任务，也可以考虑直接通过 Bash 调用。官方文档指出，CLI 通常比加载整组 MCP 工具更节省上下文。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3d1a0",
+      "text": "3. Bundled Skills 与 Workflows",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3gdu4",
+      "text": "Claude Code 内置了一批 Skills 和动态 Workflows。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a9aog",
+      "text": "它们能提高特定任务的完成质量，但如果你从不使用，其中的名称和描述就可能成为固定开销。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2koik",
+      "text": "可以通过配置关闭：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bbtav",
+      "text": "{\n  \"disableBundledSkills\": true,\n  \"disableWorkflows\": true\n}",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3ug86",
+      "text": "disableBundledSkills 会移除 Claude Code 自带的 Skills 与相应 Workflows，但不会影响你安装的插件 Skills、.claude/skills/ 和 .claude/commands/。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2ghok",
+      "text": "disableWorkflows 则会进一步关闭动态 Workflows 与内置工作流命令。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5iff8",
+      "text": "这里不要为了追求数字好看而全关。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 38,
+        "offset": 40,
+        "style": "Bold"
+       }
+      ],
+      "key": "ctajp",
+      "text": "Skill 本身虽然占用少量目录空间，却可能帮助 Claude 少读几十个文件。删掉 Skill 后，上下文变小了，完成任务的总 Token 反而可能增加。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "83tr2",
+      "text": "4. 云端连接器和附加功能",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "evcg1",
+      "text": "如果你完全不使用以下功能，可以考虑关闭：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1u3dq",
+      "text": "{\n  \"disableRemoteControl\": true,\n  \"disableClaudeAiConnectors\": true,\n  \"disableArtifact\": true\n}",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ao87p",
+      "text": "它们分别对应：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cr750",
+      "text": "Remote Control",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 0,
+         "text": "claude.ai",
+         "toIndex": 9
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "er62e",
+      "text": "claude.ai MCP Connectors",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6qsl8",
+      "text": "Artifact 发布工具",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "74trb",
+      "text": "注意版本要求：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e9bn6",
+      "text": "disableRemoteControl 需要 Claude Code 2.1.128 或更高版本",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "63p4i",
+      "text": "disableClaudeAiConnectors 需要 2.1.182 或更高版本",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cio50",
+      "text": "如果配置没有生效，先检查：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9ajr1",
+      "text": "claude --version",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b920k",
+      "text": "5. Git 工作流指令",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "48qoq",
+      "text": "Claude Code 默认会在系统提示词中加入 Git Commit、PR 工作流指令以及 Git 状态快照。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d7smm",
+      "text": "如果你有自己的 Git Skill，或者从不让 Claude Code 提交代码，可以关闭：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4ggv1",
+      "text": "{\n  \"includeGitInstructions\": false\n}",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cdltu",
+      "text": "这是少数官方明确说明会直接减少系统提示词内容的配置项。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1gvlo",
+      "text": "第三步：用 deny 精准移除工具",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fpja8",
+      "text": "Claude Code 的权限配置支持：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e23t8",
+      "text": "allow",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "et9s",
+      "text": "ask",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "52tb9",
+      "text": "deny",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1damr",
+      "text": "这里有一个非常关键的区别。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ejkk9",
+      "text": "带参数的规则：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "73m63",
+      "text": "\"Bash(rm *)\"",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6gdda",
+      "text": "只会拦截匹配的调用。Bash 工具仍然会出现在 Claude 的上下文里。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4fsoj",
+      "text": "而工具裸名：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6959a",
+      "text": "\"NotebookEdit\"",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a3utf",
+      "text": "会把整个工具从 Claude 的上下文中移除。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6sgab",
+      "text": "Claude 不会看到它，自然也不会尝试调用它。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ah7qa",
+      "text": "这才是真正能够减少工具定义 Token 的方式。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 4,
+        "offset": 10,
+        "style": "Bold"
+       }
+      ],
+      "key": "8bal2",
+      "text": "不过，必须使用工具的规范名称。写入一个不存在的名称，不仅无法节省 Token，还会触发启动警告。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9mfki",
+      "text": "当前官方 Schema 中常见的工具名称包括：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "db196",
+      "text": "NotebookEdit",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4fus6",
+      "text": "WebSearch",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4vtn5",
+      "text": "WebFetch",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a52ep",
+      "text": "Agent",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7cl5i",
+      "text": "LSP",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ai6q5",
+      "text": "Skill",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c71tm",
+      "text": "ToolSearch",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "aond",
+      "text": "TaskCreate",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3mcnq",
+      "text": "TaskGet",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5sj7k",
+      "text": "TaskList",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "20k8k",
+      "text": "TaskUpdate",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d5pc0",
+      "text": "TaskStop",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c4qi8",
+      "text": "MCP 工具可以按 Server 整组关闭：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dsc1e",
+      "text": "\"mcp__server_name__*\"",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3icue",
+      "text": "不要直接复制来源不明的工具名单。不同版本、平台和实验功能提供的工具并不完全相同。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2edod",
+      "text": "一份相对保守的起点配置",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5629d",
+      "text": "编辑：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4o4ov",
+      "text": "~/.claude/settings.json",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "50d3s",
+      "text": "可以从下面这份配置开始：",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 16,
+         "text": "https://json.schemastore.org/claude-code-settings.json",
+         "toIndex": 70
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6kjtq",
+      "text": "{\n  \"$schema\": \"https://json.schemastore.org/claude-code-settings.json\",\n\n  \"includeGitInstructions\": false,\n  \"disableBundledSkills\": true,\n  \"disableWorkflows\": true,\n  \"disableRemoteControl\": true,\n  \"disableClaudeAiConnectors\": true,\n  \"disableArtifact\": true,\n\n  \"permissions\": {\n    \"deny\": [\n      \"NotebookEdit\"\n    ]\n  }\n}",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4k5ls",
+      "text": "这不是标准答案，只是一份“菜单”。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9jato",
+      "text": "如果你需要这些能力，就不要关闭：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1qocc",
+      "text": "经常编辑 Notebook：保留 NotebookEdit",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "25cmo",
+      "text": "依赖内置 Skills：不要关闭 disableBundledSkills",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "btd0h",
+      "text": "使用云端连接器：不要启用 disableClaudeAiConnectors",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bbo8b",
+      "text": "使用手机远程接管：不要启用 disableRemoteControl",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "k8of",
+      "text": "让 Claude 处理 Git 和 PR：保留 includeGitInstructions",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "733tj",
+      "text": "如果你想移除更多工具，建议每次只加一两个 deny 规则，重启并完成一轮真实任务后再继续。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e7ovf",
+      "text": "第四步：谨慎使用代理抓包",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "epubo",
+      "text": "有些开发者会使用 proxy.mjs 一类本地代理，拦截 Claude Code 发出的请求，再按体积排列系统提示词和工具定义。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6dlmj",
+      "text": "这种方法比 /context 更细，可以看到完整请求结构，但它不是普通用户的必选步骤。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dog9h",
+      "text": "代理有能力读取：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2ggtt",
+      "text": "你的 Prompt",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fekt6",
+      "text": "代码和文件内容",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3tfmr",
+      "text": "工具参数",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "etljl",
+      "text": "API 请求头",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9gcpc",
+      "text": "可能存在的认证信息",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "95j87",
+      "text": "因此，只使用你能完整审计的本地脚本，不要把 Claude Code 的流量转发给陌生的第三方服务。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b2p8m",
+      "text": "多数人先使用 /context all、/mcp 和 /skills，已经足够定位主要问题。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a0pje",
+      "text": "第五步：重启并重新称重",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5v7mc",
+      "text": "修改配置后，重新启动 Claude Code，再运行：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b418b",
+      "text": "/context all",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "diqke",
+      "text": "记录新的：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cbtub",
+      "text": "系统指令占用",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1vpb0",
+      "text": "工具数量",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "37jt",
+      "text": "Skills 占用",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f5lhl",
+      "text": "MCP 占用",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d2ds6",
+      "text": "总上下文使用量",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1hqob",
+      "text": "然后用同一个代码仓库、同一个模型和同一条任务测试。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7rdaq",
+      "text": "例如：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f31gk",
+      "text": "阅读这个项目，定位登录失败的原因，只做分析，不修改代码。",
+      "type": "blockquote"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1a49i",
+      "text": "比较优化前后的：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cpar7",
+      "text": "输入 Token",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "eg7ma",
+      "text": "输出 Token",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "39cme",
+      "text": "缓存读写",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fp9is",
+      "text": "完成时间",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c2gcc",
+      "text": "工具调用次数",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "aa8q6",
+      "text": "最终答案质量",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "eddoj",
+      "text": "只有完成相同任务后总成本确实下降，这次“减脂”才算成功。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "149s7",
+      "text": "第六步：别把 Claude Code 瘦成“残血版”",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4g842",
+      "text": "工具越少，不一定越省。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ckg7m",
+      "text": "删掉 WebSearch 后，Claude 可能改用 Bash 调用 curl。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9r0pp",
+      "text": "删掉 LSP 后，它可能需要反复 Grep 和读取文件。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8pvhv",
+      "text": "删掉 Skills 后，它可能花更多 Token 探索项目结构。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a0i9q",
+      "text": "删掉 Agent 后，主线程可能需要自己处理所有子任务，让对话历史迅速膨胀。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "crhla",
+      "text": "所以真正有效的原则不是：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6lksu",
+      "text": "工具越少越好。",
+      "type": "blockquote"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fnp63",
+      "text": "而是：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 17,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "crjst",
+      "text": "只让当前工作流携带真正需要的能力。",
+      "type": "blockquote"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f2oii",
+      "text": "你甚至可以为不同任务准备不同配置：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "oou6",
+      "text": "日常修 Bug：保留 Read、Edit、Bash、Grep",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2u1km",
+      "text": "数据分析：保留 NotebookEdit",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6eaat",
+      "text": "调研任务：保留 WebSearch、WebFetch",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f8f87",
+      "text": "大型重构：保留 Agent、Skills 和 Workflows",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8s56p",
+      "text": "纯代码审查：关闭 Artifact、Remote Control 和无关连接器",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bg13u",
+      "text": "最后的核心结论",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6bvq6",
+      "text": "Claude Code 的成本，不只取决于你输入了多少文字。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "64an1",
+      "text": "它也取决于每轮请求携带了多少系统配置、工具、记忆和历史信息。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a8rof",
+      "text": "真正有效的优化顺序是：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1qhqc",
+      "text": "用 /context all 测量",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fvl0k",
+      "text": "精简 CLAUDE.md",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "qvah",
+      "text": "关闭不用的 MCP",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "49rth",
+      "text": "按需管理 Skills 和 Workflows",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "18veu",
+      "text": "用裸工具名 deny 不需要的工具",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6jifj",
+      "text": "用 /usage 和相同任务验证总成本",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2i106",
+      "text": "不要迷信“每轮必省上万 Token”。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6vohf",
+      "text": "有的人配置很轻，只能省下一点；有的人装了大量连接器、插件和工作流，差异可能非常明显。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 39,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "870vb",
+      "text": "最好的 Claude Code 配置，不是最小的配置，而是没有无效负担的配置。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cc6ha",
+      "text": "官方参考：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 16,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "3evb7",
+      "text": "Claude Code 成本管理",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 20,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "ale20",
+      "text": "Claude Code Settings",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 2,
+        "length": 23,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "1sssc",
+      "text": "Claude Code Permissions",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 3,
+        "length": 20,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "2vk30",
+      "text": "Claude Code Commands",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7m3eo",
+      "text": "",
+      "type": "header-two"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "url": "https://code.claude.com/docs/en/costs"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "url": "https://code.claude.com/docs/en/settings"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "url": "https://code.claude.com/docs/en/permissions"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "3",
+      "value": {
+       "data": {
+        "url": "https://code.claude.com/docs/en/commands"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     }
+    ]
+   },
+   "media_entities": []
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

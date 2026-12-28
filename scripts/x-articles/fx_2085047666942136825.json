@@ -1,0 +1,739 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/LangChain/status/2085047666942136825",
+  "id": "2085047666942136825",
+  "text": "",
+  "raw_text": {
+   "text": "https://t.co/7xQOYbt3R7",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "LangChain",
+   "url": "https://x.com/LangChain",
+   "id": "1589007443853340672",
+   "followers": 284220,
+   "following": 220,
+   "likes": 6773,
+   "media_count": 3494,
+   "name": "LangChain",
+   "description": "Own your intelligence.\n\nMakers of LangSmith, @LangChain_OSS, and @LangChain_JS.",
+   "raw_description": {
+    "text": "Own your intelligence.\n\nMakers of LangSmith, @LangChain_OSS, and @LangChain_JS.",
+    "facets": []
+   },
+   "location": "",
+   "banner_url": "https://pbs.twimg.com/profile_banners/1589007443853340672/1798001316",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2028336270431453184/jRRpLAdG_200x200.jpg",
+   "joined": "Sat Nov 05 21:31:18 +0000 2022",
+   "protected": false,
+   "website": {
+    "url": "https://www.langchain.com/",
+    "display_url": "langchain.com"
+   },
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "organization"
+   },
+   "avatar_color": null
+  },
+  "replies": 5,
+  "retweets": 19,
+  "likes": 138,
+  "bookmarks": 222,
+  "quotes": 0,
+  "created_at": "Wed Aug 05 16:57:56 +0000 2026",
+  "created_timestamp": 1785949076,
+  "possibly_sensitive": false,
+  "views": 17279,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-08-05T16:57:56.000Z",
+   "modified_at": "2026-08-07T00:38:46.000Z",
+   "id": "2084721199393984512",
+   "title": "How we built an autonomous SRE Agent for Kubernetes Deployments ",
+   "preview_text": "This article by Eric Johanson originally appeared on the LangChain blog.\nI'm a Deployed Engineer at LangChain, and a good part of my job lives on top of Kubernetes. I maintain our internal self-hosted",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABHO9llLGWoAAKAAIWDUnZ7FRwAAAA",
+    "media_id": "2084996841804832768",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 99.53,
+        "rgb": {
+         "blue": 16,
+         "green": 7,
+         "red": 3
+        }
+       },
+       {
+        "percentage": 0.25,
+        "rgb": {
+         "blue": 83,
+         "green": 89,
+         "red": 58
+        }
+       },
+       {
+        "percentage": 0.23,
+        "rgb": {
+         "blue": 114,
+         "green": 98,
+         "red": 90
+        }
+       }
+      ]
+     },
+     "original_img_height": 1638,
+     "original_img_url": "https://pbs.twimg.com/media/HO9llLGWoAAIxn0.jpg",
+     "original_img_width": 4096
+    },
+    "media_key": "3_2084996841804832768"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 14,
+        "offset": 57
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 72,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "9ajdi",
+      "text": "This article by Eric Johanson originally appeared on the LangChain blog.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "mkth",
+      "text": "I'm a Deployed Engineer at LangChain, and a good part of my job lives on top of Kubernetes. I maintain our internal self-hosted cluster (also where new self-hosted features land first, so our team can test them as they arrive), and I help customers stand up and upgrade their own self-hosted environments. Doing this requires a mental model of a live cluster deep enough that when ours goes down I can read the architecture, find the fault, and fix it. Doing that continuously, on top of a full-time job, is exhausting, and it isn't unique to me. Anyone who works on infrastructure knows these pains.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4hram",
+      "text": "So we built an autonomous SRE Agent to reduce time to triage and time to remediation. The goal was to improve infrastructure reliability and reduce cognitive load on the team. We wanted it to triage Kubernetes health, propose fixes, and pull in a human only when a cluster or infrastructure changes need to happen. This post covers why, how we built it, why LangSmith makes it trustworthy, and the benefits we've seen.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 23,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "89um5",
+      "text": "Part 1: Why We Built It",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1i0ph",
+      "text": "Kubernetes emits a firehose of signals (pod phases, restart counts, HPA (Horizontal Pod Autoscaling) states, node conditions, warning events, deployment readiness, across dozens of namespaces) and almost no synthesis. On-call engineers use these signals to answer three questions: Is anything broken now (a crash loop, an OOM kill, zero ready endpoints); Is anything about to break (an HPA pinned at max, a single-replica service, :latest image tags); What do we do about it? Answering these questions well takes judgment, so it falls to infrastructure engineers or subject matter experts, but 90% of this work is mechanical triage that mostly comes back clean. This is the toil that burns people out and trains them to inadvertently skim past important alerts.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 21,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "3hate",
+      "text": "Part 2: What we built",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 20,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "902mb",
+      "text": "Proactive monitoring",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "318f",
+      "text": "A scheduler checks health every N minutes without waking the full agent. It collects raw cluster state through the Kubernetes Python client (zero LLM tokens), then makes one Claude Haiku call with forced tool-use to produce a structured health report that lands in Slack, sorted by severity.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 23,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "2ge16",
+      "text": "On-demand investigation",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6b6dr",
+      "text": "When an issue needs diagnosis, the orchestrator fans out to specialized subagents in parallel: pod-inspector, scaling-analyzer, performance-analyzer, log-analyzer, security-auditor, reliability-auditor, and more. Each reads the cluster independently before it synthesizes one prioritized report.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 16,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "75q1u",
+      "text": "The safety model",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4rg5k",
+      "text": "The agent can read the entire cluster but change nothing on its own. Every write (scaling a deployment, restarting a rollout, patching an HPA) lives inside a single change-executor subagent, and each write tool is gated by a human-in-the-loop (HITL) interrupt. The agent proposes a remediation, a person approves, rejects, or edits, right from a Slack message. Read is autonomous and writing is always gated through HITL. It’s enforced structurally and mirrored by in-cluster RBAC (cluster-wide read, tightly scoped write).",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 20,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "b7slk",
+      "text": "Architecture Diagram",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "1070t",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 33,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "e0kg4",
+      "text": "Part 3: How We Built It (and Why)",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e6sup",
+      "text": "Each choice below was a fork where the obvious path and the right path diverged.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 2,
+        "length": 11,
+        "offset": 41
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 29,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "1rfb3",
+      "text": "Deep Agents, not a raw loop. We build on Deep Agents (create_deep_agent()) over LangGraph, which gives us a planning loop (write_todos), first-class subagents, and built-in HITL interrupts out of the box, all things we'd otherwise need to hand-build. Our rule of thumb is to reach for the highest-level framework that doesn't fight you on the workflow you need to build.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 45,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "ar0tb",
+      "text": "Narrow subagents, not one omniscient prompt. Specialist agents each own a slice of the cluster, which buys parallelism, tighter context (fewer hallucinations), and the option to run well-scoped tasks on a cheaper model.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 44,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "8qmst",
+      "text": "Sonnet where it thinks and Haiku for scale. The synthesizing orchestrator runs on Claude Sonnet; the read-only subagents and the scheduled check run on Claude Haiku. Pay for intelligence only where it's needed.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 34,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "42dql",
+      "text": "The scheduler bypasses the agent. It used to run the full orchestrator (~20 model calls) just to confirm \"all healthy.\" Now it collects state in plain Python and makes one Haiku call. This approach achieves a 95 to 99% cost cut per check with no loss in catching issues. We reserve full power for on-demand investigations.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 51,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "c7081",
+      "text": "Give the human an approval they can actually read. The changes that are proposed need to be clear in all the components they affect. Scaling a deployment to 3 is legible in a glance; a helm upgrade is one click that rewrites dozens of resources you can't see from the approval prompt. So we kept write tools narrow and legible and deliberately withheld coarse, high-blast-radius ones, even useful ones. This gate protects production only when the human can truly judge what they're approving.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 36,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "ffjjg",
+      "text": "The read/write split is structural. Read and write tools live in separate modules, and write tools exist only inside the change-executor subagent behind an interrupt gate. The orchestrator literally can't access a write tool. In-cluster RBAC mirrors the same split.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 34,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "6057q",
+      "text": "Runs anywhere, no public ingress. The Kubernetes client auto-detects in-cluster vs. local (no kubectl binary in the image), and Slack runs over Socket Mode, an outbound WebSocket, so approvals flow with no inbound endpoint to expose. The container is non-root with a read-only root filesystem.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9bi37",
+      "text": "The through-line in our architecture is to keep things as simple and cost-effective as possible. We spend tokens, model power, and increase network surface only where it improves agent outcomes for the infrastructure we’re managing. That's what makes the agent cheap enough to run every few minutes and safe enough to point at production.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 42,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "f3v09",
+      "text": "Part 4: Why LangSmith Makes It Trustworthy",
+      "type": "header-one"
+     },
+     {
+      "data": {
+       "mentions": [
+        {
+         "fromIndex": 253,
+         "text": "traceable",
+         "toIndex": 263
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7nnuk",
+      "text": "Every decision in Part 2 runs as a LangSmith trace: the scheduled Haiku check, each subagent investigation, every read and proposed write. The Deep Agents and LangGraph pieces trace automatically; the scheduler's direct Anthropic calls are wrapped with @traceable.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 22,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "68lk5",
+      "text": "What the traces caught",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 50,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "gp1n",
+      "text": "The ~20-call scheduled check was a was llm waste. The scheduler redesign in Part 2 started with an investigation into the LangSmith per-run cost breakdown. We saw that checks coming back \"all healthy\" were quietly fanning out to ~20 Sonnet calls across subagents. Seeing the tokens and dollars per run pointed us toward the one-Haiku-call rewrite that cut costs 95 to 99%.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 1,
+        "offset": 0,
+        "style": "Bold"
+       },
+       {
+        "length": 38,
+        "offset": 2,
+        "style": "Bold"
+       }
+      ],
+      "key": "9ktc2",
+      "text": "A runaway loop is obvious from the trace. We'd watched another agent get stuck calling its filesystem grep/read_file tools in a tight loop and burn ~$5 before anyone noticed. In the trace, the same tool call was stacking up dozens of times down a single run. This told us to cap it, so the bot now runs under hard recursion, model-call, per-tool limits, and prompt caching on top.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 41,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "chsss",
+      "text": "A false positive showed up as a pattern. The scaling-analyzer kept flagging intentionally single-replica services as CRITICAL. The trace shows the exact snapshot the subagent saw and the reasoning that got there. It provides a view across all namespaces at once, so we were able to fix the behavior with a prompt change tied to direct evidence.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 32,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "72jgg",
+      "text": "Every HITL edit is graded data. The approve/edit/reject from Part 1's safety model attaches as feedback on that run. \"Proposed 10 replicas; human edited to 4\" is a labeled example on the highest-stakes call the agent makes. Every interaction with the agent is signal on the trace we can use to improve the agent and its recommendations.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 41,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "730sk",
+      "text": "From those findings to a regression suite",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "670ha",
+      "text": "Those labeled runs form the backbone of our evaluations. A misclassified pod or a missed OOM gets promoted into a LangSmith dataset with the correct answer attached, and every prompt or model tweak then runs against it with LLM-as-judge and code-based evaluators, so a change that regresses shows up as a red number and doesn't merge. The single-replica false positive above becomes a permanent test case for our eval suite.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 42,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "ar5f5",
+      "text": "LangSmith Engine: running that loop for us",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 3,
+        "length": 16,
+        "offset": 185
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "aokel",
+      "text": "The improvement loop above still relies on a human noticing undesirable behavior, finding the trace, and promoting it to a dataset. It’s time intensive for whoever maintains the agent. LangSmith Engine automates this manual work. It's like a proactive agent engineer that watches our tracing project in three stages.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "68arq",
+      "text": "Detect: it clusters related traces into ranked issues (e.g. \"the scaling-analyzer flags intentionally single-replica services as CRITICAL across six namespaces\" as one issue, not forty traces), and it does this reading our traces under zero data retention, so they never train anyone's model.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fv6m0",
+      "text": "Fix: it summarizes the failure, writes the prompt or code change, and opens it as a GitHub PR with a diff and explanation.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "31scp",
+      "text": "Prevent: it suggests online evaluators and dataset examples so the regression can't return.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "30ub8",
+      "text": "Engine has grouped our traces into open issues we had not filed ourselves. One example is that the scheduled health check was collecting no utilization data at all. The collector queried nodes, pods, warning events, HPAs, and deployments, and the analysis step was a single forced-tool call with no tools available, so the model couldn’t fetch what the collector skipped. Every hourly report raised a capacity question it structurally could not answer and handed it back to us as a recommended action like \"check pod CPU/memory metrics\". The kubectl_top_pods and kubectl_top_nodes capability was already in the repo for the interactive agent and had never been wired into the scheduled path. Engine proposed wiring pod and node metrics into the collector, reusing the existing unit parsing rather than inventing new logic, and scoped the change to the collector so the analysis prompt and the zero-token property stay untouched. It arrived as a pull request that was reviewed, added as an example to our dataset, tested against our dataset to prevent regressions and prove the fix worked, and then merged.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 19,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "fqift",
+      "text": "Part 5: What’s Next",
+      "type": "header-one"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 427,
+         "text": "https://github.com/langchain-samples/sre-agent",
+         "toIndex": 473
+        }
+       ]
+      },
+      "entityRanges": [
+       {
+        "key": 4,
+        "length": 46,
+        "offset": 427
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "c7f9s",
+      "text": "We will continue to use SRE Agent internally and have begun rolling this out to some current LangSmith customers. We’re actively working to develop it and expand its capabilities for Kubernetes and other parts of the stack. Some of the next improvements will be making the state durable for HITL, and making the monitoring loop stateful so it has memory of the recent incidents reported. It is open source and available here.\n\nhttps://github.com/langchain-samples/sre-agent . Feel free to try it out, contribute, or provide feedback.",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "4",
+      "value": {
+       "data": {
+        "url": "https://github.com/langchain-samples/sre-agent"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "entityKey": "cff5242f-58da-497c-88eb-3ca9d51be671",
+        "mediaItems": [
+         {
+          "localMediaId": "4",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2084996978207858688"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "url": "https://www.langchain.com/blog/how-we-build-an-autonomous-sre-agent-for-kubernetes-deployments?utm_source=twitter&utm_medium=social"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "entityKey": "ee8732db-d641-43d7-9131-5f4f49ca502e",
+        "url": "https://docs.langchain.com/oss/python/deepagents/overview"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "3",
+      "value": {
+       "data": {
+        "url": "https://docs.langchain.com/langsmith/engine-overview"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     }
+    ]
+   },
+   "media_entities": [
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHO9ltHPXoAAKAAIWDUnZ7FRwAAAA",
+     "media_id": "2084996978207858688",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.26,
+         "rgb": {
+          "blue": 16,
+          "green": 7,
+          "red": 3
+         }
+        },
+        {
+         "percentage": 0.44,
+         "rgb": {
+          "blue": 113,
+          "green": 97,
+          "red": 89
+         }
+        },
+        {
+         "percentage": 0.3,
+         "rgb": {
+          "blue": 80,
+          "green": 83,
+          "red": 55
+         }
+        }
+       ]
+      },
+      "original_img_height": 1657,
+      "original_img_url": "https://pbs.twimg.com/media/HO9ltHPXoAAqgDL.jpg",
+      "original_img_width": 4096
+     },
+     "media_key": "3_2084996978207858688"
+    }
+   ]
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

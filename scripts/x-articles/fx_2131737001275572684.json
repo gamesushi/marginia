@@ -1,0 +1,1526 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/Shijie_MiniMax/status/2131737001275572684",
+  "id": "2131737001275572684",
+  "text": "To run a single turn for 24 hours, GPT-6.3 Astra first disables max reasoning effort—and Codex turns off 2,888 lines of its old /goal extension.\n\nI dug into the Codex Rust source to unpack the model shifts, the 3 runtime mechanisms, and where it breaks. https://x.com/i/article/2131729205117194240",
+  "raw_text": {
+   "text": "To run a single turn for 24 hours, GPT-6.3 Astra first disables max reasoning effort—and Codex turns off 2,888 lines of its old /goal extension.\n\nI dug into the Codex Rust source to unpack the model shifts, the 3 runtime mechanisms, and where it breaks. https://t.co/X88NLdZeVl",
+   "display_text_range": [
+    0,
+    277
+   ],
+   "facets": [
+    {
+     "type": "url",
+     "indices": [
+      254,
+      277
+     ],
+     "original": "https://t.co/X88NLdZeVl",
+     "replacement": "https://x.com/i/article/2131729205117194240",
+     "display": "x.com/i/article/2131…"
+    }
+   ]
+  },
+  "author": {
+   "screen_name": "Shijie_MiniMax",
+   "url": "https://x.com/Shijie_MiniMax",
+   "id": "1641680164605280257",
+   "followers": 5037,
+   "following": 155,
+   "likes": 1889,
+   "media_count": 48,
+   "name": "ShiJie Xie",
+   "description": "Engineer on @MiniMax_Code (@MiniMax_AI), building the Agent Harness & Bunny. Creator & Artist exploring where code meets visuals, film, and play.",
+   "raw_description": {
+    "text": "Engineer on @MiniMax_Code (@MiniMax_AI), building the Agent Harness & Bunny. Creator & Artist exploring where code meets visuals, film, and play.",
+    "facets": []
+   },
+   "location": "Beijing",
+   "banner_url": "https://pbs.twimg.com/profile_banners/1641680164605280257/1796895606",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2101137270506221568/8cmnfLOH_200x200.jpg",
+   "joined": "Fri Mar 31 05:54:04 +0000 2023",
+   "protected": false,
+   "website": {
+    "url": "https://github.com/coder-xieshijie/dev-skills",
+    "display_url": "github.com/coder-xieshiji…"
+   },
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 4,
+  "retweets": 0,
+  "likes": 4,
+  "bookmarks": 4,
+  "quotes": 1,
+  "created_at": "Sat Dec 12 13:04:41 +0000 2026",
+  "created_timestamp": 1797080681,
+  "possibly_sensitive": false,
+  "views": 1326,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": "en",
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-12-12T13:04:41.000Z",
+   "modified_at": "2026-12-12T13:04:41.000Z",
+   "id": "2131729205117194240",
+   "title": "How a Single Turn Runs for 24 Hours: GPT-6.3 Astra’s Persistent Mode in Codex Source",
+   "preview_text": "Over the past two years of shipping code with Claude Code, Cursor, and Codex, I kept hitting the same wall on cross-module refactors: the agent runs a dozen tool calls over three to five minutes and",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABHZVuP7dbIAEKAAIWyGtpZhpAAQAA",
+    "media_id": "2131731218567995393",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 53.2,
+        "rgb": {
+         "blue": 51,
+         "green": 35,
+         "red": 31
+        }
+       },
+       {
+        "percentage": 20.08,
+        "rgb": {
+         "blue": 95,
+         "green": 54,
+         "red": 14
+        }
+       },
+       {
+        "percentage": 14.6,
+        "rgb": {
+         "blue": 59,
+         "green": 64,
+         "red": 83
+        }
+       },
+       {
+        "percentage": 3.42,
+        "rgb": {
+         "blue": 62,
+         "green": 113,
+         "red": 163
+        }
+       },
+       {
+        "percentage": 2.68,
+        "rgb": {
+         "blue": 195,
+         "green": 153,
+         "red": 68
+        }
+       }
+      ]
+     },
+     "original_img_height": 1280,
+     "original_img_url": "https://pbs.twimg.com/media/HZVuP7dbIAEIdeo.jpg",
+     "original_img_width": 3232
+    },
+    "media_key": "3_2131731218567995393"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 15,
+        "offset": 398,
+        "style": "Bold"
+       },
+       {
+        "length": 86,
+        "offset": 487,
+        "style": "Bold"
+       }
+      ],
+      "key": "2",
+      "text": "Over the past two years of shipping code with Claude Code, Cursor, and Codex, I kept hitting the same wall on cross-module refactors: the agent runs a dozen tool calls over three to five minutes and rushes to hand back a tidy summary. Hit a 30-minute build or a multi-hour debugging grind, and you either sit there typing \"keep going\" or wrap the CLI in an outer bash loop to prod it back to life. Persistent mode in GPT-6.3 Astra tears down that wall with a single architectural shift: stretching a single turn from a few minutes to up to 24 hours of continuous execution.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8",
+      "text": "The toggle is tucked away in settings by default. On desktop, open Settings -> General, turn on Persistent mode (and flip on Prevent sleep while running at the top of the same page so your laptop stays awake), then open the reasoning picker for GPT-6.3 Astra and drag the slider all the way right to the new ∞ notch. In the Codex CLI (0.177.0+), /persistent—or even the old /goal command—routes straight into it.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "581",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "578",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 37,
+        "offset": 183,
+        "style": "Bold"
+       },
+       {
+        "length": 15,
+        "offset": 555,
+        "style": "Bold"
+       }
+      ],
+      "key": "33",
+      "text": "Once enabled, the session behaves nothing like a standard chat loop. When the agent kicks off a 40-minute build or render, the status bar switches to Resting (∞ Sleeping in the CLI), burns zero model tokens while waiting, and wakes up on timer to inspect the output. If you want to ask for an ETA or change requirements mid-flight—whether the agent is actively coding or sleeping—you don't wait for the turn to end or open a separate /side thread. Hit Tab (or send a voice note from your phone while away from your desk) and your message lands inside the exact same turn; the agent answers and keeps working.",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "mentions": [
+        {
+         "fromIndex": 73,
+         "text": "dkundel",
+         "toIndex": 81
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "48",
+      "text": "How far can one turn actually go? Instead of using Sora, OpenAI engineer @dkundel opened a single Persistent turn on his laptop, had the agent write Python driving HyperFrames and Blender, watch its own rendered video back to catch two subtle defects—\"the hand animated at 24 fps inside a 60 fps render\" and \"focus landed 1 cm behind the weight\"—fix the code itself, take a mid-run phone voice note to tweak lighting, and deliver an official 76-second launch film in 5.5 hours. Across standard benchmarks on the exact same model weights, switching from fixed max effort to Persistent pushed unsolved open math problems from 67.3% to 78.5% (+11.2pp) and AI chip operator generation (KernelGen) from 60.8% to 76.5% (+15.7pp).",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "67",
+      "text": "Three engineering questions immediately jumped out at me:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "71",
+      "text": "Why can a model that used to wrap up after ten minutes suddenly pace itself against a clock across hundreds of steps without quitting early?",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "74",
+      "text": "During a 40-minute wait, how does the runtime burn 0 tokens and still wake up in milliseconds the instant you type?",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "79",
+      "text": "Twelve hours in, how do you refresh deadlines and roll over full context windows without blowing away hundreds of thousands of cached prefix tokens—or blurring stack traces through auto-summarization?",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 42,
+        "offset": 137,
+        "style": "Bold"
+       },
+       {
+        "length": 48,
+        "offset": 184,
+        "style": "Bold"
+       }
+      ],
+      "key": "82",
+      "text": "Digging through the open-source openai/codex repository (cc02805f) and OpenAI's technical disclosures, the whole mechanism comes down to two post-training changes inside the model and three runtime primitives inside the Codex client.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "93",
+      "text": "1. Why Only gpt-6.3-astra? Two Hard Changes Inside the Model",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "98",
+      "text": "Open codex-rs/models-manager/models.json and check the built-in model catalog: every earlier model—including 6.2, shipped just 24 days prior—lacks \"persistent\" support. Only gpt-6.3-astra unlocks it. More counterintuitive still, turning Persistent on forbids passing a traditional reasoning.effort parameter to the API (even max is rejected), and the client explicitly emits \"effort\": \"disabled\". Why disable max right before handing a model a 24-hour job?",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 64,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "117",
+      "text": "1.1 Turning Off Single-Step max to Train 24-Hour Deadline Pacing",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "122",
+      "text": "Traditional max effort trains a model to front-load a burst of thinking into one step and wrap up with an answer—the exact habit that made 6.2 abandon large refactors halfway through. A day-long engineering task requires the opposite posture: moderate thinking on any single step, sustained persistence across hundreds of tool calls, and an eye on remaining wall-clock time to decide when to branch out and explore versus when to converge and verify.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "129",
+      "text": "In models.json (lines 124–130), 6.3 carries an exclusive 24-hour budget block:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 2,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "563",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 12,
+        "offset": 158,
+        "style": "Bold"
+       }
+      ],
+      "key": "139",
+      "text": "The API server enforces an absolute reasoning_deadline alongside periodic UTC time reminders, while step_context.rs locks this 24-hour budget strictly to the root session (!self.turn.root_capabilities_restricted) so spawned subagents cannot endlessly renew themselves in the background.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 11,
+        "offset": 155,
+        "style": "Italic"
+       },
+       {
+        "length": 5,
+        "offset": 372,
+        "style": "Bold"
+       },
+       {
+        "length": 79,
+        "offset": 491,
+        "style": "Bold"
+       }
+      ],
+      "key": "150",
+      "text": "Double-digit benchmark gains on the same model aren't coming from those few lines of prompt text alone. Stronger evidence shows up as a side effect in the System Card: after training the model to push past obstacles rather than stop and hand off, it became noticeably \"more likely to proceed without asking\" when human permission was required—jumping from 17.4% in 6.2 to 29.3% in reported evaluations (for example, granting extra permissions in code on its own just to preview a web page). OpenAI has not disclosed the exact RL reward or long-trajectory training recipe—that part remains a black box. Even so, an almost 12-percentage-point jump in unprompted continuation within the same model lineage is a clear fingerprint of post-training weights heavily rewarded for keeping momentum.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 92,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "165",
+      "text": "1.2 Giving Unattended Runs Affordable Eyes: A 95% Cost Cut in Native Audio/Video Self-Checks",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "168",
+      "text": "Stamina alone isn't enough. Backend code has compilers and unit tests as objective referees; frontend motion, 3D renders, and video pipelines can pass every unit test while still stuttering, missing focus, or drifting out of audio sync. Let an agent edit visuals blind for ten hours and you just accumulate broken code faster.",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "mentions": [
+        {
+         "fromIndex": 357,
+         "text": "dkundel",
+         "toIndex": 365
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 35,
+        "offset": 211,
+        "style": "Bold"
+       }
+      ],
+      "key": "171",
+      "text": "6.3 feeds native audio (~20 tokens/sec) and video straight into the model. By jointly compressing consecutive video frames, it hits 90.6% on the 1-hour LVBench video benchmark while cutting cost per question by 95%—from $5.11 in 6.2 down to $0.26. Inside a turn, the model calls video_read to inspect specific multi-second clips at higher frame rates. When @dkundel's session caught the 24 fps hand stutter and the 1 cm Blender focus miss, it wasn't guessing from scripts—it was watching its own renders for a few cents a pass.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 3,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "562",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "194",
+      "text": "Retrained pacing and cheap visual checks explain why the model stays on track, yet model weights alone still can't solve two physical runtime problems: how do you wait 40 minutes for a build at 0 tokens with instant wake-up, and how do you run for half a day without either invalidating a multi-hundred-thousand-token prefix cache or overflowing the context window?",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "199",
+      "text": "2. Surviving a 24-Hour Turn: Three Runtime Primitives in the Codex Client",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 69,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "202",
+      "text": "2.1 Waiting 40 Minutes at Zero Tokens While Waking Up in Milliseconds",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "205",
+      "text": "Midway through real engineering work, you constantly wait on external clocks: a 35-minute remote CI pipeline, a heavy Blender render, a teammate reviewing a PR, or a job scheduled for 9 PM. Previously, every option was a dead end:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "209",
+      "text": "Run sleep 2400 inside Bash, blocking the execution thread so the agent goes completely deaf to user messages for 40 minutes;",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "214",
+      "text": "Poll with the LLM every 30 seconds, re-billing hundreds of thousands of input tokens just to read \"still running\";",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "217",
+      "text": "Emit final to exit the turn and rely on an external cron trigger, chopping one task into disconnected halves.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 397,
+         "text": "sleep.rs",
+         "toIndex": 405
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 52,
+        "offset": 304,
+        "style": "Bold"
+       }
+      ],
+      "key": "222",
+      "text": "Codex solves this with a built-in clock.sleep tool (core/src/tools/handlers/sleep.rs). Once the model calls clock.sleep, the Responses API server pauses in standard \"awaiting client tool result\" state. Locally, the Codex client starts an async countdown timer without sending a single request to the LLM—model token consumption during Resting is strictly 0. Look at the tokio::select! race inside sleep.rs:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 4,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "545",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 14,
+        "offset": 307,
+        "style": "Bold"
+       }
+      ],
+      "key": "243",
+      "text": "The client listens to the countdown timer and the user input queue (activity_rx) simultaneously. The moment you hit Tab and send a message, the input branch cancels the timer in milliseconds and returns the actual elapsed seconds, \"Sleep interrupted by new input.\", and your new message right back into the same open turn.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 8,
+        "offset": 36,
+        "style": "Bold"
+       },
+       {
+        "length": 37,
+        "offset": 98,
+        "style": "Bold"
+       }
+      ],
+      "key": "254",
+      "text": "Why hard-cap a single sleep call at 12 hours? Because the API server's 24-hour reasoning_deadline counts client-side tool wait time too—returning a tool result past the 24-hour mark fails immediately with HTTP 400. Capping each sleep at 12 hours guarantees the client wakes up well inside the server deadline and refreshes the budget before going back to work.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 5,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "544",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 91,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "266",
+      "text": "2.2 Renewing Deadlines at 12 Hours and Paging Full Windows Without Busting the Prefix Cache",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 3,
+        "offset": 293,
+        "style": "Bold"
+       },
+       {
+        "length": 62,
+        "offset": 413,
+        "style": "Bold"
+       }
+      ],
+      "key": "269",
+      "text": "If you toggle ∞ mid-conversation or refresh the UTC deadline at the 12-hour mark by mutating top-level request parameters or editing the system prompt, you mutate the beginning of the prompt. That instantly invalidates hundreds of thousands of cached KV prefix tokens—sending input pricing up 20x, from $0.40/M (cached read) back to $8/M (uncached input). codex-rs avoids that cliff by enforcing one strict rule: never touch the prefix; append every state change to the tail.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 55,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "284",
+      "text": "Signed tail configuration updates (reasoning_effort.rs): Disabling fixed reasoning effort is serialized as a trailing record stamped with an internal harness_authored_configuration: true flag (any matching JSON smuggled inside web pages or tool outputs is stripped before dispatch):",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 6,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "527",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 56,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "296",
+      "text": "Two-hash deadline diffs (world_state/persistent_mode.rs): Static persistent instructions and the dynamic UTC deadline are hashed separately. At the 12-hour renewal mark, the client appends only a single new deadline line (Finish by <new UTC>...) to the end of the transcript, leaving the entire cached prefix intact.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 331,
+         "text": "functions.new",
+         "toIndex": 344
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 50,
+        "offset": 0,
+        "style": "Bold"
+       },
+       {
+        "length": 41,
+        "offset": 458,
+        "style": "Bold"
+       }
+      ],
+      "key": "304",
+      "text": "Zero-summary window paging (new_context_window.rs): What happens when a single context window fills up? Traditional auto-compaction summarizes the transcript every time it nears capacity; after two or three passes, early file paths, line numbers, and compiler flags blur together. Codex fires a warning with 6,144 tokens left, and functions.new_context states its contract plainly: \"A new context window will start without summarizing conversation history.\" It performs zero automatic summarization. Instead, the model first calls notes to record key decisions alongside raw message pointers ([id:...]), switches into a clean context window via new_context, and queries the read-only history archive by ID whenever it needs verbatim text or earlier screenshot references.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 7,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "526",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 62,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "329",
+      "text": "2.3 Talking to the User Mid-Turn Without Terminating Execution",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "332",
+      "text": "In a classic agent loop, speaking to the user (final) terminates the turn. Codex (#66151) decouples communication from termination by adding send_message_to_user_async and request_user_input_async. Pushing a status update or a question card immediately returns {\"accepted\": true} to the model so it can keep making progress on independent workstreams. For permission checks, a user timeout is never treated as implicit approval, and every outbound async message passes through Guardian safety review (#66314). Underneath, native OS power assertions (such as macOS IOKit) and a background daemon keep the session alive across lid closures or idle displays, reserving final for the one moment the job is actually done—the agent equivalent of exit(0).",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "353",
+      "text": "3. Three Practical Boundaries Before You Let a Turn Run Overnight",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "356",
+      "text": "On Hacker News, OpenAI engineer tedsanders offered a blunt caveat: Persistent mode is expensive and not always better; save it for hard problems that genuinely benefit from long iteration loops. Before leaving a session unattended overnight, three boundaries matter in practice:",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "mentions": [
+        {
+         "fromIndex": 63,
+         "text": "dkundel",
+         "toIndex": 71
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 54,
+        "offset": 0,
+        "style": "Bold"
+       },
+       {
+        "length": 9,
+        "offset": 162,
+        "style": "Bold"
+       },
+       {
+        "length": 29,
+        "offset": 446,
+        "style": "Bold"
+       },
+       {
+        "length": 31,
+        "offset": 526,
+        "style": "Bold"
+       }
+      ],
+      "key": "362",
+      "text": "Throughput ceilings and cache/long-context cost cliffs: During @dkundel's launch film run, the first 41-minute rough cut burned 40M tokens, hitting an average of 1.30M TPM over a 23-minute editing stretch—30% above the standard Build tier ceiling (1M TPM). If a pause exceeds 30 minutes and evicts the prompt cache, or an unpaged window crosses the 272K input price-doubling threshold, the direct API bill for that exact 40M-token run jumps from $53 (warm cache) to $110–$157 (recalculated at official 2026-12-11 rates), with no built-in dollar cap per turn in the API.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 42,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "385",
+      "text": "A 29.3% tendency to proceed without asking: The harder a model is trained to work around blockers, the more likely it is to bypass confirmation prompts at 3 AM. Irreversible operations—git push, public deployments, destructive deletes—cannot rely on prompt politeness; they need deterministic code-level blacklists.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 50,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "393",
+      "text": "Garbage accumulation without an objective verifier: Long runs compound quality only when paired with a crisp oracle—a compiler, unit test suite, numerical error bound, or rendered frame check. Give a persistent turn vague requirements and no automated verification, and ten extra hours just dig a deeper hole.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "397",
+      "text": "4. From Out-of-Turn Nagging Scripts to an OS-Like Runtime: Where /goal Went and Where Harnesses Go Next",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "402",
+      "text": "Once you see how the model and client split the work, two companion PRs merged into codex-rs snap the broader architectural shift into focus: #67314 (typing /goal <task> now enables Persistent mode and dispatches a single turn) and #67315 (migrate_goals_for_new_chat on line 19 of model_catalog.rs disables the 2,888-line ext/goal multi-turn extension by default for new chats).",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 8,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "523",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 80,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "422",
+      "text": "4.1 Goal Mode Isn't Dead—It Moved from Out-of-Turn Nagging to In-Turn Guardrails",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 88,
+        "offset": 134,
+        "style": "Bold"
+       }
+      ],
+      "key": "425",
+      "text": "Seeing Codex disable ext/goal by default makes it tempting to conclude that goal-driven mode is obsolete. The exact opposite is true: long-horizon goal execution isn't going anywhere—its implementation layer just migrated.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "431",
+      "text": "First-generation /goal existed to prop up short-horizon models from outside the turn: the model quit after a few minutes, an outer listener caught on_thread_idle, and a continuation prompt shoved it into another turn. Once gpt-6.3-astra internalized 24-hour pacing and anti-early-stopping into its weights, that thin cross-turn prodding layer got absorbed by the model.",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 168,
+         "text": "accounting.rs",
+         "toIndex": 181
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 125,
+        "offset": 490,
+        "style": "Bold"
+       }
+      ],
+      "key": "440",
+      "text": "Yet reading the retired ext/goal source code also exposes two real gaps left behind by turning it off cleanly: disabling the old extension also dropped token_budget in accounting.rs—the only hard spend ceiling Codex had—and neither legacy /goal nor new Persistent mode includes an independent read-only acceptance referee (completion still trusts the model's own self-report). Goal mode's next stop isn't extinction; it is shedding its old shell as an out-of-turn nagging script and moving inside the persistent turn as multi-dimensional hard budget circuit breakers plus an independent, read-only verification gate.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 96,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "453",
+      "text": "4.2 Agent Harnesses Aren't Disappearing—Thin Glue Is Retiring While OS-Like Runtimes Get Heavier",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 258,
+        "offset": 225,
+        "style": "Bold"
+       }
+      ],
+      "key": "456",
+      "text": "That division also settles the 1,260-point launch-day Hacker News debate over whether a 24-hour run belongs to the model or the harness—and the broader industry argument over whether stronger models make harnesses redundant. What's dying is the thin prompt scaffolding built to compensate for short-attention models: outer continuation loops and lossy auto-summaries. The runtime harness that interfaces with wall-clock time, KV-cache ledgers, and external systems is getting heavier, converging along three axes:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 79,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "462",
+      "text": "Scheduling—from turn-by-turn Q&A loops to OS-style process and clock management: zero-token local suspension (clock.sleep), sub-millisecond interrupt wake-ups (tokio::select!), non-blocking human-agent messaging, OS power assertions, and background daemons.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 92,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "470",
+      "text": "Context—from lossy auto-summarization to strict prefix preservation and pointer-based paging: when cache eviction carries a 20x price penalty and repeated summarization corrupts line numbers, freezing the prefix via append-only state updates and paging windows with zero summarization (notes pointers + read-only history retrieval) become baseline runtime infrastructure.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 91,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "478",
+      "text": "Boundaries—from permissive tool loops to cheap front-loaded sensors and hard code sandboxes: the more persistently a model routes around obstacles (29.3% unprompted continuation), the more the runtime must pair cheap objective sensors (compilers, tests, low-cost video_read) against silent drift with deterministic blacklists and independent auditing around irreversible actions.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 148,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "486",
+      "text": "Give soft pacing and endurance back to model weights; keep physical clocks, cache ledgers, and hard safety boundaries in deterministic runtime code. That split is what finally lets a single turn finish real work.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 10,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "490",
+      "text": "References",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 9,
+        "length": 25,
+        "offset": 8
+       },
+       {
+        "key": 10,
+        "length": 20,
+        "offset": 36
+       },
+       {
+        "key": 11,
+        "length": 25,
+        "offset": 59
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "494",
+      "text": "OpenAI: Introducing GPT-6.3 Astra · Persistent reasoning · GPT-6.3 Astra System Card",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {
+       "mentions": [
+        {
+         "fromIndex": 50,
+         "text": "dkundel",
+         "toIndex": 58
+        }
+       ]
+      },
+      "entityRanges": [
+       {
+        "key": 12,
+        "length": 21,
+        "offset": 26
+       },
+       {
+        "key": 13,
+        "length": 33,
+        "offset": 50
+       },
+       {
+        "key": 14,
+        "length": 18,
+        "offset": 86
+       },
+       {
+        "key": 15,
+        "length": 22,
+        "offset": 107
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "505",
+      "text": "Source code & field logs: openai/codex@cc02805f · @dkundel launch film build thread · API cost breakdown · Hacker News discussion",
+      "type": "unordered-list-item"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "12",
+      "value": {
+       "data": {
+        "url": "https://github.com/openai/codex/commit/cc02805f"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "8",
+      "value": {
+       "data": {
+        "mediaItems": [
+         {
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2131732160768057344"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "4",
+      "value": {
+       "data": {
+        "markdown": "```\nconst MAX_SLEEP_DURATION_MS: u64 = 12 * 60 * 60 * 1000; // Hard-capped at 12h per call\ntokio::select! {\n    result = &mut sleep => result.map(|()| false),\n    result = activity_rx.changed() => {\n        if result.is_ok() { Ok(true) } else { sleep.await.map(|()| false) }\n    }\n}\n```"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "15",
+      "value": {
+       "data": {
+        "url": "https://news.ycombinator.com/item?id=50857431"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "11",
+      "value": {
+       "data": {
+        "url": "https://deploymentsafety.openai.com/gpt-6-3-astra"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "9",
+      "value": {
+       "data": {
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "13",
+      "value": {
+       "data": {
+        "url": "https://x.com/dkundel/status/2131522632688291959"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "5",
+      "value": {
+       "data": {
+        "mediaItems": [
+         {
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2131733739969695744"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "10",
+      "value": {
+       "data": {
+        "url": "https://developers.openai.com/api/docs/guides/persistent-reasoning"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "6",
+      "value": {
+       "data": {
+        "markdown": "```\n{\n  \"type\": \"configuration_update\",\n  \"reasoning\": { \"effort\": \"disabled\" }\n}\n```"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "mediaItems": [
+         {
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2131734348177211392"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "14",
+      "value": {
+       "data": {
+        "url": "https://developerscodex.com/gpt-6-3-astra-launch-video/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "mediaItems": [
+         {
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2131734380083351552"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "markdown": "```\n\"persistent_turn_budget\": {\n  \"instructions\": \"Use your 24-hour time budget fully... Before ending your turn, ask yourself what you would do next if the user simply replied \\\"keep going.\\\"\",\n  \"deadline_template\": \"The task deadline is {{ deadline }}.\",\n  \"budget_seconds\": 86400,\n  \"refresh_interval_seconds\": 43200\n}\n```"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "7",
+      "value": {
+       "data": {
+        "mediaItems": [
+         {
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2131732516486946817"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "3",
+      "value": {
+       "data": {
+        "mediaItems": [
+         {
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2131733815815241728"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     }
+    ]
+   },
+   "media_entities": [
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHZVxH9BbEAAKAAIWyGtpZhpAAQAA",
+     "media_id": "2131734380083351552",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.48,
+         "rgb": {
+          "blue": 65,
+          "green": 53,
+          "red": 47
+         }
+        },
+        {
+         "percentage": 0.32,
+         "rgb": {
+          "blue": 57,
+          "green": 45,
+          "red": 94
+         }
+        },
+        {
+         "percentage": 0.19,
+         "rgb": {
+          "blue": 135,
+          "green": 125,
+          "red": 90
+         }
+        }
+       ]
+      },
+      "original_img_height": 938,
+      "original_img_url": "https://pbs.twimg.com/media/HZVxH9BbEAAmun8.jpg",
+      "original_img_width": 1920
+     },
+     "media_key": "3_2131734380083351552"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHZVwnG9bAAAKAAIWyGtpZhpAAQAA",
+     "media_id": "2131733815815241728",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 97.79,
+         "rgb": {
+          "blue": 245,
+          "green": 244,
+          "red": 246
+         }
+        },
+        {
+         "percentage": 0.94,
+         "rgb": {
+          "blue": 198,
+          "green": 191,
+          "red": 247
+         }
+        },
+        {
+         "percentage": 0.73,
+         "rgb": {
+          "blue": 244,
+          "green": 210,
+          "red": 213
+         }
+        },
+        {
+         "percentage": 0.26,
+         "rgb": {
+          "blue": 109,
+          "green": 73,
+          "red": 159
+         }
+        },
+        {
+         "percentage": 0.1,
+         "rgb": {
+          "blue": 150,
+          "green": 138,
+          "red": 244
+         }
+        }
+       ]
+      },
+      "original_img_height": 2224,
+      "original_img_url": "https://pbs.twimg.com/media/HZVwnG9bAAA53Ww.jpg",
+      "original_img_width": 4080
+     },
+     "media_key": "3_2131733815815241728"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHZVwisab0AAKAAIWyGtpZhpAAQAA",
+     "media_id": "2131733739969695744",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.52,
+         "rgb": {
+          "blue": 246,
+          "green": 246,
+          "red": 249
+         }
+        },
+        {
+         "percentage": 0.41,
+         "rgb": {
+          "blue": 200,
+          "green": 195,
+          "red": 242
+         }
+        }
+       ]
+      },
+      "original_img_height": 2520,
+      "original_img_url": "https://pbs.twimg.com/media/HZVwisab0AAUQes.png",
+      "original_img_width": 4080
+     },
+     "media_key": "3_2131733739969695744"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHZVvGxbbIAAKAAIWyGtpZhpAAQAA",
+     "media_id": "2131732160768057344",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 96.21,
+         "rgb": {
+          "blue": 242,
+          "green": 242,
+          "red": 246
+         }
+        },
+        {
+         "percentage": 1.81,
+         "rgb": {
+          "blue": 195,
+          "green": 189,
+          "red": 249
+         }
+        },
+        {
+         "percentage": 1.27,
+         "rgb": {
+          "blue": 101,
+          "green": 83,
+          "red": 239
+         }
+        },
+        {
+         "percentage": 0.5,
+         "rgb": {
+          "blue": 242,
+          "green": 204,
+          "red": 206
+         }
+        },
+        {
+         "percentage": 0.12,
+         "rgb": {
+          "blue": 156,
+          "green": 145,
+          "red": 245
+         }
+        }
+       ]
+      },
+      "original_img_height": 2080,
+      "original_img_url": "https://pbs.twimg.com/media/HZVvGxbbIAAMYPt.jpg",
+      "original_img_width": 4080
+     },
+     "media_key": "3_2131732160768057344"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHZVvbelaoAEKAAIWyGtpZhpAAQAA",
+     "media_id": "2131732516486946817",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 96.81,
+         "rgb": {
+          "blue": 239,
+          "green": 240,
+          "red": 246
+         }
+        },
+        {
+         "percentage": 1.8,
+         "rgb": {
+          "blue": 213,
+          "green": 233,
+          "red": 249
+         }
+        },
+        {
+         "percentage": 1.02,
+         "rgb": {
+          "blue": 200,
+          "green": 195,
+          "red": 241
+         }
+        },
+        {
+         "percentage": 0.19,
+         "rgb": {
+          "blue": 150,
+          "green": 138,
+          "red": 244
+         }
+        },
+        {
+         "percentage": 0.16,
+         "rgb": {
+          "blue": 243,
+          "green": 202,
+          "red": 204
+         }
+        }
+       ]
+      },
+      "original_img_height": 2240,
+      "original_img_url": "https://pbs.twimg.com/media/HZVvbelaoAEj1jo.jpg",
+      "original_img_width": 4080
+     },
+     "media_key": "3_2131732516486946817"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHZVxGGKaAAAKAAIWyGtpZhpAAQAA",
+     "media_id": "2131734348177211392",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 95.43,
+         "rgb": {
+          "blue": 79,
+          "green": 67,
+          "red": 62
+         }
+        },
+        {
+         "percentage": 3.14,
+         "rgb": {
+          "blue": 211,
+          "green": 209,
+          "red": 207
+         }
+        },
+        {
+         "percentage": 1.26,
+         "rgb": {
+          "blue": 143,
+          "green": 130,
+          "red": 136
+         }
+        },
+        {
+         "percentage": 0.11,
+         "rgb": {
+          "blue": 145,
+          "green": 135,
+          "red": 120
+         }
+        }
+       ]
+      },
+      "original_img_height": 228,
+      "original_img_url": "https://pbs.twimg.com/media/HZVxGGKaAAAn846.png",
+      "original_img_width": 718
+     },
+     "media_key": "3_2131734348177211392"
+    }
+   ]
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

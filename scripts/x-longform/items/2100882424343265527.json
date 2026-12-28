@@ -1,0 +1,1131 @@
+{
+ "id": "2100882424343265527",
+ "title": "How To Fine-Tune a Small LLM on Your Own Data (Full Guide)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "You do not need a 70B model."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "You do not need $100,000 in compute."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "You do not need a machine learning team."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "A 1.5B parameter model fine-tuned on 200-500 good examples can outperform a frontier model prompted generically at your specific task."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "This is the complete guide."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Data collection. Cleaning. Dataset creation. QLoRA training. Google Colab. Evaluation. Deployment."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Working code at every step."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Save this. Feed it to AI and fine tune your data."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "## Actual goal of fine-tuning"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Most people think fine-tuning makes a model smarter."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "It does not."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Fine-tuning makes a model consistently better at one narrow task."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "That is the whole value proposition."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Here is the example we will use throughout this guide:"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "A model that accepts a startup brief like this:"
+  },
+  {
+   "i": 17,
+   "kind": "markdown",
+   "text": "```plaintext\nWe help independent clinics reduce missed appointments\nwith automated reminders, scheduling workflows, and\npatient follow-up. Raising a seed round to expand\nthe product and sales team.\n```"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "And produces funding-pitch copy like this:"
+  },
+  {
+   "i": 19,
+   "kind": "markdown",
+   "text": "```plaintext\nIndependent clinics lose revenue every week because\nappointment reminders and rescheduling are handled manually.\n\nOur platform gives clinics one workflow for reducing\nmissed appointments without requiring additional\nadministrative staff.\n\nWe are starting with small and mid-sized clinics,\nwhere operational inefficiency is expensive but\nexisting software is often fragmented.\n```"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Clean. Grounded. No invented metrics. No forced slide structure."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "A 1.5B model doing this reliably is more valuable than a 70B model doing it inconsistently."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "That is the bet we are making."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "## Fine-tuning is not your first step"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Before you train anything, build three baselines:"
+  },
+  {
+   "i": 26,
+   "kind": "markdown",
+   "text": "```plaintext\nBaseline 1: Strong prompt-only\nBaseline 2: Prompt + retrieval (RAG)\nBaseline 3: Fine-tuned model\n```"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "Fine-tuning can improve: tone, structure, consistency, domain vocabulary, instruction compliance."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Fine-tuning cannot reliably give the model current market data, competitor intelligence, or real-time facts."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "If your model needs to know current market sizes or funding trends, use retrieval. Not training."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "The architecture that works:"
+  },
+  {
+   "i": 31,
+   "kind": "markdown",
+   "text": "```plaintext\nstartup brief\n      ↓\noptional retrieval (market data, evidence)\n      ↓\nsmall fine-tuned model\n      ↓\nplain-text output\n```"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Only start fine-tuning after your prompt-only baseline fails at something specific."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "## Step 1 — Pick a small base model"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Start between 0.5B and 3B parameters."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Good starting points:"
+  },
+  {
+   "i": 37,
+   "kind": "markdown",
+   "text": "```plaintext\nQwen/Qwen2.5-1.5B-Instruct    ← start here\nQwen/Qwen3-0.6B\nHuggingFaceTB/SmolLM2-1.7B-Instruct\n```"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "For this guide: Qwen/Qwen2.5-1.5B-Instruct"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Small enough for QLoRA on a T4 GPU. Large enough for useful business writing."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Do not start with 7B or 14B. Larger models mean:"
+  },
+  {
+   "i": 41,
+   "kind": "markdown",
+   "text": "```plaintext\nHigher GPU memory requirements\nLonger training time\nHigher serving cost\nMore operational complexity\nHigher risk of overfitting a small dataset\n```"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "The smaller model first. Upgrade only if it fails evaluation."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "## Step 2 — Data rights before scraping anything"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "This is the step everyone skips."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "And it is the most dangerous one."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Public availability does not mean training permission."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "For every data source, record this before downloading a single file:"
+  },
+  {
+   "i": 49,
+   "kind": "markdown",
+   "text": "```python\nsource_record = {\n    \"source_id\": \"awesome-pitch-decks\",\n    \"source_url\": \"https://github.com/...\",\n    \"owner\": \"...\",\n    \"rights_status\": \"approved\",   # not assumed\n    \"permission_scope\": \"training\",\n    \"commercial_use_permitted\": True,\n    \"redistribution_permitted\": False,\n    \"rights_reviewed_at\": \"2026-09-17\",\n    \"private_evidence_ref\": \"private://permissions/...\"\n}\n```"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "What goes in your public GitHub repo:"
+  },
+  {
+   "i": 51,
+   "kind": "markdown",
+   "text": "```plaintext\n✓ Source metadata\n✓ File hashes\n✓ Processing code\n✓ Dataset schemas\n✓ Evaluation code\n```"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "What stays private:"
+  },
+  {
+   "i": 53,
+   "kind": "markdown",
+   "text": "```plaintext\n✗ Raw PDFs\n✗ OCR output\n✗ Human gold transcriptions\n✗ Permission emails\n✗ User-submitted data\n```"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "Get this right first. The rest is just engineering."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "## Step 3 — Download data reproducibly"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "Never blindly crawl. Use an explicit allowlist of approved URLs."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "For every file:"
+  },
+  {
+   "i": 59,
+   "kind": "markdown",
+   "text": "```python\nfrom pathlib import Path\nimport hashlib, json, time, requests\n\nAPPROVED_URLS = [\n    # Only URLs you have permission to process\n    \"https://example.com/approved-pitch-deck.pdf\",\n]\n\nRAW_DIR = Path(\"data/raw/approved-source\")\nRAW_DIR.mkdir(parents=True, exist_ok=True)\n\n\ndef sha256_file(path: Path) -> str:\n    digest = hashlib.sha256()\n    with path.open(\"rb\") as f:\n        for chunk in iter(lambda: f.read(1024 * 1024), b\"\"):\n            digest.update(chunk)\n    return digest.hexdigest()\n\n\nmanifest = []\n\nfor url in APPROVED_URLS:\n    filename = url.rstrip(\"/\").split(\"/\")[-1] or \"download.pdf\"\n    destination = RAW_DIR / filename\n\n    response = requests.get(url, timeout=60,\n        headers={\"User-Agent\": \"my-project/1.0\"})\n    response.raise_for_status()\n\n    # Verify it is actually a PDF\n    if not response.content.startswith(b\"%PDF-\"):\n        raise ValueError(f\"Not a PDF: {url}\")\n\n    destination.write_bytes(response.content)\n\n    manifest.append({\n        \"url\": url,\n        \"filename\": filename,\n        \"sha256\": sha256_file(destination),\n        \"bytes\": destination.stat().st_size,\n        \"downloaded_at\": time.strftime(\"%Y-%m-%dT%H:%M:%SZ\"),\n    })\n\nPath(\"data/raw/download-manifest.json\").write_text(\n    json.dumps(manifest, indent=2) + \"\\n\", encoding=\"utf-8\"\n)\n```"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Every file gets: a hash, a timestamp, a manifest entry."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Duplicates skipped by content hash. No silent re-downloads."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "## Step 4 — Extract text from PDFs and OCR"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Pitch decks are hard documents."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Large text. Tiny footnotes. Charts. Tables. Rotated text. Numbers embedded in images. Multiple columns."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "Use a cascade:"
+  },
+  {
+   "i": 67,
+   "kind": "markdown",
+   "text": "```plaintext\n1. Try native PDF text extraction\n         ↓\n   Enough text? → keep it\n         ↓ no\n2. Layout-aware OCR (Docling, PaddleOCR)\n         ↓\n   Good result? → keep it\n         ↓ no\n3. Second OCR engine or manual review\n```"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Record everything — including failures:"
+  },
+  {
+   "i": 69,
+   "kind": "markdown",
+   "text": "```plaintext\npage_record = {\n    \"document_sha256\": \"...\",\n    \"page_number\": 12,\n    \"native_characters\": 0,\n    \"machine_draft_text\": \"...\",\n    \"machine_draft_engine\": \"docling\",\n    \"machine_draft_status\": \"drafted\",\n    \"machine_draft_latency_ms\": 842.4,\n    \"review_status\": \"machine_draft_unverified\",\n    \"gold_text\": \"\",   # empty until human-reviewed\n}\n```"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Critical rule: do not silently drop pages where OCR returns nothing."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Empty results are your hardest cases. They tell you where the pipeline breaks."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Machine draft ≠ ground truth. Never conflate them."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "## Step 5 — Clean the text without destroying it"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Cleaning means removing extraction noise. Not making it \"nicer.\""
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "Safe operations:"
+  },
+  {
+   "i": 77,
+   "kind": "markdown",
+   "text": "```python\nimport re\nimport unicodedata\n\n\ndef clean_text(text: str) -> str:\n    text = unicodedata.normalize(\"NFKC\", text)\n    text = text.replace(\"\\x00\", \"\")           # null bytes\n    text = text.replace(\"\\u00a0\", \" \")        # non-breaking spaces\n    text = re.sub(r\"[ \\t]+\", \" \", text)       # repeated spaces\n    text = re.sub(r\"\\n{3,}\", \"\\n\\n\", text)    # excessive blank lines\n    return text.strip()\n```"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "Never auto-correct numbers."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "If OCR returns $12.SM instead of $12.5M — send it to review. Do not fix it with a language model."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "A model trained on wrong numbers will produce fluent but financially incorrect output."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Track every numeric string separately:"
+  },
+  {
+   "i": 82,
+   "kind": "markdown",
+   "text": "```python\nimport re\n\nNUMBER_PATTERN = re.compile(\n    r\"(?<!\\w)(?:[$€£₹]?\\s*)?\\d[\\d,.]*(?:\\.\\d+)?(?:\\s*[%xXMBKmk])?\"\n)\n\nnumbers = NUMBER_PATTERN.findall(text)\n# [\"$12.5M\", \"80%\", \"38%\", \"2024\"]\n```"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "Numbers get evaluated independently from text quality. Always."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "## Step 6 — Build the training dataset"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "Raw pitch deck pages are not training data."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "A deck page might contain a slogan, a chart, a legal disclaimer, or a logo wall."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "Your training task is:"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "startup brief → funding-pitch copy"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "Not:"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "PDF page → extracted text"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "You have to build the bridge."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "Every training example needs:"
+  },
+  {
+   "i": 94,
+   "kind": "markdown",
+   "text": "```plaintext\nInput:  startup brief + optional context\nOutput: reviewed, grounded pitch copy\n```"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "Here is the JSONL format:"
+  },
+  {
+   "i": 96,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"Write grounded English funding-pitch copy. Return plain text only. Do not invent metrics, customers, revenue, market size, or traction.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Startup brief:\\nWe help independent clinics reduce missed appointments with automated reminders and patient follow-up.\\n\\nIndustry:\\nHealthcare\\n\\nStage:\\nSeed\\n\\nFundraising goal:\\nExpand the product and sales team.\"\n    },\n    {\n      \"role\": \"assistant\",\n      \"content\": \"Independent clinics lose revenue and staff time when appointment reminders and rescheduling are handled manually.\\n\\nOur platform brings these workflows into one system, helping clinics improve patient communication without adding overhead.\\n\\nWe are starting with small and mid-sized clinics and will use the seed round to expand the product and strengthen distribution.\"\n    }\n  ]\n}\n```"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "The output is deliberately plain text."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "No forced slide count. No JSON. No title field. No bullets field."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "The downstream app converts output into whatever format it needs."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "Do not auto-generate training examples casually."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "Safe order:"
+  },
+  {
+   "i": 102,
+   "kind": "markdown",
+   "text": "```plaintext\n1. Collect source evidence\n2. Extract text\n3. Write a concise startup brief\n4. Draft target copy\n5. Compare target copy against source evidence\n6. Human-review the target\n7. Add to dataset\n```"
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "If the source does not verify a metric, do not include the metric."
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "Use: \"The company reports strong early traction.\" Only if the source actually says that."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "Otherwise: \"The company is focused on expanding early customer adoption.\""
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "## Step 7 — Split by company, not by page"
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "This is the data mistake that makes evaluation meaningless."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "If the same company appears in both training and validation:"
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "> Company A pitch deck, page 1 → training\nCompany A pitch deck, page 2 → validation"
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "The model memorizes company-specific language and appears to generalize. It does not."
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "Split by company:"
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "> Company A → training\nCompany B → training\nCompany C → validation\nCompany D → test"
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "Target split:"
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "> Training:   80%\nValidation: 10%\nTest:       10%"
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "Keep a split manifest:"
+  },
+  {
+   "i": 117,
+   "kind": "markdown",
+   "text": "```python\nsplit_manifest = {\n    \"split_version\": \"v1\",\n    \"dataset_hash\": \"...\",\n    \"train_company_ids\": [\"acme\", \"betahealth\", ...],\n    \"validation_company_ids\": [\"cliniq\", ...],\n    \"test_company_ids\": [\"deltacare\", ...],\n    \"created_at\": \"2026-09-17T00:00:00Z\",\n}\n```"
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "Never change the test set after looking at results."
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "Once you evaluate against the test set, it is burned. It becomes your training signal, not your true evaluation."
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "## Step 8 — Set up the environment"
+  },
+  {
+   "i": 122,
+   "kind": "markdown",
+   "text": "```bash\ngit clone https://github.com/yourname/your-project.git\ncd your-project\n\npython3 -m venv .venv\nsource .venv/bin/activate\n\npip install --upgrade pip\npip install \\\n  torch \\\n  transformers \\\n  datasets \\\n  accelerate \\\n  peft \\\n  trl \\\n  bitsandbytes \\\n  sentencepiece \\\n  safetensors\n\npip freeze > configs/training-environment.txt\n```"
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "Your 2-vCPU, 4GB VPS is not a training machine."
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "It is perfect for:"
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "> ✓ API gateway\n✓ Authentication and rate limiting\n✓ Request queuing\n✓ Redis\n✓ Logging service\n✓ Health checks\n✓ Deployment controller"
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "It is wrong for:"
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "> ✗ Training a 1.5B QLoRA model\n✗ Running GPU inference\n✗ Serving real traffic to a language model"
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "Use the right machine for each job."
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "## Step 9 — Train with QLoRA"
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "QLoRA loads the base model in 4-bit precision and trains a small adapter."
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "Dramatically less memory than full fine-tuning. Almost the same results."
+  },
+  {
+   "i": 133,
+   "kind": "markdown",
+   "text": "```python\n# scripts/train_qlora.py\n\nfrom pathlib import Path\nimport torch\nfrom datasets import load_dataset\nfrom peft import LoraConfig\nfrom transformers import (\n    AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig\n)\nfrom trl import SFTConfig, SFTTrainer\n\nBASE_MODEL = \"Qwen/Qwen2.5-1.5B-Instruct\"\nDATA_DIR = Path(\"data/processed\")\nOUTPUT_DIR = Path(\"artifacts/adapters/v1\")\n\nuse_bf16 = torch.cuda.is_available() and torch.cuda.is_bf16_supported()\ncompute_dtype = torch.bfloat16 if use_bf16 else torch.float16\n\ndataset = load_dataset(\"json\", data_files={\n    \"train\": str(DATA_DIR / \"train.jsonl\"),\n    \"validation\": str(DATA_DIR / \"validation.jsonl\"),\n})\n\ntokenizer = AutoTokenizer.from_pretrained(BASE_MODEL)\nif tokenizer.pad_token is None:\n    tokenizer.pad_token = tokenizer.eos_token\n\nquantization_config = BitsAndBytesConfig(\n    load_in_4bit=True,\n    bnb_4bit_quant_type=\"nf4\",\n    bnb_4bit_compute_dtype=compute_dtype,\n    bnb_4bit_use_double_quant=True,\n)\n\nmodel = AutoModelForCausalLM.from_pretrained(\n    BASE_MODEL,\n    quantization_config=quantization_config,\n    device_map=\"auto\",\n    torch_dtype=compute_dtype,\n)\n\nlora_config = LoraConfig(\n    r=16,\n    lora_alpha=32,\n    lora_dropout=0.05,\n    target_modules=\"all-linear\",\n    task_type=\"CAUSAL_LM\",\n)\n\ntraining_args = SFTConfig(\n    output_dir=str(OUTPUT_DIR),\n    num_train_epochs=2,\n    per_device_train_batch_size=2,\n    per_device_eval_batch_size=2,\n    gradient_accumulation_steps=8,\n    learning_rate=2e-4,\n    max_length=2048,\n    packing=True,\n    gradient_checkpointing=True,\n    logging_steps=10,\n    eval_strategy=\"steps\",\n    eval_steps=50,\n    save_strategy=\"steps\",\n    save_steps=50,\n    save_total_limit=2,\n    bf16=use_bf16,\n    fp16=not use_bf16,\n    report_to=\"none\",\n)\n\ntrainer = SFTTrainer(\n    model=model,\n    args=training_args,\n    train_dataset=dataset[\"train\"],\n    eval_dataset=dataset[\"validation\"],\n    processing_class=tokenizer,\n    peft_config=lora_config,\n)\n\ntrainer.train()\ntrainer.save_model(str(OUTPUT_DIR))\ntokenizer.save_pretrained(str(OUTPUT_DIR))\n```"
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "Run it:"
+  },
+  {
+   "i": 135,
+   "kind": "markdown",
+   "text": "```bash\naccelerate config\naccelerate launch scripts/train_qlora.py\n```"
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "Key hyperparameters explained:"
+  },
+  {
+   "i": 137,
+   "kind": "markdown",
+   "text": "```plaintext\nr=16              → LoRA adapter rank. Start here.\nlora_alpha=32     → Adapter scaling (2x rank is common)\nlora_dropout=0.05 → Regularization\nlearning_rate=2e-4 → Good LoRA starting point\nnum_train_epochs=2 → Start low. Overfitting is real.\ngradient_accumulation_steps=8 → Simulates larger batch\npacking=True      → Better GPU utilization for short examples\n```"
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "Do not increase epochs just because training loss drops."
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "The model can memorize your examples while getting worse on unseen companies."
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "Lower training loss ≠ better generalization."
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "## Step 10 — Training on Google Colab"
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "Colab is great for first experiments. Free GPU. No server to maintain."
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "The tradeoffs to know:"
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "> ✓ Free T4 GPU for experiments\n✓ No infrastructure maintenance\n✓ Great for notebooks\n\n✗ Sessions can disconnect at any time\n✗ GPU availability varies by time of day\n✗ Storage resets between sessions\n✗ Not a production training service"
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "Start a GPU notebook. Check your runtime:"
+  },
+  {
+   "i": 147,
+   "kind": "markdown",
+   "text": "```python\n!nvidia-smi\n```"
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "Mount Drive to save checkpoints:"
+  },
+  {
+   "i": 149,
+   "kind": "markdown",
+   "text": "```python\nfrom google.colab import drive\ndrive.mount(\"/content/drive\")\n```"
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "Install dependencies:"
+  },
+  {
+   "i": 151,
+   "kind": "markdown",
+   "text": "```python\n%pip install -U torch transformers datasets accelerate \\\n    peft trl bitsandbytes sentencepiece safetensors\n```"
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "Set your paths to Drive:"
+  },
+  {
+   "i": 153,
+   "kind": "markdown",
+   "text": "```python\nfrom pathlib import Path\n\nDATA_DIR = Path(\"/content/drive/MyDrive/my-project/processed\")\nOUTPUT_DIR = Path(\"/content/drive/MyDrive/my-project/adapters/v1\")\nOUTPUT_DIR.mkdir(parents=True, exist_ok=True)\n```"
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "Save to Drive every 50 steps, not just at the end."
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "If Colab disconnects at 95%, you want to resume, not restart."
+  },
+  {
+   "i": 156,
+   "kind": "markdown",
+   "text": "```python\n# Resume from checkpoint if session died\ntrainer.train(resume_from_checkpoint=True)\n```"
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "Record your environment before every run:"
+  },
+  {
+   "i": 158,
+   "kind": "markdown",
+   "text": "```python\nimport torch, transformers, trl, peft, platform\n\nprint(\"Python:\", platform.python_version())\nprint(\"Torch:\", torch.__version__)\nprint(\"Transformers:\", transformers.__version__)\nprint(\"TRL:\", trl.__version__)\nprint(\"PEFT:\", peft.__version__)\nprint(\"GPU:\", torch.cuda.get_device_name(0)\n      if torch.cuda.is_available() else \"none\")\n```"
+  },
+  {
+   "i": 159,
+   "kind": "text",
+   "text": "Reproducibility requires knowing exactly what version ran."
+  },
+  {
+   "i": 161,
+   "kind": "text",
+   "text": "## Step 11 — GPU provider strategy"
+  },
+  {
+   "i": 162,
+   "kind": "text",
+   "text": "Use different infrastructure for different stages."
+  },
+  {
+   "i": 163,
+   "kind": "text",
+   "text": "Google Colab:"
+  },
+  {
+   "i": 164,
+   "kind": "text",
+   "text": "> Use for: first experiments, debugging, small QLoRA jobs\nAvoid for: production, long runs, reliable scheduling"
+  },
+  {
+   "i": 165,
+   "kind": "text",
+   "text": "Spot GPU providers (RunPod, Vast.ai, Modal, Lambda, Paperspace):"
+  },
+  {
+   "i": 166,
+   "kind": "text",
+   "text": "> Use for: longer training jobs, per-second billing, reproducible Docker environments\nAvoid for: production serving, stable latency requirements"
+  },
+  {
+   "i": 167,
+   "kind": "text",
+   "text": "Check live pricing before every run. GPU rates change frequently."
+  },
+  {
+   "i": 168,
+   "kind": "text",
+   "text": "Dedicated GPU hosting:"
+  },
+  {
+   "i": 169,
+   "kind": "text",
+   "text": "> Use for: public serving, stable latency, production deployment\nAvoid for: experimentation (you pay while idle)"
+  },
+  {
+   "i": 170,
+   "kind": "text",
+   "text": "Estimated training cost:"
+  },
+  {
+   "i": 171,
+   "kind": "text",
+   "text": "> GPU rate:    $0.40/hour\nActive time: 3 hours\nRetries:     1 hour\nStorage:     $0.10\n\nTotal: ($0.40 × 4) + $0.10 = $1.70"
+  },
+  {
+   "i": 172,
+   "kind": "text",
+   "text": "The expensive part is not the first run."
+  },
+  {
+   "i": 173,
+   "kind": "text",
+   "text": "It is repeated experimentation:"
+  },
+  {
+   "i": 174,
+   "kind": "text",
+   "text": "> Changing prompts\nRebuilding datasets after bugs\nTesting multiple ranks (r=8, r=16, r=32)\nTrying different base models\nRunning evaluation\nServing GPU continuously for testing"
+  },
+  {
+   "i": 175,
+   "kind": "text",
+   "text": "Budget for 5-10x your first estimate."
+  },
+  {
+   "i": 177,
+   "kind": "text",
+   "text": "## Step 12 — Evaluate against a prompt-only baseline"
+  },
+  {
+   "i": 178,
+   "kind": "text",
+   "text": "Do not compare your fine-tuned model against training loss."
+  },
+  {
+   "i": 179,
+   "kind": "text",
+   "text": "Compare it against the model you were using before."
+  },
+  {
+   "i": 180,
+   "kind": "text",
+   "text": "Fixed evaluation metrics:"
+  },
+  {
+   "i": 181,
+   "kind": "text",
+   "text": "> Plain-text compliance (no JSON, no slide structure)\nOutput usefulness (human rating 1-10)\nUnsupported claim rate\nNumeric preservation accuracy\nRepetition rate\nReadability\nLatency\nToken usage and cost per request"
+  },
+  {
+   "i": 182,
+   "kind": "text",
+   "text": "Numeric consistency check:"
+  },
+  {
+   "i": 183,
+   "kind": "markdown",
+   "text": "```python\nimport re\n\nNUMBER_PATTERN = re.compile(\n    r\"(?<!\\w)(?:[$€£₹]?\\s*)?\\d[\\d,.]*(?:\\.\\d+)?(?:\\s*[%xXMBKmk])?\"\n)\n\n\ndef numeric_strings(text: str) -> set[str]:\n    return {n.replace(\" \", \"\") for n in NUMBER_PATTERN.findall(text)}\n\n\ndef unsupported_numbers(source: str, generated: str) -> set[str]:\n    \"\"\"Numbers in output that do not appear in source\"\"\"\n    return numeric_strings(generated) - numeric_strings(source)\n```"
+  },
+  {
+   "i": 184,
+   "kind": "text",
+   "text": "A generated number not in the source evidence is a hallucination."
+  },
+  {
+   "i": 185,
+   "kind": "text",
+   "text": "Catch it before your users do."
+  },
+  {
+   "i": 186,
+   "kind": "text",
+   "text": "Example scorecard:"
+  },
+  {
+   "i": 187,
+   "kind": "markdown",
+   "text": "```plaintext\nPrompt-only baseline:\n  Useful copy:        7.1/10\n  Unsupported claims: 8%\n  Numeric errors:     3%\n  Avg latency:        2.4 seconds\n\nFine-tuned model:\n  Useful copy:        8.0/10\n  Unsupported claims: 2%\n  Numeric errors:     1%\n  Avg latency:        1.5 seconds\n```"
+  },
+  {
+   "i": 188,
+   "kind": "text",
+   "text": "Only claim improvement if the test set was isolated before you started evaluating."
+  },
+  {
+   "i": 189,
+   "kind": "text",
+   "text": "If you peeked at the test set, those results are meaningless."
+  },
+  {
+   "i": 191,
+   "kind": "text",
+   "text": "## Step 13 — Serve the adapter"
+  },
+  {
+   "i": 192,
+   "kind": "text",
+   "text": "Two options depending on your traffic."
+  },
+  {
+   "i": 193,
+   "kind": "text",
+   "text": "Option A: vLLM (high throughput)"
+  },
+  {
+   "i": 194,
+   "kind": "markdown",
+   "text": "```bash\nvllm serve Qwen/Qwen2.5-1.5B-Instruct \\\n  --enable-lora \\\n  --lora-modules mymodel=./artifacts/adapters/v1 \\\n  --max-model-len 2048\n```"
+  },
+  {
+   "i": 195,
+   "kind": "text",
+   "text": "Check the current vLLM LoRA docs before deploying. Options change between versions."
+  },
+  {
+   "i": 196,
+   "kind": "text",
+   "text": "Option B: FastAPI + Transformers (low traffic)"
+  },
+  {
+   "i": 198,
+   "kind": "markdown",
+   "text": "```python\nfrom fastapi import FastAPI\nfrom fastapi.responses import PlainTextResponse\nfrom pydantic import BaseModel\n\napp = FastAPI()\n\n\nclass StartupBrief(BaseModel):\n    brief: str\n    industry: str | None = None\n    stage: str | None = None\n    traction: str | None = None\n    fundraising_goal: str | None = None\n\n\ndef render_prompt(request: StartupBrief) -> str:\n    optional = []\n    for label, value in [\n        (\"Industry\", request.industry),\n        (\"Stage\", request.stage),\n        (\"Traction\", request.traction),\n        (\"Fundraising goal\", request.fundraising_goal),\n    ]:\n        if value:\n            optional.append(f\"{label}:\\n{value}\")\n\n    context = \"\\n\\n\".join(optional)\n\n    return f\"\"\"Write grounded English funding-pitch copy.\nReturn plain text only. Do not return JSON.\nDo not invent statistics, customers, revenue, or market size.\n\nStartup brief:\n{request.brief}\n\n{context}\"\"\".strip()\n\n\n@app.post(\"/generate\", response_class=PlainTextResponse)\ndef generate(request: StartupBrief) -> str:\n    prompt = render_prompt(request)\n    # Load model and call here\n    return \"Generated pitch copy goes here.\"\n```"
+  },
+  {
+   "i": 199,
+   "kind": "text",
+   "text": "Never expose a raw model server to the internet."
+  },
+  {
+   "i": 200,
+   "kind": "text",
+   "text": "Your production setup:"
+  },
+  {
+   "i": 201,
+   "kind": "text",
+   "text": "Client\n  → HTTPS + auth\n  → VPS rate limiter\n  → request queue\n  → GPU model server\n  → plain-text response"
+  },
+  {
+   "i": 202,
+   "kind": "text",
+   "text": "The VPS handles: TLS, auth, rate limits, queueing."
+  },
+  {
+   "i": 203,
+   "kind": "text",
+   "text": "The GPU handles: inference."
+  },
+  {
+   "i": 205,
+   "kind": "text",
+   "text": "## Step 14 — Monitor quality after deployment"
+  },
+  {
+   "i": 206,
+   "kind": "text",
+   "text": "Track these metrics from day one:"
+  },
+  {
+   "i": 207,
+   "kind": "text",
+   "text": "> Request latency\nQueue time\nGPU memory and utilization\nError rate\nEmpty outputs\nToken counts per request\nUser retry rate\nUnsupported-claim reports\nModel version + adapter version"
+  },
+  {
+   "i": 208,
+   "kind": "text",
+   "text": "Do not auto-collect user data for retraining."
+  },
+  {
+   "i": 209,
+   "kind": "text",
+   "text": "Use an explicit opt-in:"
+  },
+  {
+   "i": 210,
+   "kind": "text",
+   "text": "> This request may be used to improve the model.\n[ ] Yes, I consent  [ ] No"
+  },
+  {
+   "i": 211,
+   "kind": "text",
+   "text": "Even with consent, strip before storing:"
+  },
+  {
+   "i": 212,
+   "kind": "text",
+   "text": "> ✗ Personal phone numbers\n✗ Email addresses\n✗ Customer names\n✗ Private revenue figures\n✗ Confidential fundraising terms\n✗ Investor contact details"
+  },
+  {
+   "i": 213,
+   "kind": "text",
+   "text": "Keep production training data separate from evaluation data. Always."
+  },
+  {
+   "i": 215,
+   "kind": "text",
+   "text": "When to retrain"
+  },
+  {
+   "i": 216,
+   "kind": "text",
+   "text": "Not every user submission triggers a retrain."
+  },
+  {
+   "i": 217,
+   "kind": "text",
+   "text": "Retrain when you have:"
+  },
+  {
+   "i": 218,
+   "kind": "text",
+   "text": "✓ Meaningful number of reviewed examples (not raw submissions)\n✓ A clear documented failure pattern\n✓ A stable evaluation set\n✓ A documented dataset version\n✓ A rollback plan"
+  },
+  {
+   "i": 219,
+   "kind": "text",
+   "text": "A sensible cadence:"
+  },
+  {
+   "i": 220,
+   "kind": "text",
+   "text": "v0: prompt-only baseline\nv1: 200 reviewed examples\nv2: 1,000 reviewed examples\nv3: larger dataset + retrieval"
+  },
+  {
+   "i": 221,
+   "kind": "text",
+   "text": "Every version records:"
+  },
+  {
+   "i": 222,
+   "kind": "markdown",
+   "text": "```python\nversion_record = {\n    \"version\": \"v2\",\n    \"base_model\": \"Qwen/Qwen2.5-1.5B-Instruct\",\n    \"base_model_revision\": \"...\",\n    \"dataset_hash\": \"...\",\n    \"num_train_examples\": 1000,\n    \"gpu_type\": \"A10G\",\n    \"total_gpu_hours\": 4.2,\n    \"eval_useful_copy\": 8.3,\n    \"eval_unsupported_claims\": 0.018,\n    \"eval_numeric_errors\": 0.009,\n    \"deployment_date\": \"2026-09-20\",\n    \"rollback_artifact\": \"artifacts/adapters/v1\",\n    \"known_failure_modes\": [\"long briefs > 500 tokens\"],\n}\n```"
+  },
+  {
+   "i": 223,
+   "kind": "text",
+   "text": "Never deploy without a documented rollback path."
+  },
+  {
+   "i": 225,
+   "kind": "text",
+   "text": "Sequence that actually works"
+  },
+  {
+   "i": 226,
+   "kind": "text",
+   "text": "This is what I would do for this exact project:"
+  },
+  {
+   "i": 227,
+   "kind": "markdown",
+   "text": "```plaintext\n1. Keep downloaded PDFs and OCR drafts private\n\n2. Finish 50-page manual review set\n   (born-digital, scanned, chart-heavy, table-heavy,\n    pages with numbers, pages with no text)\n\n3. Build 200-500 reviewed brief-to-copy examples\n\n4. Create prompt-only baseline\n   (evaluate before touching training)\n\n5. Split by company — not by page\n\n6. Run QLoRA experiment on Colab T4 or\n   low-cost temporary GPU\n\n7. Save checkpoints to Drive every 50 steps\n\n8. Evaluate against unseen companies\n\n9. Compare: prompt-only vs retrieval vs fine-tuned\n\n10. Add more examples only where the model fails\n\n11. Deploy adapter behind GPU inference server\n\n12. Use VPS as secure gateway\n\n13. Load-test before claiming support for N requests/second\n\n14. Monitor factuality and unsupported claims\n\n15. Retrain only from reviewed, permission-cleared, opt-in data\n```"
+  },
+  {
+   "i": 228,
+   "kind": "text",
+   "text": "The highest-leverage improvement is almost never the learning rate."
+  },
+  {
+   "i": 229,
+   "kind": "text",
+   "text": "It is the examples."
+  },
+  {
+   "i": 230,
+   "kind": "markdown",
+   "text": "```plaintext\nClear startup brief\n+\nVerified source evidence\n+\nHuman-reviewed target copy\n+\nCompany-level data split\n\n= Reliable specialist model\n```"
+  },
+  {
+   "i": 231,
+   "kind": "text",
+   "text": "That is what turns 1.5B parameters into something genuinely useful."
+  },
+  {
+   "i": 232,
+   "kind": "text",
+   "text": "━━━━━━━━━━━━━━━━━━"
+  },
+  {
+   "i": 233,
+   "kind": "text",
+   "text": "Project structure"
+  },
+  {
+   "i": 234,
+   "kind": "markdown",
+   "text": "```plaintext\nyour-project/\n├── data/\n│   ├── raw/           # private, gitignored\n│   ├── processed/     # private or gitignored\n│   └── splits/        # manifests only — safe to commit\n├── scripts/\n│   ├── download_sources.py\n│   ├── clean_ocr.py\n│   ├── build_examples.py\n│   ├── train_qlora.py\n│   └── evaluate.py\n├── configs/\n│   ├── data.toml\n│   └── training.toml\n├── notebooks/\n│   └── train_colab.ipynb\n├── artifacts/\n│   └── adapters/      # private model outputs\n├── tests/\n└── docs/\n```"
+  },
+  {
+   "i": 235,
+   "kind": "text",
+   "text": "Raw data private. Processing code public. Evaluation code public."
+  },
+  {
+   "i": 236,
+   "kind": "text",
+   "text": "Your training pipeline is reproducible even if the raw data stays private."
+  },
+  {
+   "i": 238,
+   "kind": "text",
+   "text": "References"
+  },
+  {
+   "i": 239,
+   "kind": "text",
+   "text": "Hugging Face TRL SFTTrainer → huggingface.co/docs/trl/en/sft_trainer\n\nPEFT quantization guide → huggingface.co/docs/peft/en/developer_guides/quantization\n\nbitsandbytes integration → huggingface.co/docs/bitsandbytes\n\nGoogle Colab FAQ → research.google.com/colaboratory/faq.html\n\nQwen2.5-1.5B-Instruct model card → huggingface.co/Qwen/Qwen2.5-1.5B-Instruct\n\nvLLM LoRA serving → docs.vllm.ai/en/latest/features/lora.html\n\nRunPod pricing → runpod.io/pricing\n\nModal pricing → modal.com/pricing"
+  },
+  {
+   "i": 240,
+   "kind": "text",
+   "text": "━━━━━━━━━━━━━━━━━━"
+  },
+  {
+   "i": 241,
+   "kind": "text",
+   "text": "If this was useful:"
+  },
+  {
+   "i": 242,
+   "kind": "text",
+   "text": "→ Repost to share it with every developer building with LLMs"
+  },
+  {
+   "i": 243,
+   "kind": "text",
+   "text": "→ Follow @sairahul1 for more end-to-end AI engineering guides"
+  },
+  {
+   "i": 244,
+   "kind": "text",
+   "text": "→ Bookmark this — the code runs right now"
+  },
+  {
+   "i": 245,
+   "kind": "text",
+   "text": "I write about AI, building products, and systems that work while you sleep."
+  }
+ ]
+}

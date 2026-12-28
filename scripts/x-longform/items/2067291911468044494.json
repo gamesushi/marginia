@@ -1,0 +1,421 @@
+{
+ "id": "2067291911468044494",
+ "title": "The Self-Improving Loop: a 300-agent swarm on Kimi K2.6, verified by Opus 4.8",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "A free open-source model is running 300 parallel agents across 4,000 coordinated steps from a single prompt, and it scores higher on real research tasks than models you pay 5x more for."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Most people have never opened it."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "They open Kimi, type a question, get an answer, close the tab. That's the chatbox. It works. It's also about 10% of what the product does."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "> Here's the part most people skip:"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "The swarm doesn't just run fast. Run it right and it leaves something behind every time - a reusable skill, a sharper spec, a constraint that stops the next run from repeating today's mistake."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "The swarm that ran your task yesterday should be smarter than the one running it today."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "That's the loop. Kimi does the work and the learning. Opus 4.8 sits at one gate - the verify gate - and its only job is to stop garbage from getting saved as a skill. The engine learns. The closer keeps it honest."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Some people pick one model and marry it. Some chase the top benchmark line. Others wire up LangGraph and spend a weekend debugging a DAG."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "The result is usually the same: a workflow that does the exact same thing on run #50 as it did on run #1."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "This is not that. This is the complete playbook for a swarm that compounds. 10 steps. Every prompt is copy-paste. Every number is verified."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Part 1 - Build the loop once. Run it forever."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "## 01. Write a spec, not a prompt"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "When most people hear \"300 agents\" they fire off a one-liner -\"research the fitness app market\" - and expect brilliance. That's the fastest way to burn credits and get junk."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "A one-line prompt gives the swarm permission to decide everything, and it will decide wrong."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Treat the swarm like a contractor, not a genie. A spec defines what to collect, what counts as valid, which sources are allowed, the exact output format, and what to do on conflict. Here's the part most people skip: Kimi decides the decomposition itself."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "You don't build the agents like you would in CrewAI, you don't wire the graph like LangGraph, you don't define structure like AutoGen. You describe the goal - the swarm builds the org chart."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "The spec is the single highest-leverage artifact in the whole loop, because in step 4 it becomes the seed of your reusable skill."
+  },
+  {
+   "i": 22,
+   "kind": "markdown",
+   "text": "```python\n# PROJECT: [name]\nGOAL: [one sentence — the deliverable, not the topic]\nSCOPE: [what's in, what's explicitly out]\nRULES: [validation — what counts as a verified row/finding]\nSOURCES: [official posts, papers, primary only — no aggregators]\nOUTPUT: [file type / count / naming / format details]\nON CONFLICT: flag the row, never resolve silently\nSTOP CONDITION: [when to halt and report instead of guessing]\n```"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "## 02. Read the decomposition plan before you spend a cent"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "This is the step first-timers skip, and it's the most expensive one to skip."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "After you submit the spec, Kimi shows you the execution plan before it runs - how many sub-agents, what each handles, the dependency order, the step budget."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Read it. A 200-agent swarm decomposed wrong costs real money and real hours. Checking the plan costs nothing. You're looking for three things: does it understand the scope, is the agent count sane for the task size, and does the output plan match what you actually need."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "One detail worth knowing: the 4,000 steps is a total coordinated budget across the swarm, not 4,000 steps per agent. A 300-agent run averages ~13 steps each - short, specialized subtasks. That tells you whether your task fits the shape."
+  },
+  {
+   "i": 32,
+   "kind": "markdown",
+   "text": "```python\nShow me the proposed decomposition before running:\n- how many sub-agents, and what each one handles\n- the dependency order (what blocks what)\n- estimated step budget\n- where the biggest quality-drop risk sits\nDo NOT execute yet. Wait for my confirmation.\n```"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "A one-line prompt is a wish. A spec is an order. The swarm executes orders."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "## 03. Let it be wasteful - that's the point"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Now you run it. Up to 300 sub-agents fire in parallel waves. The first wave handles fully independent subtasks."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "As results land, the orchestrator launches the next wave on whatever depended on them, until the dependency graph resolves."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Each sub-agent works in its own bounded context window. That's the structural trick: a single agent on a long task fills its window until it drowns and starts lossy summarization, and every reasoning step after that gets worse."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "The swarm gives each subtask its own scoped context, so only structured output flows back to the coordinator. That's why it doesn't collapse on tasks that break a single agent."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Because Kimi runs at $0.95/M in and $4.00/M out - with cache hits at $0.16 - you can afford to throw the first attempt away and run it again. Cheap volume changes what you're willing to attempt."
+  },
+  {
+   "i": 43,
+   "kind": "markdown",
+   "text": "```python\nExecute the spec end to end.\nParallelize wherever the plan allows.\nReport progress every 30 steps.\nFlag any blocker immediately — do not work around it silently.\nIf a sub-agent stalls >10 min, reassign or report.\nMerge everything into the OUTPUT defined in the spec.\n```"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "## 04. Demand real files, not a chat answer"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "The output of a swarm is not text in a window. It's structured deliverables that go straight into your work - and this is the part most articles miss."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "One run lands PDFs, spreadsheets, datasets, slide decks, and working code, all from a single launch, because Kimi emits those formats natively."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "> So lead the spec with the output, always."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "\"A comprehensive report\" gives agents permission to stop early. \"A 40-page PDF + one CSV with 20,000 rows + 14 export-ready PNG charts\" gives them a quality target to hit."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Specificity at the output level is the difference."
+  },
+  {
+   "i": 53,
+   "kind": "markdown",
+   "text": "```python\nOUTPUT: [file type] / [count] / [naming] / [format detail]\n\n# strong examples:\nOUTPUT: 1 .xlsx, one row per model, + 200-word brief\nOUTPUT: 30 HTML files, one per store, named by business\nOUTPUT: 40-page PDF + 20,000-row CSV + 14 PNG charts\n```"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "## 05. Point the honest model at the output and ask what's wrong"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Here's the one beat that isn't Kimi. The swarm's known flaw: unless you explicitly demand verification, it produces confident, under-cited claims, and independent sub-agents sometimes contradict each other. \"Looks done\" and \"is correct\" are different planets."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Opus 4.8 is built for exactly this gate. Anthropic reports it's roughly 4x less likely than 4.7 to let a flaw in its own code pass unremarked, and it's the first Claude to score 0% on uncritically reporting flawed results."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Its only job here is to refute, not to praise. You're not paying premium tokens to generate - you're paying them to catch the silent flaw before step 4 saves it into a skill forever."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Cheap volume is only a superpower when something trustworthy is checking the work. Keep the verify gate."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "## 06. Save the whole workflow as a Skill"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "This is the beat that makes the loop self-improving. After a run you'll repeat, tell Kimi to capture the entire workflow as a reusable Skill - input format, agent steps, output format."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "The first run takes 20 minutes. Every run after it takes 30 seconds."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "That's the honest version of \"self-learning.\" The model isn't retraining its weights between your runs."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "The system around it is getting smarter - your skill library grows with every project, and every future swarm applies those skills automatically."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "A competitor can't copy that library in a week. It's built from months of your real runs."
+  },
+  {
+   "i": 71,
+   "kind": "markdown",
+   "text": "```python\nSave this entire workflow as a reusable Skill: \"[name]\"\nCapture:\n- input format (what files / spec shape it expects)\n- the agent steps that worked\n- the output format and naming convention\n- the validation rules from the spec\nNext time I run this, I attach new files and get the same shape.\n```"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "## 07. Feed your own documents in as swarm knowledge"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "Skills capture process. Document-to-Skill captures domain. Upload your best work - a closed-deal proposal, a polished report, a deck - and Kimi captures its structural and stylistic fingerprint as a skill every future swarm applies automatically."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Here's where it compounds: every PDF, transcript, or spreadsheet you feed in becomes context that all 300 parallel agents can ground against, instead of falling back on general training data."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "The more you feed it, the more accurate every subsequent run becomes. Reports stop reading like generic AI and start reading like your work."
+  },
+  {
+   "i": 79,
+   "kind": "markdown",
+   "text": "```python\nCapture this document as a reusable skill. Identify what makes it work:\n- structure and section order\n- tone and voice register\n- depth of analysis per section\n- the writing rhythm and formatting decisions\nSave it as \"[name]\". Then produce a new document on [different topic]\nusing the captured skill — match the quality bar, not the content.\n```"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "## 08. Turn the verify feedback into a permanent rule"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "Step 5 catches a flaw once. Step 8 makes sure the swarm never makes it again. Take Opus's fix list and don't just patch the output - bake the lesson into a project-level constraints file Kimi reads automatically at the start of every session."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "This is the loop learning from its own failures. The drift that Opus flagged on run #1 becomes a hard rule on run #2."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "Over a few projects, your constraints file turns into living documentation that enforces itself - and the verify gate has less and less to catch each time."
+  },
+  {
+   "i": 87,
+   "kind": "markdown",
+   "text": "```python\n# CONSTRAINTS.md — loaded automatically\n- every claimed figure must trace to a primary source or be flagged\n- no silent conflict resolution — surface contradictions\n- [rule distilled from last run's Opus feedback]\n- [the mistake you never want repeated]\nScope-lock: do not touch anything outside the spec's SCOPE block.\n```"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "## 09. Replay the skill on new inputs - watch the cost collapse"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "Now the payoff. Run #2 doesn't start from zero. It starts from the skill, the swarm knowledge, and the constraints file you built in steps 6–8."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Same workflow, new files, a fraction of the setup."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "This is where \"compounding\" stops being a buzzword and shows up on the invoice. The first competitive-monitoring run takes a full spec and a verify pass."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "The fourth one is a 30-second prompt against the saved skill, and the output is sharper because it inherits every fix from the runs before it."
+  },
+  {
+   "i": 96,
+   "kind": "markdown",
+   "text": "```python\nRun the saved skill \"[name]\" on these new inputs.\nApply CONSTRAINTS.md. Use the captured output format.\n[attach new files]\nReport only deviations from the skill's expected shape.\n```"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "20 minutes on run one. 30 seconds on run fifty. That gap is the whole reason to build a loop instead of a prompt."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "## 10. Promote the loop to a background agent"
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "The final move: once a loop is stable and skill-backed, you stop launching it by hand."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "Point Kimi at the trigger - a schedule, a new file drop, a competitor's pricing page - and let it run the whole loop proactively, surfacing only the deliverable and the deviations."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "> Competitive monitoring is the clean example."
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "Run #1 you build and verify by hand. By the time it's a background agent, it's checking every competitor in parallel weekly and dropping a brief in your inbox at zero marginal time cost."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "The only human left in the loop is the question you set and the decision you make on the answer."
+  },
+  {
+   "i": 106,
+   "kind": "markdown",
+   "text": "```python\nRun skill \"[name]\" on a weekly schedule.\nTrigger: [schedule / new file / monitored URL]\nOn each run: execute the swarm, apply CONSTRAINTS.md,\nverify, then deliver the OUTPUT + a diff vs last run.\nOnly ping me if a deviation crosses [threshold].\n```"
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "## Conclusion:"
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "While the closed labs keep shipping one smarter chatbot at a time, an open model is running 300 agents in parallel - and getting smarter at the system level with every run you give it."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "We've seen this exact fingerprint once already. An open release reframes what the closed frontier thought it owned, and the whole field recalibrates overnight. It happened with DeepSeek."
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "A self-learning swarm on an open-weight model has the same shape."
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "The builders still arguing about which model \"won\" are answering a question that stopped mattering."
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "The question now isn't which model is smartest. It's how many you can run at once, who's checking their work, and whether your setup is sharper today than it was yesterday."
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "Most people will read this and keep using Kimi as a chatbox. A few will build the loop this week. The first run takes 20 minutes. Every run after that is leverage you own."
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "Build it. Verify it. Distill it. Then watch it get cheaper and sharper every single time you run it."
+  }
+ ]
+}

@@ -1,0 +1,2425 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/UberEng/status/2108606742083112966",
+  "id": "2108606742083112966",
+  "text": "https://x.com/i/article/2108311949260054528",
+  "raw_text": {
+   "text": "https://t.co/hZjJWYlnye",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": [
+    {
+     "type": "url",
+     "indices": [
+      0,
+      23
+     ],
+     "original": "https://t.co/hZjJWYlnye",
+     "replacement": "https://x.com/i/article/2108311949260054528",
+     "display": "x.com/i/article/2108…"
+    }
+   ]
+  },
+  "author": {
+   "screen_name": "UberEng",
+   "url": "https://x.com/UberEng",
+   "id": "2573880420",
+   "followers": 92234,
+   "following": 5250,
+   "likes": 18686,
+   "media_count": 1547,
+   "name": "Uber Engineering",
+   "description": "Engineering @Uber, from practice to people.  \nhttp://eng.uber.com ✨",
+   "raw_description": {
+    "text": "Engineering @Uber, from practice to people.  \nhttps://t.co/iIenzuSNxH ✨",
+    "facets": [
+     {
+      "type": "url",
+      "indices": [
+       46,
+       69
+      ],
+      "original": "https://t.co/iIenzuSNxH",
+      "replacement": "http://eng.uber.com",
+      "display": "eng.uber.com"
+     }
+    ]
+   },
+   "location": "Global",
+   "banner_url": "https://pbs.twimg.com/profile_banners/2573880420/1722012204",
+   "avatar_url": "https://pbs.twimg.com/profile_images/1192909783856103427/6A4s8gW2_200x200.png",
+   "joined": "Wed Jun 18 01:32:29 +0000 2014",
+   "protected": false,
+   "website": null,
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "organization"
+   },
+   "avatar_color": null
+  },
+  "replies": 18,
+  "retweets": 35,
+  "likes": 320,
+  "bookmarks": 461,
+  "quotes": 10,
+  "created_at": "Fri Oct 09 17:13:17 +0000 2026",
+  "created_timestamp": 1791565997,
+  "possibly_sensitive": false,
+  "views": 42101,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-10-09T17:13:17.000Z",
+   "modified_at": "2026-10-09T17:13:17.000Z",
+   "id": "2108311949260054528",
+   "title": "Scaling AI in Legal: Building Uber’s Redlining Agent",
+   "preview_text": "Introduction\nFew domains demand as much precision and care as legal work, making it a hard test for putting an AI agent into daily practice. Beginning in early 2024 and continuing through 2025, before",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABHUI6u26bQAAKAAIAAAAAmWpMZAAA",
+    "media_id": "2108312152251777024",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 75.92,
+        "rgb": {
+         "blue": 245,
+         "green": 233,
+         "red": 230
+        }
+       },
+       {
+        "percentage": 10.55,
+        "rgb": {
+         "blue": 228,
+         "green": 183,
+         "red": 148
+        }
+       },
+       {
+        "percentage": 3.19,
+        "rgb": {
+         "blue": 203,
+         "green": 233,
+         "red": 185
+        }
+       },
+       {
+        "percentage": 1.52,
+        "rgb": {
+         "blue": 250,
+         "green": 121,
+         "red": 91
+        }
+       },
+       {
+        "percentage": 1.24,
+        "rgb": {
+         "blue": 209,
+         "green": 207,
+         "red": 248
+        }
+       }
+      ]
+     },
+     "original_img_height": 668,
+     "original_img_url": "https://pbs.twimg.com/media/HUI6u26bQAA7OTS.jpg",
+     "original_img_width": 1669
+    },
+    "media_key": "3_2108312152251777024"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bufi1",
+      "text": "Introduction",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cl2lr",
+      "text": "Few domains demand as much precision and care as legal work, making it a hard test for putting an AI agent into daily practice. Beginning in early 2024 and continuing through 2025, before today’s agent harnesses were widely available, Uber built the first generation of our Legal Redlining Agent (LRA). It helps Uber Legal teams handle high-volume contract negotiations without compromising trust or compliance, and without replacing a lawyer’s judgment.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "54o3r",
+      "text": "The most durable lesson wasn’t about the model or architecture; it was about bringing an agent successfully into lawyers’ day-to-day work. We started from the business problem: a steady stream of contract negotiations involving substantial repeatable redline work. We met lawyers where they already work, inside Microsoft Word®, so LRA could flag risky redlines and suggest edits within their existing workflow. We then iterated closely with lawyers on what the agent should do, piloting it with our Legal team in 2025 and folding their feedback back into the product.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e9hp1",
+      "text": "In this blog, we share what we learned bringing that first generation into practice: framing the problem, earning lawyers’ trust, and improving the agent through their feedback. We close with how the first-generation system worked and how we would approach the problem today as agent technology has evolved.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 44,
+        "offset": 70
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "a47mu",
+      "text": "On March 9, 2026, LRA was part of Uber Legal’s winning submission for Most Innovative Legal Department of the Year  at the ALM Legalweek Leaders in Tech Law Awards.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "a4unu",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6d4n8",
+      "text": "The Problem: High Stakes, High Friction",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "40ihh",
+      "text": "At Uber, thousands of contracts are negotiated every year. Behind each one is a legal team reviewing and negotiating these contracts. This process can be time-consuming, repetitive, and often a bottleneck for deals, onboarding, and launches. It’s high-stakes, detail-oriented work where precision matters and delays ripple across sales, onboarding, and launches.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3881d",
+      "text": "Yet, buried inside this high-stakes process was something surprisingly structured: similar clauses, repeatable redlines across clients, and standing legal reasoning patterns. In other words, there was a clear system.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d5ob8",
+      "text": "Since the legal organization’s work is mission-critical to Uber, we saw an opportunity to automate repeatable parts and free up lawyers’ time for complex judgment calls, all without sacrificing quality or consistency.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 2,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "o9id",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "comci",
+      "text": "The Solution: An AI-Powered Redlining Agent",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "60goh",
+      "text": "The Legal Redlining Agent is an AI-powered smart assistant integrated directly into Microsoft Word as an add-in, where lawyers already work. It reviews client edits, understands intent, recommends policy-aligned responses, generates structured comments, flags risks, and continuously learns from feedback.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "45cdb",
+      "text": "It combines:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 16,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "31hob",
+      "text": "Document review to identify redlines (edits made by clients versus by Uber lawyers)",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 17,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "4vet5",
+      "text": "Intent detection to interpret proposed changes",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 30,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "db0c3",
+      "text": "Policy-aligned recommendations to accept, reject, or modify clauses",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 18,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "83kk7",
+      "text": "Comment generation to explain Uber’s legal position",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 14,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "efu2u",
+      "text": "Risk flagging to highlight clauses needing deeper review by the lawyers",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 27,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "6gpm6",
+      "text": "Self-learning feedback loop to improve future recommendations",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 61,
+        "offset": 211,
+        "style": "Italic"
+       }
+      ],
+      "key": "367kl",
+      "text": "Since launching with our Legal team, we’ve seen an over 20% reduction in average contract review time and lawyers have agreed with the AI-generated decisions 91% of the time. We’ve  also received feedback like, “It saved me real time; especially with comment suggestions.”",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e5mlr",
+      "text": "What is the Legal Redlining Agent?",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "48ag3",
+      "text": "The add-in analyzes a Microsoft Word document and identifies any redlines from external parties. Using AI, it then processes these changes, attempting to understand the client’s intent and the legal implications. It compares the proposed changes against our team’s legal policies and guidelines.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "35ngh",
+      "text": "Based on this analysis, the add-in generates a series of suggestions, which includes recommended actions, proposed comments back to the client that justify these recommendations with legal reasoning, and an assessment of the risk level associated with each change. Uber lawyers then review each suggestion, deciding whether to accept, reject, or modify it before final incorporation into the client response.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 3,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "7ssv5",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "mc96",
+      "text": "Iteratively Improving the Legal Redlining Agent",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e6idp",
+      "text": "The system we just described didn’t emerge fully formed. Getting here required four major iterations, each teaching us hard lessons about what Legal AI actually requires.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 4,
+        "length": 20,
+        "offset": 23
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "2283d",
+      "text": "Along the way, we used Uber’s GenAI Gateway, which allowed us to focus entirely on refining the product logic, working closely with subject matter experts.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 16,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "5m93u",
+      "text": "Iteration 1: RAG",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "enbli",
+      "text": "Our initial approach to the problem focused on developing a foundational RAG (Retrieval Augmented Generation) system. The Legal team provided existing playbooks and examples of negotiation turns. Our hypothesis was that by ingesting these playbooks to identify semantically relevant sections, and then feeding these sections along with proposed counterparty changes to an LLM (Large Language Model), the system would generate sound decisions.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 5,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "fs2ln",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dg7r8",
+      "text": "We quickly encountered challenges with this approach:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 30,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "3imj6",
+      "text": "Inaccurate semantic similarity. The nature of the “key” we aimed to embed differed significantly from the content we sought to retrieve, resulting in imprecise semantic similarity searches. This inconsistency led to unreliable application decisions.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 18,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "3rr3f",
+      "text": "Inappropriate tone. During negotiations, the tone of a response is critical. The application frequently generated replies that were either overly defensive or excessively positive, leading to unnatural and unacceptable communication.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 22,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "3qouh",
+      "text": "Lack of generalization. The application produced effectively random responses when encountering negotiation scenarios not explicitly covered in the playbooks, limiting its utility in novel situations.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 21,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "78b93",
+      "text": "Iteration 2: Feedback",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5drqs",
+      "text": "Recognizing the limitations of a playbook-only approach, we understood the need for the agent to be more adaptable and to learn continuously from real-world interactions. This led to the development of a self-learning loop powered by direct lawyer feedback.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7r7ht",
+      "text": "Initially, our feedback mechanism was simple: we saved the lawyer’s decision (accept/reject/modify), the original text, the redline, and a thumbs-down signal. This provided a basic error signal but lacked important nuances.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fj78i",
+      "text": "To deepen the system’s understanding, we evolved the feedback loop to capture the lawyer’s expected action and specific comments. When we introduced the ability for the AI to draft modifications, we further expanded this to collect the final modified text used by the lawyer. This granular data proved to be a turning point. It enabled us to map the counterparty’s intent directly to the lawyer’s precise, improved language. The agent started getting much more accurate, adapting to the team’s preferred style and negotiation postures.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 3,
+        "offset": 137,
+        "style": "Italic"
+       }
+      ],
+      "key": "an416",
+      "text": "We also started surfacing relevant past feedback and rules directly within the suggestion interface. This gave lawyers transparency into why a suggestion was generated, building trust and allowing them to see exactly what influenced the AI’s output.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "29ms8",
+      "text": "At runtime, the agent queries this feedback store, which now contains thousands of previous interactions. The system first conducts a similarity search with metadata filtering, narrowing the pool to about 20 pertinent documents. These candidates are then passed through a second filtering layer using state-of-the-art LLMs to verify alignment with the user’s and counterparty’s intent. The agent then analyzes the most relevant examples to decide whether to accept or reject the proposed change and generates a comment for the counterparty.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6lojj",
+      "text": "We also implemented an exponential decay weighting algorithm to construct the context for future prompts. This mechanism prioritizes recent decisions, ensuring the agent adapts to shifting legal stances and mitigates concept drift, while maintaining a balanced distribution of agree and disagree examples. This dynamic, balanced few-shot prompting allows the redlining tool to learn user preferences and policy nuances in near-real-time without requiring manual model fine-tuning.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 6,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "b0dnh",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a63uo",
+      "text": "Further refinement involved strategic data pruning to ensure higher accuracy in search results. This iterative enhancement enables continuous improvement in the application’s performance and yields a high-quality labeled dataset, crucial for tracking quality regressions and driving ongoing improvements.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 7,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "3g40o",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 17,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "17p7q",
+      "text": "Iteration 3: Tone",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4nep",
+      "text": "Addressing the persistent challenge of tone, we integrated an additional LLM call at the end of the processing pipeline specifically to modulate the output’s linguistic style. But we quickly discovered that getting tone right in legal negotiations is harder than it sounds.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c97hd",
+      "text": "Early outputs oscillated between two failure modes: sometimes overly defensive and adversarial; other times inappropriately accommodating and eager to please. Neither matched the measured, professional tone our lawyers use in actual negotiations.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8k61m",
+      "text": "The breakthrough came from a close collaboration with the in-house Legal team. Recognizing that tone is a critical component of legal communications, we empowered the lawyers to take direct ownership of the specific language defining the desired tone and conversational style. Our engineering team managed the anatomy, but the in-house Legal team managed the content of the three-part prompt anatomy.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 8,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "sqt0",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 9,
+        "offset": 67,
+        "style": "Italic"
+       },
+       {
+        "length": 9,
+        "offset": 154,
+        "style": "Italic"
+       },
+       {
+        "length": 11,
+        "offset": 168,
+        "style": "Italic"
+       },
+       {
+        "length": 8,
+        "offset": 207,
+        "style": "Italic"
+       }
+      ],
+      "key": "6h9pl",
+      "text": "The first part of the prompt we asked the lawyers to update is the objective. This section defines the role of the tone modulation agent. It implements a proactive and pessimistic AI reflection technique by assuming that the comment generated by the agent has the issues we had previously encountered.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 9,
+        "length": 13,
+        "offset": 40
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "eoft2",
+      "text": "Other techniques for reflection involve complex loops to achieve convergence on the desired behavior. We found that the presumption of bad quality doesn’t affect positive examples, but sufficiently corrects negative examples at a high reliability even with just one shot. We attribute this to the reduction in complexity, due to one less decision that the LLM needs to make in the single prompt. The lack of loops also limits ‌token usage and latency.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 10,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "74sqv",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2721h",
+      "text": "Next, we prompt the node on the preferred style of lawyers. Since the agent is meant to provide the first pass of responses on behalf of the lawyer, we must ensure that the agent is direct, first-person, and doesn’t engage in idle conversation.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b4r8g",
+      "text": "Finally, we provide a section for Uber’s in-house lawyers to give conversation starter sentences as few-shot examples.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 199,
+        "offset": 90,
+        "style": "Italic"
+       }
+      ],
+      "key": "288vh",
+      "text": "Within days, they’d tuned it to closely match their voice. This led to a crucial insight: prompts directly influencing output format should be crafted and managed by the application’s subject matter experts or end-users with AI teams guiding to ensure that prompting best practices are met.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 11,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "ej0vc",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 34,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "bch0p",
+      "text": "Iteration 4: Agentic Modifications",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d32k8",
+      "text": "While determining whether to accept or reject a change is valuable, the real time-saver for a lawyer is drafting the counter-proposal. Simple generative text often hallucinates terms or drifts from the contract’s defined terms.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e5cm1",
+      "text": "To solve this, we moved beyond simple text generation to an agentic workflow. When a MODIFY decision is reached, we reference historical feedback and rules to refine the clause.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fj670",
+      "text": "This allows the tool to help lawyers draft high-quality proposed compromise language that reflects prior legal guidance and incorporates the company’s broader risk position for each particular issue.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 14,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "7bql7",
+      "text": "Rules Database",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c8a2s",
+      "text": "Lastly, we realized that lawyers frequently work with their own templates, which are often shared across teams. This insight presented two advantages:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 21,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "160m1",
+      "text": "Repeatable questions. There’s significant commonality in the questions lawyers receive, and repeatedly articulating Uber’s position with a consistent tone is time-consuming.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 23,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "9bu91",
+      "text": "Consistent search keys. Since the original document consistently uses the same language, we can generate reliable keys for searching when a document undergoes changes.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6opet",
+      "text": "To leverage these benefits, we developed a rules database for lawyers. This allows them to select important or frequently modified text within an original template document and associate a rule with it. A rule encapsulates Uber’s stance, any fallback positions, and an example of the desired application response. When the application detects a change, it performs a semantic vector search on the modified sentences against our rules index. If a rule matches with high confidence, it’s injected into the context window. To ensure strict adherence, a final LLM step is incorporated into the workflow to verify that the final output aligns precisely with the retrieved specifications.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 12,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "72dtu",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fh6r9",
+      "text": "When expanding this tool to additional lines of business, the rules database will provide a secondary benefit, helping lawyers maintain consistency in legal positions across the company.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "150g0",
+      "text": "Architecture",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fkfpi",
+      "text": "The architecture follows a thin-client pattern: the Word add-in handles document interaction and user input, while a Python back end orchestrates all AI operations. When a lawyer triggers an analysis, the back end runs a LangGraph™ workflow that parallelizes intent detection, risk assessment, and policy lookup. Vector stores (OpenSearch®) provide the memory layer, retrieving relevant rules and historical feedback to ground each decision.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 13,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "386om",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 54,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "5cctu",
+      "text": "Microsoft Word Add-In: Meeting Lawyers Where They Work",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "atloe",
+      "text": "A critical design decision was building the assistant as a Microsoft Word Add-in rather than a standalone web application. Lawyers live in Word, so asking them to copy-paste between tools would kill adoption.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "77j9",
+      "text": "The add-in is built on React and TypeScript, running as a task pane alongside the document. It communicates with Word through Microsoft Office’s® JavaScript API to read tracked changes, apply modifications, and highlight clauses under review.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2bnsv",
+      "text": "This integration wasn’t without challenges. The Office JavaScript  API has significant limitations that required creative workarounds:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 11,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "9243i",
+      "text": "Performance: The Office JavaScript  API is inherently slow, requiring us to optimize at the application layer with aggressive caching and minimal round-trips to Word.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 8,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "ml7c",
+      "text": "API bugs: The tracked changes API has edge cases that cause crashes on certain document structures, requiring defensive loading strategies.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 16,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "8efuh",
+      "text": "Missing features: Deleted text in tracked changes returns empty strings, requiring us to maintain our own text state for accurate diff display.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "292ac",
+      "text": "These constraints shaped our architecture: a thin client that orchestrates Word operations carefully, paired with a back end that handles all the heavy AI lifting.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 30,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "7r8n6",
+      "text": "High-Performance Orchestration",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 14,
+        "offset": 109,
+        "style": "Italic"
+       },
+       {
+        "length": 15,
+        "offset": 175,
+        "style": "Italic"
+       }
+      ],
+      "key": "dp646",
+      "text": "We optimized for both latency and accuracy by parallelizing independent graph nodes. For instance, while the Intention Node analyzes the counterparty’s meaningful intent, the Risk Level Node concurrently assesses the clause’s danger profile.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 45,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "4a0qr",
+      "text": "Hybrid Decision Engine: Rules versus Learning",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dgrpb",
+      "text": "To balance flexibility with compliance, we architected a hybrid system that treats hard and soft logic differently.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6i71v",
+      "text": "For non-negotiable policies, we use a deterministic Rules Engine. Unlike standard RAG, this triggers only on strict semantic matches against a target sentence. If a rule matches, it acts as a hard guardrail, overriding the model.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "93ngd",
+      "text": "For negotiable nuances (tone, strategy), we rely on the probabilistic feedback loop.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "707km",
+      "text": "This dual approach allowed us to bootstrap the system, delivering high-confidence results from day 1 based on rules, while the feedback loop accumulated the data needed to handle more complex, unstructured scenarios.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 26,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "20bsf",
+      "text": "Self Learning via Feedback",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 5,
+        "offset": 151,
+        "style": "Italic"
+       },
+       {
+        "length": 4,
+        "offset": 510,
+        "style": "Italic"
+       },
+       {
+        "length": 3,
+        "offset": 532,
+        "style": "Italic"
+       }
+      ],
+      "key": "cshmi",
+      "text": "The core of our self-learning capability is a feedback loop that removes the need for manual model fine-tuning. We capture a comprehensive snapshot of every lawyer interaction. This structured dataset includes the original context (contract text, counterparty redline), the AI's analysis (intent, risk level), and most crucially, the lawyer’s full response: their final decision, any specific text modifications they applied, and their written reasoning. This granular data allows the system to model not just what was decided, but why, enabling it to replicate the nuance of senior counsel in future similar scenarios.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 27,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "ccp52",
+      "text": "Time-Weighted Self-Learning",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4b1hr",
+      "text": "To prevent concept drift where the model might over-index on outdated legal positions, we implemented a custom feedback sampling algorithm based on exponential decay. When retrieving few-shot examples for the context window, we calculate a weight for each historical interaction.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 14,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "fs2ui",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6ru2c",
+      "text": "Where λ corresponds to a configurable half-life (currently set to 365 days). This ensures the model adapts to shifting legal stances and concept drift without over-indexing on outdated precedents. Effectively, the system learns the team’s current preferences in near real-time, just as a human colleague would pick up on new norms.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 30,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "fmrna",
+      "text": "Data Storage and Vector Search",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 20,
+        "offset": 51,
+        "style": "Italic"
+       }
+      ],
+      "key": "54cm6",
+      "text": "Our knowledge base relies on OpenSearch, utilizing nomic-embed-text-v15 embeddings for high-dimensional semantic retrieval. We maintain two primary indices:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 12,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "4mubm",
+      "text": "Rules index: Stores legal policies, vectorized by the target sentence.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 15,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "ftftv",
+      "text": "Feedback index: Stores historical negotiation data, vectorized by the counterparty’s intention rather than raw text, allowing us to catch semantically identical changes phrased differently",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ad199",
+      "text": "When a new redline is detected, the system performs semantic vector searches against these indices to retrieve the most relevant rules and past decisions, ensuring the AI has the exact context needed to suggest the change.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 60,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "9a0b8",
+      "text": "Improving Rule and Feedback Retrieval Accuracy in OpenSearch",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 13,
+        "offset": 173,
+        "style": "Italic"
+       }
+      ],
+      "key": "226j8",
+      "text": "One advantage that we have in the problem space is that negotiation always starts from the same source contract. This means that we can anchor learnings and feedback to the same sections across multiple interactions over the same document.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 6,
+        "offset": 184,
+        "style": "Italic"
+       },
+       {
+        "length": 7,
+        "offset": 363,
+        "style": "Italic"
+       }
+      ],
+      "key": "ea43t",
+      "text": "First, we break down a legal contract into small chunks delimited by ';' or '.' or '\\n' characters. Then, whenever the system encounters a redline, we perform a lookup on the original source sentence to retrieve guaranteed relevant historical occurrences, or explicit rules. Whenever a user interacts with the system and provides feedback, it’s the same verbatim source sentence that is used for ingestion into the database.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 15,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "5s5v8",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1llos",
+      "text": "It’s important to achieve symmetry in query and input embedding to achieve the best search performance. In our case, the stored embedding and the embedded query are guaranteed to be similar as they are all sourced from the contract. Similarity search is still required because the document may change subtly with each round of lawyer annotations.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 14,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "esopn",
+      "text": "Session Memory",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 1,
+        "offset": 47,
+        "style": "Italic"
+       },
+       {
+        "length": 23,
+        "offset": 249,
+        "style": "Italic"
+       },
+       {
+        "length": 21,
+        "offset": 323,
+        "style": "Italic"
+       }
+      ],
+      "key": "208c4",
+      "text": "For the conversational interface, we use Redis®  to maintain session state, allowing lawyers to ask follow-up questions about the document. Behind the scenes, we run continuous LLM-as-a-judge evaluations to monitor the quality of retrieved context (document_quality_metric) and the adherence of the model to company rules (rule_adherence_metric).",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "40iim",
+      "text": "Today’s Approach: Harness Engineering",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5k0cm",
+      "text": "As part of our Agentic AI efforts across Uber, which includes Legal AI, we are exploring agentic harnesses such as Claude Code® and OpenCode® in conjunction with skills to structure and automate workflows. In parallel, we’ll explore incorporating legal ontologies and knowledge graphs to provide a semantic foundation for representing legal concepts and relationships, enabling more consistent interpretation and reliable reasoning.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4417g",
+      "text": "Conclusion",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "11tvt",
+      "text": "Our journey through these iterations, from the initial RAG system to integrating user feedback, refining tone, and implementing a robust rules database, underscores that building a truly effective AI-powered legal assistant is an iterative process driven by continuous learning and tight collaboration with subject matter experts. Each challenge we encountered became an opportunity to deepen our understanding and refine the system, leading to a more accurate, adaptable, and user-centric tool that genuinely augments human expertise in complex legal negotiations.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3vtuo",
+      "text": "Acknowledgments",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5nsks",
+      "text": "We’d like to thank Alissa McDowell for her close collaboration and subject matter expertise, as well as Uber Legal, the AI Platform teams, and their leadership, Michelle Parker and Viv Keswani, for supporting this effort to bring AI to Uber Legal.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 62,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "1ntkg",
+      "text": "Cover Photo Attribution: Generated with OpenAI ChatGPT Images.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 176,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "d7sl2",
+      "text": "Claude and its logo are registered trademarks of Anthropic, PBC in the United States and other countries. No endorsement by Anthropic, PBC is implied by the use of these marks.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 179,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "e0as",
+      "text": "Codex and its logo are registered trademarks of OpenAI OpCo, LLC in the United States and other countries. No endorsement by OpenAI OpCo, LLC is implied by the use of these marks.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 183,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "fed2f",
+      "text": "FastAPI and its logo are registered trademarks of Sebastián Ramírez in the United States and other countries. No endorsement by Sebastián Ramírez is implied by the use of these marks.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 196,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "ajrfi",
+      "text": "LangChain and LangGraph and their logos are registered trademarks of LangChain Inc. in the United States and other countries. No endorsement by LangChain Inc. is implied by the use of these marks.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 255,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "8n957",
+      "text": "Microsoft Word, Microsoft Office, Office JavaScript API, TypeScript, and their logos are registered trademarks of Microsoft Corporation in the United States and other countries. No endorsement by Microsoft Corporation is implied by the use of these marks.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 237,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "1u56h",
+      "text": "OpenSearch and its logo are registered trademarks of LF Projects, LLC in the United States and other countries. No endorsement by LF Projects, LLC, the OpenSearch Project, or the OpenSearch Community is implied by the use of these marks.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 208,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "opfv",
+      "text": "Python and its logo are registered trademarks of the Python Software Foundation in the United States and other countries. No endorsement by the Python Software Foundation is implied by the use of these marks.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 187,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "nji3",
+      "text": "React and its logo are registered trademarks of Meta Platforms, Inc. in the United States and other countries. No endorsement by Meta Platforms, Inc. is implied by the use of these marks.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 167,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "78vgt",
+      "text": "Redis and its logo are registered trademarks of Redis Ltd. in the United States and other countries. No endorsement by Redis Ltd. is implied by the use of these marks.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 78,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "da4sh",
+      "text": "By Austin Greco, Meghana Somasundara, Frank Tenente, Sean Po, and Rush Tehrani",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 0,
+         "text": "https://www.uber.com/us/en/blog/building-ubers-redlining-agent/",
+         "toIndex": 63
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "etdmm",
+      "text": "https://www.uber.com/us/en/blog/building-ubers-redlining-agent/",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "12",
+      "value": {
+       "data": {
+        "caption": "Figure 10: How rules processing fits into the overall picture.",
+        "entityKey": "2f33ea85-9e65-4192-89bd-f78ae3ea5c3d",
+        "mediaItems": [
+         {
+          "localMediaId": "26",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2108313945664868352"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "8",
+      "value": {
+       "data": {
+        "caption": "Figure 7: A prompt anatomy that includes tone, style, and conversation starters.",
+        "entityKey": "bd808be1-2605-448a-be97-4252cde67e7a",
+        "mediaItems": [
+         {
+          "localMediaId": "32",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2108314205862637568"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "4",
+      "value": {
+       "data": {
+        "entityKey": "d67646b3-e30e-4aa6-8a4c-a062b6e8f5da",
+        "url": "https://www.uber.com/blog/genai-gateway/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "15",
+      "value": {
+       "data": {
+        "caption": "Figure 13: Leveraging OpenSearch to improve rule and feedback retrieval accuracy.",
+        "entityKey": "e7cabe6f-9792-4bbb-ab7f-665ca7c901b1",
+        "mediaItems": [
+         {
+          "localMediaId": "18",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2108313439110311936"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "11",
+      "value": {
+       "data": {
+        "caption": "Figure 9: Feedback and tone improvements influenced by subject matter experts.",
+        "entityKey": "c4bdef49-e2d0-4964-bf8d-69adf77187bb",
+        "mediaItems": [
+         {
+          "localMediaId": "28",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2108314037830496256"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "9",
+      "value": {
+       "data": {
+        "entityKey": "607a6acf-4384-4cc3-88cb-26fdb900ea7a",
+        "url": "https://www.blog.langchain.com/reflection-agents/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "13",
+      "value": {
+       "data": {
+        "caption": "Figure 11: Overall system architecture.",
+        "entityKey": "036dc0a6-2b2d-43f2-b822-7c8cd03ff6d1",
+        "mediaItems": [
+         {
+          "localMediaId": "24",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2108313843395145728"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "5",
+      "value": {
+       "data": {
+        "caption": "Figure 4: RAG (Retrieval Augmented Generation) flow.",
+        "entityKey": "9817866a-958f-4827-84b1-e60bdabbd702",
+        "mediaItems": [
+         {
+          "localMediaId": "38",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2108314488797888512"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "10",
+      "value": {
+       "data": {
+        "caption": "Figure 8: Using reflection to improve tone.",
+        "entityKey": "5343d406-5b97-463f-9be4-9fbbb33fe7e6",
+        "mediaItems": [
+         {
+          "localMediaId": "30",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2108314122123399168"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "6",
+      "value": {
+       "data": {
+        "caption": "Figure 5: Feedback–the first iteration.",
+        "entityKey": "478c42a6-f0c3-4e38-94f9-9bef095b94fb",
+        "mediaItems": [
+         {
+          "localMediaId": "36",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2108314367121092608"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "caption": "Figure 1: Legal Redlining Agent in action.",
+        "entityKey": "3b8b716a-c7aa-4fe5-8be5-35552fe659ae",
+        "mediaItems": [
+         {
+          "localMediaId": "13",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2108605989092270080"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "14",
+      "value": {
+       "data": {
+        "caption": "Figure 12: Custom feedback sampling algorithm.",
+        "entityKey": "150f1a9a-cfab-4a34-884e-4e8c162a0016",
+        "mediaItems": [
+         {
+          "localMediaId": "22",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2108313673081225216"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "entityKey": "ac688c30-8b92-42fe-921e-737dded3b574",
+        "url": "https://www.linkedin.com/posts/tony-west-4843637b_oneuber-legalinnovation-ai-ugcPost-7436945907402575872-ordj/?utm_source=share&utm_medium=member_desktop&rcm=ACoAABfcs7gBsDpXq8gKYosMV7oqSObj76pnaQE"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "caption": "Figure 2: Contract review lifecycle and average support times for enterprise deals.",
+        "entityKey": "fd223dc9-edde-4ab2-8920-4e1f5b97b49d",
+        "mediaItems": [
+         {
+          "localMediaId": "42",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2108314647871049728"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "7",
+      "value": {
+       "data": {
+        "caption": "Figure 6: Feedback–further refinement.",
+        "entityKey": "0d438f91-b190-49fc-bded-8e3f1bffa3bd",
+        "mediaItems": [
+         {
+          "localMediaId": "34",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2108314305720721408"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "3",
+      "value": {
+       "data": {
+        "caption": "Figure 3: High-level workflow of the Legal Redlining Add-in / Agent.",
+        "entityKey": "a1279a9e-84ec-4282-8b90-f0ff7bdf454f",
+        "mediaItems": [
+         {
+          "localMediaId": "40",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2108314570637058048"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     }
+    ]
+   },
+   "media_entities": [
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHUI87oGaIAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2108314570637058048",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 28.81,
+         "rgb": {
+          "blue": 237,
+          "green": 229,
+          "red": 226
+         }
+        },
+        {
+         "percentage": 1.94,
+         "rgb": {
+          "blue": 201,
+          "green": 196,
+          "red": 162
+         }
+        },
+        {
+         "percentage": 1.67,
+         "rgb": {
+          "blue": 150,
+          "green": 150,
+          "red": 233
+         }
+        },
+        {
+         "percentage": 1.63,
+         "rgb": {
+          "blue": 240,
+          "green": 185,
+          "red": 152
+         }
+        },
+        {
+         "percentage": 0.75,
+         "rgb": {
+          "blue": 141,
+          "green": 212,
+          "red": 236
+         }
+        }
+       ]
+      },
+      "original_img_height": 600,
+      "original_img_url": "https://pbs.twimg.com/media/HUI87oGaIAAbL2x.png",
+      "original_img_width": 800
+     },
+     "media_key": "3_2108314570637058048"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHUI8RS6bMAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2108313843395145728",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 90.6,
+         "rgb": {
+          "blue": 253,
+          "green": 248,
+          "red": 244
+         }
+        },
+        {
+         "percentage": 4.8,
+         "rgb": {
+          "blue": 197,
+          "green": 228,
+          "red": 195
+         }
+        },
+        {
+         "percentage": 3.98,
+         "rgb": {
+          "blue": 244,
+          "green": 214,
+          "red": 178
+         }
+        },
+        {
+         "percentage": 0.51,
+         "rgb": {
+          "blue": 205,
+          "green": 200,
+          "red": 253
+         }
+        }
+       ]
+      },
+      "original_img_height": 1330,
+      "original_img_url": "https://pbs.twimg.com/media/HUI8RS6bMAANrGe.jpg",
+      "original_img_width": 1800
+     },
+     "media_key": "3_2108313843395145728"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHUI8sNNboAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2108314305720721408",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 20.7,
+         "rgb": {
+          "blue": 248,
+          "green": 221,
+          "red": 206
+         }
+        },
+        {
+         "percentage": 4.54,
+         "rgb": {
+          "blue": 174,
+          "green": 213,
+          "red": 186
+         }
+        },
+        {
+         "percentage": 1.36,
+         "rgb": {
+          "blue": 141,
+          "green": 201,
+          "red": 222
+         }
+        },
+        {
+         "percentage": 0.75,
+         "rgb": {
+          "blue": 244,
+          "green": 195,
+          "red": 222
+         }
+        },
+        {
+         "percentage": 0.53,
+         "rgb": {
+          "blue": 93,
+          "green": 207,
+          "red": 246
+         }
+        }
+       ]
+      },
+      "original_img_height": 237,
+      "original_img_url": "https://pbs.twimg.com/media/HUI8sNNboAAz2D2.png",
+      "original_img_width": 624
+     },
+     "media_key": "3_2108314305720721408"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHUNF+acbIAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2108605989092270080",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.23,
+         "rgb": {
+          "blue": 243,
+          "green": 243,
+          "red": 243
+         }
+        },
+        {
+         "percentage": 0.46,
+         "rgb": {
+          "blue": 213,
+          "green": 179,
+          "red": 163
+         }
+        },
+        {
+         "percentage": 0.16,
+         "rgb": {
+          "blue": 134,
+          "green": 134,
+          "red": 134
+         }
+        },
+        {
+         "percentage": 0.14,
+         "rgb": {
+          "blue": 148,
+          "green": 158,
+          "red": 219
+         }
+        }
+       ]
+      },
+      "original_img_height": 414,
+      "original_img_url": "https://pbs.twimg.com/media/HUNF-acbIAA2TaH.jpg",
+      "original_img_width": 978
+     },
+     "media_key": "3_2108605989092270080"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHUI8mZNaMAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2108314205862637568",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 91.15,
+         "rgb": {
+          "blue": 251,
+          "green": 251,
+          "red": 251
+         }
+        },
+        {
+         "percentage": 7.61,
+         "rgb": {
+          "blue": 201,
+          "green": 251,
+          "red": 251
+         }
+        },
+        {
+         "percentage": 1.25,
+         "rgb": {
+          "blue": 138,
+          "green": 138,
+          "red": 138
+         }
+        }
+       ]
+      },
+      "original_img_height": 477,
+      "original_img_url": "https://pbs.twimg.com/media/HUI8mZNaMAAq5Qn.png",
+      "original_img_width": 850
+     },
+     "media_key": "3_2108314205862637568"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHUI8hhQa0AAKAAIAAAAAmWpMZAAA",
+     "media_id": "2108314122123399168",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 88.76,
+         "rgb": {
+          "blue": 227,
+          "green": 250,
+          "red": 227
+         }
+        },
+        {
+         "percentage": 9.82,
+         "rgb": {
+          "blue": 108,
+          "green": 108,
+          "red": 244
+         }
+        },
+        {
+         "percentage": 0.99,
+         "rgb": {
+          "blue": 131,
+          "green": 145,
+          "red": 131
+         }
+        },
+        {
+         "percentage": 0.24,
+         "rgb": {
+          "blue": 65,
+          "green": 65,
+          "red": 148
+         }
+        },
+        {
+         "percentage": 0.2,
+         "rgb": {
+          "blue": 199,
+          "green": 199,
+          "red": 218
+         }
+        }
+       ]
+      },
+      "original_img_height": 178,
+      "original_img_url": "https://pbs.twimg.com/media/HUI8hhQa0AAYBAB.png",
+      "original_img_width": 1008
+     },
+     "media_key": "3_2108314122123399168"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHUI75w1aMAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2108313439110311936",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 100,
+         "rgb": {
+          "blue": 254,
+          "green": 254,
+          "red": 254
+         }
+        }
+       ]
+      },
+      "original_img_height": 584,
+      "original_img_url": "https://pbs.twimg.com/media/HUI75w1aMAAQNhp.jpg",
+      "original_img_width": 1999
+     },
+     "media_key": "3_2108313439110311936"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHUI9AH0bUAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2108314647871049728",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 97.39,
+         "rgb": {
+          "blue": 254,
+          "green": 254,
+          "red": 254
+         }
+        },
+        {
+         "percentage": 1.89,
+         "rgb": {
+          "blue": 137,
+          "green": 137,
+          "red": 137
+         }
+        },
+        {
+         "percentage": 0.72,
+         "rgb": {
+          "blue": 241,
+          "green": 195,
+          "red": 174
+         }
+        }
+       ]
+      },
+      "original_img_height": 1506,
+      "original_img_url": "https://pbs.twimg.com/media/HUI9AH0bUAAaeB3.jpg",
+      "original_img_width": 1712
+     },
+     "media_key": "3_2108314647871049728"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHUI8vx8a8AAKAAIAAAAAmWpMZAAA",
+     "media_id": "2108314367121092608",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 29.58,
+         "rgb": {
+          "blue": 252,
+          "green": 229,
+          "red": 216
+         }
+        },
+        {
+         "percentage": 2.51,
+         "rgb": {
+          "blue": 136,
+          "green": 117,
+          "red": 100
+         }
+        },
+        {
+         "percentage": 0.84,
+         "rgb": {
+          "blue": 147,
+          "green": 185,
+          "red": 226
+         }
+        },
+        {
+         "percentage": 0.66,
+         "rgb": {
+          "blue": 243,
+          "green": 195,
+          "red": 166
+         }
+        },
+        {
+         "percentage": 0.1,
+         "rgb": {
+          "blue": 46,
+          "green": 46,
+          "red": 46
+         }
+        }
+       ]
+      },
+      "original_img_height": 364,
+      "original_img_url": "https://pbs.twimg.com/media/HUI8vx8a8AAPhSL.png",
+      "original_img_width": 301
+     },
+     "media_key": "3_2108314367121092608"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHUI823ObgAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2108314488797888512",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 96.79,
+         "rgb": {
+          "blue": 252,
+          "green": 228,
+          "red": 216
+         }
+        },
+        {
+         "percentage": 2.48,
+         "rgb": {
+          "blue": 155,
+          "green": 139,
+          "red": 132
+         }
+        },
+        {
+         "percentage": 0.73,
+         "rgb": {
+          "blue": 240,
+          "green": 197,
+          "red": 170
+         }
+        }
+       ]
+      },
+      "original_img_height": 447,
+      "original_img_url": "https://pbs.twimg.com/media/HUI823ObgAAzyE8.jpg",
+      "original_img_width": 1999
+     },
+     "media_key": "3_2108314488797888512"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHUI8cnPbMAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2108314037830496256",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 22.03,
+         "rgb": {
+          "blue": 248,
+          "green": 221,
+          "red": 206
+         }
+        },
+        {
+         "percentage": 5.51,
+         "rgb": {
+          "blue": 173,
+          "green": 213,
+          "red": 184
+         }
+        },
+        {
+         "percentage": 1.41,
+         "rgb": {
+          "blue": 151,
+          "green": 213,
+          "red": 234
+         }
+        },
+        {
+         "percentage": 0.41,
+         "rgb": {
+          "blue": 111,
+          "green": 208,
+          "red": 242
+         }
+        },
+        {
+         "percentage": 0.39,
+         "rgb": {
+          "blue": 202,
+          "green": 193,
+          "red": 183
+         }
+        }
+       ]
+      },
+      "original_img_height": 194,
+      "original_img_url": "https://pbs.twimg.com/media/HUI8cnPbMAAvMfp.png",
+      "original_img_width": 620
+     },
+     "media_key": "3_2108314037830496256"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHUI8XP5bUAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2108313945664868352",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 98.93,
+         "rgb": {
+          "blue": 254,
+          "green": 254,
+          "red": 254
+         }
+        },
+        {
+         "percentage": 0.66,
+         "rgb": {
+          "blue": 157,
+          "green": 144,
+          "red": 136
+         }
+        },
+        {
+         "percentage": 0.41,
+         "rgb": {
+          "blue": 250,
+          "green": 205,
+          "red": 178
+         }
+        }
+       ]
+      },
+      "original_img_height": 793,
+      "original_img_url": "https://pbs.twimg.com/media/HUI8XP5bUAAagAD.jpg",
+      "original_img_width": 1983
+     },
+     "media_key": "3_2108313945664868352"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHUI8HYcbAAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2108313673081225216",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.6,
+         "rgb": {
+          "blue": 254,
+          "green": 254,
+          "red": 254
+         }
+        },
+        {
+         "percentage": 0.4,
+         "rgb": {
+          "blue": 164,
+          "green": 192,
+          "red": 149
+         }
+        }
+       ]
+      },
+      "original_img_height": 793,
+      "original_img_url": "https://pbs.twimg.com/media/HUI8HYcbAAAcS2K.jpg",
+      "original_img_width": 1983
+     },
+     "media_key": "3_2108313673081225216"
+    }
+   ]
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

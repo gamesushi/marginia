@@ -1,0 +1,261 @@
+{
+ "id": "2077780537016488197",
+ "title": "Build self-managed agent system that uses 90% fewer tokens in 5 steps : subagents, memory, context",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Your agents forgets what you told it ten minutes ago - and charges you more for the privilege"
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Every turn, it re-sends everything it's holding: the whole codebase, the whole doc, the whole history\n\nYou pay for all of it, again, on every single message, then it forgets anyway"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "> I put together 4 steps that fix the memory and token-spend problem for good  and +1 step that will create self managed agent system for you\n\nbefore the alpha -  subscribe to my substack for more fresh alpha ↓\n\nhttps://substack.com/@0xcodila"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "## Step 1 - Get the context out of the window"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "The instinct is to load everything up front so the model \"has what it needs\" \n\nThat's the trap - everything you load is something you pay for on every turn until the conversation ends"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "- Put the big stuff in a file instead - the book, the codebase, the docs, the logs\n\nThen let the agent reach into that file only when it actually needs a piece of it - It can grep for a keyword, read one section, and move on"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "The 108,000-token book sits on disk. The question costs you the question."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "→ This one move is where most of the savings come from. The rest of the steps are about not undoing it\n\n[How Claude Code uses prompt caching](https://code.claude.com/docs/en/prompt-caching)"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "## Step 2 - Send the messy work to a subagent"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Some jobs generate a wall of tokens you don't want in your main thread - running a test suite, reading a stack trace, crawling a doc site. \n\n-  All of that noise lands in your context window and stays there, costing you on every following turn."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "- Hand those jobs to a subagent\n\nIt does the dirty work in its own separate window, burns through the noise there, and hands you back a clean summary. \n\nYour main thread never sees the 4,000 lines of test output - it sees \"three tests failed, here's why\""
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "→ Think of the subagent as a filter- everything loud goes in, one quiet answer comes out\n\n[Subagents build their own cache and context](https://code.claude.com/docs/en/prompt-caching)"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "# Step 3 - memory self-managed agent"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "(the crazy part)\n\nYour agent starts every session from zero. You re-explain the same context, and you pay tokens to reload it\n\nClaude Code fixes this natively -and most people don't know it's already on"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "> Auto Memory means Claude writes its own notes between sessions - build commands, bug fixes, the workarounds you found - and loads them at the start of the next one\n\nyou don't write anything - It decides what's worth keeping"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Do this today:"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "→ Run /memory to see what Claude has already recorded on its own. You'll usually find it's captured conventions and fixes you never documented."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "→ Delete those lines from your CLAUDE.md. Anything Claude learns after one session doesn't belong in the file you pay for on every turn - the memory holds it for free."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "→ For bigger projects, make MEMORY.md a table of contents, not a dump \n\nOne line per topic file (gotchas.md, conventions.md), so Claude pulls in only the file the current task needs - not all 200 lines."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "- That last move is the whole game in miniature: the agent carries its knowledge forward, but only the slice it needs enters the prefix\n\nSmall prefix, small bill, and you stopped re-explaining yourself."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "→ It's already running. Your only job is to stop duplicating in CLAUDE.md what memory already holds."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "Source: [Claude Code auto memory docs](https://code.claude.com/docs/en/memory) and [Anthropic - Agent memory & \"dreaming](https://youtu.be/geUv4CjPpxI?si=SdlxnX2BZFNWPKtb)"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "## Step 4 - Stop breaking the cache"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "(my favorite step)\n\nHere's the part most people don't know is running\n\nEverything stable at the front of your prompt - tools, system prompt, that tidy CLAUDE.md - gets cached after the first turn. A cached token costs a tenth of a fresh one"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "> The catch: the cache matches an exact prefix. Change one character before the cache point and everything after it goes back to full price\n\nSilently. No error."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "The usual culprits:"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "- A timestamp or date baked into the system prompt - changes constantly, breaks the cache every time."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "- Switching models mid-session - each model keeps its own cache, so a /model swap re-reads the whole thing from scratch."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "- A stray space, a reordered tool list, or an MCP tool added halfway through."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "The rule is simple, static stuff at the top, in a fixed order. \nAnything that changes - the date, the user's turn, session junk - goes at the bottom, below the cache point"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Anthropic treats this as serious enough that internal teams declare an incident when their hit rate drops\n\n[Anthropic prompt caching docs](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)\n\nGitHub keeps theirs above 94% and calls a drop to 70% a bug.\n\nTheir CPO put it well - it's like high-frequency trading, where 1% of efficiency is millions of dollars"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "→ Most people are sitting at 40% and have no idea"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "## Step 5 - Manage the context by hand"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "> Claude Code will compact your context on its own when it fills up\n\nThe problem is it does this on its schedule, not yours, and compaction can quietly eat most of your remaining tokens at the worst moment"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Two commands give you the wheel back:"
+  },
+  {
+   "i": 45,
+   "kind": "markdown",
+   "text": "```\n/context\n```"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "- - shows you what's actually taking up space right now - you'll usually find something bloated you forgot about."
+  },
+  {
+   "i": 47,
+   "kind": "markdown",
+   "text": "```\n/compact\n```"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "- - lets you squash the conversation at a clean break, like when you finish one task and start another, instead of waiting for the automatic version to trigger mid-thought."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "→ The habit is small, Check /context when a session feels heavy. Compact between tasks, not in the middle of one"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "# Part 6 · Honestly"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "The five steps above genuinely cut your bill - you just learned the thing most people never touch - and that alone puts you ahead of them"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "> One thing worth saying out loud, so this keeps working"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "None of it is set-and-forget. Caching lives on a number you only see if you go look - your hit rate, your cache_read_input_tokens. \n\nSetting it up once is great - Glance at it once a week, and a stray timestamp in your prefix won't quietly steal the savings back."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "A cheap agent is a state you hold, and holding it is easy now, because you know where to look"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "> Here's the good news: you're in good company."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "Andrew Ng and Anthropic arrived at the same place from the other side\n\n- Ng teaches you to move an agent's memory out of the window - that's step one, just from the memory angle\n\n- Anthropic went further: an agent that cleans its own memory in the background, so the prefix stays small on its own"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Three different doors, one room - stop carrying everything, start carrying what the task needs - you just walked in"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "> The tools will change: cache, subagents, memory stores - half these names will be different in six months"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "> One thing won't: the engineer who knows what their agent is holding, and why, always beats the one who dumped everything into the window and hoped"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Now you're the first one, so run your agent like an engineer. @0xCodila"
+  }
+ ]
+}

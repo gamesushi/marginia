@@ -1,0 +1,1066 @@
+{
+ "id": "2102694818485096803",
+ "title": "How To Code Almost Forever for $20/Month With Codex + GPT-6 Luna",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Yesterday OpenAI released GPT-6 Luna."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "And it might completely change the economics of AI coding."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Here is what most people are missing."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "$20/month ChatGPT Plus plan with Codex now gives you access to GPT-6 Luna and Sol."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Most developers will do what they always do."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Throw the strongest model at every task."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Fix a typo → Sol High. Rename a variable → Sol High. Add a field → Sol High."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "That is expensive and completely unnecessary."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Instead I am going to configure Codex like a real engineering organization."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Cheap workers for routine code. A specialist for decisions. Deterministic tools for verification. The senior engineer only for the genuinely hard stuff."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "All for $20/month."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Here is the exact setup."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "## Why GPT-6 Luna changes this"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Think about what an actual coding agent does during a normal day."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Fix a typo. Add a field. Update a test. Rename something. Implement a small endpoint. Debug a failing test. Add validation. Modify some SQL."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Most of this does not require the strongest reasoning model available."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "GPT-6 Luna is designed specifically for focused, high-volume work."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "It supports reasoning levels from none all the way to max. It has a 1.05M-token context window. API price: $0.10 per million input tokens (soooo cheap like you get more than 200 million token usage)"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "GPT-6 Sol costs $2.00 per million input tokens at standard rates."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "20× more expensive."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "So instead of:"
+  },
+  {
+   "i": 24,
+   "kind": "markdown",
+   "text": "```plaintext\nEVERYTHING → Sol High\n```"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "We build an escalation ladder:"
+  },
+  {
+   "i": 26,
+   "kind": "markdown",
+   "text": "```plaintext\nLuna Low\n   ↓\nLuna Medium\n   ↓\nLuna High\n   ↓\nSol High  ← only if we get here\n```"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "Start cheap. Increase reasoning only when the evidence says it is necessary."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "The expensive model becomes the exception. Not the default."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "## But something needs to make the decisions"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Here is the problem."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Something needs to answer these questions after every coding pass:"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "→ Is this task small, medium, or difficult?"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "→ Did the implementation actually work?"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "→ Should we retry or escalate?"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "→ Are we actually finished?"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "You could use another LLM for this."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "But then you are spending generative-model compute just to produce a decision."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "That is wasteful for a yes/no question."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "This is where Jev comes in."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "━━━━━━━━━━━━━━━━━━"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Meet Jev - a different kind of model"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Jev is TypeSafe AI's first System One Model."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Traditional LLMs take context and generate text:"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "> State → LLM → Tokens → Reasoning → More tokens → Parse → Decision"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Jev is built differently:"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "> State → Jev → Typed decision + probability + confidence"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Instead of generating paragraphs about whether to retry, Jev returns:"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "> RETRY\nconfidence: 0.91"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "or:"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "> ESCALATE\nconfidence: 0.87"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "or:"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "> COMPLETE\nconfidence: 0.96"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "That is exactly what you want inside an agent loop."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Not another model writing prose about what it thinks you should do."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "A fast, bounded, typed decision with a confidence score attached."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "And Jev is almost free"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Current published pricing:"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "> Input:  $0.042 per million tokens\nOutput: $0.00"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "That is $42 per billion input tokens."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "To put that in perspective: imagine making 10,000 Jev decisions, sending 2,000 tokens of context per decision."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "> 20,000,000 input tokens\n× $0.042 per million\n= $0.84"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "84 cents for 10,000 decisions."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "But cost is not actually the main reason to use it."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "The interesting part is architectural."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "You are separating the system into three distinct layers:"
+  },
+  {
+   "i": 68,
+   "kind": "markdown",
+   "text": "```plaintext\nGENERATION  →  GPT-6 Luna / Sol\nDECISIONS   →  Jev\nTRUTH       →  compiler / tests / lint / build\n```"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "Each component does only what it is good at."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "## Rule #1 : Don't use AI when software already knows the answer"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "This is the most important rule in the entire setup."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "Imagine Luna just modified a Go service."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "Do NOT ask Jev: \"Does this code compile?\""
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "That is ridiculous."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "Run:"
+  },
+  {
+   "i": 77,
+   "kind": "markdown",
+   "text": "```bash\ngo build ./...\n```"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "Do NOT ask: \"Do the tests pass?\""
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "Run:"
+  },
+  {
+   "i": 80,
+   "kind": "markdown",
+   "text": "```bash\ngo build ./...\n```"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Do NOT ask AI whether TypeScript compiles. Run the type checker. Do NOT ask AI whether formatting is correct. Run the formatter. Do NOT ask AI what changed. Run git diff."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "The decision tree is simple:"
+  },
+  {
+   "i": 83,
+   "kind": "markdown",
+   "text": "```plaintext\nCan software prove it?\n        │\n        ├── YES → run the deterministic tool\n        │\n        └── NO  → ask Jev\n```"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "Jev handles uncertainty."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "Software handles facts."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "Every time you use Jev to answer something a compiler can answer, you are adding cost and latency for zero benefit."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "## The complete architecture"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "Here is the full system in one diagram:"
+  },
+  {
+   "i": 90,
+   "kind": "markdown",
+   "text": "```plaintext\n          USER REQUEST\n               │\n               ▼\n         ┌───────────┐\n         │    JEV    │  ← classify: SMALL / MEDIUM / HIGH / ESCALATE\n         │   ROUTER  │\n         └─────┬─────┘\n               │\n    ┌──────────┼──────────┐\n    ▼          ▼          ▼\n  SMALL      MEDIUM      HIGH\n    │          │          │\n    ▼          ▼          ▼\nLuna Low  Luna Medium  Luna High\n    │          │          │\n    └──────────┴──────────┘\n               │\n               ▼\n          IMPLEMENTATION\n               │\n               ▼\n         ┌───────────────┐\n         │    VERIFY     │\n         │  tests        │\n         │  build        │\n         │  lint         │\n         │  typecheck    │\n         └──────┬────────┘\n                │\n                ▼\n               JEV\n                │\n      ┌─────────┼──────────┐\n      ▼         ▼          ▼\n  COMPLETE    RETRY    ESCALATE\n                            │\n                            ▼\n                         Sol High\n```"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "Luna writes the code. Jev makes the decisions. Tests and compilers establish facts. Sol only appears when evidence demands it."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "## Step 1 : Get Codex through ChatGPT Plus"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "The base cost of this entire setup:"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "$20/month."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "Not $20 of API credits."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "A ChatGPT Plus subscription."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "GPT-6 Sol and Luna rolled into Codex for Plus users on September 22."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "That means you already have access to both models inside Codex if you have Plus."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "Jev is the only external service you are adding and it is priced at $0.042 per million input tokens."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "At realistic usage volumes, your Jev spend will be measured in cents per month."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "The base cost stays at $20."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "## Step 2 : Get access to Jev"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "Go to typesafe.ai."
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "Jev is currently in early access. TypeSafe is bringing developers off its waitlist as capacity opens."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "Once you have access, create an API key."
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "Add it to your environment:"
+  },
+  {
+   "i": 111,
+   "kind": "markdown",
+   "text": "```bash\nexport TYPESAFE_API_KEY=\"your_key_here\"\n```"
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "Do not put the actual key inside your Codex personalization. Do not put it in AGENTS.md. Do not commit it to GitHub."
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "Your Codex instructions should reference TYPESAFE_API_KEY - not contain the value itself."
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "## Step 3 : What Jev actually decides"
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "In this setup, Jev has a very specific job."
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "It handles bounded decisions around the coding loop:"
+  },
+  {
+   "i": 118,
+   "kind": "markdown",
+   "text": "```plaintext\n→ classify task complexity (SMALL / MEDIUM / HIGH / ESCALATE)\n→ select reasoning lane for Luna\n→ decide whether another iteration is justified\n→ decide whether a failed attempt warrants retrying\n→ detect when the task's blast radius has grown\n→ determine whether to escalate\n→ assess whether evidence supports completion\n```"
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "What Jev does NOT do:"
+  },
+  {
+   "i": 120,
+   "kind": "markdown",
+   "text": "```plaintext\n→ write code\n→ design architecture\n→ replace Luna's reasoning\n→ replace tests\n→ answer questions that compilers can answer\n```"
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "Think of it as the tiny control model sitting around the expensive work."
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "Here is what a typical Jev state looks like:"
+  },
+  {
+   "i": 123,
+   "kind": "markdown",
+   "text": "```plaintext\nTask:\nAdd validation to POST /users.\n\nFiles changed:\nhandlers/users.go\nservices/users.go\nservices/users_test.go\n\nVerification:\ngo test ./... → PASS\ngo vet ./...  → PASS\n\nDiff:\n+ email validation\n+ duplicate handling\n+ 4 new tests\n\nQuestion:\nDoes the evidence support completion?\n\nOptions:\nCOMPLETE / VERIFY_MORE / RETRY / ESCALATE\n```"
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "Jev returns:"
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "> COMPLETE\nconfidence: 0.97"
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "Done. No Sol. No review loop. No unnecessary escalation."
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "## Step 4 : Configure Codex"
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "Open: Codex → Settings → Personalization"
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "Paste this into the Codex instructions box:"
+  },
+  {
+   "i": 132,
+   "kind": "markdown",
+   "text": "```plaintext\n## Default multi-model coding orchestration\n\nFor every software-engineering request, automatically operate\nas an architect and orchestrator.\n\nGoal: complete work reliably using the minimum necessary\nmodel and reasoning level.\n\n## Jev decision model\n\nJev is available as a decision/control model.\n\nAuthentication: read TYPESAFE_API_KEY from the environment.\nNever print, expose, log, or commit this key.\n\nUse Jev ONLY for bounded decisions:\n- task complexity classification\n- reasoning-level routing\n- continue vs stop\n- retry decisions\n- escalation decisions\n- completion assessment\n\nDo NOT use Jev for:\n- writing code\n- generating patches\n- architecture design\n- anything deterministic tooling can answer\n\n## Initial routing\n\nBefore implementation, classify the task:\n\nSMALL  → Luna, low reasoning\nMEDIUM → Luna, medium reasoning\nHIGH   → Luna, high reasoning\nESCALATE → Sol, high reasoning\n\nAlways use the lowest sufficient lane.\n\n## Deterministic verification (critical rule)\n\nPrefer deterministic evidence over AI judgment whenever possible.\n\nTests         → run the test runner\nCompilation   → run the compiler\nTypes         → run the type checker\nLint          → run the linter\nChanged code  → run git diff\n\nNever ask Jev to determine something software can determine.\n\n## Agent loop\n\nAfter each implementation cycle:\n\n1. Inspect the actual diff\n2. Run relevant deterministic checks\n3. Gather concise evidence\n4. Use Jev for any remaining judgment\n5. Choose: CONTINUE / RETRY / VERIFY / ESCALATE / COMPLETE\n\n## Escalation path\n\nLuna Low → Luna Medium → Luna High → Sol High\n\nEscalate only when evidence warrants it:\n- repeated attempts fail\n- tests keep failing\n- security-sensitive code changed\n- architectural uncertainty remains\n- Jev confidence is below threshold\n\nDo not escalate because a stronger model is available.\n\n## Completion\n\nOnly report completion when:\n- requested behavior is implemented\n- deterministic checks pass\n- diff matches requested scope\n- no unresolved failures exist\n\nNever hide failed verification.\n```"
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "Save it. That is the entire setup."
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "## What happens when you code now"
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "Let's walk through a real example."
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "You type: \"Add validation so users can't register with disposable email domains.\""
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "Step 1: Jev classifies the task."
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "> MEDIUM\nconfidence: 0.92"
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "Step 2: Codex routes to Luna Medium."
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "Luna inspects the relevant code and implements the change."
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "Step 3: Codex runs deterministic verification."
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "> go test ./... → PASS\ngo vet ./...  → PASS\ngo build ./... → PASS"
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "Step 4: Codex sends evidence to Jev."
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "> Tests: PASS\nBuild: PASS\nLint: PASS\nUnexpected files changed: NO\nRelevant tests added: YES"
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "Step 5: Jev responds."
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "> COMPLETE\nconfidence: 0.97"
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "Done."
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "No Sol. No Max reasoning. No extra reviewer loop."
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "Luna Medium handled it."
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "What happens when something goes wrong"
+  },
+  {
+   "i": 153,
+   "kind": "text",
+   "text": "Same task."
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "But now the test suite is failing in authentication code."
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "Jev sees one failed attempt and returns:"
+  },
+  {
+   "i": 156,
+   "kind": "text",
+   "text": "> CONTINUE"
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "Luna Medium investigates. Second attempt fails."
+  },
+  {
+   "i": 158,
+   "kind": "text",
+   "text": "Now Jev sees:"
+  },
+  {
+   "i": 159,
+   "kind": "text",
+   "text": "> Attempt 1: failed\nAttempt 2: failed\n\nFailure affects:\n- authentication\n- session creation\n- user registration"
+  },
+  {
+   "i": 160,
+   "kind": "text",
+   "text": "Jev returns:"
+  },
+  {
+   "i": 161,
+   "kind": "text",
+   "text": "> ESCALATE\nconfidence: 0.89"
+  },
+  {
+   "i": 162,
+   "kind": "text",
+   "text": "Only now does Sol High enter the picture."
+  },
+  {
+   "i": 163,
+   "kind": "text",
+   "text": "Expensive reasoning becomes the exception. Not the default."
+  },
+  {
+   "i": 164,
+   "kind": "text",
+   "text": "That is the entire point."
+  },
+  {
+   "i": 166,
+   "kind": "text",
+   "text": "Where NOT to use Jev"
+  },
+  {
+   "i": 167,
+   "kind": "text",
+   "text": "Do not call Jev after every tiny action."
+  },
+  {
+   "i": 168,
+   "kind": "text",
+   "text": "This is an easy mistake."
+  },
+  {
+   "i": 169,
+   "kind": "text",
+   "text": "You do not want:"
+  },
+  {
+   "i": 170,
+   "kind": "text",
+   "text": "> read file → Jev\nsearch repo → Jev\nopen file → Jev\nedit line → Jev\nrun command → Jev"
+  },
+  {
+   "i": 171,
+   "kind": "text",
+   "text": "Now you have created orchestration overhead with zero benefit."
+  },
+  {
+   "i": 172,
+   "kind": "text",
+   "text": "Use Jev at decision boundaries only:"
+  },
+  {
+   "i": 173,
+   "kind": "markdown",
+   "text": "```plaintext\nTASK ARRIVES         → Jev: classify and route\nIMPLEMENTATION PASS  → deterministic tools verify\nAMBIGUOUS RESULT     → Jev: continue or retry?\nAFTER SECOND PASS    → deterministic tools again\nESCALATION QUESTION  → Jev: escalate or keep going?\nFINAL EVIDENCE       → Jev: completion gate\n```"
+  },
+  {
+   "i": 174,
+   "kind": "text",
+   "text": "Four to six Jev calls per task."
+  },
+  {
+   "i": 175,
+   "kind": "text",
+   "text": "Not forty."
+  },
+  {
+   "i": 177,
+   "kind": "text",
+   "text": "Confidence scores are where this gets powerful"
+  },
+  {
+   "i": 178,
+   "kind": "text",
+   "text": "Jev does not just return a decision string."
+  },
+  {
+   "i": 179,
+   "kind": "text",
+   "text": "It returns a probability."
+  },
+  {
+   "i": 180,
+   "kind": "text",
+   "text": "That means you can build actual policies:"
+  },
+  {
+   "i": 181,
+   "kind": "text",
+   "text": "> Jev says COMPLETE\nconfidence > 0.95\n+ all tests pass\n+ build passes\n+ diff is within scope\n→ finish automatically"
+  },
+  {
+   "i": 182,
+   "kind": "text",
+   "text": "But:"
+  },
+  {
+   "i": 183,
+   "kind": "text",
+   "text": "> Jev says COMPLETE\nconfidence = 0.61\n→ do not trust autonomous completion\n→ force a review pass"
+  },
+  {
+   "i": 184,
+   "kind": "text",
+   "text": "Or:"
+  },
+  {
+   "i": 185,
+   "kind": "text",
+   "text": "> ESCALATE probability > 0.85\n→ immediately go to Sol High"
+  },
+  {
+   "i": 186,
+   "kind": "text",
+   "text": "You are not just prompting models anymore."
+  },
+  {
+   "i": 187,
+   "kind": "text",
+   "text": "You are building a control system around uncertainty."
+  },
+  {
+   "i": 188,
+   "kind": "text",
+   "text": "That is genuinely new."
+  },
+  {
+   "i": 189,
+   "kind": "text",
+   "text": "━━━━━━━━━━━━━━━━━━"
+  },
+  {
+   "i": 190,
+   "kind": "text",
+   "text": "My hypothesis on what the task distribution looks like"
+  },
+  {
+   "i": 191,
+   "kind": "text",
+   "text": "Over a large enough set of normal development work, I expect:"
+  },
+  {
+   "i": 192,
+   "kind": "markdown",
+   "text": "```plaintext\n55% → Luna Low      ← typos, small edits, renames\n26% → Luna Medium   ← new endpoints, small features\n13% → Luna High     ← debugging, complex logic\n 6% → Sol High      ← architecture, security, migrations\n```"
+  },
+  {
+   "i": 193,
+   "kind": "text",
+   "text": "That means 81% of tasks never need anything above Luna Medium."
+  },
+  {
+   "i": 194,
+   "kind": "text",
+   "text": "These are not results. They are the hypothesis I am going to test."
+  },
+  {
+   "i": 195,
+   "kind": "text",
+   "text": "I will track every task across a real month of development:"
+  },
+  {
+   "i": 196,
+   "kind": "text",
+   "text": "> Tasks completed\nTasks per model lane\nJev decisions made\nFailed verification passes\nJev confidence accuracy\nTotal Jev cost\nTimes Codex subscription limits the work"
+  },
+  {
+   "i": 197,
+   "kind": "text",
+   "text": "The metric that actually matters:"
+  },
+  {
+   "i": 198,
+   "kind": "text",
+   "text": "Cost per successfully completed coding task."
+  },
+  {
+   "i": 199,
+   "kind": "text",
+   "text": "Not token counts."
+  },
+  {
+   "i": 200,
+   "kind": "text",
+   "text": "Not benchmark scores."
+  },
+  {
+   "i": 201,
+   "kind": "text",
+   "text": "Real software. Real cost. Real measurement."
+  },
+  {
+   "i": 203,
+   "kind": "text",
+   "text": "## Can you really code \"almost forever\" for $20?"
+  },
+  {
+   "i": 204,
+   "kind": "text",
+   "text": "No subscription is literally unlimited."
+  },
+  {
+   "i": 205,
+   "kind": "text",
+   "text": "That is why I said almost forever, not forever."
+  },
+  {
+   "i": 206,
+   "kind": "text",
+   "text": "Codex on Plus has usage limits, and heavy workloads will hit them."
+  },
+  {
+   "i": 207,
+   "kind": "text",
+   "text": "A giant repository with max-reasoning workflows will consume more than renaming a function."
+  },
+  {
+   "i": 208,
+   "kind": "text",
+   "text": "The interesting question is not whether $20 is infinite compute."
+  },
+  {
+   "i": 209,
+   "kind": "text",
+   "text": "It is how far you can stretch the subscription when:"
+  },
+  {
+   "i": 210,
+   "kind": "text",
+   "text": "→ Luna is the default workhorse instead of Sol"
+  },
+  {
+   "i": 211,
+   "kind": "text",
+   "text": "→ Jev handles decisions instead of a generative model"
+  },
+  {
+   "i": 212,
+   "kind": "text",
+   "text": "→ Tests and compilers handle verification instead of AI"
+  },
+  {
+   "i": 213,
+   "kind": "text",
+   "text": "→ Sol only appears when evidence demands it"
+  },
+  {
+   "i": 214,
+   "kind": "text",
+   "text": "Luna was specifically designed for focused, high-volume work."
+  },
+  {
+   "i": 215,
+   "kind": "text",
+   "text": "It just rolled into Codex for Plus users."
+  },
+  {
+   "i": 216,
+   "kind": "text",
+   "text": "That is why now is the time to test this."
+  },
+  {
+   "i": 217,
+   "kind": "text",
+   "text": "One $20 subscription. One month. Real software."
+  },
+  {
+   "i": 218,
+   "kind": "text",
+   "text": "That is the experiment."
+  },
+  {
+   "i": 219,
+   "kind": "text",
+   "text": "No toy benchmarks. No token math pretending it equals useful engineering."
+  },
+  {
+   "i": 220,
+   "kind": "text",
+   "text": "Real coding tasks. Tracked properly."
+  },
+  {
+   "i": 221,
+   "kind": "text",
+   "text": "The metric that matters: how much real software does $20 build?"
+  },
+  {
+   "i": 222,
+   "kind": "text",
+   "text": "My bet is that the vast majority of everyday development work does not need the smartest model on every step."
+  },
+  {
+   "i": 223,
+   "kind": "text",
+   "text": "If that is true, the future of AI coding is not one giant model that does everything."
+  },
+  {
+   "i": 224,
+   "kind": "text",
+   "text": "It looks like an engineering organization."
+  },
+  {
+   "i": 225,
+   "kind": "text",
+   "text": "And it runs for $20/month."
+  },
+  {
+   "i": 227,
+   "kind": "text",
+   "text": "If this was useful:"
+  },
+  {
+   "i": 228,
+   "kind": "text",
+   "text": "→ Repost to share it with every developer paying too much for AI coding"
+  },
+  {
+   "i": 229,
+   "kind": "text",
+   "text": "→ Follow @sairahul1 for more setups like this"
+  },
+  {
+   "i": 230,
+   "kind": "text",
+   "text": "→ Bookmark this, the Codex config at the end is copy-paste ready"
+  },
+  {
+   "i": 231,
+   "kind": "text",
+   "text": "I write about AI, building products, and systems that work while you sleep."
+  }
+ ]
+}

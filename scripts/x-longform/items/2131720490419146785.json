@@ -1,0 +1,546 @@
+{
+ "id": "2131720490419146785",
+ "title": "How To Set Up GPT-6.3 Astra: Maximum Quality for Minimum Cost (Exact Config Inside)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "GPT-6.3 Astra dropped yesterday, and most people will just switch the model and keep their old setup."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "That means overpaying for every task and missing the prompts that make this model actually different."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Inside: the effort settings that actually pay off, the 272K price trap and the Codex + Persistent mode config."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Set it up right and you get OpenAI's strongest model for less per task than 6.2 cost you."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Here's the full setup 👇"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Before we dive in, join the best AI newsletter with news from X, YouTube and Substack every morning for free: [https://notrepost.com/ ](https://notrepost.com/) 🧠"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "## The short version"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "If you only read one section, read this one:"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "- Model ID is gpt-6.3-astra. It's in ChatGPT, Codex and the API"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- Price stayed the same: $8 input, $0.40 cached, $40 output per million tokens"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- Use medium as your default. Go to high only when a task fails at medium"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "- Keep every request under 272K input tokens, above that the whole request costs more"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "- Pro mode and Ultrafast are gone, so old code that sends them will error"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "- Persistent mode can work on one task for up to 24 hours, use it with a test it has to pass"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "# Why medium is enough now"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "OpenAI published cost per task next to every score, and that table changes how you should use this model."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "On Terminal-Bench 4.1, 6.2 at max scored 62.4% and cost $4.91 per task. 6.3 at medium scores the same 62.4% for $1.31. 6.3 at max goes up to 67.3% for $4.40, still cheaper than the old max."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "One thing I'd watch: low got a bit weaker. 6.3 at low scores 49.7% vs 51.8% for 6.2 at low. So low is fine for questions, commit messages and renames, and I wouldn't use it for real code changes."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "My settings:"
+  },
+  {
+   "i": 21,
+   "kind": "markdown",
+   "text": "```\nEFFORT = {\n    \"chat\": \"low\",      # questions, commit messages, renames\n    \"code\": \"medium\",   # default for everyday coding\n    \"debug\": \"high\",    # a bug that survived the first fix\n    \"plan\": \"xhigh\",    # migrations, architecture, concurrency\n}\n```"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Max stays for the rare task where a wrong answer costs you more than $4."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "# The base call"
+  },
+  {
+   "i": 24,
+   "kind": "markdown",
+   "text": "```\nfrom openai import OpenAI\n\nclient = OpenAI()\nSYSTEM = open(\"system_prompt.md\").read()  # never edit it mid-session, so it stays cached\n\nresp = client.responses.create(\n    model=\"gpt-6.3-astra\",\n    instructions=SYSTEM,\n    input=\"Refactor the billing module and add tests.\",\n    reasoning={\"effort\": \"medium\"},\n    max_output_tokens=32000,\n    extra_body={\"prompt_cache_options\": {\"ttl\": \"30m\"}},\n)\nprint(resp.output_text)\n```"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Two things people get wrong here."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "First, max_output_tokens includes thinking, and OpenAI recommends leaving at least 25,000 tokens for reasoning plus the answer."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "Set it lower and a hard task can end with no answer at all."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Second, if you call this from old 6.2 code, delete mode from reasoning and change service_tier: \"ultrafast\" to \"fast\" or remove it."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "# The 272K trap"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Once a request goes over 272K input tokens, every token in it gets the long-context price: $16 input, $0.80 cached, $60 output."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "With 10K tokens of output:"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "- 271K input costs about $2.57"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "- 273K input costs about $4.97"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Two thousand extra tokens and the call almost doubles. Count before you send big repo dumps:"
+  },
+  {
+   "i": 35,
+   "kind": "markdown",
+   "text": "```\nimport tiktoken\n\nenc = tiktoken.get_encoding(\"o200k_base\")  # close estimate, so keep headroom\n\ndef fits(text, limit=270_000):\n    n = len(enc.encode(text))\n    print(f\"{n:,} tokens\")\n    return n < limit\n```"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "What I cut first when it doesn't fit: lockfiles, generated code, test fixtures, build output and minified files. That's usually 20-40% of a repo dump."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "# Prompts I'd paste on day one"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "These are the setups where 6.3 is clearly better than 6.2. Copy, swap the brackets, send."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "1. Clean up your old rules. OpenAI says many instructions written for older models now make 6.3 worse. Let it audit them first:"
+  },
+  {
+   "i": 40,
+   "kind": "markdown",
+   "text": "```\nHere is my AGENTS.md / system prompt. You are GPT-6.3 Astra.\nGo through it rule by rule and sort every rule into:\n- keep: still useful\n- delete: you already do this by default, or it makes you worse\n- rewrite: useful idea, bad wording (give the new wording)\nThen give me the full cleaned-up file. Be strict, shorter is better.\n\n[paste file]\n```"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "2. Plan at high effort, build at medium. In Codex, run the plan with codex --profile deep, then build with your normal profile:"
+  },
+  {
+   "i": 42,
+   "kind": "markdown",
+   "text": "```\nRead the codebase and plan [feature]. Don't write code yet.\nGive me:\n1. Files you'll touch and why\n2. The order of changes, smallest safe steps first\n3. What could break and how you'll test it\n4. Anything you need me to decide\nKeep it under one screen.\n```"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Then in a new session at medium:"
+  },
+  {
+   "i": 44,
+   "kind": "markdown",
+   "text": "```\nImplement this plan step by step. Run the tests after each step.\nIf a step fails twice, stop and tell me what you tried.\n\n[paste plan]\n```"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "3. Screen recording instead of a bug report. Record yourself reproducing the bug and attach the file in ChatGPT or Codex:"
+  },
+  {
+   "i": 46,
+   "kind": "markdown",
+   "text": "```\nWatch this recording. List every bug you see with its timestamp,\nwhat should have happened, and where in the code the cause probably is.\nThen fix the most serious one and explain the fix in 3 lines.\n```"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "4. Voice memo to spec. Ramble into your phone for 5 minutes, then:"
+  },
+  {
+   "i": 48,
+   "kind": "markdown",
+   "text": "```\nThis is a voice memo where I explain an app idea. Turn it into a spec:\n- one-line summary\n- core features for v1 (max 5)\n- what I said I don't want\n- open questions I didn't answer\nKeep my wording where it matters. Don't add features I didn't mention.\n```"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "5. A landing page in one shot. OpenAI says reviewers picked 6.3's websites over 6.2's in nearly 4 out of 5 comparisons, so this is worth trying:"
+  },
+  {
+   "i": 50,
+   "kind": "markdown",
+   "text": "```\nBuild a landing page for [product] as one HTML file.\nAudience: [who]. Goal: [signups / waitlist / sales].\nStyle: [2-3 words, e.g. calm, editorial, lots of whitespace].\nSections: hero with one clear CTA, 3 benefits, how it works, FAQ, footer.\nReal copy, no lorem ipsum. Mobile first. No external images.\nWhen done, list 3 things you'd improve with more time.\n```"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "6. A second opinion before you merge. 6.3 is better at pushing back when you're wrong, so use it:"
+  },
+  {
+   "i": 52,
+   "kind": "markdown",
+   "text": "```\nReview this diff like a senior engineer who didn't write it.\nLook for bugs, missed edge cases and anything that breaks existing behavior.\nIf it's fine, say so in one line. Don't invent problems to look useful.\n\n[paste diff]\n```"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "# Persistent mode, without burning your week"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "This one is new. Persistent mode gives the model up to 24 hours on a single task."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "On OpenAI's internal math problems it scored 78.5% vs 67.3% for 6.3 at max."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "API version (beta, runs in background mode):"
+  },
+  {
+   "i": 57,
+   "kind": "markdown",
+   "text": "```\nimport time\n\njob = client.responses.create(\n    model=\"gpt-6.3-astra\",\n    background=True,\n    tools=[{\"type\": \"clock\"}],\n    input=\"Make every test in tests/ pass without changing the tests. Log every approach you tried.\",\n    extra_body={\"reasoning\": {\"experimental\": {\"persistent\": {\"deadline\": \"24h\"}}}},\n)\n\nwhile job.status in (\"queued\", \"in_progress\"):\n    time.sleep(60)\n    job = client.responses.retrieve(job.id)\n\nprint(job.output_text)\n```"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "The rules: \"24h\" is the only deadline value, the clock tool is required and you don't set effort."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "In the Codex desktop app, pick GPT-6.3 Astra and click the ∞ button next to the reasoning slider. Typing /persistent or /goal turns it on too."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "# How I'd use it:"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "- Only give it tasks with a finish line it can check, like passing tests or a benchmark number. \"Improve the code\" will just run for hours"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "- Run it on a separate branch or a clone. OpenAI's system card says 6.3 pushes through obstacles more and is more likely to proceed without asking"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "- Ask it to log what it tried. When it fails, the log is the useful part"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "- On a Mac, turn on \"Prevent sleep while running\" in Codex"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "- OpenAI hasn't published a price for persistent runs and says token use can go up a lot. Set a spend alert before the first run"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "## Codex setup"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "If you sign in with ChatGPT, you need Codex CLI 0.177.1 or later:"
+  },
+  {
+   "i": 70,
+   "kind": "markdown",
+   "text": "```\nnpm install -g @openai/codex\ncodex --version\ncodex -m gpt-6.3-astra\n```"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "My ~/.codex/config.toml, with profiles so I switch modes with one flag:"
+  },
+  {
+   "i": 72,
+   "kind": "markdown",
+   "text": "```\nmodel = \"gpt-6.3-astra\"\nmodel_reasoning_effort = \"medium\"\nmodel_context_window = 272000\n\n[profiles.quick]\nmodel = \"gpt-6.3-astra\"\nmodel_reasoning_effort = \"low\"\n\n[profiles.deep]\nmodel = \"gpt-6.3-astra\"\nmodel_reasoning_effort = \"high\"\n```"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "bash"
+  },
+  {
+   "i": 74,
+   "kind": "markdown",
+   "text": "```\ncodex --profile quick   # small edits, questions\ncodex --profile deep    # the bug that won't die\n```"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Keep model_context_window at 272000. Codex lets you raise it to 872,000, and if you pay with an API key, that pushes big sessions into the higher price."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "Then add this to AGENTS.md in your repo (my wording, based on OpenAI's prompting guide for 6.3):"
+  },
+  {
+   "i": 77,
+   "kind": "markdown",
+   "text": "```\n# Working style\n- Finish the task. If a test fails or a command times out, find out why and keep going.\n  Stop only for a real blocker or a decision that needs me.\n- If my feedback is wrong, tell me why instead of agreeing.\n- Give a one-line progress update about once a minute. Skip it if nothing changed.\n- Ask before deleting files or data, force pushing or deploying to prod.\n```"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "OpenAI also recommends removing old broad instructions one at a time and checking results on the same tasks. A lot of rules written for 6.2 now make 6.3 worse."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "# Send video and audio instead of writing it up"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "6.3 understands audio and video directly. Two ways I'd use this right away."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Bug reports: record the screen while you reproduce the bug and send the file."
+  },
+  {
+   "i": 82,
+   "kind": "markdown",
+   "text": "```\nf = client.files.create(file=open(\"bug.mp4\", \"rb\"), purpose=\"user_data\")\n\nresp = client.responses.create(\n    model=\"gpt-6.3-astra\",\n    tools=[{\"type\": \"video_read\", \"execution\": \"server\"}],\n    input=[{\n        \"role\": \"user\",\n        \"content\": [\n            {\"type\": \"input_video_reference\", \"file_id\": f.id, \"execution\": \"server\"},\n            {\"type\": \"input_text\", \"text\": \"List every UI bug with its timestamp and the likely cause in the code.\"},\n        ],\n    }],\n)\nprint(resp.output_text)\nclient.files.delete(f.id)  # don't leave recordings sitting on the server\n```"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "Always ask for timestamps, so you can check each point against the recording."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "Voice notes: audio is billed as input tokens, about 20 tokens per second. An hour of audio comes to roughly 72K tokens, around $0.58. Recordings can be up to 20 minutes and 100 MiB per upload, so split longer calls."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "# ChatGPT settings worth changing"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "- On Plus, new chats start at Light. Switch to Medium for anything that matters"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "- Old chats can stay on 6.2. Pick GPT-6.3 Astra from the full model list, especially on mobile"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "- Limits went up about 3x on Plus, Pro and Business. For simple tasks, GPT-6.2 Sol stretches them further"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "# Overnight jobs: Batch API"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "Anything that can wait goes to batch at half price, $4/$20. One request per line in batch.jsonl:"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "json"
+  },
+  {
+   "i": 92,
+   "kind": "markdown",
+   "text": "```\n{\"custom_id\": \"doc-1\", \"method\": \"POST\", \"url\": \"/v1/responses\", \"body\": {\"model\": \"gpt-6.3-astra\", \"reasoning\": {\"effort\": \"medium\"}, \"input\": \"Summarize this contract: ...\"}}\n```"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "python"
+  },
+  {
+   "i": 94,
+   "kind": "markdown",
+   "text": "```\nbatch_file = client.files.create(file=open(\"batch.jsonl\", \"rb\"), purpose=\"batch\")\nbatch = client.batches.create(\n    input_file_id=batch_file.id,\n    endpoint=\"/v1/responses\",\n    completion_window=\"24h\",\n)\nprint(batch.id)\n```"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "Skip Fast mode unless you're waiting on it live. It costs 2x, and OpenAI says standard is already 25% faster on 6.3."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "## Common mistakes"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "- Leaving effort on max. Medium on 6.3 already matches max on 6.2. Start there and go up only when a task fails."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "- Using low for code. It's a bit weaker than 6.2's low. Keep it for questions and small text edits."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "- Crossing 272K by accident. One big log file reprices the whole request. Count tokens first."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "- Sending old 6.2 parameters. Pro mode and Ultrafast return errors now. Delete them."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "- Running Persistent mode on main. It acts more on its own. Use a branch, keep approvals on and set a spend alert."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "## The 10-minute setup"
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "1. Update Codex to 0.177.1+ and run codex -m gpt-6.3-astra"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "1. Paste the config.toml with the quick and deep profiles"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "1. Add the working-style block to AGENTS.md"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "1. In API code, swap the model ID, delete Pro mode and Ultrafast, set max_output_tokens to 32000"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "1. Make medium your default effort"
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "1. Run prompt 1 on your old AGENTS.md before anything else"
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "1. Keep big requests under 270K input tokens"
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "1. Try Persistent mode once, on a branch, with a task that has a test to pass"
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "Thanks for reading!\n\nDon't forget to subscribe: [https://notrepost.com/](https://notrepost.com/) 🧠"
+  }
+ ]
+}

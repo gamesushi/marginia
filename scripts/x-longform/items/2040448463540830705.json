@@ -1,0 +1,351 @@
+{
+ "id": "2040448463540830705",
+ "title": "How to Build Your Second Brain",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "@karpathy  dropped a post describing how he uses AI to build personal knowledge bases."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "The idea is simple: instead of keeping notes scattered across apps, you dump everything into one folder. Then you tell your AI to organize all of it into a personal wiki - summaries, connections, articles - that gets smarter every time you use it."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "No special software. No database. Just folders and text files."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "In under 7 minutes you'll learn:"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "1. The exact folder structure to set up (takes 2 minutes)"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "1. How to automate web scraping into your knowledge base with one CLI tool"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "1. The one-file \"schema\" that makes the whole system work"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "1. How to get your AI to compile raw notes into an organized wiki"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "1. The compounding trick that makes it smarter every time you use it"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "1. The health check that catches mistakes before they pile up"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "> Follow @NickSpisak_ for practitioner-level AI implementation and Claude Code architecture content. \n\nWant the skill that builds this system for you? Grab the free LLM Knowledge Base skill here: https://return-my-time.kit.com/286e11f7e6"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Alright let's get started..."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "## 1. Create Three Folders (2 Minutes)"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Open your terminal or file explorer. Create a project folder anywhere on your computer. Inside it, create three subfolders:"
+  },
+  {
+   "i": 15,
+   "kind": "markdown",
+   "text": "```\nmy-knowledge-base/\n  raw/          (your source material - articles, notes, screenshots)\n  wiki/         (where your AI will write the organized version)\n  outputs/      (answers, reports, and research your AI generates)\n```"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "That's it. This is the same structure @karpathy  uses. The raw/ folder is your junk drawer of source material. The wiki/ folder is where the AI turns that mess into something organized. The outputs/ folder is where answers to your questions live."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "No apps to install. No accounts to create. Three folders."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "## 2. Fill Your Raw Folder (10 Minutes)"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "This is where most people stall. They create the folders and then stare at an empty raw/ directory wondering what to put in it."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "The answer: everything. Copy-paste articles into .md or .txt files. Save screenshots or diagrams as images. Export notes from whatever app you use now. Paste in meeting notes, research papers, project docs. Dump in bookmarks you've been hoarding for months."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Don't organize it. Don't rename anything. Don't clean it up. That's the AI's job."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "I keep 17 raw source files across my X content pipeline - clipped articles, competitor breakdowns, analytics reports. None of it is organized by hand."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "But Karpathy didn't mention the part that actually speeds this up: automated collection."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "## 3. Automate Source Collection With Agent Browser (Optional But Powerful)"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Vercel Labs just shipped agent-browser - a free CLI tool that lets your AI agent control a real browser. 26K+ GitHub stars. Two commands to install:"
+  },
+  {
+   "i": 26,
+   "kind": "markdown",
+   "text": "```\nnpm install -g agent-browser\nagent-browser install\n```"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "That second command downloads a dedicated Chrome browser. Now your AI can scrape any webpage, extract the text, and save it directly into your raw/ folder."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Here's what that looks like in practice:"
+  },
+  {
+   "i": 29,
+   "kind": "markdown",
+   "text": "```\nagent-browser open https://some-article-you-want.com\nagent-browser get text \"article\"\n```"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "That's it. The AI opens the page, grabs the article text, and you pipe it into a file in raw/. No manual copy-paste. No browser extensions."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Agent-browser handles pages that copy-paste can't touch. JavaScript-heavy sites that load content dynamically. Pages behind logins. Research papers with interactive figures. Anything that requires scrolling, clicking \"load more,\" or navigating through menus before the content appears."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "The tool uses 82% fewer tokens than Playwright MCP, which means your AI agent can scrape 5-6x more pages within the same session. I use it to pull competitor articles, trending threads, and research docs directly into my pipeline without ever opening a browser myself."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "For your knowledge base, the workflow is simple: find an article you want, tell your AI \"scrape this URL and save it to raw/\", and agent-browser handles the rest. Your raw/ folder fills itself."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "## 4. Write Your Schema File (5 Minutes)"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "This is the part most people will skip. Don't."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Create a file in the root of your project called CLAUDE.md (or AGENTS.md or README.md - the name doesn't matter, the content does). This file tells your AI what the knowledge base is about and how to organize it."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Here's a starter template you can copy right now:"
+  },
+  {
+   "i": 38,
+   "kind": "markdown",
+   "text": "```markdown\n# Knowledge Base Schema\n\n## What This Is\nA personal knowledge base about [YOUR TOPIC].\n\n## How It's Organized\n- raw/ contains unprocessed source material. Never modify these files.\n- wiki/ contains the organized wiki. AI maintains this entirely.\n- outputs/ contains generated reports, answers, and analyses.\n\n## Wiki Rules\n- Every topic gets its own .md file in wiki/\n- Every wiki file starts with a one-paragraph summary\n- Link related topics to each other using [[topic-name]] format\n- Maintain an INDEX.md in wiki/ that lists every topic with a one-line description\n- When new raw sources are added, update the relevant wiki articles\n\n## My Interests\n[List 3-5 things you want this knowledge base to focus on]\n```"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "@karpathy  confirmed he keeps his schema \"super simple and flat\" in an AGENTS.md file. No database. No plugin. Just a text file that tells the AI the rules."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "This is the equivalent of what I use CLAUDE.md for across every project. It's the AI's instruction manual for your specific knowledge base."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "## 5. Tell Your AI to Compile the Wiki (15 Minutes)"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Open Claude Code (or Cursor, or any AI coding tool that can read your files). Point it at your project folder and say:"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "> \"Read everything in raw/. Then compile a wiki in wiki/ following the rules in CLAUDE.md. Create an INDEX.md first, then create one .md file per major topic. Link related topics. Summarize every source.\""
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Then step away. Let it work."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "When it's done, you'll have a wiki/ folder full of organized articles - connections you didn't see, summaries of things you forgot you saved, and an index file that makes everything searchable in seconds."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "The important thing: you don't edit the wiki by hand. That's the AI's job. You read it, you ask questions against it, and the AI keeps it updated."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "## 6. Ask Questions and Save the Answers (Ongoing)"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Once your wiki has 10+ articles, start asking questions:"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "> \"Based on everything in wiki/, what are the three biggest gaps in my understanding of [topic]?\""
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "> \"Compare what source A says about [concept] vs what source B says. Where do they disagree?\""
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "> \"Write me a 500-word briefing on [topic] using only what's in this knowledge base.\""
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "The AI reads across your entire wiki and gives you answers grounded in your own collected material."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Save those answers back into the knowledge base. Drop the output into outputs/ or have the AI update the relevant wiki article with the new insight. Every question makes the next answer better. That's the loop."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "## 7. Run a Health Check (Monthly)"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Tell your AI:"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "> \"Review the entire wiki/ directory. Flag any contradictions between articles. Find topics mentioned but never explained. List any claims that aren't backed by a source in raw/. Suggest 3 new articles that would fill gaps.\""
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "One of the best replies to Karpathy's post came from @HFloyd : \"When outputs get filed back, errors compound too.\" That's real. If the AI writes something slightly wrong and you save it back, the next answer builds on that wrong thing."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "The fix is simple: run periodic health checks."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "## 8. You Don't Need Obsidian (But You Can Use It)"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Half the replies to Karpathy's post were people pitching Obsidian plugins. Lex Fridman uses Obsidian + Cursor. There are already three startups building dedicated tools for this."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "But here's what Karpathy actually said when someone asked about his setup: \"I'm trying to keep it super simple and flat. It's just a nested directory of .md files.\""
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "A folder of text files and a schema file is the entire product."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "I run my whole knowledge system from the terminal with Claude Code. You could use VS Code. You could use Obsidian. You could use Notepad. The AI doesn't care what app you open the files in. What matters is the folder structure and the schema."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Obsidian with 47 plugins is the Notion trap all over again. You spend more time configuring the tool than using the knowledge base. Flat files and a good schema will outperform a fancy tool stack 90% of the time. I've watched it happen across dozens of client setups."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Stop shopping for the perfect tool. Start building."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "That's the full system. Three folders, one schema file, a browser scraper, and an AI that maintains everything."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "41K people bookmarked Karpathy's post. The difference between bookmarking it and benefiting from it is one weekend of setup."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "Pick your topic. Create the folders. Drop in what you already have. Let the AI do the rest."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Want to skip the manual setup? Grab the free LLM Knowledge Base skill that scaffolds the entire system in 60 seconds: https://return-my-time.kit.com/286e11f7e6"
+  }
+ ]
+}

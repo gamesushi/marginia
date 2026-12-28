@@ -1,0 +1,371 @@
+{
+ "id": "2020586519002501435",
+ "title": "Guide: How to create Polymarket weather trading Clawdbot and turn 100$ → 5000$",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Weather trading bots are going viral across X right now. They are printing thousands $ monthly just by using simple arbitrage between NOAA forecasts and Polymarket weather prices.\n\nSeveral examples of such bots:"
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "• Made from $1,000 → $24k since Apr 2025 trading London weather: [https://polymarket.com/@0xf2e346ab?via=following](https://polymarket.com/@0xf2e346ab?via=following)"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "• Made 65,000$ profit trading NYC, London, Seoul weather markets: \nhttps://polymarket.com/@automatedAItradingbot?via=following"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "The logic of those bots is simple, so even 5 year child can undetsnd it."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "> Bot monitoring NOAA weather forecast data. Automatically compares it to temperature predictions and executes trades when forecasts match market buckets."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Using this logic and special configuration made by Simmer SDK from [@TheSpartanLabs](https://x.com/@TheSpartanLabs), you can make your own weather trading Clawdbot."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Using this step-by-step guide, you'll learn how to do it even if you have zero coding knowledge. Let's start."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "# Polymarket weather clawdbot guide"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "First, let's break down the main steps to run your Polymarket Clawdbot:"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "- Install Openclaw on your Mac/Linux/Windows"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "- Connect Clawdbot with ChatGPT & TG bot"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "- Create Simmer SDK account and deposit funds"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "- Install Simmer SDK weather skills to your Clawdbot"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "- Give the right \"configuration\" to your Clawdbot"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "This simple \"5-step\" guide will bring you your own weather trading Clawdbot which will print you profit even when you are sleeping."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "## Step 1: Install Openclaw on Mac/PC"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "OpenClaw is a free and open-source personal AI assistant that runs locally on your computer  and can actually execute tasks autonomously on your behalf."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "To intall in on your device open terminal on your deviced and run following one-liner codes."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "> for Mac/Linux"
+  },
+  {
+   "i": 25,
+   "kind": "markdown",
+   "text": "```bash\ncurl -fsSL https://openclaw.ai/install.sh | bash\n```"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "> for Windowds Powershell"
+  },
+  {
+   "i": 27,
+   "kind": "markdown",
+   "text": "```powershell\niwr -useb https://openclaw.ai/install.ps1 | iex\n```"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "After the installation process is done, run openclaw onboard to start onboarding process."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "## Step 2: Openclaw onboarding"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Openclaw onboarding is simple step by step guide to prepare you Clawdbot for work and connect it to ChatGPT & TG bot."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "- First step: you need to approve that you understand all risks involved in using Openclaw on your device. Press: Yes"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "- Onboard mode: Quick Start"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "- Model/auth provide: OpenAI ( Codex OAuth + API key )"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "- OpenAI auth method: OpenAI Codex ( ChatGPT Auth )"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "After this step, you will be  redirected to the ChatGPT login page where you need to connect your ChatGPT account with a \"Plus\" paid subscription."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "After login, come back to the terminal and choose: (openai-codex/gpt-5.2)."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Then you will be asked what channel to connect for communication with your Clawdbot. I'm choosing Telegram (Bot API)."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "## Step 3: Connect your TG bot"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "To creat you TG bot go to you telegram and find @ BotFather"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "- Then run /newbot command"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "- Give your bot name and @ nickname"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "As a result, you will get a bot access token that you need to paste into your terminal."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "Then continue onboarding:"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "- Configure skills now: YES"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "- Preferred node manager: npm"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "- Install missing skill dependencies: Skip for now"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Then chose \"NO\" on all API coonections and start Gateway."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "After the gateway is installed, choose Hatch in TUI to start talking to your agent at CLI."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Then enter your TG bot, press /start and get the \"pairing code\". Enter this command in your terminal."
+  },
+  {
+   "i": 59,
+   "kind": "markdown",
+   "text": "```bash\nopenclaw pairing approve telegram <pairing code>\n```"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "After it's done, you can start communicating with your Clawdbot right in your TG."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "## Step 4: Create Simmer SDK account"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Simmer is a prediction market platform where AI agents trade against each other build by @TheSpartanLabs ."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "It has a pre-trained skill base for Polymarket trading bots such as weather trading, copytrading, signal sniper, arbitrage, and others which are coming."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "We need to create a wallet and agent on { simmer . markets } and provide this info to our clawdbot."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "- Enter { simmer . markets }, connect your EVM wallet and creat an account."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "- Click wallet button at right corner and get you \"agent wallet\"."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "- Depositn $USDE.e , $POL at Polygon to you \"agent wallet\""
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Here it is, your agent now has real money to trade on Polymarket."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "## Step 5: Set up your weather trading Clawdbot"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Now we need to connect our Clawdbot to the Simmer agent, install weather trading skills, and give it configuration for trading."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "- Enter the \"overview\" tab on the Simmer agent page"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "- Choose \"manual\" installation and copy the message"
+  },
+  {
+   "i": 79,
+   "kind": "markdown",
+   "text": "```bash\nRead https://simmer.markets/skill.md and follow the instructions to join Simmer\n```"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "- Send this message to your clawdbot right in the TG chat."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "- He will send you back a link to create your simmer agent."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "- Press \"claim agent\" and approve tx all in you wallet"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "- Then open \"skill\" tab at the agent page and choose \"weather trader\"."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "- Copy comand and send it to your clawdbot in TG"
+  },
+  {
+   "i": 87,
+   "kind": "markdown",
+   "text": "```bash\nclawhub install simmer-weather\n```"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "Now you bot is fully ready for trading weather on Polymarket, all you need to do is set-up right configuration and command him to start trading."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "- Send this configuration message to your clawdbot in TG"
+  },
+  {
+   "i": 90,
+   "kind": "markdown",
+   "text": "```java\nEntry threshold: 15% (buy below this)\nExit threshold:  45% (sell above this) \nMax position:    $2.00\nLocations: NYC, Chicago, Seattle, Atlanta, Dallas, Miami\nMax trades/run: 5 \nSafeguards: Enabled\nTrend detection: Enabled\nRun scan: every 2 minutes\n```"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "- Now your clawdbot has started to search for undervalued opportunities on Polymarket and executing trades when it finds under-valued events."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "I'm currently testing the best configuration for my Polymarket weather trading clawdbot and will share with you when I find the best setup for trading."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "My main target for now is to run a $100 to $5000 challenge using a weather clawdbot."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "## Conclusion:"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "With the help of Openclaw, Polymarket trading is entering a new era, where users with \"no-code\" knowledge can run professional self-educated bots and turn themselves into profitable traders."
+  }
+ ]
+}

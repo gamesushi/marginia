@@ -1,0 +1,306 @@
+{
+ "id": "2095806517500932190",
+ "title": "The GPT-6 Astra Setup Guide: How to Get Maximum Quality for Minimum Cost (Exact Config Inside)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Astra ships with a 1,050,000 token context window. Two separate limits stop you from using it."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Inside: the 272K price cliff, the rate limit that blocks a full-window call on most accounts, and the five effort levels OpenAI ran its benchmarks at the top of."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Get both ceilings right and the same work costs a third as much."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Here's the full setup 👇"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Before we dive in, I share daily notes on AI & vibe coding in my Telegram channel: https://t.me/zodchixquant 🧠"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "## Ceiling one: the price cliff at 272K"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "From the model page: prompts above 272,000 input tokens are priced at 2x input and cache rates and 1.5x output, for the full request."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Not for the overage. For everything."
+  },
+  {
+   "i": 9,
+   "kind": "markdown",
+   "text": "```\n272,000 tokens   x $10/M   = $2.72\n272,001 tokens   x $20/M   = $5.44    doubled, for one token\n1,050,000 tokens x $20/M   = $21.00   input alone, before any answer\n```"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Output gets repriced on that same request too."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "A 30k answer goes from $1.50 to $2.25 because your input crossed a line you never saw."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "## Ceiling two: your tier can't send the window"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "This one is in the rate limit table. Tokens per minute by usage tier:"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "- Tier 1: 500,000"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "- Tier 2: 1,000,000"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "- Tier 3: 2,000,000"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "- Tier 4: 4,000,000"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "- Tier 5: 40,000,000"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "The window is 1,050,000 tokens. On Tier 1 and Tier 2 a single full-window request exceeds your entire minute. Tier 3 is the first tier where the advertised window physically fits in one call."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Three numbers, and the smallest one is your actual ceiling."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "## The preflight check"
+  },
+  {
+   "i": 22,
+   "kind": "markdown",
+   "text": "```python\nCLIFF   = 272_000     # repricing threshold\nCEILING = 260_000     # your working limit, with headroom for the answer\n\ndef preflight(prompt: str, tier_tpm: int) -> int:\n    # rough estimate: ~4 chars per token for English prose and code.\n    # Use OpenAI's token counting guide when you need it exact.\n    est = len(prompt) // 4\n\n    if est > tier_tpm:\n        raise ValueError(\n            f\"~{est:,} tokens will not fit in one request at {tier_tpm:,} TPM\"\n        )\n    if est > CEILING:\n        raise ValueError(\n            f\"~{est:,} tokens is past the {CEILING:,} ceiling. Retrieve or compact.\"\n        )\n    return est\n```"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "The character heuristic is deliberately rough. It exists to catch the request that would have cost you double, not to be exact. Exactness comes from usage after the call, below."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "## The cost function"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "This is the piece worth keeping. It turns any response into dollars, with every multiplier the price sheet applies."
+  },
+  {
+   "i": 26,
+   "kind": "markdown",
+   "text": "```python\nRATE = {          # USD per 1M tokens, standard tier\n    \"fresh\":  10.00,\n    \"cached\":  1.00,\n    \"write\":  12.50,\n    \"output\": 50.00,\n}\n\nMODE = {\"standard\": 1.0, \"batch\": 0.5, \"flex\": 0.5, \"fast\": 2.0}\n\ndef price(usage, mode: str = \"standard\"):\n    cached = usage.input_tokens_details.cached_tokens\n    fresh  = usage.input_tokens - cached\n    out    = usage.output_tokens\n\n    over      = usage.input_tokens > CLIFF\n    in_mult   = 2.0 if over else 1.0     # applies to fresh AND cached\n    out_mult  = 1.5 if over else 1.0\n\n    usd = (\n        fresh  / 1e6 * RATE[\"fresh\"]  * in_mult +\n        cached / 1e6 * RATE[\"cached\"] * in_mult +\n        out    / 1e6 * RATE[\"output\"] * out_mult\n    ) * MODE[mode]\n\n    return {\n        \"usd\": round(usd, 4),\n        \"over_cliff\": over,\n        \"cache_hit_rate\": round(cached / max(usage.input_tokens, 1), 3),\n        \"penalty\": round(usd - usd / (in_mult if over else 1), 4),\n    }\n\n```"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "Log that dict on every call for one day. Two fields tell you everything:"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "- over_cliff true on any request means you paid double for that call, and penalty says how much"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "- cache_hit_rate near zero across a session means your prefix is changing every request, usually a timestamp, a session id, or a system prompt you rebuild from a template"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Caching here is automatic and prefix-based. There are no breakpoints to set, which also means it fails silently. This function is how you find out."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "## Effort has five levels, not three"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "reasoning.effort takes low, medium, high, xhigh, max."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "The launch evals carry a footnote: unless stated otherwise, models ran at maximum effort."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "FrontierMath Tier 4 at 98%, ARC-AGI-3 at 99.9%, ExploitBench at 100%, all at the slowest and most expensive setting."
+  },
+  {
+   "i": 36,
+   "kind": "markdown",
+   "text": "```python\nresp = client.responses.create(\n    model=\"gpt-6-astra\",              # pin a dated snapshot once one exists\n    reasoning={\"effort\": \"low\"},      # baseline, raise per call\n    input=messages,\n)\nprint(price(resp.usage))\n```"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Baseline at low. Raise to high for the step that needs it. Reserve xhigh and max for work you would otherwise do yourself."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "## Two tools that are cost levers"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "In the Responses API, Astra supports hosted shell, apply patch, computer use, skills, tool search, MCP, web search, file search and code interpreter. Two of those change your bill directly."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Apply patch. Whole-file rewrites bill as output at $50 per million. A structured diff on the same edit is a fraction of it, every time the agent touches a file. This is the single largest output-side saving available."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Tool search. Tool definitions live in your prefix and get sent on every call. Past roughly a dozen tools, loading them on demand takes them off the per-request bill entirely."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "## Batch and Flex at half, Fast at double"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "- Batch and Flex are 50% of standard. Anything with no human waiting belongs here"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "- Fast mode is 2x. You're buying latency, not quality"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "- Batch queue limits are separate from TPM and much larger. Tier 3 gets 2M TPM but a 100M batch queue, so deferred work never competes with live traffic"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Pass mode=\"batch\" to price() and it applies the discount, so your logs show what the same work would have cost either way."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "## Common mistakes"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "- Planning around the full context window. 1.05M in the docs, repriced at 272K, unreachable in one call below Tier 3."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "- Copying the benchmark effort into production. The evals ran at max. That's a purchase decision, not a default."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "- Letting the agent rewrite whole files. Output is $50 per million and apply patch exists for exactly this."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "- Assuming the cache works. It's automatic, so it fails without an error. cache_hit_rate is the only proof."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "## The 10-minute setup"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "1. Paste price() into your logging layer (3 min)"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "1. Add preflight() before every call with your tier's TPM (2 min)"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "1. Set reasoning.effort to low as baseline (1 min)"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "1. Turn on apply patch for anything that edits files (2 min)"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "1. Run one real session and read the dict (2 min)"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "If over_cliff is false and cache_hit_rate climbs turn over turn, you're done. If either fails, you now know exactly which one and what it cost you."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "A million token window reads like permission to stop thinking about retrieval. The price doubles at 272K and the rate limit stops you earlier than that on most accounts, which means the architecture question was never optional."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Thanks for reading!"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "I share daily notes on AI & vibe coding in my Telegram channel: [https://t.me/zodchixquant](https://t.me/zodchixquant) 🧠"
+  }
+ ]
+}

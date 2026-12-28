@@ -1,0 +1,646 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/systematicls/status/2012577243839840333",
+  "id": "2012577243839840333",
+  "text": "",
+  "raw_text": {
+   "text": "https://t.co/U4pca0GT3t",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "systematicls",
+   "url": "https://x.com/systematicls",
+   "id": "1779775861589504000",
+   "followers": 62797,
+   "following": 78,
+   "likes": 10141,
+   "media_count": 369,
+   "name": "sysls",
+   "description": "All in @openforage. I thrived in all of the largest hedge funds managing systematic investment processes.",
+   "raw_description": {
+    "text": "All in @openforage. I thrived in all of the largest hedge funds managing systematic investment processes.",
+    "facets": []
+   },
+   "location": "",
+   "banner_url": "https://pbs.twimg.com/profile_banners/1779775861589504000/1761637086",
+   "avatar_url": "https://pbs.twimg.com/profile_images/1982988371661336578/b0SV2XPc_200x200.jpg",
+   "joined": "Mon Apr 15 07:36:59 +0000 2024",
+   "protected": false,
+   "website": {
+    "url": "http://www.systematiclongshort.com",
+    "display_url": "systematiclongshort.com"
+   },
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 25,
+  "retweets": 37,
+  "likes": 575,
+  "bookmarks": 1253,
+  "quotes": 7,
+  "created_at": "Sat Jan 17 17:26:21 +0000 2026",
+  "created_timestamp": 1768670781,
+  "possibly_sensitive": false,
+  "views": 102144,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-01-17T17:26:21.000Z",
+   "modified_at": "2026-01-19T16:20:18.000Z",
+   "id": "2011490914175442944",
+   "title": "How To Build a Python Backtester That Runs in Seconds",
+   "preview_text": "Introduction\nThere are largely 2 types of backtesters, an event-based backtester, and a vectorised backtester. Events-based are really complicated but, in exchange, they can get you the highest",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABG+pcxtBbQAYKAAIYswi3adtwAAAA",
+    "media_id": "2011522192543268870",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 99.33,
+        "rgb": {
+         "blue": 1,
+         "green": 1,
+         "red": 1
+        }
+       },
+       {
+        "percentage": 0.51,
+        "rgb": {
+         "blue": 198,
+         "green": 188,
+         "red": 180
+        }
+       },
+       {
+        "percentage": 0.11,
+        "rgb": {
+         "blue": 104,
+         "green": 106,
+         "red": 110
+        }
+       }
+      ]
+     },
+     "original_img_height": 507,
+     "original_img_url": "https://pbs.twimg.com/media/G-pcxtBbQAYgm-x.jpg",
+     "original_img_width": 1267
+    },
+    "media_key": "3_2011522192543268870"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f8bcp",
+      "text": "Introduction",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5d5c4",
+      "text": "There are largely 2 types of backtesters, an event-based backtester, and a vectorised backtester. Events-based are really complicated but, in exchange, they can get you the highest fidelity in terms of fills and transaction costs. On the other hand, vectorised backtesters are really simple and thus tend to make a lot of \"loose\" assumptions about fills and transaction costs. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "15dtk",
+      "text": "Despite their flaws, many of the largest hedge funds in mid-frequency use variants of vectorised backtesters due to their ease of use and backtesting speed.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "evvgr",
+      "text": "A vectorised backtester can process 500 tickers over 10 years in under one second. The same data in an event-driven framework takes 15-30 minutes. Here’s how to build one in Python that accounts for slippage, spreads, and costs.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "53oif",
+      "text": "A Short Plug",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 69,
+        "offset": 65,
+        "style": "Bold"
+       }
+      ],
+      "key": "et0h8",
+      "text": "I'd like to take some time to answer a frequent question I get: \"How does your content differ from the myriad quant content out there?\"",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5v7cr",
+      "text": "Well, it's simple and boils down to two simple things:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fj9he",
+      "text": "I actually eat my own cooking. I've managed money at scale and quite successfully. I just so happen to be in my leaking alpha for clout capture era. I don't write about stuff I've never tried or thought deeply about. This means I do not flood you with BS.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "638mr",
+      "text": "My articles are going to be practical, to the point, and hopefully contains one insight that will make it useful. Most content are vacuous and do not contain any insights, therefore, they pad the content with \"proofs\", \"formulas\" and \"equations\". There is no need for that here. You will get the meat without the bones.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 111,
+        "offset": 151,
+        "style": "Bold"
+       }
+      ],
+      "key": "efqe",
+      "text": "Today's article, like many others before it, is free and educational, and serves as a foundation for more complex and interesting articles after this. I would greatly appreciate if you would retweet this and share it with someone you think will benefit from this. If you want to be PUSHED articles like this, I'll link the article from the bad place in the comment section below.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "mhoe",
+      "text": "Architecture Overview",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7qqpb",
+      "text": "The fundamental vectorised backtesting pattern is simple. At its core, you work with “bars.” Each bar represents one time period in your data (daily bar = one trading day, hourly bar = one hour). If you’ve seen candlestick charts, each candle is one bar.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4v38c",
+      "text": "Python Implementation",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fr2kv",
+      "text": "What I am about to show you is something very hard hitting quant stuff. Are you ready for the working python code to implement a vectorised backtester?",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 39,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "2b4u0",
+      "text": "This is going to be some rain man shit.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "e1vdj",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 22,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "cnij1",
+      "text": "I'm joking. That's it.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 46,
+        "offset": 48,
+        "style": "Bold"
+       }
+      ],
+      "key": "37ndg",
+      "text": "The core formula for a vectorised backtester is strategy_returns = position.shift(1) * returns. Multiply the previous timestep's position by this timestep's returns.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bf8kk",
+      "text": "Considerations",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 17,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "as6he",
+      "text": "Why the shift(1)? Without it, you’re using information from bar T to trade on bar T, which is impossible in live trading. The signal is generated at bar close, and the code assumes execution at that same close. If you actually execute at the next bar's open, you need open prices and should compute open-to-open returns instead. This single line prevents look-ahead bias, the cardinal sin of backtesting where you accidentally use future information to make past decisions.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 32,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "cf5ji",
+      "text": "Is one-bar delay always correct? For daily bars on liquid instruments, yes. You can typically execute within the next trading day. For illiquid instruments or intraday bars where execution takes longer, use shift(2) or more. The principle is: shift by however many bars your actual execution takes.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 67,
+        "offset": 283,
+        "style": "Bold"
+       }
+      ],
+      "key": "deh1a",
+      "text": "This pattern extends naturally to multi-asset portfolios. Use a DataFrame where each column is a different asset, and the same operations apply column-wise. Position sizing across assets is just another column of weights. Multiply your signal by the weight before computing returns. The vectorised advantage scales: 500 assets is still one operation.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 26,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "bfft",
+      "text": "The Magic Of Vectorisation",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7jbsb",
+      "text": "The speed comes from NumPy’s optimised C code. When you write position * returns, NumPy doesn’t loop through each element in Python. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9ql7o",
+      "text": "It passes the entire arrays to pre-compiled C routines that use SIMD instructions (Single Instruction, Multiple Data). A multi-asset backtest over 10 years of daily data completes in under a second because you’re not iterating through millions of data points. You’re executing a single array operation.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6hm58",
+      "text": "This speed advantage compounds when you test parameter combinations. Testing 20 fast-window values times 20 slow-window values gives 400 strategy variants. In a loop-based approach, that’s 400 separate backtests. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 112,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "5cq3i",
+      "text": "In a vectorised framework, you can actually stack the parameter combinations as DataFrame columns and run once. This seems to evade most practitioners even, so I thought it would be good to explicitly point it out!",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8ir9t",
+      "text": "Adding Transaction Costs",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "87s77",
+      "text": "Vanilla vectorised backtesting ignores execution costs. It assumes fills with no friction. However, we need slippage, cost, and spread implementations  so that we can separate realistic backtests from fantasy.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8tsmj",
+      "text": "The basic cost implementation counts position changes:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "chu9g",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "av796",
+      "text": "From here you can layer in different transaction costs in cost_per_trade. You can add in slippage costs, impact costs and even bid_ask_spread costs! ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9dvrr",
+      "text": "For simplicities' sake, we are assuming a fixed costs here, but you should realize that this would also work if costs were dynamic. You just need to represent it as a series that can be subtracted from gross returns!",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9brb5",
+      "text": "Slippage",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dmr7s",
+      "text": "For slippage costs, you want to model costs as starting small and rising exponentially with trading size in dollar volume relative to the market's dollar volume. An example is: Orders under 5% of ADV incur 1 basis point. Orders between 5-10% incur 5 bps. Above 10%, you’re paying 10 bps or more. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dbv93",
+      "text": "adv = (data['volume'] * data['price']).rolling(20).mean()",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f5l9",
+      "text": "This tiered approach captures the market impact reality: larger orders relative to available liquidity move prices against you. There's a lot of literature on slippage/impact modelling, and I don't want to make THIS article about this.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "esqc4",
+      "text": "Bid-Ask Spread Handling",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "235re",
+      "text": "Vectorised backtesting is limited to market orders at the next bar’s open or close. It cannot model limit orders accurately because that requires knowing whether your limit price was hit during the bar, information you only have in hindsight.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9r7qq",
+      "text": "For market orders, you pay the spread to cross. Why half the spread? Think of it this way: the bid-ask spread is the full gap between the best buy and sell prices. The “mid price” (roughly where the close price is) sits in the middle. To buy, you cross up to the ask, which is half the spread above mid. To sell, you cross down to the bid, half the spread below mid. Each side of the trade costs half.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9r145",
+      "text": "You can bake in this cost by taking half the spread and adding it to costs.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "m7n6",
+      "text": "Limitations",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "88d2m",
+      "text": "Vectorised backtesting applies execution costs post-hoc, after computing returns. Event-driven backtesting applies them during execution. This distinction matters when costs affect decisions.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4sulj",
+      "text": "If your strategy wouldn’t take a trade because slippage would make it unprofitable, vectorised backtesting cannot model that. The strategy logic cannot condition on execution cost outcomes because costs are calculated afterward.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dmftt",
+      "text": "Other limitations:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 16,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "85uvv",
+      "text": "No partial fills. Vectorised backtesting assumes you get filled on your entire order. In reality, large orders relative to liquidity get partial fills.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 24,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "2mann",
+      "text": "Bar-level decisions only. Risk checks happen at bar boundaries, not intrabar. You cannot model intrabar stop-losses or position limits accurately.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 23,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "1kif4",
+      "text": "Path dependency is hard. A strategy is path-dependent when today’s decision depends on what happened earlier, not just on today’s data. Trailing stops and dynamic position sizing fall into this category.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c5h48",
+      "text": "The practical response is a hybrid workflow. Use vectorised backtesting for rapid iteration and parameter exploration, where you might test thousands of parameter combinations in minutes. Then move promising strategies to an event-driven framework for final validation before deployment.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cirfe",
+      "text": "Think of vectorised backtesting as the screening phase. It tells you which ideas are worth investigating further. Event-driven backtesting is the validation phase. It tells you whether the execution realities kill the strategy.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cvm74",
+      "text": "Conclusion",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cjmk1",
+      "text": "Vectorised backtesting can process 500 tickers over 10 years in under one second. Use it for rapid iteration and parameter exploration. The core pattern is position.shift(1) * returns, but add transaction costs, tiered slippage, and spread costs or your returns will lie to you. Validate promising ideas in an event-driven framework before committing capital.",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "entityKey": "3c81444a-eb81-4132-b9f5-e9e509b0448b",
+        "markdown": "```python\nimport numpy as np\nimport pandas as pd\n\n# 1. Calculate simple returns (works correctly for both long and short positions)\ndata['returns'] = data['price'].pct_change()\n\n# 2. Generate signals (example: SMA crossover)\ndata['SMA1'] = data['price'].rolling(20).mean()\ndata['SMA2'] = data['price'].rolling(50).mean()\ndata['position'] = np.where(data['SMA1'] > data['SMA2'], 1, -1)\ndata['position'] = data['position'].where(data['SMA2'].notna(), np.nan)\n\n# 3. Shift signals by one bar (CRITICAL)\npositions = data['position'].shift(1)\n\n# 4. Calculate strategy returns\ndata['strategy'] = positions * data['returns']\n\n# 5. Compute equity curve\nequity_curve = (1 + data['strategy']).cumprod()\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "entityKey": "04d48505-31b4-49ab-8917-4f34b33a2e90",
+        "markdown": "```python\ncost_per_trade = 0.001  # 0.1%\ncosts = positions.fillna(0).diff().abs() * cost_per_trade\ndata['strategy'] = positions * data['returns'] - costs\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     }
+    ]
+   },
+   "media_entities": []
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

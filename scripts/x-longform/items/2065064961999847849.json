@@ -1,0 +1,496 @@
+{
+ "id": "2065064961999847849",
+ "title": "Fable 5 (Mythos) Prompting Masterclass by Anthropic",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "TLDR: Anthropic just published the official playbook for prompting the most powerful AI model on earth - I translated it."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Most people won't read this guide (it's buried in the API docs), which is written for developers, and the average Claude user will bounce off it in 30 seconds due to its density."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "This article is the plain English version."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Claude Fable 5, also known as Mythos, is a fundamentally different model from everything Anthropic has shipped before. The way you think about prompting structure needs to completely change."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Here's everything that you need to know."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Table of Contents"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "I: What Makes Fable 5 (Mythos) Different"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "II: How to Prompt Fable Properly"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "III: Optimal Prompting Structure for Fable 5 (+/loops)"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "IV: What to Watch Out For (caveats)"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "For reference, this is the playbook I've translated. Feel free to review it in-depth and verify my analysis:"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "## What Makes Fable 5 (Mythos) Different"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "A brief overview of the fundamental changes in Fable 5 (Mythos) - important context"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "1. Run Time"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Every Claude model before Fable 5 worked in relatively short bursts."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Claude Fable 5 is meant to sustain output over extended periods to complete multi-day, goal-directed tasks."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "This is one of the biggest shifts. Fable 5 is meant for fully autonomous work (paired with /goal or /loop)."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "2.     It Gets Things Right First Time"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "One of the most reported early observations from people using Fable 5 is how rarely they need to iterate. Early testers reported single-pass implementations of systems that previously took days of iteration."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "3.     Clarifying Questions"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "To execute autonomous work loops accurately, Fable 5 may ask a series of clarifying questions before it kicks off its autonomous run."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "4.     Agent Management"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Fable 5 is built to manage multiple parallel subagents at once (spinning up 50+ agents for complex tasks)."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "5.     It \"Sees\" Better"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "Claude Fable 5 interprets dense technical images, web applications, and detailed screenshots with substantially higher accuracy."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "For anyone using Claude to analyse charts, screenshots, documents, or visual data, the improvement here is meaningful."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "6.     Coding + Security Audits"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "It's no secret that Fable is a coding genius. This new model is especially powerful for codebase review and debugging."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "TLDR: You need to think of Fable as a collaboration/consultant partner that leads your work. It is meant to be a genius."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "## II: How to Prompt Fable Properly"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "1. Match Your Effort Level to the Task"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Effort is the primary control for the trade-off between intelligence, latency, and cost on Claude Fable 5."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "It is recommended to use high as the default for most tasks, with xhigh for the most capability-sensitive work."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Think of it like hiring a consultant. You don't need them running at full capacity to answer a simple question."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "The practical guide:"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "- Low or medium: Quick questions, simple rewrites, basic research, anything conversational"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "- High: Default"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "- Xhigh: Your hardest problems. Complex builds, multi-step analysis, anything where quality is non-negotiable"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "- Ultracode: Full autonomous orchestration with Dynamic Workflows (more on this later)"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "2.     Tell It Why, Not Just What"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Fable 5 cannot perform solely on instructions, unlike other models. It needs the \"why\" behind things, which is why it asks many clarifying questions."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Context lets it connect the task to relevant information rather than inferring intent on its own."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "The formula Anthropic recommends:"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "PROMPT STRUCTURE"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "\"I'm working on [the larger task] for [who it's for]. They need [what the output enables]. With that in mind: [your actual request].\""
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "3.     Keep Instructions Short"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "This feels counterintuitive, but it's one of the most important adjustments to make when moving to Fable 5."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "A short brevity instruction is as effective as listing each pattern. Over-engineering your prompts on Fable 5 can actually degrade output quality because you're constraining a model that would have figured out the right approach on its own."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "4.     Tell It When to Stop and Check In"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "Fable 5 is built to run autonomously. Which means if you don't define the checkpoints, it will define them itself. Sometimes that's fine. For important or sensitive work, you want to set the boundaries explicitly."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Use this instruction when you want Fable 5 to run autonomously but stop at the right moments:"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "CHECKPOINT PROMPT"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "\"Pause for me only when the work genuinely requires my input: a destructive or irreversible action, a real scope change, or something only I can provide. Otherwise, keep going and report back when done.\""
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "5.     Build It a Memory System"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Claude Fable 5 performs particularly well when it can record lessons from previous runs and reference them. Provide a place to write notes, as simple as a markdown file."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "The instruction Anthropic recommends for your memory file:"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "MEMORY INSTRUCTION"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "\"Store one lesson per file with a one-line summary at the top. Record corrections and confirmed approaches alike, including why they mattered. Don't save what the repo or chat history already records. Update an existing note rather than creating a duplicate. Delete notes that turn out to be wrong.\""
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "## Optimal Prompting Structure for Fable 5 (+/loops)"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "The exact framework you should use for most prompts (combining all the tips above)"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "General Structure"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "Every high-quality Fable 5 prompt has four components:"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "1. Context: Files, data, and so on."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "2. Request: What you actually want done."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "3. Output format: Exactly how you want the result delivered."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "4. Constraints: What Fable 5 must not assume on its own"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Put together, it looks like this:"
+  },
+  {
+   "i": 73,
+   "kind": "markdown",
+   "text": "```\nOPTIMAL PROMPT STRUCTURE\n\"I'm working on [the larger task] for [who it's for]. \nThey need [what the output enables].\nRequest: [your specific ask in one clear sentence]\nOutput format: [exactly how you want the result \nstructured and delivered]\nConstraints: [what must not happen on \nthe way to the result]\"\n```"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "/loops"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "/loop is one of the most powerful ways to use this new model."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "If you're unfamiliar, setting a /loop just allows your AI to work without manual intervention."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "You should structure your /loop prompts like this:"
+  },
+  {
+   "i": 78,
+   "kind": "markdown",
+   "text": "```\n/loop <time interval> + goal\n\n```"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "Example: /loop 15 minutes, check if my build is passing, and notify me if it fails."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "To stop a loop:"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "/loop stop [loop name]"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "## What to Watch Out For"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "Some things to keep in mind when using Fable 5"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "- It Runs Longer Than You Expect"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "This is one of the largest shifts teams encounter when adjusting to Claude Fable 5. Individual requests for hard tasks can run for many minutes at higher-effort settings."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "- It Can Go Beyond What You Asked For"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "Fable 5 is proactive by design. Claude Fable 5 can occasionally take unrequested actions. Use check-ins/loops to combat this."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "- Your Old Prompts May Work Against You"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "If you have saved skills or project instructions built for other models like Claude Opus 4.8 or earlier, they may actually produce worse results on Fable 5 than a simple fresh prompt would. Start fresh."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "- Decline Cybersecurity and Life Sciences Requests (and more)"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Fable may hallucinate, and decline prompts you think are \"safe.\""
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "- It Can Occasionally Stop Early"
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "If this happens, a simple \"go ahead and do it end-to-end\" is enough to get it moving again."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "- Token Costs Are Higher"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "And of course, this is an insanely expensive model. Available on paid plans until June 22; after that, all access will be via API costs."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "## Closing"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "If you found this useful, be sure to follow me @aiedge_."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "I post AI articles like this 2-3x/week, breaking down the hottest AI topics."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "If you enjoy written AI content, feel free to subscribe to my free AI newsletter, where I focus on teaching you AI workflows."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "https://www.aiedgehq.co/"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "No spam ever, 100% & unsub anytime"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "Lastly, if this helped you, please Like and Repost so others can find it. 💙"
+  }
+ ]
+}

@@ -1,0 +1,2206 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/muratcan/status/2025286163641118915",
+  "id": "2025286163641118915",
+  "text": "",
+  "raw_text": {
+   "text": "https://t.co/7kZ0k7nbxI",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "muratcan",
+   "url": "https://x.com/muratcan",
+   "id": "1603551009854423040",
+   "followers": 23673,
+   "following": 3828,
+   "likes": 76526,
+   "media_count": 2986,
+   "name": "Muratcan Koylan",
+   "description": "Building @sullyai - Voice AI, Research",
+   "raw_description": {
+    "text": "Building @sullyai - Voice AI, Research",
+    "facets": []
+   },
+   "location": "Toronto, Canada 🇨🇦",
+   "banner_url": "https://pbs.twimg.com/profile_banners/1603551009854423040/1790102897",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2102473209710821376/_OL5XryF_200x200.jpg",
+   "joined": "Fri Dec 16 00:42:17 +0000 2022",
+   "protected": false,
+   "website": {
+    "url": "https://muratcankoylan.com",
+    "display_url": "muratcankoylan.com"
+   },
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 131,
+  "retweets": 841,
+  "likes": 6178,
+  "bookmarks": 17798,
+  "quotes": 137,
+  "created_at": "Sat Feb 21 19:07:04 +0000 2026",
+  "created_timestamp": 1771700824,
+  "possibly_sensitive": false,
+  "views": 2816958,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-02-21T19:07:03.000Z",
+   "modified_at": "2026-02-21T19:07:03.000Z",
+   "id": "2025249985722224640",
+   "title": "The File System Is the New Database: How I Built a Personal OS for AI Agents",
+   "preview_text": "Every AI conversation starts the same way. You explain who you are. You explain what you're working on. You paste in your style guide. You re-describe your goals. You give the same context you gave",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABHBs0kdEW0AAKAAIWQPUlwZeAAAAA",
+    "media_id": "2025270258316005376",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 94.85,
+        "rgb": {
+         "blue": 226,
+         "green": 238,
+         "red": 245
+        }
+       },
+       {
+        "percentage": 4.3,
+        "rgb": {
+         "blue": 90,
+         "green": 103,
+         "red": 116
+        }
+       },
+       {
+        "percentage": 0.69,
+        "rgb": {
+         "blue": 171,
+         "green": 207,
+         "red": 164
+        }
+       }
+      ]
+     },
+     "original_img_height": 550,
+     "original_img_url": "https://pbs.twimg.com/media/HBs0kdEW0AA-pM0.jpg",
+     "original_img_width": 1376
+    },
+    "media_key": "3_2025270258316005376"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9s5bm",
+      "text": "Every AI conversation starts the same way. You explain who you are. You explain what you're working on. You paste in your style guide. You re-describe your goals. You give the same context you gave yesterday, and the day before, and the day before that. Then, 40 minutes in, the model forgets your voice and starts writing like a press release.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cscgl",
+      "text": "I got tired of this. So I built a system to fix it.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3jec6",
+      "text": "I call it Personal Brain OS. It's a file-based personal operating system that lives inside a Git repository. Clone it, open it in Cursor or Claude Code, and the AI assistant has everything: my voice, my brand, my goals, my contacts, my content pipeline, my research, my failures. No database, no API keys, no build step. Just 80+ files in markdown, YAML, and JSONL that both humans and language models read natively.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "3ka9u",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2gfgt",
+      "text": "I'm sharing the full architecture, the design decisions, and the mistakes so you can build your own version. Not a copy of mine; yours. The specific modules, the file schemas, the skill definitions will look different for your work. But the patterns transfer. The principles for structuring information for AI agents are universal. Take what fits, ignore what doesn't, and ship something that makes your AI actually useful instead of generically helpful.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3vcn0",
+      "text": "Here's how I built it, why the architecture decisions matter, and what I learned the hard way.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "2lhov",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2tumk",
+      "text": "1) THE CORE PROBLEM: CONTEXT, NOT PROMPTS",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ejn2c",
+      "text": "Most people think the bottleneck with AI assistants is prompting. Write a better prompt, get a better answer. That's true for single interactions and production agent prompts. It falls apart when you want an AI to operate as you across dozens of tasks over weeks and months.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 21,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "c2hkn",
+      "text": "The Attention Budget: Language models have a finite context window, and not all of it is created equal. This means dumping everything you know into a system prompt isn't just wasteful, it actively degrades performance. Every token you add competes for the model's attention. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 2,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "djdv",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a0o2e",
+      "text": "Our brains work similarly. When someone briefs you for 15 minutes before a meeting, you remember the first thing they said and the last thing they said. The middle blurs. Language models have the same U-shaped attention curve, except theirs is mathematically measurable. Token position affects recall probability. The newer models are getting better at this, but still, you are distracting the model from focusing on what matters most. Knowing this changes how you design information architecture for AI systems. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 3,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "4tdnd",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "tjsb",
+      "text": "Instead of writing one massive system prompt, I split Personal OS into 11 isolated modules. When I ask the AI to write a blog post, it loads my voice guide and brand files. When I ask it to prepare for a meeting, it loads my contact database and interaction history. The model never sees network data during a content task, and never sees content templates during a meeting prep task.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 4,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "43u9e",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 23,
+        "offset": 0,
+        "style": "Bold"
+       },
+       {
+        "length": 32,
+        "offset": 164,
+        "style": "Bold"
+       },
+       {
+        "length": 40,
+        "offset": 265,
+        "style": "Bold"
+       },
+       {
+        "length": 26,
+        "offset": 349,
+        "style": "Bold"
+       },
+       {
+        "length": 32,
+        "offset": 164,
+        "style": "Italic"
+       },
+       {
+        "length": 40,
+        "offset": 265,
+        "style": "Italic"
+       },
+       {
+        "length": 26,
+        "offset": 349,
+        "style": "Italic"
+       }
+      ],
+      "key": "3ql89",
+      "text": "Progressive Disclosure: This is the architectural pattern that makes the whole system work. Instead of loading all 80+ files at once, the system uses three levels. Level 1 is a lightweight routing file that's always loaded. It tells the AI which module is relevant. Level 2 is module-specific instructions that load only when that module is needed. Level 3 is the actual data JSONL logs, YAML configs, research documents, loaded only when the task requires them. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c0agn",
+      "text": "This mirrors how experts operate. The three levels create a funnel: broad routing, then module context, then specific data. At each step, the model has exactly what it needs and nothing more. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 5,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "bc56h",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 20,
+         "text": "SKILL.md",
+         "toIndex": 28
+        },
+        {
+         "fromIndex": 178,
+         "text": "CONTENT.md",
+         "toIndex": 188
+        },
+        {
+         "fromIndex": 192,
+         "text": "OPERATIONS.md",
+         "toIndex": 205
+        },
+        {
+         "fromIndex": 209,
+         "text": "NETWORK.md",
+         "toIndex": 219
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "37a87",
+      "text": "My routing file is `SKILL.md` that tells the agent \"this is a content task, load the brand module\" or \"this is a network task, load the contacts.\" The module instruction files (`CONTENT.md`, `OPERATIONS.md`, `NETWORK.md`) are 40-100 lines each, with file inventories, workflow sequences, and an `<instructions>` block with behavioural rules for that domain. Data files load last, only when needed. The AI reads contacts line by line from JSONL rather than parsing the entire file. Three levels, with a maximum of two hops to any piece of information.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 6,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "39bc5",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 147,
+         "text": "CLAUDE.md",
+         "toIndex": 156
+        },
+        {
+         "fromIndex": 276,
+         "text": "AGENT.md",
+         "toIndex": 284
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 33,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "4c3bu",
+      "text": "The Agent Instruction Hierarchy: I built three layers of instructions that scope how the AI behaves at different levels. At the repository level, `CLAUDE.md` is the onboarding document -- every AI tool reads it first and gets the full map of the project. At the brain level, `AGENT.md` contains seven core rules and a decision table that maps common requests to exact action sequences. At the module level, each directory has its own instruction file with domain-specific behavioral constraints. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 7,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "lpcc",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cjaj7",
+      "text": "This solves the \"conflicting instructions\" problem that plagues large AI projects. When everything lives in one system prompt, rules contradict each other. A content creation instruction might conflict with a networking instruction. By scoping rules to their domain, you eliminate conflicts and give the agent clear, non-overlapping guidance. The hierarchy also means you can update one module's rules without risking regression in another module's behavior. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 8,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "6b7tp",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 4,
+         "text": "AGENT.md",
+         "toIndex": 12
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2tv5q",
+      "text": "My `AGENT.md` is a decision table. The AI reads \"User says 'send email to Z'\" and immediately sees: ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2ra0e",
+      "text": "Step 1, look up contact in HubSpot. ",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "63n0t",
+      "text": "Step 2, verify email address. ",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3jaou",
+      "text": "Step 3, send via Gmail. ",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 25,
+         "text": "OPERATIONS.md",
+         "toIndex": 38
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ac9pm",
+      "text": "Module-level files like `OPERATIONS.md` define priority levels (P0: do today, P1: this week, P2: this month, P3: backlog) so the agent triages tasks consistently. The agent follows the same priority system I use because the system is codified, not implied.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 9,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "7cou8",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "63pfs",
+      "text": "2) THE FILE SYSTEM AS MEMORY",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2ch5a",
+      "text": "One of the most counterintuitive decisions I made: no database. No vector store. No retrieval system except Cursor or Claude Code's features. Just files on disk, versioned with Git.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 10,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "fh26h",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 24,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "aoctk",
+      "text": "Format-Function Mapping: Every file format in the system was chosen for a specific reason related to how AI agents process information. JSONL for logs because it's append-only by design, stream-friendly (the agent reads line by line without parsing the entire file), and every line is self-contained valid JSON. YAML for configuration because it handles hierarchical data cleanly, supports comments, and is readable by both humans and machines without the noise of JSON brackets. Markdown for narrative because LLMs read it natively, it renders everywhere, and it produces clean diffs in Git. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 11,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "45eo6",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7ufgu",
+      "text": "JSONL's append-only nature prevents a category of bugs where an agent accidentally overwrites historical data. I've seen this happen with JSON files agent writes the whole file, loses three months of contact history. With JSONL, the agent can only add lines. Deletion is done by marking entries as `\"status\": \"archived\"`, which preserves the full history for pattern analysis. YAML's comment support means I can annotate my goals file with context the agent reads but that doesn't pollute the data structure. And Markdown's universal rendering means my voice guide looks the same in Cursor, on GitHub, and in any browser. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 12,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "6qf9s",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 115,
+        "offset": 30,
+        "style": "Italic"
+       },
+       {
+        "length": 56,
+        "offset": 159,
+        "style": "Italic"
+       },
+       {
+        "length": 52,
+        "offset": 238,
+        "style": "Italic"
+       }
+      ],
+      "key": "1m692",
+      "text": "My system uses 11 JSONL files (posts, contacts, interactions, bookmarks, ideas, metrics, experiences, decisions, failures, engagement, meetings), 6 YAML files (goals, values, learning, circles, rhythms, heuristics), and 50+ Markdown files (voice guides, research, templates, drafts, todos). Every JSONL file starts with a schema line: `{\"_schema\": \"contact\", \"_version\": \"1.0\", \"_description\": \"...\"}`. The agent always knows the structure before reading the data.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 13,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "5lb7i",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 17,
+        "offset": 0,
+        "style": "Bold"
+       },
+       {
+        "length": 53,
+        "offset": 161,
+        "style": "Italic"
+       },
+       {
+        "length": 77,
+        "offset": 234,
+        "style": "Italic"
+       },
+       {
+        "length": 53,
+        "offset": 334,
+        "style": "Italic"
+       }
+      ],
+      "key": "cgj9o",
+      "text": "Episodic Memory: Most \"second brain\" systems store facts. Mine stores judgment as well. The `memory/` module contains three append-only logs: `experiences.jsonl` (key moments with emotional weight scores from 1-10), `decisions.jsonl` (key decisions with reasoning, alternatives considered, and outcomes tracked), and `failures.jsonl` (what went wrong, root cause, and prevention steps). ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 14,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "86lt6",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4hbi7",
+      "text": "There's a difference between an AI that has your files and an AI that has your judgment. Facts tell the agent what happened. Episodic memory tells the agent what mattered, what I'd do differently, and how I think about tradeoffs. When the agent encounters a decision similar to one I've logged, it can reference my past reasoning instead of generating generic advice. The failures log is the most valuable, it encodes pattern recognition that took real pain to acquire. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 79,
+         "text": "Sully.ai",
+         "toIndex": 87
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9f1p7",
+      "text": "When I was deciding whether to accept Antler Canada's $250K investment or join Sully.ai as Context Engineer, the decision log captured both options, the reasoning for each, and the outcome. If a similar career tradeoff comes up, the agent doesn't give me generic career advice. It references how I actually think about these decisions: \"Learning > Impact > Revenue > Growth\" is my priority order, and \"Can I touch everything? Will I learn at the edge of my capability? Do I respect the founders?\" is my company-joining framework.",
+      "type": "blockquote"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 25,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "44ig7",
+      "text": "Cross-Module References: The system uses a flat-file relational model. No database, but structured enough for agents to join data across files. `contact_id` in `interactions.jsonl` points to entries in `contacts.jsonl`. `pillar` in `ideas.jsonl` maps to content pillars defined in `identity/brand.md`. Bookmarks feed content ideas. Post metrics feed weekly reviews. The modules are isolated for loading, but connected for reasoning.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "73fvb",
+      "text": "Isolation without connection is just a pile of folders. The cross-references let the agent traverse the knowledge graph when needed. \"Prepare for my meeting with Sarah\" triggers a lookup chain: find Sarah in contacts, pull her interactions, check pending todos involving her, compile a brief. The agent follows the references across modules without loading the entire system. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 141,
+         "text": "todos.md",
+         "toIndex": 149
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "j3b0",
+      "text": "My pre-meeting workflow chains three files: `contacts.jsonl` (who they are), `interactions.jsonl` (filtered by contact_id for history), and `todos.md` (any pending items). The agent produces a one-page brief with relationship context, last conversation summary, and open follow-ups. No manual assembly. The data structure makes the workflow possible.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 15,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "4oiep",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bn9rp",
+      "text": "3) THE SKILL SYSTEM: TEACHING AI HOW TO DO YOUR WORK",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "87mk0",
+      "text": "Files store knowledge. Skills encode process. I built Agent Skills following the Anthropic Agent Skills standard, structured instructions that tell the AI how to perform specific tasks with quality gates baked in.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 16,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "e3epg",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 36,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "4f3q7",
+      "text": "Auto-Loading vs. Manual Invocation: Two types of skills solve two different problems. Reference skills (`voice-guide`, `writing-anti-patterns`) set `user-invocable: false` in their YAML frontmatter. The agent reads the description field and injects them automatically whenever the task involves writing. I never invoke them, they activate silently, every time. Task skills (`/write-blog`, `/topic-research`, `/content-workflow`) set `disable-model-invocation: true`. The agent can't trigger them on its own. I type the slash command, and the skill becomes the agent's complete instruction set for that task. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 17,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "2p1mg",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5qr3i",
+      "text": "Auto-loading solves the consistency problem. I don't have to remember to say \"use my voice\" every time I ask for a draft. The system remembers for me. Manual invocation solves the precision problem. A research task has different quality gates than a blog post. Keeping them separate prevents the agent from conflating two different workflows. The YAML frontmatter is the mechanism, and a few metadata fields control the entire loading behaviour. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 18,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "9doh2",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c1co7",
+      "text": "When I type `/write-blog context engineering for marketing teams`, five things happen automatically: the voice guide loads (how I write), the anti-patterns load (what I never write), the blog template loads (7-section structure with word count targets), the persona folder is checked for audience profiles, and the research folder is checked for existing topic research. One slash command triggers a full context assembly. The skill file itself says \"Read `brand/tone-of-voice.md`\", it references the source module, never duplicates the content. Single source of truth.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 19,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "8tb90",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 18,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "8jk54",
+      "text": "The Voice System: My voice is encoded as structured data and ngl with some vibes. The voice profile rates five attributes on a 1-10 scale: Formal/Casual (6), Serious/Playful (4), Technical/Simple (7), Reserved/Expressive (6), Humble/Confident (7). The anti-patterns file contains 50+ banned words across three tiers, banned openings, structural traps (forced rule of three, copula avoidance, excessive hedging), and a hard limit of one em-dash per paragraph. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 20,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "1n1q6",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "do5mf",
+      "text": "Most people describe their voice with adjectives: \"professional but approachable.\" That's useless for an AI. A 7 on the Technical/Simple scale tells the model exactly where to land. The banned word list is even more powerful; it's easier to define what you're NOT than what you are. The agent checks every draft against the anti-patterns list and rewrites anything that triggers it. The result is content that sounds like me because the guardrails prevent it from sounding like AI. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dcp9c",
+      "text": "Every content template includes voice checkpoints every 500 words: \"Am I leading with insight? Am I being specific with numbers? Would I actually post this?\" The blog template has a 4-pass editing process built in: structure edit (does the hook grab?), voice edit (banned words scan, sentence rhythm check), evidence edit (claims sourced?), and a read-aloud test. The quality gates are part of the skill, not something I add after the fact.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 21,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "5h5su",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 34,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "cnm6j",
+      "text": "Templates as Structured Scaffolds: Five content templates define the structure for different content types. The long-form blog template has seven sections (Hook, Core Concept, Framework, Practical Application, Failure Modes, Getting Started, Closing) with word count targets per section totaling 2,000-3,500 words. The thread template defines an 11-post structure with a hook, deep-dive, results, and CTA. The research template has four phases: landscape mapping, technical deep-dive, evidence collection, and gap analysis. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 13,
+        "offset": 272,
+        "style": "Bold"
+       }
+      ],
+      "key": "20anj",
+      "text": "Templates not only constrain creativity but also constrain chaos. Without structure, the agent produces amorphous blobs of text. With structure, it produces content that has rhythm, progression, and payoff. Each template also includes a quality checklist so the agent can self-evaluate before presenting the draft. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1c8lk",
+      "text": "The research template outputs to `knowledge/research/[topic].md` with a structured format: Executive Summary, Landscape Map, Core Concepts, Evidence Bank (with statistics, quotes, case studies, and papers each cited with source and date), Failure Modes, Content Opportunities, and a Sources List graded HIGH/MEDIUM/LOW on reliability. That research document then feeds into the blog template's outline stage. The output of one skill becomes the input of the next. The pipeline builds on itself.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 22,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "fik12",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2tgcn",
+      "text": "4) THE OPERATING SYSTEM: HOW I ACTUALLY USE THIS DAILY",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e7ka3",
+      "text": "Architecture is nothing without execution. \nHere's how the system runs in practice.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 22,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "641hn",
+      "text": "The Content Pipeline: Seven stages: Idea, Research, Outline, Draft, Edit, Publish, Promote. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "10ffp",
+      "text": "Ideas are captured to `ideas.jsonl` with a scoring system, each idea rated 1-5 on alignment with positioning, unique insight, audience need, timeliness, and effort-versus-impact. Proceed if total score hits 15 or higher. ",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e84nv",
+      "text": "Research outputs to the knowledge module. ",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7t3ur",
+      "text": "Drafts go through four editing passes. ",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3nfid",
+      "text": "Published content gets logged to `posts.jsonl` with platform, URL, and engagement metrics. ",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ec82k",
+      "text": "Promotion uses the thread template to create an X announcement and a LinkedIn adaptation. ",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 23,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "6nehg",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dsem1",
+      "text": "I batch content creation on Sundays: 3-4 hours, target output of 3-4 posts drafted and outlined. The content calendar maps each day to a platform and content type.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 17,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "adtec",
+      "text": "The Personal CRM: Contacts organized into four circles with different maintenance cadences: inner (weekly), active (bi-weekly), network (monthly), dormant (quarterly reactivation). Each contact record has `can_help_with` and `you_can_help_with` fields that enable the introduction matching system. cross-referencing these fields surfaces mutually valuable intros. Interactions are logged with sentiment tracking (positive, neutral, needs_attention) so relationship health is visible at a glance. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 24,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "i5bt",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "27jq6",
+      "text": "Most people keep contacts in their head and let relationships decay through neglect. The `stale_contacts` script cross-references contacts (who they are), interactions (when we last talked), and circles (how often we should talk) to surface outreach needs. A 30-second scan each week shows me which relationships need attention. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dqilh",
+      "text": "Specialized groups in `circles.yaml`founders, investors, ai_builders, creators, mentors, mentees, each have explicit relationship development strategies. For AI builders: share useful content, collaborate on open source, provide tool feedback, amplify their work. For mentors: bring specific questions, update on progress from previous advice, look for ways to add value back. These are operational instructions the agent follows when I ask \"Who should I reach out to this week?\"",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 19,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "7fbo0",
+      "text": "Automation Chains: Five scripts handle recurring workflows. They chain together for compound operations. The Sunday weekly review runs three scripts in sequence: `metrics_snapshot.py` updates the numbers, `stale_contacts.py` flags relationships, `weekly_review.py` generates a summary document with completed-versus-planned, metrics trends, and next week's priorities. The content ideation chain reads recent bookmarks, checks undeveloped ideas, generates fresh suggestions, and cross-references with the content calendar to find scheduling gaps. These aren't cron jobs -- the agent runs them when I ask for a review, or I trigger them with `npm run weekly-review`. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 25,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "njod",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bad8",
+      "text": "Scripts that output to stdout in agent-readable format close the loop between data and action. The weekly review script doesn't just tell me what happened -- it references my goals and identifies which key results are on track, which are behind, and what to prioritize next week. The scripts read from the same files the agent reads during normal operation, so there's no data duplication or synchronization problem. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 26,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "2lf8d",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 78,
+         "text": "todos.md",
+         "toIndex": 86
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bv044",
+      "text": "After running the weekly review, the agent has everything it needs to update `todos.md` for next week, adjust `goals.yaml` progress numbers, and suggest content topics that align with underperforming key results. The review isn't a report -- it's the starting point for next week's planning. The automation creates a feedback loop: goals drive content, content drives metrics, metrics drive reviews, reviews drive goals.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 27,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "36rj9",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5dn0",
+      "text": "5) WHAT I GOT WRONG AND WHAT I'D DO DIFFERENTLY",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 41,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "6mmjb",
+      "text": "I over-engineered the schema first pass. My initial JSONL schemas had 15+ fields per entry. Most were empty. Agents struggle with sparse data -- they try to fill in fields or comment on the absence. I cut schemas to 8-10 essential fields and added optional fields only when I actually had data for them. Simpler schemas, better agent behavior.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 55,
+         "text": "tone-of-voice.md",
+         "toIndex": 71
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 39,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "cavmj",
+      "text": "The voice guide was too long at first. Version one of `tone-of-voice.md` was 1,200 lines. The agent would start strong, then drift by paragraph four as the voice instructions fell into the lost-in-middle zone. I restructured it to front-load the most distinctive patterns (signature phrases, banned words, opening patterns) in the first 100 lines, with extended examples further down. The critical rules need to be at the top, not the middle.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 45,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "3pnm8",
+      "text": "Module boundaries matter more than you think. I initially had identity and brand in one module. The agent would load my entire bio when it only needed my banned words list. Splitting them into two modules cut token usage for voice-only tasks by 40%. Every module boundary is a loading decision. Get them wrong and you load too much or too little.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 31,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "4cu4g",
+      "text": "Append-only is non-negotiable. I lost three months of post engagement data early on because an agent rewrote `posts.jsonl` instead of appending to it. JSONL's append-only pattern isn't just a convention -- it's a safety mechanism. The agent can add data. It cannot destroy data. This is the most important architectural decision in the system.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 28,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "2jpr8",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4ucun",
+      "text": "6) THE RESULTS AND THE PRINCIPLE BEHIND THEM",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8js3i",
+      "text": "The real result is simpler than any metric. I open Cursor or Claude Code, start a conversation, and the AI already knows who I am, how I write, what I'm working on, and what I care about. It writes in my voice because my voice is encoded as structured data. It follows my priorities because my goals are in a YAML file it reads before suggesting what to work on. It manages my relationships because my contacts and interactions are in files it can query.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dkg0n",
+      "text": "The principle behind all of it: this is context engineering, not prompt engineering. Prompt engineering asks \"how do I phrase this question better?\" Context engineering asks \"what information does this AI need to make the right decision, and how do I structure that information so the model actually uses it?\"",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3vlsu",
+      "text": "The shift is from optimizing individual interactions to designing information architecture. It's the difference between writing a good email and building a good filing system. One helps you once. The other helps you every time.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 29,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "eq5u7",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2jjtj",
+      "text": "The entire system fits in a Git repository. Clone it to any machine, point any AI tool at it, and the operating system is running. Zero dependencies. Full portability. And because it's Git, every change is versioned, every decision is traceable, and nothing is ever truly lost.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 30,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "rk4j",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 39,
+         "text": "Sully.ai",
+         "toIndex": 47
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 346,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "eu5mb",
+      "text": "Muratcan Koylan is Context Engineer at Sully.ai, where he designs context engineering systems for healthcare AI. His on-source work on context engineering (8,000+ GitHub stars) is cited in academic research alongside Anthropic. Previously AI Agent Systems Manager at 99Ravens AI, building multi-agent systems handling 10,000+ weekly interactions.",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 50,
+         "text": "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering",
+         "toIndex": 120
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 121,
+        "offset": 0,
+        "style": "Italic"
+       }
+      ],
+      "key": "aveaq",
+      "text": "Framework: [Agent Skills for Context Engineering](https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering)",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 31,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "1esgd",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a8dvu",
+      "text": "",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "12",
+      "value": {
+       "data": {
+        "tweetId": "1996905189656211931"
+       },
+       "mutability": "Immutable",
+       "type": "TWEET"
+      }
+     },
+     {
+      "key": "8",
+      "value": {
+       "data": {
+        "entityKey": "62b9ad0c-8c9a-44d0-991e-0138dca20042",
+        "mediaItems": [
+         {
+          "localMediaId": "5",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2025257778005069824"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "19",
+      "value": {
+       "data": {
+        "tweetId": "2008824728824451098"
+       },
+       "mutability": "Immutable",
+       "type": "TWEET"
+      }
+     },
+     {
+      "key": "23",
+      "value": {
+       "data": {
+        "entityKey": "3abf47f3-7e01-4fef-ac9c-097a7637dc6d",
+        "mediaItems": [
+         {
+          "localMediaId": "15",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2025265634762731520"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "4",
+      "value": {
+       "data": {
+        "tweetId": "1998530190847390025"
+       },
+       "mutability": "Immutable",
+       "type": "TWEET"
+      }
+     },
+     {
+      "key": "15",
+      "value": {
+       "data": {},
+       "mutability": "Immutable",
+       "type": "DIVIDER"
+      }
+     },
+     {
+      "key": "11",
+      "value": {
+       "data": {
+        "tweetId": "2023405681080938932"
+       },
+       "mutability": "Immutable",
+       "type": "TWEET"
+      }
+     },
+     {
+      "key": "9",
+      "value": {
+       "data": {},
+       "mutability": "Immutable",
+       "type": "DIVIDER"
+      }
+     },
+     {
+      "key": "22",
+      "value": {
+       "data": {},
+       "mutability": "Immutable",
+       "type": "DIVIDER"
+      }
+     },
+     {
+      "key": "26",
+      "value": {
+       "data": {
+        "entityKey": "c623203e-37c8-41f4-82ea-4da4dcd4d719",
+        "mediaItems": [
+         {
+          "localMediaId": "17",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2025266035327197184"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "13",
+      "value": {
+       "data": {
+        "tweetId": "1996757974610559171"
+       },
+       "mutability": "Immutable",
+       "type": "TWEET"
+      }
+     },
+     {
+      "key": "24",
+      "value": {
+       "data": {
+        "entityKey": "d53b047d-39f3-40e9-91b2-ae8b2419de05",
+        "mediaItems": [
+         {
+          "localMediaId": "21",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2025267841843249152"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "16",
+      "value": {
+       "data": {
+        "tweetId": "2005082048973905938"
+       },
+       "mutability": "Immutable",
+       "type": "TWEET"
+      }
+     },
+     {
+      "key": "5",
+      "value": {
+       "data": {
+        "entityKey": "602cf3f4-1ae8-440c-bc40-24cb8418ad05",
+        "mediaItems": [
+         {
+          "localMediaId": "3",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2025256717408223233"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "10",
+      "value": {
+       "data": {
+        "entityKey": "8f332c27-098f-424f-9df8-64af7e74a6b5",
+        "mediaItems": [
+         {
+          "localMediaId": "7",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2025258736168660992"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "21",
+      "value": {
+       "data": {
+        "tweetId": "1975090268316827983"
+       },
+       "mutability": "Immutable",
+       "type": "TWEET"
+      }
+     },
+     {
+      "key": "6",
+      "value": {
+       "data": {
+        "tweetId": "1997444237890081104"
+       },
+       "mutability": "Immutable",
+       "type": "TWEET"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {},
+       "mutability": "Immutable",
+       "type": "DIVIDER"
+      }
+     },
+     {
+      "key": "17",
+      "value": {
+       "data": {
+        "tweetId": "2016684758588154239"
+       },
+       "mutability": "Immutable",
+       "type": "TWEET"
+      }
+     },
+     {
+      "key": "25",
+      "value": {
+       "data": {
+        "tweetId": "2018865011356053927"
+       },
+       "mutability": "Immutable",
+       "type": "TWEET"
+      }
+     },
+     {
+      "key": "14",
+      "value": {
+       "data": {
+        "entityKey": "a85768b5-5187-426f-9855-5a135806a669",
+        "mediaItems": [
+         {
+          "localMediaId": "9",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2025259682101702657"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "31",
+      "value": {
+       "data": {
+        "tweetId": "2002797649842331919"
+       },
+       "mutability": "Immutable",
+       "type": "TWEET"
+      }
+     },
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "tweetId": "2005827257458131321"
+       },
+       "mutability": "Immutable",
+       "type": "TWEET"
+      }
+     },
+     {
+      "key": "20",
+      "value": {
+       "data": {
+        "entityKey": "802877c4-8892-4a1d-93ae-24ffbca5e812",
+        "mediaItems": [
+         {
+          "localMediaId": "13",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2025260657709400064"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "27",
+      "value": {
+       "data": {},
+       "mutability": "Immutable",
+       "type": "DIVIDER"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "entityKey": "885f0ac1-f554-45ba-aee5-5378f8ed7e30",
+        "mediaItems": [
+         {
+          "localMediaId": "1",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2025256255552356352"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "18",
+      "value": {
+       "data": {
+        "entityKey": "b16ee0e5-609e-41fc-bb6f-c46aa5d31745",
+        "mediaItems": [
+         {
+          "localMediaId": "11",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2025260062810238976"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "30",
+      "value": {
+       "data": {},
+       "mutability": "Immutable",
+       "type": "DIVIDER"
+      }
+     },
+     {
+      "key": "7",
+      "value": {
+       "data": {
+        "entityKey": "03624b09-e6ba-4cb9-9af5-aa0346555bff",
+        "mediaItems": [
+         {
+          "localMediaId": "19",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2025266558931525632"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "29",
+      "value": {
+       "data": {
+        "tweetId": "1987254288393916571"
+       },
+       "mutability": "Immutable",
+       "type": "TWEET"
+      }
+     },
+     {
+      "key": "3",
+      "value": {
+       "data": {
+        "tweetId": "1999192104850133146"
+       },
+       "mutability": "Immutable",
+       "type": "TWEET"
+      }
+     },
+     {
+      "key": "28",
+      "value": {
+       "data": {},
+       "mutability": "Immutable",
+       "type": "DIVIDER"
+      }
+     }
+    ]
+   },
+   "media_entities": [
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHBswupNXYAAKAAIWQPUlwZeAAAAA",
+     "media_id": "2025266035327197184",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 98.68,
+         "rgb": {
+          "blue": 227,
+          "green": 239,
+          "red": 245
+         }
+        },
+        {
+         "percentage": 1.02,
+         "rgb": {
+          "blue": 115,
+          "green": 122,
+          "red": 124
+         }
+        },
+        {
+         "percentage": 0.3,
+         "rgb": {
+          "blue": 209,
+          "green": 182,
+          "red": 162
+         }
+        }
+       ]
+      },
+      "original_img_height": 768,
+      "original_img_url": "https://pbs.twimg.com/media/HBswupNXYAAJwVy.jpg",
+      "original_img_width": 1376
+     },
+     "media_key": "3_2025266035327197184"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHBsn1YtWAAAKAAIWQPUlwZeAAAAA",
+     "media_id": "2025256255552356352",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 96.84,
+         "rgb": {
+          "blue": 225,
+          "green": 237,
+          "red": 243
+         }
+        },
+        {
+         "percentage": 2.37,
+         "rgb": {
+          "blue": 100,
+          "green": 111,
+          "red": 124
+         }
+        },
+        {
+         "percentage": 0.65,
+         "rgb": {
+          "blue": 214,
+          "green": 162,
+          "red": 126
+         }
+        },
+        {
+         "percentage": 0.14,
+         "rgb": {
+          "blue": 214,
+          "green": 142,
+          "red": 92
+         }
+        }
+       ]
+      },
+      "original_img_height": 768,
+      "original_img_url": "https://pbs.twimg.com/media/HBsn1YtWAAAhgKc.jpg",
+      "original_img_width": 1376
+     },
+     "media_key": "3_2025256255552356352"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHBsyXzAWwAAKAAIWQPUlwZeAAAAA",
+     "media_id": "2025267841843249152",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 97.84,
+         "rgb": {
+          "blue": 228,
+          "green": 239,
+          "red": 246
+         }
+        },
+        {
+         "percentage": 1.99,
+         "rgb": {
+          "blue": 105,
+          "green": 111,
+          "red": 115
+         }
+        },
+        {
+         "percentage": 0.11,
+         "rgb": {
+          "blue": 81,
+          "green": 149,
+          "red": 183
+         }
+        }
+       ]
+      },
+      "original_img_height": 768,
+      "original_img_url": "https://pbs.twimg.com/media/HBsyXzAWwAAW89B.jpg",
+      "original_img_width": 1376
+     },
+     "media_key": "3_2025267841843249152"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHBswXU/WsAAKAAIWQPUlwZeAAAAA",
+     "media_id": "2025265634762731520",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 96.52,
+         "rgb": {
+          "blue": 223,
+          "green": 237,
+          "red": 243
+         }
+        },
+        {
+         "percentage": 2.97,
+         "rgb": {
+          "blue": 112,
+          "green": 119,
+          "red": 122
+         }
+        },
+        {
+         "percentage": 0.48,
+         "rgb": {
+          "blue": 137,
+          "green": 173,
+          "red": 127
+         }
+        }
+       ]
+      },
+      "original_img_height": 768,
+      "original_img_url": "https://pbs.twimg.com/media/HBswXU_WsAAsCfg.jpg",
+      "original_img_width": 1376
+     },
+     "media_key": "3_2025265634762731520"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHBsqFxuW8AAKAAIWQPUlwZeAAAAA",
+     "media_id": "2025258736168660992",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 97.98,
+         "rgb": {
+          "blue": 229,
+          "green": 241,
+          "red": 247
+         }
+        },
+        {
+         "percentage": 1.74,
+         "rgb": {
+          "blue": 129,
+          "green": 136,
+          "red": 140
+         }
+        },
+        {
+         "percentage": 0.11,
+         "rgb": {
+          "blue": 130,
+          "green": 140,
+          "red": 227
+         }
+        }
+       ]
+      },
+      "original_img_height": 768,
+      "original_img_url": "https://pbs.twimg.com/media/HBsqFxuW8AAdrU-.jpg",
+      "original_img_width": 1376
+     },
+     "media_key": "3_2025258736168660992"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHBspOASW0AAKAAIWQPUlwZeAAAAA",
+     "media_id": "2025257778005069824",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 98.24,
+         "rgb": {
+          "blue": 228,
+          "green": 239,
+          "red": 243
+         }
+        },
+        {
+         "percentage": 1.45,
+         "rgb": {
+          "blue": 117,
+          "green": 123,
+          "red": 126
+         }
+        },
+        {
+         "percentage": 0.31,
+         "rgb": {
+          "blue": 224,
+          "green": 193,
+          "red": 171
+         }
+        }
+       ]
+      },
+      "original_img_height": 768,
+      "original_img_url": "https://pbs.twimg.com/media/HBspOASW0AA-E6d.jpg",
+      "original_img_width": 1376
+     },
+     "media_key": "3_2025257778005069824"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHBsrS/2W8AAKAAIWQPUlwZeAAAAA",
+     "media_id": "2025260062810238976",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 97.71,
+         "rgb": {
+          "blue": 225,
+          "green": 236,
+          "red": 242
+         }
+        },
+        {
+         "percentage": 2.22,
+         "rgb": {
+          "blue": 107,
+          "green": 113,
+          "red": 116
+         }
+        }
+       ]
+      },
+      "original_img_height": 768,
+      "original_img_url": "https://pbs.twimg.com/media/HBsrS_2W8AAyLgY.jpg",
+      "original_img_width": 1376
+     },
+     "media_key": "3_2025260062810238976"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHBsq81mXsAEKAAIWQPUlwZeAAAAA",
+     "media_id": "2025259682101702657",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 95.6,
+         "rgb": {
+          "blue": 223,
+          "green": 236,
+          "red": 242
+         }
+        },
+        {
+         "percentage": 2.39,
+         "rgb": {
+          "blue": 142,
+          "green": 177,
+          "red": 132
+         }
+        },
+        {
+         "percentage": 1.89,
+         "rgb": {
+          "blue": 113,
+          "green": 119,
+          "red": 122
+         }
+        }
+       ]
+      },
+      "original_img_height": 768,
+      "original_img_url": "https://pbs.twimg.com/media/HBsq81mXsAEoTyy.jpg",
+      "original_img_width": 1376
+     },
+     "media_key": "3_2025259682101702657"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHBsr1oBXwAAKAAIWQPUlwZeAAAAA",
+     "media_id": "2025260657709400064",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 97.47,
+         "rgb": {
+          "blue": 223,
+          "green": 236,
+          "red": 242
+         }
+        },
+        {
+         "percentage": 1.4,
+         "rgb": {
+          "blue": 186,
+          "green": 203,
+          "red": 235
+         }
+        },
+        {
+         "percentage": 0.7,
+         "rgb": {
+          "blue": 168,
+          "green": 201,
+          "red": 158
+         }
+        },
+        {
+         "percentage": 0.43,
+         "rgb": {
+          "blue": 122,
+          "green": 128,
+          "red": 131
+         }
+        }
+       ]
+      },
+      "original_img_height": 768,
+      "original_img_url": "https://pbs.twimg.com/media/HBsr1oBXwAAn6h5.jpg",
+      "original_img_width": 1376
+     },
+     "media_key": "3_2025260657709400064"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHBsxNHyXYAAKAAIWQPUlwZeAAAAA",
+     "media_id": "2025266558931525632",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 98.05,
+         "rgb": {
+          "blue": 227,
+          "green": 239,
+          "red": 245
+         }
+        },
+        {
+         "percentage": 1.87,
+         "rgb": {
+          "blue": 115,
+          "green": 122,
+          "red": 125
+         }
+        }
+       ]
+      },
+      "original_img_height": 768,
+      "original_img_url": "https://pbs.twimg.com/media/HBsxNHyXYAATt1r.jpg",
+      "original_img_width": 1376
+     },
+     "media_key": "3_2025266558931525632"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHBsoQRQXQAEKAAIWQPUlwZeAAAAA",
+     "media_id": "2025256717408223233",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 98.86,
+         "rgb": {
+          "blue": 227,
+          "green": 238,
+          "red": 244
+         }
+        },
+        {
+         "percentage": 1.07,
+         "rgb": {
+          "blue": 120,
+          "green": 129,
+          "red": 138
+         }
+        }
+       ]
+      },
+      "original_img_height": 768,
+      "original_img_url": "https://pbs.twimg.com/media/HBsoQRQXQAEVWn1.jpg",
+      "original_img_width": 1376
+     },
+     "media_key": "3_2025256717408223233"
+    }
+   ]
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

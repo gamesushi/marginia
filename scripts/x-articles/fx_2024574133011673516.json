@@ -1,0 +1,804 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/trq212/status/2024574133011673516",
+  "id": "2024574133011673516",
+  "text": "",
+  "raw_text": {
+   "text": "https://t.co/taVRqwm4dG",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "trq212",
+   "url": "https://x.com/trq212",
+   "id": "352806502",
+   "followers": 445466,
+   "following": 2104,
+   "likes": 90489,
+   "media_count": 566,
+   "name": "Thariq",
+   "description": "at your service @openai, formerly Claude Code @anthropicai",
+   "raw_description": {
+    "text": "at your service @openai, formerly Claude Code @anthropicai",
+    "facets": []
+   },
+   "location": "SF via Toronto",
+   "banner_url": "https://pbs.twimg.com/profile_banners/352806502/1777535100",
+   "avatar_url": "https://pbs.twimg.com/profile_images/1976939058741039104/r3GgzqRh_200x200.jpg",
+   "joined": "Thu Aug 11 03:16:59 +0000 2011",
+   "protected": false,
+   "website": {
+    "url": "http://thariq.io",
+    "display_url": "thariq.io"
+   },
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 173,
+  "retweets": 555,
+  "likes": 5673,
+  "bookmarks": 14361,
+  "quotes": 163,
+  "created_at": "Thu Feb 19 19:57:42 +0000 2026",
+  "created_timestamp": 1771531062,
+  "possibly_sensitive": false,
+  "views": 2439853,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-02-19T19:57:42.000Z",
+   "modified_at": "2026-02-20T07:39:52.000Z",
+   "id": "2024543492064882688",
+   "title": "Lessons from Building Claude Code: Prompt Caching Is Everything ",
+   "preview_text": "It is often said in engineering that \"Cache Rules Everything Around Me\", and the same rule holds for agents.\nLong running agentic products like Claude Code are made feasible by prompt caching which",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABHBixJgAbsAAKAAIAAAAAFQdmZgAA",
+    "media_id": "2024562809271726080",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 99.75,
+        "rgb": {
+         "blue": 243,
+         "green": 248,
+         "red": 250
+        }
+       },
+       {
+        "percentage": 0.25,
+        "rgb": {
+         "blue": 161,
+         "green": 204,
+         "red": 219
+        }
+       }
+      ]
+     },
+     "original_img_height": 1057,
+     "original_img_url": "https://pbs.twimg.com/media/HBixJgAbsAAM61V.jpg",
+     "original_img_width": 2642
+    },
+    "media_key": "3_2024562809271726080"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c8rtv",
+      "text": "It is often said in engineering that \"Cache Rules Everything Around Me\", and the same rule holds for agents.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 14,
+        "offset": 68,
+        "style": "Bold"
+       }
+      ],
+      "key": "fe1e9",
+      "text": "Long running agentic products like Claude Code are made feasible by prompt caching which allows us to reuse computation from previous roundtrips and significantly decrease latency and cost. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "mentions": [
+        {
+         "fromIndex": 95,
+         "text": "RLanceMartin",
+         "toIndex": 108
+        }
+       ]
+      },
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 85,
+        "offset": 82
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "eekg6",
+      "text": "What is prompt caching, how does it work and how do you implement it technically? Read more in @RLanceMartin's piece on prompt caching and our new auto-caching launch.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ftm92",
+      "text": "At Claude Code, we build our entire harness around prompt caching. A high prompt cache hit rate decreases costs and helps us create more generous rate limits for our subscription plans, so we run alerts on our prompt cache hit rate and declare SEVs if they're too low.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8orib",
+      "text": "These are the (often unintuitive) lessons we've learned from optimizing prompt caching at scale.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 31,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "ds9an",
+      "text": "Lay Out Your Prompt for Caching",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "afser",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e7e71",
+      "text": "Prompt caching works by prefix matching — the API caches everything from the start of the request up to each cache_control breakpoint. This means the order you put things in matters enormously, you want as many of your requests to share a prefix as possible.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3jn2",
+      "text": "The best way to do this is static content first, dynamic content last. For Claude Code this looks like:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 20,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "dim28",
+      "text": "Static system prompt & Tools (globally cached)",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 0,
+         "text": "Claude.MD",
+         "toIndex": 9
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 9,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "9rbiq",
+      "text": "Claude.MD (cached within a project)",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 15,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "cjc2f",
+      "text": "Session context (cached within a session)",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 21,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "b9s30",
+      "text": "Conversation messages  ",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ctmb2",
+      "text": "This way we maximize how many sessions share cache hits.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6p1sj",
+      "text": "But this can be surprisingly fragile! Examples of reasons we’ve broken this ordering before include: putting an in-depth timestamp in the static system prompt, shuffling tool order definitions non-deterministically, updating parameters of tools (e.g. what agents the AgentTool can call), etc.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 24,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "6cqoe",
+      "text": "Use Messages for Updates",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5191h",
+      "text": "There may be times when the information you put in your prompt becomes out of date, for example if you have the time or if the user changes a file. It may be tempting to update the prompt, but that would result in a cache miss and could end up being quite expensive for the user.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ahl72",
+      "text": "Consider if you can pass in this information via messages in the next turn instead. In Claude Code, we add a <system-reminder> tag in the next user message or tool result with the updated information for the model (e.g. it is now Wednesday), which helps preserve the cache.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 31,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "3bc3i",
+      "text": "Don't change Models Mid-Session",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "er1lv",
+      "text": "Prompt caches are unique to models and this can make the math of prompt caching quite unintuitive.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b882f",
+      "text": "If you're 100k tokens into a conversation with Opus and want to ask a question that is fairly easy to answer, it would actually be more expensive to switch to Haiku than to have Opus answer, because we would need to rebuild the prompt cache for Haiku.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dll4o",
+      "text": "If you need to switch models, the best way to do it is with subagents, where Opus would prepare a \"handoff\" message to another model on the task that it needs done. We do this often with the Explore agents in Claude Code which use Haiku.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 37,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "2d1ps",
+      "text": "Never Add or Remove Tools Mid-Session",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cc7h",
+      "text": "Changing the tool set in the middle of a conversation is one of the most common ways people break prompt caching. It seems intuitive — you should only give the model tools you think it needs right now. But because tools are part of the cached prefix, adding or removing a tool invalidates the cache for the entire conversation.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 35,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "1nn7p",
+      "text": "Plan Mode — Design Around the Cache",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "13da1",
+      "text": "Plan mode is a great example of designing features around caching constraints. The intuitive approach would be: when the user enters plan mode, swap out the tool set to only include read-only tools. But that would break the cache.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 3,
+        "offset": 17,
+        "style": "Italic"
+       }
+      ],
+      "key": "cjjj8",
+      "text": "Instead, we keep all tools in the request at all times and use EnterPlanMode and ExitPlanMode as tools themselves. When the user toggles plan mode on, the agent gets a system message explaining that it's in plan mode and what the instructions are — explore the codebase, don't edit files, call ExitPlanMode when the plan is complete. The tool definitions never change.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c22fm",
+      "text": "This has a bonus benefit: because EnterPlanMode is a tool the model can call itself, it can autonomously enter plan mode when it detects a hard problem, without any cache break.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 37,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "fiilf",
+      "text": "Tool Search — Defer Instead of Remove",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "boal3",
+      "text": "The same principle applies to our tool search feature. Claude Code can have dozens of MCP tools loaded, and including all of them in every request would be expensive. But removing them mid-conversation would break the cache.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "es14",
+      "text": "Our solution: defer_loading. Instead of removing tools, we send lightweight stubs — just the tool name, with defer_loading: true — that the model can \"discover\" via a ToolSearch tool when needed. The full tool schemas are only loaded when the model selects them. This keeps the cached prefix stable: the same stubs are always present in the same order.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 2,
+        "length": 11,
+        "offset": 24
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "c4vg",
+      "text": "Luckily you can use the tool search tool through our API to simplify this.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 28,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "aal3e",
+      "text": "Forking Context — Compaction",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 3,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "3832q",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9p17v",
+      "text": "Compaction is what happens when you run out of the context window. We summarize the conversation so far and continue a new session with that summary.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ct3r1",
+      "text": "Surprisingly, compaction has many edge cases with prompt caching that can be unintuitive.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "305ku",
+      "text": "In particular, when we compact we need to send the entire conversation to the model to generate a summary. If this is a separate API call with a different system prompt and no tools (which is the simple implementation), the cached prefix from the main conversation doesn't match at all. You pay full price for all those input tokens, drastically increasing the cost for the user.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 33,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "9v1lf",
+      "text": "The Solution — Cache-Safe Forking",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 10,
+        "offset": 35,
+        "style": "Italic"
+       }
+      ],
+      "key": "6fc5a",
+      "text": "When we run compaction, we use the exact same system prompt, user context, system context, and tool definitions as the parent conversation. We prepend the parent's conversation messages, then append the compaction prompt as a new user message at the end.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6mtpj",
+      "text": "From the API's perspective, this request looks nearly identical to the parent's last request — same prefix, same tools, same history — so the cached prefix is reused. The only new tokens are the compaction prompt itself.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "eepdf",
+      "text": "This does mean however that we need to save a \"compaction buffer\" so that we have enough room in the context window to include the compact message and the summary output tokens.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 4,
+        "length": 11,
+        "offset": 131
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "5eplj",
+      "text": "Compaction is tricky but luckily, you don't need to learn these lessons yourself — based on our learnings from Claude Code we built compaction directly into the API, so you can apply these patterns in your own applications.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 15,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "43t2j",
+      "text": "Lessons Learned",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 33,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "5jofc",
+      "text": "Prompt caching is a prefix match. Any change anywhere in the prefix invalidates everything after it. Design your entire system around this constraint. Get the ordering right and most of the caching works for free.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 45,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "1qg8s",
+      "text": "Use messages instead of system prompt changes. You may be tempted to edit the system prompt to do things like entering plan mode, changing the date, etc. but it would actually be better to insert these into messages during the conversation.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 46,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "3013j",
+      "text": "Don't change tools or models mid-conversation. Use tools to model state transitions (like plan mode) rather than changing the tool set. Defer tool loading instead of removing tools.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 52,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "f7gu3",
+      "text": "Monitor your cache hit rate like you monitor uptime. We alert on cache breaks and treat them as incidents. A few percentage points of cache miss rate can dramatically affect cost and latency.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 50,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "f8ecl",
+      "text": "Fork operations need to share the parent's prefix. If you need to run a side computation (compaction, summarization, skill execution), use identical cache-safe parameters so you get cache hits on the parent's prefix.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9md72",
+      "text": "Claude Code is built around prompt caching from day one, you should do the same if you’re building an agent.",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "4",
+      "value": {
+       "data": {
+        "entityKey": "de2a215c-b6e3-4d43-833c-31ea08e30051",
+        "url": "https://platform.claude.com/docs/en/build-with-claude/compaction#prompt-caching"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "entityKey": "85ab78e2-501d-4d6a-a029-cdb42f0c4736",
+        "mediaItems": [
+         {
+          "localMediaId": "3",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2024553977430646784"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "entityKey": "32eaaf14-1d84-4d5a-8021-a512d67d8c90",
+        "url": "https://x.com/RLanceMartin/status/2024573404888911886"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "entityKey": "167ec4f6-0024-41aa-8bce-c0c31eb9c63d",
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "3",
+      "value": {
+       "data": {
+        "entityKey": "ff1750fc-d5ca-41c5-9807-c9a03b0652d4",
+        "mediaItems": [
+         {
+          "localMediaId": "5",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2024558324591841283"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     }
+    ]
+   },
+   "media_entities": [
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHBipHa1boAAKAAIAAAAAFQdmZgAA",
+     "media_id": "2024553977430646784",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.94,
+         "rgb": {
+          "blue": 239,
+          "green": 245,
+          "red": 248
+         }
+        }
+       ]
+      },
+      "original_img_height": 1218,
+      "original_img_url": "https://pbs.twimg.com/media/HBipHa1boAAXD_A.jpg",
+      "original_img_width": 2210
+     },
+     "media_key": "3_2024553977430646784"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHBitEdRbUAMKAAIAAAAAFQdmZgAA",
+     "media_id": "2024558324591841283",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 98.23,
+         "rgb": {
+          "blue": 241,
+          "green": 245,
+          "red": 246
+         }
+        },
+        {
+         "percentage": 1.51,
+         "rgb": {
+          "blue": 101,
+          "green": 119,
+          "red": 103
+         }
+        },
+        {
+         "percentage": 0.25,
+         "rgb": {
+          "blue": 167,
+          "green": 205,
+          "red": 217
+         }
+        }
+       ]
+      },
+      "original_img_height": 1212,
+      "original_img_url": "https://pbs.twimg.com/media/HBitEdRbUAMVSnM.jpg",
+      "original_img_width": 2384
+     },
+     "media_key": "3_2024558324591841283"
+    }
+   ]
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

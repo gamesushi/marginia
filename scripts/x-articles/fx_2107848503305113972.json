@@ -1,0 +1,2489 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/Shijie_MiniMax/status/2107848503305113972",
+  "id": "2107848503305113972",
+  "text": "https://x.com/i/article/2107821548501647360",
+  "raw_text": {
+   "text": "https://t.co/wv4gI6a3Wc",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": [
+    {
+     "type": "url",
+     "indices": [
+      0,
+      23
+     ],
+     "original": "https://t.co/wv4gI6a3Wc",
+     "replacement": "https://x.com/i/article/2107821548501647360",
+     "display": "x.com/i/article/2107…"
+    }
+   ]
+  },
+  "author": {
+   "screen_name": "Shijie_MiniMax",
+   "url": "https://x.com/Shijie_MiniMax",
+   "id": "1641680164605280257",
+   "followers": 5037,
+   "following": 155,
+   "likes": 1889,
+   "media_count": 48,
+   "name": "ShiJie Xie",
+   "description": "Engineer on @MiniMax_Code (@MiniMax_AI), building the Agent Harness & Bunny. Creator & Artist exploring where code meets visuals, film, and play.",
+   "raw_description": {
+    "text": "Engineer on @MiniMax_Code (@MiniMax_AI), building the Agent Harness & Bunny. Creator & Artist exploring where code meets visuals, film, and play.",
+    "facets": []
+   },
+   "location": "Beijing",
+   "banner_url": "https://pbs.twimg.com/profile_banners/1641680164605280257/1796895606",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2101137270506221568/8cmnfLOH_200x200.jpg",
+   "joined": "Fri Mar 31 05:54:04 +0000 2023",
+   "protected": false,
+   "website": {
+    "url": "https://github.com/coder-xieshijie/dev-skills",
+    "display_url": "github.com/coder-xieshiji…"
+   },
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 4,
+  "retweets": 1,
+  "likes": 6,
+  "bookmarks": 6,
+  "quotes": 1,
+  "created_at": "Wed Oct 07 15:00:19 +0000 2026",
+  "created_timestamp": 1791385219,
+  "possibly_sensitive": false,
+  "views": 1515,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-10-07T15:00:19.000Z",
+   "modified_at": "2026-10-07T15:00:19.000Z",
+   "id": "2107821548501647360",
+   "title": "I stopped babysitting my coding agents. Here's the workflow.",
+   "preview_text": "I built an orchestrator to run coding agents in parallel. Then one eight-module job took 14 hours—and for about 76% of that time, only one CLI was working. I thought I needed more agents. The audit",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABHUB9RwAbEAEKAAIWyGtpZhpAAQAA",
+    "media_id": "2107822369507315713",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 98.84,
+        "rgb": {
+         "blue": 245,
+         "green": 245,
+         "red": 245
+        }
+       },
+       {
+        "percentage": 0.86,
+        "rgb": {
+         "blue": 154,
+         "green": 179,
+         "red": 240
+        }
+       },
+       {
+        "percentage": 0.31,
+        "rgb": {
+         "blue": 153,
+         "green": 144,
+         "red": 143
+        }
+       }
+      ]
+     },
+     "original_img_height": 800,
+     "original_img_url": "https://pbs.twimg.com/media/HUB9RwAbEAEJc78.jpg",
+     "original_img_width": 2000
+    },
+    "media_key": "3_2107822369507315713"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "24mck",
+      "text": "I built an orchestrator to run coding agents in parallel. Then one eight-module job took 14 hours—and for about 76% of that time, only one CLI was working. I thought I needed more agents. The audit changed my mind.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c9s3c",
+      "text": "Here's what went wrong, what I learned from OpenAI, Anthropic and Lauren Tan, and the workflow and three skills I use now.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bbogj",
+      "text": "Where I started",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d1dk4",
+      "text": "I'm a backend engineer on MCode, MiniMax's coding agent, which has a desktop app and a terminal UI. Nearly all my coding goes through agents, and MCode comes first: I work on it, so it's what I use for my own work every day. I also keep Codex and Claude Code around, to cross-check work and see how they handle the same task.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5o7pe",
+      "text": "To get more done, I wrote Agent Lord, an orchestrator that lets one agent session hand work to others. From a Codex session, it split a feature into modules and sent each module to its own CLI, usually MCode, in its own git worktree. Modules that didn't depend on each other ran at the same time. For reviews, two model families checked each other's findings. At the end, an integrator merged everything. In the month I later measured, it dispatched 490 operations across 214 tasks.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "eq2nq",
+      "text": "The bet was simple: more agents working at once, more work done.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e2c2h",
+      "text": "By mid-September it didn't feel that way. Here's what I typed to my agents in a single day:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ebuk7",
+      "text": "\"This is so tedious. Everything takes forever to build.\"",
+      "type": "blockquote"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4gm60",
+      "text": "\"Do we really need this many tickets? Can't we merge some?\"",
+      "type": "blockquote"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4j65h",
+      "text": "\"It's been reading for an hour.\"",
+      "type": "blockquote"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "23r18",
+      "text": "\"Why not send out more agents? If they don't depend on each other, why can't they all go at once?\"",
+      "type": "blockquote"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3kh81",
+      "text": "More agents weren't the answer",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "elo27",
+      "text": "That last message was what I believed at the time: the fix was more parallelism. So after Agent Lord spent a night building a new version of MCode's Goal feature in eight modules, I had an agent audit the run and tell me why so little of it ran in parallel.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8e91a",
+      "text": "At most four CLIs ran at once; the average was 1.27.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2gvm0",
+      "text": "Agent Lord didn't cap parallelism. The plan did: the modules formed a chain, and each one waited for the one before it to be delivered.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9gnkm",
+      "text": "Waiting didn't even help. A downstream module still started from the original code, so it couldn't see what its upstream had just written. It coded against stubs, and the real pieces met for the first time at the final merge.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c0gp3",
+      "text": "Inside each CLI, most of the time went to waiting on the model, usually with one tool call per turn. One module made 91 round trips, about 56 minutes, before it wrote its first file.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4s7r6",
+      "text": "Adding agents wouldn't have fixed that dependency chain or made upstream code available downstream. It would have left me with more output to check and more handoffs where things could get lost.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "95h6n",
+      "text": "What was actually wrong",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2t8k4",
+      "text": "The next day I had agents go through every session from the previous 30 days, about 1,700 across MCode, Codex and Claude Code, to see whether that run was a one-off. They read 40 task chains closely and checked the quotes against the raw logs. It wasn't a one-off. Two problems ran through the whole month.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 54,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "8occg",
+      "text": "Bugs showed up late, and I was the one who found them. The agent said it was done and the tests passed. The problem appeared when I used the feature myself, or when the pieces were wired together.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cnh2u",
+      "text": "The agent marked two PRs for the Goal feature done, tests green. I ran the dev build. If I updated the goal while the agent was waiting on background work, it never picked the work back up.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1gnqb",
+      "text": "The status bar said reasoning effort was xhigh. The session actually ran at medium, because new sessions never passed the setting through.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bh5dv",
+      "text": "Every module of the Goal rework was delivered, and the feature still wasn't turned on in the default production setup.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4eeci",
+      "text": "Each piece passed its own tests. What broke was the wiring between pieces and the path a user actually takes.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 56,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "1t4jn",
+      "text": "A lot of my time went into relaying decisions to agents. I re-explained decisions I'd already made, checked whether an agent had stalled, and told it to keep going. Decisions didn't survive the handoffs.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f4jcq",
+      "text": "I settled MCode's four sandbox permission levels in August. In September I was still telling agents: four levels, no extra protections.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4580d",
+      "text": "My main session handed a plan to another CLI for cross-review and added \"keep it concise\" on its own. The 875-line plan was replaced by a 279-line one that had lost the file-by-file migration table, the interfaces, the wiring steps and the acceptance checks.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2dqe6",
+      "text": "I asked for a PR based on the latest integration branch. It was opened against a feature branch, and fixing it meant a rebase and three merge conflicts.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "blsc0",
+      "text": "Put the two together and you get the real problem. Writing code isn't the scarce part anymore; agents can do most of it. What's scarce now is decision-making, and the decisions still fell to me. I had become the bottleneck in getting a feature delivered: switching from one feature's context to another's, making a call, switching again, until my attention ran out. The work was waiting on me, not on the agents.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6md6a",
+      "text": "In the sessions I audited, two gaps in my setup kept showing up: the agents couldn't operate the product they were building, and decisions I'd already made didn't reliably survive handoffs. Checking the product and repeating those decisions both landed on me. More parallel work put more of both on my plate.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bfpao",
+      "text": "How I picked the three sources",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "82fbm",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 4,
+        "offset": 322
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 10,
+        "offset": 15,
+        "style": "Bold"
+       }
+      ],
+      "key": "ab7le",
+      "text": "I started with Lauren Tan. Her 2,000 PRs in a month made me want to understand her setup. In her talk, she wanted an agent that could \"run the application itself and take the traces for me.\" Her warning about scaling to a hundred agents matched my audit: it fails \"because you don't have trust in your agent's work yet.\" (talk, at 4:00 and 6:24)",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "27ef7",
+      "text": "I widened the search to engineering teams, agent builders and research studies. Some approaches used fixed pipelines; others emphasized specs, task trackers or larger agent teams. The approach that most directly addressed my two problems was to give one agent ownership, let it run the real product, and preserve its progress in files.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 28,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "13dtb",
+      "text": "OpenAI, Anthropic and Lauren gave me concrete mechanisms for that. OpenAI and Anthropic build the models I use every day and the coding agents around them; Lauren brought experience applying these ideas to a production codebase. All three publish enough to inspect: pstack's source, OpenAI's ExecPlan format, and Anthropic's prompts and accounts of what failed.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dvtsm",
+      "text": "I took their mechanisms, not their throughput claims. Lauren's PR count, like the other throughput figures, is self-reported. The quotes below link to the live sources and were checked against saved copies.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 2,
+        "length": 10,
+        "offset": 334
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 102,
+        "offset": 31,
+        "style": "Bold"
+       }
+      ],
+      "key": "alocf",
+      "text": "Out of all this came one idea: the agent proves its own work on the real product, and someone other than the author checks the proof. I define the work at the start and review the decisions at the end. In between, I automate as much as I can, so I step in and decide as little as possible. I turned it into three skills, published in dev-skills. They run in MCode, Claude Code and Codex.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7f0da",
+      "text": "The workflow at a glance",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 3,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "42sq2",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 41,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "c8fhc",
+      "text": "A. Make the app drivable (once per repo). Give the agent commands to start and operate the app, a feature map, smoke tests, and quality checks. This is Lauren's verification-skill idea. Each app needs its own setup; dev-skills doesn't ship it.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 30,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "amium",
+      "text": "B. Define (you and the agent). core-grill clarifies the request; core-spec records the decisions and how to verify them. Another model family checks for gaps. I confirm the files, which are frozen on a feature branch with a draft PR.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 29,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "3r9om",
+      "text": "C. Deliver (the agent alone). In a new session I run /deliver <draft PR link>. One owner builds and tests the feature, coordinates independent checks, and handles CI and review until the PR is mergeable. It pauses before irreversible actions and records its decisions for me to review.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 13,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "ebdlj",
+      "text": "D. Feed back. The PR lists gaps this run exposed in the repo. I decide which fixes belong in the repo's tools and which belong in the skills.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "29nfl",
+      "text": "My part comes down to three touchpoints: answer the questions, confirm spec.md and verify.md, then read the decision list and merge.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ciopv",
+      "text": "The three skills",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 4,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "do3tc",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 46,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "bs7tk",
+      "text": "core-grill: ask only about what users will see",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "26iu0",
+      "text": "It starts with the request, the goal, what \"done\" means, and what it's allowed to do. If the repo can answer a question, it looks there first.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "djulq",
+      "text": "It asks me about choices that change what users see: behavior, copy, defaults, entry points and whether data can be lost. Each question includes options, consequences and a recommendation. It handles implementation choices itself and records the defaults. I confirm the resulting decision summary.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 59,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "ednn6",
+      "text": "core-spec: two files, checked by another model, then frozen",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3ie1g",
+      "text": "It turns that summary into spec.md (what we decided) and verify.md (how to prove it).",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cil8v",
+      "text": "The useful part is writing the checks before the code. Each scenario follows a complete user action from a real entry point and says what should happen on the old code. If that baseline wouldn't expose the risk, it also describes a wrong implementation the check must reject. This forces gaps in the spec to surface early.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cuqg9",
+      "text": "Another model family reviews both files in a fresh, read-only session, without the author's reasoning. If that reviewer is unavailable, the files don't get frozen. Once the gaps are resolved and I confirm, both files are frozen and committed, and a draft PR is opened. That link is all deliver needs.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 44,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "fluae",
+      "text": "deliver: one owner until the PR is mergeable",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 5,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "2lq88",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "785vi",
+      "text": "The owner keeps a living plan.md in OpenAI's ExecPlan format, committed with the code so a new session can pick up the work.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 31,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "1rqk9",
+      "text": "Build and prove each milestone. Implement it, run its scenarios on the real app, fix failures, then have a fresh subagent check it against the spec.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 38,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "bu8hi",
+      "text": "Get another model's view on decisions. For choices affecting users or how a check is judged, consult another model family without sharing the owner's preference. Then decide and continue.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 32,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "47iul",
+      "text": "Make those decisions reviewable. Put them at the top of the PR, including gaps, deviations in verification and anything unfinished. Each entry says what must be redone if I overturn it. The frozen spec and verify files stay unchanged.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 35,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "c4tr1",
+      "text": "Get independent final verification. Another model family checks the final code in its own session and app instance. The owner addresses its code-quality notes or explains why it didn't.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5em04",
+      "text": "The owner continues until the PR is mergeable, pausing before irreversible actions such as merging, force-pushing a shared branch or changing a shared environment.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "71rl5",
+      "text": "Who checks what",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 6,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "11crh",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a8uq7",
+      "text": "The owner tests its own work throughout; final acceptance requires an independent verifier. check-delivery.mjs enforces four conditions:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9hljt",
+      "text": "spec.md and verify.md are still the versions I confirmed;",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5q00k",
+      "text": "the verification report covers the code being merged;",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dcqug",
+      "text": "the verdict is PASS;",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3md3r",
+      "text": "the verifier comes from a different model family than the owner.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "40hf0",
+      "text": "The seven principles",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 7,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "dosi8",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ckks9",
+      "text": "For each one: what the three sources say, and where it lives in dev-skills.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 49,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "ekvd6",
+      "text": "1. You set the goal and the check, then step away",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 8,
+        "length": 19,
+        "offset": 41
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 7,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "af5n1",
+      "text": "OpenAI: \"Humans steer. Agents execute.\" (Harness engineering)",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 9,
+        "length": 26,
+        "offset": 124
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 10,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "1q6tm",
+      "text": "Anthropic: \"Give Claude a check it can run... It's the difference between a session you watch and one you walk away from.\" (Claude Code best practices)",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 10,
+        "length": 12,
+        "offset": 79
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 11,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "6hj1u",
+      "text": "Lauren Tan: \"Give the agent a goal and a way to check it, in your own words.\" (pstack guide)",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "aud6r",
+      "text": "Without a check it can run, the agent's only signal is that the work looks done, and you become the test loop. In dev-skills this is phase B, taken one step further: verify.md is a full set of scenarios, written before any code, reviewed by another model, and frozen.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 37,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "bgvr0",
+      "text": "2. One agent owns the work end to end",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 11,
+        "length": 19,
+        "offset": 175
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 7,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "ae2ce",
+      "text": "OpenAI: in their own repo, given a single prompt, \"the agent can now\" go from reproducing a bug to merging the fix, and \"escalate to a human only when judgment is required.\" (Harness engineering)",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 12,
+        "length": 28,
+        "offset": 119
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 10,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "qrks",
+      "text": "Anthropic: \"A well-designed single agent with appropriate tools can accomplish far more than many developers expect.\" (Building multi-agent systems)",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 13,
+        "length": 16,
+        "offset": 86
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 11,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "ckd8o",
+      "text": "Lauren Tan: \"Code-coupled work (one feature, one migration) goes to a single owner.\" (pstack playbooks)",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "32a2b",
+      "text": "Every handoff loses context; one stripped nearly 600 lines from my plan. In dev-skills this is deliver: the owner can hand coding, checks or scenario runs to subagents, but it integrates the work and makes the calls. That's why I set Agent Lord aside. Work still happens in parallel, but one owner coordinates it.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 58,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "drkb5",
+      "text": "3. The agent can run, operate and observe the real product",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 14,
+        "length": 19,
+        "offset": 111
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 7,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "5m9eo",
+      "text": "OpenAI: \"we made the app bootable per git worktree, so Codex could launch and drive one instance per change.\" (Harness engineering)",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 15,
+        "length": 43,
+        "offset": 183
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 10,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "54h6s",
+      "text": "Anthropic: left to itself, their agent passed unit tests without noticing the feature didn't work end to end. It did much better once told to \"do all testing as a human user would.\" (Effective harnesses for long-running agents)",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 16,
+        "length": 35,
+        "offset": 91
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 11,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "4bchs",
+      "text": "Lauren Tan: a verification skill is \"critical infrastructure rather than 'just' a skill.\" (The Complete Guide to pstack, Pt. 1)",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2fpeo",
+      "text": "Unit tests check the code you thought to test. Driving the real app also checks the wiring, the defaults and the entry points, which is where my late bugs came from. In dev-skills this is phase A, plus the scenarios in verify.md: each runs from the entry point the user actually uses and records what the old code does, which catches a check that could never fail.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 47,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "5c0mu",
+      "text": "4. Plans and progress live in files in the repo",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 17,
+        "length": 45,
+        "offset": 75
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 7,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "du5s5",
+      "text": "OpenAI: \"It should always be possible to restart from only the ExecPlan.\" (Using PLANS.md for multi-hour problem solving)",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 18,
+        "length": 19,
+        "offset": 107
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 10,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "7c26u",
+      "text": "Anthropic: \"compaction isn't sufficient.\" Each session starts by reading a progress file and the git log. (Effective harnesses)",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 19,
+        "length": 16,
+        "offset": 52
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 11,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "f6oek",
+      "text": "Lauren Tan: \"Read the prior trail, don't redo it.\" (pstack playbooks)",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "296ef",
+      "text": "If the state only lives in the chat, the next session has to guess. In dev-skills, deliver keeps plan.md in ExecPlan format, committed with the code. When an upstream API error killed one of my long-running deliveries in Claude Code, I picked it up in MCode: a fresh session read plan.md and the git history and found where it had stopped in under half an hour.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 42,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "83iks",
+      "text": "5. Someone else decides whether it's right",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 20,
+        "length": 55,
+        "offset": 161
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 10,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "a27l4",
+      "text": "Anthropic: \"Out of the box, Claude is a poor QA agent.\" Their fix: \"Separating the agent doing the work from the agent judging it proves to be a strong lever.\" (Harness design for long-running application development)",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 21,
+        "length": 19,
+        "offset": 87
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 7,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "crlkb",
+      "text": "OpenAI: \"we've pushed almost all review effort towards being handled agent-to-agent.\" (Harness engineering)",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 22,
+        "length": 13,
+        "offset": 82
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 11,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "9bts2",
+      "text": "Lauren Tan: \"Run a unit's verifier on a different model family from its worker.\" (pstack skills)",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4u9kl",
+      "text": "The author's blind spots live in its context, and models from the same family tend to share them. dev-skills has three layers: a fresh subagent after each milestone, another model family for the gap check and the final verification, and me, reading the decision list before I merge. On my first real run, the first cross-family verification caught an issue that two rounds of same-model checks had missed.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 58,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "1a2j7",
+      "text": "6. When the agent gets stuck, fix the repo, not the prompt",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 23,
+        "length": 19,
+        "offset": 158
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 7,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "7hh7h",
+      "text": "OpenAI: \"When the agent struggles, we treat it as a signal: identify what is missing—tools, guardrails, documentation—and feed it back into the repository.\" (Harness engineering)",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 24,
+        "length": 26,
+        "offset": 117
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 10,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "9r11e",
+      "text": "Anthropic: CLAUDE.md instructions \"are advisory,\" while hooks \"are deterministic and guarantee the action happens.\" (Claude Code best practices)",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 25,
+        "length": 27,
+        "offset": 47
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 11,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "47j6h",
+      "text": "Lauren Tan: \"The instruction is the symptom.\" (Encode Lessons in Structure)",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "32p32",
+      "text": "A rule in a prompt is a request the next agent may skip; a rule in code runs every time. In dev-skills, two scripts enforce what must always hold: freeze.mjs pins spec.md and verify.md, and check-delivery.mjs gates the result. Phase D turns each run's friction into repo tooling.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 56,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "bge6t",
+      "text": "7. Add complexity only when it pays, one piece at a time",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 26,
+        "length": 25,
+        "offset": 113
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 10,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "kku3",
+      "text": "Anthropic: they recommend \"finding the simplest solution possible, and only increasing complexity when needed.\" (Building effective agents)",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 27,
+        "length": 19,
+        "offset": 98
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 7,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "cncia",
+      "text": "OpenAI: \"Prefer a narrow correction to accumulating universal rules for every observed example.\" (Codex skill-creator)",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 28,
+        "length": 7,
+        "offset": 134
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 11,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "7bjoe",
+      "text": "Lauren Tan: pstack PR #419 cut 19 instructions. \"Each cut held up in A/B runs on tasks that exercise it, with and without the text.\" (PR #419)",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bdhle",
+      "text": "I learned this one the hard way. After each trial run I added a rule and a script to check it. deliver went from 3 scripts to 11, and its instructions grew by about 70%. Then I cut back to 1 script and less than half the instructions. The whole arc took 32 versions of the workflow in four days.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c6urv",
+      "text": "How to use it",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 13,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "3t3r3",
+      "text": "What you need",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9h3s8",
+      "text": "Models from two families. I develop in MCode and hand the checks to Codex, a different model family from the one I run in MCode; Claude Code plus Codex works too. The gap check and the final verification must come from the family that didn't do the work, through a CLI that's installed and logged in.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4qmg4",
+      "text": "Node.js 24, git, and gh or glab.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 29,
+        "length": 26,
+        "offset": 79
+       },
+       {
+        "key": 30,
+        "length": 25,
+        "offset": 157
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "f1dp3",
+      "text": "An app the agent can start, operate and observe from a worktree (phase A). The repository readiness guide in dev-skills covers what that takes, and Lauren's create-verification-skill is a good place to start.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 7,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "4qrb3",
+      "text": "Install by asking your agent. Paste this into MCode, Claude Code or Codex:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 31,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "7c30b",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1ftcv",
+      "text": "It clones the repo and links each skill into the folder your agent reads. To update later, ask it to pull the latest dev-skills. MCode is what I use every day, and the experience has been great. If you haven't tried it yet, I'd really recommend it.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 3,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "6pl58",
+      "text": "Run it in the target repo:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 32,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "9gaie",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "623ef",
+      "text": "core-grill asks its questions. Answer them and confirm the decision summary.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3oh3u",
+      "text": "core-spec writes spec and verify and has the other family check them for gaps. Read the result and confirm. It freezes both files and opens a draft PR.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9riqm",
+      "text": "deliver works until the PR is mergeable. Read the decision list at the top, then merge.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d8t9h",
+      "text": "In Codex, write $ instead of /.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "butks",
+      "text": "Sources",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 6,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "cgo0b",
+      "text": "OpenAI",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "mentions": [
+        {
+         "fromIndex": 78,
+         "text": "_lopopolo",
+         "toIndex": 88
+        }
+       ]
+      },
+      "entityRanges": [
+       {
+        "key": 33,
+        "length": 61,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "6u9dt",
+      "text": "Harness engineering: leveraging Codex in an agent-first world, Ryan Lopopolo (@_lopopolo)",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 34,
+        "length": 45,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "due3q",
+      "text": "Using PLANS.md for multi-hour problem solving (ExecPlans)",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 35,
+        "length": 19,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "co435",
+      "text": "Codex skill-creator",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 9,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "6bjer",
+      "text": "Anthropic",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 36,
+        "length": 43,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "a1q45",
+      "text": "Effective harnesses for long-running agents",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 37,
+        "length": 55,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "f6g9f",
+      "text": "Harness design for long-running application development",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 38,
+        "length": 25,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "3686a",
+      "text": "Building effective agents",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 39,
+        "length": 54,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "dl4oo",
+      "text": "Building multi-agent systems: when and how to use them",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 40,
+        "length": 26,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "1l5id",
+      "text": "Claude Code best practices",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {
+       "mentions": [
+        {
+         "fromIndex": 12,
+         "text": "poteto",
+         "toIndex": 19
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 20,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "cslil",
+      "text": "Lauren Tan (@poteto)",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 41,
+        "length": 35,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "a8ui2",
+      "text": "The Complete Guide to pstack, Pt. 1",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 42,
+        "length": 12,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "7t9v5",
+      "text": "pstack guide",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 43,
+        "length": 27,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "6sn40",
+      "text": "pstack skills and playbooks: poteto-mode (feature, orchestrate, session-pickup), principle-encode-lessons-in-structure, create-verification-skill",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 44,
+        "length": 14,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "ajfsu",
+      "text": "pstack PR #419",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 45,
+        "length": 13,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "29clu",
+      "text": "Her talk on X (September 2026)",
+      "type": "unordered-list-item"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "45",
+      "value": {
+       "data": {
+        "url": "https://x.com/poteto/status/2102050467505430555"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "34",
+      "value": {
+       "data": {
+        "url": "https://developers.openai.com/cookbook/articles/codex_exec_plans"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "12",
+      "value": {
+       "data": {
+        "url": "https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "8",
+      "value": {
+       "data": {
+        "url": "https://openai.com/index/harness-engineering/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "19",
+      "value": {
+       "data": {
+        "url": "https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-mode"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "23",
+      "value": {
+       "data": {
+        "url": "https://openai.com/index/harness-engineering/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "4",
+      "value": {
+       "data": {
+        "entityKey": "2b67c51b-3170-4e5b-adab-70da05f4f080",
+        "mediaItems": [
+         {
+          "localMediaId": "18",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2107845280720924672"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "40",
+      "value": {
+       "data": {
+        "url": "https://code.claude.com/docs/en/best-practices"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "15",
+      "value": {
+       "data": {
+        "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "11",
+      "value": {
+       "data": {
+        "url": "https://openai.com/index/harness-engineering/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "9",
+      "value": {
+       "data": {
+        "url": "https://code.claude.com/docs/en/best-practices"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "44",
+      "value": {
+       "data": {
+        "url": "https://github.com/cursor/plugins/pull/419"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "33",
+      "value": {
+       "data": {
+        "url": "https://openai.com/index/harness-engineering/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "22",
+      "value": {
+       "data": {
+        "url": "https://github.com/cursor/plugins/tree/main/pstack/skills"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "26",
+      "value": {
+       "data": {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "37",
+      "value": {
+       "data": {
+        "url": "https://www.anthropic.com/engineering/harness-design-long-running-apps"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "13",
+      "value": {
+       "data": {
+        "url": "https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-mode"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "24",
+      "value": {
+       "data": {
+        "url": "https://code.claude.com/docs/en/best-practices"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "35",
+      "value": {
+       "data": {
+        "url": "https://github.com/openai/codex/blob/main/codex-rs/skills/src/assets/samples/skill-creator/SKILL.md"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "16",
+      "value": {
+       "data": {
+        "url": "https://x.com/poteto/status/2094457600259842065"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "5",
+      "value": {
+       "data": {
+        "entityKey": "853fa6f5-6328-4905-ac3c-7aa46b092962",
+        "mediaItems": [
+         {
+          "localMediaId": "20",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2107845338166149120"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "10",
+      "value": {
+       "data": {
+        "url": "https://github.com/cursor/plugins/blob/main/pstack/docs/guide/README.md"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "21",
+      "value": {
+       "data": {
+        "url": "https://openai.com/index/harness-engineering/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "43",
+      "value": {
+       "data": {
+        "url": "https://github.com/cursor/plugins/tree/main/pstack/skills"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "32",
+      "value": {
+       "data": {
+        "markdown": "```plaintext\n/core-grill The request is <link or text>. Put the docs in <dir>/.\n/core-spec Write spec.md and verify.md from the decision summary.\n\n# in a new session\n/deliver Take over <draft PR link>.\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "6",
+      "value": {
+       "data": {
+        "entityKey": "c8005618-01c1-49ac-be7a-2e912a548fcd",
+        "mediaItems": [
+         {
+          "localMediaId": "22",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2107845427953541120"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "36",
+      "value": {
+       "data": {
+        "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "url": "https://x.com/poteto/status/2102050467505430555"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "39",
+      "value": {
+       "data": {
+        "url": "https://claude.com/blog/building-multi-agent-systems-when-and-how-to-use-them"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "17",
+      "value": {
+       "data": {
+        "url": "https://developers.openai.com/cookbook/articles/codex_exec_plans"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "25",
+      "value": {
+       "data": {
+        "url": "https://github.com/cursor/plugins/tree/main/pstack/skills/principle-encode-lessons-in-structure"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "14",
+      "value": {
+       "data": {
+        "url": "https://openai.com/index/harness-engineering/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "31",
+      "value": {
+       "data": {
+        "markdown": "```plaintext\nInstall dev-skills for me: https://github.com/coder-xieshijie/dev-skills\nFollow the \"From a clone\" steps in its README for the agent you're running in.\nIf the dev-skills plugin is already installed, stop and tell me instead.\nThen list the skills you linked.\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "42",
+      "value": {
+       "data": {
+        "url": "https://github.com/cursor/plugins/blob/main/pstack/docs/guide/README.md"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "entityKey": "ce4efa92-1718-4172-8d6b-a2e3490a6c70",
+        "mediaItems": [
+         {
+          "localMediaId": "14",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2107845066958196736"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "20",
+      "value": {
+       "data": {
+        "url": "https://www.anthropic.com/engineering/harness-design-long-running-apps"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "27",
+      "value": {
+       "data": {
+        "url": "https://github.com/openai/codex/blob/main/codex-rs/skills/src/assets/samples/skill-creator/SKILL.md"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "url": "https://github.com/coder-xieshijie/dev-skills"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "38",
+      "value": {
+       "data": {
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "18",
+      "value": {
+       "data": {
+        "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "30",
+      "value": {
+       "data": {
+        "url": "https://github.com/cursor/plugins/tree/main/pstack/skills/create-verification-skill"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "7",
+      "value": {
+       "data": {
+        "entityKey": "bfd0eee3-1c1c-46e1-a9e7-c438dd641291",
+        "mediaItems": [
+         {
+          "localMediaId": "24",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2107845482190102528"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "29",
+      "value": {
+       "data": {
+        "url": "https://github.com/coder-xieshijie/dev-skills/blob/main/docs/repository-readiness.md"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "41",
+      "value": {
+       "data": {
+        "url": "https://x.com/poteto/status/2094457600259842065"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "3",
+      "value": {
+       "data": {
+        "entityKey": "fe309644-95b1-4190-a0a8-d0abe2c162a1",
+        "mediaItems": [
+         {
+          "localMediaId": "16",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2107845197946302464"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "28",
+      "value": {
+       "data": {
+        "url": "https://github.com/cursor/plugins/pull/419"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     }
+    ]
+   },
+   "media_entities": [
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHUCSHW7asAAKAAIWyGtpZhpAAQAA",
+     "media_id": "2107845280720924672",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.78,
+         "rgb": {
+          "blue": 245,
+          "green": 245,
+          "red": 245
+         }
+        },
+        {
+         "percentage": 0.22,
+         "rgb": {
+          "blue": 152,
+          "green": 143,
+          "red": 142
+         }
+        }
+       ]
+      },
+      "original_img_height": 1292,
+      "original_img_url": "https://pbs.twimg.com/media/HUCSHW7asAA2I2D.jpg",
+      "original_img_width": 2000
+     },
+     "media_key": "3_2107845280720924672"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHUCSTFdaYAAKAAIWyGtpZhpAAQAA",
+     "media_id": "2107845482190102528",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.99,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        }
+       ]
+      },
+      "original_img_height": 1232,
+      "original_img_url": "https://pbs.twimg.com/media/HUCSTFdaYAAN06A.jpg",
+      "original_img_width": 2000
+     },
+     "media_key": "3_2107845482190102528"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHUCR66maUAAKAAIWyGtpZhpAAQAA",
+     "media_id": "2107845066958196736",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.75,
+         "rgb": {
+          "blue": 245,
+          "green": 245,
+          "red": 245
+         }
+        },
+        {
+         "percentage": 0.24,
+         "rgb": {
+          "blue": 148,
+          "green": 139,
+          "red": 138
+         }
+        }
+       ]
+      },
+      "original_img_height": 1494,
+      "original_img_url": "https://pbs.twimg.com/media/HUCR66maUAAOJ8s.jpg",
+      "original_img_width": 2000
+     },
+     "media_key": "3_2107845066958196736"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHUCSKs7bQAAKAAIWyGtpZhpAAQAA",
+     "media_id": "2107845338166149120",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.89,
+         "rgb": {
+          "blue": 245,
+          "green": 245,
+          "red": 245
+         }
+        }
+       ]
+      },
+      "original_img_height": 2164,
+      "original_img_url": "https://pbs.twimg.com/media/HUCSKs7bQAADbQa.jpg",
+      "original_img_width": 2000
+     },
+     "media_key": "3_2107845338166149120"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHUCSP7aaIAAKAAIWyGtpZhpAAQAA",
+     "media_id": "2107845427953541120",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.92,
+         "rgb": {
+          "blue": 253,
+          "green": 252,
+          "red": 253
+         }
+        }
+       ]
+      },
+      "original_img_height": 1008,
+      "original_img_url": "https://pbs.twimg.com/media/HUCSP7aaIAAYWmw.jpg",
+      "original_img_width": 2000
+     },
+     "media_key": "3_2107845427953541120"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHUCSCikaMAAKAAIWyGtpZhpAAQAA",
+     "media_id": "2107845197946302464",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.81,
+         "rgb": {
+          "blue": 245,
+          "green": 245,
+          "red": 245
+         }
+        },
+        {
+         "percentage": 0.18,
+         "rgb": {
+          "blue": 152,
+          "green": 143,
+          "red": 141
+         }
+        }
+       ]
+      },
+      "original_img_height": 1818,
+      "original_img_url": "https://pbs.twimg.com/media/HUCSCikaMAAq7H_.jpg",
+      "original_img_width": 2000
+     },
+     "media_key": "3_2107845197946302464"
+    }
+   ]
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

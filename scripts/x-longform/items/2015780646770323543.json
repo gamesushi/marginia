@@ -1,0 +1,586 @@
+{
+ "id": "2015780646770323543",
+ "title": "How Clawdbot Remembers Everything",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Clawdbot is an open-source personal AI assistant (MIT licensed) created by [Peter Steinberger](https://x.com/steipete) that has quickly gained traction with over 32,600 stars on [GitHub](https://github.com/clawdbot/clawdbot) at the time of writing this blog. Unlike ChatGPT or Claude, which run in the cloud, Clawdbot runs locally on your machine and integrates with chat platforms you already use, like Discord, WhatsApp, Telegram, and more."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "What sets Clawdbot apart is its ability to handle real-world tasks autonomously: managing emails, scheduling calendar events, handling flight check-ins, and running background jobs on a schedule. But what caught my attention was its persistent memory system, which maintains 24/7 context retention, remembering conversations and building upon previous interactions indefinitely."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "If you’ve read my previous posts on [ChatGPT memory](https://manthanguptaa.in/posts/chatgpt_memory) and [Claude memory](https://manthanguptaa.in/posts/claude_memory), you know I am fascinated by how different AI products approach memory. Clawdbot takes a fundamentally different approach: instead of cloud-based, company controlled memory, it keeps everything local, giving users full ownership of their context and skills."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Let’s dive into how it works."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "# How Context is Built"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Before diving into memory, let’s understand what the model sees on each request:"
+  },
+  {
+   "i": 6,
+   "kind": "markdown",
+   "text": "```\n[0] System Prompt (static + conditional instructions)\n[1] Project Context (bootstrap files: AGENTS.md, SOUL.md, etc.)\n[2] Conversation History (messages, tool calls, compaction summaries)\n[3] Current Message\n```"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "The system prompt defines the agent’s capabilities and available tools. What’s relevant for memory is Project Context, which includes user-editable Markdown files injected into every request:"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "These files live in the agent’s workspace alongside memory files, making the entire agent configuration transparent and editable."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "# Context vs Memory"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Understanding the distinction between context and memory is fundamental to understanding Clawdbot."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Context is everything the model sees for a single request:"
+  },
+  {
+   "i": 13,
+   "kind": "markdown",
+   "text": "```\nContext = System Prompt + Conversation History + Tool Results + Attachments\n```"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Context is:"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "- Ephemeral - exists only for this request"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "- Bounded - limited by the model’s context window (e.g., 200K tokens)"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "- Expensive - every token counts toward API costs and speed"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Memory is what’s stored on disk:"
+  },
+  {
+   "i": 19,
+   "kind": "markdown",
+   "text": "```\nMemory = MEMORY.md + memory/*.md + Session Transcripts\n```"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Memory is:"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "- Persistent - survives restarts, days, months"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "- Unbounded - can grow indefinitely"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "- Cheap - no API cost to store"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "- Searchable - indexed for semantic retrieval"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "# The Memory Tools"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "The agent accesses memory through two specialized tools:"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "## 1. memory_search"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Purpose: Find relevant memories across all files"
+  },
+  {
+   "i": 29,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"name\": \"memory_search\",\n  \"description\": \"Mandatory recall step: semantically search MEMORY.md + memory/*.md before answering questions about prior work, decisions, dates, people, preferences, or todos\",\n  \"parameters\": {\n    \"query\": \"What did we decide about the API?\",\n    \"maxResults\": 6,\n    \"minScore\": 0.35\n  }\n}\n```"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Returns"
+  },
+  {
+   "i": 31,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"results\": [\n    {\n      \"path\": \"memory/2026-01-20.md\",\n      \"startLine\": 45,\n      \"endLine\": 52,\n      \"score\": 0.87,\n      \"snippet\": \"## API Discussion\\nDecided to use REST over GraphQL for simplicity...\",\n      \"source\": \"memory\"\n    }\n  ],\n  \"provider\": \"openai\",\n  \"model\": \"text-embedding-3-small\"\n}\n```"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "## 2. memory_get"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Purpose: Read specific content after finding it"
+  },
+  {
+   "i": 34,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"name\": \"memory_get\",\n  \"description\": \"Read specific lines from a memory file after memory_search\",\n  \"parameters\": {\n    \"path\": \"memory/2026-01-20.md\",\n    \"from\": 45,\n    \"lines\": 15\n  }\n}\n```"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Returns:"
+  },
+  {
+   "i": 36,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"path\": \"memory/2026-01-20.md\",\n  \"text\": \"## API Discussion\\n\\nMet with the team to discuss API architecture.\\n\\n### Decision\\nWe chose REST over GraphQL for the following reasons:\\n1. Simpler to implement\\n2. Better caching\\n3. Team familiarity\\n\\n### Endpoints\\n- GET /users\\n- POST /auth/login\\n- GET /projects/:id\"\n}\n```"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "## Writing to Memory"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "There is no dedicated memory_write tool. The agent writes to memory using the standard write and edit tools which it uses for any file. Since memory is just Markdown, you can manually edit these files too (they will be re-indexed automatically)."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "The decision of where to write is prompt-driven via AGENTS.md:"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Automatic writes also occur during pre-compaction flush and session end (covered in later sections)."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "# Memory Storage"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Clawdbot’s memory system is built on the principle that “Memory is plain Markdown in the agent workspace.”"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "## Two-Layer Memory System"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Memory lives in the agent’s workspace (default: ~/clawd/):"
+  },
+  {
+   "i": 46,
+   "kind": "markdown",
+   "text": "```\n~/clawd/\n├── MEMORY.md              - Layer 2: Long-term curated knowledge\n└── memory/\n    ├── 2026-01-26.md      - Layer 1: Today's notes\n    ├── 2026-01-25.md      - Yesterday's notes\n    ├── 2026-01-24.md      - ...and so on\n    └── ...\n```"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Layer 1: Daily Logs (memory/YYYY-MM-DD.md)"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "These are append-only daily notes that the agent writes here throughout the day. The agent writes this when the agent wants to remember something or when explicitly told to remember something."
+  },
+  {
+   "i": 49,
+   "kind": "markdown",
+   "text": "```\n# 2026-01-26\n\n## 10:30 AM - API Discussion\nDiscussed REST vs GraphQL with user. Decision: use REST for simplicity.\nKey endpoints: /users, /auth, /projects.\n\n## 2:15 PM - Deployment\nDeployed v2.3.0 to production. No issues.\n\n## 4:00 PM - User Preference\nUser mentioned they prefer TypeScript over JavaScript.\n```"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Layer 2: Long-term Memory (MEMORY.md)"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "This is curated, persistent knowledge. Agent writes to this when significant events, thoughts, decisions, opinions, and lessons are learned."
+  },
+  {
+   "i": 52,
+   "kind": "markdown",
+   "text": "```\n# Long-term Memory\n\n## User Preferences\n- Prefers TypeScript over JavaScript\n- Likes concise explanations\n- Working on project \"Acme Dashboard\"\n\n## Important Decisions\n- 2026-01-15: Chose PostgreSQL for database\n- 2026-01-20: Adopted REST over GraphQL\n- 2026-01-26: Using Tailwind CSS for styling\n\n## Key Contacts\n- Alice (alice@acme.com) - Design lead\n- Bob (bob@acme.com) - Backend engineer\n```"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "## How the Agent Knows to Read Memory"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "The AGENTS.md file (which is automatically loaded) contains instructions:"
+  },
+  {
+   "i": 55,
+   "kind": "markdown",
+   "text": "```\n## Every Session\n\nBefore doing anything else:\n1. Read SOUL.md - this is who you are\n2. Read USER.md - this is who you are helping\n3. Read memory/YYYY-MM-DD.md (today and yesterday) for recent context\n4. If in MAIN SESSION (direct chat with your human), also read MEMORY.md\n\nDon't ask permission, just do it.\n```"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "# How Memory Gets Indexed"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "When you save a memory file, here’s what happens behind the scenes:"
+  },
+  {
+   "i": 58,
+   "kind": "markdown",
+   "text": "```\n┌─────────────────────────────────────────────────────────────┐\n│  1. File Saved                                              │\n│     ~/clawd/memory/2026-01-26.md                            │\n└─────────────────────────────────────────────────────────────┘\n                              │\n                              ▼\n┌─────────────────────────────────────────────────────────────┐\n│  2. File Watcher Detects Change                             │\n│     Chokidar monitors MEMORY.md + memory/**/*.md            │\n│     Debounced 1.5 seconds to batch rapid writes             │\n└─────────────────────────────────────────────────────────────┘\n                              │\n                              ▼\n┌─────────────────────────────────────────────────────────────┐\n│  3. Chunking                                                │\n│     Split into ~400 token chunks with 80 token overlap      │\n│                                                             │\n│     ┌────────────────┐                                      │\n│     │ Chunk 1        │                                      │\n│     │ Lines 1-15     │──────┐                               │\n│     └────────────────┘      │                               │\n│     ┌────────────────┐      │ (80 token overlap)            │\n│     │ Chunk 2        │◄─────┘                               │\n│     │ Lines 12-28    │──────┐                               │\n│     └────────────────┘      │                               │\n│     ┌────────────────┐      │                               │\n│     │ Chunk 3        │◄─────┘                               │\n│     │ Lines 25-40    │                                      │\n│     └────────────────┘                                      │\n│                                                             │\n│     Why 400/80? Balances semantic coherence vs granularity. │\n│     Overlap ensures facts spanning chunk boundaries are     │\n│     captured in both. Both values are configurable.         │\n└─────────────────────────────────────────────────────────────┘\n                              │\n                              ▼\n┌─────────────────────────────────────────────────────────────┐\n│  4. Embedding                                               │\n│     Each chunk -> embedding provider -> vector              │\n│                                                             │\n│     \"Discussed REST vs GraphQL\" ->                          │\n│         OpenAI/Gemini/Local ->                              │\n│         [0.12, -0.34, 0.56, ...]  (1536 dimensions)         │\n└─────────────────────────────────────────────────────────────┘\n                              │\n                              ▼\n┌─────────────────────────────────────────────────────────────┐\n│  5. Storage                                                 │\n│     ~/.clawdbot/memory/<agentId>.sqlite                     │\n│                                                             │\n│     Tables:                                                 │\n│     - chunks (id, path, start_line, end_line, text, hash)   │\n│     - chunks_vec (id, embedding)      -> sqlite-vec         │\n│     - chunks_fts (text)               -> FTS5 full-text     │\n│     - embedding_cache (hash, vector)  -> avoid re-embedding │\n└─────────────────────────────────────────────────────────────┘\n```"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "> sqlite-vec is a SQLite extension that enables vector similarity search directly in SQLite, no external vector database required."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "> FTS5 is SQLite’s built-in full-text search engine that powers the BM25 keyword matching. Together, they allow Clawdbot to run hybrid search (semantic + keyword) from a single lightweight database file."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "# How Memory is Searched"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "When you search memory, Clawdbot runs two search strategies in parallel. Vector search (semantic) finds content that means the same thing and BM25 search (keyword) finds content with exact tokens."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "The results are combined with weighted scoring:"
+  },
+  {
+   "i": 64,
+   "kind": "markdown",
+   "text": "```\nfinalScore = (0.7 * vectorScore) + (0.3 * textScore)\n```"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Why 70/30? Semantic similarity is the primary signal for memory recall, but BM25 keyword matching catches exact terms that vectors might miss (names, IDs, dates). Results below a minScore threshold (default 0.35) are filtered out. All these values are configurable."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "This ensures you get good results whether you are searching for concepts (“that database thing”) or specifics (“POSTGRES_URL”)."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "# Multi-Agent Memory"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Clawdbot supports multiple agents, each with complete memory isolation:"
+  },
+  {
+   "i": 69,
+   "kind": "markdown",
+   "text": "```\n~/.clawdbot/memory/              # State directory (indexes)\n├── main.sqlite                  # Vector index for \"main\" agent\n└── work.sqlite                  # Vector index for \"work\" agent\n\n~/clawd/                         # \"main\" agent workspace (source files)\n├── MEMORY.md\n└── memory/\n    └── 2026-01-26.md\n\n~/clawd-work/                    # \"work\" agent workspace (source files)\n├── MEMORY.md\n└── memory/\n    └── 2026-01-26.md\n```"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "The Markdown files (source of truth) live in each workspace, while the SQLite indexes (derived data) live in the state directory. Each agent gets its own workspace and index. The memory manager is keyed by agentId + workspaceDir, so no cross-agent memory search happens automatically."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Can agents read each other’s memories? Not by default. Each agent only sees its own workspace. However, the workspace is a soft sandbox (default working directory), not a hard boundary. An agent could theoretically access another workspace using absolute paths unless you enable strict sandboxing."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "This isolation is useful for separating contexts. A “personal” agent for WhatsApp and a “work” agent for Slack, each with distinct memories and personalities."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "## Compaction"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "Every AI model has a context window limit. Claude has 200K tokens, GPT-5.1 has 1M. Long conversations eventually hit this wall."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "When that happens, Clawdbot uses compaction: summarizing older conversation into a compact entry while keeping recent messages intact."
+  },
+  {
+   "i": 76,
+   "kind": "markdown",
+   "text": "```\n┌─────────────────────────────────────────────────────────────┐\n│  Before Compaction                                          │\n│  Context: 180,000 / 200,000 tokens                          │\n│                                                             │\n│  [Turn 1] User: \"Let's build an API\"                        │\n│  [Turn 2] Agent: \"Sure! What endpoints do you need?\"        │\n│  [Turn 3] User: \"Users and auth\"                            │\n│  [Turn 4] Agent: *creates 500-line schema*                  │\n│  [Turn 5] User: \"Add rate limiting\"                         │\n│  [Turn 6] Agent: *modifies code*                            │\n│  ... (100 more turns) ...                                   │\n│  [Turn 150] User: \"What's the status?\"                      │\n│                                                             │\n│  ⚠️ APPROACHING LIMIT                                       │\n└─────────────────────────────────────────────────────────────┘\n                              │\n                              ▼\n┌─────────────────────────────────────────────────────────────┐\n│  Compaction Triggered                                       │\n│                                                             │\n│  1. Summarize turns 1-140 into a compact summary            │\n│  2. Keep turns 141-150 intact (recent context)              │\n│  3. Persist summary to JSONL transcript                     │\n└─────────────────────────────────────────────────────────────┘\n                              │\n                              ▼\n┌─────────────────────────────────────────────────────────────┐\n│  After Compaction                                           │\n│  Context: 45,000 / 200,000 tokens                           │\n│                                                             │\n│  [SUMMARY] \"Built REST API with /users, /auth endpoints.    │\n│   Implemented JWT auth, rate limiting (100 req/min),        │\n│   PostgreSQL database. Deployed to staging v2.4.0.          │\n│   Current focus: production deployment prep.\"               │\n│                                                             │\n│  [Turn 141-150 preserved as-is]                             │\n│                                                             │\n└─────────────────────────────────────────────────────────────┘\n```"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "## Automatic vs Manual Compaction"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "Automatic: Triggers when approaching context limit"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "- You will see: 🧹 Auto-compaction complete in verbose mode"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "- The original request will retry with compacted context"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Manual: Use /compact command"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "`/compact` Focus on decisions and open questions"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "Unlike some optimizations, compaction persists to disk. The summary is written to the session’s JSONL transcript file, so future sessions start with the compacted history."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "# The Memory Flush"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "LLM-based compaction is a lossy process. Important information may be summarized away and potentially lost. To counter that, Clawdbot uses the pre-compaction memory flush."
+  },
+  {
+   "i": 86,
+   "kind": "markdown",
+   "text": "```\n┌─────────────────────────────────────────────────────────────┐\n│  Context Approaching Limit                                  │\n│                                                             │\n│  ████████████████████████████░░░░░░░░  75% of context       │\n│                              ↑                              │\n│                    Soft threshold crossed                   │\n│                    (contextWindow - reserve - softThreshold)│\n└─────────────────────────────────────────────────────────────┘\n                              │\n                              ▼\n┌─────────────────────────────────────────────────────────────┐\n│  Silent Memory Flush Turn                                   │\n│                                                             │\n│  System: \"Pre-compaction memory flush. Store durable        │\n│           memories now (use memory/YYYY-MM-DD.md).          │\n│           If nothing to store, reply with NO_REPLY.\"        │\n│                                                             │\n│  Agent: reviews conversation for important info           │\n│         writes key decisions/facts to memory files        │\n│         -> NO_REPLY (user sees nothing)                     │\n└─────────────────────────────────────────────────────────────┘\n                              │\n                              ▼\n┌─────────────────────────────────────────────────────────────┐\n│  Compaction Proceeds Safely                                 │\n│                                                             │\n│  Important information is now on disk                       │\n│  Compaction can proceed without losing knowledge            │\n└─────────────────────────────────────────────────────────────┘\n\n```"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "The memory flush is configurable in clawdbot.yaml file or clawdbot.json file."
+  },
+  {
+   "i": 88,
+   "kind": "markdown",
+   "text": "```json\n{\n  agents: {\n    defaults: {\n      compaction: {\n        reserveTokensFloor: 20000,\n        memoryFlush: {\n          enabled: true,\n          softThresholdTokens: 4000,\n          systemPrompt: \"Session nearing compaction. Store durable memories now.\",\n          prompt: \"Write lasting notes to memory/YYYY-MM-DD.md; reply NO_REPLY if nothing to store.\"\n        }\n      }\n    }\n  }\n}\n```"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "# Pruning"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "Tool results can be huge. A single exec command might output 50,000 characters of logs. Pruning trims these old outputs without rewriting history. It is a lossy process and the old outputs are not recoverable."
+  },
+  {
+   "i": 91,
+   "kind": "markdown",
+   "text": "```\n┌─────────────────────────────────────────────────────────────┐\n│  BEFORE PRUNING (in-memory)                                 │\n│                                                             │\n│  Tool Result (exec): [50,000 chars of npm install output]   │\n│  Tool Result (read): [Large config file, 10,000 chars]      │\n│  Tool Result (exec): [Build logs, 30,000 chars]             │\n│  User: \"Did the build succeed?\"                             │\n└─────────────────────────────────────────────────────────────┘\n                              │\n                              ▼ (Soft trim + hard clear)\n┌─────────────────────────────────────────────────────────────┐\n│  AFTER PRUNING (sent to model)                              │\n│                                                             │\n│  Tool Result (exec): \"npm WARN deprecated...[truncated]     │\n│                       ...Successfully installed.\"           │\n│  Tool Result (read): \"[Old tool result content cleared]\"    │\n│  Tool Result (exec): [Kept - too recent to prune]           │\n│  User: \"Did the build succeed?\"                             │\n└─────────────────────────────────────────────────────────────┘\n\n```"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "JSONL file on disk: UNCHANGED (full outputs still there)"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "## Cache-TTL Pruning"
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Anthropic caches prompt prefixes for up to 5 minutes to reduce latency and cost on repeated calls. When the same prompt prefix is sent within the TTL window, cached tokens cost ~90% less. After the TTL expires, the next request must re-cache the entire prompt."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "The problem: if a session goes idle past the TTL, the next request loses the cache and must re-cache the full conversation history at full “cache write” pricing."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "Cache-TTL pruning solves this by detecting when the cache has expired and trimming old tool results before the next request. Smaller prompt to re-cache means lower cost:"
+  },
+  {
+   "i": 97,
+   "kind": "markdown",
+   "text": "```json\n{\n  agent: {\n    contextPruning: {\n      mode: \"cache-ttl\",      // Only prune after cache expires\n      ttl: \"600\",              // Match your cacheControlTtl\n      keepLastAssistants: 3,  // Protect recent tool results\n      softTrim: {\n        maxChars: 4000,\n        headChars: 1500,\n        tailChars: 1500\n      },\n      hardClear: {\n        enabled: true,\n        placeholder: \"[Old tool result content cleared]\"\n      }\n    }\n  }\n}\n```"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "# Session Lifecycle"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "Sessions don’t last forever. They reset based on configurable rules, creating natural boundaries for memory. The default behaviour is reset everyday. But there are other modes available."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "## Session Memory Hook"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "When you run /new to start a fresh session, the session memory hook can automatically save context:"
+  },
+  {
+   "i": 103,
+   "kind": "markdown",
+   "text": "```\n/new\n                              │\n                              ▼\n┌─────────────────────────────────────────────────────────────┐\n│  SESSION-MEMORY HOOK TRIGGERED                              │\n│                                                             │\n│  1. Extract last 15 messages from ending session            │\n│  2. Generate descriptive slug via LLM                       │\n│  3. Save to ~/clawd/memory/2026-01-26-api-design.md         │\n└─────────────────────────────────────────────────────────────┘\n                              │\n                              ▼\n┌─────────────────────────────────────────────────────────────┐\n│  NEW SESSION STARTS                                         │\n│                                                             │\n│  Previous context is now searchable via memory_search       │\n└─────────────────────────────────────────────────────────────┘\n\n```"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "# Conclusion"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "Clawdbot’s memory system succeeds because it embraces several key principles:"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "1. Transparency Over Black Boxes"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "Memory is plain Markdown. You can read it, edit it, and version control it. No opaque databases or proprietary formats."
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "2. Search Over Injection"
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "Rather than stuffing context with everything, the agent searches for what’s relevant. This keeps context focused and costs down."
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "3. Persistence Over Session"
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "Important information survives in files on disk, not just in conversation history. Compaction can’t destroy what’s already saved."
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "4. Hybrid Over Pure"
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "Vector search alone misses exact matches. Keyword search alone misses semantics. Hybrid gives you both."
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "# References"
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "- [Clawdbot Documentation](https://docs.clawd.bot/) - Official docs covering setup, configuration, and all features"
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "- [GitHub Repository](https://github.com/clawdbot/clawdbot) - Source code, issues, and community contributions"
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "If you found this interesting, I would love to hear your thoughts. Share it on [Twitter](https://twitter.com/manthanguptaa), [LinkedIn](https://www.linkedin.com/in/manthanguptaa/), or reach out at guptaamanthan01[at]gmail[dot]com."
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "You can find more blogs from me on https://manthanguptaa.in/"
+  }
+ ]
+}

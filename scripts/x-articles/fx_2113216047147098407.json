@@ -1,0 +1,153 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/chengyongru/status/2113216047147098407",
+  "id": "2113216047147098407",
+  "text": "https://x.com/i/article/2113209764507504640",
+  "raw_text": {
+   "text": "https://t.co/eMYKtqZxdh",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": [
+    {
+     "type": "url",
+     "indices": [
+      0,
+      23
+     ],
+     "original": "https://t.co/eMYKtqZxdh",
+     "replacement": "https://x.com/i/article/2113209764507504640",
+     "display": "x.com/i/article/2113…"
+    }
+   ]
+  },
+  "author": {
+   "screen_name": "chengyongru",
+   "url": "https://x.com/chengyongru",
+   "id": "2028298069079642112",
+   "followers": 3614,
+   "following": 148,
+   "likes": 2446,
+   "media_count": 169,
+   "name": "chengyongru",
+   "description": "maintainer of @nanobot_project. \n\nworking on agent harnesses, multi-session UX, and ML/security systems.\n\nDMs open/UTC+8",
+   "raw_description": {
+    "text": "maintainer of @nanobot_project. \n\nworking on agent harnesses, multi-session UX, and ML/security systems.\n\nDMs open/UTC+8",
+    "facets": []
+   },
+   "location": "",
+   "banner_url": "https://pbs.twimg.com/profile_banners/2028298069079642112/1788852717",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2118755520190488576/OeAzqwtn_200x200.jpg",
+   "joined": "Mon Mar 02 02:35:33 +0000 2026",
+   "protected": false,
+   "website": {
+    "url": "http://chengyongru.com",
+    "display_url": "chengyongru.com"
+   },
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 1,
+  "retweets": 0,
+  "likes": 6,
+  "bookmarks": 0,
+  "quotes": 0,
+  "created_at": "Thu Oct 22 10:29:01 +0000 2026",
+  "created_timestamp": 1792664941,
+  "possibly_sensitive": false,
+  "views": 816,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-10-22T10:29:01.000Z",
+   "modified_at": "2026-10-22T10:29:01.000Z",
+   "id": "2113209764507504640",
+   "title": "codex tps测试， 仅供参考",
+   "preview_text": "测试了一下 reasoning effort统一为low的情况下， codex provider接入nanobot的tps(TPS = 总输出 token（正文 + reasoning）/ 整次调用耗时)\n表格内同一个单元格内的数字为中位数（最小–最大）。\n\n叠甲：",
+   "cover_media": {},
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4v18q",
+      "text": "测试了一下 reasoning effort统一为low的情况下， codex provider接入nanobot的tps(TPS = 总输出 token（正文 + reasoning）/ 整次调用耗时)",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bhjug",
+      "text": "表格内同一个单元格内的数字为中位数（最小–最大）。\n\n叠甲： 测试结果因为我个人的网络原因存在偏差， 也可能跟测试时间段有关（北京时间下午五点）",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "6qfd8",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8k2s",
+      "text": "",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 17,
+        "offset": 85,
+        "style": "Bold"
+       }
+      ],
+      "key": "aaod8",
+      "text": "本次对照中，gpt-6.1-sol、gpt-6-astra、gpt-5.6-sol 在请求 Fast 时，含 reasoning 的端到端输出 TPS 分别约为关闭时的 1.51×、1.63×、1.67×\n\n测试过程也发现已验证开启时确实发送了 `service_tier=\"priority\"， 也就是开启了fast的情况下完成响应仍返回 `default`， 所以服务端是否实际分配了 priority 等级存在一定不确定性\n\n\n以上\n\nbtw ： system prompt固定为\n\nYou are a concise technical writer. Follow the requested output format exactly. Do not use tools.",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "markdown": "| 模型 | Fast 关 TPS | Fast 开 TPS | 整次耗时：关 → 开 |\n|---|---:|---:|---:|\n| `gpt-6.1-sol` | **19.8**（18.6–20.1） | **29.9**（28.6–31.9） | 33.1 → 22.6 秒 |\n| `gpt-6-astra` | **15.4**（14.4–17.7） | **25.2**（24.0–27.1） | 43.1 → 25.9 秒 |\n| `gpt-6-sol` | **37.6**（25.0–39.8） | **48.0**（40.6–52.4） | 16.7 → 12.4 秒 |\n| `gpt-6-luna` ！ | **101.0**（80.5–116.2） | **73.2**（48.5–75.2） | 23.0 → 9.1 秒 |\n| `gpt-5.6-sol` | **72.8**（67.0–75.0） | **121.6**（96.3–129.0） | 32.4 → 18.8 秒 |\n| `gpt-5.6-terra` | **128.2**（120.0–132.3） | **122.6**（108.4–134.7） | 19.7 → 20.2 秒 |\n| `gpt-5.6-luna` | **126.1**（117.2–148.2） | **149.4**（137.0–161.9） | 17.1 → 18.5 秒 |"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     }
+    ]
+   },
+   "media_entities": []
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

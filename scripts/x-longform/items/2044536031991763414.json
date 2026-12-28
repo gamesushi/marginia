@@ -1,0 +1,461 @@
+{
+ "id": "2044536031991763414",
+ "title": "How to Connect Claude to TradingView (FULL GUIDE)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "If you're into financial markets, what I'm about to show you will completely change how you trade forever."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "This setup is literally the closest thing a retail trader has ever had to a professional trading desk."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Claude can now connect directly to TradingView, acting as your personal AI assistant that reads ALL your data."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Think about what this actually means."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "You can now vibe-code custom indicators, allow AI to process real-time price data in seconds, have Claude control your TradingView on your behalf, and way more."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "The best part is, you can just paste this entire article into Claude and have it guide you through every step to achieve these results."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "By the end of this article, you'll know exactly:"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "- How this setup works"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "- How to connect Claude x TradingView (in 5 minutes)"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "- Real-world use cases & examples"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- My personal experience with this setup so far (some things to consider)"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Before we start, I want to give credit and appreciation to @Tradesdontlie for making this possible and sharing his creation publicly."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "This is genuinely one of the most powerful AI use cases I've come across all year, and it inspired me to create my own version of his original guide."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "## How this setup works (explained simply)"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "One of the biggest unsolved problems in AI trading has been:"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "How do you give your AI access to your live charts in real time, and have it analyse and act on what it sees without just producing AI slop?"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Until now, there hasn't really been an easy answer."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Most trading platforms don't have a public API (like TradingView), and for the average person, building a solution is just too complicated and not worth the headache."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "This setup kills all those problems using a TradingView \"MCP\" and is hands-down the easiest way for the average person to start using AI in their daily financial research/trading routine."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "To get this working, you don't need to know what an MCP is; just know that MCPs allow LLMs (like Claude) to access data streams."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "With this new TradingView MCP, Claude isn't just looking at a chart screenshot and guessing. It's reading the actual underlying values, the same way a developer's console reads a live webpage."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "TLDR: Accurate, real-time data from TradingView is being fed directly to your Claude agent. Claude can then act on that data."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "## How to connect Claude x TradingView (in 5 minutes)"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "Set up requirements:"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "- Claude Code - installed on your computer (this is what talks to TradingView)"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "- Node.js 18+ - installed on your computer (the MCP server runs on this)"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "- TradingView Desktop app - downloaded from tradingview.com/desktop"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "- A valid TradingView subscription (paid plan for real-time data)"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Getting started"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "If you're interested in the full GitHub repo, @Tradesdontlie created one here:"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "1. Open Claude Code Desktop"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Open Claude Code and run the following prompt:"
+  },
+  {
+   "i": 37,
+   "kind": "markdown",
+   "text": "```\n\"Install the TradingView MCP server. Clone and explore https://github.com/tradesdontlie/tradingview-mcp, run npm install, add to my MCP config at ~/.claude/.mcp.json, and launch TradingView with the debug port.\"\n```"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "For the next few minutes, stand by and click \"allow\" to give Claude access to connect to TradingView."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "2.     Health Check"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Restart Claude Code, and paste this prompt:"
+  },
+  {
+   "i": 42,
+   "kind": "markdown",
+   "text": "```\n\"Use tv_health_check to confirm TradingView is connected.\"\n\n```"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "If correctly connected, Claude Code should respond with:"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "\"Connection confirmed. Here's the health check result...\""
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "That's it - only two simple steps to get connected!"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "## Real-world use cases & examples"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "In the original GitHub repo, there is an example list of commands you can try."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Let me show you some of these prompts in action:"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "1. Live Price Data Fetch From Your Charts"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "\"Go to my TradingView charts and overlay the live price of $BTC versus $SOL - which one is outperforming today, and what were the live prices from the entire day?\""
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "2.     Detailed Market Research Report"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "\"I haven't been at my desk all day. Take a screenshot of the current price action on the SP500. Give me a detailed research report on what's happening today.\""
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "You can also use this prompt style for prompts like the following:"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "\"Scan my entire watchlist and give a detailed report of what happened.\""
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "\"Analyse my entire [crypto/stocks/ETF] watchlist and provide a deep research report on everything I may have missed today.\""
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "3.     Source/Add Indicators"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "\"Source the best and most used indicators for the following, and put them on my charts: volume, 100D moving average, and a volatility index.\""
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Claude successfully completed the task and picked these three indicators based on its research:"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "4.     Drawing/UI Automation"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "\"Conduct technical analysis on the current state of Bitcoin. Once you have your analysis complete, draw what you're seeing on my charts so I can understand.\""
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "Claude then did a deep research session (10 minutes!) and actually drew TA on the charts:"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "5.      Alerts/Price Management"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "\"I want you to manage my price alerts on TradingView. Set price alerts for $BTC breaking above $75,000, set one for the SP500 breaking new all-time highs, and go through my watchlist and add any price alerts on potential dip buying opportunities.\""
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "You can also say things like:"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "\"Add [x] to my [stock] watchlist.\""
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "\"Analyse the current state of [Mag 7/tech/AI/top 20 crypto tokens] and add price alerts for any potential dip-buying opportunities that may arise this week.\""
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Some other use cases worth mentioning:"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "- Using Replay Mode - get Claude to use Replay mode for backtesting"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "- Pine Script Development - custom indicators"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "- Screenshot Captures - get Claude to actually fetch what your charts look like"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "- Tab Management - open new tabs, switch tabs, close tabs"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "- Full Chart Control - change timeframes, symbol search, and more"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Hopefully, with these examples, you're starting to get an idea of what you can do with this system."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "This is honestly just the bare bones of what you could do."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "Imagine: getting Claude to create custom trading strategies/indicators, having Claude act as your backtesting study partner, or vibe-coding an app using your TradingView data."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "The possibilities are truly limitless, and I'm excited to make content around all of these topics soon."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "## My personal experience with this setup so far (some things to consider)"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "Obviously, this is a very cool and powerful tool, but there are some practical cons I found while using this:"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "Firstly, it's quite annoying to have to manually \"babysit\" Claude through each action, and it might be faster to handle some actions manually, even if the MCP can do them."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "Some advice: use this in the background on a separate monitor/device where you're passively allowing Claude to work. If this is running on your main and only setup, I could imagine some prompts being quite inefficient and a waste of your time."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "Piggybacking on that, I noticed a few prompts taking quite a while (10+ minutes)."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "Again, it's probably faster to create an alert yourself than to wait around clicking \"Allow\" for several minutes at a time."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Lastly, keep in mind that this does use Claude tokens."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "Most of us only have so much Claude usage, so it's best to use it on the highest-leverage tasks."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Using 2-4% of your entire session to create a simple drawing on TradingView may not be worth it."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "Overall, I'm focused on using this cool new tool for high-leverage tasks (creating strategies, automating Pine Scripts, etc.) rather than simple drawing tasks or changing the timeframe on my charts."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "Last Tip: Pair w/ Claude Dispatch/Remote Control/Scheduled Tasks"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "Remember, Claude Code has remote-control functionalities and the ability to schedule tasks."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "This means you can access your TradingView MCP on the go or even set tasks to run autonomously on a set schedule."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "Things like scanning your watchlist every morning, providing a full report on which alerts triggered overnight, and so on could be helpful for many of you."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "## Final Thoughts"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "I hope you found this Claude x TradingView guide helpful."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "I definitely plan to keep experimenting with this new tool and bring you guys more content around it."
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "If you found this valuable, drop a follow ( @milesdeutscher ), and it'll be on your feed soon!"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "For deeper AI insights, follow me over on @aiedge_."
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "Lastly, if you can, please Like/Repost this article so others can find it.💙"
+  }
+ ]
+}

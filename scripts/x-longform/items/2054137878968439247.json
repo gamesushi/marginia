@@ -1,0 +1,656 @@
+{
+ "id": "2054137878968439247",
+ "title": "The 10 Claude Code agents nobody told you to build.",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Your Claude Code is 10% of what it could be."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "The other 90% is 10 agents running in parallel: reviewing your PRs, writing your tests, hunting bugs, triaging your inbox, repurposing your content."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Most founders don't know these exist. The ones who do ship 3x faster and look like wizards."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Here's the full setup 👇"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Before we dive in, I share daily notes on AI & vibe coding in my Telegram channel: https://t.me/zodchixquant 🧠"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "## The mental shift first"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "A Claude Code agent isn't a chat session. It's a job description + a trigger + an output. \"PR Reviewer\" isn't a person you talk to. It's a hook that fires on every PR, runs Claude with a specific prompt, and drops a comment."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Three places these agents live:"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Slash commands (in .claude/commands/<name>.md): run on demand from your terminal with /name"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Hooks (in .claude/hooks/<event>.sh): fire automatically on events like PreToolUse, PostToolUse, or git events"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Hosted scripts via the Claude Agent SDK: run 24/7 on a server, fire on schedules or webhooks"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "I'll mark each agent below with which one it uses."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "## 1. The PR Reviewer"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Type: Slash command + GitHub hook"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Reads the diff of any open PR, checks for obvious bugs, missing tests, security issues, style violations. Drops a comment within 90 seconds."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "How to set it up:"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "1. Create .claude/commands/review.md in your repo root"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "1. Paste the prompt below into the file"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "1. Run /review inside Claude Code before you push"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "1. For automation: install the claude-code-action GitHub Action from the marketplace, point it at review.md"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Prompt:"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "> You are a senior code reviewer. Read the staged diff. Flag: hardcoded secrets, missing tests, type errors, obvious bugs. Be terse, max 5 comments."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "## 2. The Test Generator"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Type: Slash command + pre-commit hook"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Watches for new functions without tests. Writes 3-5 cases per function: happy path, edge cases, one failure mode."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "How to set it up:"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "1. Create .claude/commands/tests.md in your repo root"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "1. Paste the prompt below into the file"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "1. Run /tests <filename> after you write a function"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "1. For automation: wire a pre-commit hook that fires /tests on any staged .ts/.py file with no matching test"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Prompt:"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "> Read the function I just wrote. Generate tests in [your framework, e.g. Vitest, Pytest]. Cover happy path, 2 edge cases, one error case. Match the style of existing tests in this repo."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "## 3. The Bug Hunter"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Type: Hosted script (Claude Agent SDK)"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Listens to Sentry, Linear, or your error tracker. For every new bug report, reads the stacktrace, opens the relevant files, proposes a fix as a draft PR by morning."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "How to set it up:"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "1. Write a Claude Agent SDK script that polls the Sentry API every 5 minutes for new unresolved issues"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "1. For each one, pull the stacktrace, fetch the relevant files via GitHub API, run Claude with the prompt below"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "1. Drop the script into a Teamly team and watch it work in the Pixel Department. Total setup: about 90 minutes"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Prompt:"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "> You are a senior debugger. Read this Sentry stacktrace and the relevant source files. Identify the root cause in one sentence. Propose a minimal fix as a git patch. Add a regression test if possible."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "## 4. The Doc Writer"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Type: Post-merge hook"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "After every merge to main, checks if the change touched anything documented in README, docstrings, or /docs. Updates them in a follow-up PR."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "How to set it up:"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "1. Create .claude/hooks/post-merge.sh in your repo"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "1. Inside, call Claude with the prompt below"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "1. Bonus: add a docs.md skill file describing your project's tone and doc structure so updates match style"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Prompt:"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "> The last commit changed [list of files]. Check README.md, docstrings in those files, and /docs. If any of them are now wrong or missing info, generate updated versions. Output as a git patch."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "## 5. The Refactor Tracker"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Type: Slash command (run weekly)"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "Greps your codebase for TODO, FIXME, duplicated logic, and files over 500 lines. Outputs a prioritized refactor list with effort estimates. Doesn't fix anything, but surfaces the rot you've been ignoring for 6 months."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "How to set it up:"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "1. Create .claude/commands/rot.md in your repo root"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "1. Paste the prompt below into the file"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "1. Run /rot every Friday, triage Monday morning"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Prompt:"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "> Scan the repo. Find: TODOs older than 30 days, FIXMEs, files over 500 lines, functions over 80 lines, duplicated string literals appearing 3+ times. Output as a Markdown table sorted by priority. Add an effort estimate (S/M/L) for each."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "## 6. The Daily Standup Agent"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Type: Hosted script (Claude Agent SDK)"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "Reads your GitHub commits, Linear tickets, and calendar from yesterday. Writes you a 4-line summary at 8am. \"Yesterday: shipped X, started Y. Today's blocker: Z.\""
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "How to set it up:"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "1. Write a script that runs at 8am daily, pulls GitHub commits from last 24h, Linear ticket changes, Google Calendar events for today"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "1. Feed all of it to Claude with the prompt below"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "1. Output goes to your email or Telegram. I run mine on Teamly with a Telegram integration via OAuth, one click to connect"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Prompt:"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "> Summarize in 4 lines max. Yesterday I did X. Today I'm working on Y. Blocked on Z. Next priority: W. Skip anything trivial."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "## 7. The Customer Feedback Synthesizer"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Type: Hosted script (weekly)"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Pulls from Intercom, X mentions, and product reviews. Clusters feedback into themes (\"checkout is slow\", \"want dark mode\", \"pricing is unclear\"). Outputs ranked by frequency."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "How to set it up:"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "1. Script that runs every Sunday at 6pm, pulls Intercom conversations from the last 7 days, X mentions of your handle, and any review platforms"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "1. Feed everything to Claude with the prompt below, output to a Notion page or your email"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "1. The hardest part is the API auth, which is why I host it on Teamly where Notion and the rest connect via OAuth"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Prompt:"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "> Cluster these into 5-10 themes. For each theme, give a one-line summary, count, and one verbatim quote from the source. Rank by frequency."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "## 8. The Cold Outreach Personalizer"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "Type: Hosted script (Claude Agent SDK)"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "For every new lead in your CRM, the agent looks up their company site, LinkedIn, recent posts, GitHub if relevant. Writes a personalized cold email referencing one real thing about them."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "How to set it up:"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "1. Script triggered by a webhook from your CRM (Attio, HubSpot, Notion CRM). On new lead: scrape their company homepage, find them on LinkedIn, read their last 3 X posts"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "1. Feed all of it to Claude with the prompt below, output goes to a Gmail drafts folder"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "1. Mine runs on Teamly with both the CRM webhook and Gmail OAuth pre-configured"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "Prompt:"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "> Write a 4-line cold email. Reference one specific real thing about this person (their company, recent post, or shipped product). No generic openers. No \"I noticed you...\". Sign off as [your name]."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "## 9. The Content Repurposer"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "Type: Slash command"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "You write one long-form post (article, thread, doc). The agent splits it into 3 X tweets, 1 LinkedIn post, 1 Telegram note, 1 newsletter blurb. All in your voice."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "How to set it up:"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "1. Create .claude/commands/repurpose.md in your repo or content folder"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "1. Paste the prompt below into the file"
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "1. Run /repurpose blog-post.md on any source file. The \"voice\" line is the secret: feed it 3 examples of your real writing and lock that in"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "Prompt:"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "> Read the input file. Output 5 sections: (1) 3 X tweets, each under 280 chars, (2) 1 LinkedIn post 100-150 words, (3) 1 Telegram note in casual voice, (4) 1 newsletter intro paragraph, (5) 5 alt headlines. Match my voice from [link to 3 examples]."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "## 10. The Inbox Triage Agent"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "Type: Hosted script (every 30 min)"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "Reads your inbox every 30 minutes. Sorts emails into 4 buckets: needs reply today, this week, FYI, archive. Drafts replies for the first two so you just edit and send."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "How to set it up:"
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "1. Script with Gmail OAuth, runs every 30 minutes, pulls unread emails"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "1. Feed each to Claude with the prompt below, apply Gmail labels for each bucket, save drafts to the Drafts folder"
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "1. I run mine on Teamly because Gmail tokens need to refresh and a hosted script handles that quietly"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "Prompt:"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "> Classify this email as [today / this-week / fyi / archive]. If today or this-week, write a 3-line draft reply in my voice. Match the formality of the sender. Don't sound like AI."
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "## Where these things actually live?"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "5 of these run fine locally."
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "PR Reviewer, Test Generator, Doc Writer, Refactor Tracker, Content Repurposer. They fire when triggered, do the work, exit. No infrastructure needed."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "The other 5 need to run 24/7."
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "Bug Hunter, Daily Standup, Cold Outreach, Customer Feedback, Inbox Triage. They need to wake up when you're asleep. That's where most setups die:"
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "→ Cron stops at 4am during a macOS update"
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "→ VPS goes down on a Saturday"
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "→ Sentry alerts pile up while you're at dinner"
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "I tried VPS first (DevOps weekend project)."
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "Then a few generic hosts."
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "## Then settled on [Teamly](https://teamly.to/)."
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "Managed cloud hosting built specifically for AI agents."
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "Drop a Claude Agent SDK script in, it runs 24/7 on dedicated infrastructure."
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "@Teamly each agent shows up as a pixel-art character in a virtual office (the Pixel Department), so you watch them work instead of grepping JSON logs at 2am."
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "## Pricing:"
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "$29/mo — 5 agents, $20 in Teamly Dollars"
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "$89/mo — 15 agents, $80 in Teamly Dollars (sweet spot if you run all 10 above)"
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "$179/mo — 30 agents, $170 in Teamly Dollars"
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "Sonnet and Opus usage is bundled into one wallet (Teamly Dollars), so you don't juggle 3 API keys with separate billing."
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "The boring answer to \"how do you ship so fast as a solo founder\": you stop hosting agents on the same machine you live on."
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "## The honest take"
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "Don't try to ship all 10 in a weekend."
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "Pick the 2 that hurt the most this week. PR Reviewer and Inbox Triage are the easiest wins for almost everyone."
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "Then add one per week."
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "By month 3 you're running a 10-agent operation as a solo founder, and the next time someone asks how you ship so fast, you'll know exactly what to point at."
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "For daily notes on AI agents, vibe coding and dev workflows: [https://t.me/zodchixquant](https://t.me/zodchixquant) 🧠"
+  }
+ ]
+}

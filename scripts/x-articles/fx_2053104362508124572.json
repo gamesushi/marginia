@@ -1,0 +1,546 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/Vincent_AINotes/status/2053104362508124572",
+  "id": "2053104362508124572",
+  "text": "",
+  "raw_text": {
+   "text": "https://t.co/wNTb9rYaUp",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "Vincent_AINotes",
+   "url": "https://x.com/Vincent_AINotes",
+   "id": "1861449351328854016",
+   "followers": 61672,
+   "following": 363,
+   "likes": 487,
+   "media_count": 3410,
+   "name": "Vincent",
+   "description": "AI",
+   "raw_description": {
+    "text": "AI",
+    "facets": []
+   },
+   "location": "",
+   "banner_url": "https://pbs.twimg.com/profile_banners/1861449351328854016/1783144204",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2010360210008023040/tDA3CwgH_200x200.jpg",
+   "joined": "Tue Nov 26 16:38:22 +0000 2024",
+   "protected": false,
+   "website": null,
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 0,
+  "retweets": 1,
+  "likes": 5,
+  "bookmarks": 12,
+  "quotes": 0,
+  "created_at": "Sat May 09 13:26:39 +0000 2026",
+  "created_timestamp": 1778333199,
+  "possibly_sensitive": false,
+  "views": 2243,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-05-09T13:26:39.000Z",
+   "modified_at": "2026-05-09T13:26:39.000Z",
+   "id": "2053099043778404352",
+   "title": "为什么 Claude Code 团队都在抛弃 Markdown，改用 HTML？",
+   "preview_text": "来自 Anthropic 工程师 Thariq 的一线总结：和 AI 协作的最佳产物格式，可能是你最熟悉的那个\n编者按：Thariq（@trq212）是 Anthropic Claude Code 团队的成员，他主导过 prompt caching",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABHH4SxsEa8AAKAAIZ1TJSmVZwAAAA",
+    "media_id": "2053099124980117504",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 92.45,
+        "rgb": {
+         "blue": 253,
+         "green": 254,
+         "red": 254
+        }
+       },
+       {
+        "percentage": 4.67,
+        "rgb": {
+         "blue": 77,
+         "green": 77,
+         "red": 77
+        }
+       }
+      ]
+     },
+     "original_img_height": 1306,
+     "original_img_url": "https://pbs.twimg.com/media/HH4SxsEa8AAEt1C.jpg",
+     "original_img_width": 3264
+    },
+    "media_key": "3_2053099124980117504"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9fhbu",
+      "text": "来自 Anthropic 工程师 Thariq 的一线总结：和 AI 协作的最佳产物格式，可能是你最熟悉的那个",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "mentions": [
+        {
+         "fromIndex": 11,
+         "text": "trq212",
+         "toIndex": 18
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1mfep",
+      "text": "编者按：Thariq（@trq212）是 Anthropic Claude Code 团队的成员，他主导过 prompt caching 等多项核心特性。最近他写了一篇文章《The Unreasonable Effectiveness of HTML》，主张「和 AI 协作时，应该全面把 Markdown 换成 HTML」。我读完之后，觉得他讲的不仅是格式问题，而是「人类如何留在 AI 工作循环里」的根本问题。下面是结合原文的精读与翻译。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c0vb9",
+      "text": "一、先抛结论：他几乎不再用 Markdown 了",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cdu84",
+      "text": "Thariq 的原话是：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7tofm",
+      "text": "「我现在几乎完全停止使用 Markdown，我大概是 HTML 极端派那一头。」",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8ocjc",
+      "text": "这话很有信息量。因为 Markdown 一直是 AI 时代的「默认输出格式」—— 简单、可移植、易读、好编辑。Claude 甚至已经能用 ASCII 在 Markdown 里画出像样的示意图。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "97s6m",
+      "text": "但在他看来，Markdown 正在被 Agent 的能力反向「拖小」。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bmq96",
+      "text": "二、Markdown 的三个隐形天花板",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "jhld",
+      "text": "Thariq 指出三个最近半年才显现的问题：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c36kk",
+      "text": "1）超过 100 行的 Markdown，没人会真的读。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "duoj6",
+      "text": "「我自己读不下去，也没法让团队里其他人读完。」当 Claude 能写出长达上千行的方案、规格、研究报告时，Markdown 这种「纯线性纯文字」的承载方式就成了瓶颈。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4q6le",
+      "text": "2）我们已经不再亲手编辑这些文件。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f6duq",
+      "text": "Markdown 最大的优势是「人类容易写」。但现在我们其实是「让 Claude 改 Claude 写的文件」—— 人类是审阅者，不是编辑者。一旦角色变了，Markdown 的优势就消失了。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f462e",
+      "text": "3）颜色、坐标、交互、图示 ——Markdown 全都做不到。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "54thu",
+      "text": "他举了个有趣的例子：Claude 没有 HTML 时，会试图用 Unicode 字符「估算」颜色色值。这是模型的妥协，不是模型的能力上限。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7b5s0",
+      "text": "三、HTML 为什么是更好的答案？",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "es80k",
+      "text": "Thariq 给出 5 个不可替代的优势，我把它整理成一张表：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "m8tf",
+      "text": "他特别强调最后一点：Claude Code 能调 MCP、读浏览器、跑 git log—— 这是 Claude AI 网页版做不到的。所以「用 Claude Code 生成 HTML」不是花哨，而是把模型的「上下文吸入能力」直接变成可视产物的最短路径。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "84qbb",
+      "text": "四、五个真实使用场景（可以照搬的 prompt）",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6e6k2",
+      "text": "这一节是全文最实用的部分。Thariq 给了五大类场景和直接可用的提示词，强烈建议收藏。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "92ser",
+      "text": "场景一：方案规划与多方案探索",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fj5l4",
+      "text": "Prompt：「我还没决定 onboarding 页面的方向。请生成 6 个差异明显的方案，在布局、语气、信息密度上各有侧重，做成单个 HTML 文件以网格方式排开供我对比。每个方案下面标注它的取舍。」",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4tnh0",
+      "text": "场景二：代码评审 / PR 解读",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a8orv",
+      "text": "Prompt：「帮我做这个 PR 的 review，做成一个 HTML artifact。我对 streaming/backpressure 那段不熟，重点讲那部分。把 diff 直接渲染出来，加 inline 注释，按严重程度上色。」",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "emt69",
+      "text": "他原文里说：「我现在每个 PR 都附一份 HTML 解说，比 Github 默认的 diff 视图好用得多。」",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "195ap",
+      "text": "场景三：设计与原型",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4nlk8",
+      "text": "Prompt：「我想做一个新结账按钮：点击后先 play 动画再迅速变紫色。请做一个 HTML，给我若干滑块和选项让我实时调，调好后给我一个 copy 按钮把参数复制出来。」",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2b1n1",
+      "text": "注意「copy 按钮」这个细节 —— 他反复强调，所有 HTML artifact 最后都应该有一个「导出回 prompt 或 JSON」的出口，让你的人工调整能回灌到下一轮 Claude 对话里。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8hasn",
+      "text": "场景四：研究报告 / 学习材料",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cfqmp",
+      "text": "Prompt：「我搞不懂我们的 rate limiter 是怎么工作的。请阅读相关代码，产出一份 HTML 解说页：token-bucket 流程图、3-4 段关键代码加注释、底部加一个 gotchas 区块，按一次性阅读优化。」",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "208p6",
+      "text": "场景五：一次性自定义编辑器（最反直觉的一类）",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d97np",
+      "text": "很多东西用文本框描述很痛苦，比如颜色、缓动曲线、cron 表达式、30 张 ticket 的优先级。Thariq 的做法是：让 Claude 现做一个一次性 HTML 编辑器，用完即弃。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6h3p2",
+      "text": "Prompt：「我要给这 30 张 Linear ticket 重新排优先级。做一个 HTML，每张票一张可拖拽卡片，分到 Now / Next / Later / Cut 四列。先按你的判断排好。底部加一个 copy as markdown 按钮，导出最终顺序加每个分类一句理由。」",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9v3uf",
+      "text": "这是把 HTML 当成「一次性 GUI」用。这一点远比「让 Claude 写好看的报告」更激进，也更值得借鉴。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1god5",
+      "text": "五、一些必然会被问到的问题",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7s9ve",
+      "text": "Thariq 在文末自答了几个高频疑问，我直译过来：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8621n",
+      "text": "不是更费 token 吗？是更费一些，但 HTML 表现力更强、你更愿意读，整体产出质量反而高。Opus 4.7 的 1M 上下文窗口下，token 消耗几乎可以忽略。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f390a",
+      "text": "HTML 比 Markdown 慢吧？慢 2-4 倍，但值得。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6i6lv",
+      "text": "怎么打开 HTML？本地浏览器直接开，或者扔 S3 拿个链接发出去。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "51lul",
+      "text": "版本管理怎么办？这是 HTML 最大的短板 ——diff 又乱又难 review。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "707fq",
+      "text": "怎么不让它丑？给 Claude 一份「设计系统 HTML」当锚点，让后续所有 HTML 都参考它。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dm7k8",
+      "text": "六、真正的内核：「我又回到了 loop 里」",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f4u65",
+      "text": "文章结尾是全篇我最有共鸣的一段。原话翻译：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "705rb",
+      "text": "「我之前已经开始害怕 —— 因为我不再深读 plan 了，我可能只能放手让 Claude 自己做选择。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5utgc",
+      "text": "但用 HTML 之后，我反而比以往任何时候都更在 loop 里。」",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "eevro",
+      "text": "这才是 HTML 的真正价值。它不是关于「好看」，也不是关于「炫技」。它是关于 —— 当 AI 越来越强，人类怎么不掉出协作回路。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1b23b",
+      "text": "Markdown 的问题不是它丑，而是它让你越来越懒得读。HTML 的优势不是它花哨，而是它让你重新有动力打开、滚动、点击、调整。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "aki8c",
+      "text": "参与感保住了，判断力就保住了。判断力保住了，你才依然是那个对最终产出负责的人。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6ahi9",
+      "text": "七、给你的 3 条迁移建议",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "714qo",
+      "text": "如果你今天就想试，我的建议是：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "87l1j",
+      "text": "从「让 Claude 做一份 HTML 报告」开始 —— 不需要 skill，不需要插件，直接说「make me a HTML artifact」。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7eh1n",
+      "text": "每份 HTML 都加一个 copy 按钮 —— 把你的人工调整变成下一轮 prompt。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "67ov",
+      "text": "建一个属于自己 / 公司的 design system HTML—— 以后所有产物都以它为模板，一致性自然就出来了。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "eb93p",
+      "text": "Markdown 喂养了上一代 AI 协作，HTML 可能是下一代。",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": []
+   },
+   "media_entities": []
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

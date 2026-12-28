@@ -1,0 +1,662 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/systematicls/status/2015069356317983027",
+  "id": "2015069356317983027",
+  "text": "",
+  "raw_text": {
+   "text": "https://t.co/tQ2CrgwIBP",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "systematicls",
+   "url": "https://x.com/systematicls",
+   "id": "1779775861589504000",
+   "followers": 62797,
+   "following": 78,
+   "likes": 10141,
+   "media_count": 369,
+   "name": "sysls",
+   "description": "All in @openforage. I thrived in all of the largest hedge funds managing systematic investment processes.",
+   "raw_description": {
+    "text": "All in @openforage. I thrived in all of the largest hedge funds managing systematic investment processes.",
+    "facets": []
+   },
+   "location": "",
+   "banner_url": "https://pbs.twimg.com/profile_banners/1779775861589504000/1761637086",
+   "avatar_url": "https://pbs.twimg.com/profile_images/1982988371661336578/b0SV2XPc_200x200.jpg",
+   "joined": "Mon Apr 15 07:36:59 +0000 2024",
+   "protected": false,
+   "website": {
+    "url": "http://www.systematiclongshort.com",
+    "display_url": "systematiclongshort.com"
+   },
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 17,
+  "retweets": 33,
+  "likes": 451,
+  "bookmarks": 917,
+  "quotes": 3,
+  "created_at": "Sat Jan 24 14:29:07 +0000 2026",
+  "created_timestamp": 1769264947,
+  "possibly_sensitive": false,
+  "views": 47913,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-01-24T14:29:07.000Z",
+   "modified_at": "2026-01-24T14:29:07.000Z",
+   "id": "2014262803083964416",
+   "title": "How To Correctly Reason About A Market Maker",
+   "preview_text": "Introduction\nA market maker quotes bid and ask prices, earns the spread when both sides fill, and manages the inventory risk in between. \nEveryone that writes an article on market making will hit you",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABG/b0dT7awAAKAAIYswi3adtwAAAA",
+    "media_id": "2015066667697750016",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 99.11,
+        "rgb": {
+         "blue": 1,
+         "green": 1,
+         "red": 1
+        }
+       },
+       {
+        "percentage": 0.77,
+        "rgb": {
+         "blue": 226,
+         "green": 226,
+         "red": 226
+        }
+       }
+      ]
+     },
+     "original_img_height": 499,
+     "original_img_url": "https://pbs.twimg.com/media/G_b0dT7awAAt05g.jpg",
+     "original_img_width": 1248
+    },
+    "media_key": "3_2015066667697750016"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9umft",
+      "text": "Introduction",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1rvd5",
+      "text": "A market maker quotes bid and ask prices, earns the spread when both sides fill, and manages the inventory risk in between. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 19,
+        "offset": 71,
+        "style": "Bold"
+       }
+      ],
+      "key": "f5622",
+      "text": "Everyone that writes an article on market making will hit you with the Avellaneda-Stoikov model and there will be a ton of calculus that comes attached with it. There is certainly no shortage of such articles, so I want to instead reason with you about the parameters of a market maker and why you should care about them rather than showing you a bunch of math.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cu6sm",
+      "text": "What I'm more interested in doing is to give you a working quoting system that decides how wide to quote, how to skew quotes based on inventory, and when to stop quoting entirely that you can try as a reasonable first pass in any exchange of your choice.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c93kd",
+      "text": "A Short Plug",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 69,
+        "offset": 65,
+        "style": "Bold"
+       }
+      ],
+      "key": "bc0ap",
+      "text": "I'd like to take some time to answer a frequent question I get: \"How does your content differ from the myriad quant content out there?\"",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9ggt2",
+      "text": "Well, it's simple and boils down to two simple things:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6s8ds",
+      "text": "I actually eat my own cooking. I've managed money at scale and quite successfully. I just so happen to be in my leaking alpha for clout capture era. I don't write about stuff I've never tried or thought deeply about. This means I do not flood you with BS.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "edvle",
+      "text": "My articles are going to be practical, to the point, and hopefully contains one insight that will make it useful. Most content are vacuous and do not contain any insights, therefore, they pad the content with \"proofs\", \"formulas\" and \"equations\". There is no need for that here. You will get the meat without the bones.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 111,
+        "offset": 151,
+        "style": "Bold"
+       }
+      ],
+      "key": "457f5",
+      "text": "Today's article, like many others before it, is free and educational, and serves as a foundation for more complex and interesting articles after this. I would greatly appreciate if you would retweet this and share it with someone you think will benefit from this. If you want to be PUSHED articles like this, I'll link the article from the bad place in the comment section below.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3hech",
+      "text": "The Three Components Of A Market Maker",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d1p12",
+      "text": "A Base Spread",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "879u2",
+      "text": "Your goal as a market maker is to make money, right? ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "10jta",
+      "text": "You are going to make money essentially from the spread, and the spread is essentially the difference between your attempt at buying low (your bids) and selling high (your asks).",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "arsfo",
+      "text": "All your risks, basis risks, latency risks, adverse selection risks, and your cost of business needs to be reflected in the spread. If your spread is too small relative to your risks and your business costs, even if you trade a lot, you can't sustain your business, and you go under.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fbvbr",
+      "text": "If you spread is too wide, you are not able to trade enough to make decent profits off of quoting. For example, if your spread is $0.05, and you trade two round trips a day, you'd have made $0.10. This is clearly problematic!",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "59b6i",
+      "text": "So, the name of the game IS to adaptively size your spread such that you earn enough to make YOUR time worthwhile, given all the risks that you are bearing. It's your cost of doing business.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 19,
+        "offset": 27,
+        "style": "Bold"
+       }
+      ],
+      "key": "8eq1o",
+      "text": "This is where a model like Avellaneda-Stoikov would get you to have a spread that looks like:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "9aa66",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9sshp",
+      "text": "The arrival decay parameter k controls how sensitive fill probability is to distance from mid-price. Remember the part where we said that if your spread is too wide, you wouldn't trade enough? Basically k controls this. You want to find a \"k\" that allows you to \"trade enough\".",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5u4js",
+      "text": "High k means fill probability drops sharply as you move away, so you need to quote tighter to get fills. Low k means fills are less distance-sensitive, so you can quote wider without losing much flow.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b7t26",
+      "text": "Gamma measures your aversion to inventory risk specifically, not trading risk. This means that higher gamma leads to tighter spreads because when you are more averse to holding inventory, you want to turn it over faster. Faster turnover means more frequent trading. More frequent trading means tighter spreads. You give up some edge per trade, but you spend less time exposed to inventory risk.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4bnfh",
+      "text": "There is a volatility-dependent component (sigma) that compensates you for inventory risk over your holding period. This is actually important because it means the spread should widen when volatility increases, because your risks of prices moving away from you also increases.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "13qgo",
+      "text": "The tau parameter represents time horizon. Tau allows you to have a lever that controls how \"impatient\" you are to let go of your positions.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "42bco",
+      "text": "Inventory Skew",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "62vdb",
+      "text": "Your goal is to have round-trip trades to earn the spread right? Which means you want to get rid of your inventory when you are holding inventory. To do this, you basically allow yourself to \"nudge\" your quotes in the opposite direction that you are holding inventory (for example, if you are long an instrument, you want to nudge your quotes to sell cheaper).",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "c80sn",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c2fb2",
+      "text": "The term “reservation price” comes from microeconomics - it is the price at which you are indifferent to trading. When you hold inventory, your personal fair value differs from mid because you bear the risk that prices move against you.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d1jkn",
+      "text": "The skew penalizes inventory proportional to the variance of price change over your holding period. If volatility doubles, your inventory risk quadruples, so the skew quadruples.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "asq5e",
+      "text": "When you are long (inventory > 0), your reservation price drops below mid. Both quotes shift down, making your ask more attractive to buyers and your bid less attractive to sellers. Net effect: you are more likely to sell than buy, pushing inventory back toward zero. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bsk4l",
+      "text": "When you are short, the opposite happens - quotes shift up, encouraging buys over sells. The effect is a mean-reverting force on your inventory. Skew is proportional to position size: the bigger your inventory deviation from zero, the harder the quotes push you back.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ukdq",
+      "text": "The tau parameter represents time horizon. Tau allows you to have a lever that controls how \"impatient\" you are to let go of your positions.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bp0k7",
+      "text": "Limits, Limits, Limits",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "af6am",
+      "text": "No matter how well designed your market maker, you are surely going to run into cases where you have hit your risk limits in terms of inventory and/or PnL limits.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8vdqr",
+      "text": "In that case, you just want to STOP QUOTING. Often times, you have inventory limits where, once you hit it, you will stop quoting on the side of the inventory limits.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2nlgk",
+      "text": "On the PnL side, once you hit your PnL limits, you will simply quickly exit out of your inventory and stop quoting for a brief moment of time.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ide2",
+      "text": "A Simplified Market Maker",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 2,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "dc05g",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dhkid",
+      "text": "Calibrating Your Parameters",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "47fc8",
+      "text": "You need to estimate three parameters from market data. The fourth (risk aversion) is a choice.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "49bhd",
+      "text": "Volatility (sigma): Rolling standard deviation of log returns - that is ln(P_t / P_{t-1}) rather than simple percentage changes. Use 20-60 minute windows intraday.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dq4d4",
+      "text": "Arrival decay (k): Requires limit order book (LOB) data. Track fills at different distances from mid over several days, compute fill rates per distance, take logs, regress log fill rate against distance - the slope is k. Typical values: 0.5 (illiquid) to 3.0 (liquid).",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "erlka",
+      "text": "Without LOB data, start with k = 1.5 and adjust based on realized fill rates.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2uin6",
+      "text": "Risk aversion (gamma): Start with 0.1. If inventory swings are too wide, increase it. If you are hitting position limits too often, decrease it. Pick gamma that keeps inventory within desired bounds under normal conditions.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "eiovm",
+      "text": "Improving Your Simple Market Maker",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "976l6",
+      "text": "If you have a view on where price is going, you can incorporate it in two ways: shifting your reservation price or skewing your spread. The simpler approach is to replace mid with mid + alpha, where alpha is your expected price change over your quoting horizon. A positive alpha shifts both quotes up, making your bid more competitive and your ask less so, accumulating long inventory in anticipation of the move.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2g4d4",
+      "text": " But rather than moving both quotes in the same direction, you can instead skew the spread itself: tighten on the side you want filled, widen on the side you don't. If you're bullish, you want to get hit on your bid and don't want to get lifted on your ask, so you multiply your bid-side spread by (1 - skew) and your ask-side spread by (1 + skew), where skew is alpha normalized by your base half-spread. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 5,
+        "offset": 26,
+        "style": "Italic"
+       },
+       {
+        "length": 16,
+        "offset": 63,
+        "style": "Italic"
+       }
+      ],
+      "key": "34e2b",
+      "text": "Reservation shifts change where you quote. Spread skews change how aggressively you quote on each side while keeping quotes centered around a neutral mid. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7b88c",
+      "text": "You can combine both approaches, but many practitioners find spread skew alone is cleaner because it directly maps your forecast into asymmetric fill probabilities without taking an implicit position before you've been filled. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ch5m4",
+      "text": "Either way, the key constraint is that your forecast should exceed your spread costs to be worth acting on. And once you incorporate forecasts, you're no longer a pure market maker. You're a directional trader using market making as execution, which means higher PnL variance and sharper consequences for being wrong.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dagd9",
+      "text": "Limitations and Edge Cases",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 17,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "h3mo",
+      "text": "Adverse selection. Market makers get fisted by informed order flow. If you are getting picked off by informed traders, realized spread will be negative. Track realized spread (execution price minus mid at fill) over thousands of trades and add the deficit to your base half-spread.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 13,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "fiovq",
+      "text": "Market impact. The model assumes your quotes do not move mid-price. If your order size exceeds 5-10% of top-of-book depth, you need market impact models. Most retail and small institutional market makers never hit this threshold.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 26,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "8jd7i",
+      "text": "Real-life Market Frictions. In reality, you are in a queue. Updating your quotes loses your place. Hence, most market making algorithms have some kind of hysteresis built in.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6j6e9",
+      "text": "Conclusion",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2qcii",
+      "text": "You now have a complete market making quoting system. You are probably going to get your ass handed to you in highly competitive markets like BTCUSDT in Binance. But, in an illiquid market or a soft one, like Polymarket, even a simple market maker like this should suffice.",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "entityKey": "4a91ebbc-e1e1-431e-b187-93058a117053",
+        "markdown": "```python\ndef base_half_spread(gamma: float, k: float) -> float:\n    \"\"\"\n    gamma = inventory risk aversion (typically 0.01 to 0.5)\n    k = arrival decay (typically 0.5 to 3.0)\n    sigma = volatility\n    tau = time remaining (1.0 for continuous market making)\n    \"\"\"\n    return (1 / gamma) * np.log(1 + gamma / k) + 0.5 * gamma * sigma**2 * tau\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "entityKey": "00e2adb3-fa0a-4fdf-9934-a1c1d5136151",
+        "markdown": "```python\ndef reservation_price(\n    mid: float,\n    inventory: int,\n    gamma: float,\n    sigma: float,\n    tau: float = 1.0,\n) -> float:\n    \"\"\"\n    Calculate the reservation price for a market maker.\n\n    mid = current mid-price\n    inventory = position (positive = long, negative = short)\n    gamma = risk aversion parameter\n    sigma = volatility\n    tau = time remaining (1.0 for continuous market making)\n    \"\"\"\n    return mid - inventory * gamma * sigma**2 * tau\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "entityKey": "8950d79e-dcb1-403b-8aa4-93ee0d1fab32",
+        "markdown": "```python\nfrom dataclasses import dataclass\nfrom typing import Optional, Tuple\nimport math\n\n\n@dataclass\nclass MarketMakerParams:\n    sigma: float  # Volatility\n    gamma: float  # Risk aversion\n    k: float      # Arrival decay\n    Q: int        # Position limit\n\n\ndef compute_quotes(\n    mid: float,\n    inventory: int,\n    params: MarketMakerParams,\n    tick_size: float = 0.01,\n) -> Tuple[Optional[float], Optional[float]]:\n    quote_bid = inventory < params.Q\n    quote_ask = inventory > -params.Q\n\n    half_spread = (1 / params.gamma) * np.log(1 + params.gamma / params.k)\n    reservation = mid - inventory * params.gamma * params.sigma**2\n\n    bid = round((reservation - half_spread) / tick_size) * tick_size if quote_bid else None\n    ask = round((reservation + half_spread) / tick_size) * tick_size if quote_ask else None\n\n    return bid, ask\n\n\nparams = MarketMakerParams(sigma=0.02, gamma=0.1, k=1.5, Q=100)\nbid, ask = compute_quotes(mid=50.00, inventory=10, params=params)\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     }
+    ]
+   },
+   "media_entities": []
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

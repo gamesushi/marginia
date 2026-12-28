@@ -1,0 +1,833 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/systematicls/status/2009972444187218078",
+  "id": "2009972444187218078",
+  "text": "",
+  "raw_text": {
+   "text": "https://t.co/wt8AFEzFVe",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "systematicls",
+   "url": "https://x.com/systematicls",
+   "id": "1779775861589504000",
+   "followers": 62797,
+   "following": 78,
+   "likes": 10141,
+   "media_count": 369,
+   "name": "sysls",
+   "description": "All in @openforage. I thrived in all of the largest hedge funds managing systematic investment processes.",
+   "raw_description": {
+    "text": "All in @openforage. I thrived in all of the largest hedge funds managing systematic investment processes.",
+    "facets": []
+   },
+   "location": "",
+   "banner_url": "https://pbs.twimg.com/profile_banners/1779775861589504000/1761637086",
+   "avatar_url": "https://pbs.twimg.com/profile_images/1982988371661336578/b0SV2XPc_200x200.jpg",
+   "joined": "Mon Apr 15 07:36:59 +0000 2024",
+   "protected": false,
+   "website": {
+    "url": "http://www.systematiclongshort.com",
+    "display_url": "systematiclongshort.com"
+   },
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 13,
+  "retweets": 21,
+  "likes": 260,
+  "bookmarks": 460,
+  "quotes": 5,
+  "created_at": "Sat Jan 10 12:55:48 +0000 2026",
+  "created_timestamp": 1768049748,
+  "possibly_sensitive": false,
+  "views": 54759,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-01-10T12:55:48.000Z",
+   "modified_at": "2026-01-10T12:55:48.000Z",
+   "id": "2008068267840274432",
+   "title": "Introduction To Practical Portfolio Optimization",
+   "preview_text": "Introduction\nPortfolio optimisation for systematic trading comes down to one question: given expected returns and a covariance matrix, what weights maximise risk-adjusted return?\nToday we are going to",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABG94ZEsNa0AAKAAIYswi3adtwAAAA",
+    "media_id": "2008070052231434240",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 98.84,
+        "rgb": {
+         "blue": 1,
+         "green": 1,
+         "red": 1
+        }
+       },
+       {
+        "percentage": 0.8,
+        "rgb": {
+         "blue": 212,
+         "green": 215,
+         "red": 217
+        }
+       },
+       {
+        "percentage": 0.43,
+        "rgb": {
+         "blue": 104,
+         "green": 105,
+         "red": 105
+        }
+       }
+      ]
+     },
+     "original_img_height": 499,
+     "original_img_url": "https://pbs.twimg.com/media/G94ZEsNa0AACfWo.jpg",
+     "original_img_width": 1248
+    },
+    "media_key": "3_2008070052231434240"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7h8q8",
+      "text": "Introduction",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f6j71",
+      "text": "Portfolio optimisation for systematic trading comes down to one question: given expected returns and a covariance matrix, what weights maximise risk-adjusted return?",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 228,
+        "offset": 222,
+        "style": "Bold"
+       }
+      ],
+      "key": "ep21c",
+      "text": "Today we are going to show how to solve this using CVXPY, a Python library for convex optimisation. CVXPY works well for small problems but become slow at scale; they are not optimised for large-scale quadratic programs. In future articles, we will look at MOSEK, a commercial solver that runs 10-100x faster on portfolios with thousands of signals/positions. Later we will look to roll our own optimizers which are themselves 100x faster than Mosek.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 111,
+        "offset": 151,
+        "style": "Bold"
+       }
+      ],
+      "key": "bn6dn",
+      "text": "Today's article, like many others before it, is free and educational, and serves as a foundation for more complex and interesting articles after this. I would greatly appreciate if you would retweet this and share it with someone you think will benefit from this. I'll give some random retweets a free article of their choosing.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 11,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "bcrvn",
+      "text": "The Insight",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7622v",
+      "text": "Without burying the lead, the insight today is the following: ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7lep9",
+      "text": "Most material on Mean-Variance Optimisation (MVO) will tell you to perform portfolio optimization on instruments directly. You will then try to use historical returns and covariance matrices on instruments, and find that MVO is absolutely horrendously at giving you an \"optimal portfolio\".",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 57,
+        "offset": 162,
+        "style": "Bold"
+       }
+      ],
+      "key": "4u4c8",
+      "text": "You will correctly intuit that it is because historical returns for instruments are very noisy and not a good estimator for future returns of an instrument! And, your MVO is only as good as your estimated future returns!",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dr07u",
+      "text": "So, how do you solve this? Easy. Rather than performing MVO on your instruments, perform MVO on your signals! You've already done the work on making sure your signals are valid and statistically significant, so their signal to noise ratio is going to be magnitudes above individual instruments, which means their historical returns are going to be less poor of an estimator than individual instruments!",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 37,
+        "offset": 414,
+        "style": "Bold"
+       }
+      ],
+      "key": "4k93",
+      "text": "So then, suppose you have expected returns for 500 signals, how do you translate these into portfolio weights? The naive answer is to go long the positives and short the negatives. But this ignores correlations. Two signals with similar expected returns might be highly correlated: when one moves, the other moves with it. If you hold both at equal weights, your portfolio is far less diversified than it appears. You are doubling down on the same bet.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4u8u",
+      "text": "MVO solves this problem. Given the returns vector (expected returns) and a covariance matrix of your signals, MVO finds the weights that maximise the risk-adjusted return of your portfolio, accounting for returns, risks and correlations.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6h236",
+      "text": "A Short Plug",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 69,
+        "offset": 65,
+        "style": "Bold"
+       }
+      ],
+      "key": "ddf9u",
+      "text": "I'd like to take some time to answer a frequent question I get: \"How does your content differ from the myriad quant content out there?\"",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3nueg",
+      "text": "Well, it's simple and boils down to two simple things:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7sbhg",
+      "text": "I actually eat my own cooking. I've managed money at scale and quite successfully. I just so happen to be in my leaking alpha for clout capture era. I don't write about stuff I've never tried or thought deeply about. This means I do not flood you with BS.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ac9no",
+      "text": "My articles are going to be practical, to the point, and hopefully contains one insight that will make it useful. Most content are vacuous and do not contain any insights, therefore, they pad the content with \"proofs\", \"formulas\" and \"equations\". There is no need for that here. You will get the meat without the bones.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3qbt4",
+      "text": "What Is MVO?",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 86,
+        "offset": 35,
+        "style": "Bold"
+       }
+      ],
+      "key": "3p915",
+      "text": "MVO is the mathematical answer to “given my beliefs about returns and risk, what positions maximise risk-adjusted return?” ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "73c14",
+      "text": "The objective function looks like this:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "d3tic",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "adhf5",
+      "text": "MVO requires 3 inputs: ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5b775",
+      "text": "alpha is a vector that represents the expected returns for each signal ",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "avpn",
+      "text": "Sigma is the covariance matrix that describes how signals move together",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "116rn",
+      "text": "gamma is the risk aversion parameter that controls the return-vs-risk tradeoff",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8biv3",
+      "text": "w is what you are solving for, the portfolio weights (for each signal)",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cajig",
+      "text": "Alpha is your n-vector of expected returns, one number per signal. Sigma is n x n. In the objective function, the first term captures expected return. The second term penalises variance. Higher gamma means more risk-averse; lower gamma means more aggressive.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3c299",
+      "text": "The solution has an elegant closed form: w* ~ Sigma^-1 alpha. You can verify this by taking the derivative of the objective with respect to w and setting it to zero.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 227,
+        "offset": 210,
+        "style": "Bold"
+       }
+      ],
+      "key": "5l919",
+      "text": "What the solution is saying isn't ground breaking, just that positions scale with expected return strength, shrink for higher-variance signals, and adjust for correlations. However, THIS is the important part: when two signals have similar expected returns but high correlation, the optimizer reduces both positions compared to what it would hold if they were independent. MVO quantitatively avoids overconcentrating in correlated bets. There's a small fun fact Id like to throw in here that even if your signals were individually VERY STRONG, as long as they are correlated beyond a certain threshold, it is actually mathematically optimal to long one and short the other (I explain this in more detail in one other article)!",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9hvno",
+      "text": "Elegant as the closed form is, you will still need to understand solvers. Real MVO problems include constraints: position limits, exposure caps, turnover bounds. Once you add those, there is no closed-form solution. Understanding how to use solvers becomes essential.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cp7pn",
+      "text": "Why Signals Work Better Than Raw Returns",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8pcgj",
+      "text": "Coming back to the signals vs instruments argument, signals are the preferred inputs to MVO rather than raw historical returns because the expected returns on signals are significantly less noisy.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dogka",
+      "text": "Consider the difference: estimating the expected return on a single stock requires fighting through enormous noise. Daily stock returns have standard deviations around 2%, but daily expected returns are measured in ~10 basis points. The signal-to-noise ratio is brutal. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4j9bg",
+      "text": "A momentum signal, value signal, or ML forecast has already done the work of extracting a predictable pattern from this noise. The expected return on the signal is more stable than the expected return on any individual constituent.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4bn7r",
+      "text": "MVO then combines multiple signals optimally, accounting for their correlations. Asking “what is the expected return of Stock A?” is a fool’s errand. Asking “what is the expected return of my momentum signal?” is answerable because the signal has aggregated many stocks into a systematic pattern.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e7v3t",
+      "text": "What Is CVXPY and How It Works",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d8mri",
+      "text": "CVXPY is a Python library for convex optimisation. You describe the problem in mathematical syntax, and CVXPY calls an appropriate solver. The core pattern for MVO in CVXPY is five lines:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "6sbok",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "g1e5",
+      "text": "cp.Variable(n) declares your decision variable, the portfolio weights for your signals. cp.quad_form(w, Sigma) computes the quadratic form w^T Sigma w, your portfolio variance. CVXPY needs this special function because the solver must verify the matrix is positive semidefinite.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "epmgb",
+      "text": "Constraints are just list items. Want long-only? Add w >= 0. Want factor neutrality? Add F.T @ w == 0. The declarative style means the solver figures out how to satisfy all of them together.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d12eo",
+      "text": "What Is DCP?",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "l1er",
+      "text": "CVXPY doesn't just solve any math problem you throw at it. It enforces Disciplined Convex Programming (DCP), a set of rules that guarantee your problem is solvable. Think of DCP as a grammar checker for optimisation: before any solver runs, CVXPY parses your objective and constraints to verify they follow the rules. If they don't, it refuses to proceed.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ds4g1",
+      "text": "The practical rule to remember: equality constraints must be linear. You can write cp.sum(w) == 1 because summing variables is linear. You cannot write cp.norm(w, 1) == 1 because the L1 norm involves absolute values, which are nonlinear. CVXPY rejects the second before any solver sees it.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b3g5k",
+      "text": "Inequalities are more flexible. cp.norm(w, 1) <= 2 is fine: you can upper-bound nonlinear expressions. But the moment you write ==, CVXPY demands linearity.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "82re2",
+      "text": "Long Short Portfolios",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "aov3c",
+      "text": "The natural way to express a market-neutral portfolio is: weights sum to zero, gross exposure equals one. You might try:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 2,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "e96k6",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 55,
+        "offset": 88,
+        "style": "Bold"
+       }
+      ],
+      "key": "c3bjk",
+      "text": "The first constraint is affine (linear*). The second uses the L1 norm, which is convex. DCP rejects convex equality constraints, so this fails.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "afqkv",
+      "text": "Similarly, you might try cp.sum(cp.pos(w)) == 0.5 to force exactly 50% long exposure. But cp.pos(w) is max(w, 0), which is convex. Same problem.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "k7bj",
+      "text": "The decomposition trick sidesteps this by introducing auxiliary variables:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 3,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "90djv",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1jut",
+      "text": "Now every constraint is affine or a simple bound. cp.sum(w_long) == 0.5 works because w_long is just a variable, the sum of variables is affine. We have moved the nonlinearity into the structure of the problem rather than the constraints.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c54kh",
+      "text": "The position limits (w_long <= 0.05, w_short <= 0.05) serve double duty: they enforce diversification and prevent a subtle loophole where the optimiser could set w_long[i] = w_short[i] for the same signal, satisfying the budget constraints while keeping actual exposure near zero. With position limits, there is not enough room to game the formulation this way.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "abkq6",
+      "text": "Scaling To Large Universes",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7bt00",
+      "text": "How do we calculate the covariance matrix? Sample covariance is the starting point: take 252 trading days of returns and compute the outer product. For small universes (under 100 signals), this often works. For large universes, it fails badly because you have more parameters to estimate than data points. E.g. For 3000 signals, that is 9 million entries. Inverting it scales O(n^3).",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1ed44",
+      "text": "Factor models solve this by assuming returns are driven by a smaller set of common factors. The simplest approach is PCA on your return matrix: take the first k eigenvectors as factor returns. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8sibs",
+      "text": "The factor structure decomposes risk:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 4,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "6hfig",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a7b0m",
+      "text": "The solve time drops from O(n^3) to O(nk^2). For n=3000 and k=30, that is roughly 10,000x faster. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ct9tb",
+      "text": "We will explore this in more detail in later articles, but I wanted to get it out there that computational complexity of large MVO universes is going to be a pain in the butt once you become a serious user of it.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5i7m3",
+      "text": "Failure Modes of MVO",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4t58r",
+      "text": "MVO assumes your expected returns and covariance matrix are correct. They will never be. Correlations change. Volatilities spike. Regimes shift.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 34,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "bal5q",
+      "text": "Ill-defined correlation matrices. When you have more signals than observations, the sample covariance matrix is singular or numerically unstable. You cannot invert it. Even when invertible, small eigenvalues create enormous sensitivity to estimation noise. The solution is shrinkage estimators or factor models that reduce the effective number of parameters. Again, we will cover this in deep detail in future articles.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 39,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "9rlt0",
+      "text": "Estimation errors in expected returns. Small errors in alpha can cause large swings in optimal weights. MVO is notoriously sensitive to return forecasts. A 10 basis point change in expected return can flip a position from long to short. This is why ranking-based signals are preferred: only the ordering matters, not the absolute magnitudes. We've already covered this in some detail in previous articles.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 42,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "egrb1",
+      "text": "Estimation errors in covariance matrices. Historical sample covariance is backward-looking. When regime shifts occur, your estimated correlations are stale. If your signals are thematic, you can cluster them together and then do MVO on thematic clusters instead of individual signals. This is very powerful in practice.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 20,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "9p7ju",
+      "text": "MVO is single-period. Your alpha today is not your alpha next week. Multi-period extensions exist that address optimal trading trajectories, but they add complexity. We will discuss this in future articles as well.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3r2b",
+      "text": "Conclusion",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5888s",
+      "text": "MVO answers one question: given what you expect about returns and how they move together, what weights maximise risk-adjusted return? ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3n50r",
+      "text": "Rather than using instruments as an input, we argue that signals produce more stable expected returns than raw instruments, making MVO more reliable. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4fkkj",
+      "text": "Then, we show a practical way to implement MVO using CVXPY, which reduces the implementation to declaring your objective, listing your constraints, and calling solve().",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "4",
+      "value": {
+       "data": {
+        "entityKey": "cf2103e2-04e3-4e38-9b6b-4beb16c90dea",
+        "markdown": "```python\nSigma = F @ Sigma_tilde @ F.T + D\nWhere F is n x k, Sigma_tilde is k x k factor covariance, and D is diagonal idiosyncratic variance. \n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "entityKey": "e8a62276-c454-4f08-ad7d-6a2d5fc0f579",
+        "markdown": "```python\nimport cvxpy as cp\n\n# declares your decision variable\nw = cp.Variable(n)\n\n# portfolio expected returns\nret = alpha @ w\n\n# portfolio variance\nrisk = cp.quad_form(w, Sigma)\n\nprob = cp.Problem(\n    cp.Maximize(ret - gamma * risk),  # objective\n    [cp.sum(w) == 1, w >= 0] # constraints\n)\n\nprob.solve()\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "entityKey": "f0ec9286-6db2-49e0-8b56-6ccfc24e727c",
+        "markdown": "```python\nmaximize:\n     alpha^T w - gamma * w^T Sigma w\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "entityKey": "2267ecf0-af51-4b3f-b2ff-85f53774ac48",
+        "markdown": "```python\ncp.sum(w) == 0,           # dollar neutral - works fine\ncp.norm(w, 1) == 1.0,     # gross exposure = 100% - DCP violation\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "3",
+      "value": {
+       "data": {
+        "entityKey": "5252eaa7-34bb-4765-8b7b-9f104c70f70a",
+        "markdown": "```python\nw = cp.Variable(n)\nw_long = cp.Variable(n)\nw_short = cp.Variable(n)\n\nconstraints = [\n    w == w_long - w_short,    # decomposition\n    w_long >= 0,\n    w_short >= 0,\n    cp.sum(w_long) == 0.5,    # 50% long\n    cp.sum(w_short) == 0.5,   # 50% short\n    w_long <= 0.05,            # position limits\n    w_short <= 0.05,\n]\n```"
+       },
+       "mutability": "Mutable",
+       "type": "MARKDOWN"
+      }
+     }
+    ]
+   },
+   "media_entities": []
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

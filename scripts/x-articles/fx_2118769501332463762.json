@@ -1,0 +1,1069 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/UberEng/status/2118769501332463762",
+  "id": "2118769501332463762",
+  "text": "https://x.com/i/article/2118122264705347584",
+  "raw_text": {
+   "text": "https://t.co/XFWteI3jUO",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": [
+    {
+     "type": "url",
+     "indices": [
+      0,
+      23
+     ],
+     "original": "https://t.co/XFWteI3jUO",
+     "replacement": "https://x.com/i/article/2118122264705347584",
+     "display": "x.com/i/article/2118…"
+    }
+   ]
+  },
+  "author": {
+   "screen_name": "UberEng",
+   "url": "https://x.com/UberEng",
+   "id": "2573880420",
+   "followers": 92234,
+   "following": 5250,
+   "likes": 18686,
+   "media_count": 1547,
+   "name": "Uber Engineering",
+   "description": "Engineering @Uber, from practice to people.  \nhttp://eng.uber.com ✨",
+   "raw_description": {
+    "text": "Engineering @Uber, from practice to people.  \nhttps://t.co/iIenzuSNxH ✨",
+    "facets": [
+     {
+      "type": "url",
+      "indices": [
+       46,
+       69
+      ],
+      "original": "https://t.co/iIenzuSNxH",
+      "replacement": "http://eng.uber.com",
+      "display": "eng.uber.com"
+     }
+    ]
+   },
+   "location": "Global",
+   "banner_url": "https://pbs.twimg.com/profile_banners/2573880420/1722012204",
+   "avatar_url": "https://pbs.twimg.com/profile_images/1192909783856103427/6A4s8gW2_200x200.png",
+   "joined": "Wed Jun 18 01:32:29 +0000 2014",
+   "protected": false,
+   "website": null,
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "organization"
+   },
+   "avatar_color": null
+  },
+  "replies": 39,
+  "retweets": 130,
+  "likes": 1033,
+  "bookmarks": 2288,
+  "quotes": 34,
+  "created_at": "Fri Nov 06 18:16:28 +0000 2026",
+  "created_timestamp": 1793988988,
+  "possibly_sensitive": false,
+  "views": 144963,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-11-06T18:16:28.000Z",
+   "modified_at": "2026-11-13T17:35:00.000Z",
+   "id": "2118122264705347584",
+   "title": "Securing AI Agents: Lessons From Real-World Deployment",
+   "preview_text": "Introduction\nAgentic AI introduces a fundamentally different security model from traditional software. Unlike conventional services that execute predefined logic, agents dynamically reason over",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABHWUXQiKaQAAKAAIAAAAAmWpMZAAA",
+    "media_id": "2118124772563501056",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 78.57,
+        "rgb": {
+         "blue": 29,
+         "green": 17,
+         "red": 5
+        }
+       },
+       {
+        "percentage": 12.65,
+        "rgb": {
+         "blue": 29,
+         "green": 40,
+         "red": 1
+        }
+       },
+       {
+        "percentage": 3.88,
+        "rgb": {
+         "blue": 117,
+         "green": 113,
+         "red": 111
+        }
+       },
+       {
+        "percentage": 3.05,
+        "rgb": {
+         "blue": 64,
+         "green": 24,
+         "red": 33
+        }
+       },
+       {
+        "percentage": 0.57,
+        "rgb": {
+         "blue": 58,
+         "green": 84,
+         "red": 2
+        }
+       }
+      ]
+     },
+     "original_img_height": 793,
+     "original_img_url": "https://pbs.twimg.com/media/HWUXQiKaQAAW0tD.jpg",
+     "original_img_width": 1983
+    },
+    "media_key": "3_2118124772563501056"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ar2jb",
+      "text": "Introduction",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 3,
+        "offset": 587,
+        "style": "Italic"
+       }
+      ],
+      "key": "31tb1",
+      "text": "Agentic AI introduces a fundamentally different security model from traditional software. Unlike conventional services that execute predefined logic, agents dynamically reason over content from users, webpages, documents, tools, and other agents—and can translate that reasoning into real-world actions. This shifts part of the attack surface from traditional identity and API controls into the semantic layer, creating risks such as prompt injection, tool and memory poisoning, goal hijacking, behavioral drift, and hallucination-driven actions. Traditional authorization can determine who is allowed to act, but securing agentic systems requires answering a broader question: is the proposed action consistent with what the user requested, within the agent’s defined persona and intents, appropriate for the user’s role, and valid given the full session context—including the actions and decisions that preceded it?",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6uabl",
+      "text": "To address this challenge, we developed a defense-in-depth security framework spanning the full agent lifecycle: provisioning-time validation, runtime enforcement, and continuous assurance. The framework combines an agent registry, personas and explicit intents, constraints, tool and MCP validation, context-aware guardrails, and continuous red teaming with end-to-end observability and replay. At runtime, we introduced prompt provenance and evidence chaining to correlate privileged actions back to what the user actually requested, providing an additional defense against indirect prompt injection, goal hijacking, and unintended agent behavior.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "70ufc",
+      "text": "Securing agents requires more than adding guardrails; it requires designing security into the agent architecture itself. By sharing our framework, implementation approach, tradeoffs, and lessons learned, we aim to provide engineering teams with practical patterns for building these protections into agentic systems from the outset, rather than retrofitting them after agents reach production.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3ji6g",
+      "text": "Beyond Authorization: Governing Agent Behavior",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2aqmn",
+      "text": "We built this framework because traditional security controls weren’t designed to govern how AI agents reason and act at runtime. Identity and authorization systems can determine whether a user or service has permission to access a resource, but they can’t determine whether an agent’s proposed action is appropriate in context. As agents gained greater autonomy and access to production tools and sensitive data, we needed controls that could govern behavior, not just access, and continuously adapt as agents, capabilities, and attack techniques evolved.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5dvje",
+      "text": "Before developing the framework, our primary alternatives were traditional identity, authorization, and policy-enforcement controls supplemented by AI-specific point solutions. We evaluated several commercial AI security and guardrail platforms, including technologies designed to detect direct prompt injection, jailbreaks, unsafe content, and sensitive data exposure. We also considered traditional policy engines and authorization technologies for controlling access to tools and data. These technologies remain important parts of a defense-in-depth architecture, but none fully addressed the broader threat model we were trying to solve: an agent manipulated into an unintended action even when the user, agent, tool, and every API call are legitimately authorized.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "68hht",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c4epk",
+      "text": "This led us to reconsider the control model itself. Rather than attempting to identify and maintain detection rules for the near-infinite variations of direct and indirect prompt-injection attacks, we shifted toward semantic, behavior-based enforcement. The framework evaluates prompts and proposed actions against the agent's defined persona, permitted intents, semantic constraints, user context, and multi-turn session history. Actions that fall outside those boundaries can be denied regardless of whether the specific attack technique has been observed before. This adds a contextual decision layer that asks not only “Is this agent authorized to perform this action?” but also, “Should it, given what the user requested and everything that has happened in the session?”",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8bl3e",
+      "text": "Designing these controls for production introduced a second set of challenges. Security effectiveness had to be balanced against accuracy, latency, cost, developer experience, and agent autonomy. Stronger enforcement can reduce unsafe actions but also increase false blocks, so we moved away from uniform thresholds toward continuous, per-agent calibration based on each agent’s behavior and risk profile. Runtime evaluation also introduced latency and inference costs, leading us to establish strict latency budgets and favor small, specialized models over large general-purpose LLMs where possible.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3sl03",
+      "text": "Developer adoption was equally important. A technically strong control provides limited value if onboarding complexity or false positives encourage teams to bypass it, so we invested in automated onboarding and guardrail assignment to make the secure path the easiest path. We also found that generic controls could provide broad baseline coverage, but some of the strongest protections—particularly persona, intent, and semantic constraint enforcement—required deeper integration and understanding of each agent.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3289g",
+      "text": "These tradeoffs shaped the framework as much as the underlying security model. Our central lesson was that security, accuracy, latency, cost, agent autonomy, and developer experience can’t be optimized independently. Effective agent guardrails require treating them as a distributed systems and engineering problem as much as a security problem, with controls designed to operate continuously and reliably at production scale.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "21hgq",
+      "text": "Architecture",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 3,
+        "offset": 561,
+        "style": "Italic"
+       },
+       {
+        "length": 6,
+        "offset": 599,
+        "style": "Italic"
+       }
+      ],
+      "key": "ealt8",
+      "text": "Uber Secure AI is a defense-in-depth architecture that secures agents throughout their lifecycle across three integrated layers: provisioning-time validation, runtime enforcement, and continuous assurance. It’s built on a simple premise: traditional identity and authorization remain essential, but they’re no longer sufficient when software can reason over untrusted content, dynamically select tools, and take actions on a user's behalf. Agentic systems require an additional semantic and behavioral control layer that can determine not only whether an agent can perform an action, but whether it should perform that action given its defined purpose, the user's request and permissions, and the context of the session.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "4opf3",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 44,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "6biu",
+      "text": "Establishing the Agent's Behavioral Contract",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8cup4",
+      "text": "The architecture begins at provisioning, where the Uber AI Registry provides the authoritative record for an agent's identity, ownership, persona, permitted intents, constraints, dependencies, and risk tier. These properties collectively establish a behavioral contract describing what the agent is designed and permitted to do.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7spt6",
+      "text": "Rather than relying entirely on developers to declare that contract manually, Argus, our automated agent security analysis platform, analyzes the agent's source code, prompts, configurations, dependencies, exposed endpoints, and tool-invocation paths. This analysis identifies security weaknesses while also deriving structured intents from the agent's implementation, allowing declared behavior to be compared with observed capabilities.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f4f0i",
+      "text": "The same principle extends to the agent's supply chain. Third-party MCP servers and tools are evaluated using techniques such as static and dynamic analysis, software composition analysis, reputation signals, and semantic inspection of tool descriptions and metadata to identify vulnerabilities, indirect prompt injection, tool poisoning, and other malicious behavior. LLMs (Large Language Models) also undergo security evaluation before deployment, while monorepo scanning identifies unregistered agents, unauthorized MCP endpoints, and attempts to operate outside required security controls.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "oess",
+      "text": "Together, these capabilities establish what the agent is, what it is intended to do, which tools and resources it may use, and the security controls that must follow it into production.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 35,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "7bff4",
+      "text": "Extending a Familiar Security Model",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "edp03",
+      "text": "At runtime, the architecture builds on the familiar separation between policy administration, policy decision, and policy enforcement, but extends the policies from resource authorization into semantic behavior.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7j78h",
+      "text": "The AI Registry acts as the PAP (policy administration point), where agent policies, personas, intents, constraints, and required guardrails are defined and managed. AI Guard acts as the PDP (policy decision point), evaluating interactions and proposed actions against those policies. Agent Guard runtime hooks, along with enforcement logic integrated through LangFx or the AI Guard SDK, act as PEPs (policy enforcement points), invoking AI Guard at critical checkpoints and applying its verdict before an interaction or action is allowed to proceed.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "aptk9",
+      "text": "Conceptually, the model extends traditional authorization, as shown in Figure 3.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 2,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "27j8k",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 3,
+        "offset": 31,
+        "style": "Italic"
+       },
+       {
+        "length": 30,
+        "offset": 49,
+        "style": "Italic"
+       },
+       {
+        "length": 124,
+        "offset": 112,
+        "style": "Italic"
+       }
+      ],
+      "key": "eqcal",
+      "text": "Traditional controls establish who is acting and what resources they can access. The behavioral layer evaluates why the action is being taken, whether it’s consistent with the agent's purpose, and whether the current context supports it.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "eqiug",
+      "text": "An agent may therefore possess valid credentials to invoke a tool—and the user may legitimately have access to the underlying resource—while the specific action can still be denied because it falls outside the agent's defined intent or is inconsistent with the overall context.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 47,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "c611i",
+      "text": "Designing Runtime Security for Production Scale",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "482i8",
+      "text": "Because guardrail decisions occur directly in the agent’s execution path, performance is a core architectural requirement. Runtime controls must operate within a strict latency budget,  making it impractical to rely on general-purpose SaaS LLMs for every security decision, where network round trips and remote inference can introduce significant and unpredictable latency.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d6u6r",
+      "text": "Instead, AI Guard uses small, specialized models hosted locally, including models fine-tuned for specific guardrail functions, to keep inference close to the execution path and minimize response time. These models execute in parallel and, where appropriate, leverage in-memory vector search for low-latency semantic matching. By combining local inference with models optimized for narrowly defined security tasks, the architecture reduces latency and cost while allowing individual guardrails to be continuously calibrated to the behavior and risk profile of each agent.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 47,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "bedht",
+      "text": "Embedded Across Uber's AI and Engineering Stack",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f8usa",
+      "text": "Secure AI isn’t designed as a standalone security gateway that product teams must independently adopt. It’s embedded at common infrastructure points across Uber's existing AI development and engineering stack so that agents can inherit protections as they’re created, deployed, and operated.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a06el",
+      "text": "Integrations with Uber's code and no-code agent development platforms discover and register agents early in the development lifecycle, establishing identity, ownership, persona, intents, risk, and required controls. LangFx and the AI Guard SDK provide standard integration paths for applications to invoke AI Guard, while Agent Guard provides runtime interception and enforcement at agent and tool-execution boundaries.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1hd0",
+      "text": "AI-specific supply-chain defenses integrate with existing development and DevOps workflows to identify vulnerable or malicious dependencies, MCP servers, tools, and other risks before deployment. At runtime, AI Guard becomes a shared decision service for security, privacy, and safety policies across application, model, and tool checkpoints.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c68tr",
+      "text": "This approach makes agent security an inherited platform capability rather than an implementation responsibility repeated by every product team. Security follows the agent from registration and development through model interaction, tool execution, and production operation.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 42,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "947ek",
+      "text": "Closing the Loop with Continuous Assurance",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8l3oj",
+      "text": "The third layer of the architecture provides end-to-end observability, explainability, auditing, and replay across the complete execution chain, as shown in Figure 4.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 3,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "502r7",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "99j2t",
+      "text": "A unified execution trace connects agent actions, tool calls, and guardrail decisions so teams can understand what happened and the context behind it. Traces capture the metadata needed for troubleshooting and auditing, with prompt and response content included only when needed and sensitive information minimized or redacted. Access is restricted based on data sensitivity, and defined retention periods ensure traces are deleted when no longer needed.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4pucd",
+      "text": "Recorded interactions can subsequently be replayed against candidate guardrails and updated policies as new attacks emerge, allowing teams to evaluate security changes against real production behavior before enforcement. Automated threat modeling combines design information with source analysis to maintain a living view of the attack surface, which drives scenario-based penetration testing and continuous AI red teaming. Findings then feed back into agent risk scores, policies, model calibration, and guardrails.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4b8pd",
+      "text": "Development and Deployment Challenges",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cdvuo",
+      "text": "Moving AI guardrails from architecture into production exposed several practical challenges, particularly around accuracy, latency, developer adoption, and the limitations of generic controls. Addressing these issues required us to evolve the platform based on real production behavior.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 39,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "4cfb7",
+      "text": "Balancing False Blocks and False Allows",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b0rou",
+      "text": "Persona and intent enforcement required finding the right balance between overly restrictive policies that disrupted legitimate activity and overly broad policies that weakened protection. We addressed this through shadow-mode deployment, traffic replay, and per-agent calibration, allowing teams to measure false blocks and false allows against real behavior, tune intents and constraints, and validate changes before enforcement.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 24,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "3lnng",
+      "text": "Reducing Runtime Latency",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e7j1r",
+      "text": "Layering static, contextual, and semantic guardrails introduced measurable latency into user-facing workflows. Rather than executing controls sequentially, we parallelized guardrail evaluation and shifted appropriate decisions from large general-purpose LLMs to smaller, specialized models. This reduced  latency and inference cost while helping maintain round-trip latency goals.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 27,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "1p1l0",
+      "text": "Reducing Developer Friction",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8n188",
+      "text": "Requiring teams to manually register agents, define personas and intents, assign guardrails, and test policies created significant onboarding overhead. We automated much of this process through Argus, which analyzes agent code, prompts, configurations, dependencies, and tool paths to pre-generate personas and intents. Teams can then review and refine these outputs rather than starting from scratch, making the secure path significantly easier to adopt and maintain.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 30,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "7cd2k",
+      "text": "Moving Beyond Generic Controls",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8f84t",
+      "text": "We found that uniform guardrails and static thresholds couldn’t account for the different purposes, behaviors, tools, and risk profiles of individual agents. We moved to agent-specific personas, intents, constraints, and risk-based calibration, continuously informed by production telemetry, replay, and testing. This made enforcement more contextual and precise, strengthening protection against behavioral manipulation without unnecessarily restricting legitimate agent behavior.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d3h00",
+      "text": "Next Steps",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bf26k",
+      "text": "The next phase of Secure AI will extend the framework beyond its initial focus on first-party and third-party agents and strengthen defenses against increasingly sophisticated agentic attacks. We’ll expand Prompt Provenance and Evidence Chaining to defend against indirect prompt injection, advance semantic constraints and operating principles to better govern agent behavior, and continue reducing latency, false blocks, and false allows through specialized models and per-agent calibration. We’ll also further automate agent discovery, registration, persona and intent generation, guardrail assignment, red teaming, and regression testing—making security increasingly transparent to developers while enabling protections to continuously evolve as new attacks emerge.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3qapp",
+      "text": "Conclusion",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dfmoe",
+      "text": "Core security, safety, and privacy guardrails were in place from the start for both first-party and third-party agents at Uber. Building on that foundation, additional layers of control—including advanced guardrails such as PersonaGuard and end-to-end visibility into agent activity—further strengthened our security posture. These controls reduced risk and raised the cost of exploitation, but did not eliminate it. Guardrails helped mitigate known threat patterns, while their effectiveness against new prompt injection and manipulation techniques remained less predictable.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fkll1",
+      "text": "The most effective mitigation we found was also the least glamorous: restricting agents to explicit intents and constraints that tightly govern what may happen and under what conditions. It substantially reduced the ability to act on manipulated instructions, at the cost of some of the flexibility that makes autonomous designs attractive in the first place. That tradeoff is real, and worth making today.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "baem6",
+      "text": "As agents take on longer and more autonomous workflows, traditional forms of human oversight must be complemented by increasingly robust, automated controls.  Personas, scoped intents, constraints, and provenance mechanisms provide important additional safeguards as agent autonomy increases. Constraints bind each action to the conditions that make it legitimate. Operating principles govern the goal-seeking behavior that grows more consequential the longer an agent runs unattended. Provenance and evidence chaining keep every step of a long sequence traceable to something a person actually asked for. These four aren’t scaffolding we expect to remove as models improve—they’re the controls we expect to matter most as autonomy increases.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "apnjv",
+      "text": "Durable protection will require defense at both layers: stronger safeguards built into the models themselves, complemented by the agent-level controls described here.  Because agentic AI presents evolving security threats, effective protection requires layered defenses, ongoing evaluation, and continuous improvement.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9ldnb",
+      "text": "This blog is the first in a series. In future blogs, we’ll describe the design and implementation of  individual controls: Agent Persona, Context-Aware Guardrails, and End-to-End Observability, as well as intent filtering, constraints, prompt provenance, and secure onboarding.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f8u84",
+      "text": "Acknowledgments",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8m9r3",
+      "text": "Secure AI is the result of a collective effort across many teams and engineers who helped turn the vision into a production-ready security architecture at Uber scale. We’d like to thank the core team (Lei Sun, Junyan Guo, Yuqing Wu, Alon Levy, Amy Zuo, Mitch Strong, Jonathan McClanahan, Vaibhav Prakash, Arnab Chakraborty, Bijeeta Pal, Howard Yu, Junhee Lee, Omar Abosamaha, Sridhar Reddy Maddireddy, Yuxin Duan, Zoltan Puha, Navanit Tikare, Neelima Kumar, Artur Myseliuk, Gang Li, Jyoti Grewal, Tianyi Zhang and Wei Liu) and our many partners (Raghav Gupta, Sameera Poduri, Mohammad Islam, Uday Kiran Medisetty, and Gaurav Bansal) who contributed their expertise, innovation, and engineering effort across the various components of Secure AI.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "hdff",
+      "text": "Cover Photo Attribution: Generated using ChatGPT",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4l8im",
+      "text": "By: Sean Tout, Max Zhurovich, and Adi Raghavendra",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 0,
+         "text": "https://www.uber.com/us/en/blog/securing-ai-agents/",
+         "toIndex": 51
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6m5g6",
+      "text": "https://www.uber.com/us/en/blog/securing-ai-agents/",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "caption": "Figure 1 : Extending access controls with behavioral enforcement to ensure AI agents act as intended.",
+        "entityKey": "87539a2f-8445-4d39-8d56-569bac45865d",
+        "mediaItems": [
+         {
+          "localMediaId": "8",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2118390013226606592"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "caption": "Figure 2 : A three-layer architecture securing AI agents from provisioning and runtime enforcement through continuous assurance.",
+        "entityKey": "29d96b14-615c-457f-89bb-68995c9a2682",
+        "mediaItems": [
+         {
+          "localMediaId": "10",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2118390134265765888"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "caption": "Figure 3 : Extending access control to evaluate not just who and what, but why and whether an action is appropriate.",
+        "entityKey": "ef8d89d4-f14b-4424-8ad2-37facd9a00ac",
+        "mediaItems": [
+         {
+          "localMediaId": "12",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2118390282358247424"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "3",
+      "value": {
+       "data": {
+        "caption": "Figure 4 : Continuous assurance unifies execution telemetry, replay, threat modeling, and red teaming into a feedback loop.",
+        "entityKey": "142d4ce0-4691-4253-9c25-7deef7295c97",
+        "mediaItems": [
+         {
+          "localMediaId": "14",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2118390380077129728"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     }
+    ]
+   },
+   "media_entities": [
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHWYIfkobYAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2118390013226606592",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 96.43,
+         "rgb": {
+          "blue": 240,
+          "green": 240,
+          "red": 240
+         }
+        },
+        {
+         "percentage": 1.62,
+         "rgb": {
+          "blue": 172,
+          "green": 173,
+          "red": 225
+         }
+        },
+        {
+         "percentage": 1.12,
+         "rgb": {
+          "blue": 179,
+          "green": 200,
+          "red": 175
+         }
+        },
+        {
+         "percentage": 0.48,
+         "rgb": {
+          "blue": 128,
+          "green": 123,
+          "red": 129
+         }
+        },
+        {
+         "percentage": 0.21,
+         "rgb": {
+          "blue": 39,
+          "green": 40,
+          "red": 162
+         }
+        }
+       ]
+      },
+      "original_img_height": 613,
+      "original_img_url": "https://pbs.twimg.com/media/HWYIfkobYAAUGw3.jpg",
+      "original_img_width": 1790
+     },
+     "media_key": "3_2118390013226606592"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHWYImniaYAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2118390134265765888",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 89.85,
+         "rgb": {
+          "blue": 248,
+          "green": 243,
+          "red": 236
+         }
+        },
+        {
+         "percentage": 6.47,
+         "rgb": {
+          "blue": 252,
+          "green": 228,
+          "red": 237
+         }
+        },
+        {
+         "percentage": 2.22,
+         "rgb": {
+          "blue": 235,
+          "green": 203,
+          "red": 162
+         }
+        },
+        {
+         "percentage": 0.92,
+         "rgb": {
+          "blue": 184,
+          "green": 210,
+          "red": 169
+         }
+        },
+        {
+         "percentage": 0.25,
+         "rgb": {
+          "blue": 189,
+          "green": 114,
+          "red": 144
+         }
+        }
+       ]
+      },
+      "original_img_height": 1024,
+      "original_img_url": "https://pbs.twimg.com/media/HWYImniaYAAIzmh.jpg",
+      "original_img_width": 1536
+     },
+     "media_key": "3_2118390134265765888"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHWYIvPOaUAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2118390282358247424",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 78.07,
+         "rgb": {
+          "blue": 252,
+          "green": 243,
+          "red": 236
+         }
+        },
+        {
+         "percentage": 17.66,
+         "rgb": {
+          "blue": 225,
+          "green": 247,
+          "red": 253
+         }
+        },
+        {
+         "percentage": 1.67,
+         "rgb": {
+          "blue": 238,
+          "green": 210,
+          "red": 216
+         }
+        },
+        {
+         "percentage": 0.63,
+         "rgb": {
+          "blue": 153,
+          "green": 189,
+          "red": 146
+         }
+        },
+        {
+         "percentage": 0.34,
+         "rgb": {
+          "blue": 117,
+          "green": 192,
+          "red": 221
+         }
+        }
+       ]
+      },
+      "original_img_height": 488,
+      "original_img_url": "https://pbs.twimg.com/media/HWYIvPOaUAAN-3_.jpg",
+      "original_img_width": 2076
+     },
+     "media_key": "3_2118390282358247424"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHWYI07QaIAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2118390380077129728",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 89.85,
+         "rgb": {
+          "blue": 248,
+          "green": 243,
+          "red": 236
+         }
+        },
+        {
+         "percentage": 6.47,
+         "rgb": {
+          "blue": 252,
+          "green": 228,
+          "red": 237
+         }
+        },
+        {
+         "percentage": 2.22,
+         "rgb": {
+          "blue": 235,
+          "green": 203,
+          "red": 162
+         }
+        },
+        {
+         "percentage": 0.92,
+         "rgb": {
+          "blue": 184,
+          "green": 210,
+          "red": 169
+         }
+        },
+        {
+         "percentage": 0.25,
+         "rgb": {
+          "blue": 189,
+          "green": 114,
+          "red": 144
+         }
+        }
+       ]
+      },
+      "original_img_height": 1024,
+      "original_img_url": "https://pbs.twimg.com/media/HWYI07QaIAAq3zj.jpg",
+      "original_img_width": 1536
+     },
+     "media_key": "3_2118390380077129728"
+    }
+   ]
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

@@ -1,0 +1,930 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/DanHollick/status/2010624428057510083",
+  "id": "2010624428057510083",
+  "text": "",
+  "raw_text": {
+   "text": "https://t.co/bcM1YrDraO",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "DanHollick",
+   "url": "https://x.com/DanHollick",
+   "id": "77954485",
+   "followers": 54608,
+   "following": 428,
+   "likes": 14823,
+   "media_count": 1048,
+   "name": "Dan Hollick",
+   "description": "Writing a book about software.\nDesign engineer @SpaceXSI (@cursor_ai)\nprev:  @tailwindcss, @raycast",
+   "raw_description": {
+    "text": "Writing a book about software.\nDesign engineer @SpaceXSI (@cursor_ai)\nprev:  @tailwindcss, @raycast",
+    "facets": []
+   },
+   "location": "JHB → OSL→ LDN ",
+   "banner_url": "https://pbs.twimg.com/profile_banners/77954485/1581577842",
+   "avatar_url": "https://pbs.twimg.com/profile_images/1617190243454550016/f2azHnFh_200x200.jpg",
+   "joined": "Mon Sep 28 07:41:04 +0000 2009",
+   "protected": false,
+   "website": {
+    "url": "https://www.makingsoftware.com/",
+    "display_url": "makingsoftware.com"
+   },
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 1,
+  "retweets": 7,
+  "likes": 209,
+  "bookmarks": 141,
+  "quotes": 1,
+  "created_at": "Mon Jan 12 08:06:33 +0000 2026",
+  "created_timestamp": 1768205193,
+  "possibly_sensitive": false,
+  "views": 23642,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-01-12T08:06:33.000Z",
+   "modified_at": "2026-01-12T08:06:33.000Z",
+   "id": "2009158210922364928",
+   "title": "SVG `fill-rule` and the point-in-polygon problem.",
+   "preview_text": "Have you ever wondered why the values for the SVG `fill-rule` attribute are so weird? What does `non-zero`  and `even-odd` actually mean? Well it turns out that it changes the point-in-polygon",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABG+O63KVWkAAKAAIAAAAABKV9tQAA",
+    "media_id": "2009655315566858240",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 94,
+        "rgb": {
+         "blue": 255,
+         "green": 255,
+         "red": 255
+        }
+       },
+       {
+        "percentage": 4.41,
+        "rgb": {
+         "blue": 132,
+         "green": 224,
+         "red": 246
+        }
+       },
+       {
+        "percentage": 1.56,
+        "rgb": {
+         "blue": 182,
+         "green": 222,
+         "red": 232
+        }
+       },
+       {
+        "percentage": 0.52,
+        "rgb": {
+         "blue": 246,
+         "green": 229,
+         "red": 224
+        }
+       }
+      ]
+     },
+     "original_img_height": 960,
+     "original_img_url": "https://pbs.twimg.com/media/G-O63KVWkAAE7m9.jpg",
+     "original_img_width": 2400
+    },
+    "media_key": "3_2009655315566858240"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "aadnf",
+      "text": "Have you ever wondered why the values for the SVG `fill-rule` attribute are so weird? What does `non-zero`  and `even-odd` actually mean? Well it turns out that it changes the point-in-polygon algorithm used to figure out which areas to fill in.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "fhai1",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 11,
+        "offset": 237,
+        "style": "Bold"
+       },
+       {
+        "length": 14,
+        "offset": 253,
+        "style": "Bold"
+       },
+       {
+        "length": 11,
+        "offset": 270,
+        "style": "Bold"
+       }
+      ],
+      "key": "6i5qn",
+      "text": "I'm simplifying this part but basically when we need to determine the area of an arbitrary polygon we do so by testing if a given point falls within that polygon. There are two commonly used approaches to this point-in-polygon problem:  ray-casting and winding number.\n\nRay-casting works by casting a ray from our point out in a random direction to infinity (in practice, we just make sure it is very long) and count the number of times the ray intersects our polygon. If our point is outside the polygon, the ray will intersect it an even number of times and if it is outside it will intersect an odd number of times. This concept is known as the Jordan Curve theorem in mathematics.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "9o4mm",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "25kj6",
+      "text": "This is what `even-odd` is doing - only filling in the odd areas and leaving the even areas as holes in self intersecting polygons. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 2,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "705ec",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6h17q",
+      "text": "Ray-casting can struggle when the ray aligns perfectly to an edge, so we typically have to cast multiple rays to be confident in our result.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 3,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "8ki66",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 15,
+        "offset": 8,
+        "style": "Bold"
+       }
+      ],
+      "key": "2f1qb",
+      "text": "Next is winding number. Put simply, the winding number tells us if a given point falls within a closed shape based on how many times the curve wraps counter clockwise around that point. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 4,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "140av",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4sed9",
+      "text": "If the winding number is zero, the point is outside the closed curve and any other number means it is inside. A negative number just indicates a clockwise counting direction. \n\nTypically we'll use something like Sunday's winding number algorithm to calculate the winding number of a given point. This also works by casting a ray, this time horizontally, and counting the number of intersections.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 5,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "f508e",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dttgj",
+      "text": "The difference is we add 1 to our winding number if the ray intersects with an upward edge and subtract 1 if the edge is going downwards.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "famls",
+      "text": "This is what `non-zero` is doing - filling in areas where the winding number is greater than 0, which includes these self intersecting areas. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 6,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "b7h2v",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "528d",
+      "text": "If it hits a perfectly aligned edge we look at the edges next door. If the preceding edge is going up we add 0.5 and if it's going down we subtract 0.5. We then do the same for the proceeding edge.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 7,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "418m5",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5aeo2",
+      "text": "This point-in-polygon stuff also forms the basis for how we calculate the areas when performing Boolean operations on two shapes and there are a ton of fascinating algorithms we use for that. ",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 8,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "5o50t",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 9,
+        "length": 15,
+        "offset": 78
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "b4q4o",
+      "text": "I've just finished writing about those for the Boolean Operations chapter for making software. It's not going to be a free one, so if you want to read it make sure you sign up to the mailing list for when it launches.\n",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 10,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "2347f",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "561ar",
+      "text": "",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "8",
+      "value": {
+       "data": {
+        "entityKey": "455fcc64-7764-4414-be8c-875a8e5698a4",
+        "mediaItems": [
+         {
+          "localMediaId": "10",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2009926614826524672"
+         },
+         {
+          "localMediaId": "11",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2009926614742634496"
+         },
+         {
+          "localMediaId": "12",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2009926614793019392"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "4",
+      "value": {
+       "data": {
+        "entityKey": "1f3200a3-3fad-4f1c-9492-3d6136b8e117",
+        "mediaItems": [
+         {
+          "localMediaId": "9",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2009656009296388096"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "9",
+      "value": {
+       "data": {
+        "entityKey": "edbbec4f-1bd6-499f-bde6-7c4d9c17c7e6",
+        "url": "https://www.makingsoftware.com/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "5",
+      "value": {
+       "data": {
+        "entityKey": "78fa6500-ce91-4d9e-b0d1-f1877cf14fa4",
+        "mediaItems": [
+         {
+          "localMediaId": "11",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2009656185184522240"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "10",
+      "value": {
+       "data": {
+        "entityKey": "28b90838-d4be-4acf-88a4-973df9018ea0",
+        "mediaItems": [
+         {
+          "localMediaId": "18",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2009928101359185920"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "6",
+      "value": {
+       "data": {
+        "entityKey": "5d4b49bd-39b4-44bc-ae00-d69fdfa3176f",
+        "mediaItems": [
+         {
+          "localMediaId": "21",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2009659128315035648"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "entityKey": "308e2c0e-67ce-4d71-a75b-65a1101c3f07",
+        "mediaItems": [
+         {
+          "localMediaId": "3",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2009655575185952768"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "entityKey": "4f2d90df-c358-4d62-b543-297122f25325",
+        "mediaItems": [
+         {
+          "localMediaId": "25",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2009662156149506061"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "entityKey": "2c4f0c76-f455-4ac8-b9e5-810fae7ba8b1",
+        "mediaItems": [
+         {
+          "localMediaId": "19",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2009658622771392513"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "7",
+      "value": {
+       "data": {
+        "entityKey": "cd6b48aa-289d-4f70-baca-b17c09d30a73",
+        "mediaItems": [
+         {
+          "localMediaId": "13",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2009656344601575424"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "3",
+      "value": {
+       "data": {
+        "entityKey": "5c2b8322-a670-43aa-a7f0-1fae1324f0cf",
+        "mediaItems": [
+         {
+          "localMediaId": "5",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2009655677568843776"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     }
+    ]
+   },
+   "media_entities": [
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABG+Sxm21WoAAKAAIAAAAABKV9tQAA",
+     "media_id": "2009926614826524672",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 100,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        }
+       ]
+      },
+      "original_img_height": 722,
+      "original_img_url": "https://pbs.twimg.com/media/G-Sxm21WoAAaui-.jpg",
+      "original_img_width": 2400
+     },
+     "media_key": "3_2009926614826524672"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABG+O7px6XEAAKAAIAAAAABKV9tQAA",
+     "media_id": "2009656185184522240",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.89,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        }
+       ]
+      },
+      "original_img_height": 630,
+      "original_img_url": "https://pbs.twimg.com/media/G-O7px6XEAABu-L.jpg",
+      "original_img_width": 2400
+     },
+     "media_key": "3_2009656185184522240"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABG+Sxm2tXYAAKAAIAAAAABKV9tQAA",
+     "media_id": "2009926614793019392",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 100,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        }
+       ]
+      },
+      "original_img_height": 722,
+      "original_img_url": "https://pbs.twimg.com/media/G-Sxm2tXYAAmoNS.png",
+      "original_img_width": 2400
+     },
+     "media_key": "3_2009926614793019392"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABG+O93qoW8AEKAAIAAAAABKV9tQAA",
+     "media_id": "2009658622771392513",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 95.15,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 4.28,
+         "rgb": {
+          "blue": 133,
+          "green": 226,
+          "red": 249
+         }
+        },
+        {
+         "percentage": 0.43,
+         "rgb": {
+          "blue": 171,
+          "green": 215,
+          "red": 225
+         }
+        }
+       ]
+      },
+      "original_img_height": 788,
+      "original_img_url": "https://pbs.twimg.com/media/G-O93qoW8AEv2L2.png",
+      "original_img_width": 2400
+     },
+     "media_key": "3_2009658622771392513"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABG+PBFVfWQA0KAAIAAAAABKV9tQAA",
+     "media_id": "2009662156149506061",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 88.41,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 10.68,
+         "rgb": {
+          "blue": 133,
+          "green": 228,
+          "red": 252
+         }
+        },
+        {
+         "percentage": 0.67,
+         "rgb": {
+          "blue": 175,
+          "green": 215,
+          "red": 224
+         }
+        }
+       ]
+      },
+      "original_img_height": 788,
+      "original_img_url": "https://pbs.twimg.com/media/G-PBFVfWQA0GRx0.png",
+      "original_img_width": 2400
+     },
+     "media_key": "3_2009662156149506061"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABG+O7MO5WgAAKAAIAAAAABKV9tQAA",
+     "media_id": "2009655677568843776",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.95,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        }
+       ]
+      },
+      "original_img_height": 630,
+      "original_img_url": "https://pbs.twimg.com/media/G-O7MO5WgAAY4NT.jpg",
+      "original_img_width": 2400
+     },
+     "media_key": "3_2009655677568843776"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABG+Sxm2hWkAAKAAIAAAAABKV9tQAA",
+     "media_id": "2009926614742634496",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 100,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        }
+       ]
+      },
+      "original_img_height": 758,
+      "original_img_url": "https://pbs.twimg.com/media/G-Sxm2hWkAAOewr.png",
+      "original_img_width": 2400
+     },
+     "media_key": "3_2009926614742634496"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABG+O7GRfXkAAKAAIAAAAABKV9tQAA",
+     "media_id": "2009655575185952768",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.93,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        }
+       ]
+      },
+      "original_img_height": 630,
+      "original_img_url": "https://pbs.twimg.com/media/G-O7GRfXkAAHA_q.jpg",
+      "original_img_width": 2400
+     },
+     "media_key": "3_2009655575185952768"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABG+O+VF7WwAAKAAIAAAAABKV9tQAA",
+     "media_id": "2009659128315035648",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 92.84,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 6.44,
+         "rgb": {
+          "blue": 132,
+          "green": 227,
+          "red": 251
+         }
+        },
+        {
+         "percentage": 0.71,
+         "rgb": {
+          "blue": 187,
+          "green": 220,
+          "red": 228
+         }
+        }
+       ]
+      },
+      "original_img_height": 788,
+      "original_img_url": "https://pbs.twimg.com/media/G-O-VF7WwAAANuI.jpg",
+      "original_img_width": 2400
+     },
+     "media_key": "3_2009659128315035648"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABG+O7zDyWQAAKAAIAAAAABKV9tQAA",
+     "media_id": "2009656344601575424",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.98,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        }
+       ]
+      },
+      "original_img_height": 630,
+      "original_img_url": "https://pbs.twimg.com/media/G-O7zDyWQAAUhHE.png",
+      "original_img_width": 2400
+     },
+     "media_key": "3_2009656344601575424"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABG+O7firXIAAKAAIAAAAABKV9tQAA",
+     "media_id": "2009656009296388096",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 98.72,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 1.15,
+         "rgb": {
+          "blue": 255,
+          "green": 198,
+          "red": 185
+         }
+        }
+       ]
+      },
+      "original_img_height": 884,
+      "original_img_url": "https://pbs.twimg.com/media/G-O7firXIAACbfh.png",
+      "original_img_width": 2400
+     },
+     "media_key": "3_2009656009296388096"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABG+Sy9YmW8AAKAAIAAAAABKV9tQAA",
+     "media_id": "2009928101359185920",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 95.6,
+         "rgb": {
+          "blue": 252,
+          "green": 251,
+          "red": 252
+         }
+        },
+        {
+         "percentage": 3.64,
+         "rgb": {
+          "blue": 239,
+          "green": 139,
+          "red": 75
+         }
+        },
+        {
+         "percentage": 0.57,
+         "rgb": {
+          "blue": 234,
+          "green": 178,
+          "red": 143
+         }
+        }
+       ]
+      },
+      "original_img_height": 2138,
+      "original_img_url": "https://pbs.twimg.com/media/G-Sy9YmW8AACJDD.jpg",
+      "original_img_width": 2664
+     },
+     "media_key": "3_2009928101359185920"
+    }
+   ]
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

@@ -1,0 +1,219 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/trq212/status/2011523109871108570",
+  "id": "2011523109871108570",
+  "text": "",
+  "raw_text": {
+   "text": "https://t.co/X2iu8WdIb8",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "trq212",
+   "url": "https://x.com/trq212",
+   "id": "352806502",
+   "followers": 445466,
+   "following": 2104,
+   "likes": 90489,
+   "media_count": 566,
+   "name": "Thariq",
+   "description": "at your service @openai, formerly Claude Code @anthropicai",
+   "raw_description": {
+    "text": "at your service @openai, formerly Claude Code @anthropicai",
+    "facets": []
+   },
+   "location": "SF via Toronto",
+   "banner_url": "https://pbs.twimg.com/profile_banners/352806502/1777535100",
+   "avatar_url": "https://pbs.twimg.com/profile_images/1976939058741039104/r3GgzqRh_200x200.jpg",
+   "joined": "Thu Aug 11 03:16:59 +0000 2011",
+   "protected": false,
+   "website": {
+    "url": "http://thariq.io",
+    "display_url": "thariq.io"
+   },
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 203,
+  "retweets": 466,
+  "likes": 4747,
+  "bookmarks": 4826,
+  "quotes": 235,
+  "created_at": "Wed Jan 14 19:37:36 +0000 2026",
+  "created_timestamp": 1768419456,
+  "possibly_sensitive": false,
+  "views": 2248502,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-01-14T19:37:36.000Z",
+   "modified_at": "2026-01-14T19:41:20.000Z",
+   "id": "2011507229279825920",
+   "title": "Tool Search now in Claude Code",
+   "preview_text": "Today we're rolling out MCP Tool Search for Claude Code. \n\nAs MCP has grown to become a more popular protocol and agents have become more capable, we've found that MCP servers may have up to 50+ tools",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABG+pdJX0awAAKAAIAAAAAFQdmZgAA",
+    "media_id": "2011522599168425984",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 99.14,
+        "rgb": {
+         "blue": 29,
+         "green": 24,
+         "red": 21
+        }
+       },
+       {
+        "percentage": 0.58,
+        "rgb": {
+         "blue": 123,
+         "green": 119,
+         "red": 118
+        }
+       },
+       {
+        "percentage": 0.14,
+        "rgb": {
+         "blue": 61,
+         "green": 26,
+         "red": 41
+        }
+       },
+       {
+        "percentage": 0.12,
+        "rgb": {
+         "blue": 21,
+         "green": 57,
+         "red": 69
+        }
+       }
+      ]
+     },
+     "original_img_height": 452,
+     "original_img_url": "https://pbs.twimg.com/media/G-pdJX0awAAuVxO.jpg",
+     "original_img_width": 1130
+    },
+    "media_key": "3_2011522599168425984"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4dmhm",
+      "text": "Today we're rolling out MCP Tool Search for Claude Code. \n\nAs MCP has grown to become a more popular protocol and agents have become more capable, we've found that MCP servers may have up to 50+ tools and take up a large amount of context.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "40g5p",
+      "text": "Tool Search allows Claude Code to dynamically load tools into context when MCP tools would otherwise take up a lot of context.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 14,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "1hn2r",
+      "text": "How it works:\n- Claude Code detects when your MCP tool descriptions would use more than 10% of context\n- When triggered, tools are loaded via search instead of preloaded\n\nOtherwise,  MCP tools work exactly as before.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 28,
+        "offset": 60
+       },
+       {
+        "key": 1,
+        "length": 27,
+        "offset": 451
+       }
+      ],
+      "inlineStyleRanges": [
+       {
+        "length": 30,
+        "offset": 160,
+        "style": "Bold"
+       },
+       {
+        "length": 30,
+        "offset": 371,
+        "style": "Bold"
+       },
+       {
+        "length": 38,
+        "offset": 562,
+        "style": "Bold"
+       }
+      ],
+      "key": "aene1",
+      "text": "This resolves one of our most-requested features on GitHub: lazy loading for MCP servers. Users were documenting setups with 7+ servers consuming 67k+ tokens.\n\nIf you're making a MCP server\nThings are mostly the same, but the \"server instructions\" field becomes more useful with tool search enabled. It helps Claude know when to search for your tools, similar to skills\n\nIf you're making a MCP client\nWe highly suggest implementing the ToolSearchTool, you can find the docs here. We implemented it with a custom search function to make it work for Claude Code.\n\nWhat about programmatic tool calling?\nWe experimented with doing programmatic tool calling such that MCP tools could be composed with each other via code. While we will continue to explore this in the future, we felt the most important need was to get Tool Search out to reduce context usage.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a9too",
+      "text": "Tell us what you think here or on Github as you see the ToolSearchTool work.",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "url": "https://github.com/anthropics/claude-code/issues/7336"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     }
+    ]
+   },
+   "media_entities": []
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

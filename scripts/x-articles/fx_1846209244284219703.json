@@ -1,0 +1,1092 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/mattshumer_/status/1846209244284219703",
+  "id": "1846209244284219703",
+  "text": "",
+  "raw_text": {
+   "text": "https://t.co/XZIjbIVfps",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "mattshumer_",
+   "url": "https://x.com/mattshumer_",
+   "id": "1194889317388374016",
+   "followers": 411235,
+   "following": 1670,
+   "likes": 11193,
+   "media_count": 1029,
+   "name": "Matt Shumer",
+   "description": "Commander of the Swarm. Investor in @Etched @Spawn @DaytonaIO @OpenRouter + more. Prev: CEO @HyperWriteAI\n\nPartner: sponsor@somethingbig.ai",
+   "raw_description": {
+    "text": "Commander of the Swarm. Investor in @Etched @Spawn @DaytonaIO @OpenRouter + more. Prev: CEO @HyperWriteAI\n\nPartner: sponsor@somethingbig.ai",
+    "facets": []
+   },
+   "location": "",
+   "banner_url": "https://pbs.twimg.com/profile_banners/1194889317388374016/1605142094",
+   "avatar_url": "https://pbs.twimg.com/profile_images/1490950574090571778/BtgOaqUP_200x200.jpg",
+   "joined": "Thu Nov 14 08:06:43 +0000 2019",
+   "protected": false,
+   "website": {
+    "url": "https://intro.co/mattshumer",
+    "display_url": "intro.co/mattshumer"
+   },
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 70,
+  "retweets": 39,
+  "likes": 713,
+  "bookmarks": 563,
+  "quotes": 22,
+  "created_at": "Tue Oct 15 15:19:19 +0000 2024",
+  "created_timestamp": 1729005559,
+  "possibly_sensitive": false,
+  "views": 334295,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2024-10-15T15:19:19.000Z",
+   "modified_at": "2024-10-15T15:19:19.000Z",
+   "id": "1846205240728588288",
+   "title": "Final Reflection 70B Update — My Post-Mortem ",
+   "preview_text": "Now that I have completed my own training run and benchmarking on Sahil’s code and dataset, I’d like to share some of my findings, as well as a more detailed timeline of the entire Reflection 70B",
+   "cover_media": {},
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2oeul",
+      "text": "Now that I have completed my own training run and benchmarking on Sahil’s code and dataset, I’d like to share some of my findings, as well as a more detailed timeline of the entire Reflection 70B scenario. While in some ways it would be more convenient and perhaps even advantageous to let this run its course and fade from memory as we all just move on, I believe that the community deserves more insight into the situation. And, I'm hoping that we all can benefit by laying out the lessons learned from this failure.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 4,
+        "offset": 69
+       },
+       {
+        "key": 1,
+        "length": 4,
+        "offset": 75
+       },
+       {
+        "key": 2,
+        "length": 4,
+        "offset": 81
+       },
+       {
+        "key": 3,
+        "length": 36,
+        "offset": 97
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "5qc4h",
+      "text": "I’ve spent the last four years putting out open-source projects (see here, here, here, etc.) and open-sourcing improvements to models to help others learn, grow, and build in the AI space. I’m motivated by genuine curiosity, and love to share what I build and learn. Some of these projects have been successful and advanced our capabilities with this technology. Many—especially those that haven’t been shared—have not. This isn't uncommon when you're trying to push limits.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8o30",
+      "text": "Reflection 70B was no exception — it was a curiosity-driven experiment to see if I could leverage my learnings from prompt engineering and fine-tuning over the last few years to create a recipe that could significantly improve stock LLM performance, cheaply and efficiently.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8isab",
+      "text": "To date, I have not been able to replicate the results that Sahil initially reported to me and that I shared publicly. I still believe in the approach, but clearly, execution was lacking here.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fo29a",
+      "text": "Here’s how it all happened:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 16,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "cjakv",
+      "text": "The Initial Idea",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8anp1",
+      "text": "I’ve been thinking about Reflection-Tuning for almost a year now. The idea was simple: LLMs tend to make mistakes in their chains of thought (so do humans!), but unlike humans, LLMs struggle to recognize and correct those mistakes, leading to compounding errors.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "56sj6",
+      "text": "The hypothesis was that if somehow you could train a LLM to detect mistakes as they happen, and then correct them, you could potentially improve performance significantly. So many PhDs have been focused on making the core LLM architecture better, scaling up data + compute, etc., but often, the simplest things can have a huge impact.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 4,
+        "length": 4,
+        "offset": 231
+       },
+       {
+        "key": 5,
+        "length": 4,
+        "offset": 237
+       },
+       {
+        "key": 6,
+        "length": 4,
+        "offset": 243
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "3t1e7",
+      "text": "I’ve also been interested in teaching LLMs to “think” for more tokens before generating a final response for the user, reflecting on mistakes they make during those chains of thought. My early experiments with “super-prompts” (see here, here, here, etc.) led me to believe that this could be a very promising way to improve the usefulness of LLMs, and that it could lead to more accurate and helpful responses and improved reasoning.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "27s5s",
+      "text": "This idea was in the back of my mind for months, but I never had time to explore it seriously. It would take time, data, and compute, and even if successful, it wouldn’t have an impact on HyperWrite (my main focus).",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cru4t",
+      "text": "That is, until I was on vacation in late July/early August. As any entrepreneur knows, it’s quite hard to truly disconnect from work, but I promised myself I’d give it a go for one week, and wait until I got back home to get back to work on HyperWrite.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9ac84",
+      "text": "Towards the end of the week, I wanted to get back to work. But as I promised myself I wouldn’t work on HyperWrite unless there was an urgent need, I convinced myself that it’d be fine to work on something that wasn’t HyperWrite-related.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "14fna",
+      "text": "The idea for Reflection-Tuning popped back into my head. Still, I knew this was more than a two-day experiment. It’d take real resources and a bit of time. So I started on it as what I thought would be a low-stakes side project.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 23,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "7i225",
+      "text": "Getting Glaive Involved",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "mentions": [
+        {
+         "fromIndex": 121,
+         "text": "erikdunteman",
+         "toIndex": 134
+        }
+       ],
+       "urls": [
+        {
+         "fromIndex": 90,
+         "text": "Banana.dev",
+         "toIndex": 100
+        }
+       ]
+      },
+      "entityRanges": [
+       {
+        "key": 7,
+        "length": 6,
+        "offset": 28
+       },
+       {
+        "key": 8,
+        "length": 10,
+        "offset": 90
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "11bcu",
+      "text": "I’d known Sahil, the CEO of Glaive, for years. I first met him when he was an engineer at Banana.dev (I was friends with @erikdunteman, Banana’s CEO, and put a small ($1,000) check into the company).",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "de1q7",
+      "text": "Sahil left Banana to start Glaive, and given a strong recommendation from Erik, I decided to invest $1,000 in Glaive’s seed round. I’m a big believer in synthetic data (you can see that theme in a few of my open-source projects) and I thought we could make use of Glaive for some of our HyperWrite projects. At this point, early on in Glaive’s journey, their tech was a bit too early for our needs, but I still wanted to work with Sahil in some way when their stack matured.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8agl4",
+      "text": "So, when I thought about working on Reflection-Tuning, Sahil seemed the obvious person to reach out to. The experiment would require a significant amount of high-quality synthetic data, which is what Glaive specialized in. I also had never run generalized benchmarks (MMLU, HumanEval, etc.) before, and I knew Sahil had experience with them.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "28k2m",
+      "text": "I shared my idea with Sahil over Slack, and he was immediately interested in helping out. I detailed exactly what the data would need to look like, wrote the initial system prompt for the model, and Sahil quickly generated the first iteration of the dataset.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 29,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "f1mcg",
+      "text": "Training the Initial Versions",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "avt",
+      "text": "Once the dataset was ready, I started training initial versions of the Reflection model. I started out with Llama 3.1 8B, as smaller models allow for faster iteration. After each iteration of the 8B was trained, Sahil benchmarked them and provided me with the results. The first few attempts were promising. Some benchmarks saw improvements, while others saw regressions. We hypothesized that model scale was the issue — 8B models may be too small to grok complex chains of thought and reflection adequately.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7hul",
+      "text": "We decided to scale up to 70B models. I trained an initial Llama 3.1 70B using LoRA, but the results were only okay. In my experience, for tasks like this, LoRA often isn’t strong enough to provide the results we expected to see. So, we decided to use full fine-tuning to maximize the potential.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3rvlc",
+      "text": "There was a problem, though. I didn’t have the compute or resources to run many iterations of full fine-tunes over 70B models. Sahil, however, had extra compute available at Glaive. So, he offered to take over the training process.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 10,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "2anck",
+      "text": "Scaling Up",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "anfbl",
+      "text": "From that point forward, my role was essentially creative direction. Sahil would train a model and run benchmarks on it, report the scores to me, sometimes send me outputs, and I would suggest ways to improve performance. I did not at any point have direct access to the training process, model weights, or benchmarks.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "72arp",
+      "text": "On August 29th, Sahil sent me an API endpoint that he said served the most recent model version. I tested the API and had a great experience, although I still didn't have direct access to the API's server or the model's weights. Based on Sahil's reports over the past several weeks and my own testing of the provided API, we decided to launch on September 5th. For context, he shared the final dataset he told me he trained the model on (though admittedly, there’s no way for me to confirm the model was trained on it). I created a frontend to test the API and wrote a thread announcing the launch. The benchmarks Sahil reported to me for this model were the ones we posted at launch.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3hhn3",
+      "text": "In retrospect, this was my biggest mistake and I should have validated everything more thoroughly. I have known Sahil for years, and having multiple people I trust implicitly vouch for him, I trusted that everything was as it seemed.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9144f",
+      "text": "I’m deeply sorry for not doing more due diligence here. However, I had no reason to suspect anything was amiss at this point. The benchmarks looked incredible, and from my testing of the API (without any access to the underlying server or model), I was very impressed by the outputs.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 10,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "fs3g4",
+      "text": "The Launch",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "174ra",
+      "text": "In early September, based on what we had seen so far, and the information I had, we decided to launch the model.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b96lo",
+      "text": "We aimed to launch on September 5th, partially due to rumors that a major lab would soon be putting out a SoTA model and we wanted to get ahead of it. Neither Sahil nor I slept much in the two days leading up to the launch, as we were working to get everything ready in time.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bv9io",
+      "text": "Importantly, Sahil mentioned to me that he was starting on a shift in positioning for Glaive, focused on emphasizing their data generation capabilities, and de-emphasizing model training. We agreed that the project would be under my name with Glaive credited for the dataset.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 9,
+        "offset": 398,
+        "style": "Italic"
+       }
+      ],
+      "key": "606gr",
+      "text": "This is where my second big mistake came into play. I had a meeting at 3pm EST on September 5th, and wanted to ship the model before the meeting so I could focus on my other responsibilities during the day. We had a couple of delays due to Hugging Face rate limits so it was down to the wire. Sahil wanted to test the model he’d uploaded once more before we launched, but I figured it wouldn’t get that much attention anyway, and if there was anything wrong, we could just roll it back quickly and re-upload the weights.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "arue0",
+      "text": "After all, I’d uploaded weights to Hugging Face hundreds of times before without any issues.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 9,
+        "length": 23,
+        "offset": 57
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "5ohoj",
+      "text": "So as soon as Sahil’s machine had finished the upload, I posted the announcement on X. I knew we’d get some attention, but I truly didn’t expect the level of interest we got.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 4,
+        "offset": 16,
+        "style": "Italic"
+       }
+      ],
+      "key": "8me8i",
+      "text": "The launch went very viral and Sahil's API endpoint became overwhelmed (I had built a playground to try it out). He messaged me that the compute was saturated, and he scaled up the compute behind the API to handle the traffic. As I value transparency and was surprised by the interest, I started communicating what we were seeing to the community via my X account. I also built a proxy to enable Sahil's endpoint to communicate with the playground, but it crashed due to the high traffic. Sahil quickly set up his own proxy on Railway, which I didn't have access to.",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "mentions": [
+        {
+         "fromIndex": 68,
+         "text": "danielhanchen",
+         "toIndex": 82
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3lk6d",
+      "text": "As the community started reporting issues, I relayed them to Sahil. @danielhanchen reported a problem with the tokenizer (Sep. 5), which Sahil adjusted in the repo. People continued to experience issues with the Hugging Face model, and I sent some of these reports to Sahil.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "48j9l",
+      "text": "On September 6th, I started testing the weights using providers that hosted them and noticed significant differences in the outputs compared to the playground output. I asked Sahil to re-upload the weights directly from the folder he was serving the API from to Hugging Face.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bp1rf",
+      "text": "I created a fresh repo, and Sahil uploaded the weights. However, when I tested them, the outputs were abnormal. The retrained model was uploaded, but when I tried it on September 7th, I frequently saw strange tokens being generated (e.g., <glphan>). Sahil confirmed that these weights were uploaded directly from the folder he was serving them from.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d3boo",
+      "text": "Sahil then retrained the model, but it didn't perform as well as the original numbers he reported. Upon reviewing the config, I realized that he had omitted the special tokens in the training run. He started retraining the model with special tokens, but the new model still didn't feel close to the API I was initially provided.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cnvj9",
+      "text": "At ~5:30pm ET on September 8th, I then started seeing reports that the API was outputting weird behavior when being asked to write the word \"Claude\". I tested this myself on the API, and found the same thing once, but then it didn't replicate when trying it again. There were other similar reports.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "t856",
+      "text": "Sahil was able to upload the original weights he said were behind the API, and he sent me a HumanEval result of 90.8%. Though when I hosted the model myself and started testing questions like `Alice has N brothers and she also has M sisters. How many sisters does Alice's brother Andrew have?` that the API consistently got right… however, this model got it wrong.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5skpp",
+      "text": "Looking back, the launch period was a surreal blur. Neither of us had slept for days. The intense virality, coupled with the mounting technical issues, created an incredibly stressful environment. While I projected optimism publicly, I grappled with my own confusion and anxieties behind the scenes. My long-standing relationship with Sahil and the positive recommendations I'd received from trusted friends heavily influenced my decision to trust his explanations and remain publicly optimistic.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 13,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "290s2",
+      "text": "Investigation",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "mentions": [
+        {
+         "fromIndex": 58,
+         "text": "xanderatallah",
+         "toIndex": 72
+        },
+        {
+         "fromIndex": 74,
+         "text": "corbtt",
+         "toIndex": 81
+        },
+        {
+         "fromIndex": 83,
+         "text": "alecvxyz",
+         "toIndex": 92
+        },
+        {
+         "fromIndex": 98,
+         "text": "erikdunteman",
+         "toIndex": 111
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4msto",
+      "text": "On September 9th, a group of community members, including @xanderatallah, @corbtt, @alecvxyz, and @erikdunteman, joined Sahil and I to investigate the issues. We audited the servers and proxies used to serve the API, but found nothing out of the ordinary. Sahil discovered a discrepancy in the system prompt used for benchmarking (at some point he had replaced my system prompt with a new one — I’m still unsure why), which we thought may have contributed to the inconsistent results.",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "mentions": [
+        {
+         "fromIndex": 163,
+         "text": "alecvxyz",
+         "toIndex": 172
+        }
+       ]
+      },
+      "entityRanges": [
+       {
+        "key": 10,
+        "length": 8,
+        "offset": 164
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "d8dv9",
+      "text": "Sahil reported that he was able to achieve 85.9% on HumanEval using the corrected prompt, but through September 10th, others were unable to replicate this result. @alecvxyz ran the same setup, but only achieved 81% on HumanEval, 77% on MMLU, 61% on MATH, and 43% on GPQA.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5bbgp",
+      "text": "On September 11th, Sahil reproduced most benchmarks and found a problem that skewed his GSM8K testing. We verified that the model he benchmarked was trained and uploaded to Hugging Face before the launch, and it behaved similarly to the way people saw the API behave.",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "mentions": [
+        {
+         "fromIndex": 0,
+         "text": "alecvxyz",
+         "toIndex": 9
+        },
+        {
+         "fromIndex": 14,
+         "text": "erikdunteman",
+         "toIndex": 27
+        }
+       ]
+      },
+      "entityRanges": [
+       {
+        "key": 11,
+        "length": 8,
+        "offset": 1
+       },
+       {
+        "key": 12,
+        "length": 12,
+        "offset": 15
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "fgj8u",
+      "text": "@alecvxyz and @erikdunteman were able to independently reproduce the benchmarks.",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "cashtags": [
+        {
+         "fromIndex": 82,
+         "text": "option",
+         "toIndex": 89
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "43jdh",
+      "text": "Interestingly, though, the tested model often added Answer: A, Answer: C, Answer: $option etc. at the end of outputs, even if it wasn't being asked a multiple choice question.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7llll",
+      "text": "At this point, I felt that the only way I could be sure of the model's performance was to train it from scratch, using Sahil’s dataset and training scripts, on my own compute.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3lseq",
+      "text": "It took a while for Sahil to send over the scripts and final data. When he finally did, I noticed and pointed out a few inconsistencies in the data compared to the dataset he had sent me and the investigation team earlier. He said these were minor inconsistencies — I wasn’t sure, but if the dataset was clean from contamination, and the resulting trained model reached the performance originally claimed, I figured it didn’t matter too much.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fjmmn",
+      "text": "I started by testing the script + data on an 8B model to ensure it would run properly. However, immediately, there was an issue. I reported it to Sahil, and he updated the code to address it. I was confused, however, as he had just told me that the code was tested and ready-to-train.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3dr0r",
+      "text": "Once the 8B model was running, I started looking for compute to do a full 70B reproduction.",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "mentions": [
+        {
+         "fromIndex": 0,
+         "text": "sfcompute",
+         "toIndex": 10
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cgl44",
+      "text": "@sfcompute was able to help me out, and as of October 4th, I had a full 70B model trained on Sahil’s dataset and scripts.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8c9ga",
+      "text": "Based on Sahil’s new open-source benchmarking repo, I was able to run the same benchmarks as Sahil had.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4mimk",
+      "text": "Unfortunately, the scores were far below anything reported.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "93vv2",
+      "text": "Seeing this, I posted my findings on X.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 14,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "25dtj",
+      "text": "Moving Forward",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "24o1l",
+      "text": "I still believe in the Reflection-Tuning approach. Especially after the o1 release, it seems obvious that teaching models to think for longer and reflect on their mistakes has the potential to significantly improve performance across virtually all LLM applications.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dd1tp",
+      "text": "But clearly, something went wrong here — and even though I am still personally confused about what happened, I accept responsibility for not being more vigilant earlier on.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "744rh",
+      "text": "I've learned a lot from this (terrible) experience. I need to be less trusting and excitable. I took the benchmark scores and API capabilities at face value, and I should have dug deeper and confirmed everything myself before sharing it with the world.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "57phh",
+      "text": "This experience also showed me the significant influence my public statements hold. When we were talking about announcing this model, we expected it to get some traction, but we certainly didn’t expect it to blow up like it did. This has highlighted the responsibility that I, as a public figure, carry. It’s a sobering experience, and I will be more mindful of this going forward.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fo75p",
+      "text": "I also want to express my gratitude:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "47k9f",
+      "text": "First, during this period, I was at the lowest I have ever been. Miserable doesn’t begin to describe it. But many of the amazing folks in the community who I’ve known and worked with for years reached out to me, checked in on me, and were an absolute rock. There were even folks who I’d never met doing the same. You know who you are. I appreciate you all.",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "mentions": [
+        {
+         "fromIndex": 181,
+         "text": "xanderatallah",
+         "toIndex": 195
+        },
+        {
+         "fromIndex": 197,
+         "text": "corbtt",
+         "toIndex": 204
+        },
+        {
+         "fromIndex": 206,
+         "text": "alecvxyz",
+         "toIndex": 215
+        },
+        {
+         "fromIndex": 217,
+         "text": "erikdunteman",
+         "toIndex": 230
+        }
+       ]
+      },
+      "entityRanges": [
+       {
+        "key": 13,
+        "length": 14,
+        "offset": 181
+       },
+       {
+        "key": 14,
+        "length": 6,
+        "offset": 198
+       },
+       {
+        "key": 15,
+        "length": 9,
+        "offset": 206
+       },
+       {
+        "key": 16,
+        "length": 13,
+        "offset": 217
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "cdlqg",
+      "text": "Second, I want to thank the team of investigators that came together, and put their jobs and lives on hold to help us figure out what happened. They are the best of our community — @xanderatallah, @corbtt, @alecvxyz, @erikdunteman.",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "mentions": [
+        {
+         "fromIndex": 22,
+         "text": "JasonKuperberg",
+         "toIndex": 37
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cmb6o",
+      "text": "Third, my co-founder, @JasonKuperberg. I don’t think I would’ve made it through this without him. He kept me sane, kept me focused, and kept me going.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ch1c1",
+      "text": "Fourth, my family and friends who put up with my emotional rollercoaster over the past few weeks, and were there for me through it all.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "702pu",
+      "text": "Finally, I want to thank everyone who has followed along with this saga, offered their support, and shared their thoughts. I know it’s been a wild ride, but I appreciate you all sticking with me.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 10,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "8l5v0",
+      "text": "Redemption",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5j2k1",
+      "text": "Many of you know me personally, so you won’t be surprised to hear that I’m already working on a new version of Reflection. This time, I’m doing everything myself, from data generation and model training to benchmarking (this reproduction experience forced me to learn how to run major benchmarks :)) and evaluation. I’m not going to rush it, and I’m going to be incredibly thorough in my testing and validation.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3hfun",
+      "text": "If and when I get it working well, I'll share more with the community.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "444v0",
+      "text": "I’m not giving up on the idea of Reflection-Tuning. Neither should you.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "76amq",
+      "text": "Thank you all for your continued support.",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "12",
+      "value": {
+       "data": {
+        "url": "https://x.com/@erikdunteman"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "8",
+      "value": {
+       "data": {
+        "url": "http://banana.dev/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "4",
+      "value": {
+       "data": {
+        "url": "https://x.com/mattshumer_/status/1700169043406123294"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "15",
+      "value": {
+       "data": {
+        "url": "https://x.com/@alecvxyz"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "11",
+      "value": {
+       "data": {
+        "url": "https://x.com/@alecvxyz"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "9",
+      "value": {
+       "data": {
+        "url": "https://x.com/mattshumer_/status/1831767014341538166"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "13",
+      "value": {
+       "data": {
+        "url": "https://x.com/@xanderatallah"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "16",
+      "value": {
+       "data": {
+        "url": "https://x.com/@erikdunteman"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "5",
+      "value": {
+       "data": {
+        "url": "https://x.com/mattshumer_/status/1773385952699789808"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "10",
+      "value": {
+       "data": {
+        "url": "https://x.com/@alecvxyz"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "6",
+      "value": {
+       "data": {
+        "url": "https://x.com/mattshumer_/status/1766515138335584397"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "url": "https://github.com/mshumer/gpt-llm-trainer"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "14",
+      "value": {
+       "data": {
+        "url": "https://x.com/@corbtt"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "url": "https://github.com/mshumer/gpt-prompt-engineer"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "url": "https://github.com/mshumer/ai-researcher"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "7",
+      "value": {
+       "data": {
+        "url": "https://glaive.ai/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "3",
+      "value": {
+       "data": {
+        "url": "https://x.com/mattshumer_/status/1782576964118675565"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     }
+    ]
+   },
+   "media_entities": []
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

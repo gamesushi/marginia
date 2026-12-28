@@ -1,0 +1,1783 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/LiEvancool/status/2128159513362694458",
+  "id": "2128159513362694458",
+  "text": "给 Agent 接外部服务，到底写插件连接器，还是上 CLI + Skill？\n\n翻了 OpenClaw 源码才发现它不做二选一：同一个 1Password，Skill 版仅 3 个文件 9.4 KB，插件版写了 30 个文件 183 KB；GitHub 也并存两套。\n\n两条路利弊、选型表和源码拆解都在长文里： https://x.com/i/article/2128157454802259968",
+  "raw_text": {
+   "text": "给 Agent 接外部服务，到底写插件连接器，还是上 CLI + Skill？\n\n翻了 OpenClaw 源码才发现它不做二选一：同一个 1Password，Skill 版仅 3 个文件 9.4 KB，插件版写了 30 个文件 183 KB；GitHub 也并存两套。\n\n两条路利弊、选型表和源码拆解都在长文里： https://t.co/0gPTVeIXzm",
+   "display_text_range": [
+    0,
+    180
+   ],
+   "facets": [
+    {
+     "type": "url",
+     "indices": [
+      157,
+      180
+     ],
+     "original": "https://t.co/0gPTVeIXzm",
+     "replacement": "https://x.com/i/article/2128157454802259968",
+     "display": "x.com/i/article/2128…"
+    }
+   ]
+  },
+  "author": {
+   "screen_name": "LiEvancool",
+   "url": "https://x.com/LiEvancool",
+   "id": "1666785051512836097",
+   "followers": 15038,
+   "following": 780,
+   "likes": 3631,
+   "media_count": 88,
+   "name": "Eric",
+   "description": "📖 00后 | ENTJ | 长期主义者\n🖥️ 前大厂算法工程师\n🤖 AI PhD 退学创业\n✨ 付费咨询 & AI 商业化方案合作私信 \n💬 微信：ericwithai（注明来意）",
+   "raw_description": {
+    "text": "📖 00后 | ENTJ | 长期主义者\n🖥️ 前大厂算法工程师\n🤖 AI PhD 退学创业\n✨ 付费咨询 & AI 商业化方案合作私信 \n💬 微信：ericwithai（注明来意）",
+    "facets": []
+   },
+   "location": "商务合作📮:lievan20022@gmail.com",
+   "banner_url": "https://pbs.twimg.com/profile_banners/1666785051512836097/1796624652",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2129824262047637504/z-xiY7QM_200x200.jpg",
+   "joined": "Thu Jun 08 12:31:51 +0000 2023",
+   "protected": false,
+   "website": null,
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 4,
+  "retweets": 0,
+  "likes": 4,
+  "bookmarks": 0,
+  "quotes": 0,
+  "created_at": "Wed Dec 02 16:09:01 +0000 2026",
+  "created_timestamp": 1796227741,
+  "possibly_sensitive": false,
+  "views": 1249,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": "zh",
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-12-02T16:09:01.000Z",
+   "modified_at": "2026-12-02T16:09:01.000Z",
+   "id": "2128157454802259968",
+   "title": "做 Agent 连接器，选插件还是 CLI + Skill：利弊拆解、选型边界与 OpenClaw 源码实证",
+   "preview_text": "做 Agent 产品只要开始接外部服务，团队很快会在连接器形态上吵成两派。一派坚持写原生插件连接器，理由是入参有 Schema 强校验，凭证和安全边界都在平台手里；另一派坚持用 CLI + Skill，写几十行 Markdown",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAABCgABHYi73MCXgAAKAAIAAAAAAAAAAAAA",
+    "media_id": "2128157380730912768",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 92.48,
+        "rgb": {
+         "blue": 13,
+         "green": 12,
+         "red": 8
+        }
+       },
+       {
+        "percentage": 6.72,
+        "rgb": {
+         "blue": 120,
+         "green": 122,
+         "red": 122
+        }
+       },
+       {
+        "percentage": 0.51,
+        "rgb": {
+         "blue": 194,
+         "green": 192,
+         "red": 191
+        }
+       },
+       {
+        "percentage": 0.23,
+        "rgb": {
+         "blue": 23,
+         "green": 26,
+         "red": 79
+        }
+       }
+      ]
+     },
+     "original_img_height": 600,
+     "original_img_url": "https://pbs.twimg.com/media/HYi73MCXgAAK5yn.jpg",
+     "original_img_width": 1500
+    },
+    "media_key": "3_2128157380730912768"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "text": "做 Agent 产品只要开始接外部服务，团队很快会在连接器形态上吵成两派。一派坚持写原生插件连接器，理由是入参有 Schema 强校验，凭证和安全边界都在平台手里；另一派坚持用 CLI + Skill，写几十行 Markdown 让模型调本机命令行软件就行，半小时上线，免得给每个外部接口写胶水代码。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 9,
+        "offset": 96,
+        "style": "Bold"
+       },
+       {
+        "length": 6,
+        "offset": 108,
+        "style": "Bold"
+       }
+      ],
+      "text": "翻开开源 Agent 项目 OpenClaw 的公开仓库（39.5 万 Star），里面内置了 188 个 Extension 插件和 52 个 Skill。它没有在这两条路里二选一，反而给 1Password 和 GitHub 各自同时维护了一套插件连接器和一套 CLI + Skill。把两套实现拆开对照，它们落在两条完全不同的成本曲线和信任边界上，强行合并成任何一种都会在生产里撞墙。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "一、先拆清三个概念",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "text": "聊 CLI + Skill 之前，先把平时最容易混在一起的三个词拆开。就拿你电脑上跑 GitHub（`gh`）或飞书（`lark-cli`）举例：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 10,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "第三方 CLI 程序：装在运行 Agent 那台宿主机（个人电脑或服务器）上的命令行软件。网页点按钮走图形界面，在终端里敲 `gh pr list`、`op item get`、`lark-cli docs +fetch` 操控外部服务，干活的本体就是这些 CLI 二进制程序。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 8,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "CLI 本地凭证：你提前在本机跑过一次登录命令，比如 `gh auth login` 或 `lark-cli auth`，在浏览器完成授权后，CLI 存在本地磁盘里的 Token 或会话文件。之后不管是你本人还是 Agent 在终端里敲命令，程序会自动带着这张本地通行证去调外部接口，不用反复扫码或输密码。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 8,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "Skill 文件：放进目录里的一份纯文本 Markdown 操作指引（`SKILL.md`）。它不包含可执行客户端代码，只负责告诉模型遇到什么需求该拼哪条命令、传什么参数、踩过哪些坑该怎么绕开。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "text": "装 CLI 和装 Skill 是两件完全独立的事。只装 CLI 不装 Skill，模型不知道有哪些顺手的子命令和参数约定，动不动就瞎猜 flag；只装 Skill 不装 CLI，终端里压根没有对应程序，命令一跑就报 `command not found`。所以成熟的 Agent 运行时会给 Skill 加一层环境门控：会话启动时检测到宿主机 `PATH` 里没装对应二进制，连这个 Skill 的名字都不会放进 `System Prompt`。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "二、两条路的利弊",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "text": "很多人以为插件连接器和 CLI + Skill 的差别在于会不会把上下文撑爆、会不会打坏提示词缓存。按真实工程实现看，两者在上下文前缀治理上走的是同一套路子，真正的分叉发生在执行路径与安全边界。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "1. 上下文与执行路径",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "下面这张图把插件连接器和 CLI + Skill 的完整三阶段链路并排画了出来，可以一眼看清哪里相同、哪里彻底分叉。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "先看前两个阶段：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 16,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "阶段 1（会话初始化，静态前缀）：插件连接器把策略过滤后的工具名列表静态渲染进 `System Prompt` 静态前缀的「可信能力目录」（高频核心工具按配置常驻顶层 `tools[]`）；CLI + Skill 在通过本机二进制和环境变量门控后，把可用 Skill 的名称与简短描述静态渲染进 `System Prompt` 静态前缀的「Skills 目录」。两边都在会话启动时把前缀钉死，轮次之间保持字节稳定，完整命中 KV Cache。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 30,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "阶段 2（按需查详情，进入当轮 `tool_result`）：模型真要用某个插件能力时，调用 `tool_describe` 拉回完整 JSON Schema；要用某个 CLI 能力时，调用 `skills_read` 读入完整 `SKILL.md` 正文。详细定义都只进入当轮 `tool_result`，不修改历史前缀，也不污染无关轮次。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 15,
+        "offset": 2,
+        "style": "Bold"
+       }
+      ],
+      "text": "到了阶段 3（实际执行与信任边界），两条路彻底分家。插件连接器走顶层 `tools[]` 或 `dispatch_action` 代理，在宿主进程内部跑强类型代码，凭证锁在宿主里；CLI + Skill 不注册任何新工具，模型读完 Markdown 后调通用 `exec` 工具拼出一行 Shell 命令，直接在宿主机执行外部二进制并自行解析文本输出。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "2. 插件连接器的利弊",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "插件连接器本质上是宿主进程内运行的原生代码模块（比如 OpenClaw 里的 TypeScript 模块），直接向运行时注册强类型工具，还能顺带注册前端 UI 组件、后台常驻服务和宿主生命周期 Hook。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 14,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "优势集中在管控力与原生体验：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 10,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "凭证隔离与细粒度治理：API Key 或 Service Account Token 留在宿主进程内，永远不进模型可见的 Shell 环境变量。平台层可以在调用前做参数白名单、单条目审批、超时熔断和强制审计。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 10,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "强契约与稳定错误处理：入参在真正执行前先过 JSON Schema 校验，字段类型错、漏必填项或拼错参数名都会立刻返回结构化报错，不用等外部进程跑崩了再让模型从几百行终端日志里猜原因。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 10,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "脱离本机环境开箱即用：不要求用户在本机装 CLI，也不要求运行环境开放 `exec` 权限。即使 Agent 跑在断网、无凭证的云端隔离沙箱里，只要网关代理放行，插件工具照常工作。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 12,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "超越“调接口”的产品集成：能挂接聊天界面的悬停预览卡、侧边栏阅读器，能接 Webhook 和消息通道事件，能做网关级缓存与跨域图片代理。这些能力靠终端敲命令永远做不出来。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 18,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "硬伤同样直接，主要是研发和维护成本：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 7,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "开发重、发版慢：每接一个服务都要写代码、定义 Schema、补单测、过打包发布流程。第三方接口字段一改，插件就得跟着发新版。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 12,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "扛不住长尾生态与大命令面：像 GitHub CLI（`gh`）光顶层命令组就有 32 个，单 `gh pr` 下就有 15 个子命令；飞书官方 `lark-cli` 覆盖 20 多个业务域、自带 28 个内置 Skill。如果把每个子命令都封成强类型工具，不仅工程团队包不过来，工具目录也会迅速膨胀。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "text": "3. CLI + Skill 的利弊",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "CLI + Skill 连接器把实际执行彻底外包给宿主机上已经成熟的第三方命令行软件，连接器本身只剩一份几十到一两百行的 Markdown 指引。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 13,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "优势集中在速度和生态杠杆：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 8,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "开发成本接近于零：几十行 Markdown 就能上线一个新连接器，不用编译发版。发现模型某个参数老填错，改完 `SKILL.md` 下一轮对话立刻生效，甚至允许用户和 Agent 自己按团队习惯微调。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 18,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "直接继承成熟 CLI 的全部长尾能力：GitHub 的 PR/CI/Release/API、1Password 的 Vault 读写、飞书文档/表格/审批、Google Workspace、本地数据库客户端，凡是现成 CLI 支持的组合操作，一份 Skill 就能全部交给模型。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 19,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "天然适配 Shell 管道与本地研发流：模型可以一条命令把 `gh api --jq`、本地 `git diff`、`grep` 和脚本串起来跑，在终端里先过滤掉 95% 的噪音再把结果交回上下文，省 token 也省轮次。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 15,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "硬伤集中在环境依赖与安全边界：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 16,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "安全边界等同于宿主机 Shell：模型复用的是宿主机里已登录的 CLI 凭证。一旦开放自由 `exec`，模型能调的操作范围就跟这个本地账号本身一样宽，平台很难在网关层按单个资源做白名单隔离或逐条留痕审计。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 15,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "强依赖宿主机环境，换场景就失效：进入禁用 `exec` 的云端运行时、受限容器沙箱，或者面对不会配 `brew` 与本地鉴权的普通用户，CLI + Skill 直接跑不起来。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 14,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "输出解析脆弱、无 UI 联动：命令行工具升级可能改输出格式，模型必须自己处理分页、截断和报错文本；更无法向聊天界面注入交互卡片或监听后台推送事件。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "text": "4. 核心维度对照表",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "三、选型清单与边界",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "text": "把上面的利弊压成决策规则，接一个新服务前先过两道筛子就行。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 26,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "满足下面任意两条，优先做成 CLI + Skill：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "目标服务已经有成熟、维护活跃的第三方 CLI（比如 `gh`、`op`、`lark-cli`、`gog`、`himalaya`），子命令繁多、参数组合灵活。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "text": "主要服务于有终端权限的个人本机或研发工作流，任务经常需要和本地 `git`、文件系统或 Shell 管道串联。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "text": "属于长尾需求或验证期能力，需要一小时内跑通，并允许团队按真实踩坑随时改指引。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 22,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "触及下面任意一条，必须做成受信任插件连接器：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "涉及高敏密钥或生产写入，不能把完整账号凭证和自由 Shell 暴露给模型，必须由平台强制做白名单、单动作审批和统一审计。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "text": "运行在无 `exec` 的云端或隔离沙箱里，或者面向非技术用户，要求零安装开箱即用。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "text": "属于高频核心能力，需要严格的输入输出契约、稳定的结构化返回和统一的超时熔断机制。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "text": "需要超越“调接口”的深度体验，比如联动前端悬停卡片、侧边栏阅读器、接入消息通道 Webhook、跑后台常驻任务或挂载生命周期 Hook。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 12,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "什么时候两条路都别硬选？",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 7,
+        "offset": 161,
+        "style": "Bold"
+       }
+      ],
+      "text": "如果你的目标是规模化接入跨平台外部 SaaS（Slack、日历、Notion、Jira 这类需要远程 OAuth 托管、支持无 Shell 云端沙箱，又不值得给每家单独写一遍宿主原生 UI 插件的服务），硬写原生插件团队扛不住，用 CLI + Skill 又过不了云端沙箱和多用户 OAuth 鉴权。这块中间地带正好交给 MCP 连接器 承接。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "把 MCP 放回同一张坐标系，三类连接器构成一条完整的架构光谱：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 2,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "四、OpenClaw 源码实证",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 18,
+        "offset": 81,
+        "style": "Bold"
+       },
+       {
+        "length": 12,
+        "offset": 101,
+        "style": "Bold"
+       },
+       {
+        "length": 9,
+        "offset": 136,
+        "style": "Bold"
+       },
+       {
+        "length": 6,
+        "offset": 148,
+        "style": "Bold"
+       }
+      ],
+      "text": "纸上谈利弊容易显得空，直接拆开 OpenClaw 的公开源码和官方文档（`openclaw/openclaw`）看它在生产架构里是怎么落地的。整个仓库一共维护了 188 个 Extension 插件和 52 个内置 Skill，最值得细看的是它的两套上下文治理机制，以及 1Password 和 GitHub 这两对真实并存的「双胞胎」实现。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "1. 两套上下文治理",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 4,
+        "offset": 110,
+        "style": "Bold"
+       },
+       {
+        "length": 9,
+        "offset": 126,
+        "style": "Bold"
+       }
+      ],
+      "text": "在插件和工具侧，OpenClaw 嵌入式运行时默认开启结构化 Tool Search（`tools.toolSearch` 默认 `tools` 模式）。会话规划阶段，运行时按当前策略过滤出合法的内置工具与插件工具，只把工具名称渲染成按字母排序、上限 18,000 字符的「可信能力目录」，放在 `System Prompt` 的缓存边界之上，绝不混入每轮变化的用户消息或不可信元数据。需要查看参数定义时，模型调 `tool_describe` 拉取完整 JSON Schema 进当轮 `tool_result`，再通过 `dispatch_action` 执行（如果填错参数且 Schema 小于 8,192 字符，运行时直接把完整 Schema 带在报错里，让模型省掉一次 `tool_describe` 往返）。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 17,
+        "offset": 212,
+        "style": "Bold"
+       }
+      ],
+      "text": "在 CLI + Skill 侧，OpenClaw 先在加载阶段跑三层检查：盘点目录（Inventory）、校验依赖就绪（Readiness：`metadata.openclaw.requires.bins`、`env`、`config`、`os`）、再过 Agent 白名单（Visibility）。只有三关全过的 Skill 才会以精简 XML 块静态写进 `System Prompt`（官方公式明确给出每条基础开销约 97 字符 / 24 tokens，外加名称、描述和路径），本机没装对应二进制时连名字都不会出现。模型命中后再调 `skills_read`（延迟模式下走 `dispatch_action` 代理）把完整 `SKILL.md` 读进当轮 `tool_result`，随后调 `exec` 执行命令。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "2. 双胞胎一：1Password",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "OpenClaw 对 1Password 同时内置了 `skills/1password/` 和 `extensions/onepassword/`，两者的体量反差大到一眼就能看出分工：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 28,
+        "offset": 0,
+        "style": "Bold"
+       },
+       {
+        "length": 25,
+        "offset": 34,
+        "style": "Bold"
+       },
+       {
+        "length": 7,
+        "offset": 101,
+        "style": "Bold"
+       }
+      ],
+      "text": "Skill 版（`skills/1password/`）：总共只有 3 个 Markdown 文件，合计 9.4 KB（核心 `SKILL.md` 仅 123 行 / 6.66 KB，加两份示例文档），0 行测试代码。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 30,
+        "offset": 0,
+        "style": "Bold"
+       },
+       {
+        "length": 16,
+        "offset": 34,
+        "style": "Bold"
+       },
+       {
+        "length": 4,
+        "offset": 115,
+        "style": "Bold"
+       }
+      ],
+      "text": "插件版（`extensions/onepassword/`）：总共 30 个文件，合计 183 KB（17 个生产源码与配置文件占 71.6 KB，11 个测试文件占 80.3 KB，外加图标资源），体积是 Skill 版的将近 20 倍。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "text": "先看 Skill 版。下面这张图是 `openclaw/skills/1password/SKILL.md` 在 GitHub 上的真实源码页，顶部明确标着 `123 lines · 6.66 KB`，frontmatter 里只用一行 `requires.bins: [\"op\"]` 做本机二进制门控，正文教模型自动识别本机的三种登录态（Service Account、桌面 App 集成、交互式 `op signin` + `tmux` 持久会话），然后直接通过 `exec` 跑 `op vault list`、`op read` 或 `op run` 往本地命令注入环境变量。它面向的是个人开发机，自由度极高，连创建、轮换条目都行，前提是你信任模型直接动你的终端。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 3,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 16,
+        "offset": 39,
+        "style": "Bold"
+       }
+      ],
+      "text": "最有意思的反差在插件版：`extensions/onepassword` 底层其实也在调官方 `op` CLI。既然底层跑的都是 `op`，为什么还要多写 30 个文件、183 KB 代码？",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "打开 `extensions/onepassword/src/op-client.ts` 源码，答案就在第 200 行到 211 行里。下面这张图左侧能看到 `broker.ts`、`pending-authorization.ts`、`secret-ref-cli.ts`、`op-client.ts` 等一整排受控代理模块，右侧红框里的代码在每次拉起 `op` 前做了三件狠事：把子进程基础环境彻底清空（`baseEnv: {}`），只从权限为 `0600` 的独立密钥文件读入 Service Account Token；同时强行注入 `OP_LOAD_DESKTOP_APP_SETTINGS: \"false\"` 和 `OP_BIOMETRIC_UNLOCK_ENABLED: \"false\"`。源码注释写得很直白：不加这两行，macOS 上的 `op 2.35` 会去读桌面端设置并弹出每进程系统授权弹窗，直接把无人值守的网关挂死到超时。在此之前，代码还会校验 `op` 二进制文件及父目录链的属主和写权限，拒绝任何可被其他用户篡改的可执行路径。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 4,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "再对照 OpenClaw 官方 `1Password plugin` 文档里的安全模型（下面这张图红框处），插件在 `op` 外面硬生生筑了四道墙：模型永远不能遍历密码库，只能按管理员预先登记的 slug 白名单读取（配置上限 32 个）；每个 slug 单独配 `auto`、`approve`（默认）或 `deny` 策略，审批最长等 600 秒，永久授权默认 720 小时过期且最多留 1,024 条（超限按最旧淘汰、失败关闭）；每一次读取无论成败都写入最多 40,000 行的 SQLite 审计日志，且严禁把明文密钥和 Token 写进审计表；另外还能在网关启动和重载时直接解析配置文件里的 `SecretRef`，让 API Key 根本不落明文配置。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 5,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "3. 双胞胎二：GitHub",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "第二对双胞胎把“体验深度”和“生态覆盖面”的取舍展现得更极端：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 25,
+        "offset": 0,
+        "style": "Bold"
+       },
+       {
+        "length": 30,
+        "offset": 29,
+        "style": "Bold"
+       }
+      ],
+      "text": "Skill 版（`skills/github/`）：只有 1 个 Markdown 文件，180 行 / 8.6 KB，零代码、零测试。靠宿主机 `gh` CLI，覆盖 PR 创建、Review 评论、Issue、Release、CI 失败日志、`gh api` 任意端点调用，甚至在文档里直接写好了防竞态的 40 行 Shell CI 轮询脚本和 GitHub 异步合并 API 的调用规范。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 25,
+        "offset": 0,
+        "style": "Bold"
+       },
+       {
+        "length": 16,
+        "offset": 26,
+        "style": "Bold"
+       },
+       {
+        "length": 7,
+        "offset": 98,
+        "style": "Bold"
+       }
+      ],
+      "text": "插件版（`extensions/github/`）：30 个文件，合计 274 KB（19 个源码与配置文件占 126.1 KB，9 个测试文件占 112.2 KB），默认开启，却只向模型注册了 2 个只读工具（`github_read`、`github_search`），既不给建 PR，也不给发评论或合并代码。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "text": "274 KB 代码只换来 2 个只读工具，图什么？翻开 `extensions/github/openclaw.plugin.json`（下面这张图）一眼看穿：第三行声明了 `\"uiCapabilities\": [\"link-reader\"]`，第十一行声明了 `github_read`、`github_search` 和 `authenticated-request` 网关派发契约。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 6,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "这 274 KB 代码干的都是 CLI + Skill 根本碰不到的事：用户在聊天里贴出公开 GitHub PR 或 Issue 链接，鼠标悬停就能在 2 秒预算内弹出预览卡；点开直接在侧边栏拉起原生阅读器，分标签页并发加载正文、行内 Review 评论、可展开的 Diff（上限 30 个文件）和当前 commit 的 CI Checks（上限 100 条）；文档里的公开图片附件由网关匿名代理拉取（不带 Cookie、凭证和 Referer，单张上限 2 MiB），直接绕开浏览器 CORS 限制。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 28,
+        "offset": 101,
+        "style": "Bold"
+       }
+      ],
+      "text": "更重要的是沙箱内的可用性。下面这张图来自 OpenClaw 官方 GitHub 插件文档，红框里写得清清楚楚：`github_read` 和 `github_search` 运行在默认编码沙箱白名单里，沙箱内不需要任何 GitHub 凭证，甚至不需要外网出口，所有请求统一由网关代持身份发起并打上外部不可信内容包装，Actions 任务日志也严格截断为最后 64 KiB 并标明省略。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 7,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "如果把 GitHub 几百个写操作全封成插件工具，Schema 和代码会膨胀到没人维护；反过来，只靠 `gh` CLI + Skill，聊天框里的悬停卡片、侧边栏 Diff 阅读器和无网沙箱里的零配置只读体验全都没着落。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "4. 补齐第三块：MCP 怎么放",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "为了避免把 OpenClaw 的连接器版图看偏，再看一眼它对第三类连接器（MCP）的工程处理。下面这张图是 OpenClaw 官方 `Tool Search` 文档里的 `MCP tool directory` 规则：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 8,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "它的做法很务实，直接按字节划了两条线：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 12,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "8,192 字节直出阈值：如果当前会话接入的 MCP 工具总字节数（名称 + 描述 + 输入 Schema）不超过 8 KB（官方举的例子是 5 工具追踪器 2.1 KB 或示例服务 7.8 KB），首轮请求直接写进顶层 `tools[]` 让模型直调，省掉一次检索往返；超过阈值（比如 14 KB 的 filesystem、16 KB 的 GitHub MCP、19 KB 的 Playwright），一律退居 Tool Search 后面。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 19,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "4,096 字节延迟目录 + 清洗降级：延迟 MCP 工具在 `System Prompt` 末尾生成一个上限 4,096 字节（约 1,000 tokens）的精简目录，附带紧凑参数签名让模型能直接调 `dispatch_action`。所有来自外部 MCP 服务器的名称和描述都当 `untrusted` 数据处理，做 Unicode NFKC 归一化并剥离控制字符、尖括号和反引号，描述压成单行最多 96 字符。空间不够时走四级降级：先删描述留名字，再把工具最多的服务器折叠成计数行（例如 `- github server: 40 tools, names omitted`），最后合并剩余服务器为单行统计。会话中途 MCP 清单变化时，不动原前缀，而是通过追加更新消息通知模型，继续保住 KV Cache。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "text": "把这三块拼在一起，OpenClaw 整个连接器架构的分工就很清楚了：本机成熟 CLI 与研发长尾走 CLI + Skill，跨平台远程 SaaS 走带 4 KB 延迟目录治理的 MCP，高敏密钥管控、无网沙箱只读和前端 UI 深度集成走受信任插件。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "五、拿来就能用的工具与指令",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "text": "落回你自己的项目或工作流，下面三样东西可以直接复制去用。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "1. 环境门控自检命令",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "写 CLI + Skill 连接器前，先在运行 Agent 的机器（或容器）里跑这两行，3 秒摸清目标二进制是否在 `PATH` 上，以及现成 CLI 的命令面有多大（命令组超过 10 个时，通常直接写 Skill 比封插件划算得多）：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 9,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "2. CLI + Skill 最小骨架",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "准备把一个成熟的本机 CLI 接给 Agent 时，照这份带环境门控、鉴权前置检查和止损边界的 `SKILL.md` 骨架起稿，省掉 80% 瞎猜参数的翻车：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 10,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "3. 两套 Agent 实战指令",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 52,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "指令 A：给自家产品待接入的外部能力做连接器架构选型（直接丢给 Claude Code 或 Codex）",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 11,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 70,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "指令 B：把现有成熟 CLI 封装成生产级 `SKILL.md`（在装有目标 CLI 的机器上丢给 Claude Code 或 Codex）",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 12,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "写在最后",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "text": "争论“插件连接器好还是 CLI + Skill 好”，前提就问反了。连接器选型本质上是在回答三个具体问题：凭证能不能交进宿主机 Shell、运行环境里有没有 `exec` 和本机二进制、以及你的产品需不需要跳出纯命令行去接管前端 UI 和生命周期 Hook。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "三个问题答完，选型基本就定下来了：高敏、无 Shell 沙箱、高频核心与跨 UI 体验写插件；有现成成熟 CLI 的本机研发与长尾操作写 CLI + Skill；跨平台远程 SaaS 规模化接入交给带延迟目录治理的 MCP。像 OpenClaw 那样在 1Password 和 GitHub 上同时保留两套形态，表面看多维护了一点东西，实际上是把安全底线和前端体验锁进插件，把上百个长尾命令外包给现成 CLI，两边都不用迁就彼此。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "一手参考来源",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 13,
+        "length": 17,
+        "offset": 47
+       }
+      ],
+      "text": "OpenClaw 官方仓库（188 Extensions & 52 Skills 实测核验）：openclaw/openclaw",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 14,
+        "length": 39,
+        "offset": 46
+       }
+      ],
+      "text": "OpenClaw 1Password 插件源码（环境清空与禁用 macOS 生物识别弹窗）：extensions/onepassword/src/op-client.ts",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 15,
+        "length": 25,
+        "offset": 66
+       }
+      ],
+      "text": "OpenClaw 1Password Skill 源码（123 行纯 Markdown 与 `requires.bins` 门控）：skills/1password/SKILL.md",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 16,
+        "length": 16,
+        "offset": 46
+       }
+      ],
+      "text": "OpenClaw 官方文档（1Password 插件安全模型、审批与 SQLite 审计）：1Password plugin",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 17,
+        "length": 23,
+        "offset": 65
+       }
+      ],
+      "text": "OpenClaw 官方文档（1Password 四种集成形态对比：Plugin / Skill / MCP / Browser）：1Password Gateway Guide",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 18,
+        "length": 38,
+        "offset": 64
+       }
+      ],
+      "text": "OpenClaw GitHub 插件清单（`uiCapabilities: [\"link-reader\"]` 与只读工具契约）：extensions/github/openclaw.plugin.json",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 19,
+        "length": 22,
+        "offset": 46
+       }
+      ],
+      "text": "OpenClaw GitHub Skill 源码（180 行覆盖 `gh` 全套研发命令）：skills/github/SKILL.md",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 20,
+        "length": 13,
+        "offset": 39
+       }
+      ],
+      "text": "OpenClaw 官方文档（GitHub 侧边栏阅读器与无凭证沙箱只读说明）：GitHub plugin",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 21,
+        "length": 11,
+        "offset": 63
+       }
+      ],
+      "text": "OpenClaw 官方文档（Tool Search、18,000 字符能力目录与 MCP 8 KB / 4 KB 目录规则）：Tool Search",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 22,
+        "length": 6,
+        "offset": 68
+       }
+      ],
+      "text": "OpenClaw 官方文档（Skills 门控 `requires.bins`、`skills_read` 与 Token 开销公式）：Skills",
+      "type": "unordered-list-item"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "12",
+      "value": {
+       "data": {
+        "markdown": "```text\n请帮我为本机已安装的命令行工具【填写 CLI 名称，例如 gh / lark-cli / op / 公司内部 CLI】编写一份生产级 SKILL.md，输出到【目标路径】。\n\n要求先在本机实际运行该 CLI 的 `--help` 与核心子命令 `--help`，禁止凭记忆编造任何子命令或参数名：\n\n1. Frontmatter：包含 name、简洁描述（控制在 120 字符内以减少 System Prompt 静态前缀开销）以及 requires.bins 门控字段。\n2. 鉴权与环境检查：写出无副作用的登录态校验命令，以及鉴权失败、权限不足、速率限制时的明确停止策略。\n3. 命令分级：把命令按「只读查询」「普通写入」「不可逆高风险」三档分开；所有查询命令默认附带条数上限和 JSON/jq 过滤参数，防止巨量 stdout 撑爆工具返回结果。\n4. 避坑规则：列出至少 3 条该 CLI 在非交互 Shell 下容易翻车的坑（例如交互式弹窗阻塞、分页截断、特殊字符转义、环境差异）及对应绕过写法。\n```"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "8",
+      "value": {
+       "data": {
+        "caption": "OpenClaw 官方文档 Tool Search 对 MCP 的 8,192 字节直出阈值与延迟目录规则",
+        "mediaItems": [
+         {
+          "mediaCategory": "TweetImage",
+          "mediaId": "2128157397369688064"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "19",
+      "value": {
+       "data": {
+        "url": "https://github.com/openclaw/openclaw/blob/main/skills/github/SKILL.md"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "4",
+      "value": {
+       "data": {
+        "caption": "OpenClaw 源码 extensions/onepassword/src/op-client.ts 清空环境并禁掉 macOS 生物识别弹窗",
+        "mediaItems": [
+         {
+          "mediaCategory": "TweetImage",
+          "mediaId": "2128157390365196288"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "15",
+      "value": {
+       "data": {
+        "url": "https://github.com/openclaw/openclaw/blob/main/skills/1password/SKILL.md"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "11",
+      "value": {
+       "data": {
+        "markdown": "```text\n我在设计一个 Agent 产品的 Connector 架构，待接入的外部服务清单如下：【粘贴你的服务列表与核心操作，例如：内部工单系统、飞书文档、GitHub PR、Stripe 退款、公司数据库只读查询】。\n目标运行环境是：【本地桌面端 / 云端无 Shell 容器 / 混合部署】，目标用户是：【研发工程师 / 内部运营 / 外部 C 端用户】。\n\n请逐项评估每个服务应该采用「受信任插件连接器」「MCP 连接器」还是「CLI + Skill 连接器」（或像 OpenClaw 一样拆分只读插件 + 研发 Skill 双形态），按以下格式输出，不要给模棱两可的建议：\n\n1. 选型矩阵表：服务名、推荐形态、上下文注入策略（直出 tools[] / 延迟目录 / Skills 目录）、凭证托管位置、最大风险点。\n2. 拆分建议：标出哪些服务应该把“高敏/高频只读/需前端 UI 联动”的能力拆成轻插件，把“低频长尾写操作”留给 CLI + Skill 或人工审批。\n3. 落地排期：按投入产出比给出前 2 周先落哪 3 个连接器，以及每个连接器上线前必须补齐的 3 项安全验收用例。\n```"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "9",
+      "value": {
+       "data": {
+        "markdown": "```bash\nfor bin in gh op lark-cli gog; do printf \"%-10s %s\\n\" \"$bin\" \"$(command -v \"$bin\" || echo MISSING)\"; done\ngh --help | grep -E \"^  [a-z]+:\" | wc -l\n```"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "22",
+      "value": {
+       "data": {
+        "url": "https://docs.openclaw.ai/tools/skills"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "13",
+      "value": {
+       "data": {
+        "url": "https://github.com/openclaw/openclaw"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "16",
+      "value": {
+       "data": {
+        "url": "https://docs.openclaw.ai/plugins/onepassword"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "5",
+      "value": {
+       "data": {
+        "caption": "OpenClaw 官方文档 1Password 插件安全模型：白名单、单条目审批、SQLite 审计与禁用桌面弹窗",
+        "mediaItems": [
+         {
+          "mediaCategory": "TweetImage",
+          "mediaId": "2128157395851350016"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "10",
+      "value": {
+       "data": {
+        "markdown": "```markdown\n---\nname: your-cli-connector\ndescription: \"用 <cli-name> 执行 <核心高频任务>，仅在宿主机已安装并完成本地鉴权时使用。\"\nmetadata:\n  {\n    \"openclaw\":\n      {\n        \"requires\": { \"bins\": [\"<cli-name>\"] },\n      },\n  }\n---\n\n# <服务名> CLI 操作指引\n\n## 1. 执行前检查（必做）\n1. 校验登录态：运行 `<cli-name> auth status`（或对应 whoami 命令）。\n2. 若返回未登录或 Token 过期，立即停止并把具体登录命令交给人手工执行，禁止猜测或打印本地凭证文件内容。\n\n## 2. 高频只读命令（优先加结构化输出与过滤）\n- 列表查询：`<cli-name> <resource> list --limit 20 --json ...`\n- 详情读取：`<cli-name> <resource> view <id> --json ...`\n\n## 3. 写入与高风险动作边界\n- 任何创建、修改、删除、合并、对外发送动作，先跑 `--dry-run` 或打印待执行命令与目标对象，拿到用户确认后再执行。\n- 正文含代码块、引号或换行时，一律用 `--body-file /tmp/payload.md` 传参，不要直接拼在命令行里。\n```"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "21",
+      "value": {
+       "data": {
+        "url": "https://docs.openclaw.ai/tools/tool-search"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "6",
+      "value": {
+       "data": {
+        "caption": "OpenClaw 仓库 extensions/github/openclaw.plugin.json 声明前端 link-reader 能力与两个只读工具",
+        "mediaItems": [
+         {
+          "mediaCategory": "TweetImage",
+          "mediaId": "2128157396686061568"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "markdown": "| 对比维度 | 插件连接器 | CLI + Skill 连接器 |\n|---|---|---|\n| **底层形态** | 宿主进程内原生代码模块，注册强类型工具（还可注册前端 UI、后台服务、Hook） | 纯 Markdown `SKILL.md` 指引 + 宿主机已装第三方 CLI，不新增工具定义 |\n| **上下文注入位置与频次** | 初始化静态写入 `System Prompt`「可信能力目录」（高频可常驻顶层 `tools[]`）；调用 `tool_describe` 后完整 Schema 进当轮 `tool_result` | 初始化经 `requires.bins` 门控后静态写入 `System Prompt`「Skills 目录」；调用 `skills_read` 后完整 `SKILL.md` 进当轮 `tool_result` |\n| **实际执行路径** | 顶层 `tools[]` 直调或 `dispatch_action` 代理执行，入参先过 JSON Schema 校验 | 模型读完指引后调通用 `exec` 拼 Shell 命令跑本机 CLI，自行解析输出 |\n| **权限与凭证边界** | 平台细粒度托管：凭证不进 Shell，支持白名单、按动作审批与审计，不依赖 Shell | 跟随宿主机 Shell：直接复用本地登录态，禁 `exec` 或缺二进制即失效 |\n| **开发与维护成本** | 高：写代码、写 Schema、写测试、发版本，持续跟进上游 API 变更 | 极低：几十到百余行 Markdown 上线，改完即生效，用户和 Agent 均可微调 |"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "17",
+      "value": {
+       "data": {
+        "url": "https://docs.openclaw.ai/gateway/1password"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "14",
+      "value": {
+       "data": {
+        "url": "https://github.com/openclaw/openclaw/blob/main/extensions/onepassword/src/op-client.ts"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "caption": "插件连接器与 CLI + Skill 的三阶段上下文注入与执行边界对比",
+        "mediaItems": [
+         {
+          "mediaCategory": "TweetImage",
+          "mediaId": "2128157381200650240"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "20",
+      "value": {
+       "data": {
+        "url": "https://docs.openclaw.ai/plugins/github"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "markdown": "| 连接器形态 | 上下文落位 | 运行环境要求 | 安全信任边界 | 什么时候用 / 什么时候别用 |\n|---|---|---|---|---|\n| **CLI + Skill** | `System Prompt`「Skills 目录」→ `skills_read` 进当轮 `tool_result` | 强依赖 `exec`、本机二进制与本地登录态 | 等同宿主机 Shell 权限 | 适合本机个人效率、研发长尾命令；云端无 Shell 沙箱和强合规审计场景别用 |\n| **MCP 连接器** | 极小集直出 `tools[]`；常规进「延迟 MCP 目录」（清洗防注入 + 尾部追加更新） | 支持远程 HTTP/SSE 与无 Shell 云端沙箱，支持 OAuth 托管 | 外部 `untrusted` 隔离 | 适合外部 SaaS 规模化接入；需要宿主前端 UI、生命周期 Hook 或本地 Shell 管道编排时别硬塞进 MCP |\n| **受信任插件连接器** | `System Prompt`「可信能力目录」或常驻 `tools[]` → `tool_describe` 进当轮 `tool_result` | 宿主进程内原生运行，无 Shell 也可开箱即用 | 最高信任：白名单、单动作审批、统一审计 | 适合高敏密钥托管、核心高频只读/写入、前端 UI 与 Hook 联动；长尾一次性需求别写插件 |"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "18",
+      "value": {
+       "data": {
+        "url": "https://github.com/openclaw/openclaw/blob/main/extensions/github/openclaw.plugin.json"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "7",
+      "value": {
+       "data": {
+        "caption": "OpenClaw 官方文档说明 github_read 允许无凭证、无外网的沙箱 Agent 安全读取公开仓库",
+        "mediaItems": [
+         {
+          "mediaCategory": "TweetImage",
+          "mediaId": "2128157396958576641"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "3",
+      "value": {
+       "data": {
+        "caption": "OpenClaw 仓库 skills/1password/SKILL.md 源码，123 行纯 Markdown 并用 requires.bins 门控 op",
+        "mediaItems": [
+         {
+          "mediaCategory": "TweetImage",
+          "mediaId": "2128157387492098048"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     }
+    ]
+   },
+   "media_entities": [
+    {
+     "id": "QXBpTWVkaWE6DAABCgABHYi74IfWAAEKAAIAAAAAAAAAAAAA",
+     "media_id": "2128157396958576641",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 97.59,
+         "rgb": {
+          "blue": 12,
+          "green": 12,
+          "red": 12
+         }
+        },
+        {
+         "percentage": 1.68,
+         "rgb": {
+          "blue": 29,
+          "green": 28,
+          "red": 92
+         }
+        },
+        {
+         "percentage": 0.73,
+         "rgb": {
+          "blue": 106,
+          "green": 104,
+          "red": 103
+         }
+        }
+       ]
+      },
+      "original_img_height": 965,
+      "original_img_url": "https://pbs.twimg.com/media/HYi74IfWAAEtNZo.jpg",
+      "original_img_width": 1600
+     },
+     "media_key": "3_2128157396958576641"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAABCgABHYi73lOXAAAKAAIAAAAAAAAAAAAA",
+     "media_id": "2128157387492098048",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 90.03,
+         "rgb": {
+          "blue": 252,
+          "green": 251,
+          "red": 250
+         }
+        },
+        {
+         "percentage": 8.32,
+         "rgb": {
+          "blue": 0,
+          "green": 0,
+          "red": 0
+         }
+        },
+        {
+         "percentage": 0.81,
+         "rgb": {
+          "blue": 242,
+          "green": 210,
+          "red": 185
+         }
+        },
+        {
+         "percentage": 0.69,
+         "rgb": {
+          "blue": 180,
+          "green": 181,
+          "red": 243
+         }
+        }
+       ]
+      },
+      "original_img_height": 1000,
+      "original_img_url": "https://pbs.twimg.com/media/HYi73lOXAAA0MMZ.jpg",
+      "original_img_width": 1600
+     },
+     "media_key": "3_2128157387492098048"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAABCgABHYi74HeXwAAKAAIAAAAAAAAAAAAA",
+     "media_id": "2128157396686061568",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 90.32,
+         "rgb": {
+          "blue": 253,
+          "green": 253,
+          "red": 253
+         }
+        },
+        {
+         "percentage": 8.43,
+         "rgb": {
+          "blue": 0,
+          "green": 0,
+          "red": 0
+         }
+        },
+        {
+         "percentage": 0.55,
+         "rgb": {
+          "blue": 175,
+          "green": 175,
+          "red": 240
+         }
+        },
+        {
+         "percentage": 0.34,
+         "rgb": {
+          "blue": 253,
+          "green": 233,
+          "red": 213
+         }
+        },
+        {
+         "percentage": 0.15,
+         "rgb": {
+          "blue": 229,
+          "green": 202,
+          "red": 183
+         }
+        }
+       ]
+      },
+      "original_img_height": 985,
+      "original_img_url": "https://pbs.twimg.com/media/HYi74HeXwAA_isJ.jpg",
+      "original_img_width": 1600
+     },
+     "media_key": "3_2128157396686061568"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAABCgABHYi74EXXEAAKAAIAAAAAAAAAAAAA",
+     "media_id": "2128157395851350016",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 96.57,
+         "rgb": {
+          "blue": 12,
+          "green": 12,
+          "red": 12
+         }
+        },
+        {
+         "percentage": 2.64,
+         "rgb": {
+          "blue": 25,
+          "green": 26,
+          "red": 75
+         }
+        },
+        {
+         "percentage": 0.79,
+         "rgb": {
+          "blue": 98,
+          "green": 96,
+          "red": 96
+         }
+        }
+       ]
+      },
+      "original_img_height": 962,
+      "original_img_url": "https://pbs.twimg.com/media/HYi74EXXEAAHDMJ.jpg",
+      "original_img_width": 1600
+     },
+     "media_key": "3_2128157395851350016"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAABCgABHYi73NyXIAAKAAIAAAAAAAAAAAAA",
+     "media_id": "2128157381200650240",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 84.94,
+         "rgb": {
+          "blue": 252,
+          "green": 250,
+          "red": 249
+         }
+        },
+        {
+         "percentage": 10.67,
+         "rgb": {
+          "blue": 46,
+          "green": 27,
+          "red": 19
+         }
+        },
+        {
+         "percentage": 1.49,
+         "rgb": {
+          "blue": 223,
+          "green": 230,
+          "red": 183
+         }
+        },
+        {
+         "percentage": 1.03,
+         "rgb": {
+          "blue": 246,
+          "green": 208,
+          "red": 191
+         }
+        },
+        {
+         "percentage": 0.55,
+         "rgb": {
+          "blue": 189,
+          "green": 190,
+          "red": 241
+         }
+        }
+       ]
+      },
+      "original_img_height": 860,
+      "original_img_url": "https://pbs.twimg.com/media/HYi73NyXIAA2nF7.jpg",
+      "original_img_width": 1500
+     },
+     "media_key": "3_2128157381200650240"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAABCgABHYi74KBXEAAKAAIAAAAAAAAAAAAA",
+     "media_id": "2128157397369688064",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 97.38,
+         "rgb": {
+          "blue": 13,
+          "green": 13,
+          "red": 13
+         }
+        },
+        {
+         "percentage": 1.92,
+         "rgb": {
+          "blue": 29,
+          "green": 29,
+          "red": 91
+         }
+        },
+        {
+         "percentage": 0.7,
+         "rgb": {
+          "blue": 94,
+          "green": 93,
+          "red": 101
+         }
+        }
+       ]
+      },
+      "original_img_height": 948,
+      "original_img_url": "https://pbs.twimg.com/media/HYi74KBXEAA3hq6.jpg",
+      "original_img_width": 1600
+     },
+     "media_key": "3_2128157397369688064"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAABCgABHYi73v7XAAAKAAIAAAAAAAAAAAAA",
+     "media_id": "2128157390365196288",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.76,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 0.19,
+         "rgb": {
+          "blue": 240,
+          "green": 207,
+          "red": 185
+         }
+        }
+       ]
+      },
+      "original_img_height": 981,
+      "original_img_url": "https://pbs.twimg.com/media/HYi73v7XAAAj8V6.jpg",
+      "original_img_width": 1600
+     },
+     "media_key": "3_2128157390365196288"
+    }
+   ]
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

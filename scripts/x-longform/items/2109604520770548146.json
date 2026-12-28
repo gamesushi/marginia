@@ -1,0 +1,551 @@
+{
+ "id": "2109604520770548146",
+ "title": "How to Reverse Engineer Anything with Opus 5.5 ( Full-Course)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Most people who try to reverse-engineer a binary open it in a hex editor, scroll for twenty minutes, and quit."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "They don't know which tool loads the file. They don't know which prompt pulls the logic out. They don't know how to turn a wall of assembly into something they can actually rebuild."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "This 11-step course will turn Claude Opus 5.5 into an open-source anything machine."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "> Follow my Substack to get fresh AI alpha: [movez.substack.com](https://movez.substack.com/)"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Reverse engineering is not about cracking. It is about understanding a thing well enough to build your own."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "On October 7, 2026 Amjad Masad, the CEO of Replit, posted a single line:"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "under it, a developer called @morluto replied with the receipt: a set of tools that let agents drive Hopper and Ghidra and go very far."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "That project is REA, and it crossed 110,000 GitHub stars in days."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "The claim is not hype. The same week, an open-source project called WordCraft shipped a clean-room rebuild of Microsoft & Adobe in pure Rust:"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "It was built by observing Word & Adobe behavior and reading public file-format specs, never its code."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "This course shows you the whole path from a sealed binary to a rebuild like that, with Opus 5.5 doing the reading."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "# 01. The engine - how an agent reads a binary"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Opus 5.5 cannot run a disassembler on its own. It reads text and writes text."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Reverse engineering with an agent works because a tool sits between the model and the binary: it loads the file into a real disassembly engine, exposes the results as callable functions, and lets the model ask questions."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "That tool is REA, and the engine underneath is Hopper, Ghidra or IDA."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "The loop is simple and it repeats: the model asks REA to inspect the target, REA returns findings with the exact evidence behind them (addresses, bytes, pseudocode, call sites), and the model uses those findings to ask the next question or to write and test a reimplementation."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Everything runs locally on your machine. Nothing is uploaded except the findings the model needs to reason, and every conclusion is tagged as an observation, an inference, or an unknown."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "# 02. The install - rea-agents plus one disassembler"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Setup registers REA's MCP server with your agent and installs the matching workflow instructions."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "One command does it, it shows you every change before writing anything, and it backs up what it touches."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "You bring your own disassembler: Hopper on macOS is the easiest path, Ghidra is free and cross-platform, IDA if you already own it."
+  },
+  {
+   "i": 32,
+   "kind": "markdown",
+   "text": "```python\n# 1. Register REA with your agent (Claude Code, Codex, Cursor, Gemini CLI...)\nnpx rea-agents setup            # shows planned changes, asks before writing\n\n# 2. A deep-analysis provider. Hopper is the smoothest on macOS;\n#    setup can install it after approval. Ghidra and IDA are bring-your-own.\n# 3. Install the rea CLI for terminal use and scripting\nnpm install --global rea-agents\nrea --help\n\n# 4. Restart your agent, then confirm the tools are live\nclaude\n> /mcp\n  rea: connected\n    open_binary, binary_overview, analyze_function, decompile,\n    list_procedures, search, xrefs, trace, inspect_artifact,\n    analyze_javascript_application, inspect_managed_artifact ...\n```"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Requirements are modest: Node.js 22 or newer and npm. Native analysis needs one of the three engines; static JavaScript and .NET inspection need no engine at all. Keep REA current, because releases ship frequent fixes."
+  },
+  {
+   "i": 34,
+   "kind": "markdown",
+   "text": "```python\n# Reverse-engineering house rules ( CLAUDE.MD )\n\n## Authority\n- Only analyze targets I own or am authorized to examine. State the basis once.\n- Every claim is tagged: observation (saw it), inference (deduced it), or unknown.\n- Cite the evidence: address, bytes, pseudocode or call site. No unsourced claims.\n\n## Workflow\n- Start with the smallest overview, not a full dump. Expand only on a concrete gap.\n- Reuse the open session; never re-run an identical analysis.\n- Separate static facts from runtime facts. Never imply execution from static reads.\n\n## Reconstruction\n- Build from BEHAVIOR and public specs, never from copied code or assets.\n- Keep an obligation ledger: every recovered behavior needs a passing test before \"done\".\n```"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Opus 5.5 ships five effort levels: low, medium, high, xhigh and max. Use:"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "- Medium to inspect and navigate"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "- High to annotate ordinary functions"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "- Max for obfuscated code and anything with heavy pointer math."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Effort is the single biggest quality knob in this whole course."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "# 03. The router - 20 target types, one tool each"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "The first mistake beginners make is reaching for a disassembler when the target is an Electron app whose JavaScript is sitting right there."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "REA routes the target to the right tool, and so should your first prompt. Name the file, name the feature, and let the agent pick the entry tool."
+  },
+  {
+   "i": 46,
+   "kind": "markdown",
+   "text": "```python\nI want to understand how [FEATURE] works in [APP], which lives at [ABSOLUTE PATH].\n\nFirst, tell me what kind of target this is (native, Electron/JS, .NET, Go, APK, WASM)\nand pick the right REA tool to open it. Do not start deep analysis yet.\n\nThen give me a one-paragraph map: what the app is built with, how big it is, and\nwhere you would look first for [FEATURE]. Keep observations, inferences and unknowns\nseparate, and cite evidence for anything you claim.\n```"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Pointing REA at an Electron app returns modules, imports and IPC boundaries in seconds with no disassembler at all."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Pointing it at a native Mach-O or ELF opens a Hopper database and gives you the harder but deeper native path. Knowing which one you are in saves hours."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "# 04. Recon - overview, strings and the call graph"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Do not open any code yet. First ask REA for a map of the whole file. One command tells you what kind of machine it runs on, how many functions are inside, and all the readable text buried in it."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "That text is the fastest clue you have: web addresses, error messages and feature names tell you what the app does before you read a single line of code."
+  },
+  {
+   "i": 55,
+   "kind": "markdown",
+   "text": "```python\nrea.open_binary        { path: \"/Applications/Target.app/Contents/MacOS/Target\" }\nrea.binary_overview    {}\n  arch:        arm64\n  functions:   1,284 identified\n  segments:    __TEXT __DATA __LINKEDIT\n  entry:       _main @ 0x1000051c0\n\nrea.search             { query: \"http\" }  # strings + code refs\n  0x10004a2c0  \"https://api.target.app/v3/sync\"\n  0x10004a300  \"Authorization: Bearer \"\n  0x10004a330  \"offline cache miss, falling back\"\n\nrea.xrefs              { address: \"0x100012ab0\" }  # who calls this?\n  147 references  ->  core config loader, called everywhere\n```"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "REA also counts how many times each function gets called (that count is called its cross-references, or xrefs)."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "A function called 147 times is the heart of the app and deserves your best effort. One called twice is a small helper you can ignore until it matters. Start at the top of that list and work down."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "# 05. Decompile - one function into pseudocode"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Now pick one of those busy functions and turn it into something you can read. A decompiler takes the raw machine instructions and rewrites them as code close to C."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "It looks rough: names like var_28, tangled logic, casts everywhere. But you can read it, and readable is all Opus 5.5 needs. \n\nRun it from the command line to save the result, or from inside a chat."
+  },
+  {
+   "i": 64,
+   "kind": "markdown",
+   "text": "```python\n# Decompile one function by address, as JSON you can pipe or save\nrea decompile /Applications/Target.app/.../Target 0x100012ab0 \\\n  --provider hopper --json > fn_config_loader.json\n\n# Or search for a function by name and follow references\nrea function /path/to/Target parseConfig --provider hopper --json\nrea xrefs    /path/to/Target 0x100012ab0 --provider hopper --json\nrea trace    /path/to/Target \"sync\" --provider hopper --json\n```"
+  },
+  {
+   "i": 65,
+   "kind": "markdown",
+   "text": "```python\n// 0x100012ab0  xrefs: 147\nvoid sub_100012ab0(void* arg0) {\n    void* var_20 = objc_msgSend(cls_NSJSONSerialization,\n        sel_JSONObjectWithData_options_error, arg0, 0x0, 0x0);\n    if (var_20 != 0x0) {\n        void* var_28 = objc_msgSend(var_20, sel_objectForKey, @\"endpoints\");\n        void* var_30 = objc_msgSend(var_20, sel_objectForKey, @\"auth_mode\");\n        void* var_38 = objc_msgSend(var_20, sel_objectForKey, @\"retry_count\");\n        objc_msgSend(g_sharedConfig, sel_setEndpoints, var_28);\n        objc_msgSend(g_sharedConfig, sel_setAuthMode, var_30);\n        objc_msgSend(g_sharedConfig, sel_setRetryCount,\n            objc_msgSend(var_38, sel_intValue));\n    }\n}\n```"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "REA's own showcase follows a sound call in the old game DX-Ball down to the helper that decides left-right audio balance, then turns the half-finished pseudocode into C."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "The result passes all 3,205 original test cases and reproduces every one of the 63 compiled bytes."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Full walk-through on [rea.tools/showcase](https://rea.tools/showcase/)."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "# 06. Annotate - make Opus name every variable"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "That rough code is only half the job. Now hand it to Opus 5.5 and ask it to explain and clean it up."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "It renames the cryptic variables to real ones, says in a sentence what the function is for, spots the pattern it follows, and even flags bugs the original app left in."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "> Paste this prompt with the Claude:"
+  },
+  {
+   "i": 77,
+   "kind": "markdown",
+   "text": "```python\nHere is decompiled pseudocode from a function with 147 cross-references.\n\nFor this function:\n1. Rename every variable to a meaningful name based on how it is used.\n2. State its purpose in one sentence.\n3. List the data structures it reads and writes.\n4. Name the pattern (singleton, factory, state machine, observer...).\n5. Rewrite it as clean, idiomatic Swift (or the language the calling\n   conventions imply), with doc comments.\n6. Flag any missing error handling, input validation or security check.\n\nThink it through at xhigh effort before answering: reason about what each\nvalue is before you commit to names. Mark anything you are unsure of.\n\n[paste pseudocode]\n```"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "Decompilation gives you what the code does. Opus 5.5 gives you why, and the names to rebuild it."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "Not every target needs a disassembler. REA's Notion showcase finds the clipboard feature in the app's JavaScript, follows it through the Electron layers into the main process, and shows exactly how it builds the rich clipboard, a full trace with no assembly at all. See"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "# 07. Obfuscation - the Tigress benchmark"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "Some apps are built to resist exactly what you are doing. Their code is scrambled on purpose: the logic is shuffled, the text is encrypted, and fake branches are added to waste your time."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "This is called obfuscation, and it is the one place even the best model struggles. Elastic Security Labs measured it, pointing Claude Opus at the Tigress scrambler across 20 tasks. Keep these numbers in mind."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "Two practical lessons sit in those numbers."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "- First, a failed attempt costs about twice a successful one, because the model keeps trying harder and harder before it gives up, so set a spending limit per function and stop early."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "- Second, strip the junk out of the decompiled code before you send it (a free tool called Caveman removes about 75% of it) so the model spends its attention on the real logic, not the filler."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "The five tricks you will actually meet, and what each looks like when you open the code:"
+  },
+  {
+   "i": 92,
+   "kind": "markdown",
+   "text": "```python\nThis function looks obfuscated. Work at max effort.\n\n1. Identify the techniques present (control-flow flattening, opaque predicates,\n   dead code, string encryption, function splitting) and point to where each shows\n   up in this specific code.\n2. Resolve them: remove dead branches, evaluate opaque predicates, unflatten the\n   dispatch, decrypt inline strings if the key is recoverable.\n3. Show the clean function that remains.\n4. Rate your confidence 1-10. Below 6, tell me exactly which parts are uncertain\n   and what neighboring context would resolve them. Do not guess silently.\n\n[paste obfuscated pseudocode]\n```"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "# 08. The swarm - a controller running workers"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "A single chat cannot read 500 functions well. It forgets what it saw, calls the same thing by three different names, and starts contradicting itself."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "The fix is a small team: one controller chat that hands out the work, and several worker chats that each take one function."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "The controller holds the big picture and stitches the pieces back together."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "You do not build anything special for this, the two prompts below are the whole setup."
+  },
+  {
+   "i": 101,
+   "kind": "markdown",
+   "text": "```python\nYou are a reverse-engineering controller. The function map is in functions.json\n(address, name, size, xref_count).\n\n1. Cluster functions by call-graph proximity; order clusters by xref count.\n2. Dispatch each cluster to a worker. Never analyze a function yourself.\n3. Inject already-resolved structs into each worker's brief so names stay consistent.\n4. When a worker returns confidence below 6, queue a second pass with context\n   from its resolved neighbors.\n5. Track cumulative token spend and report it after each cluster.\n```"
+  },
+  {
+   "i": 102,
+   "kind": "markdown",
+   "text": "```python\nYou are a worker. You get one decompiled function and the structs resolved so far.\nReturn exactly: address, purpose, confidence (1-10), structs_used, structs_new,\nclean_source, flags. Reuse existing struct names; never invent a second name for\na struct the controller already gave you. One function only. Stop when done.\n```"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "# 09. Clean room - four rules that keep it legal"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "A clean-room rebuild means you copy what the app does, never the code inside it. Get this right and what you ship is fully yours. Get it wrong and you are carrying someone else's copyright."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "Four rules keep you on the safe side, and the WordCraft team checks all four automatically on every build."
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "1. Observe, never copy. Run the target black-box, watch what it does, screenshot only its own window. Never read, disassemble or paste its code. Never copy wording beyond plain feature names."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "1. Specs, not sources. File formats come from public standards (OOXML is ECMA-376 / ISO 29500, plus the published RTF and ODF specs), never from reading a competitor's parser or any GPL/LGPL code."
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "1. Original assets only. Every icon, font, template and sound is drawn in code, public-domain, or openly licensed, with a row in an attribution file. A CI check fails the build otherwise."
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "1. Separate the two jobs. One agent recovers behavior and writes a spec. A different context implements from the spec alone, never looking at the original analysis. This separation is the clean-room boundary."
+  },
+  {
+   "i": 114,
+   "kind": "markdown",
+   "text": "```python\nFrom the completed analysis, write a clean-room specification for a reimplementation.\n\nDescribe BEHAVIOR only. Include: every public interface, the data model, each\nuser-visible feature as a testable requirement, the file formats read and written\n(by observed behavior and public spec), and the error-handling behavior.\n\nDo NOT include: addresses or offsets, variable names from the decompile, assembly,\nor anything copied from the original. A developer who never saw the binary must be\nable to implement a compatible version from this document alone.\n\nOutput markdown with sections: Architecture, Data Model, Public API, File Formats,\nTest Cases.\n```"
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "Working from a description is not just legal cover. It lets you make the right choices for your own language and needs, instead of inheriting decisions the original author made decades ago."
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "WordCraft is faster than Word in places precisely because it did not copy Word's insides."
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "# 10. Crafting Apps - twelve pro tools, one method"
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "WordCraft is not a one-off. It is one app in a shelf of twelve from the ArtCraft team, each a clean-room rebuild of a tool you already pay for, all written from scratch in Rust and shipped free and open on GitHub."
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "Their own line is \"Twelve apps. One craft\", and the one craft is the method from step 9: watch the original, read the public specs, build a fresh version from behavior alone."
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "The payoff of that shared method is the same everywhere. No Electron: each app is native on macOS, Windows and Linux, and all but FilmCraft also run in a browser tab through WebAssembly."
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "And because every action inside them is a named command, all twelve are drivable by an AI agent straight away."
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "Every Craft app is built the same way, and the shape is worth copying. Each is stacked in layers, each layer using only the one beneath it, from basic measurements at the bottom to the on-screen window at the top."
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "> Here are WordCraft's layers:"
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "And every action is just a named command, so a person clicking, a keyboard shortcut, and an AI agent all trigger the exact same thing. That is what makes any of them drivable by an agent."
+  },
+  {
+   "i": 130,
+   "kind": "markdown",
+   "text": "```python\ndrive WordCraft over MCP\n\n# Headless document automation\nclaude mcp add wordcraft -- wordcraft-cli mcp\n\n# Or drive the running desktop app\nwordcraft --control 7981 &\nclaude mcp add wordcraft-app -- wordcraft-cli mcp --connect 127.0.0.1:7981\n\n# Tools: list_commands, execute, batch, type_text, select_text,\n#        inspect_document, render_page, save_document (+ screenshot/click/key live)\n> Open report.docx, make every heading 14pt bold, export to PDF\n  ✓ select.all-headings -> 12 selected\n  ✓ format.font-size 14 · format.bold\n  ✓ export report.pdf (selectable text, bookmarks kept)\n```"
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "# 11. Verify and ship - prove parity, expose MCP"
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "You never had the original's source code, so you cannot compare it line by line."
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "You compare behavior instead: give both the original and your rebuild the same inputs and check they produce the same output."
+  },
+  {
+   "i": 137,
+   "kind": "markdown",
+   "text": "```python\nBuild a behavioral test harness comparing the original binary and my rebuild.\n\nGenerate 50 inputs: 30 normal, 10 edge (empty, max size, unicode, special chars),\n10 error (malformed, missing fields, corrupt). Run each through both. Compare output\nbyte-for-byte where possible, semantically otherwise. Report match rate, a divergence\nlist, and a severity for each (cosmetic / behavioral / critical). Save to report.md.\n```"
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "This is also the most convincing proof you can show anyone (the RE slot at the very top of the article)."
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "Then release your rebuild the same way REA and WordCraft did: as an MCP server, so the next person's agent can drive it just like you drove REA."
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "Give each function a clear name and description, wrap it in a simple command-line tool, and make it install in one line."
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "And test as you go, not at the end, because a mistake found after you have built three layers on top of it is far more expensive to fix."
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "## Six mistakes that waste a weekend"
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "1. Opening a disassembler on an Electron app.If the JavaScript is right there, route to analyze_javascript_application and skip the native path entirely."
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "1. Dumping everything before reading anything.Ask REA for a summary first. Pulling the whole app at once buries the real logic in noise and runs up your bill."
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "1. Reading functions in file order.Sort by cross-reference count. The 147-xref function is the architecture; the 2-xref helper can wait."
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "1. Grinding stage-3 obfuscation.The benchmark solves 0% of multi-layer. Set a budget, bank the context from neighbors, come back later."
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "1. Letting the model copy code into your rebuild.That breaks the clean room. Spec first in one context, implement from the spec in another."
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "1. Shipping without a parity report.\"I think it matches\" is not evidence. 50 behavioral tests and a match rate are."
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "# Conclusion:"
+  },
+  {
+   "i": 156,
+   "kind": "text",
+   "text": "Install REA. Read the binary. Rebuild it as your own."
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "Route the target, map its surface, decompile the hot functions, let Opus 5.5 name everything, break the obfuscation worth breaking, scale it with a swarm, then spec it clean and ship the rebuild over MCP."
+  },
+  {
+   "i": 158,
+   "kind": "text",
+   "text": "Eleven steps. One model. Zero copied code."
+  }
+ ]
+}

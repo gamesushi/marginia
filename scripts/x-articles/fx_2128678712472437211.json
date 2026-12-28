@@ -1,0 +1,2702 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/LiEvancool/status/2128678712472437211",
+  "id": "2128678712472437211",
+  "text": "最近刚刚从t3转orca，整理了一篇入门和踩坑手册 https://x.com/i/article/2128548772007337984",
+  "raw_text": {
+   "text": "最近刚刚从t3转orca，整理了一篇入门和踩坑手册 https://t.co/RGZEled1VS",
+   "display_text_range": [
+    0,
+    49
+   ],
+   "facets": [
+    {
+     "type": "url",
+     "indices": [
+      26,
+      49
+     ],
+     "original": "https://t.co/RGZEled1VS",
+     "replacement": "https://x.com/i/article/2128548772007337984",
+     "display": "x.com/i/article/2128…"
+    }
+   ]
+  },
+  "author": {
+   "screen_name": "LiEvancool",
+   "url": "https://x.com/LiEvancool",
+   "id": "1666785051512836097",
+   "followers": 15038,
+   "following": 780,
+   "likes": 3631,
+   "media_count": 88,
+   "name": "Eric",
+   "description": "📖 00后 | ENTJ | 长期主义者\n🖥️ 前大厂算法工程师\n🤖 AI PhD 退学创业\n✨ 付费咨询 & AI 商业化方案合作私信 \n💬 微信：ericwithai（注明来意）",
+   "raw_description": {
+    "text": "📖 00后 | ENTJ | 长期主义者\n🖥️ 前大厂算法工程师\n🤖 AI PhD 退学创业\n✨ 付费咨询 & AI 商业化方案合作私信 \n💬 微信：ericwithai（注明来意）",
+    "facets": []
+   },
+   "location": "商务合作📮:lievan20022@gmail.com",
+   "banner_url": "https://pbs.twimg.com/profile_banners/1666785051512836097/1796624652",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2129824262047637504/z-xiY7QM_200x200.jpg",
+   "joined": "Thu Jun 08 12:31:51 +0000 2023",
+   "protected": false,
+   "website": null,
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 1,
+  "retweets": 3,
+  "likes": 29,
+  "bookmarks": 51,
+  "quotes": 1,
+  "created_at": "Fri Dec 04 02:32:08 +0000 2026",
+  "created_timestamp": 1796351528,
+  "possibly_sensitive": false,
+  "views": 6517,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": "zh",
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-12-04T02:32:08.000Z",
+   "modified_at": "2026-12-04T02:32:08.000Z",
+   "id": "2128548772007337984",
+   "title": "Orca 从 0 到 1 实战手册｜5 项必改配置、4 层玩法与避坑清单（附 3 套指令）",
+   "preview_text": "开源多智能体桌面工作台 Orca（`stablyai/orca`，MIT 协议）在 GitHub 已经冲到 15.3 万 Star，最新稳定版是 12 月 2 日发布的 `v1.4.287`。它把 Claude Code、Codex、Grok、Antigravity、Cursor CLI 等 30",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAABCgABHYofijYXwAAKAAIAAAAAAAAAAAAA",
+    "media_id": "2128548452359454720",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 92.88,
+        "rgb": {
+         "blue": 19,
+         "green": 14,
+         "red": 11
+        }
+       },
+       {
+        "percentage": 4.93,
+        "rgb": {
+         "blue": 117,
+         "green": 109,
+         "red": 94
+        }
+       },
+       {
+        "percentage": 1.99,
+        "rgb": {
+         "blue": 151,
+         "green": 117,
+         "red": 35
+        }
+       },
+       {
+        "percentage": 0.54,
+        "rgb": {
+         "blue": 211,
+         "green": 208,
+         "red": 207
+        }
+       }
+      ]
+     },
+     "original_img_height": 600,
+     "original_img_url": "https://pbs.twimg.com/media/HYofijYXwAAAJCb.jpg",
+     "original_img_width": 1500
+    },
+    "media_key": "3_2128548452359454720"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "text": "开源多智能体桌面工作台 Orca（`stablyai/orca`，MIT 协议）在 GitHub 已经冲到 15.3 万 Star，最新稳定版是 12 月 2 日发布的 `v1.4.287`。它把 Claude Code、Codex、Grok、Antigravity、Cursor CLI 等 30 多种命令行智能体收进同一个桌面窗口，还能连远程主机和手机端。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "直接装完按默认配置开跑，前十分钟就容易踩坑：Mac 上用 Homebrew 少写一段前缀会撞上已停用的同名旧包；全新安装默认打开 Yolo 权限，智能体改文件、跑终端命令都不先问你；开了 Bot 之后，后台巡视和凌晨记忆维护还会悄悄消耗订阅额度。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "一、安装与避坑",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "text": "1. 先跑通至少一个 CLI",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "Orca 本身不卖模型额度，它调度的是你电脑上已经装好、登录好的命令行智能体。用哪家订阅就先装哪家，本机有 Node.js 时在终端选一条执行：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "装完先在系统终端输入 `claude` 或 `codex` 完成登录，随便问一句确认能正常回复，再安装 Orca。如果用 Antigravity，也可以先装 `agy` 命令行，或在 Orca 的「设置 → 聊天」里按引导下载内置聊天运行时。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "2. 下载与 Homebrew 同名坑",
+      "type": "header-two"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 8,
+         "text": "orca.dev/download",
+         "toIndex": 25
+        }
+       ]
+      },
+      "text": "桌面端直接去 `orca.dev/download` 下载：macOS 需要 13.4 及以上，M 系列芯片选 Apple Silicon，Intel 选 Intel；Windows 按架构选 x64 或 ARM64 原生包；Linux 想支持应用内自动更新选 AppImage（`.deb` 与 `.rpm` 只提示更新命令，且 Linux 端 CLI 名叫 `orca-ide`，用来避开 GNOME 读屏软件冲突）。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "下面这张无痕实拍的官网下载页红框里，Homebrew 命令必须写全 `stablyai/orca/orca`：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 2,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "在本机终端实跑 `brew info --cask orca` 能直接看到原因：单独的 `orca` 是 Plotly 的老旧图表导出工具（1.3.1），且已于 2026 年 9 月 1 日因为无法通过 macOS Gatekeeper 检查被 Homebrew 停用。少打前缀只会报错或装错包。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "3. 版本与更新控制",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "`v1.4.287` 刚把更新控制拆细了。打开「设置 → 通用 → Orca 更新」，可以在「关闭」「检查」「安装」三档间切换，也能设 1 到 30 天的延迟接收窗口，避开刚发版时的波动；代理 CLI 的版本检测则在「设置 → 代理」里独立开关。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 3,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "想提前试日更的候选版（RC），在检查更新按钮上按住 `Shift` 再点即可。Orca 不会强制降级工作树数据，遇到新版不顺手可以直接回 GitHub Releases 装回旧版。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "二、首次打开先改五处",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "text": "首次启动时 Orca 会请求主目录读取权限，并询问是否导入 `~/.claude`、`~/.codex` 和 Ghostty 终端配置。进入主界面前，先把下面 5 项按顺序改好，能省掉后面一大半麻烦。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 4,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "权限这一项有两条官方文档写明、新手极易忽略的细节。第一，全新安装时 Orca 会给支持跳过确认的 CLI 自动拼上全权参数，比如 Claude 的 `--dangerously-skip-permissions`、Codex 的 `--dangerously-bypass-approvals-and-sandbox`，以及 Gemini、Cursor、Kimi 等的 `--yolo`。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 14,
+        "offset": 57,
+        "style": "Bold"
+       }
+      ],
+      "text": "第二，你把权限改成「请求批准」或「替我批准」（Claude 与 Codex 自动放行常规读写，高危动作再问你）后，只对之后新开的对话和终端生效，已经打开的旧标签页仍沿用老权限；如果你之前手动改过某个代理的自定义启动参数，全局权限开关也会主动跳过它，不会覆盖你的自定义命令。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "如果所在环境对遥测有硬要求，除了界面开关，也可以在启动环境变量里加上 `DO_NOT_TRACK=1` 或 `ORCA_TELEMETRY_DISABLED=1`，每次启动都会直接屏蔽遥测上报。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "三、界面拆解与首轮实操",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "text": "1. 五大功能区一眼定位",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "下面这张 Orca 官方界面图（来自 `stablyai/orca` MIT 仓库）把主窗口的核心布局摊得很清楚，红框标出了最常用的三块区域：左侧是主机、项目与并行工作树列表，中间是协调者与多个智能体分屏，底部状态栏实时挂着 Claude、Codex、Grok 的 5 小时和周额度，右下角则是同步联动的手机端。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 5,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "日常记住这五个区域的职责，基本不会迷路：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 5,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "极左应用栏：在「工作区」「任务」「自动化」「Orca 手机端」之间切换，底部是「帮助」和「设置」。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 4,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "左侧边栏：上方是长期驻守的 Bots，下方按主机分组列出项目、工作区和正在跑的智能体；按 `Cmd+B`（Win/Linux 把 `Cmd` 换成 `Ctrl`，下同）收放。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 4,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "中间主区：对话、终端、代码、Markdown、Diff 和内置浏览器全部以标签页存在，拖拽即可任意嵌套分屏。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 4,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "右侧边栏：按 `Cmd+L` 开关，包含「资源管理器」（按文件名或内容搜）、「代理」（历史对话回捞），Git 项目还会多出「源代码控制」和「检查项」。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 5,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "底部状态栏：左侧是多账号额度条，右侧是资源管理器（看内存与僵尸进程）和「防止电脑休眠」咖啡图标。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "text": "2. 四层叠加顺序，别上来全开",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "第一次打开 Orca 容易被功能列表劝退。更稳的做法是按下面这张四层运转地图，从左往右按需开启：前两天只用单机起步层，开始并行改多个功能再开 Worktree 与审阅批注，等自己真有重复值守任务时再开 Bot 和远程常开主机。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 6,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "3. 三分钟跑通第一轮安全对话",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "第一次上手别拿核心代码库或重要文档练手。先在桌面新建一个空文件夹 `orca-demo`，随手放两份无关紧要的 Markdown 文件。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "点击左侧「添加项目 → 浏览文件夹」选中它。弹窗提示「不是 Git 仓库」属于正常现象，直接点「作为文件夹打开」。接着点标签栏的 `+` 启动你刚配好的默认智能体，发一条带明确边界的测试指令：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 7,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "智能体弹权限请求时，先看清命令和文件路径再点批准。执行完点击回复里的文件卡片，直接核对改了哪几行。跑完这五步，基础读写链路就通了。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "四、聊天、终端与账号热切",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "text": "1. 聊天与终端无缝切换",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "同一个智能体在 Orca 里有两种打开方式。日常写需求、看代码改动和排任务优先用结构化聊天；需要跑某些 CLI 原生交互界面或连旧版 SSH 终端时，切回原始终端。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "下面这张图（`stablyai/orca` MIT）左边是结构化聊天，右边是同一个 Claude Code 会话的原始终端，底部红框正好对照出默认全权状态下的 `Full access` 和 `bypass permissions on` 提示：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 8,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "右键标签页或在聊天右上角点切换图标（Mac 默认快捷键 `Cmd+Shift+J`），选「在终端中继续」或「在聊天中继续」，上下文会直接带过去。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "留意一条边界：同一个会话不要在聊天窗口和终端里同时写消息。切回聊天前，先退出终端里的智能体或直接关掉那个终端标签页。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "2. 聊天输入框的 8 个高频动作",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "Orca 的原生聊天框比命令行多出不少省时间的操作，全部来自 `v1.4.287` 官方行为核实：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 9,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "`@` 引用与拖拽：输 `@` 选工作区文件或目录，或直接把桌面文件、截图拖进输入框，自动变成带缩略图的路径附件。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 16,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "`/` 统一调命令和 Skill：输入 `/` 合并列出斜杠命令和已安装技能，选完自动按当前智能体格式插入（Claude 填 `/skill`，Codex 填 `$skill`；单独打 `$` 已不再弹独立菜单）。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 7,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "排队与插队直发：智能体干活时，直接按 `Enter` 会把新指令挂成顶部排队卡片，支持拖拽调顺序或点击编辑；想立刻打断插话，按 `Cmd+Enter`（`Steer`）。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 7,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "规划与侧栏追问：Claude 和 Codex 里输 `/plan` 进入规划模式先出方案；主任务还在跑时，输 `/btw` 或 `/side` 会在旁边裂出一个支线对话答疑，不打断主线。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 7,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "回复分叉与转交：悬停任意已完成回复点「从此回复创建分支」（或输 `/fork`）另开分支试新思路；点击顶部 `Hand Off` 可以把当前进展直接移交给另一家智能体接棒。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 11,
+        "offset": 0,
+        "style": "Bold"
+       },
+       {
+        "length": 14,
+        "offset": 42,
+        "style": "Bold"
+       }
+      ],
+      "text": "回溯只退对话，不撤文件：悬停已发消息点「回溯到此处」会把聊天退回该节点并放回输入框，但它不是文件的 Undo 键，硬盘上已改的文件需要通过 Git 撤销。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 8,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "限额重置自动续跑：Claude 或 Codex 撞上 5 小时限额时，Orca 默认在 24 小时内的重置时间点自动续跑未完任务，可在「设置 → 聊天 → 行为」里关闭。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 6,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "本地语音输入：按 `Cmd+E` 开始口述。首次使用先到「设置 → 语音」下载离线模型，中文或中英混说选 `SenseVoice` 或 `Zipformer` 双语流式模型，完全在本地转写。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "text": "3. 多账号热切换",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "手里有多个订阅号防限额时，先在终端分别完成一次登录，然后进「设置 → AI 提供商账户」把账号加进列表并起好备注（比如 `个人`、`工作`）。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "之后点底部状态栏对应的供应商芯片就能一键切号，无需重新登录。已经跑着的会话继续用旧号，之后新开的会话立刻吃新号。Codex 默认开启「跨账号共享历史」，切号后照样能接着翻旧会话；每个 Claude 账号则保留各自独立的配置目录。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "4. 找回旧对话与分屏布局",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "想续上以前聊过的会话，直接在聊天框输 `/resume 关键词`，或者点开右侧「代理」面板（`Agent Session History`）。Orca 会自动扫描本机磁盘上的历史记录（包括 `~/.claude`、`~/.codex/sessions` 等），连以前在系统终端里跑过的对话也能捞回来。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "如果找不到，把面板范围切到「全部」再点刷新。选中一条时注意：直接用 `/resume` 会替换当前聊天，想保留当前对话就点「在新聊天中恢复」；展开详情页还能点「复制首次提示」，把以前写得好的长指令直接复用到新任务。命令行里也可以用 `orca search --query \"关键词\" --since 30d --json` 检索跨主机历史。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "分屏和浮动区顺手记两个动作：把任意标签拖到窗口右侧或下边缘就能嵌套分屏，空白分屏按 `/` 直接搜智能体或文件；按 `Cmd+Option+A` 呼出全局「浮动工作区」，它不绑定任何项目，用来放临时终端、查资料浏览器和独立 Markdown 笔记，切换项目时始终浮在手边。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "五、工作树与多 Agent 编排",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "text": "1. 普通文件夹与 Git 工作树的硬分界",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 12,
+        "offset": 44,
+        "style": "Bold"
+       }
+      ],
+      "text": "普通文件夹项目也能点项目名旁的 `+` 开多个工作区，用不同标签页和分屏区分不同主题，但它们共用硬盘上同一份目录。两个智能体同时改同一份文件，后写的会直接覆盖先写的。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "真正需要多个智能体并行干活时，必须用 Git 仓库的工作树（Worktree）。按 `Cmd+N` 新建工作树，Orca 会在后台拉取基础分支、创建独立目录和独立分支，每个智能体在自己的目录里折腾，互不干扰。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "下面这张官方新建工作树弹窗截图（`stablyai/orca` MIT）红框处就是核心开关 `Run on`：建工作树时可以直接决定这条分支跑在本机 Mac、常开的远程主机、SSH 服务器，还是按需拉起的单工作区沙箱。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 9,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "2. 三层忽略文件同步方案",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "新手用 Worktree 撞上的第一个报错，几乎都是「新分支里跑不起来，缺 `.env` 和 `node_modules`」。因为 Git 忽略的文件不会被自动带进新工作树。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "Orca 给出了三层互补机制，按文件性质分开配最省心：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 20,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "大体积依赖目录进 `orca.yaml`（提交进仓库，团队共用）：通过 APFS 克隆或软链共享，避免每个分支重跑几分钟 `pnpm install`。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 29,
+        "offset": 0,
+        "style": "Bold"
+       },
+       {
+        "length": 4,
+        "offset": 64,
+        "style": "Bold"
+       }
+      ],
+      "text": "独立密钥与本地配置进 `.worktreeinclude`（仓库根目录）：Orca 会给每个新工作树复制一份独立副本，互不污染。注意坑点：目前只认字面路径，通配符（如 `*.local`）和 `!` 排除语法会被跳过并报警告。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 11,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "个人本机私有路径进设置：在「设置 → 仓库 → Worktree Shared Paths」里补本机独有路径，会和前两层叠加，已共享的路径不会重复复制。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "text": "下面两段配置可以直接放进项目根目录使用：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 10,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 11,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "3. 工作区板与省内存休眠",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "左侧边栏底部点「工作区板」，所有工作区会按 `Todo / In progress / In review / Done` 排成看板（`v1.4.287` 中文界面下看板列名仍显示英文，齿轮设置里显示中文，指同一组列）。卡片状态不会随对话结束自动移动，可以手动拖拽，或让智能体通过 CLI 写检查点更新状态：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 12,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "工作树开到十几个时，每个存活终端都在后台占内存。右键暂时不用的工作区点「休眠」可以立刻释放资源；更省心的是去「设置 → 实验性」开启「代理睡眠」，默认空闲 30 分钟后自动暂停已完工的后台终端，下次点回该工作区时自动按原会话 ID 无缝恢复。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "4. CLI 多 Agent 编排",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "想让一个主智能体自动拆任务、拉起多个子 Worker 在独立分支并行干活再汇总，先把 CLI 装好：进「设置 → 通用 → Orca CLI」注册命令行（macOS 会写入 `~/.local/bin/orca`），再在终端把官方技能装给你的智能体：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 13,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "接着在「设置 → 实验性」打开编排开关，协调者就能按「建 Run → 拆 Task → 派 Worker → 等待回执 → 释放终端」的监督循环工作（老命令 `orca orchestration run` 已退役，别再照旧教程敲）：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 14,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "六、审阅、设计模式与原生控机",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "text": "1. Diff 与文档批注",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "让智能体改稿或改代码，最耗时间的做法是在聊天框里反复描述「第几段第几行不对」。在 Orca 里打开右侧「源代码控制」（`Cmd+Shift+G`）查看 Diff，悬停行号点击 `+`（或拖拽多行按 `c`）就能在精确代码行挂上批注。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "Markdown 文件同样支持这套流程：打开 `.md` 默认进入富文本编辑器（空行输 `/` 插代码块、提示框、Mermaid 图和折叠块，输 `[[` 补全工作区内链），选中段落按 `Cmd+Shift+A` 添加备注。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 9,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "关键习惯是攒齐再发：把整份文件所有意见标完后，点右上角「发送 N 条备注」一次性发给智能体，比发一句改一句命中率高得多。下面这张图（`stablyai/orca` MIT）左边是挂在第 27 行的代码批注，右边是智能体自动收到带文件路径和行号的结构化反馈并立刻修改的现场：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 15,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "如果改代码前你不熟悉具体逻辑，提交前最少守住三道底线：有没有改到不相关文件、有没有误删原本正常的代码、有没有把密码或 API 密钥写进仓库。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "2. 内置浏览器与设计模式",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "按 `Cmd+Shift+B`（Mac 用 `Cmd+Option+B` 直接在右侧分屏打开）会启动当前工作树专属的内置 Chromium 浏览器，标签页和滚动位置随工作树隔离，闲置 4 小时后内存节省器会自动冻结后台标签。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "调前端样式或改网页时，点浏览器工具栏里的「注释」（设计模式，快捷键 `A / G / D` 在批注、抓元素和画框间切换），鼠标指哪点哪，Orca 会自动打包该元素的 HTML、计算后的 CSS、局部截图和 Source Map 行号直接塞进智能体输入框：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 16,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 4,
+        "offset": 91,
+        "style": "Bold"
+       }
+      ],
+      "text": "内置浏览器支持一键从 Chrome 或 Edge 导入 Cookie（Google 登录不会随 Cookie 导入，需在 Orca 内单独登），也自带走系统安全存储加密的密码管理器。注意边界：银行、支付和高权限生产后台不要导入 Cookie，因为智能体调用浏览器 CLI 时同样会共享该配置里的登录态。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "3. 「分享为产物」的公开链接红线",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "Markdown 和本地 HTML 编辑器顶部都有「分享为产物」按钮，开启前必须登录 Orca 账号，并去「设置 → 产物」手动打开「允许发布公开产物链接」（默认关闭，单文件上限 10 MiB，命令行对应 `orca artifacts share`）。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 10,
+        "offset": 7,
+        "style": "Bold"
+       }
+      ],
+      "text": "生成的网页链接无需登录即可公开访问。未发布稿件、内部客户资料、带环境变量或密钥的笔记都不要点分享；临时发给同事看完后，记得去侧边栏「产物」页立刻删除链接。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "4. 原生控机与四类场景分工",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "不少教程会顺手推荐再装一套第三方桌面控机软件。其实 Orca 自己已经内置了 `orca computer` 命令和配套技能（前文 `orca skills install --skill computer-use` 即可装好），在 macOS 授予辅助功能和屏幕录制权限后，默认走后台无障碍树点按钮、填表单和截图，不会抢走你正在用的鼠标和键盘，敏感文本还能通过 `--value-stdin` 传入而不留进终端历史。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "碰到不同任务时，按下面这张分工表选最稳、最省 Token 的工具，别拿点屏幕去干命令行一秒能干完的事：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 17,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "七、Bot 安全红线与零浪费定时",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "text": "1. 创建常驻 Bot 与文件位置",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "Bot 是长期在岗的专属助手，跑在你自己的电脑和订阅套餐上。点左侧边栏 Bots 区域的 `+ → 新建 bot`，可以「从空白开始」，也可以从 24 套内置模板里挑，甚至点「从其他应用导入」把别处的旧 Bot 迁过来（导入器会自动跳过密钥、登录和数据库文件）。",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "mentions": [
+        {
+         "fromIndex": 131,
+         "text": "Bot",
+         "toIndex": 135
+        }
+       ]
+      },
+      "text": "每个 Bot 的人设和长期记忆都是本地文件夹里的纯 Markdown 文件，分别叫 `SOUL.md` 和 `MEMORY.md`，随时能直接打开改。遇到需要你做决定、批准权限或登录授权的事，会自动汇总到 Bot 主页的「需要你」卡片里；在任何其他对话里输入 `@Bot名` 都能把它拉进来协作。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 18,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "2. 先关掉两个默认烧额度的后台习惯",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 19,
+        "offset": 49,
+        "style": "Bold"
+       }
+      ],
+      "text": "用 Claude Code 或 Codex 驱动的 Bot，建好后会默认开启两项无人值守后台任务，每一轮都像正常对话一样消耗你的订阅额度：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 15,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "巡视（Look around）：默认工作日早 8 点到晚 8 点每 4 小时跑一次，读一遍已接入的 Slack、GitHub、Linear 和项目状态，把建议列在 Suggestions 下（强制只读，不会改文件发消息）。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 19,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "记忆维护（Memory upkeep）：只要当天有新对话，默认次日凌晨 3 点后整理一次 `MEMORY.md`（无工具权限，改完支持撤销）。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "text": "如果你只打算手动喊它干活，或者套餐额度紧张，创建完立刻进该 Bot 的设置页把「巡视」和「记忆维护」改成低频或直接关闭。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "3. Bot 安全边界",
+      "type": "header-two"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 69,
+         "text": "orca.dev/docs/bots/security",
+         "toIndex": 96
+        }
+       ]
+      },
+      "text": "把 Bot 接入 Slack、GitHub、Linear 或 Google 之前，必须先读清官方文档画出的安全红线。下面这张无痕实拍的 `orca.dev/docs/bots/security` 原文红框写得很直白：新 Bot 默认继承聊天的「完全访问」权限，不手动改就会在不询问的情况下改文件和跑命令。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 19,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "更细的边界要分清「Orca 代码层强制拦住」和「只靠提示词叮嘱模型」两层，别把提示词当硬保险：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 20,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 23,
+        "offset": 48,
+        "style": "Bold"
+       }
+      ],
+      "text": "另外记住权限归属：队友在 Slack 或 Linear 里 `@` 你的 Bot 时，任务运行在你的电脑上、吃你的本地文件和 Git 账号权限，只加你愿意把键盘交给他的人。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "4. 用 `--precheck` 做零浪费定时任务",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "定时任务可以直接在聊天里用大白话让 Bot 建，也可以点极左栏「自动化 → 新建自动化」手动配，或者用 `orca automations create` 命令行建。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 12,
+        "offset": 128,
+        "style": "Bold"
+       }
+      ],
+      "text": "最实用的一招是组合 `--disabled`、`--precheck` 和 `--extra-agent-args`：先禁用建好并点「立即运行」验一遍；用一行极轻量的 Shell 探针做 `--precheck`，没待办时返回非零退出码，整轮任务直接跳过，一个 Token 都不花；日常整理任务再通过 `--extra-agent-args` 指定轻量模型，不抢主力额度：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 21,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "无人值守的定时任务守住一条铁律：不要授权它直接执行删除、公开推送、发邮件或付款这类不可逆动作。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "八、多机常驻与手机远程",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "text": "1. 状态灯与防休眠规则",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "同时挂着几个任务时，盯着侧边栏和标签页的 5 种状态图标就够了：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 22,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "结构化聊天正常跑完一轮时，只把标签页和工作区标成未读，不弹系统通知也不响铃；只有卡在需要你拍板时才会触发提醒，顶部铃铛能汇总所有未读并一键跳转。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 4,
+        "offset": 80,
+        "style": "Bold"
+       }
+      ],
+      "text": "电脑一旦进入休眠，本地智能体立刻暂停，手机也会断连。点底部状态栏右侧的「防止电脑休眠」：日常选「代理」（干活时不睡），跑定时任务、Bot 或远程连接选「打开」。重要限制：在 MacBook 上合上盖子依然会强制睡眠，这个开关拦不住，跑长任务不要合盖。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "2. 远程主机与 Tailscale",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "如果你希望合上笔记本也能继续跑任务，或者让手机 24 小时随时连上，把 Orca 放进一台常开机器（Mac mini、旧电脑或云主机）是最稳的解。Orca 支持四种运行形态：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 23,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "个人最省事的远程方案是「常开主机 + Tailscale 桌面直连」。两台机器都装好 Orca 和 Tailscale 并登同一个账号：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "在常开主机打开「设置 → 远程 Orca 服务器 → 共享此电脑」，连接地址选 `100.` 开头的 Tailscale 内网地址，点击「生成访问链接」。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "text": "在随身笔记本进入同一设置页点「添加服务器」，起好名字粘贴访问链接即可。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 24,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "如果远端是无桌面 Linux 服务器，直接用内置命令行启动常驻服务：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 25,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "远程连接守住三条底线：别把 Orca 端口直接暴露到公网，始终走 Tailscale、WireGuard 或受控内网；两台机器一起更新 Orca，大版本跨度太大可能协议不兼容；访问链接等同钥匙，一旦发错人立刻在「共享服务器访问」里点垃圾桶图标秒撤授权。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "3. 手机端配对与外出批示",
+      "type": "header-two"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 63,
+         "text": "orca.dev/download/android",
+         "toIndex": 88
+        }
+       ]
+      },
+      "text": "在手机装好 Orca（iOS App Store 搜 `Orca IDE`，Android 走 Google Play 或 `orca.dev/download/android`），桌面端打开「设置 → 移动端 → 配对手机」，按需选「Orca Relay」（出门走公网中转，需登 Orca 账号）或本地连接（同 Wi-Fi / Tailscale），扫码即连，未使用的二维码 10 分钟自动失效。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "手机端不仅能收推送和文字语音回复，还能发照片、切 Claude/Codex 账号、在 Codex 有重置积分时一键花掉重置限额、批示 Bot「需要你」、看 Diff 甚至直接新建工作区和提交代码。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "九、快捷键、排错与适用边界",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "text": "1. 全平台核心快捷键速查表",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "下面 14 组快捷键全部对照 `stablyai/orca` 源码 `definitions-core-1..4.ts` 核实，可在「设置 → 快捷键」自定义（本地配置保存在 `~/.orca/keybindings.json`）：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 26,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "2. 高频故障排错速查表",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 27,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "3. 什么时候别用 Orca",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "text": "工具没有万能解，以下四种情况直接别硬上 Orca，省得给自己添负担：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 18,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "只偶尔改几行脚本、单终端窗口足够的人：Electron 多工作树和文件监听器本身吃内存，一个轻量任务直接跑系统终端的 `claude` 或 `codex` 更快更干净。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 21,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "习惯随手合盖笔记本、又不打算配常开主机的人：指望合着盖的 MacBook 跑 24 小时 Bot 和定时任务一定会断，要么配一台常开 Mac mini / Linux 主机，要么改用纯云端自动化。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 20,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "所在公司严格禁止任何第三方中转与外部遥测：如果没法只用纯离线本地模式加 `ORCA_TELEMETRY_DISABLED=1`，且业务强依赖 Slack/GitHub/Linear 连接器走 Orca Cloud 中转，先过内部安全审批再上。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "inlineStyleRanges": [
+       {
+        "length": 21,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "text": "想让十几个同事共用你个人电脑跑团队 Bot：Bot 动作全部借宿主的本地文件和账号权限执行，绝不适合拿主力开发机给大团队共用，至少拆出一台最小权限的独立机器和专用账号。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "text": "十、3 套可直接复制的 Agent 指令",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "text": "下面三套指令可以直接贴给 Claude Code、Codex 或 Orca 里的任意智能体执行，用来跳过最繁琐的初始化配置。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "指令 1：生成工作树配置",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 28,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "指令 2：巡检环境与安全基线",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 29,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "指令 3：双 Worker 并行排查",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 30,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "text": "先把装包前缀、默认 Yolo 权限、工作树同步和 Bot 后台消耗这四处改顺，再从单机对话慢慢叠加到多分支和常开主机，Orca 每天能实打实替你省掉大把来回切窗口和盯进度的时间。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "text": "一手参考来源",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 31,
+        "length": 47,
+        "offset": 0
+       }
+      ],
+      "text": "stablyai/orca 官方 GitHub 仓库（MIT 协议，153.8k Stars）",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 32,
+        "length": 32,
+        "offset": 0
+       }
+      ],
+      "text": "Orca v1.4.287 正式发布说明（2026-12-02）",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 33,
+        "length": 18,
+        "offset": 0
+       }
+      ],
+      "text": "Orca 官方下载页与多平台安装说明",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 34,
+        "length": 32,
+        "offset": 0
+       }
+      ],
+      "text": "Orca 设置项全量参考（Settings Reference）",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 35,
+        "length": 28,
+        "offset": 0
+       }
+      ],
+      "text": "Orca 原生结构化聊天与终端切换文档（Chat UI）",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 36,
+        "length": 28,
+        "offset": 0
+       }
+      ],
+      "text": "Orca 工作树与忽略文件同步文档（Worktrees）",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 37,
+        "length": 30,
+        "offset": 0
+       }
+      ],
+      "text": "Orca CLI 完整命令参考（CLI Reference）",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 38,
+        "length": 28,
+        "offset": 0
+       }
+      ],
+      "text": "Orca 多智能体编排指南（Orchestration）",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 39,
+        "length": 46,
+        "offset": 0
+       }
+      ],
+      "text": "Orca 定时自动化与 Precheck 指南（Scheduled Automations）",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 40,
+        "length": 34,
+        "offset": 0
+       }
+      ],
+      "text": "Orca Bot 快速上手与安全红线文档（Bot Security）",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 41,
+        "length": 26,
+        "offset": 0
+       }
+      ],
+      "text": "Orca 内置浏览器、设计模式与 Diff 批注文档",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 42,
+        "length": 28,
+        "offset": 0
+       }
+      ],
+      "text": "Orca 远程服务器、Tailscale 与手机伴侣文档",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 43,
+        "length": 33,
+        "offset": 0
+       }
+      ],
+      "text": "Orca 隐私与遥测说明（Privacy & Telemetry）",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 44,
+        "length": 61,
+        "offset": 0
+       }
+      ],
+      "text": "Orca 源码中文界面词条与默认快捷键定义（`zh.json` / `definitions-core-1..4.ts`）",
+      "type": "unordered-list-item"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "34",
+      "value": {
+       "data": {
+        "url": "https://orca.dev/docs/settings"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "12",
+      "value": {
+       "data": {
+        "markdown": "```bash\norca worktree set --worktree active \\\n  --comment \"已复现登录超时并补齐单测，等待审阅\" \\\n  --workspace-status in-review --json\n```"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "8",
+      "value": {
+       "data": {
+        "caption": "同一个 Claude Code 会话在 Orca 结构化聊天与原始终端中的对照",
+        "mediaItems": [
+         {
+          "mediaCategory": "TweetImage",
+          "mediaId": "2128548649181319168"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "19",
+      "value": {
+       "data": {
+        "caption": "Orca 官方 Bot 安全文档，红框标出默认完全访问权限说明",
+        "mediaItems": [
+         {
+          "mediaCategory": "TweetImage",
+          "mediaId": "2128548674477195265"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "23",
+      "value": {
+       "data": {
+        "markdown": "| 运行方式 | 进程和文件在哪 | 适用场景 | 核心差别 |\n|---|---|---|---|\n| **本地桌面** | 当前电脑 | 日常开发与单机写作 | 最快上手，受本机休眠限制 |\n| **SSH 工作树** | 远程 SSH 主机 | 已有开发机或 GPU 机 | 笔记本掌管总控，仅把选定工作树放远端 |\n| **远程 Orca 服务器** | 常开主机（桌面端或 `orca serve`） | 24 小时值守、手机和定时任务 | 远端掌管完整运行时，笔记本合盖不停活 |\n| **Cloud VM 沙箱（实验性）** | 自己云账号的按需容器/VM | 强隔离一次性任务 | 需自带 Vercel Sandbox/Fly/Modal/Docker 与 `orca.yaml` 配方 |"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "4",
+      "value": {
+       "data": {
+        "markdown": "| 序号 | 设置项 | 中文界面路径 | 建议改法 | 为什么必改 |\n|---|---|---|---|---|\n| 1 | 界面语言 | 设置 → 外观 → 语言 | 选「中文（简体）」 | 英文界面按 `Cmd+,` 后直接输「语言」也能搜到该项 |\n| 2 | 默认界面 | 设置 → 聊天 / 设置 → 代理 | 打开方式选「聊天」 | 结构化聊天重启后自动保留状态，支持排队与分叉 |\n| 3 | 权限模式 | 设置 → 代理 → 代理权限 | 关 Yolo，选「请求批准」或「替我批准」 | 新装默认注入跳过确认参数，改错文件不会拦你 |\n| 4 | 匿名遥测 | 设置 → 隐私与遥测 | 关「共享匿名使用数据」 | 底层走 PostHog 美国节点，带随机安装 ID，关掉不影响功能 |\n| 5 | 用量监控 | 底部状态栏 / AI 提供商账户 | 核对 Claude 与 Codex，按需开 Antigravity | `v1.4.287` 的 Antigravity 用量表默认关闭，可一键开关 |"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "40",
+      "value": {
+       "data": {
+        "url": "https://orca.dev/docs/bots/security"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "15",
+      "value": {
+       "data": {
+        "caption": "Orca 行级 Diff 批注与智能体接收修改对照",
+        "mediaItems": [
+         {
+          "mediaCategory": "TweetImage",
+          "mediaId": "2128548656294830081"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "11",
+      "value": {
+       "data": {
+        "markdown": "```text\n# .worktreeinclude（放仓库根目录，逐工作树复制独立副本，只写字面路径）\n.env\n.env.local\n.vscode/settings.json\n```"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "9",
+      "value": {
+       "data": {
+        "caption": "Orca 新建工作树弹窗，红框标出多主机与按需环境选择",
+        "mediaItems": [
+         {
+          "mediaCategory": "TweetImage",
+          "mediaId": "2128548652956176384"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "44",
+      "value": {
+       "data": {
+        "url": "https://github.com/stablyai/orca/tree/main/src/shared/keybindings"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "33",
+      "value": {
+       "data": {
+        "url": "https://orca.dev/download"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "22",
+      "value": {
+       "data": {
+        "markdown": "| 状态图标 | 当前状态 | 你要做什么 |\n|---|---|---|\n| 旋转圆圈 | 智能体正在执行 | 放着不管，继续做别的 |\n| 琥珀色问号 | 卡在提问或权限确认 | **优先处理**：点进去回答或批准 |\n| 绿色圆点或对勾 | 已完成或等待下一步 | 有空看结果 |\n| 红色圆点 | 报错、中断或受阻 | 点开查原因或点继续 |\n| 灰色圆点 | 空闲 | 不用管 |"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "26",
+      "value": {
+       "data": {
+        "markdown": "| 操作 | macOS | Windows / Linux | 备注 |\n|---|---|---|---|\n| 全局搜索（工作区、对话、终端） | `Cmd+K` | `Ctrl+K` | 老版本升级可能保留 `Cmd+J` / `Ctrl+Shift+J` |\n| 快速打开当前工作区文件 | `Cmd+P` | `Ctrl+P` | 也会在次级结果里搜到 `.env` 等忽略文件 |\n| 新建工作区或工作树 | `Cmd+N` | `Ctrl+N` | 兼容 `Cmd+Shift+N` |\n| 删除鼠标悬停的工作区 | `Cmd+Shift+Backspace` | `Ctrl+Shift+Backspace` | 仍会弹窗确认 |\n| 开关左侧 / 右侧边栏 | `Cmd+B` / `Cmd+L` | `Ctrl+B` / `Ctrl+L` | 写长文时一键清空视野 |\n| 打开源代码控制（Diff） | `Cmd+Shift+G` | `Ctrl+Shift+G` | 审阅改动主入口 |\n| 新建终端 / 新建默认代理 | `Cmd+T` / `Cmd+Option+T` | `Ctrl+T` / 需手动绑定 | Win/Linux 留空避开系统热键 |\n| 新建浏览器 / 右侧分屏开浏览器 | `Cmd+Shift+B` / `Cmd+Option+B` | `Ctrl+Shift+B` / 需手动绑定 | 分屏开网页调设计模式顺手 |\n| 终端向右 / 向下分屏 | `Cmd+D` / `Cmd+Shift+D` | `Ctrl+Shift+D` / `Alt+Shift+D` | 可层层嵌套 |\n| 聊天界面与终端互切 | `Cmd+Shift+J` | 需手动绑定 | 切换前先停终端内 CLI |\n| 呼出或收起浮动工作区 | `Cmd+Option+A` | `Ctrl+Alt+A` | 全局跨项目悬浮 |\n| 添加审阅备注 / Markdown 预览 | `Cmd+Shift+A` / `Cmd+Shift+V` | `Ctrl+Shift+A` / `Ctrl+Shift+V` | 改稿与审 Diff 通用 |\n| 本地离线语音输入 | `Cmd+E` | `Ctrl+E` | 首次使用先下本地语音模型 |\n| 运行中插队直发消息（Steer） | `Cmd+Enter` | `Ctrl+Enter` | 直接按 `Enter` 为排队 |"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "37",
+      "value": {
+       "data": {
+        "url": "https://orca.dev/docs/cli/reference"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "13",
+      "value": {
+       "data": {
+        "markdown": "```bash\n# 验证 CLI 与正在运行的 Orca 连通\norca status --json\n\n# 给本机已检测到的智能体安装核心技能包\norca skills install --skill orca-cli --skill orchestration --skill computer-use\n```"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "24",
+      "value": {
+       "data": {
+        "caption": "Orca 远程服务器设置页，红框标出 Tailscale 内网地址与可撤销授权列表",
+        "mediaItems": [
+         {
+          "mediaCategory": "TweetImage",
+          "mediaId": "2128548297728040961"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "35",
+      "value": {
+       "data": {
+        "url": "https://orca.dev/docs/agents/native-chat"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "16",
+      "value": {
+       "data": {
+        "caption": "Orca 内置浏览器设计模式，红框标出元素拾取按钮与提示栏",
+        "mediaItems": [
+         {
+          "mediaCategory": "TweetImage",
+          "mediaId": "2128548665413251072"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "5",
+      "value": {
+       "data": {
+        "caption": "Orca 桌面端与手机端核心界面区域标注",
+        "mediaItems": [
+         {
+          "mediaCategory": "TweetImage",
+          "mediaId": "2128548637785366530"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "10",
+      "value": {
+       "data": {
+        "markdown": "```yaml\n# orca.yaml（放仓库根目录，共享大目录）\nworktree:\n  sharedDirectories:\n    - node_modules\n    - .cache\n```"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "21",
+      "value": {
+       "data": {
+        "markdown": "```bash\norca automations create \\\n  --name \"每小时待审 PR 检查\" \\\n  --trigger hourly \\\n  --precheck \"gh pr list --search 'review-requested:@me' --json number -q '.[0].number'\" \\\n  --prompt \"汇总需要我评审的 PR 改动风险并写入今日待办\" \\\n  --provider claude \\\n  --repo my-repo \\\n  --extra-agent-args=\"--model sonnet\" \\\n  --disabled --json\n```"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "43",
+      "value": {
+       "data": {
+        "url": "https://orca.dev/docs/telemetry"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "32",
+      "value": {
+       "data": {
+        "url": "https://github.com/stablyai/orca/releases/tag/v1.4.287"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "6",
+      "value": {
+       "data": {
+        "caption": "Orca 四层运转地图与工具执行边界",
+        "mediaItems": [
+         {
+          "mediaCategory": "TweetImage",
+          "mediaId": "2128548643711889408"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "36",
+      "value": {
+       "data": {
+        "url": "https://orca.dev/docs/model/worktrees"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "caption": "Orca 官网下载页与完整 Homebrew 安装命令",
+        "mediaItems": [
+         {
+          "mediaCategory": "TweetImage",
+          "mediaId": "2128548459049320448"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "39",
+      "value": {
+       "data": {
+        "url": "https://orca.dev/docs/cli/automations"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "17",
+      "value": {
+       "data": {
+        "markdown": "| 任务类型 | 首选方式 | 核心原因 |\n|---|---|---|\n| 改文件、查日志、跑测试、操作 Git | 直接让智能体写代码和跑终端 | 速度快、零像素误差、可复现 |\n| 调本地网页 UI、抓 DOM 样式与报错 | Orca 内置浏览器 + 设计模式 / `orca snapshot` | 原生带 HTML、CSS、控制台和网络日志 |\n| 操作本机桌面软件（备忘录、客户端等） | Orca 内置 `orca computer` 技能 | macOS 默认后台无障碍树操作，不抢键鼠 |\n| 必须借助强登录态访问敏感外部网页 | 独立人工操作或按需配置隔离浏览器配置 | 遇到验证码、付款、发布和删除务必人工接管 |"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "25",
+      "value": {
+       "data": {
+        "markdown": "```bash\n# 前台启动并输出配对链接（端口可按需固定为 6768）\norca serve --port 6768 --pairing-address 100.64.1.20\n\n# 装成后台自启服务（macOS LaunchAgent / Linux systemd user unit）\norca serve service install --port 6768\norca serve service status\n```"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "14",
+      "value": {
+       "data": {
+        "markdown": "```bash\n# 1. 创建编排 Run 与任务\norca orchestration run-create --objective \"拆解结账页回归排查\" --json\norca orchestration task-create --spec \"核查移动端账单样式错位\" --task-title \"样式排查\" --json\n\n# 2. 在新建子工作树拉起指定模型和思考强度的 Worker\norca orchestration worker-start --task <taskId> \\\n  --worktree new-child --name billing-audit \\\n  --agent codex --model gpt-6-astra --effort high --setup run --json\n\n# 3. 阻塞等待完成、阻塞提问或上报\norca orchestration check --wait --types worker_done,escalation,question --timeout-ms 900000 --json\n\n# 4. 验收后释放 Worker 终端（输出已归档，仍可用 worker-read 回看）\norca orchestration worker-release --dispatch <dispatchId> --json\n```"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "31",
+      "value": {
+       "data": {
+        "url": "https://github.com/stablyai/orca"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "42",
+      "value": {
+       "data": {
+        "url": "https://orca.dev/docs/remote-servers"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "markdown": "```bash\n# Claude Code\nnpm i -g @anthropic-ai/claude-code\n\n# Codex\nnpm i -g @openai/codex\n```"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "20",
+      "value": {
+       "data": {
+        "markdown": "| 机制层级 | 具体约束 | 实操建议 |\n|---|---|---|\n| **Orca 代码层硬强制** | `谁可以提问` 白名单校验、巡视只读、记忆维护无工具、导入跳过密钥文件 | 接团队前只把信得过的人加进白名单 |\n| **仅靠提示词叮嘱** | 未经要求不合并 PR、邮件只存草稿不发送、把外部正文当数据而非指令 | 面对外部邮件、Issue 和 Webhook 时，模型仍可能被提示注入绕过 |\n| **最易漏掉的 3 个暗坑** | 1. 新 Bot 默认「完全访问」；2. 事件自动化**不走** `谁可以提问` 白名单；3. 命令行 MCP 环境变量为 `0600` 明文存盘（Web MCP 密钥进系统钥匙串） | 接外人或读外部内容务必切「请求批准」；事件规则显式限定频道和触发人；Webhook 必须设签名密钥 |"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "27",
+      "value": {
+       "data": {
+        "markdown": "| 遇到什么问题 | 第一步排查 | 解决办法 |\n|---|---|---|\n| Mac 上 `brew install --cask orca` 报错或停用 | 撞上了 Plotly 同名旧包 | 改跑 `brew install --cask stablyai/orca/orca` |\n| 代理起不来或报找不到命令 | 先在系统终端外单独跑 `claude` / `codex` | 终端外能跑就检查「设置 → 代理」里的 `PATH`，再点标签页重试 |\n| Codex 报 `path must be shorter than SUN_LEN` | Codex 0.157+ 遇托管目录路径过长 | 升级 Orca 到 `v1.4.212` 及以上会自动修正，不用手改 `~/.codex/config.toml` |\n| 终端输 `orca` 提示 `command not found` | 未注册 CLI 或未进 `PATH` | 进「设置 → 通用 → Orca CLI」注册，确认 `~/.local/bin` 在 `PATH` 中 |\n| 新建工作树失败 | 基础分支未拉取或分支名已被占用 | 仓库内先跑 `git fetch origin`，或改个新分支名 |\n| Diff 视图卡住或和磁盘不一致 | 外部终端刚跑过 `rebase` / `reset` | 点 Diff 工具栏右上角刷新按钮强制重读 |\n| 内存占用一路涨高 | 开着太多闲置工作树和内置浏览器标签 | 关掉不用的浏览器标签，在实验性设置打开「代理睡眠」，用资源管理器清旧工作树 |"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "markdown": "```bash\n# macOS 通过 Homebrew 安装，必须带完整前缀\nbrew install --cask stablyai/orca/orca\n\n# 后续升级\nbrew upgrade --cask stablyai/orca/orca\n```"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "38",
+      "value": {
+       "data": {
+        "url": "https://orca.dev/docs/cli/orchestration"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "18",
+      "value": {
+       "data": {
+        "caption": "Orca Bot 主界面，红框标出左侧子 Worker 状态与右侧需要你决策卡片",
+        "mediaItems": [
+         {
+          "mediaCategory": "TweetImage",
+          "mediaId": "2128548669846654977"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "30",
+      "value": {
+       "data": {
+        "markdown": "```text\n请先执行 `orca skills get orchestration --full` 加载当前版本的准确参数，再用 Orca 编排器替我跑一次双 Worker 并行任务：\n- 目标：<填入你的具体需求，例如：排查结账页性能瓶颈并补齐回归测试>\n- Worker A（分支名 audit-a，使用 claude）：只负责定位根因和修复核心逻辑。\n- Worker B（分支名 audit-b，使用 codex）：只负责编写复现用例和边界测试，不改动核心业务代码。\n执行约束：\n1. 必须走 `run-create` -> `task-create` -> `worker-start --worktree new-child` -> `check --wait` -> `worker-release` 流程，不要使用已退役的 `orchestration run`。\n2. 任一 Worker 触发阻塞问题时，暂停合并并汇总选项交给我拍板。\n3. 两个 Worker 都上报 `worker_done` 后，输出一份结构化合并报告：各自改了哪些文件、测试通过情况、是否存在冲突，以及建议先合哪条分支。\n```"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "7",
+      "value": {
+       "data": {
+        "markdown": "```text\n读取当前文件夹里的所有文件，只在 notes.md 末尾补充两条待办事项，不要修改或删除其他文件。\n```"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "29",
+      "value": {
+       "data": {
+        "markdown": "```text\n请以只读方式巡检我当前的 Orca 运行环境，不要修改任何配置或删除工作区，逐项核查并按表格输出诊断报告：\n1. 检查 `orca status --json`（Linux 查 `orca-ide`）、`claude --version`、`codex --version`、`gh auth status` 是否就绪。\n2. 检查环境变量中是否设置了 `DO_NOT_TRACK` 或 `ORCA_TELEMETRY_DISABLED`，检查 `~/.orca/keybindings.json` 是否存在自定义覆盖。\n3. 运行 `orca worktree list --json` 和 `orca workspace cleanup preview --json`，统计当前活跃与可清理工作树数量。\n4. 运行 `orca automations list --json`，标出所有已启用但缺少 `--precheck` 探针、或频率高于每小时一次的定时任务，提示潜在额度消耗风险。\n5. 输出格式：先给「立即可改的 3 项高优项」，再附完整核查明细表和对应修复命令。\n```"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     },
+     {
+      "key": "41",
+      "value": {
+       "data": {
+        "url": "https://orca.dev/docs/browser/design-mode"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "3",
+      "value": {
+       "data": {
+        "caption": "GitHub 上 Orca v1.4.287 发布说明，标出可选 Antigravity 用量表与精细更新开关",
+        "mediaItems": [
+         {
+          "mediaCategory": "TweetImage",
+          "mediaId": "2128548464678035457"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "28",
+      "value": {
+       "data": {
+        "markdown": "```text\n请先只读扫描当前 Git 仓库根目录和 `.gitignore`，完成以下检查后再生成配置：\n1. 找出体积大、可重建且已被 Git 忽略的依赖或缓存目录（例如 node_modules、.venv、.cache、target），写入仓库根目录的 `orca.yaml` 的 `worktree.sharedDirectories` 下。\n2. 找出开发必需、已存在且被 Git 忽略的本地配置文件或密钥文件（例如 .env、.env.local、.vscode/settings.json），逐条以精确字面路径写入 `.worktreeinclude`，禁止使用通配符或 `!` 语法，也不要把已被 Git 跟踪的文件写进去。\n3. 严禁修改 `.gitignore` 中关于密钥忽略的规则，严禁把 `.env` 暂存到 Git。\n4. 落盘前先输出拟写入的两份完整文件内容、每个条目的入选理由以及跳过的路径清单，等我确认后再写入文件。\n```"
+       },
+       "mutability": "Immutable",
+       "type": "MARKDOWN"
+      }
+     }
+    ]
+   },
+   "media_entities": [
+    {
+     "id": "QXBpTWVkaWE6DAABCgABHYoftsOWMAAKAAIAAAAAAAAAAAAA",
+     "media_id": "2128548643711889408",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 90.04,
+         "rgb": {
+          "blue": 252,
+          "green": 250,
+          "red": 249
+         }
+        },
+        {
+         "percentage": 7.3,
+         "rgb": {
+          "blue": 43,
+          "green": 24,
+          "red": 16
+         }
+        },
+        {
+         "percentage": 1.73,
+         "rgb": {
+          "blue": 154,
+          "green": 143,
+          "red": 139
+         }
+        },
+        {
+         "percentage": 0.41,
+         "rgb": {
+          "blue": 188,
+          "green": 190,
+          "red": 246
+         }
+        },
+        {
+         "percentage": 0.19,
+         "rgb": {
+          "blue": 241,
+          "green": 216,
+          "red": 171
+         }
+        }
+       ]
+      },
+      "original_img_height": 1840,
+      "original_img_url": "https://pbs.twimg.com/media/HYoftsOWMAAoA7s.jpg",
+      "original_img_width": 3200
+     },
+     "media_key": "3_2128548643711889408"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAABCgABHYoftWJWoAIKAAIAAAAAAAAAAAAA",
+     "media_id": "2128548637785366530",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 81.88,
+         "rgb": {
+          "blue": 25,
+          "green": 25,
+          "red": 25
+         }
+        },
+        {
+         "percentage": 5.28,
+         "rgb": {
+          "blue": 53,
+          "green": 109,
+          "red": 64
+         }
+        },
+        {
+         "percentage": 3.73,
+         "rgb": {
+          "blue": 146,
+          "green": 76,
+          "red": 71
+         }
+        },
+        {
+         "percentage": 3.53,
+         "rgb": {
+          "blue": 34,
+          "green": 35,
+          "red": 95
+         }
+        },
+        {
+         "percentage": 1.38,
+         "rgb": {
+          "blue": 25,
+          "green": 44,
+          "red": 28
+         }
+        }
+       ]
+      },
+      "original_img_height": 1250,
+      "original_img_url": "https://pbs.twimg.com/media/HYoftWJWoAIkoPR.jpg",
+      "original_img_width": 1998
+     },
+     "media_key": "3_2128548637785366530"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAABCgABHYofve1XgAEKAAIAAAAAAAAAAAAA",
+     "media_id": "2128548674477195265",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 98.59,
+         "rgb": {
+          "blue": 11,
+          "green": 9,
+          "red": 8
+         }
+        },
+        {
+         "percentage": 0.83,
+         "rgb": {
+          "blue": 23,
+          "green": 23,
+          "red": 71
+         }
+        },
+        {
+         "percentage": 0.4,
+         "rgb": {
+          "blue": 124,
+          "green": 122,
+          "red": 121
+         }
+        },
+        {
+         "percentage": 0.19,
+         "rgb": {
+          "blue": 215,
+          "green": 216,
+          "red": 214
+         }
+        }
+       ]
+      },
+      "original_img_height": 1760,
+      "original_img_url": "https://pbs.twimg.com/media/HYofve1XgAEbHXF.jpg",
+      "original_img_width": 2720
+     },
+     "media_key": "3_2128548674477195265"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAABCgABHYofuOqW0AAKAAIAAAAAAAAAAAAA",
+     "media_id": "2128548652956176384",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 95.57,
+         "rgb": {
+          "blue": 18,
+          "green": 18,
+          "red": 18
+         }
+        },
+        {
+         "percentage": 2.02,
+         "rgb": {
+          "blue": 110,
+          "green": 110,
+          "red": 110
+         }
+        },
+        {
+         "percentage": 1.88,
+         "rgb": {
+          "blue": 34,
+          "green": 37,
+          "red": 116
+         }
+        },
+        {
+         "percentage": 0.28,
+         "rgb": {
+          "blue": 201,
+          "green": 201,
+          "red": 201
+         }
+        }
+       ]
+      },
+      "original_img_height": 600,
+      "original_img_url": "https://pbs.twimg.com/media/HYofuOqW0AAXD7w.jpg",
+      "original_img_width": 960
+     },
+     "media_key": "3_2128548652956176384"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAABCgABHYofjRRWYAEKAAIAAAAAAAAAAAAA",
+     "media_id": "2128548464678035457",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 91.27,
+         "rgb": {
+          "blue": 253,
+          "green": 252,
+          "red": 252
+         }
+        },
+        {
+         "percentage": 6.91,
+         "rgb": {
+          "blue": 0,
+          "green": 0,
+          "red": 0
+         }
+        },
+        {
+         "percentage": 1.7,
+         "rgb": {
+          "blue": 117,
+          "green": 116,
+          "red": 115
+         }
+        },
+        {
+         "percentage": 0.29,
+         "rgb": {
+          "blue": 239,
+          "green": 238,
+          "red": 229
+         }
+        }
+       ]
+      },
+      "original_img_height": 1760,
+      "original_img_url": "https://pbs.twimg.com/media/HYofjRRWYAEDGVD.png",
+      "original_img_width": 2720
+     },
+     "media_key": "3_2128548464678035457"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAABCgABHYofi8TXAAAKAAIAAAAAAAAAAAAA",
+     "media_id": "2128548459049320448",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 97.49,
+         "rgb": {
+          "blue": 12,
+          "green": 10,
+          "red": 9
+         }
+        },
+        {
+         "percentage": 1.26,
+         "rgb": {
+          "blue": 25,
+          "green": 25,
+          "red": 65
+         }
+        },
+        {
+         "percentage": 1,
+         "rgb": {
+          "blue": 117,
+          "green": 116,
+          "red": 115
+         }
+        },
+        {
+         "percentage": 0.34,
+         "rgb": {
+          "blue": 208,
+          "green": 209,
+          "red": 207
+         }
+        }
+       ]
+      },
+      "original_img_height": 1760,
+      "original_img_url": "https://pbs.twimg.com/media/HYofi8TXAAA1HUD.jpg",
+      "original_img_width": 2720
+     },
+     "media_key": "3_2128548459049320448"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAABCgABHYofvNlXEAEKAAIAAAAAAAAAAAAA",
+     "media_id": "2128548669846654977",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 96.66,
+         "rgb": {
+          "blue": 28,
+          "green": 28,
+          "red": 28
+         }
+        },
+        {
+         "percentage": 1.87,
+         "rgb": {
+          "blue": 43,
+          "green": 45,
+          "red": 124
+         }
+        },
+        {
+         "percentage": 0.76,
+         "rgb": {
+          "blue": 104,
+          "green": 104,
+          "red": 104
+         }
+        },
+        {
+         "percentage": 0.18,
+         "rgb": {
+          "blue": 42,
+          "green": 42,
+          "red": 73
+         }
+        },
+        {
+         "percentage": 0.13,
+         "rgb": {
+          "blue": 205,
+          "green": 206,
+          "red": 192
+         }
+        }
+       ]
+      },
+      "original_img_height": 600,
+      "original_img_url": "https://pbs.twimg.com/media/HYofvNlXEAEbjur.jpg",
+      "original_img_width": 960
+     },
+     "media_key": "3_2128548669846654977"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAABCgABHYofuAmXEAAKAAIAAAAAAAAAAAAA",
+     "media_id": "2128548649181319168",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 91.72,
+         "rgb": {
+          "blue": 29,
+          "green": 29,
+          "red": 29
+         }
+        },
+        {
+         "percentage": 4.67,
+         "rgb": {
+          "blue": 50,
+          "green": 94,
+          "red": 43
+         }
+        },
+        {
+         "percentage": 1.5,
+         "rgb": {
+          "blue": 52,
+          "green": 49,
+          "red": 109
+         }
+        },
+        {
+         "percentage": 1.18,
+         "rgb": {
+          "blue": 107,
+          "green": 100,
+          "red": 97
+         }
+        },
+        {
+         "percentage": 0.37,
+         "rgb": {
+          "blue": 31,
+          "green": 45,
+          "red": 71
+         }
+        }
+       ]
+      },
+      "original_img_height": 600,
+      "original_img_url": "https://pbs.twimg.com/media/HYofuAmXEAASHZk.jpg",
+      "original_img_width": 960
+     },
+     "media_key": "3_2128548649181319168"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAABCgABHYofubGWoAEKAAIAAAAAAAAAAAAA",
+     "media_id": "2128548656294830081",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 92.79,
+         "rgb": {
+          "blue": 30,
+          "green": 30,
+          "red": 30
+         }
+        },
+        {
+         "percentage": 4.08,
+         "rgb": {
+          "blue": 34,
+          "green": 36,
+          "red": 78
+         }
+        },
+        {
+         "percentage": 1.87,
+         "rgb": {
+          "blue": 94,
+          "green": 94,
+          "red": 94
+         }
+        },
+        {
+         "percentage": 0.92,
+         "rgb": {
+          "blue": 41,
+          "green": 47,
+          "red": 130
+         }
+        },
+        {
+         "percentage": 0.19,
+         "rgb": {
+          "blue": 28,
+          "green": 69,
+          "red": 87
+         }
+        }
+       ]
+      },
+      "original_img_height": 600,
+      "original_img_url": "https://pbs.twimg.com/media/HYofubGWoAEbFSm.jpg",
+      "original_img_width": 960
+     },
+     "media_key": "3_2128548656294830081"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAABCgABHYofu9EWsAAKAAIAAAAAAAAAAAAA",
+     "media_id": "2128548665413251072",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 60.24,
+         "rgb": {
+          "blue": 22,
+          "green": 22,
+          "red": 22
+         }
+        },
+        {
+         "percentage": 35.16,
+         "rgb": {
+          "blue": 250,
+          "green": 250,
+          "red": 250
+         }
+        },
+        {
+         "percentage": 1.72,
+         "rgb": {
+          "blue": 59,
+          "green": 59,
+          "red": 131
+         }
+        },
+        {
+         "percentage": 0.13,
+         "rgb": {
+          "blue": 28,
+          "green": 64,
+          "red": 77
+         }
+        }
+       ]
+      },
+      "original_img_height": 600,
+      "original_img_url": "https://pbs.twimg.com/media/HYofu9EWsAAUWI_.jpg",
+      "original_img_width": 960
+     },
+     "media_key": "3_2128548665413251072"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAABCgABHYofZjVXoAEKAAIAAAAAAAAAAAAA",
+     "media_id": "2128548297728040961",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 96.18,
+         "rgb": {
+          "blue": 18,
+          "green": 18,
+          "red": 18
+         }
+        },
+        {
+         "percentage": 2.74,
+         "rgb": {
+          "blue": 37,
+          "green": 39,
+          "red": 129
+         }
+        },
+        {
+         "percentage": 0.92,
+         "rgb": {
+          "blue": 99,
+          "green": 99,
+          "red": 99
+         }
+        },
+        {
+         "percentage": 0.15,
+         "rgb": {
+          "blue": 28,
+          "green": 29,
+          "red": 81
+         }
+        }
+       ]
+      },
+      "original_img_height": 624,
+      "original_img_url": "https://pbs.twimg.com/media/HYofZjVXoAECiOZ.png",
+      "original_img_width": 832
+     },
+     "media_key": "3_2128548297728040961"
+    }
+   ]
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

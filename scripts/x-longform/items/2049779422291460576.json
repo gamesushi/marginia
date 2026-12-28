@@ -1,0 +1,246 @@
+{
+ "id": "2049779422291460576",
+ "title": "The .env Setup That Keeps Claude Code From Leaking Your Secrets (Full Config Included)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Claude Code reads your .env files the moment it opens your project."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Your API keys, database passwords, Stripe tokens, everything in .env file is loaded into memory and can end up in conversation logs sent to Anthropic's servers."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "The only thing that actually blocks access is one line in settings.json, which most people don't have it and don't know about.\n\nHere's the full security config 👇"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Before we dive in, I share daily notes on AI & vibe coding in my Telegram channel: [https://t.me/zodchixquant](https://t.me/zodchixquant)🧠"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "## Why CLAUDE.md rules don't protect you"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Most people add \"never read .env files\" to their CLAUDE.md and assume they're safe (they're not)"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "CLAUDE.md is a suggestion. Claude follows it most of the time, but under pressure (complex tasks, long context, ambiguous instructions) it can and does ignore advisory rules."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "A GitHub issue from April 2026 confirmed: Claude reads and echoes .env contents into the conversation even when CLAUDE.md explicitly prohibits it."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "The only reliable protection is a deny rule in settings.json. Deny rules are enforced at the system level before Claude even sees the file."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "The difference between \"please don't read this\" and \"you physically cannot read this.\""
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "## The 3 ways your secrets leak"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "It's not just about Claude reading .env directly. There are three paths:"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "1. Direct file read. Claude scans your project, opens .env, and the contents become part of the conversation context. This is the obvious one and the easiest to block with deny rules."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "2. Runtime output capture. Claude runs your tests or starts your app. A failed HTTP request logs the full Authorization: Bearer sk-live-abc123... header. A database timeout dumps the connection string with the password. Claude captures all command output. Your secrets are now in the conversation, even though Claude never opened .env."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "3. Grep and search tools. Claude uses grep to search your codebase for a function name. The search hits a config file containing credentials. The grep output includes the matched lines with your secrets visible."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Most people only protect against path 1. Paths 2 and 3 are where the real damage happens."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "## The deny rules that actually work"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Add these to ~/.claude/settings.json for global protection across every project:"
+  },
+  {
+   "i": 20,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"permissions\": {\n    \"deny\": [\n      \"Read(**/.env*)\",\n      \"Read(**/.dev.vars*)\",\n      \"Read(**/*.pem)\",\n      \"Read(**/*.key)\",\n      \"Read(**/secrets/**)\",\n      \"Read(**/credentials/**)\",\n      \"Read(**/.aws/**)\",\n      \"Read(**/.ssh/**)\",\n      \"Read(**/config/database.yml)\",\n      \"Read(**/config/credentials.json)\",\n      \"Read(**/.npmrc)\",\n      \"Read(**/.pypirc)\",\n      \"Write(**/.env*)\",\n      \"Write(**/secrets/**)\",\n      \"Write(**/.ssh/**)\"\n    ]\n  }\n}\n```"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "This blocks Claude from reading or writing any .env file, PEM keys, SSH keys, AWS configs, credential files, and npm/PyPI tokens. The ** wildcard means it applies to every subdirectory in your project."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "## Blocking runtime leaks"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Deny rules stop direct file reads but not runtime output. For that, use test-specific .env files with dummy values:"
+  },
+  {
+   "i": 24,
+   "kind": "markdown",
+   "text": "```\n# .env.test — safe to read, safe to leak\nSTRIPE_SECRET_KEY=sk_test_not_a_real_key\nDATABASE_URL=postgres://test:test@localhost:5432/testdb\nOPENAI_API_KEY=sk-test-dummy-key-for-mocking\nAWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE\nAWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY\n```"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Point your test framework at .env.test instead of .env. Now when Claude runs your tests and captures output, the only keys visible are dummies."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "## The pre-commit hook that catches everything"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "Even with deny rules, mistakes happen. Add a git pre-commit hook that scans for secrets before any commit reaches your repo:"
+  },
+  {
+   "i": 28,
+   "kind": "markdown",
+   "text": "```bash\n#!/bin/bash\n# .git/hooks/pre-commit — blocks commits containing secrets\n\nPATTERNS=(\n  'sk-ant-'           # Anthropic API keys\n  'sk-live-'          # Stripe live keys\n  'sk_live_'          # Stripe live keys (alt format)\n  'ghp_'              # GitHub personal tokens\n  'gho_'              # GitHub OAuth tokens\n  'AKIA'              # AWS access keys\n  'xox[bpors]-'       # Slack tokens\n  'SG\\.'              # SendGrid keys\n  'eyJ'               # JWTs\n  'BEGIN.*PRIVATE KEY' # Private key material\n)\n\nBLOCKED_FILES=('.env' 'credentials.json' 'id_rsa' '*.pem' '*.key')\n\nfor pattern in \"${PATTERNS[@]}\"; do\n  if git diff --cached --diff-filter=ACM | grep -qE \"$pattern\"; then\n    echo \"BLOCKED: Found potential secret matching '$pattern'\"\n    echo \"Remove the secret and try again.\"\n    exit 1\n  fi\ndone\n\nfor file in \"${BLOCKED_FILES[@]}\"; do\n  if git diff --cached --name-only | grep -q \"$file\"; then\n    echo \"BLOCKED: Attempted to commit sensitive file: $file\"\n    exit 1\n  fi\ndone\n\necho \"Pre-commit security check passed.\"\nexit 0\n\n```"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Make it executable: chmod +x .git/hooks/pre-commit"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "This catches Anthropic API keys, Stripe keys, GitHub tokens, AWS keys, Slack tokens, SendGrid keys, JWTs, and private key material. If any of these show up in a staged file, the commit is blocked."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "## Container isolation (the nuclear option)"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "For maximum security, run Claude Code inside a container where .env files literally don't exist:"
+  },
+  {
+   "i": 33,
+   "kind": "markdown",
+   "text": "```bash\n# Mount /dev/null over .env so Claude can't see it\ndocker run -v /dev/null:/app/.env:ro your-dev-container\n```"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "From Claude's perspective, .env is an empty file. Your secrets never enter the container filesystem. This is overkill for most projects but essential for client work with production credentials."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "## The full security config (copy-paste ready)"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Complete ~/.claude/settings.json with all security protections:"
+  },
+  {
+   "i": 37,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"permissions\": {\n    \"allow\": [\n      \"Read\",\n      \"Glob\",\n      \"Grep\",\n      \"LS\",\n      \"Edit\",\n      \"MultiEdit\",\n      \"Write(src/**)\",\n      \"Write(tests/**)\",\n      \"Bash(npm run *)\",\n      \"Bash(npm test *)\",\n      \"Bash(npx tsc *)\",\n      \"Bash(git status)\",\n      \"Bash(git diff *)\",\n      \"Bash(git log *)\",\n      \"Bash(git add *)\",\n      \"Bash(git commit *)\"\n    ],\n    \"deny\": [\n      \"Read(**/.env*)\",\n      \"Read(**/.dev.vars*)\",\n      \"Read(**/*.pem)\",\n      \"Read(**/*.key)\",\n      \"Read(**/secrets/**)\",\n      \"Read(**/credentials/**)\",\n      \"Read(**/.aws/**)\",\n      \"Read(**/.ssh/**)\",\n      \"Read(**/config/database.yml)\",\n      \"Read(**/config/credentials.json)\",\n      \"Read(**/.npmrc)\",\n      \"Read(**/.pypirc)\",\n      \"Write(**/.env*)\",\n      \"Write(**/secrets/**)\",\n      \"Write(**/.ssh/**)\",\n      \"Write(.github/workflows/*)\",\n      \"Bash(rm -rf *)\",\n      \"Bash(sudo *)\",\n      \"Bash(git push *)\",\n      \"Bash(npm publish *)\",\n      \"Bash(curl * | sh)\",\n      \"Bash(wget *)\",\n      \"Bash(chmod *)\"\n    ],\n    \"defaultMode\": \"acceptEdits\"\n  }\n}\n\n```"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "This is the settings.json from my previous article plus every security rule from this one. Allow rules for daily workflow, deny rules for secrets and dangerous operations. One file, full protection."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "## The checklist"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Before your next Claude Code session:"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "1. Do you have deny rules for .env files in settings.json?"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "2. Do your tests use .env.test with dummy values?"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "3. Is there a pre-commit hook scanning for secret patterns?"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "4. Are production credentials stored in a vault, not plaintext files?"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "5. Is .env in your .gitignore?"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "6. Are .env files outside your project directory for extra safety?"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "If you checked all 6, your secrets are as protected as they can be. If you checked 0, you're one ambiguous Claude prompt away from your API keys appearing in a conversation log on Anthropic's servers."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "I share daily notes on AI, finance, and vibe coding in my Telegram channel: https://t.me/zodchixquant"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Thanks for reading🙏🏼"
+  }
+ ]
+}

@@ -1,0 +1,869 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/LangChain/status/2128191633363534159",
+  "id": "2128191633363534159",
+  "text": "https://x.com/i/article/2128121095156903936",
+  "raw_text": {
+   "text": "https://t.co/y4xEzc3TdG",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": [
+    {
+     "type": "url",
+     "indices": [
+      0,
+      23
+     ],
+     "original": "https://t.co/y4xEzc3TdG",
+     "replacement": "https://x.com/i/article/2128121095156903936",
+     "display": "x.com/i/article/2128…"
+    }
+   ]
+  },
+  "author": {
+   "screen_name": "LangChain",
+   "url": "https://x.com/LangChain",
+   "id": "1589007443853340672",
+   "followers": 284220,
+   "following": 220,
+   "likes": 6773,
+   "media_count": 3494,
+   "name": "LangChain",
+   "description": "Own your intelligence.\n\nMakers of LangSmith, @LangChain_OSS, and @LangChain_JS.",
+   "raw_description": {
+    "text": "Own your intelligence.\n\nMakers of LangSmith, @LangChain_OSS, and @LangChain_JS.",
+    "facets": []
+   },
+   "location": "",
+   "banner_url": "https://pbs.twimg.com/profile_banners/1589007443853340672/1798001316",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2028336270431453184/jRRpLAdG_200x200.jpg",
+   "joined": "Sat Nov 05 21:31:18 +0000 2022",
+   "protected": false,
+   "website": {
+    "url": "https://www.langchain.com/",
+    "display_url": "langchain.com"
+   },
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "organization"
+   },
+   "avatar_color": null
+  },
+  "replies": 8,
+  "retweets": 19,
+  "likes": 150,
+  "bookmarks": 217,
+  "quotes": 7,
+  "created_at": "Wed Dec 02 18:16:39 +0000 2026",
+  "created_timestamp": 1796235399,
+  "possibly_sensitive": false,
+  "views": 36411,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-12-02T18:16:39.000Z",
+   "modified_at": "2026-12-02T18:16:39.000Z",
+   "id": "2128121095156903936",
+   "title": "Fine-tuning an open model on our docs agent's traces",
+   "preview_text": "💡 Key Learnings:\nProduction traces let you build a benchmark you can hill-climb to post-train a model.\nOffline evals need headroom to show whether training actually moved the model.\nThe training and",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABHYja3yIXQAAKAAIWDUnZ7FRwAAAA",
+    "media_id": "2128191475817070592",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 97.66,
+        "rgb": {
+         "blue": 255,
+         "green": 249,
+         "red": 242
+        }
+       },
+       {
+        "percentage": 2.31,
+        "rgb": {
+         "blue": 141,
+         "green": 135,
+         "red": 129
+        }
+       }
+      ]
+     },
+     "original_img_height": 1280,
+     "original_img_url": "https://pbs.twimg.com/media/HYja3yIXQAAEoPj.jpg",
+     "original_img_width": 3200
+    },
+    "media_key": "3_2128191475817070592"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 16,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "ekorp",
+      "text": "💡 Key Learnings:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f6uhr",
+      "text": "Production traces let you build a benchmark you can hill-climb to post-train a model.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1apt6",
+      "text": "Offline evals need headroom to show whether training actually moved the model.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8nehu",
+      "text": "The training and eval environment needs to match production.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2krce",
+      "text": "Online evals on the fine-tune in production build confidence before it takes all the traffic.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 14,
+        "offset": 74
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "78e7n",
+      "text": "We've deployed a fine-tuned version of GLM 5.3 Flash as the main model in Chat LangChain, our agent that answers questions about the LangChain stack from our documentation and our public support knowledge base.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6bc8",
+      "text": "We trained it on tasks built from Chat LangChain's own production traces. We tested it on a benchmark of 128 real user questions. Each answer scores 1 if it is correct and complete, 0 if it falls short, and −0.5 if it is confidently wrong. A model's score is its average over 8 attempts at each question. The fine-tune scores 0.735, up from 0.679 for the base model and close to GPT-6.1 Sol's 0.748. It is 83% cheaper than GPT-6.1 Sol.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "4oqh5",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 2,
+        "length": 12,
+        "offset": 213
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "2gd9h",
+      "text": "The benchmark result was strong enough to put the fine-tune in front of users, so we ran it in production alongside base GLM 5.3 Flash and Gemini 3.5 Flash Lite, the model it replaced, and measured all three with online evals. The fine-tune's answers were the most grounded in our docs of the three, and users came back with a follow-up question less often than they did with Gemini (36% of threads against 41%). It answers about twice as slowly as Gemini but costs less to run, at $12 per 1,000 questions against $20.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "58ib0",
+      "text": "Why we tried an open model",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "38em2",
+      "text": "Frontier models answered our docs questions well but cost too much to run on every question. Sonnet 5.5 costs $192 per 1,000 questions and Opus 5.5 costs $330, against $20 for Gemini 3.5 Flash Lite, our production model at the time. Base GLM 5.3 Flash costs $9 per 1,000 questions but scored well behind GPT-6.1 Sol on our benchmark. We wanted to find out whether training on Chat LangChain's own traffic could close that gap.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bcsl8",
+      "text": "Building a benchmark from production traces",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bk995",
+      "text": "We started from Chat LangChain's production traces. An internal agent we're developing grouped them into usage patterns and built tasks from those groups so the benchmark covers how people actually use the agent. Every task has an answer key, and automated graders we call verifiers score the agent's answer against it. We split the tasks into a training set and a held-out set of 128, and the held-out set became the benchmark.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "eq1ir",
+      "text": "Agent runs are hard to compare when the tools and data they depend on keep changing, so our agent built a mocked environment for the Chat LangChain agent to run in. It mirrors how Chat LangChain is configured in production, which means a change in score comes from the model rather than from the environment.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 3,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "6vb0f",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6hdbq",
+      "text": "With the benchmark built, we calibrated it. We checked that it ranks stronger models above weaker ones, as the chart above shows, and that the verifiers give the same score when they grade the same run twice. We also had a model review the verifiers' decisions. Each run surfaced errors in tasks or verifiers, and we kept fixing them until a run turned up none.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5oduo",
+      "text": "The held-out questions resemble production traffic, but the set is harder on purpose. We picked 78 of the 128 tasks because the base model struggled with them, which leaves room to see whether training moves the score.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9c7mg",
+      "text": "Training",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "64im4",
+      "text": "We tried three training methods. They differ in which parts of a trajectory get a training signal, and that decided how much extra research each one taught the model.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 4,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "5rbiq",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 3,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "9ghib",
+      "text": "SFT",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c7jg3",
+      "text": "Our teacher was the larger GLM 5.3, whose trajectories in our training data averaged 8 tool calls per question.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ae6rb",
+      "text": "The score rose by 0.052.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ft58t",
+      "text": "The student made 14.5 tool calls per question, against 5 for the base model and more than the teacher itself.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bsihh",
+      "text": "Median latency in our offline test setup went from 17 seconds to 75, which is too slow for chat.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "839hc",
+      "text": "Self-distillation, where the base model trains on its own trajectories, changed its behavior much less. It raised the score by only 0.014.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 4,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "d9i1k",
+      "text": "GRPO",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3gc2k",
+      "text": "The score rose by 0.037.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7a4jk",
+      "text": "Attempts that made more tool calls tended to score higher, so the model learned to research more. It made 42% more tool calls and took 40% more turns.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2aep2",
+      "text": "Soft penalties on tool calls didn't hold research down, and the model still roughly doubled its calls.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "amtif",
+      "text": "Hard caps and strong efficiency weights cut research so far that the score fell below the base model's.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "eot0q",
+      "text": "It cost more to train than SFT.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 15,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "2bb7i",
+      "text": "Answer-only DPO",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4h8m3",
+      "text": "Only the final answer is trained, so the research steps get no direct signal. We took the candidate answers from the base model, because the best of its four attempts at each question scores 0.914, against about 0.7 for a single attempt. Some hand annotation and a council of judge models picked the better answer in each pair.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3tv5j",
+      "text": "It gave the largest gain, 0.056 over the base model, and it's the version we deployed.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "81cp5",
+      "text": "Research still went up, with 33% more tool calls and 25% more turns, but far less than with teacher SFT.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b26pv",
+      "text": "About one in five rejected answers was a confident claim that something doesn't exist, made after a shallow search. Our best explanation is that learning to avoid them taught the model not to stop searching early.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cq7ht",
+      "text": "Answer-only DPO raised the score the most, and it added far less research than teacher SFT or GRPO.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 5,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "bae5a",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "15dov",
+      "text": "What production showed",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ap256",
+      "text": "To see how the fine-tune did with real users, we split Chat LangChain's traffic evenly between the fine-tune, base GLM 5.3 Flash, and Gemini 3.5 Flash Lite, and scored every response with online evals in LangSmith.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 6,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "1r086",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dsknu",
+      "text": "Groundedness measures whether an answer is supported by the docs the agent retrieved. The fine-tune led on groundedness every day of the test.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cd4k9",
+      "text": "We also had a model judge read the three answers to each question and pick the best one. On most questions the answers were similar, but where they differed in substance, the judge picked a GLM model 82% of the time across 119 comparisons, split evenly between the fine-tune and the base model.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "427st",
+      "text": "Online evals also caught a latency problem. In the first days of the test, 18.7% of the fine-tune's runs took longer than 30 seconds. To combat this, we added an instruction to keep answers concise, and over the next six days that share fell to 5.9%, close to base GLM's 5.4%.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8d2h0",
+      "text": "We chose the fine-tune even though it answers more slowly than Gemini. For a docs assistant, a wrong answer costs a user more than a few extra seconds, since they may go on to build with an API that doesn't exist, and the fine-tune beat Gemini on every quality measure while costing less to run.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "36lms",
+      "text": "What's next",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "eq6su",
+      "text": "The fine-tune is now Chat LangChain's main model, and we'll keep feeding new production traces and online eval results back into its training data.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 7,
+        "length": 9,
+        "offset": 83
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "c85n3",
+      "text": "If you want to fine-tune the model behind your own agent on its production traces, reach out and we'll help you get started!",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "4",
+      "value": {
+       "data": {
+        "caption": "Which parts of a trajectory each method trains on",
+        "entityKey": "f2160f1f-2d27-4885-a227-de5fe0c5ec27",
+        "mediaItems": [
+         {
+          "localMediaId": "5",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2128121564272967680"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "5",
+      "value": {
+       "data": {
+        "caption": "Change in score against change in tool calls for each training method",
+        "entityKey": "b8886f53-ec39-405f-948f-7e6369e32b0a",
+        "mediaItems": [
+         {
+          "localMediaId": "7",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2128121688478924800"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "6",
+      "value": {
+       "data": {
+        "caption": "Online eval results for the fine-tune, base GLM 5.3 Flash, and Gemini 3.5 Flash Lite",
+        "entityKey": "aa4456cd-92e9-4419-8754-c5aff63dd996",
+        "mediaItems": [
+         {
+          "localMediaId": "9",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2128121899506876416"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "caption": "Held-out score against cost per 1,000 questions for each model",
+        "entityKey": "1e9052a1-cd36-4abe-b080-3a0a527cac09",
+        "mediaItems": [
+         {
+          "localMediaId": "1",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2128121306147164160"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "url": "https://chat.langchain.com/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "url": "https://docs.langchain.com/langsmith/evaluation-concepts#online-evaluations"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "7",
+      "value": {
+       "data": {
+        "url": "https://airtable.com/app5CMhyn3djRCTKe/pagAEfUlHu4F35opm/form"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "3",
+      "value": {
+       "data": {
+        "caption": "How Chat LangChain is put together: the model, the harness with its middleware and tools, and the data sources it searches",
+        "entityKey": "981143db-492f-4457-88f1-1b3d5a1da8ee",
+        "mediaItems": [
+         {
+          "localMediaId": "3",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2128121441912487937"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     }
+    ]
+   },
+   "media_entities": [
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHYibDXvXkAAKAAIWDUnZ7FRwAAAA",
+     "media_id": "2128121306147164160",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.66,
+         "rgb": {
+          "blue": 255,
+          "green": 249,
+          "red": 242
+         }
+        },
+        {
+         "percentage": 0.29,
+         "rgb": {
+          "blue": 154,
+          "green": 145,
+          "red": 136
+         }
+        }
+       ]
+      },
+      "original_img_height": 840,
+      "original_img_url": "https://pbs.twimg.com/media/HYibDXvXkAAReib.jpg",
+      "original_img_width": 1600
+     },
+     "media_key": "3_2128121306147164160"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHYibLRgWAAEKAAIWDUnZ7FRwAAAA",
+     "media_id": "2128121441912487937",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 98.76,
+         "rgb": {
+          "blue": 255,
+          "green": 249,
+          "red": 242
+         }
+        },
+        {
+         "percentage": 1.23,
+         "rgb": {
+          "blue": 254,
+          "green": 199,
+          "red": 127
+         }
+        }
+       ]
+      },
+      "original_img_height": 1520,
+      "original_img_url": "https://pbs.twimg.com/media/HYibLRgWAAE_lbi.jpg",
+      "original_img_width": 3200
+     },
+     "media_key": "3_2128121441912487937"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHYibl6LWQAAKAAIWDUnZ7FRwAAAA",
+     "media_id": "2128121899506876416",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.72,
+         "rgb": {
+          "blue": 255,
+          "green": 249,
+          "red": 242
+         }
+        },
+        {
+         "percentage": 0.28,
+         "rgb": {
+          "blue": 150,
+          "green": 142,
+          "red": 133
+         }
+        }
+       ]
+      },
+      "original_img_height": 760,
+      "original_img_url": "https://pbs.twimg.com/media/HYibl6LWQAAem3r.jpg",
+      "original_img_width": 1600
+     },
+     "media_key": "3_2128121899506876416"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHYibZoCXQAAKAAIWDUnZ7FRwAAAA",
+     "media_id": "2128121688478924800",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.65,
+         "rgb": {
+          "blue": 255,
+          "green": 249,
+          "red": 242
+         }
+        },
+        {
+         "percentage": 0.3,
+         "rgb": {
+          "blue": 142,
+          "green": 136,
+          "red": 131
+         }
+        }
+       ]
+      },
+      "original_img_height": 840,
+      "original_img_url": "https://pbs.twimg.com/media/HYibZoCXQAAU0rl.jpg",
+      "original_img_width": 1600
+     },
+     "media_key": "3_2128121688478924800"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHYibSZVWwAAKAAIWDUnZ7FRwAAAA",
+     "media_id": "2128121564272967680",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 92.18,
+         "rgb": {
+          "blue": 255,
+          "green": 250,
+          "red": 242
+         }
+        },
+        {
+         "percentage": 4.84,
+         "rgb": {
+          "blue": 255,
+          "green": 200,
+          "red": 127
+         }
+        },
+        {
+         "percentage": 2.98,
+         "rgb": {
+          "blue": 110,
+          "green": 82,
+          "red": 55
+         }
+        }
+       ]
+      },
+      "original_img_height": 2000,
+      "original_img_url": "https://pbs.twimg.com/media/HYibSZVWwAAds0J.png",
+      "original_img_width": 2880
+     },
+     "media_key": "3_2128121564272967680"
+    }
+   ]
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

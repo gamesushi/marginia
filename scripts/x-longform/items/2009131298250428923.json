@@ -1,0 +1,541 @@
+{
+ "id": "2009131298250428923",
+ "title": "The Complete Guide to Building Agents with the Claude Agent SDK",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "If you've used Claude Code, you've seen what an AI agent can actually do: read files, run commands, edit code, figure out the steps to accomplish a task."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "And you know it doesn't just help you write code, it takes ownership of problems and works through them the way a thoughtful engineer would."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "The [Claude Agent SDK](https://platform.claude.com/docs/en/agent-sdk/overview) is the same engine, yours to point at whatever problem you want, so you can easily build agents of your own."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "It's the infrastructure behind Claude Code, exposed as a library. You get the agent loop, the built-in tools, the context management, basically everything you'd otherwise have to build yourself."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "This guide walks through building a code review agent from scratch. By the end, you'll have something that can analyze a codebase, find bugs and security issues, and return structured feedback."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "More importantly, you'll understand how the SDK works so you can build whatever you actually need."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "## What we're building"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Our code review agent will:"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "1. Analyze a codebase for bugs and security issues"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "1. Read files and search through code autonomously"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "1. Provide structured, actionable feedback"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "1. Track its progress as it works"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "## The stack"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "• Runtime - [Claude Code CLI](https://code.claude.com/docs/en/cli-reference)\n• SDK - [@anthropic-ai/claude-agent-sdk](https://github.com/anthropics/claude-agent-sdk-typescript)\n• Language - TypeScript \n• Model - Claude Opus 4.5"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "## What the SDK gives you"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "If you've built agents with the raw API, you know the pattern: call the model, check if it wants to use a tool, execute the tool, feed the result back, repeat until done. This can get tedious when building anything non-trivial."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "The SDK handles that loop:"
+  },
+  {
+   "i": 17,
+   "kind": "markdown",
+   "text": "```typescript\n// Without the SDK: You manage the loop\nlet response = await client.messages.create({...});\nwhile (response.stop_reason === \"tool_use\") {\n  const result = yourToolExecutor(response.tool_use);\n  response = await client.messages.create({ tool_result: result, ... });\n}\n\n// With the SDK: Claude manages it\nfor await (const message of query({ prompt: \"Fix the bug in auth.py\" })) {\n  console.log(message); // Claude reads files, finds bugs, edits code\n}\n```"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "You also get working tools out of the box:"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "• Read - read any file in the working directory\n• Write - create new files\n• Edit - make precise edits to existing files\n• Bash - run terminal commands\n• Glob - find files by pattern\n• Grep - search file contents with regex\n• WebSearch - search the web\n• WebFetch - fetch and parse web pages"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "You don't have to implement any of this yourself."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "## Prerequisites"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "1. Node.js 18+ installed"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "1. An Anthropic API key ([get one here](https://console.anthropic.com/))"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "## Getting started"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Step 1: Install Claude Code CLI"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "The Agent SDK uses Claude Code as its runtime:"
+  },
+  {
+   "i": 27,
+   "kind": "markdown",
+   "text": "```bash\nnpm install -g @anthropic-ai/claude-code\n\n```"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "After installing, run claude in your terminal and follow the prompts to authenticate."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Step 2: Create your project"
+  },
+  {
+   "i": 30,
+   "kind": "markdown",
+   "text": "```bash\nmkdir code-review-agent && cd code-review-agent\nnpm init -y\nnpm install @anthropic-ai/claude-agent-sdk\nnpm install -D typescript @types/node tsx\n```"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Step 3: Set your API key"
+  },
+  {
+   "i": 32,
+   "kind": "markdown",
+   "text": "```bash\nexport ANTHROPIC_API_KEY=your-api-key\n```"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "## Your first agent"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Create agent.ts:"
+  },
+  {
+   "i": 35,
+   "kind": "markdown",
+   "text": "```typescript\nimport { query } from \"@anthropic-ai/claude-agent-sdk\";\n\nasync function main() {\n  for await (const message of query({\n    prompt: \"What files are in this directory?\",\n    options: {\n      model: \"opus\",\n      allowedTools: [\"Glob\", \"Read\"],\n      maxTurns: 250\n    }\n  })) {\n    if (message.type === \"assistant\") {\n      for (const block of message.message.content) {\n        if (\"text\" in block) {\n          console.log(block.text);\n        }\n      }\n    }\n    \n    if (message.type === \"result\") {\n      console.log(\"\\nDone:\", message.subtype);\n    }\n  }\n}\n\nmain();\n```"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Run it:"
+  },
+  {
+   "i": 37,
+   "kind": "markdown",
+   "text": "```bash\nnpx tsx agent.ts\n\n```"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Claude will use the Glob tool to list files and tell you what it found."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "## Understanding the message stream"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "The query() function returns an async generator that streams messages as Claude works. Here are the key message types:"
+  },
+  {
+   "i": 41,
+   "kind": "markdown",
+   "text": "```typescript\nfor await (const message of query({ prompt: \"...\" })) {\n  switch (message.type) {\n    case \"system\":\n      // Session initialization info\n      if (message.subtype === \"init\") {\n        console.log(\"Session ID:\", message.session_id);\n        console.log(\"Available tools:\", message.tools);\n      }\n      break;\n      \n    case \"assistant\":\n      // Claude's responses and tool calls\n      for (const block of message.message.content) {\n        if (\"text\" in block) {\n          console.log(\"Claude:\", block.text);\n        } else if (\"name\" in block) {\n          console.log(\"Tool call:\", block.name);\n        }\n      }\n      break;\n      \n    case \"result\":\n      // Final result\n      console.log(\"Status:\", message.subtype); // \"success\" or error type\n      console.log(\"Cost:\", message.total_cost_usd);\n      break;\n  }\n}\n```"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "## Building a code review agent"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Now let's build something useful. Create review-agent.ts:"
+  },
+  {
+   "i": 44,
+   "kind": "markdown",
+   "text": "```typescript\nimport { query } from \"@anthropic-ai/claude-agent-sdk\";\n\nasync function reviewCode(directory: string) {\n  console.log(`\\n🔍 Starting code review for: ${directory}\\n`);\n  \n  for await (const message of query({\n    prompt: `Review the code in ${directory} for:\n1. Bugs and potential crashes\n2. Security vulnerabilities  \n3. Performance issues\n4. Code quality improvements\n\nBe specific about file names and line numbers.`,\n    options: {\n      model: \"opus\",\n      allowedTools: [\"Read\", \"Glob\", \"Grep\"],\n      permissionMode: \"bypassPermissions\", // Auto-approve read operations\n      maxTurns: 250\n    }\n  })) {\n    // Show Claude's analysis as it happens\n    if (message.type === \"assistant\") {\n      for (const block of message.message.content) {\n        if (\"text\" in block) {\n          console.log(block.text);\n        } else if (\"name\" in block) {\n          console.log(`\\n📁 Using ${block.name}...`);\n        }\n      }\n    }\n    \n    // Show completion status\n    if (message.type === \"result\") {\n      if (message.subtype === \"success\") {\n        console.log(`\\n✅ Review complete! Cost: $${message.total_cost_usd.toFixed(4)}`);\n      } else {\n        console.log(`\\n❌ Review failed: ${message.subtype}`);\n      }\n    }\n  }\n}\n\n// Review the current directory\nreviewCode(\".\");\n```"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Testing It Out"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Create a file with some intentional issues. Create example.ts:"
+  },
+  {
+   "i": 47,
+   "kind": "markdown",
+   "text": "```typescript\nfunction processUsers(users: any) {\n  for (let i = 0; i <= users.length; i++) { // Off-by-one error\n    console.log(users[i].name.toUpperCase()); // No null check\n  }\n}\n\nfunction connectToDb(password: string) {\n  const connectionString = `postgres://admin:${password}@localhost/db`;\n  console.log(\"Connecting with:\", connectionString); // Logging sensitive data\n}\n\nasync function fetchData(url) { // Missing type annotation\n  const response = await fetch(url);\n  return response.json(); // No error handling\n}\n```"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Run the review:"
+  },
+  {
+   "i": 49,
+   "kind": "markdown",
+   "text": "```bash\nnpx tsx review-agent.ts\n```"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Claude will identify the bugs, security issues, and suggest fixes."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "## Adding Structured Output"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "For programmatic use, you'll want structured data. The SDK supports JSON Schema output:"
+  },
+  {
+   "i": 53,
+   "kind": "markdown",
+   "text": "```typescript\nimport { query } from \"@anthropic-ai/claude-agent-sdk\";\n\nconst reviewSchema = {\n  type: \"object\",\n  properties: {\n    issues: {\n      type: \"array\",\n      items: {\n        type: \"object\",\n        properties: {\n          severity: { type: \"string\", enum: [\"low\", \"medium\", \"high\", \"critical\"] },\n          category: { type: \"string\", enum: [\"bug\", \"security\", \"performance\", \"style\"] },\n          file: { type: \"string\" },\n          line: { type: \"number\" },\n          description: { type: \"string\" },\n          suggestion: { type: \"string\" }\n        },\n        required: [\"severity\", \"category\", \"file\", \"description\"]\n      }\n    },\n    summary: { type: \"string\" },\n    overallScore: { type: \"number\" }\n  },\n  required: [\"issues\", \"summary\", \"overallScore\"]\n};\n\nasync function reviewCodeStructured(directory: string) {\n  for await (const message of query({\n    prompt: `Review the code in ${directory}. Identify all issues.`,\n    options: {\n      model: \"opus\",\n      allowedTools: [\"Read\", \"Glob\", \"Grep\"],\n      permissionMode: \"bypassPermissions\",\n      maxTurns: 250,\n      outputFormat: {\n        type: \"json_schema\",\n        schema: reviewSchema\n      }\n    }\n  })) {\n    if (message.type === \"result\" && message.subtype === \"success\") {\n      const review = message.structured_output as {\n        issues: Array<{\n          severity: string;\n          category: string;\n          file: string;\n          line?: number;\n          description: string;\n          suggestion?: string;\n        }>;\n        summary: string;\n        overallScore: number;\n      };\n      \n      console.log(`\\n📊 Code Review Results\\n`);\n      console.log(`Score: ${review.overallScore}/100`);\n      console.log(`Summary: ${review.summary}\\n`);\n      \n      for (const issue of review.issues) {\n        const icon = issue.severity === \"critical\" ? \"🔴\" :\n                     issue.severity === \"high\" ? \"🟠\" :\n                     issue.severity === \"medium\" ? \"🟡\" : \"🟢\";\n        console.log(`${icon} [${issue.category.toUpperCase()}] ${issue.file}${issue.line ? `:${issue.line}` : \"\"}`);\n        console.log(`   ${issue.description}`);\n        if (issue.suggestion) {\n          console.log(`   💡 ${issue.suggestion}`);\n        }\n        console.log();\n      }\n    }\n  }\n}\n\nreviewCodeStructured(\".\");\n```"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "## [Handling permissions](https://platform.claude.com/docs/en/agent-sdk/permissions)"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "By default, the SDK asks for approval before executing tools. You can customize this:"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Permission modes"
+  },
+  {
+   "i": 57,
+   "kind": "markdown",
+   "text": "```typescript\noptions: {\n  // Standard mode - prompts for approval\n  permissionMode: \"default\",\n  \n  // Auto-approve file edits\n  permissionMode: \"acceptEdits\",\n  \n  // No prompts (use with caution)\n  permissionMode: \"bypassPermissions\"\n}\n```"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Custom permission handler"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "For fine-grained control, use canUseTool:"
+  },
+  {
+   "i": 60,
+   "kind": "markdown",
+   "text": "```typescript\noptions: {\n  canUseTool: async (toolName, input) => {\n    // Allow all read operations\n    if ([\"Read\", \"Glob\", \"Grep\"].includes(toolName)) {\n      return { behavior: \"allow\", updatedInput: input };\n    }\n    \n    // Block writes to certain files\n    if (toolName === \"Write\" && input.file_path?.includes(\".env\")) {\n      return { behavior: \"deny\", message: \"Cannot modify .env files\" };\n    }\n    \n    // Allow everything else\n    return { behavior: \"allow\", updatedInput: input };\n  }\n}\n```"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "## [Creating subagents](https://platform.claude.com/docs/en/agent-sdk/subagents)"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "For complex tasks, you can create specialized subagents:"
+  },
+  {
+   "i": 63,
+   "kind": "markdown",
+   "text": "```typescript\nimport { query, AgentDefinition } from \"@anthropic-ai/claude-agent-sdk\";\n\nasync function comprehensiveReview(directory: string) {\n  for await (const message of query({\n    prompt: `Perform a comprehensive code review of ${directory}. \nUse the security-reviewer for security issues and test-analyzer for test coverage.`,\n    options: {\n      model: \"opus\",\n      allowedTools: [\"Read\", \"Glob\", \"Grep\", \"Task\"], // Task enables subagents\n      permissionMode: \"bypassPermissions\",\n      maxTurns: 250,\n      agents: {\n        \"security-reviewer\": {\n          description: \"Security specialist for vulnerability detection\",\n          prompt: `You are a security expert. Focus on:\n- SQL injection, XSS, CSRF vulnerabilities\n- Exposed credentials and secrets\n- Insecure data handling\n- Authentication/authorization issues`,\n          tools: [\"Read\", \"Grep\", \"Glob\"],\n          model: \"sonnet\"\n        } as AgentDefinition,\n        \n        \"test-analyzer\": {\n          description: \"Test coverage and quality analyzer\",\n          prompt: `You are a testing expert. Analyze:\n- Test coverage gaps\n- Missing edge cases\n- Test quality and reliability\n- Suggestions for additional tests`,\n          tools: [\"Read\", \"Grep\", \"Glob\"],\n          model: \"haiku\" // Use faster model for simpler analysis\n        } as AgentDefinition\n      }\n    }\n  })) {\n    if (message.type === \"assistant\") {\n      for (const block of message.message.content) {\n        if (\"text\" in block) {\n          console.log(block.text);\n        } else if (\"name\" in block && block.name === \"Task\") {\n          console.log(`\\n🤖 Delegating to: ${(block.input as any).subagent_type}`);\n        }\n      }\n    }\n  }\n}\n\ncomprehensiveReview(\".\");\n```"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "## [Session management](https://platform.claude.com/docs/en/agent-sdk/sessions)"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "For multi-turn conversations, capture and resume sessions:"
+  },
+  {
+   "i": 66,
+   "kind": "markdown",
+   "text": "```typescript\nimport { query } from \"@anthropic-ai/claude-agent-sdk\";\n\nasync function interactiveReview() {\n  let sessionId: string | undefined;\n  \n  // Initial review\n  for await (const message of query({\n    prompt: \"Review this codebase and identify the top 3 issues\",\n    options: {\n      model: \"opus\",\n      allowedTools: [\"Read\", \"Glob\", \"Grep\"],\n      permissionMode: \"bypassPermissions\",\n      maxTurns: 250\n    }\n  })) {\n    if (message.type === \"system\" && message.subtype === \"init\") {\n      sessionId = message.session_id;\n    }\n    // ... handle messages\n  }\n  \n  // Follow-up question using same session\n  if (sessionId) {\n    for await (const message of query({\n      prompt: \"Now show me how to fix the most critical issue\",\n      options: {\n        resume: sessionId, // Continue the conversation\n        allowedTools: [\"Read\", \"Glob\", \"Grep\"],\n        maxTurns: 250\n      }\n    })) {\n      // Claude remembers the previous context\n    }\n  }\n}\n```"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "## [Using hooks](https://platform.claude.com/docs/en/agent-sdk/hooks)"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Hooks let you intercept and customize agent behavior:"
+  },
+  {
+   "i": 69,
+   "kind": "markdown",
+   "text": "```typescript\nimport { query, HookCallback, PreToolUseHookInput } from \"@anthropic-ai/claude-agent-sdk\";\n\n// Hook callbacks receive three arguments:\n// 1. input - details about the event (tool name, arguments, etc.)\n// 2. toolUseId - correlates PreToolUse and PostToolUse events for the same call\n// 3. context - contains AbortSignal for cancellation\nconst auditLogger: HookCallback = async (input, toolUseId, { signal }) => {\n  if (input.hook_event_name === \"PreToolUse\") {\n    const preInput = input as PreToolUseHookInput;\n    console.log(`[AUDIT] ${new Date().toISOString()} - ${preInput.tool_name}`);\n  }\n  return {}; // Return empty object to allow the operation\n};\n\nconst blockDangerousCommands: HookCallback = async (input, toolUseId, { signal }) => {\n  if (input.hook_event_name === \"PreToolUse\") {\n    const preInput = input as PreToolUseHookInput;\n    if (preInput.tool_name === \"Bash\") {\n      const command = (preInput.tool_input as any).command || \"\";\n      if (command.includes(\"rm -rf\") || command.includes(\"sudo\")) {\n        return {\n          hookSpecificOutput: {\n            hookEventName: \"PreToolUse\",\n            permissionDecision: \"deny\",  // Block the tool from executing\n            permissionDecisionReason: \"Dangerous command blocked\"\n          }\n        };\n      }\n    }\n  }\n  return {};\n};\n\nfor await (const message of query({\n  prompt: \"Clean up temporary files\",\n  options: {\n    model: \"opus\",\n    allowedTools: [\"Bash\", \"Glob\"],\n    maxTurns: 50,\n    hooks: {\n      // PreToolUse fires before each tool executes\n      // Other hooks: PostToolUse, Stop, SessionStart, SessionEnd, etc.\n      PreToolUse: [\n        // Each entry has an optional matcher (regex) and an array of callbacks\n        // No matcher = runs for ALL tool calls\n        { hooks: [auditLogger] },\n        \n        // matcher: 'Bash' = only runs when tool_name matches 'Bash'\n        // Use regex for multiple tools: 'Bash|Write|Edit'\n        { matcher: \"Bash\", hooks: [blockDangerousCommands] }\n      ]\n    }\n  }\n})) {\n  if (message.type === \"assistant\") {\n    for (const block of message.message.content) {\n      if (\"text\" in block) {\n        console.log(block.text);\n      }\n    }\n  }\n}\n```"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "## Custom tool calling"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Tools are how agents interact with the world - reading files, calling APIs, querying databases, running code. The SDK includes built-in tools for common operations (filesystem, shell, web), but most agents will need custom tools to access your own systems."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "The raw API pattern"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "Without the SDK, you manage the tool loop yourself:"
+  },
+  {
+   "i": 74,
+   "kind": "markdown",
+   "text": "```typescript\n// 1. Define tools with their schemas\nconst tools = [{\n  name: \"get_weather\",\n  description: \"Get current weather for a city\",\n  input_schema: {\n    type: \"object\",\n    properties: {\n      city: { type: \"string\", description: \"City name\" }\n    },\n    required: [\"city\"]\n  }\n}];\n\n// 2. Write an executor for each tool\nfunction executeTool(name: string, input: any): string {\n  if (name === \"get_weather\") {\n    return fetchWeatherAPI(input.city);\n  }\n  throw new Error(`Unknown tool: ${name}`);\n}\n\n// 3. Run the agent loop\nconst messages = [{ role: \"user\", content: \"What's the weather in Tokyo?\" }];\n\nlet response = await client.messages.create({\n  model: \"claude-opus-4-5-20251101\",\n  tools,\n  messages\n});\n\nwhile (response.stop_reason === \"tool_use\") {\n  messages.push({ role: \"assistant\", content: response.content });\n  \n  const toolResults = response.content\n    .filter(block => block.type === \"tool_use\")\n    .map(toolUse => ({\n      type: \"tool_result\",\n      tool_use_id: toolUse.id,\n      content: executeTool(toolUse.name, toolUse.input)\n    }));\n  \n  messages.push({ role: \"user\", content: toolResults });\n  response = await client.messages.create({ model, tools, messages });\n}\n\nconst textBlock = response.content.find(block => block.type === \"text\");\nif (textBlock && textBlock.type === \"text\") {\n  console.log(\"Final response:\", textBlock.text);\n}\n```"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Key points:"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "- Claude decides when to use tools based on the user's request and tool descriptions"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "- You execute the tools and return results"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "- The loop continues until Claude has enough information (`stop_reason: \"end_turn\"`)"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "- Message history grows with each iteration - the API is stateless, so every request needs the full conversation"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "What the SDK handles"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "When you use built-in tools like `allowedTools: [\"Read\", \"Glob\"]`, the SDK manages all of this automatically - definitions, execution, and the loop."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "For custom tools, you need a way to define them so the SDK can do the same. That's what MCP provides."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "## Adding custom tools with [MCP](https://platform.claude.com/docs/en/agent-sdk/mcp)"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "Extend Claude with custom tools using Model Context Protocol:"
+  },
+  {
+   "i": 85,
+   "kind": "markdown",
+   "text": "```typescript\nimport { query, tool, createSdkMcpServer } from \"@anthropic-ai/claude-agent-sdk\";\nimport { z } from \"zod\";\n\n// Create your custom MCP server\nconst customServer = createSdkMcpServer({\n  name: \"code-metrics\",\n  version: \"1.0.0\",\n  tools: [\n    // Define a custom tool using the `tool` helper\n    // Arguments: name, description, input schema, handler function\n    tool(\n      \"analyze_complexity\",\n      \"Calculate cyclomatic complexity for a file\",\n      {\n        // Zod schema defines what inputs the tool accepts\n        filePath: z.string().describe(\"Path to the file to analyze\")\n      },\n      // Handler function - runs when Claude calls the tool\n      async (args) => {\n        // In real implementation, calculate actual complexity \n        const complexity = Math.floor(Math.random() * 20) + 1;\n        \n        // Return format required by MCP - array of content blocks\n        return {\n          content: [{\n            type: \"text\",\n            text: `Cyclomatic complexity for ${args.filePath}: ${complexity}`\n          }]\n        };\n      }\n    )\n  ]\n});\n\nasync function analyzeCode(filePath: string) {\n  for await (const message of query({\n    prompt: `Analyze the complexity of ${filePath}`,\n    options: {\n      model: \"opus\",\n      \n      // Register the custom MCP server\n      // The key (\"code-metrics\") becomes part of the tool name\n      mcpServers: {\n        \"code-metrics\": customServer\n      },\n      \n      // Specify which tools Claude can use\n      // MCP tools follow the pattern: mcp__<server-name>__<tool-name>\n      allowedTools: [\"Read\", \"mcp__code-metrics__analyze_complexity\"],\n      \n      // Maximum number of back-and-forth turns before stopping\n      maxTurns: 50\n    }\n  })) {\n    // Handle assistant messages (Claude's responses and tool calls)\n    if (message.type === \"assistant\") {\n      for (const block of message.message.content) {\n        // Text blocks contain Claude's written responses\n        if (\"text\" in block) {\n          console.log(block.text);\n        }\n      }\n    }\n    \n    // Handle the final result when the agent loop completes\n    if (message.type === \"result\") {\n      console.log(\"Done:\", message.subtype); // \"success\" or an error type\n    }\n  }\n}\n\nanalyzeCode(\"main.ts\");\n```"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "## [Cost tracking](https://platform.claude.com/docs/en/agent-sdk/cost-tracking)"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "Track API costs for billing:"
+  },
+  {
+   "i": 88,
+   "kind": "markdown",
+   "text": "```typescript\nfor await (const message of query({ prompt: \"...\" })) {\n  if (message.type === \"result\" && message.subtype === \"success\") {\n    console.log(\"Total cost:\", message.total_cost_usd);\n    console.log(\"Token usage:\", message.usage);\n    \n    // Per-model breakdown (useful with subagents)\n    for (const [model, usage] of Object.entries(message.modelUsage)) {\n      console.log(`${model}: $${usage.costUSD.toFixed(4)}`);\n    }\n  }\n}\n```"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "## Production code review agent"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "Here's a production-ready agent that ties everything together:"
+  },
+  {
+   "i": 91,
+   "kind": "markdown",
+   "text": "```typescript\nimport { query, AgentDefinition } from \"@anthropic-ai/claude-agent-sdk\";\n\ninterface ReviewResult {\n  issues: Array<{\n    severity: \"low\" | \"medium\" | \"high\" | \"critical\";\n    category: \"bug\" | \"security\" | \"performance\" | \"style\";\n    file: string;\n    line?: number;\n    description: string;\n    suggestion?: string;\n  }>;\n  summary: string;\n  overallScore: number;\n}\n\nconst reviewSchema = {\n  type: \"object\",\n  properties: {\n    issues: {\n      type: \"array\",\n      items: {\n        type: \"object\",\n        properties: {\n          severity: { type: \"string\", enum: [\"low\", \"medium\", \"high\", \"critical\"] },\n          category: { type: \"string\", enum: [\"bug\", \"security\", \"performance\", \"style\"] },\n          file: { type: \"string\" },\n          line: { type: \"number\" },\n          description: { type: \"string\" },\n          suggestion: { type: \"string\" }\n        },\n        required: [\"severity\", \"category\", \"file\", \"description\"]\n      }\n    },\n    summary: { type: \"string\" },\n    overallScore: { type: \"number\" }\n  },\n  required: [\"issues\", \"summary\", \"overallScore\"]\n};\n\nasync function runCodeReview(directory: string): Promise<ReviewResult | null> {\n  console.log(`\\n${\"=\".repeat(50)}`);\n  console.log(`🔍 Code Review Agent`);\n  console.log(`📁 Directory: ${directory}`);\n  console.log(`${\"=\".repeat(50)}\\n`);\n\n  let result: ReviewResult | null = null;\n\n  for await (const message of query({\n    prompt: `Perform a thorough code review of ${directory}.\n\nAnalyze all source files for:\n1. Bugs and potential runtime errors\n2. Security vulnerabilities\n3. Performance issues\n4. Code quality and maintainability\n\nBe specific with file paths and line numbers where possible.`,\n    options: {\n      model: \"opus\",\n      allowedTools: [\"Read\", \"Glob\", \"Grep\", \"Task\"],\n      permissionMode: \"bypassPermissions\",\n      maxTurns: 250,\n      outputFormat: {\n        type: \"json_schema\",\n        schema: reviewSchema\n      },\n      agents: {\n        \"security-scanner\": {\n          description: \"Deep security analysis for vulnerabilities\",\n          prompt: `You are a security expert. Scan for:\n- Injection vulnerabilities (SQL, XSS, command injection)\n- Authentication and authorization flaws\n- Sensitive data exposure\n- Insecure dependencies`,\n          tools: [\"Read\", \"Grep\", \"Glob\"],\n          model: \"sonnet\"\n        } as AgentDefinition\n      }\n    }\n  })) {\n    // Progress updates\n    if (message.type === \"assistant\") {\n      for (const block of message.message.content) {\n        if (\"name\" in block) {\n          if (block.name === \"Task\") {\n            console.log(`🤖 Delegating to: ${(block.input as any).subagent_type}`);\n          } else {\n            console.log(`📂 ${block.name}: ${getToolSummary(block)}`);\n          }\n        }\n      }\n    }\n\n    // Final result\n    if (message.type === \"result\") {\n      if (message.subtype === \"success\" && message.structured_output) {\n        result = message.structured_output as ReviewResult;\n        console.log(`\\n✅ Review complete! Cost: $${message.total_cost_usd.toFixed(4)}`);\n      } else {\n        console.log(`\\n❌ Review failed: ${message.subtype}`);\n      }\n    }\n  }\n\n  return result;\n}\n\nfunction getToolSummary(block: any): string {\n  const input = block.input || {};\n  switch (block.name) {\n    case \"Read\": return input.file_path || \"file\";\n    case \"Glob\": return input.pattern || \"pattern\";\n    case \"Grep\": return `\"${input.pattern}\" in ${input.path || \".\"}`;\n    default: return \"\";\n  }\n}\n\nfunction printResults(result: ReviewResult) {\n  console.log(`\\n${\"=\".repeat(50)}`);\n  console.log(`📊 REVIEW RESULTS`);\n  console.log(`${\"=\".repeat(50)}\\n`);\n  \n  console.log(`Score: ${result.overallScore}/100`);\n  console.log(`Issues Found: ${result.issues.length}\\n`);\n  console.log(`Summary: ${result.summary}\\n`);\n  \n  const byCategory = {\n    critical: result.issues.filter(i => i.severity === \"critical\"),\n    high: result.issues.filter(i => i.severity === \"high\"),\n    medium: result.issues.filter(i => i.severity === \"medium\"),\n    low: result.issues.filter(i => i.severity === \"low\")\n  };\n  \n  for (const [severity, issues] of Object.entries(byCategory)) {\n    if (issues.length === 0) continue;\n    \n    const icon = severity === \"critical\" ? \"🔴\" :\n                 severity === \"high\" ? \"🟠\" :\n                 severity === \"medium\" ? \"🟡\" : \"🟢\";\n    \n    console.log(`\\n${icon} ${severity.toUpperCase()} (${issues.length})`);\n    console.log(\"-\".repeat(30));\n    \n    for (const issue of issues) {\n      const location = issue.line ? `${issue.file}:${issue.line}` : issue.file;\n      console.log(`\\n[${issue.category}] ${location}`);\n      console.log(`  ${issue.description}`);\n      if (issue.suggestion) {\n        console.log(`  💡 ${issue.suggestion}`);\n      }\n    }\n  }\n}\n\n// Run the review\nasync function main() {\n  const directory = process.argv[2] || \".\";\n  const result = await runCodeReview(directory);\n  \n  if (result) {\n    printResults(result);\n  }\n}\n\nmain().catch(console.error);\n```"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Run it:"
+  },
+  {
+   "i": 93,
+   "kind": "markdown",
+   "text": "```bash\nnpx tsx review-agent.ts ./src\n\n```"
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "## What's next"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "The code review agent covers the essentials: query(), allowedTools, structured output, subagents, and permissions."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "If you want to go deeper:"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "More capabilities"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "- [File checkpointing](https://platform.claude.com/docs/en/agent-sdk/file-checkpointing) - track and revert file changes"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "- [Skills](https://platform.claude.com/docs/en/agent-sdk/skills) - package reusable capabilities"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "Production deployment"
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "- [Hosting](https://platform.claude.com/docs/en/agent-sdk/hosting) - deploy in containers and CI/CD"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "- [Secure deployment ](https://platform.claude.com/docs/en/agent-sdk/secure-deployment)- sandboxing and credential management"
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "Full reference"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "- [TypeScript SDK reference ](https://platform.claude.com/docs/en/agent-sdk/typescript)"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "- [Python SDK reference](https://platform.claude.com/docs/en/agent-sdk/python)"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "> This guide covers V1 of the SDK. [V2](https://platform.claude.com/docs/en/agent-sdk/typescript-v2-preview) is currently in development. I will update this guide with V2 once it's released and stable.\n\nIf you're interested in building verifiable agents, check out the work we're doing at @eigencloud [here](https://developers.eigencloud.xyz/?utm_source=x&utm_medium=social&utm_campaign=claude_sdk_tutorial)."
+  }
+ ]
+}

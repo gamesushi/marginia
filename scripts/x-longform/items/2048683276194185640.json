@@ -1,0 +1,276 @@
+{
+ "id": "2048683276194185640",
+ "title": "The CLAUDE.md File That 10x'd My Output (Full File Included)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Every Claude Code session starts by reading one file: CLAUDE.md. Before your first prompt, before any code, before anything happens, Claude reads this file and treats it as ground truth for the entire session."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Most people either don't have one, or theirs is 300 lines of personality instructions."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "The difference between a good CLAUDE.md and a bad one is the difference between onboarding a senior engineer with a clear brief and throwing a new hire into a codebase with no documentation."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Here's how to write one that actually works👇"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Before we dive in, I share daily notes on AI & vibe coding in my Telegram channel: https://t.me/zodchixquant🧠"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "## Why most CLAUDE.md files don't work"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Three reasons:"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Too long. Models can reliably follow about 150-200 instructions. Claude Code's system prompt already contains roughly 50. That means your CLAUDE.md gets maybe 100-150 instructions before Claude starts dropping things. If your file is 200+ lines, Claude isn't ignoring your rules on purpose."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Wrong content. Most people fill CLAUDE.md with things Claude can figure out on its own. Personality instructions like \"be a senior engineer\" or \"think step by step.\" General advice that doesn't change Claude's behavior. Every line that doesn't prevent a specific mistake is a wasted instruction."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "No hierarchy. CLAUDE.md isn't the only place to put instructions. There are three levels and most people dump everything into one:"
+  },
+  {
+   "i": 11,
+   "kind": "markdown",
+   "text": "```\n~/.claude/CLAUDE.md       → Global (every project)\n.claude/CLAUDE.md         → Project (shared with team, in git)  \n./CLAUDE.local.md         → Local (personal overrides, gitignored)\n```"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Global is for rules you'd repeat in every project. Project is for stack-specific context your team needs. Local is for your personal quirks."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Using all three keeps each file short and focused."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "## The 5 sections that actually matter"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "After going through dozens of production CLAUDE.md files from open-source projects, Anthropic's own docs, and community best practices repos, every effective file covers these 5 things:"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "## 1. Critical commands"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Claude doesn't know how to build, test, or lint your project = tell it."
+  },
+  {
+   "i": 19,
+   "kind": "markdown",
+   "text": "```\n## Commands\n- Build: `npm run build`\n- Dev: `npm run dev`  \n- Test single file: `npm test -- path/to/file`\n- Lint + fix: `npm run lint:fix`\n- Type check: `npx tsc --noEmit`\n```"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Short and specific. Claude runs these instead of guessing. Without this section, Claude will try npm test when your project uses pnpm vitest and waste 3 turns debugging a command that was never going to work."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "## 2. Architecture map"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Claude starts every session with zero knowledge of your codebase. Give it a map."
+  },
+  {
+   "i": 23,
+   "kind": "markdown",
+   "text": "```\n## Architecture  \n- src/lib/services/ → all business logic\n- src/components/ → stateless UI components only\n- src/lib/store/ → global state (Zustand)\n- src/app/api/ → API routes, no business logic here\n- Database access only through Server Actions or API routes\n```"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Not a full directory listing. Just enough so Claude knows where things live and what goes where."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "## 3. Hard rules (the things Claude gets wrong without you)"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "This is the most important section. Every rule here should answer: \"Would removing this line cause Claude to make a mistake?\""
+  },
+  {
+   "i": 27,
+   "kind": "markdown",
+   "text": "```\n## Rules\n- NEVER commit .env files or secrets\n- All async calls must use try/catch\n- Use functional components only, no class components\n- Prefix commits: feat:, fix:, docs:, refactor:\n- All PRs must pass `npm run verify` before merge\n- Static export only, no SSR (deployed to S3)\n- IMPORTANT: run type check after every code change\n```"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Two things to notice: \n1. negative rules are as important as positive ones (\"never commit .env\")"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "2. emphasis markers like IMPORTANT actually work."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Anthropic's own docs confirm that adding \"IMPORTANT\" or \"YOU MUST\" improves adherence."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Keep this section under 15 rules."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "## 4. Workflow preferences"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "How do you want Claude to work? This prevents the \"Claude rewrites your entire file when you asked for a one-line fix\" problem."
+  },
+  {
+   "i": 34,
+   "kind": "markdown",
+   "text": "```\n## Workflow\n- Ask clarifying questions before starting complex tasks\n- Make minimal changes, don't refactor unrelated code\n- Run tests after every change, fix failures before moving on\n- Create separate commits per logical change, not one giant commit\n- When unsure between two approaches, explain both and let me choose\n```"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "## 5. What NOT to include"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Equally important is what you leave out:"
+  },
+  {
+   "i": 37,
+   "kind": "markdown",
+   "text": "```\n## Don't include:\n- Personality instructions (\"be a senior engineer\")\n- Code formatting rules your linter already handles  \n- @-imports that embed entire docs into every session\n- Duplicate rules (if global says \"run tests,\" project doesn't repeat it)\n- Anything Claude will learn on its own via auto memory\n```"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Auto memory is underrated here. Claude maintains its own notes at ~/.claude/projects/<project>/memory/. Run /memory to see what Claude has already learned about your project."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Don't waste CLAUDE.md lines on things Claude figured out after one session."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "## The full template (copy this)"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Here's a production-ready CLAUDE.md you can copy and adapt. Under 60 lines. Covers everything Claude needs, nothing it doesn't."
+  },
+  {
+   "i": 43,
+   "kind": "markdown",
+   "text": "```\n# CLAUDE.md\n\n## Project\n[One line: what this project does and who uses it]\n\n## Stack  \n[Framework, language, database, deployment target]\n\n## Commands\n- Dev: `[command]`\n- Build: `[command]`\n- Test single: `[command] -- [path]`\n- Test all: `[command]`\n- Lint: `[command]`\n- Type check: `[command]`\n\n## Architecture\n- [folder] → [what lives here]\n- [folder] → [what lives here]\n- [folder] → [what lives here]\n- [file] → [what this file does]\n\n## Rules\n- [Rule that prevents a specific mistake]\n- [Rule that prevents a specific mistake]\n- [Rule that prevents a specific mistake]\n- IMPORTANT: [The one rule Claude keeps breaking]\n\n## Workflow\n- [How you want Claude to approach tasks]\n- [Commit conventions]\n- [Testing expectations]\n- [When to ask vs when to act]\n\n## Out of scope\n- [Things Claude should not touch]\n- [Files that are manually maintained]\n- [Integrations Claude shouldn't modify]\n\n```"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Delete sections that don't apply."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "## The rules that change everything"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "After testing dozens of CLAUDE.md configurations, these are the lines that made the biggest difference in output quality:"
+  },
+  {
+   "i": 47,
+   "kind": "markdown",
+   "text": "```\n# The lines with highest impact:\n\n- IMPORTANT: run type check after every code change\n  (prevents Claude from shipping broken types)\n\n- Make minimal changes, don't refactor unrelated code  \n  (prevents Claude from rewriting your entire file)\n\n- Create separate commits per logical change\n  (prevents the 47-file monster commit)\n\n- When unsure, explain both approaches and let me choose\n  (prevents Claude from making architectural decisions for you)\n\n- Static export only, no SSR\n  (prevents Claude from adding server-side code to a static site)\n\n```"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Each of these prevents a specific, common mistake."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "That's the test for every line in your CLAUDE.md: does removing it cause Claude to do the wrong thing?"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "## The mistake everyone makes"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "People treat CLAUDE.md like a wish list."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Your CLAUDE.md should be a technical brief, not a motivational speech. Stack, commands, architecture, rules, workflow. Everything else is noise competing for attention with the instructions that actually matter."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Keep it under 80 lines. Review it when Claude gets something wrong."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "The file compounds over time. A good CLAUDE.md in month one saves you from repeating yourself."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "By month six it's captured every mistake Claude has ever made in your project and prevents all of them automatically."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "I share daily notes on AI, finance, and vibe coding in my Telegram channel: https://t.me/zodchixquant"
+  }
+ ]
+}

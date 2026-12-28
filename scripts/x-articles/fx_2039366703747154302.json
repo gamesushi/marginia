@@ -1,0 +1,201 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/katelyn_lesse/status/2039366703747154302",
+  "id": "2039366703747154302",
+  "text": "",
+  "raw_text": {
+   "text": "https://t.co/NIJhAkJN2n",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "katelyn_lesse",
+   "url": "https://x.com/katelyn_lesse",
+   "id": "499018916",
+   "followers": 30670,
+   "following": 87,
+   "likes": 4477,
+   "media_count": 13,
+   "name": "Katelyn Lesse",
+   "description": "head of platform @anthropicai. previously @stripe @betterment. lfgm.",
+   "raw_description": {
+    "text": "head of platform @anthropicai. previously @stripe @betterment. lfgm.",
+    "facets": []
+   },
+   "location": "",
+   "banner_url": "https://pbs.twimg.com/profile_banners/499018916/1753395335",
+   "avatar_url": "https://pbs.twimg.com/profile_images/1948503623769751556/U1BBp88H_200x200.jpg",
+   "joined": "Tue Feb 21 17:45:40 +0000 2012",
+   "protected": false,
+   "website": {
+    "url": "https://www.katelynlesse.com/",
+    "display_url": "katelynlesse.com"
+   },
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 0,
+  "retweets": 1,
+  "likes": 26,
+  "bookmarks": 52,
+  "quotes": 5,
+  "created_at": "Wed Apr 01 15:38:06 +0000 2026",
+  "created_timestamp": 1775057886,
+  "possibly_sensitive": false,
+  "views": 15668,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-04-01T15:38:06.000Z",
+   "modified_at": "2026-04-01T15:38:06.000Z",
+   "id": "2039243398344060928",
+   "title": "The testing pyramid still holds",
+   "preview_text": "Like many teams, my team is grappling with a new bottleneck now that agents are writing most of our code: CI. We recently discussed how to speed it up while keeping quality high, and we debated how",
+   "cover_media": {},
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "crmju",
+      "text": "Like many teams, my team is grappling with a new bottleneck now that agents are writing most of our code: CI. We recently discussed how to speed it up while keeping quality high, and we debated how best practices for testing should evolve in the agentic coding era.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3brin",
+      "text": "For example: do unit tests still matter? Claude writes a function and writes a test. When another session updates the function, it updates the test in lockstep. Is this test actually useful?",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b8gpd",
+      "text": "The way software gets shipped is changing dramatically. As a result, every engineering team is facing questions about which of our software engineering fundamentals need to change. I think the testing pyramid still holds. How we interpret it and the intention we put into following it matters now more than ever.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 24,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "5cq9p",
+      "text": "Interpreting the pyramid",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3mr9r",
+      "text": "The testing pyramid is simple. Many fast and cheap tests, fewer slow and expensive tests, so you have guardrails against production breakages without CI taking forever. Crucially, this isn’t telling us to write endless brittle unit tests that are focused on implementation rather than intent.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 15,
+        "offset": 75,
+        "style": "Italic"
+       }
+      ],
+      "key": "94o1r",
+      "text": "This goes back to the classic Kent Beck argument: we get to define what an actually useful unit is. It's definitely not a private method, and it's not verifying getters and setters either. If that's how you define a unit, then yes, any small implementation change requires a corresponding test update, and the lockstep argument holds whether it's a human or an agent writing the code.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ahs00",
+      "text": "A useful unit is a more interesting public interface boundary. It's really whatever creates the right contract so that you're protected when code changes in a way that modifies the unit's intent. Pick your units well and the test doesn't churn every time an implementation detail shifts. It fails when behavior actually changes, which is exactly when you want it to.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 27,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "1t34o",
+      "text": "Getting agents to follow it",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "escc3",
+      "text": "Whatever your unit is, and this applies to many integration tests too, you need to be intentional about keeping it fast and cheap. Be comprehensive about edge cases, but mock the right interface boundaries and don't write to a test database when you don't need to. These are the same best practices software testing has always had. They haven't changed because an agent is writing the code.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "df5ph",
+      "text": "But left without guidance, an agent can get this wrong in both directions, and it’s extra costly because the amount of tests being produced is increasing exponentially alongside the amount of code being produced. An agent might write tons of brittle unit tests without picking useful units, or it might write tests that are more expensive than they need to be because it's not mocking well. If your test suite is full of brittle tests that aren't protecting against production breakages, the problem isn't that the testing pyramid is outdated. It's that you're not making sure the agent interprets it correctly.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6ms8j",
+      "text": "The simple fix is making sure your team’s best practices are present in the agent's context. A CLAUDE.md that spells out what a useful unit is, how to mock boundaries, and when a test actually needs a database goes a long way. Agents follow conventions pretty reliably when you make them explicit.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dkgh5",
+      "text": "Structure helps too. If your unit test suite is physically separated from your integration suite, and database fixtures and network clients aren't even importable from the unit side, the agent can't accidentally reach for them. This way, the fast path is the only path. This kind of guardrail is cheap to set up and pays for itself every time an agent writes a test.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ahsur",
+      "text": "None of this is new advice. We've always known that good test suites require intentional design. What's changed is that the entity writing most of the tests now needs that design spelled out rather than absorbed through code review and team discussions. The pyramid still applies, we just have to be more intentional about teaching it to our agents.",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": []
+   },
+   "media_entities": []
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

@@ -1,0 +1,2169 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/Vincent_AINotes/status/2079632135816896895",
+  "id": "2079632135816896895",
+  "text": "",
+  "raw_text": {
+   "text": "https://t.co/H0XEA0p0Pv",
+   "display_text_range": [
+    0,
+    23
+   ],
+   "facets": []
+  },
+  "author": {
+   "screen_name": "Vincent_AINotes",
+   "url": "https://x.com/Vincent_AINotes",
+   "id": "1861449351328854016",
+   "followers": 61672,
+   "following": 363,
+   "likes": 487,
+   "media_count": 3410,
+   "name": "Vincent",
+   "description": "AI",
+   "raw_description": {
+    "text": "AI",
+    "facets": []
+   },
+   "location": "",
+   "banner_url": "https://pbs.twimg.com/profile_banners/1861449351328854016/1783144204",
+   "avatar_url": "https://pbs.twimg.com/profile_images/2010360210008023040/tDA3CwgH_200x200.jpg",
+   "joined": "Tue Nov 26 16:38:22 +0000 2024",
+   "protected": false,
+   "website": null,
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "individual"
+   },
+   "avatar_color": null
+  },
+  "replies": 3,
+  "retweets": 0,
+  "likes": 3,
+  "bookmarks": 10,
+  "quotes": 1,
+  "created_at": "Tue Jul 21 18:18:33 +0000 2026",
+  "created_timestamp": 1784657913,
+  "possibly_sensitive": false,
+  "views": 6415,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": null,
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-07-21T18:18:33.000Z",
+   "modified_at": "2026-07-21T18:18:33.000Z",
+   "id": "2079631725614055424",
+   "title": "Codex 报错别再重装：从 401、疯狂重连到额度暴跌，12 个高频故障一次解决",
+   "preview_text": "Codex 刚装好就报 401，写到一半疯狂重连，模型突然消失，或者没干多少活额度就掉了一大截。\n这些问题看起来五花八门，实际大多绕不开四件事：登录、网络、配置和权限。",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABHNxWEoVbEAAKAAIZ1TJSmVZwAAAA",
+    "media_id": "2079631765485064192",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 70.48,
+        "rgb": {
+         "blue": 2,
+         "green": 2,
+         "red": 3
+        }
+       },
+       {
+        "percentage": 12.41,
+        "rgb": {
+         "blue": 220,
+         "green": 220,
+         "red": 220
+        }
+       },
+       {
+        "percentage": 6.3,
+        "rgb": {
+         "blue": 1,
+         "green": 2,
+         "red": 191
+        }
+       },
+       {
+        "percentage": 4.63,
+        "rgb": {
+         "blue": 1,
+         "green": 2,
+         "red": 80
+        }
+       },
+       {
+        "percentage": 1.59,
+        "rgb": {
+         "blue": 1,
+         "green": 1,
+         "red": 129
+        }
+       }
+      ]
+     },
+     "original_img_height": 793,
+     "original_img_url": "https://pbs.twimg.com/media/HNxWEoVbEAAccK-.jpg",
+     "original_img_width": 1983
+    },
+    "media_key": "3_2079631765485064192"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cn4c6",
+      "text": "Codex 刚装好就报 401，写到一半疯狂重连，模型突然消失，或者没干多少活额度就掉了一大截。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5d19u",
+      "text": "这些问题看起来五花八门，实际大多绕不开四件事：登录、网络、配置和权限。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "drun4",
+      "text": "下面是我平时会照着走的排查顺序。它不是严格的 GitHub issue 排名，而是按“哪个问题最容易直接把人卡死”来排。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "59r9f",
+      "text": "1. 一启动就报 401，或者反复要求登录",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3smb3",
+      "text": "先分清楚状态码：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3afv",
+      "text": "401：凭证无效、过期，或者根本没有被 Codex 读到。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d7kea",
+      "text": "403：已经识别出身份，但账号、工作区或 API Project 没有相应权限。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7vbts",
+      "text": "429：通常是额度、速率限制或账单问题，重新登录往往没用。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9jt4g",
+      "text": "先运行：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d5tcl",
+      "text": "codex login status\ncodex doctor --summary",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3aud1",
+      "text": "如果登录状态不对，最稳妥的处理是：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ds93q",
+      "text": "codex logout\ncodex login",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "14ag3",
+      "text": "浏览器回调一直失败，可以改用设备码登录：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8c2et",
+      "text": "codex login --device-auth",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9bmpv",
+      "text": "如果使用 API Key，不要直接把 Key 写进命令，免得留在 shell history 里。先放进环境变量，再执行：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6hj8h",
+      "text": "printenv OPENAI_API_KEY | codex login --with-api-key",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1oep3",
+      "text": "这里有个很常见的误区：一报错就删除 ~/.codex/auth.json。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6681n",
+      "text": "我不建议把这一步放在最前面。新版 Codex 可能把凭证放在系统钥匙串里，文件删掉了，不代表登录状态真的清干净。先用 codex logout。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3dlqf",
+      "text": "如果你用的是中转服务或自建 provider，还要检查认证方式和地址是否配套：",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 95,
+         "text": "https://example.com/v1",
+         "toIndex": 117
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bkb2u",
+      "text": "model_provider = \"my_provider\"\n\n[model_providers.my_provider]\nname = \"My Provider\"\nbase_url = \"https://example.com/v1\"\nenv_key = \"MY_PROVIDER_API_KEY\"\nwire_api = \"responses\"",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1irpn",
+      "text": "使用 OpenAI 官方服务时，通常不需要额外设置 base_url。尤其不要拿中转 Key 请求官方地址，或者拿官方 Key 请求一个并不兼容 OpenAI Responses API 的地址。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 10,
+        "offset": 8
+       },
+       {
+        "key": 1,
+        "length": 16,
+        "offset": 21
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "69lf3",
+      "text": "详细规则可以查 Codex 认证文档 和 OpenAI API 错误码说明。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "uem1",
+      "text": "2. 写到一半断开，一直显示 Reconnecting",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "57cba",
+      "text": "先观察它是“所有请求都失败”，还是“短任务正常，长任务容易断”。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "18q6k",
+      "text": "如果所有请求都失败，优先查代理和证书。短任务正常、长任务断开，则更像长连接被代理、防火墙或中转服务提前切断。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e4b4i",
+      "text": "确认启动 Codex 的进程是否真的继承了代理：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2e8vq",
+      "text": "env | grep -Ei '^(HTTP|HTTPS|ALL|NO)_PROXY='",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f058a",
+      "text": "临时测试可以这样启动：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c5mgk",
+      "text": "export HTTP_PROXY=http://127.0.0.1:7890\nexport HTTPS_PROXY=http://127.0.0.1:7890\ncodex",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6rvvf",
+      "text": "注意：从终端启动能够继承这些变量，不代表从 Dock 打开的桌面 App 也能继承。很多“CLI 正常、App 重连”的问题就卡在这里。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "n378",
+      "text": "如果你用的是自定义 provider，而且它不支持 WebSocket，可以明确关闭：",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 42,
+         "text": "https://example.com/v1",
+         "toIndex": 64
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dk250",
+      "text": "[model_providers.my_provider]\nbase_url = \"https://example.com/v1\"\nenv_key = \"MY_PROVIDER_API_KEY\"\nwire_api = \"responses\"\nsupports_websockets = false",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dbbs2",
+      "text": "这个字段应该写在具体的 provider 下面，不是随便放到 config.toml 顶层。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dk6od",
+      "text": "公司网络如果会替换 HTTPS 证书，还要让 Codex 信任公司的 CA：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "eusqj",
+      "text": "export CODEX_CA_CERTIFICATE=/path/to/company-ca.pem",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "66bj4",
+      "text": "或者：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ujp4",
+      "text": "export SSL_CERT_FILE=/path/to/company-ca.pem",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9co7k",
+      "text": "至于 Clash TUN、MTU 调整之类的方法，确实可能有用，但它们属于具体网络环境的经验，不是所有人都该照抄。先判断是不是代理链路的问题，再动这些设置。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 2,
+        "length": 10,
+        "offset": 20
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "6oqkm",
+      "text": "如果同一时间很多人都在掉线，也别忘了看 OpenAI 状态页。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "498je",
+      "text": "另外，不存在一个对所有 Codex 客户端都适用的“超过 150 秒必断”规则。不要看到长任务失败，就直接认定是思考时间太长。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6hepd",
+      "text": "3. 没做多少事，额度却掉得很快",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2glm5",
+      "text": "Codex 不是只生成一段回答。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5ndcu",
+      "text": "它可能会读取多个文件、搜索代码、执行命令、跑测试、重试失败步骤、检查 diff，有时还会启动 sub-agent。你看到的是一句任务，后台可能已经走了十几步。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2jmjj",
+      "text": "先看实际使用情况：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ah9lm",
+      "text": "/usage\n/status",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9pnaq",
+      "text": "再检查推理强度：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "s9pj",
+      "text": "/reasoning",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "22d01",
+      "text": "我的习惯是：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "92s97",
+      "text": "日常改代码用 low 或 medium。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "123le",
+      "text": "普通开发任务优先 Terra。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bqauu",
+      "text": "重复性强、量大的任务可以考虑 Luna。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a68b3",
+      "text": "真正需要复杂推理、架构判断时再切 Sol。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "til7",
+      "text": "具体能看到哪些模型，仍然取决于客户端、认证方式和工作区权限，以 /model 显示的结果为准。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "70ljg",
+      "text": "比换模型更有效的，是把范围说清楚。例如：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dnm1n",
+      "text": "只检查 src/auth 和 tests/auth。\n\n不要扫描 node_modules、dist 和历史提交。\n先定位 401 的原因，不要顺手重构其他模块。\n修改后只运行 auth 相关测试。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9c4gl",
+      "text": "这几句话能少掉大量无关读取和“顺手优化”。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "23tu1",
+      "text": "还要注意三点：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8j4l2",
+      "text": "sub-agent 会带来额外消耗，不是免费的并行计算。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6te9l",
+      "text": "API Key 只是把计费方式改成按量付费，不等于一定更便宜。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9utp5",
+      "text": "/goal 适合长任务管理，但不是额度“续杯券”，不能绕过账户限制。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 3,
+        "length": 13,
+        "offset": 56
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "11dmp",
+      "text": "ChatGPT 套餐通常有共享的时间窗口，部分套餐还可能存在周限制，但不要简单理解成“每周只有五小时”。具体以 Codex 套餐与用量说明 为准。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5e7bn",
+      "text": "4. 明明改了 config.toml，Codex 就是不听",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6mvi",
+      "text": "先在 Codex 里看它到底加载了什么：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "g5e",
+      "text": "/debug-config\n/status",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a35q8",
+      "text": "也可以在启动时要求严格检查配置：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "50do5",
+      "text": "codex --strict-config",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b5gen",
+      "text": "Codex 的配置存在优先级。简单说，越靠近当前命令的设置，优先级越高：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "hsqo",
+      "text": "命令行参数\n> 项目 .codex/config.toml\n> 当前 profile\n> 用户 ~/.codex/config.toml\n> 系统配置\n> 默认值",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fu4sn",
+      "text": "所以你改了全局配置，但启动时传了 --profile 或 --config，最终生效的可能根本不是全局文件。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8rlo9",
+      "text": "还有两个容易忽略的地方：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f6vuk",
+      "text": "项目级 .codex/config.toml 只有在项目被信任时才会加载。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b4loo",
+      "text": "provider、认证等敏感设置不适合放在项目配置里，部分字段会被忽略。把它们放进用户级配置。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2acai",
+      "text": "一个比较克制的日常配置可以写成：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dommj",
+      "text": "model_reasoning_effort = \"medium\"\napproval_policy = \"on-request\"\nsandbox_mode = \"workspace-write\"\n\n[sandbox_workspace_write]\nnetwork_access = false",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "59l43",
+      "text": "模型 ID 不建议从网上随便复制。先用 /model 查看当前账号真正可用的模型，再填进去。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 4,
+        "length": 10,
+        "offset": 7
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "79o72",
+      "text": "完整优先级见 Codex 配置说明。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2q5jb",
+      "text": "5. 别人已经能用新模型，我这里却看不到",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d2ck4",
+      "text": "先做三个检查：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "apve2",
+      "text": "codex --version\ncodex debug models",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e582h",
+      "text": "然后在会话中输入：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bu5ih",
+      "text": "/model",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bhm0o",
+      "text": "如果 CLI 有、桌面 App 没有，通常不是配置写错，而是两个客户端的版本、模型目录或发布节奏没有同步。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "154o4",
+      "text": "模型是否出现还可能受到这些条件影响：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "290s8",
+      "text": "使用 ChatGPT 登录还是 API Key。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7s09v",
+      "text": "所属 ChatGPT 工作区是否允许该模型。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3pkk2",
+      "text": "API Project 是否有权限。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "53d0r",
+      "text": "自定义 provider 有没有正确映射模型。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fh0hg",
+      "text": "App、CLI、IDE 插件是否已经更新。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ea1hl",
+      "text": "重启一次可以。连续重启三次，一般不会凭空刷出一个账号没有权限使用的模型。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6kfd1",
+      "text": "更实际的做法是：分别更新 CLI、App 和 IDE 插件，再比较各端的 /model 结果。CLI 已经能用的话，可以先在 CLI 完成任务，不必等所有客户端同步。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 5,
+        "length": 10,
+        "offset": 11
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "20dgq",
+      "text": "模型和适用场景可查看 Codex 模型说明。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "127vl",
+      "text": "6. 一执行安装命令就被拦，或者不停弹审批",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1uh96",
+      "text": "这里要分清两个概念：沙盒决定“能做什么”，审批策略决定“遇到越界操作时要不要问你”。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4ds4o",
+      "text": "很多人把：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9a345",
+      "text": "approval_policy = \"never\"",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9ld3g",
+      "text": "理解成“自动允许所有操作”，其实正好相反。它的意思是不要弹窗询问。被沙盒禁止的操作，仍然会失败。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ck9a3",
+      "text": "真正扩大权限的是 sandbox_mode。日常开发比较稳妥的组合是：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "27vae",
+      "text": "approval_policy = \"on-request\"\nsandbox_mode = \"workspace-write\"\n\n[sandbox_workspace_write]\nnetwork_access = true",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ekccs",
+      "text": "安装 npm、pip、Cargo 依赖时经常需要网络。如果 network_access = false，命令可能看起来像 DNS、连接或 registry 故障，实际只是沙盒不允许联网。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "d7b72",
+      "text": "不要因为审批麻烦，就长期使用：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6jekb",
+      "text": "sandbox_mode = \"danger-full-access\"",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9jm74",
+      "text": "这才是权限明显扩大的设置。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e4sov",
+      "text": "macOS 还有一层系统权限。访问 Desktop、Downloads、Documents 或外接磁盘失败时，检查“系统设置 → 隐私与安全性 → 文件与文件夹”。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 6,
+        "length": 13,
+        "offset": 10
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "3cncf",
+      "text": "更详细的边界说明在 Codex 审批与安全文档。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a5d4r",
+      "text": "7. 长会话突然报 413，或者上下文塞不下了",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c9u4f",
+      "text": "413 的准确意思更接近“请求体太大”。它可能来自 Codex、provider、中转服务或反向代理，不能一看到 413 就断言“Codex 上下文超过 20MB”。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "an3so",
+      "text": "先看当前会话状态：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "35mtp",
+      "text": "/status",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6gfsn",
+      "text": "然后压缩上下文：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ac8p9",
+      "text": "/compact",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1eaa4",
+      "text": "如果压缩后还是太大，就别继续硬塞。让 Codex 留一份交接说明：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5khho",
+      "text": "把当前任务整理成 HANDOFF.md，写清楚：\n\n1. 已完成的工作\n2. 修改过的文件\n3. 当前失败点\n4. 下一步命令\n5. 尚未验证的风险",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fhaqv",
+      "text": "接着用 /new 开新任务，或者用 /fork 从当前任务分支出去。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3htk8",
+      "text": "容易把上下文撑大的不只是聊天记录，还包括：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9hgpj",
+      "text": "一次贴入几万行日志。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7ef7g",
+      "text": "反复读取构建产物。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "bug9",
+      "text": "大量图片或附件。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6h6ej",
+      "text": "多次完整输出 diff。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fr7bd",
+      "text": "工具返回没有截断的结果。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dpjru",
+      "text": "/compact、/new、/fork 解决的是不同问题。前者压缩历史，后两者是换一个更干净的任务环境。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5vjg9",
+      "text": "不要为了清上下文直接删除 ~/.codex/sessions。那是会话记录，不是缓存目录。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 7,
+        "length": 20,
+        "offset": 6
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "bbsag",
+      "text": "相关命令见 Codex Slash Commands。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7igbc",
+      "text": "8. 安装成功，但终端提示 command not found",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8pvs2",
+      "text": "先别急着重装，查一下系统能不能找到它：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "83kcj",
+      "text": "command -v codex\ntype -a codex\ncodex --version",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fdv16",
+      "text": "官方独立安装器在 macOS/Linux 上通常放到：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6rdmg",
+      "text": "~/.local/bin",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2k0h6",
+      "text": "如果文件存在，但命令找不到，把目录加入 PATH：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2otfm",
+      "text": "export PATH=\"$HOME/.local/bin:$PATH\"",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8q0f0",
+      "text": "确认有效后，再把这行加入 ~/.zshrc 或对应 shell 配置文件，然后重新打开终端。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fmcej",
+      "text": "Windows 的默认安装位置通常是：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4s9f8",
+      "text": "%LOCALAPPDATA%\\Programs\\OpenAI\\Codex\\bin",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "30ntn",
+      "text": "PowerShell 可以这样检查：",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "cashtags": [
+        {
+         "fromIndex": 23,
+         "text": "env",
+         "toIndex": 27
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8nnev",
+      "text": "Get-Command codex -All\n$env:Path -split ';'",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e4ein",
+      "text": "如果通过 npm 安装，再运行：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fbr0p",
+      "text": "npm config get prefix",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6q6uf",
+      "text": "看看 npm 的全局目录是否已经加入 PATH。不要默认认为 npm 全局命令一定在 ~/.local/bin。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b1avi",
+      "text": "官方安装命令目前是：",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 11,
+         "text": "https://chatgpt.com/codex/install.sh",
+         "toIndex": 47
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2a7ve",
+      "text": "curl -fsSL https://chatgpt.com/codex/install.sh | sh",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2qqgi",
+      "text": "Windows PowerShell：",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 4,
+         "text": "https://chatgpt.com/codex/install.ps1",
+         "toIndex": 41
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7uvd2",
+      "text": "irm https://chatgpt.com/codex/install.ps1 | iex",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 8,
+        "length": 11,
+        "offset": 13
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "2050t",
+      "text": "安装目录和环境变量说明见 Codex 安装器文档。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1c33s",
+      "text": "9. VS Code 插件一直转圈，模型选择器消失，Review 还显示一堆陌生改动",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fa0gl",
+      "text": "先更新插件，然后执行一次 VS Code 的 Reload Window。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ep4om",
+      "text": "如果仍然卡住，再查三件事：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9i9j9",
+      "text": "当前打开的是不是正确的项目目录。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8cvoi",
+      "text": "CLI 和插件登录的是不是同一个账号或工作区。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "499s2",
+      "text": "插件与 CLI 的版本是否相差太大。",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1cr8o",
+      "text": "Review 面板显示“无关改动”时，先运行：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8dik1",
+      "text": "git status --short\ngit diff --stat",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2m93e",
+      "text": "Codex 的 Review 可能展示整个 working tree 里的变化，不一定都是它刚刚改的。尤其是在本来就不干净的仓库里，不要看到 Review 面板有十几个文件，就认定 Codex 越权修改了它们。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a9j3b",
+      "text": "可以切到只看最近一次操作的视图，再和 git status 对照。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fv50c",
+      "text": "App 或 IDE 中可以用：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "co0tp",
+      "text": "/ide-context",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1agmg",
+      "text": "CLI 里则可以检查：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b6ss7",
+      "text": "/ide",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "39tvc",
+      "text": "如果问题稳定复现，用 /feedback 提交日志，比反复清理插件缓存更有价值。清缓存应该是后面的手段，不是第一步。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 9,
+        "length": 12,
+        "offset": 3
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "6qoqg",
+      "text": "参考：Codex IDE 文档。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "nbne",
+      "text": "10. 日志或 SQLite WAL 疯狂占用磁盘",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6btng",
+      "text": "先确认到底是哪个目录在增长：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "81enc",
+      "text": "du -sh \"$HOME/.codex/\"* 2>/dev/null\ndu -sh \"$HOME/Library/Logs/com.openai.codex\" 2>/dev/null",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9jdua",
+      "text": "常见位置包括：",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "cashtags": [
+        {
+         "fromIndex": 0,
+         "text": "CODEX",
+         "toIndex": 6
+        },
+        {
+         "fromIndex": 16,
+         "text": "CODEX",
+         "toIndex": 22
+        },
+        {
+         "fromIndex": 37,
+         "text": "CODEX",
+         "toIndex": 43
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cc7bq",
+      "text": "$CODEX_HOME/log\n$CODEX_HOME/sessions\n$CODEX_HOME/archived_sessions\n~/Library/Logs/com.openai.codex/YYYY/MM/DD",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7kcd1",
+      "text": "如果你设置过详细日志，先检查：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6sbj3",
+      "text": "echo \"$RUST_LOG\"",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8cq0s",
+      "text": "不再需要时：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "vpgn",
+      "text": "unset RUST_LOG",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2sq5b",
+      "text": "旧版 Codex 确实修过 SQLite WAL 重置相关问题，0.141 版本就包含过这类修复。所以第一步仍然是确认版本并更新：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1oiee",
+      "text": "codex --version",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9o9rn",
+      "text": "需要清理时，先完全退出 Codex，再按日期处理旧日志。不要把 sessions 当普通缓存一把删掉，里面可能有你还需要的任务记录。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "77vc1",
+      "text": "如果空间持续增长，记录以下信息再反馈：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3ch0u",
+      "text": "Codex 版本。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5hffp",
+      "text": "增长最快的文件路径。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2nj3s",
+      "text": "一小时内增长了多少。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "99lr6",
+      "text": "当时是否开启 RUST_LOG。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "23vbr",
+      "text": "是否运行了长任务或大量 sub-agent。",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 10,
+        "length": 21,
+        "offset": 6
+       },
+       {
+        "key": 11,
+        "length": 4,
+        "offset": 30
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "4isg5",
+      "text": "排查入口见 Codex Troubleshooting 和 更新日志。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "548em",
+      "text": "11. Codex 越改越乱，效果像个不懂项目的聊天机器人",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1pglo",
+      "text": "很多时候不是模型不行，而是任务边界根本没说清楚。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a2f39",
+      "text": "“帮我优化一下这个项目”这种提示，几乎等于允许 Agent 自己猜目标、范围和完成标准。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9qhsb",
+      "text": "更好用的写法是：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2ode7",
+      "text": "目标：\n修复登录成功后仍然跳回 /login 的问题。\n\n范围：\n只检查 src/auth、src/router 和对应测试。\n\n限制：\n不要升级依赖，不要修改数据库结构，不做无关重构。\n\n验证：\n运行 auth 和 router 测试，并说明无法验证的部分。\n\n完成标准：\n解释根因，提交最小修改，列出改动文件和测试结果。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "26ahp",
+      "text": "遇到风险较高的任务，可以再加一句：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6esk9",
+      "text": "先只分析并给出计划，等我确认后再修改文件。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7ntdi",
+      "text": "项目根目录的 AGENTS.md 适合写长期有效的信息：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ari4t",
+      "text": "# Project rules\n\n- Package manager: pnpm\n- Test command: pnpm test\n- Type check: pnpm typecheck\n- Do not edit generated files under src/generated\n- Keep API changes backward compatible\n- Before finishing, report tests and remaining risks",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "epqqd",
+      "text": "不要把一次性的任务描述全塞进 AGENTS.md，也不要把它当安全边界。它是给 Agent 看的项目说明，不是权限系统。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cpd81",
+      "text": "最后别跳过人工检查：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "entk",
+      "text": "git diff --stat\ngit diff",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7n718",
+      "text": "复杂改动再跑测试、类型检查和构建。Codex 可以帮你 review，但不能替你承担上线责任。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 12,
+        "length": 15,
+        "offset": 13
+       },
+       {
+        "key": 13,
+        "length": 12,
+        "offset": 31
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "2lp5u",
+      "text": "提示词和项目规则可以参考 Codex Prompting 与 AGENTS.md 文档。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e8jdv",
+      "text": "12. Windows 上冻结、编码异常，或者 taskkill 反复出现",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7u1hc",
+      "text": "现在不需要看到 Windows 就默认改用 WSL。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fkaf5",
+      "text": "如果项目本身就是 Windows 技术栈，可以先使用 Windows 11 原生沙盒：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "hkbn",
+      "text": "[windows]\nsandbox = \"elevated\"",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9kksn",
+      "text": "权限不足时再尝试：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "512uu",
+      "text": "[windows]\nsandbox = \"unelevated\"",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "5llmq",
+      "text": "也可以在 Codex 中运行：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7fa0l",
+      "text": "/setup-default-sandbox",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b3h7b",
+      "text": "如果看到错误码 1385，通常和 Windows 的用户登录权限有关，不是模型问题。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ba89h",
+      "text": "需要让沙盒额外读取某个目录时，可以使用：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "afgp0",
+      "text": "/sandbox-add-read-dir C:\\path\\to\\project",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "chv0b",
+      "text": "如果项目依赖 Bash、Linux 包管理器或容器工具，再考虑 WSL2。先更新：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "676vt",
+      "text": "wsl --update\nwsl --shutdown",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7fubv",
+      "text": "代码尽量放在 WSL 自己的文件系统里：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9n98m",
+      "text": "~/code/my-project",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "coq68",
+      "text": "不要长期放在 /mnt/c/... 下跑大型依赖安装和构建，性能和文件监听都更容易出问题。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "64bhe",
+      "text": "WSL1 已经不适合作为新版本 Codex 的运行环境。如果你还在 WSL1，先升级到 WSL2。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ahjlh",
+      "text": "出现所谓 cleanup storm，也就是 taskkill.exe 反复运行时，不要再手动写一个无限循环去杀它。先更新 Codex，保存日志和复现步骤，再退出任务或重启沙盒环境。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 14,
+        "length": 15,
+        "offset": 14
+       },
+       {
+        "key": 15,
+        "length": 8,
+        "offset": 32
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "fiikt",
+      "text": "Windows 相关说明见 Windows Sandbox 和 WSL 使用指南。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9nb2i",
+      "text": "最后，给自己留一份排查顺序",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "claq4",
+      "text": "下次 Codex 出问题，按这个顺序走就行：",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "85ipr",
+      "text": "1. codex --version\n2. codex login status\n3. codex doctor --summary\n4. /debug-config\n5. 检查代理、证书和 OpenAI 状态页\n6. /usage、/status、/reasoning\n7. 检查 sandbox 和 network_access\n8. /compact，必要时新建任务\n9. 查看 Git 状态和日志目录\n10. 仍能复现再提交 /feedback",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "argk9",
+      "text": "认证和网络会拦住你使用 Codex。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f93f6",
+      "text": "配置、沙盒和上下文决定它能不能稳定干活。",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7snu3",
+      "text": "至于效果和成本，最后还是取决于你有没有把目标、范围、限制和验收标准说清楚。Codex 很擅长执行明确任务，但它不会自动替你定义什么叫“改好了”。",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "12",
+      "value": {
+       "data": {
+        "url": "https://learn.chatgpt.com/docs/prompting"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "8",
+      "value": {
+       "data": {
+        "url": "https://learn.chatgpt.com/docs/config-file/environment-variables#installer-variables"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "4",
+      "value": {
+       "data": {
+        "url": "https://learn.chatgpt.com/docs/config-file/config-basic#configuration-precedence"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "15",
+      "value": {
+       "data": {
+        "url": "https://learn.chatgpt.com/docs/windows/wsl"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "11",
+      "value": {
+       "data": {
+        "url": "https://learn.chatgpt.com/docs/changelog"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "9",
+      "value": {
+       "data": {
+        "url": "https://learn.chatgpt.com/docs/codex/ide"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "13",
+      "value": {
+       "data": {
+        "url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "5",
+      "value": {
+       "data": {
+        "url": "https://learn.chatgpt.com/docs/models"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "10",
+      "value": {
+       "data": {
+        "url": "https://learn.chatgpt.com/docs/reference/troubleshooting"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "6",
+      "value": {
+       "data": {
+        "url": "https://learn.chatgpt.com/docs/agent-approvals-security"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "url": "https://developers.openai.com/api/docs/guides/error-codes"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "14",
+      "value": {
+       "data": {
+        "url": "https://learn.chatgpt.com/docs/windows/windows-sandbox"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "url": "https://learn.chatgpt.com/docs/auth"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "url": "https://status.openai.com/"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "7",
+      "value": {
+       "data": {
+        "url": "https://learn.chatgpt.com/docs/reference/slash-commands#available-slash-commands"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "3",
+      "value": {
+       "data": {
+        "url": "https://learn.chatgpt.com/docs/pricing#what-are-the-usage-limits-for-my-plan"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     }
+    ]
+   },
+   "media_entities": []
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

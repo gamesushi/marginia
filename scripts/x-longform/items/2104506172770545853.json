@@ -1,0 +1,551 @@
+{
+ "id": "2104506172770545853",
+ "title": "Claude Opus 5.5 Built a Trading Strategy With 53% Returns That Beat the S&P 500",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Claude Opus 5.5 dropped last week"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Everyone is testing it on coding benchmarks."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "I wanted to test something harder."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Can it actually find a trading strategy that survives a real backtest?"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Not stock picks."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Not chart analysis."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "The entire research loop:"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "> Research → hypothesis → strategy → code → backtest → fail → improve → stress-test → validate"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "So I connected Opus 5.5 to live financial data and gave it one goal:"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "\"Find a trading strategy worth deploying. Prove it works before claiming it does\""
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Here's exactly what happened."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "## Why Claude alone isn't enough"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Claude has reasoning."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "But for this experiment it needs something it doesn't have natively:"
+  },
+  {
+   "i": 16,
+   "kind": "markdown",
+   "text": "```plaintext\nLive market data\nHistorical price data\nA tradable universe\nStrategy coding environment\nBacktesting engine\n```"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "That's what Minara provides."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Think of it like this:"
+  },
+  {
+   "i": 19,
+   "kind": "markdown",
+   "text": "```plaintext\nClaude Opus 5.5  =  the researcher and quant\nMinara           =  the data, tools, and execution environment\n```"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Minara is a desktop app - download at [minara.ai](https://minara.ai/r/SAIRAHUL1)"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Connect Claude Opus 5.5 in Settings → Provider & Model → Anthropic key → Claude Opus 5.5"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Now every tab in the app : Chat, Markets, Strategy Studio, Data Studio is powered by Opus 5.5 with live market data underneath it."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "The Markets tab shows what's actually happening right now:"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "The model reads this directly. No copy paste. No stale data."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "## Step 1 : Research first. No strategy yet."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "The worst thing you can do is ask Claude to \"build a profitable strategy.\""
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "That's asking it to skip the part that matters."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Instead I asked it to research first:"
+  },
+  {
+   "i": 32,
+   "kind": "markdown",
+   "text": "```plaintext\n\"Analyze major US market sectors over the last 3–6 months.\n\nFind sectors showing unusual relative strength,\nmomentum, or structural catalysts.\n\nDo NOT propose a trading strategy yet.\n\nRank the opportunities and explain the evidence.\"\n\n```"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Opus 5.5 worked across 7 live data sources. Under 2 minutes."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "What came back:"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "A market paying the strongest sector and punishing rate sensitive ones."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Energy won."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Now we had a market hypothesis."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "But a hypothesis isn't a strategy."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "## Step 2 : Turn the thesis into something testable"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Next prompt:"
+  },
+  {
+   "i": 43,
+   "kind": "markdown",
+   "text": "```plaintext\n\"Find every Energy asset available in the tradable universe.\n\nThen design 4 fundamentally different strategies for this sector.\n\nFor each one specify:\n- Universe and position sizing\n- Entry/exit logic and factors used\n- Rebalance frequency\n- Transaction cost assumptions\n- Why the edge might actually exist\n\nDon't tell me which is best.\nThe backtest will answer that.\"\n\n```"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Opus 5.5 returned four hypotheses:"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Four different theses. Four different bets on why Energy might produce alpha."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Now make the market data answer which one is right."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "## Step 3 : Code and backtest everything"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Strategy Studio in Minara does this in one flow:"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "Describe → AI Coding → Backtest → Live Trading"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "I gave it one rule before starting:"
+  },
+  {
+   "i": 53,
+   "kind": "markdown",
+   "text": "```plaintext\nAcceptance criteria (set before any optimization):\n\n✓ Beat SPY after costs over trailing 1 year\n✓ Survive doubled fees AND slippage\n✓ Max drawdown under 30%\n✓ Sharpe ratio above 1.0\n✓ No single stock driving more than 40% of returns\n✓ Results deterministic — same output on two consecutive runs\n\nClaude proposes. The backtester judges.\nClaude cannot declare itself successful.\n\n```"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "This matters more than any other step."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "If the model gets to decide when it's done, it will stop too early."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Now run everything."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Rejection log"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "This is the section most AI trading content skips."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Because it makes the AI look bad."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "It shouldn't. This is what a real research process looks like."
+  },
+  {
+   "i": 62,
+   "kind": "markdown",
+   "text": "```plaintext\nVersion 1 — Static Energy basket (equal weight, monthly rebalance)\nReturn:   45.31%\nSPY:      71.50%\nGap:      -26pp\n→ REJECTED. Loses benchmark by 26 percentage points.\n\nVersion 2 — Daily momentum rebalance\nReturn looks better on paper.\nCommissions: $11,306 on $100K capital.\n→ REJECTED. Transaction costs destroy the edge entirely.\n\nVersion 3 — Weekly rebalance + no-trade band (reduce churn)\n3-year backtest: passes.\nTrailing 12 months: underperforms.\n→ REJECTED. Works historically but breaks on recent data.\n\nVersion 4 — Added grid/nuclear names (CEG, VST, CCJ, NEE)\n3-year: 254% vs SPY 71%. Looks incredible.\nTrailing year: 11.31% vs SPY 15.17%.\n→ REJECTED. Recent performance fails. Overfitted to older period.\n\nVersion 5 — Momentum + idiosyncratic risk (low vol filter)\nTrailing year: 23.18% vs SPY 15.17%. ✓\nMax drawdown: 26.28%.\nBeta: 1.45.\n→ PARTIAL. Return passes. Risk is too high.\n\nVersion 6 — Momentum + low vol + cash flow quality (jkp_ocf_at)\nTrailing year: beats SPY.\nSurvives 2x cost stress.\nMax drawdown: acceptable.\nSharpe: 1.36.\nDeterministic: runs twice, same result both times.\n→ PASS ✓\n\n```"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "Five versions rejected before one survived."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "That rejection log is not embarrassing."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "It is the evidence the strategy is real."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "If the first version had passed, I would have been suspicious."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Code Opus 5.5 wrote for the survivor"
+  },
+  {
+   "i": 69,
+   "kind": "markdown",
+   "text": "```python\nfrom xstrategy import *\nfrom xstrategy.factors_library.momentum import jkp_ret_6_1\nfrom xstrategy.factors_library.volatility import cz_idio_vol_proxy\nfrom xstrategy.factors_library.quality import jkp_ocf_at\n\nclass Strategy(XStrategy):\n    def alpha(self, d):\n        eligible = [\n            \"XOM\", \"CVX\", \"COP\", \"OXY\", \"SLB\", \"HAL\",\n            \"EQT\", \"WMB\", \"ENB\", \"CEG\", \"VST\", \"CCJ\",\n            \"UEC\", \"DNN\", \"GEV\", \"PWR\", \"VRT\", \"ETN\", \"NEE\"\n        ]\n        momentum  = jkp_ret_6_1(d)        # 60% weight — trend is real\n        low_risk  = cz_idio_vol_proxy(d)  # 25% weight — avoid crowded names\n        cashflow  = jkp_ocf_at(d)         # 15% weight — quality filter\n\n        score = combine(\n            cs_rank(momentum),\n            cs_rank(low_risk),\n            cs_rank(cashflow),\n            weights=[0.60, 0.25, 0.15]\n        )\n        mask = np.array([s in eligible for s in d.symbols])\n        return np.where(mask, score, np.nan)\n\n```"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Three factors. One judgment call I made as a human: the optimizer originally suggested a volume signal. Opus 5.5 flagged it as potentially unreliable and proposed replacing it with operating cash flow quality."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "I read the reasoning. I approved the swap."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Claude proposed. Human decided."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "That is the correct split."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Now try to kill it"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "Finding a backtest that passes is easy."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Trying to break it is where the real work is."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "I told Opus 5.5:"
+  },
+  {
+   "i": 79,
+   "kind": "markdown",
+   "text": "```plaintext\n\"Assume this strategy is overfit.\nYour job now is to prove it is bad.\nTry to find conditions where it fails.\"\n```"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "What we tested:"
+  },
+  {
+   "i": 81,
+   "kind": "markdown",
+   "text": "```plaintext\nTest 1 — Double all transaction costs\nResult: return drops ~8 points. Still beats SPY. ✓\nTurnover is load-bearing — not hiding a hidden cost.\n\nTest 2 — Run backtest twice\nResult: identical output both times. ✓\nDeterministic. Not sensitive to random seed.\n\nTest 3 — Remove the top-performing stock\nResult: strategy holds up without any single name. ✓\nNot a one-stock bet in disguise.\n\nTest 4 — Bull market only (2021-2022 Energy run)\nResult: outperforms. Expected.\n\nTest 5 — Rising rate environment (2022-2023)\nResult: still positive. Energy momentum held through rate hikes.\n\nTest 6 — Bear market stress (2022 broad selloff)\nResult: drawdown contained vs full market. ✓\n```"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "It survived every attack we threw at it."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "That is when you stop optimizing and start considering deployment."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "## Bonus: steal ideas from the Marketplace instead of building from scratch"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "Minara has a strategy Marketplace, verified creators publishing real strategies with live track records."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "You can click Run and deploy it to your wallet."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "But here's the smarter play:"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "Don't copy the return. Understand the hypothesis."
+  },
+  {
+   "i": 91,
+   "kind": "markdown",
+   "text": "```plaintext\n\"Explain why this strategy might work.\nWhat is the underlying edge?\nWhat market conditions would break it?\nDesign a variation I could test myself.\"\n```"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Now you can build your own variation and backtest it."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "The Marketplace becomes an idea database, not just a copy trade button."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "Automate the search going forward"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "Automations tab in Minara runs recurring workflows:"
+  },
+  {
+   "i": 98,
+   "kind": "markdown",
+   "text": "```plaintext\nSector rotation monitor — which sectors are gaining momentum\nIdea screener — weekly shortlist of stocks matching your filters\nThesis tracker — get alerted when new evidence challenges a thesis\nCatalyst calendar — track earnings, dividends, macro events\n```"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "Instead of running this experiment manually every month, set up the automation:"
+  },
+  {
+   "i": 100,
+   "kind": "markdown",
+   "text": "```plaintext\n\"Every Sunday:\n\n1. Scan all major sectors for relative strength vs SPY\n2. Identify any sector with 3 month strength above +10%\n3. Generate 3 strategy hypotheses for the strongest sector\n4. Backtest each one against my acceptance criteria\n5. Alert me only if something survives all checks\n\nDo not alert me for strategies that fail the validation rules.\"\n```"
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "Now the research loop runs without you."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "You only hear about it when something passes."
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "## What the experiment actually proved"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "The final numbers:"
+  },
+  {
+   "i": 106,
+   "kind": "markdown",
+   "text": "```plaintext\nIdeas generated:              ~20\nFailed immediately:           12\nBeat benchmark before costs:   5\nSurvived transaction costs:    2\nSurvived stress tests:         1\n\nSurvivor metrics:\nTrailing 1 year return:   beats SPY\nSharpe ratio:             1.36\nMax drawdown:             within limit\nSurvives 2x cost stress:  yes\nDeterministic:            yes\n\n```"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "But the more interesting result isn't the strategy."
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "It's what collapsed in cost."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "Previously, going from idea to validated strategy looked like this:"
+  },
+  {
+   "i": 110,
+   "kind": "markdown",
+   "text": "```plaintext\nIdea → quant researcher → data vendor → coding → backtest infrastructure\n→ review → iteration → weeks of calendar time\n\n```"
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "Now:"
+  },
+  {
+   "i": 112,
+   "kind": "markdown",
+   "text": "```plaintext\nIdea → Claude + Minara → test\nSame afternoon.\n\n```"
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "Claude Opus 5.5 didn't predict the market."
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "Nobody can do that reliably."
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "What it did was generate and eliminate hypotheses faster than any human quant working alone."
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "The edge isn't that AI can see the future."
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "The edge is that you can now test 20 ideas instead of arguing about 1."
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "Start here"
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "Minara desktop app: [minara.ai](https://minara.ai/r/SAIRAHUL1) (Mac recommended)"
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "iOS: App Store → search Minara AI"
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "Android: Google Play → search Minara AI"
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "Claude Opus 5.5 API/Auth"
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "If this was useful:"
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "→ Repost to share with every developer and trader building with AI\n→ Follow @sairahul1 for more experiments like this\n→ Bookmark this - the acceptance criteria framework and rejection log are what you come back to"
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "Sponsored by Minara. Backtest results from real saved run IDs in Minara Strategy Studio. Past performance is not a guarantee of future results. All trading involves risk."
+  }
+ ]
+}

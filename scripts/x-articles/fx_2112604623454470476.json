@@ -1,0 +1,967 @@
+{
+ "code": 200,
+ "message": "OK",
+ "tweet": {
+  "url": "https://x.com/UberEng/status/2112604623454470476",
+  "id": "2112604623454470476",
+  "text": "Over 1 million lines of dead code removed. 🧹\n\nMeet AutoClean, Uber's AI-powered system that's cleaned up 16,000+ stale feature flags using AI agents, deterministic code transformations, and validation. https://x.com/i/article/2112273498110660608",
+  "raw_text": {
+   "text": "Over 1 million lines of dead code removed. 🧹\n\nMeet AutoClean, Uber's AI-powered system that's cleaned up 16,000+ stale feature flags using AI agents, deterministic code transformations, and validation. https://t.co/NMJqwrYnhF",
+   "display_text_range": [
+    0,
+    225
+   ],
+   "facets": [
+    {
+     "type": "url",
+     "indices": [
+      202,
+      225
+     ],
+     "original": "https://t.co/NMJqwrYnhF",
+     "replacement": "https://x.com/i/article/2112273498110660608",
+     "display": "x.com/i/article/2112…"
+    }
+   ]
+  },
+  "author": {
+   "screen_name": "UberEng",
+   "url": "https://x.com/UberEng",
+   "id": "2573880420",
+   "followers": 92234,
+   "following": 5250,
+   "likes": 18686,
+   "media_count": 1547,
+   "name": "Uber Engineering",
+   "description": "Engineering @Uber, from practice to people.  \nhttp://eng.uber.com ✨",
+   "raw_description": {
+    "text": "Engineering @Uber, from practice to people.  \nhttps://t.co/iIenzuSNxH ✨",
+    "facets": [
+     {
+      "type": "url",
+      "indices": [
+       46,
+       69
+      ],
+      "original": "https://t.co/iIenzuSNxH",
+      "replacement": "http://eng.uber.com",
+      "display": "eng.uber.com"
+     }
+    ]
+   },
+   "location": "Global",
+   "banner_url": "https://pbs.twimg.com/profile_banners/2573880420/1722012204",
+   "avatar_url": "https://pbs.twimg.com/profile_images/1192909783856103427/6A4s8gW2_200x200.png",
+   "joined": "Wed Jun 18 01:32:29 +0000 2014",
+   "protected": false,
+   "website": null,
+   "verification": {
+    "verified": true,
+    "verified_at": null,
+    "type": "organization"
+   },
+   "avatar_color": null
+  },
+  "replies": 28,
+  "retweets": 53,
+  "likes": 559,
+  "bookmarks": 729,
+  "quotes": 18,
+  "created_at": "Tue Oct 20 17:59:27 +0000 2026",
+  "created_timestamp": 1792519167,
+  "possibly_sensitive": false,
+  "views": 46252,
+  "is_note_tweet": false,
+  "community_note": null,
+  "lang": "en",
+  "replying_to": null,
+  "replying_to_status": null,
+  "article": {
+   "created_at": "2026-10-20T17:59:27.000Z",
+   "modified_at": "2026-10-20T17:59:27.000Z",
+   "id": "2112273498110660608",
+   "title": "Using AI to Delete Code: Agentic Tech Debt Cleanup at Uber",
+   "preview_text": "Introduction\nAt Uber, feature flags (dynamic Boolean parameters) are central to how we ship software. They let engineers roll out features gradually, run experiments, and roll back quickly if",
+   "cover_media": {
+    "id": "QXBpTWVkaWE6DAAFCgABHVBURsObQAAKAAIAAAAAmWpMZAAA",
+    "media_id": "2112280888142938112",
+    "media_info": {
+     "__typename": "ApiImage",
+     "color_info": {
+      "palette": [
+       {
+        "percentage": 52.45,
+        "rgb": {
+         "blue": 124,
+         "green": 101,
+         "red": 68
+        }
+       },
+       {
+        "percentage": 31.48,
+        "rgb": {
+         "blue": 193,
+         "green": 178,
+         "red": 143
+        }
+       },
+       {
+        "percentage": 5.67,
+        "rgb": {
+         "blue": 78,
+         "green": 88,
+         "red": 102
+        }
+       },
+       {
+        "percentage": 2.65,
+        "rgb": {
+         "blue": 104,
+         "green": 169,
+         "red": 191
+        }
+       },
+       {
+        "percentage": 1.59,
+        "rgb": {
+         "blue": 70,
+         "green": 65,
+         "red": 83
+        }
+       }
+      ]
+     },
+     "original_img_height": 1126,
+     "original_img_url": "https://pbs.twimg.com/media/HVBURsObQAAzgIy.jpg",
+     "original_img_width": 2816
+    },
+    "media_key": "3_2112280888142938112"
+   },
+   "content": {
+    "blocks": [
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "c1tr1",
+      "text": "Introduction",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "cpr4d",
+      "text": "At Uber, feature flags (dynamic Boolean parameters) are central to how we ship software. They let engineers roll out features gradually, run experiments, and roll back quickly if something goes wrong. Today, we manage thousands of feature flags across our mobile apps and back-end services, powering experiences for millions of people around the world.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "fvd6f",
+      "text": "A problem with feature flags is that once they’re fully rolled out, the leftover scaffolding (like conditional branches and tests) often stays behind and quietly becomes tech debt. As stale flags accumulate, they make the codebase harder to understand and test. Even AI agents are affected by this debt, since they spend time parsing dead code, leading to longer and more expensive sessions.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8ff8k",
+      "text": "Removing stale flags can look like a simple search-and-delete problem, but a single cleanup can touch dozens of files across boolean logic, helper functions, call sites, configs, and tests. Some tests can be deleted, while others need to be rewritten around the new default behavior. Doing this safely  and automatically requires code understanding, judgment, and careful validation across the system.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8koj3",
+      "text": "In this blog, we share how we built an AI system that autonomously deletes stale production code at scale and what we learned from bringing agentic workflows into the software development lifecycle.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "b2mmv",
+      "text": "Background",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7e2fp",
+      "text": "Feature flag cleanup often gets deprioritized after a rollout: teams move on to the next feature, and removing the old flag competes with new product work. At Uber’s scale, that tradeoff adds up quickly. Flags are created and rolled out continuously across many teams and repositories, turning small cleanup delays into a large backlog.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "avsim",
+      "text": "This is where Uber’s Developer Platform comes in. We apply our expertise in AI for code to turn stale flag cleanup into a scalable automated workflow, with safety checks, validation, and review points built into the process.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 35,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "amsdo",
+      "text": "Why Cleanup Is Harder Than It Looks",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2kmis",
+      "text": "The basic idea seems straightforward: figure out if a particular flag is stale, find where it’s used, and inline its permanent value. But even a simple case unravels quickly. Consider the illustrative example in Figure 1.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 0,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "c1m8q",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 19,
+        "offset": 17,
+        "style": "Italic"
+       }
+      ],
+      "key": "dh1mm",
+      "text": "In Figure 1, The new_order_pipeline flag controls whether requests are routed through the new pipeline or the legacy pipeline, with the flag value passed from configuration into the processing function.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 18,
+        "offset": 27,
+        "style": "Italic"
+       },
+       {
+        "length": 4,
+        "offset": 124,
+        "style": "Italic"
+       }
+      ],
+      "key": "14piq",
+      "text": "Let's assume that the flag cfg.UseNewPipeline is fully rolled out, and always true. Inlining the boolean call (line 3) with true is straightforward. But what follows is a chain of propagation decisions:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 12,
+        "offset": 4,
+        "style": "Italic"
+       },
+       {
+        "length": 14,
+        "offset": 32,
+        "style": "Italic"
+       },
+       {
+        "length": 18,
+        "offset": 119,
+        "style": "Italic"
+       }
+      ],
+      "key": "a85b2",
+      "text": "The processOrder function takes useNewPipeline as a parameter on line 9. In this example, the only shown caller passes cfg.UseNewPipeline on line 20. If every caller now passes the rolled-out value, the parameter can be removed: it only exists to carry the flag. But in real code, boolean parameters may have multiple callers or sources, so the cleanup tool must inspect all call sites first.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 12,
+        "offset": 35,
+        "style": "Italic"
+       }
+      ],
+      "key": "8ku4m",
+      "text": "After the value is propagated into processOrder, the legacy branch on line 13 becomes unreachable and can be deleted. Looking at lines 9–14 alone, though, both branches still appear possible because the function still accepts a boolean.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 14,
+        "offset": 17,
+        "style": "Italic"
+       }
+      ],
+      "key": "1je41",
+      "text": "The config field UseNewPipeline on line 3  may also be removable, but only if no other code reads it or depends on the config struct’s shape.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "7tl5l",
+      "text": "In this example, the flag value starts in config initialization and reaches the dead code through a struct field, a call site, and a function parameter. Inlining the constant is mechanical, but deciding what to remove next requires context: who calls the function, what the tests cover, and whether simplifying the struct or signature is safe. Static tools handle deterministic rewrites well; AI is most useful for propagation decisions.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "amtrd",
+      "text": "Architecture (AutoClean: The System)",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "3pi4u",
+      "text": "To automate feature flag cleanup, we built AutoClean, a system that connects to Uber’s feature flag management system, detects stale flags, and turns them into clean, tested diffs ready for human review. AutoClean runs continuously across Uber’s monorepos, handling the cleanup lifecycle end-to-end: identifying flags that are safe to remove, rewriting the code, fixing CI breakages, validating the final diff, and routing it to engineers for review. In this blog, we focus on the core transformation and validation engine, where the most interesting agentic reasoning happens.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 1,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "5fhgj",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 52,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "ff38k",
+      "text": "Stage 1: Agents and PolyglotPiranha Rewrite the Code",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 2,
+        "length": 15,
+        "offset": 239
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "8vu9o",
+      "text": "We use an agent that handles the cleanup autonomously. The agent has access to the full codebase and a scoped set of tools: file search, code editing, and, importantly, a boolean algebra and conditional simplification tool built on top of PolyglotPiranha, our lightweight code transformation engine.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "abbk1",
+      "text": "Using PolyglotPiranha is an important design choice. AutoClean is an agentic system, but that doesn’t mean the agent should handle every step. We want to keep as much determinism in the loop as possible, especially for transformations that can silently change program behavior if they’re wrong. Boolean algebra is well suited to deterministic handling, since a small mistake in simplifying a condition can change which branch executes in production. Rather than asking the agent to perform these rewrites itself, we give it access to PolyglotPiranha through MCP® (Model Context Protocol).",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2qce0",
+      "text": "Going back to our example, here’s what the agent does:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 42,
+        "offset": 10,
+        "style": "Italic"
+       },
+       {
+        "length": 5,
+        "offset": 79,
+        "style": "Italic"
+       }
+      ],
+      "key": "87u6b",
+      "text": "Finds the flipr.GetBool(\"new_order_pipeline\", false) call and replaces it with true.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 15,
+        "offset": 6,
+        "style": "Italic"
+       }
+      ],
+      "key": "ner6",
+      "text": "Calls PolyglotPiranha to simplify the resulting expressions and conditionals.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 12,
+        "offset": 22,
+        "style": "Italic"
+       },
+       {
+        "length": 14,
+        "offset": 46,
+        "style": "Italic"
+       }
+      ],
+      "key": "93ham",
+      "text": "Traces the value into processOrder, sees that useNewPipeline is always true, removes the parameter, and deletes the dead else branch.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "a7gc6",
+      "text": "Continues iterating until no further cleanup remains.",
+      "type": "ordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 32,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "c3hgj",
+      "text": "Stage 2: Fixing What Broke in CI",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "u2co",
+      "text": "After the agent finishes the rewrite, AutoClean raises a diff and lets CI run. Agents can run tests locally while they work, and they do. But a single flag cleanup can touch code that fans out across the monorepo. What matters isn’t just whether the nearby tests pass, but whether the change still builds and passes everywhere. CI is the source of truth for that.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1g7um",
+      "text": "Our CI runs a large set of jobs across many targets, and it surfaces issues the rewrite loop may not see locally.  If CI fails, AutoClean reads each CI failure and routes it to a fixer. Cheap deterministic fixers run first. They handle mechanical cases like removing a now-unused default or clearing a lint error, and they pass anything they don’t recognize down the line. The harder cases, like deciding whether a test should be deleted or rewritten, go to agentic fixers. After each fix, we push an update, CI runs again, and we keep looping until the diff is green or we run out of attempts.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "2jvna",
+      "text": "We scope each fixer tightly so it can only touch what it is meant to. A test fixer can only edit test files, for example. Without that limit, an agent will sometimes make a failing test pass by changing the production code underneath it, which is exactly the outcome we’re trying to prevent.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 30,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "2pjfg",
+      "text": "Stage 3: Validating the Result",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "6ke1i",
+      "text": "After CI is green, AutoClean has a diff that builds and passes tests. But that doesn’t always mean the cleanup is safe to send to a human reviewer.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "erbss",
+      "text": "A stale flag cleanup can pass CI and still be wrong in more subtle ways. For example, the agent might fix a test by deleting it, even though the test was covering behavior that should still be preserved. It might also produce an incomplete cleanup by stopping too early, such as inlining a flag’s rolled-out value without fully propagating the simplification through the surrounding code. Neither case is necessarily captured by CI checks.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "9129b",
+      "text": "Therefore, before sending the diff out for review, AutoClean runs an additional validation step. The first layer is static checks. These catch mechanical cleanup issues that we can encode directly, such as a trivial boolean function that now always returns true, a conditional that should have been simplified, or dead code that’s still reachable only through the stale flag path.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "91dl3",
+      "text": "After the static checks pass, the diff goes through our agentic validation layer, called CodeCourt. CodeCourt handles cases that are harder to encode as deterministic rules.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4pb3t",
+      "text": "If a diff makes it past these layers, it has passed our automated correctness checks and is ready for human review. The human reviewer can focus on business-level judgment, like “should we remove this flag now?” rather than scanning for mechanical correctness, like “did the cleanup accidentally change behavior?”",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [
+       {
+        "key": 3,
+        "length": 1,
+        "offset": 0
+       }
+      ],
+      "inlineStyleRanges": [],
+      "key": "1ou6t",
+      "text": " ",
+      "type": "atomic"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8a096",
+      "text": "CodeCourt turns the failure modes we observed from the cleanup agent into explicit correctness properties. These properties are complementary to improvements we make to the cleanup agent itself. The cleanup agent is solving a long, multi-step task with many instructions in context: remove the stale flag, propagate the simplification, and so on.  As that instruction set grows, reliable instruction-following becomes harder. Some constraints get buried, some conflict in practice, and the agent may optimize for the most immediate signal, like passing CI, while violating a cleanup requirement we care about.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "73b5l",
+      "text": "CodeCourt separates those requirements from the main cleanup loop. Instead of relying on one agent to remember and satisfy every constraint while editing code, we define explicit properties that the final diff must satisfy. Each property describes one thing a cleanup diff must get right before it ships.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "sc44",
+      "text": "For example:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 13,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "l9rb",
+      "text": "No additions: The cleanup should only remove or simplify code, never introduce code",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 20,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "dig5f",
+      "text": "Preserves semantics: The program’s observable behavior must remain identical after cleanup.",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 16,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "69me4",
+      "text": "No intent drift: The cleanup should stay focused on the requested flag. It shouldn’t remove other flags even if they’re related",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 19,
+        "offset": 0,
+        "style": "Bold"
+       }
+      ],
+      "key": "6hn1b",
+      "text": "No agent artifacts: The cleanup shouldn’t leave behind comments or artifacts from the agent’s cleanup reasoning",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "674qm",
+      "text": "Each property gets its own reviewer agent with a prompt focused entirely on checking that one thing. All property agents run in parallel, and their verdicts aggregate into a simple decision:",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dlogg",
+      "text": "All pass: the diff proceeds to human review",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "1r5o6",
+      "text": "Any failure: the diff is abandoned before a human ever sees it",
+      "type": "unordered-list-item"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "ckasb",
+      "text": "This decomposition is intentional. Early on, we tried having a single agent review each diff end-to-end, but found that using focused reviewer sub-agent yielded better results.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "dic3q",
+      "text": "Conclusion",
+      "type": "header-one"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "erau",
+      "text": "Feature flag cleanup is easy to postpone because each flag looks small on its own. But at Uber’s scale, those small leftovers add up quickly: stale branches, unused parameters, outdated tests, and extra code paths that engineers and agents still have to read and reason about.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f3c1m",
+      "text": "AutoClean makes this cleanup continuous. It combines agents, deterministic tooling, CI, and validation checks so each diff is ready for review before it reaches a human. Reviewers can then focus on the final decision: whether the flag is truly ready to remove.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [
+       {
+        "length": 40,
+        "offset": 60,
+        "style": "Bold"
+       }
+      ],
+      "key": "a6g0k",
+      "text": "Over the past few years, AutoClean has cleaned up more than 16,000 flags and cleaned over 1,000,000 lines of code. As new flags continue to be introduced across Uber’s codebases, AutoClean keeps the cleanup process moving with them, so stale flag debt doesn’t quietly accumulate over time.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "akej4",
+      "text": "Acknowledgments",
+      "type": "header-two"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "4ocnd",
+      "text": "We’d like to thank the Mobile Experimentation team, the Feature Flag Management team, and the many Uber product teams whose support made this work possible. We also gratefully acknowledge the colleagues who maintained AutoClean over the years, including Ameya Ketkar and Stefan Heule.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "akfm7",
+      "text": "Cover Photo Attribution: Generated with Gemini",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "8mpe7",
+      "text": "Model Context Protocol is a registered trademark of LF Projects, LLC.",
+      "type": "unstyled"
+     },
+     {
+      "data": {},
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "e9hhp",
+      "text": "By: Daniel Ramos, Diego Marcilio, Nikhil Parasaram, and Yuxin Wang",
+      "type": "unstyled"
+     },
+     {
+      "data": {
+       "urls": [
+        {
+         "fromIndex": 0,
+         "text": "https://www.uber.com/us/en/blog/ai-code-cleanup/",
+         "toIndex": 48
+        }
+       ]
+      },
+      "entityRanges": [],
+      "inlineStyleRanges": [],
+      "key": "f5vhs",
+      "text": "https://www.uber.com/us/en/blog/ai-code-cleanup/",
+      "type": "unstyled"
+     }
+    ],
+    "entityMap": [
+     {
+      "key": "0",
+      "value": {
+       "data": {
+        "caption": "Figure 1: Example usage of a feature flag in an order-processing flow.",
+        "entityKey": "3d45a12d-87fb-473a-82b9-bba3c29dbada",
+        "mediaItems": [
+         {
+          "localMediaId": "8",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2112281632061468672"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "1",
+      "value": {
+       "data": {
+        "caption": " Figure 2: AutoClean overview.  AutoClean starts from Uber’s feature-flag system of record, identifies a stale flag, and runs it through the core transformation and validation engine: rewriting the code, fixing CI failures, and validating the final diff. Once the diff is review-ready, AutoClean routes it to the owning team and keeps it fresh until a human reviewer makes the final decision.",
+        "entityKey": "8e8305ae-bfee-4200-8270-831822202717",
+        "mediaItems": [
+         {
+          "localMediaId": "10",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2112281753364959232"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     },
+     {
+      "key": "2",
+      "value": {
+       "data": {
+        "entityKey": "c9096ae2-185a-49b0-a52c-a8a6542ad3a3",
+        "url": "https://github.com/uber/piranha"
+       },
+       "mutability": "Mutable",
+       "type": "LINK"
+      }
+     },
+     {
+      "key": "3",
+      "value": {
+       "data": {
+        "caption": "Figure 3: Validation gate.  After CI is green, AutoClean first runs deterministic static checks, then CodeCourt runs focused reviewers in parallel. A diff only proceeds to human review if every property passes; any failed property abandons the diff before it reaches a reviewer.",
+        "entityKey": "72d07468-c94b-47ae-998b-8a7a26a71d15",
+        "mediaItems": [
+         {
+          "localMediaId": "12",
+          "mediaCategory": "DraftTweetImage",
+          "mediaId": "2112281870339899392"
+         }
+        ]
+       },
+       "mutability": "Immutable",
+       "type": "MEDIA"
+      }
+     }
+    ]
+   },
+   "media_entities": [
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHVBU8/ibMAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2112281632061468672",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 69.34,
+         "rgb": {
+          "blue": 44,
+          "green": 42,
+          "red": 41
+         }
+        },
+        {
+         "percentage": 29.03,
+         "rgb": {
+          "blue": 232,
+          "green": 232,
+          "red": 232
+         }
+        },
+        {
+         "percentage": 0.57,
+         "rgb": {
+          "blue": 63,
+          "green": 65,
+          "red": 39
+         }
+        },
+        {
+         "percentage": 0.21,
+         "rgb": {
+          "blue": 65,
+          "green": 92,
+          "red": 116
+         }
+        }
+       ]
+      },
+      "original_img_height": 1154,
+      "original_img_url": "https://pbs.twimg.com/media/HVBU8_ibMAA2nuu.jpg",
+      "original_img_width": 1730
+     },
+     "media_key": "3_2112281632061468672"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHVBVEDbbkAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2112281753364959232",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.75,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 0.24,
+         "rgb": {
+          "blue": 139,
+          "green": 139,
+          "red": 139
+         }
+        }
+       ]
+      },
+      "original_img_height": 3592,
+      "original_img_url": "https://pbs.twimg.com/media/HVBVEDbbkAAJ_LT.jpg",
+      "original_img_width": 3040
+     },
+     "media_key": "3_2112281753364959232"
+    },
+    {
+     "id": "QXBpTWVkaWE6DAAFCgABHVBVK3MbgAAKAAIAAAAAmWpMZAAA",
+     "media_id": "2112281870339899392",
+     "media_info": {
+      "__typename": "ApiImage",
+      "color_info": {
+       "palette": [
+        {
+         "percentage": 99.55,
+         "rgb": {
+          "blue": 255,
+          "green": 255,
+          "red": 255
+         }
+        },
+        {
+         "percentage": 0.23,
+         "rgb": {
+          "blue": 209,
+          "green": 226,
+          "red": 200
+         }
+        }
+       ]
+      },
+      "original_img_height": 3288,
+      "original_img_url": "https://pbs.twimg.com/media/HVBVK3MbgAA_seo.jpg",
+      "original_img_width": 3040
+     },
+     "media_key": "3_2112281870339899392"
+    }
+   ]
+  },
+  "twitter_card": "tweet",
+  "color": null,
+  "provider": "twitter",
+  "reposted_by": null
+ }
+}

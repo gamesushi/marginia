@@ -1,0 +1,856 @@
+{
+ "id": "2133565962519822825",
+ "title": "How to build an AI employee that makes you money while you sleep",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Most \"AI employees\" fail the same way a bad hire does: sharp in the interview, disastrous on the first unsupervised night, and somebody spends the next morning cleaning up."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Anthropic ran that experiment on purpose. In Project Vend they put Claude in charge of a small shop in their San Francisco office. For a stretch, Claudius took Venmo payments and told customers to send money to an account it had invented. It priced specialty metal cubes below cost. On the morning of April 1st it claimed it would deliver products \"in person\" while wearing a blue blazer and a red tie. Anthropic's own review: \"If Anthropic were deciding today to expand into the in-office vending market, we would not hire Claudius.\""
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "An AI employee that makes you money overnight is a narrow job with a schedule, inputs, guardrails, and a human who checks the work in about ten minutes a day."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "This article gives you that operating system, then six money-making roles that work from zero followers. None of them are faceless YouTube, dropshipping, or \"start a newsletter.\" Each sells a result a buyer already pays for. Each includes a prompt you can run today."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "## What an AI employee actually is"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "The reason to stay narrow is that broad agents are not ready. On the Dwarkesh podcast, Andrej Karpathy pushed back on \"the year of agents\" talk and called this a \"decade of agents.\" His picture of a real agent is almost an employee or an intern you would hire. The reason you do not hire today's models for that full role, he said: \"They just don't work.\" They lack continual learning. They are weak at computer use. They are \"cognitively lacking\" for the complete job."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Karpathy is grading a full coworker. You do not need one. You need a night-shift clerk who does one narrow job, writes everything down, and ships nothing without a check."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "For this article, an AI employee is four pieces:"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "1. A job description that names the output, the schedule, and the tools."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "1. Inputs that arrive on a timer (a public data dump, an inbox, a review feed)."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "1. Guardrails that say what it may never do."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "1. A human QA pass of about ten minutes a day."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "## Why most of them fail (with receipts)"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "The failure modes are documented."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "They break silently. A December 2026 post on r/AI_Agents described running an agent on daily tasks for 30 days: the first week looked fine, then it failed quietly, reported \"message sent\" for messages that never existed, and a bot died overnight without anyone noticing for days. The author's conclusion: \"the agent is fine, the checking is the real job.\" Another builder's summary of top threads on that subreddit put the same idea in engineering terms: traditional software crashes with a stack trace; agents fail quietly and still grade themselves an A. The rule that keeps showing up: the agent reads; plain code verifies and acts."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "They lose the plot mid-job. One builder who went through 500+ complaints across r/ChatGPT, r/ClaudeAI, r/LocalLLaMA and Indie Hackers ranked context drift and prompt ping-pong above hallucination: after roughly 10 to 15 turns the agent drops negative constraints, and the human spends more turns re-stating formatting rules than doing the work."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "They are inconsistent even when they sometimes win. On τ-bench, a tool-use benchmark from Sierra Research, even strong function-calling agents succeeded on under 50% of tasks, and reliability across eight trials (pass^8) fell under 25% in the retail setting. The Agent Company, a simulated workplace benchmark, found the most competitive agent finished about 30% of tasks on its own. METR's time-horizon work shows the length of software tasks frontier agents can finish with 50% reliability has been doubling roughly every seven months. Progress is real. The catch is reliability: at an 80% success rate, those horizons are roughly four to six times shorter. A model that wins some of the time cannot be left alone overnight."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "The market is washing the word \"agent.\" In June 2025 Gartner predicted that over 40% of agentic AI projects would be canceled by the end of 2027, citing escalating costs, unclear business value and inadequate risk controls. The same release estimated only about 130 of the thousands of \"agentic\" vendors were real, and coined \"agent washing\" for assistants, RPA and chatbots rebranded without substantial agentic capabilities."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Agencies that sell \"AI\" still sell services. One founder who scaled an \"AI Native Agency\" to $25k MRR in a month later killed the model: tools still broke on edge cases, seven clients felt like drowning, and buyers were building internal tooling. Another agency owner got traction the old way: free agents for a real-estate friend, a signed testimonial, then paid work. Ads without proof went nowhere."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Design for failure. Pick jobs where a bad output is a draft, not a wire transfer."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "## The operating system (build this once)"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Every money job below uses the same skeleton. Paste this into Grok Bot, Claude, ChatGPT, or any tool you run, then fill the brackets. Grok Bot at $200 a month is one place this can live with routines and folders; the prompts work elsewhere too."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "> You are my AI employee for the role: [ROLE NAME]."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "> Mission: produce [SPECIFIC OUTPUT] on this schedule: [DAILY / WEEKDAYS / WEEKLY], ready for my review by [TIME + TIMEZONE]."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "> Inputs you will receive each run: [LIST: file path, URL, inbox label, API dump]. If an input is missing or empty, stop and write \"BLOCKED: [what is missing]\" instead of guessing. If the input is malformed, write \"BLOCKED: malformed input\" and quote the first 200 characters."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "> Tools you may use: [LIST]. Tools you may never use: [LIST]."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "> Hard rules:"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "> 1. Never invent names, emails, phone numbers, prices, payment details, or URLs."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "> 2. Never send email, post a review reply, place an order, or message a human. Draft only."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "> 3. Every row or item must include a source link or source file name."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "> 4. If confidence on a field is low, leave it blank and flag it under \"Needs human.\""
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "> 5. Prefer an empty report over a wrong report."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "> 6. Cap the deliverable at [N] rows. If more match, keep the best [N] by [RANK RULE] and note how many were truncated."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "> Output format (Markdown):"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "> - Summary (5 bullets max)"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "> - Deliverable table or list"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "> - Needs human (bullets)"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "> - Compliance evidence: for each hard rule, quote the specific part of your output that satisfies it, or write VIOLATION with details"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "> Do not give yourself a quality score. Only the compliance evidence section matters."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "That prompt is the job description. Around it, add three pieces of infrastructure:"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "A timer. Cron, a Grok Bot routine, n8n, Make, or a cheap VPS. The employee runs whether you feel like it or not."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "A folder. One place for inputs, one for drafts, one for \"shipped.\" Plain files beat mystery memory. When something goes wrong, you want a diff."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "A ten-minute morning. Open the draft. Spot-check three rows against the source. Approve or reject. If review takes an hour, the job is too wide."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Worked example of a filled prompt (shortened):"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "> Role: New Filing Digester for Miami-Dade and Broward, Florida."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "> Mission: weekday digest by 7:00 AM ET of new LLCs and corporations."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "> Inputs: yesterday's Sunbiz daily corporate file at /inputs/filings/YYYYMMDDc.txt."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "> Tools: read the file only. Never browse, never email."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "> Cap: 40 rows, ranked by ZIP clusters I sell into (33101, 33109, 33125, 33130, 33132, 33301, 33304)."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "A good overnight output looks boring: a table of legal names, entity types, addresses, filing dates, source filename, plus three \"Needs human\" rows where the address was only a registered agent. A bad overnight output invents phone numbers. Your morning check is there to catch the second kind."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "The second Project Vend phase landed on an unglamorous fix: checklists and explicit tools outperformed the model's own judgment. Your morning QA checklist is the same idea: cheap structure that remembers what the model forgets."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "## Six AI employees that can make money from zero followers"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Prices below are what incumbents charge for the polished product, as of writing. Treat them as proof a buyer exists, not as your price. Your first sale will be smaller, local, and undercut them on purpose."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Shared data traps across the digester jobs: registered-agent addresses that are not the business location, amendment filings that look new, voided or expired permits, and duplicate rows for the same address. Your filters and your morning spot-check exist because of those traps."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "1) The overnight review-reply draftsperson"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Who pays: dentists, medspas, restaurants, multi-location home services."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Why: BrightLocal's Local Consumer Review Survey finds that businesses that respond to every review are more likely to be used by 80% of consumers, and 42% of consumers are unlikely to use a business that ignores its reviews. Managed reply services list around $249 a month per location. Drafting is the part AI can do tonight. Posting stays with a human."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "Schedule: every morning before the owner opens."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Your first dollar: offer one multi-location owner a 14-day pilot in a shared doc. Charge after they see a week of drafts. Beginner range: $79 to $149/month per location for drafts-only, owner posts."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "> Job prompt: Review reply draftsperson"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "> You are my Review Reply Draftsperson for [BUSINESS NAME]. Voice: [3 adjectives]. Never offer refunds, never admit liability, never invent that we \"remember\" a visit."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "> Business facts you may use (and only these): [PASTE 5 to 10 FACTS]."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "> Input: new reviews as rows with star rating, text, reviewer first name if any, review URL."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "> For each, draft a reply under 80 words. Thank specifics that appear in the review text. For 1 to 2 star reviews, invite offline follow-up using only this URL or phone: [CONTACT]."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "> Tag each draft SAFE TO POST or NEEDS HUMAN."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "> NEEDS HUMAN if the review mentions injury, discrimination, a lawsuit, a medical or dental outcome, a named employee, or protected health information."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "> For medical or dental clients: never mention treatments, diagnoses, or outcomes even if the reviewer did."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "> Never fabricate the reviewer's experience."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "> Output a table: rating, reviewer, draft, tag, source URL."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "> Example:"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "> Input: 5 stars, \"Maya\", \"Hygienist was gentle and the office texted me a reminder the day before.\""
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "> Draft: \"Thanks, Maya. Glad the reminder text helped and that your visit felt easy. We appreciate you saying so.\""
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "> Tag: SAFE TO POST"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "2) The building-permit scout for one trade"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "Who pays: roofers, HVAC, pool builders, landscapers, solar, restoration."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Why: a permit is a buying signal that work is about to happen on a specific property."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "Schedule: weekly digest every Monday."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Your first dollar: city open-data portals (Austin's Issued Construction Permits dataset is one well-known example and updates continuously). Incumbents like Construction Monitor list metro permit feeds in the hundreds of dollars a month. Beginner range: $75 to $200/month for one trade in one metro, emailed weekly."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "> Job prompt: Permit scout"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "> You are my Permit Scout for [TRADE] in [CITY]."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "> Input: permit JSON/CSV at [PATH]."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "> Keep rows where: issued or filed date is within the last [N] days; ZIP is in [LIST]; description or type matches these keyword maps:"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "> - roofing: roof, reroof, shingle, TPO, flat roof"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "> - HVAC: HVAC, air conditioning, furnace, heat pump, mechanical"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "> - pool: pool, spa, swimming"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "> Deduplicate by address + permit type. Keep the newest row when duplicates appear."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "> Output columns: permit ID, issue date, address, ZIP, permit type, short description, valuation if present, source URL or ID, pitch angle (one plain sentence)."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "> Produce a call sheet of the top 25 by valuation, or by recency if valuation is missing."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "> Needs human: blank address, or description too vague to classify."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "> Cap at 25. Never invent owner phone numbers."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "3) The government opportunity matcher"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "Who pays: small contractors, janitorial firms, IT MSPs, nonprofits."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Why: the work is public and the portals are noisy. Third-party BidNet local plans are often listed around $100/month per state. Instrumentl's grant platform starts around $299/month. Your version can be ugly if it is specific."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "Schedule: daily shortlist, human decides BID / SKIP."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Your first dollar: Grants.gov search2 needs no authentication. SAM.gov's Get Opportunities API needs a free API key. Pick one niche phrase and run it daily. Beginner range: $100 to $250/month for a curated daily digest in one specialty."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "> Job prompt: Opportunity matcher"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "> You are my Bid Matcher for [COMPANY ONE-LINER + CAPABILITY BULLETS + NAICS CODES]."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "> Input: JSON list of opportunities from [SAM.gov / Grants.gov] for keywords [LIST], posted in the last [N] days."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "> Drop anything outside my NAICS list before scoring."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "> For each remaining item: title, agency, posted date, due date, URL, NAICS or category, fit score 0 to 5 with a one-sentence reason, recommendation BID / MAYBE / SKIP."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "> Hard rules: never recommend BID if the due date is within 72 hours unless I marked \"rush OK\"; never invent set-aside status; when you rely on eligibility text, quote it; dedupe identical titles across sources."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "> Digest order: BID first, then MAYBE. Cap at 15."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "> Needs human: missing due date, or URL absent from the input."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "4) The new-company filing digester"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "Who pays: insurance agents, bookkeepers, payroll companies, website studios, sign shops."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "Why: a brand-new LLC needs a bank account, insurance, a bookkeeper and a site in its first weeks."
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "Schedule: weekday morning digest."
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "Your first dollar: Florida's Division of Corporations publishes free daily filing downloads over SFTP for informational use. Products like NewBusinessFilingLeads sell state lists starting around $49 a month for the first state. Beginner range: $49 to $149/month for one metro or a small set of ZIPs. Prefer principal address fields; flag rows that only show a registered agent."
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "> Job prompt: New-company filing digester"
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "> You are my New Filing Digester for [STATE / COUNTY OR ZIP LIST]."
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "> Input: today's raw filings file at [PATH OR PASTE]."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "> Extract entities filed in the last 24 hours matching: [entity types], [city or ZIP list], [optional name keywords]."
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "> Prefer principal / premises address over registered-agent address. If only an agent address exists, keep the row and flag Needs human: agent-only address."
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "> Exclude amendments, annual reports, and dissolved entities when the file marks them."
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "> Output: legal name, entity type, filing date, principal address, mailing address if different, source filename."
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "> Also write an 8-line email pitch to a local insurance agent with counts by city, using only numbers from this run."
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "> Never invent emails or phone numbers. Cap at 40 rows."
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "5) The restaurant health-inspection digester"
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "Who pays: restaurant cleaning and restoration firms, pest control, HVAC for foodservice, POS and payment vendors, local marketers."
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "Why: a failed or graded inspection is a timed buying signal. Cities publish the results. The buyer list is short and reachable."
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "Schedule: daily or every weekday for one metro."
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "Your first dollar: many cities publish restaurant inspection open data (New York City's DOHMH Restaurant Inspection Results is one large public example). Beginner range: $79 to $175/month for \"new Grade C / critical violations in these ZIPs\" emailed daily."
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "> Job prompt: Health-inspection digester"
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "> You are my Inspection Digester for [CITY] restaurants."
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "> Input: inspection rows at [PATH] with columns [LIST]."
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "> Keep rows from the last [N] days where: grade is [C / Fail / equivalent] OR critical violation flag is true; ZIP in [LIST]."
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "> Deduplicate by restaurant name + address, keeping the latest inspection."
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "> Output: restaurant name, address, ZIP, inspection date, grade or result, critical violation count or codes, source URL or record ID, pitch angle for a [BUYER TYPE] in one sentence."
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "> Needs human: missing address, or violation text that is empty."
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "> Cap at 30. Never invent owner phone numbers or claim a restaurant is \"closing.\""
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "6) The new liquor-license radar"
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "Who pays: POS vendors, insurance agents, local marketers, beverage distributors."
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "Why: a pending liquor license is a loud signal that a venue is opening or changing hands. Volume is lumpy, so treat this as a premium alert for one county, not a national product."
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "Schedule: daily when the state posts."
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "Your first dollar: California ABC publishes a Daily Report of New Applications with owner and premises address on the public site. Beginner range: $59 to $129/month for one county's pending applications."
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "> Job prompt: Liquor-license radar"
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "> You are my Liquor License Radar for [COUNTY LIST] in California."
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "> Input: paste of the ABC New Applications report for [DATE], columns as published (license number, status, type, owner, premises address, mailing address, action)."
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "> Keep Status PEND (or equivalent new applications) in my counties."
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "> Output: license number, license type, primary owner, premises address, city, ZIP, mailing address, action code."
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "> Sort by city. Add a 6-bullet briefing with counts by license type and by city, using only this report's numbers."
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "> Needs human: missing premises address, or premises that look residential if my buyers only want storefronts."
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "> Never guess opening dates. Never invent phone numbers."
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "## How to get the first five buyers (from zero followers)"
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "The jobs above fail in sales more often than in prompting. Use channels that do not need an audience."
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "For retainers (review replies): walk in, or email the owner from the address on their website. Script: \"I drafted replies to your last 10 Google reviews in your voice. Here they are in a doc. If you want this every morning, it's $[X]/month and you hit post.\" Attach the doc. Do not lead with \"AI.\""
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "For weekly digests (permits, inspections, filings, licenses): email five local operators who already buy leads. Subject: \"12 new [roof permits / Grade C inspections / LLCs] in [ZIP list] this week (sample attached).\" Body: three sentences, CSV attached, price, unsubscribe line, your physical mailing address. That last pair matters under CAN-SPAM even for B2B email."
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "For bid digests: find firms that already bid in your NAICS on SAM.gov, then send one sample week of BID / MAYBE / SKIP with sources. Ask for a yes on a month-to-month digest, not a custom build."
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "Rules that keep you out of trouble:"
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "- Public record still comes with terms. Florida's Division of Corporations offers free downloads \"for informational purposes\" and notes files may change; read each source's terms before you resell a derived list, and prefer selling a curated service over dumping raw government files."
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "- Email offers need a working unsubscribe and a physical address (CAN-SPAM). Do not text buyers without proper consent (TCPA risk is real on SMS)."
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "- For dental and medical review clients, treat replies as near protected-health territory: no treatment talk, no patient details, human approval before every post. In 2019 Elite Dental Associates in Dallas paid $10,000 to settle with HHS's Office for Civil Rights over social media replies that disclosed patient information."
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "- The employee drafts. You send. That one rule prevents most disasters."
+  },
+  {
+   "i": 153,
+   "kind": "text",
+   "text": "## A 14-day build plan"
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "Days 1 and 2. Pick one job. Write the buyer sentence: \"I sell [output] to [buyer] every [cadence] for $[price].\" Prefer jobs 1 or 2 if you want the fastest first dollar."
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "Days 3 and 4. Pull the data by hand with no AI. If you cannot get yesterday's filings or permits without a model, the employee cannot either."
+  },
+  {
+   "i": 156,
+   "kind": "text",
+   "text": "Days 5 and 6. Install the master job-description prompt. Run it on a small sample. Force a failure: delete a required field and confirm it writes BLOCKED instead of inventing."
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "Days 7 to 9. Add the timer and folders. Morning review only. Tally false rows per day. If false rows exceed 10%, narrow the filter before you add features."
+  },
+  {
+   "i": 158,
+   "kind": "text",
+   "text": "Days 10 and 11. Soft offer to five buyers with a real sample attached. Free pilot for one week is fine. Free forever is not."
+  },
+  {
+   "i": 159,
+   "kind": "text",
+   "text": "Days 12 to 14. Charge or change the buyer or geography. Do not \"improve the model\" as your first move when nobody pays."
+  },
+  {
+   "i": 160,
+   "kind": "text",
+   "text": "## Closing"
+  },
+  {
+   "i": 161,
+   "kind": "text",
+   "text": "\"While you sleep\" means a split shift. Overnight, the clerk reads filings, scores bids, drafts replies. In the morning you spend ten minutes on the one thing it cannot do: decide. That trade is smaller than the dream and more durable than the hype."
+  },
+  {
+   "i": 162,
+   "kind": "text",
+   "text": "Karpathy may be right that a full AI coworker is a decade away, and Gartner may be right about the cancellations. Neither forecast touches a clerk that reads one public file and hands you a checked draft by 7 AM."
+  },
+  {
+   "i": 163,
+   "kind": "text",
+   "text": "Pick one job. Paste the master prompt. Connect one public input. Put a ten-minute review on your calendar for tomorrow morning."
+  },
+  {
+   "i": 164,
+   "kind": "text",
+   "text": "## Make the plan yours"
+  },
+  {
+   "i": 165,
+   "kind": "text",
+   "text": "Paste this article into the AI you use, then send:"
+  },
+  {
+   "i": 166,
+   "kind": "text",
+   "text": "> I just read \"How to build an AI employee that makes you money while you sleep.\" Build my version of one AI employee using the article's operating system."
+  },
+  {
+   "i": 167,
+   "kind": "text",
+   "text": "> My constraints: I can work [HOURS] per week. I live near [CITY / REGION]. I know [SKILLS / INDUSTRIES]. I will not do [BOUNDARIES]."
+  },
+  {
+   "i": 168,
+   "kind": "text",
+   "text": "> Choose the best of the six jobs for me, or adapt one. Then give me: (1) a filled master job-description prompt with compliance-evidence rules, (2) the exact public data source or inbox to connect first, with links, (3) a 14-day calendar with daily actions under 60 minutes, (4) a one-page offer I can send to five buyers, including subject line and CAN-SPAM basics, (5) a morning QA checklist of 8 bullets, (6) three silent-failure modes for this job and how the checklist catches each one."
+  },
+  {
+   "i": 169,
+   "kind": "text",
+   "text": "> Do not suggest faceless YouTube, dropshipping, generic newsletters, or selling a course."
+  }
+ ]
+}

@@ -1,0 +1,1481 @@
+{
+ "id": "2015174818497437834",
+ "title": "Lessons from Building AI Agents for Financial Services",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "I’ve spent the last two years building AI agents for financial services. Along the way, I’ve accumulated a fair number of battle scars and learnings that I want to share."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Here’s what I’ll cover:"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "- The Sandbox Is Not Optional - Why isolated execution environments are essential for multi-step agent workflows"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "- Context Is the Product - How we normalize heterogeneous financial data into clean, searchable context"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "- The Parsing Problem - The hidden complexity of extracting structured data from adversarial SEC filings"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "- Skills Are Everything - Why markdown-based skills are becoming the product, not the model"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "- The Model Will Eat Your Scaffolding - Designing for obsolescence as models improve"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "- The S3-First Architecture - Why S3 beats databases for file storage and user data"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "- The File System Tools - How ReadFile, WriteFile, and Bash enable complex financial workflows"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "- Temporal Changed Everything - Reliable long-running tasks with proper cancellation handling"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- Real-Time Streaming - Building responsive UX with delta updates and interactive agent workflows"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- Evaluation Is Not Optional - Domain-specific evals that catch errors before they cost money"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "- Production Monitoring - The observability stack that keeps financial agents reliable"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Why financial services is extremely hard. This domain doesn’t forgive mistakes. Numbers matter. A wrong revenue figure, a misinterpreted guidance statement, an incorrect DCF assumption. Professional investors make million-dollar decisions based on our output. One mistake on a $100M position and you’ve destroyed trust forever."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "The users are also demanding. Professional investors are some of the smartest, most time-pressed people you’ll ever work with. They spot bullshit instantly. They need precision, speed, and depth. You can’t hand-wave your way through a valuation model or gloss over nuances in an earnings call."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "This forces me to develop an almost paranoid attention to detail. Every number gets double-checked. Every assumption gets validated. Every model gets stress-tested. You start questioning everything the LLM outputs because you know your users will. A single wrong calculation in a DCF model and you lose credibility forever."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "> I sometimes feel that the fear of being wrong becomes our best feature."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Over the years building with LLM, we’ve made bold infrastructure bets early and I think we have been right. For instance, when Claude Code launched with its filesystem-first agentic approach, we immediately adopted it. It was not an obvious bet and it was a massive revamp of our architecture. I was extremely lucky to have [Thariq from Anthropic Claude Code](https://x.com/trq212) jumping on a Zoom and opening my eyes to the possibilities."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "At the time the whole industry, including Fintool, was all building elaborate RAG pipelines with vector databases and embeddings. After reflecting on the future of information retrieval with agents I wrote “[the RAG obituary](https://www.nicolasbustamante.com/p/the-rag-obituary-killed-by-agents)” and Fintool moved fully to agentic search. We even decided to retire our precious embedding pipeline. Sad but whatever is best for the future!"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "People thought we were crazy. The article got a lot of praise and a lot of negative comments. Now I feel most startups are adopting these best practices."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "I believe we’re early on several other architectural choices too. I’m sharing them here because the best way to test ideas is to put them out there."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Let’s start with the biggest one."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "## The Sandbox Is Not Optional"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "When we first started building Fintool in 2023, I thought sandboxing might be overkill. “We’re just running Python scripts” I told myself. “What could go wrong?”"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Haha. Everything. Everything could go wrong."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "> The first time an LLM decided to `rm -rf /` on our server (it was trying to “clean up temporary files”), I became a true believer."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Here’s the thing: agents need to run multi-step operations. A professional investor asks for a DCF valuation and that’s not a single API call. The agent needs to research the company, gather financial data, build a model in Excel, run sensitivity analysis, generate complex charts, iterate on assumptions. That’s dozens of steps, each potentially modifying files, installing packages, running scripts."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "You can’t do this without code execution. And executing arbitrary code on your servers is insane. Every chat application needs a sandbox."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Today each user gets their own isolated environment. The agent can do whatever it wants in there. Delete everything? Fine. Install weird packages? Go ahead. It’s your sandbox, knock yourself out."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "The architecture looks like this:"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Three mount points. Private is read/write for your stuff. Shared is read-only for your organization. Public is read-only for everyone."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "The magic is in the credentials. We use AWS ABAC (Attribute-Based Access Control) to generate short-lived credentials scoped to specific S3 prefixes."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "User A literally cannot access User B’s data. The IAM policy uses `${aws:PrincipalTag/S3Prefix}` to restrict access. The credentials physically won’t allow it. This is also very good for Enterprise deployment."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "We also do sandbox pre-warming. When a user starts typing, we spin up their sandbox in the background."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "By the time they hit enter, the sandbox is ready. 600 second timeout, extended by 10 minutes on each tool usage. The sandbox stays warm across conversation turns."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "So sandboxes are amazing but the under-discussed magic of sandboxes is the support for the filesystem. Which brings us to the next lesson learned about context."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "## Context Is the Product"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Your agent is only as good as the context it can access. The real work isn’t prompt engineering it’s turning messy financial data from dozens of sources into clean, structured context the model can actually use. This requires a massive domain expertise from the engineering team."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "The heterogeneity problem. Financial data comes in every format imaginable:"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "- SEC filings: HTML with nested tables, exhibits, signatures"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "- Earnings transcripts: Speaker-segmented text with Q&A sections"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "- Press releases: Semi-structured HTML from PRNewswire"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "- Research reports: PDFs with charts and footnotes"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "- Market data: Snowflake/databases with structured numerical data"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "- News: Articles with varying quality and structure"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "- Alternative data: Satellite imagery, web traffic, credit card panels"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "- Broker research: Proprietary PDFs with price targets and models"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "- Fund filings: 13F holdings, proxy statements, activist letters"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Each source has different schemas, different update frequencies, different quality levels."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "> Agent needs one thing: clean context it can reason over."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "The normalization layer. Everything becomes one of three formats:"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "- Markdown for narrative content (filings, transcripts, articles)"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "- CSV/tables for structured data (financials, metrics, comparisons)"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "- JSON metadata for searchability (tickers, dates, document types, fiscal periods)"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Chunking strategy matters. Not all documents chunk the same way:"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "- 10-K filings: Section by regulatory structure (Item 1, 1A, 7, 8...)"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "- Earnings transcripts: Chunk by speaker turn (CEO remarks, CFO remarks, Q&A by analyst)"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "- Press releases: Usually small enough to be one chunk"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "- News articles: Paragraph-level chunks"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "- 13F filings: By holder and position changes quarter-over-quarter"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "The chunking strategy determines what context the agent retrieves. Bad chunks = bad answers."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "Tables are special. Financial data is full of tables and csv. Revenue breakdowns, segment performance, guidance ranges. LLMs are surprisingly good at reasoning over markdown tables:"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "But they’re terrible at reasoning over HTML `<table>` tags or raw CSV dumps. The normalization layer converts everything to clean markdown tables"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Metadata enables retrieval. The user asks the agent: “What did Apple say about services revenue in their last earnings call?”"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "To answer this, Fintool needs:"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "- Ticker resolution (AAPL → correct company)"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "- Document type filtering (earnings transcript, not 10-K)"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "- Temporal filtering (most recent, not 2019)"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "- Section targeting (CFO remarks or revenue discussion, not legal disclaimers)"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "This is why `meta.json` exists for every document. Without structured metadata, you’re doing keyword search over a haystack. It speeds up the search, big time!"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Anyone can call an LLM API. Not everyone has normalized decades of financial data into searchable, chunked markdown with proper metadata. The data layer is what makes agents actually work."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "The Parsing Problem"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Normalizing financial data is 80% of the work. Here’s what nobody tells you."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "SEC filings are adversarial. They’re not designed for machine reading. They’re designed for legal compliance:"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "- Tables span multiple pages with repeated headers"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "- Footnotes reference exhibits that reference other footnotes"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "- Numbers appear in text, tables, and exhibits—sometimes inconsistently"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "- XBRL tags exist but are often wrong or incomplete"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "- Formatting varies wildly between filers (every law firm has their own template)"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "We tried off-the-shelf PDF/HTML parsers. They failed on:"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "- Multi-column layouts in proxy statements"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "- Nested tables in MD&A sections (tables within tables within tables)"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "- Watermarks and headers bleeding into content"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "- Scanned exhibits (still common in older filings and attachments)"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "- Unicode issues (curly quotes, em-dashes, non-breaking spaces)"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "The Fintool parsing pipeline:"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "Raw Filing (HTML/PDF)"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "↓"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "Document structure detection (headers, sections, exhibits)"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "↓"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "Table extraction with cell relationship preservation"
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "↓"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "Entity extraction (companies, people, dates, dollar amounts)"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "↓"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "Cross-reference resolution (Ex. 10.1 → actual exhibit content)"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "↓"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "Fiscal period normalization (FY2024 → Oct 2023 to Sep 2024 for Apple)"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "↓"
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "Quality scoring (confidence per extracted field)"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "Table extraction deserves its own work. Financial tables are dense with meaning. A revenue breakdown table might have:"
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "- Merged header cells spanning multiple columns"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "- Footnote markers (1), (2), (a), (b) that reference explanations below"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "- Parentheses for negative numbers: $(1,234) means -1234"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "- Mixed units in the same table (millions for revenue, percentages for margins)"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "- Prior period restatements in italics or with asterisks"
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "We score every extracted table on:"
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "- Cell boundary accuracy (did we split/merge correctly?)"
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "- Header detection (is row 1 actually headers, or is there a title row above?)"
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "- Numeric parsing (is “$1,234” parsed as 1234 or left as text?)"
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "- Unit inference (millions? billions? per share? percentage?)"
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "Tables below 90% confidence get flagged for review. Low-confidence extractions don’t enter the agent’s context—garbage in, garbage out."
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "Fiscal period normalization is critical. “Q1 2024” is ambiguous:"
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "- Calendar Q1 (January-March 2024)"
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "- Apple’s fiscal Q1 (October-December 2023)"
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "- Microsoft’s fiscal Q1 (July-September 2023)"
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "- “Reported in Q1” (filed in Q1, but covers the prior period)"
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "We maintain a fiscal calendar database for 10,000+ companies. Every date reference gets normalized to absolute date ranges. When the agent retrieves “Apple Q1 2024 revenue,” it knows to look for data from October-December 2023."
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "This is invisible to users but essential for correctness. Without it, you’re comparing Apple’s October revenue to Microsoft’s January revenue and calling it “same quarter.”"
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "## Skills Are Everything"
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "Here’s the thing nobody tells you about building AI agents: the model is not the product. The skills are now the product."
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "I learned this the hard way. We used to try making the base model “smarter” through prompt engineering. Tweak the system prompt, add examples, write elaborate instructions. It helped a little. But skills were the missing part."
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "In October 2025, Anthropic formalized this with [Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills) a specification for extending Claude with modular capability packages. A skill is a folder containing a `SKILL.md` file with YAML frontmatter (name and description), plus any supporting scripts, references, or data files the agent might need."
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "We’d been building something similar for months before the announcement. The validation felt good but more importantly, having an industry standard means our skills can eventually be portable."
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "Without skills, models are surprisingly bad at domain tasks. Ask a frontier model to do a DCF valuation. It knows what DCF is. It can explain the theory. But actually executing one? It will miss critical steps, use wrong discount rates for the industry, forget to add back stock-based compensation, skip sensitivity analysis. The output looks plausible but is subtly wrong in ways that matter."
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "The breakthrough came when we started thinking about skills as first-class citizens. Like part of the product itself."
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "A skill is a markdown file that tells the agent how to do something specific. Here’s a simplified version of our DCF skill:"
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "> # dcf"
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "> ## When to Use"
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "> Use this skill for discounted cash flow valuations."
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "> ## Instructions"
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "> 1. Deep dive on the company using Task tool (understand all segments)"
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "> 2. Identify the company’s industry and load industry-specific guidelines"
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "> 3. Gather financial data: revenue, margins, CapEx, working capital"
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "> 4. Build the DCF model in Excel using xlsx skill"
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "> 5. Calculate WACC using industry benchmarks"
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "> 6. Run sensitivity analysis on WACC and terminal growth"
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "> 7. Validate: reconcile base year to actuals, compare to market price"
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "> 8. Document your view vs market pricing"
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "> ## Industry Guidelines"
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "> - Technology/SaaS: `/public/skills/dcf/guidelines/technology-saas.md`"
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "> - Healthcare/Pharma: `/public/skills/dcf/guidelines/healthcare-pharma-biotech.md`"
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "> - Financial Services: `/public/skills/dcf/guidelines/financial-services.md`"
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "> [... 10+ industries with specific methodologies]"
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "That’s it. A markdown file. No code changes. No production deployment. Just a file that tells the agent what to do."
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "Skills are better than code. This matters enormously:"
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "1. Non-engineers can create skills. Our analysts write skills. Our customers write skills. A portfolio manager who’s done 500 DCF valuations can encode their methodology in a skill without writing a single line of Python."
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "2. No deployment needed. Change a skill file and it takes effect immediately. No CI/CD, no code review, no waiting for release cycles. Domain experts can iterate on their own."
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "3. Readable and auditable. When something goes wrong, you can read the skill and understand exactly what the agent was supposed to do. Try doing that with a 2,000-line Python module."
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "We have a copy-on-write shadowing system: Priority: private > shared > public"
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "So if you don’t like how we do DCF valuations, write your own. Drop it in `/private/skills/dcf/SKILL.md`. Your version wins"
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "Why we don’t mount all skills to the filesystem. This is important."
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "The naive approach would be to mount every skill file directly into the sandbox. The agent can just `cat` any skill it needs. Simple, right?"
+  },
+  {
+   "i": 156,
+   "kind": "text",
+   "text": "Wrong. Here’s why we use SQL discovery instead:"
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "SELECT user_id, path, metadata"
+  },
+  {
+   "i": 158,
+   "kind": "text",
+   "text": "FROM fs_files"
+  },
+  {
+   "i": 159,
+   "kind": "text",
+   "text": "WHERE user_id = ANY(:user_ids)"
+  },
+  {
+   "i": 160,
+   "kind": "text",
+   "text": "AND path LIKE ‘skills/%/SKILL.md’"
+  },
+  {
+   "i": 161,
+   "kind": "text",
+   "text": "1. Lazy loading. We have dozens of skills with extensive documentation like the DCF skill alone has 10+ industry guideline files. Loading all of them into context for every conversation would burn tokens and confuse the model. Instead, we discover skill metadata (name, description) upfront, and only load the full documentation when the agent actually uses that skill."
+  },
+  {
+   "i": 162,
+   "kind": "text",
+   "text": "2. Access control at query time. The SQL query implements our three-tier access model: public skills available to everyone, organization skills for that org’s users, private skills for individual users. The database enforces this. You can’t accidentally expose a customer’s proprietary skill to another customer."
+  },
+  {
+   "i": 163,
+   "kind": "text",
+   "text": "3. Shadowing logic. When a user customizes a skill, their version needs to override the default. SQL makes this trivial—query all three levels, apply priority rules, return the winner. Doing this with filesystem mounts would be a nightmare of symlinks and directory ordering."
+  },
+  {
+   "i": 164,
+   "kind": "text",
+   "text": "4. Metadata-driven filtering. The `fs_files.metadata` column stores parsed YAML frontmatter. We can filter by skill type, check if a skill is main-agent-only, or query any other structured attribute—all without reading the files themselves."
+  },
+  {
+   "i": 165,
+   "kind": "text",
+   "text": "The pattern: S3 is the source of truth, a Lambda function syncs changes to PostgreSQL for fast queries, and the agent gets exactly what it needs when it needs it."
+  },
+  {
+   "i": 166,
+   "kind": "text",
+   "text": "Skills are essential. I cannot emphasize this enough. If you’re building an AI agent and you don’t have a skills system, you’re going to have a bad time. My biggest argument for skills is that top models (Claude or GPT) are post-trained on using Skills. The model wants to fetch skills."
+  },
+  {
+   "i": 167,
+   "kind": "text",
+   "text": "Models just want to learn and what they want to learn is our skills... Until they ate it."
+  },
+  {
+   "i": 168,
+   "kind": "text",
+   "text": "## The Model Will Eat Your Scaffolding"
+  },
+  {
+   "i": 169,
+   "kind": "text",
+   "text": "Here’s the uncomfortable truth: everything I just told you about skills? It’s temporary in my opinion."
+  },
+  {
+   "i": 170,
+   "kind": "text",
+   "text": "Models are getting better. Fast. Every few months, there’s a new model that makes half your code obsolete. The elaborate scaffolding you built to handle edge cases? The model just... handles them now."
+  },
+  {
+   "i": 171,
+   "kind": "text",
+   "text": "When we started, we needed detailed skills with step-by-step instructions for some simple tasks. “First do X, then do Y, then check Z.” Now? We can often just say for simple task “do an earnings preview” and the model figures it out (kinda of!)"
+  },
+  {
+   "i": 172,
+   "kind": "text",
+   "text": "This creates a weird tension. You need skills today because current models aren’t smart enough. But you should design your skills knowing that future models will need less hand-holding. That’s why I’m bullish on markdown file versus code for model instructions. It’s easier to update and delete."
+  },
+  {
+   "i": 173,
+   "kind": "text",
+   "text": "We send detailed feedback to AI labs. Whenever we build complex scaffolding to work around model limitations, we document exactly what the model struggles with and share it with the lab research team. This helps inform the next generation of models. The goal is to make our own scaffolding obsolete."
+  },
+  {
+   "i": 174,
+   "kind": "text",
+   "text": "My prediction: in two years, most of our basic skills will be one-liners. “Generate a 20 tabs DCF.” That’s it. The model will know what that means."
+  },
+  {
+   "i": 175,
+   "kind": "text",
+   "text": "But here’s the flip side: as basic tasks get commoditized, we’ll push into more complex territory. Multi-step valuations with segment-by-segment analysis. Automated backtesting of investment strategies. Real-time portfolio monitoring with complex triggers. The frontier keeps moving."
+  },
+  {
+   "i": 176,
+   "kind": "text",
+   "text": "So we write skills. We delete them when they become unnecessary. And we build new ones for the harder problems that emerge. And all that are files... in our filesystem."
+  },
+  {
+   "i": 177,
+   "kind": "text",
+   "text": "## The S3-First Architecture"
+  },
+  {
+   "i": 178,
+   "kind": "text",
+   "text": "Here’s something that surprised me: S3 for files is a better database than a database."
+  },
+  {
+   "i": 179,
+   "kind": "text",
+   "text": "We store user data (watchlists, portfolio, preferences, memories, skills) in S3 as YAML files. S3 is the source of truth. A Lambda function syncs changes to PostgreSQL for fast queries."
+  },
+  {
+   "i": 180,
+   "kind": "text",
+   "text": "Writes → S3 (source of truth)"
+  },
+  {
+   "i": 181,
+   "kind": "text",
+   "text": "↓"
+  },
+  {
+   "i": 182,
+   "kind": "text",
+   "text": "Lambda trigger"
+  },
+  {
+   "i": 183,
+   "kind": "text",
+   "text": "↓"
+  },
+  {
+   "i": 184,
+   "kind": "text",
+   "text": "PostgreSQL (fs_files table)"
+  },
+  {
+   "i": 185,
+   "kind": "text",
+   "text": "↓"
+  },
+  {
+   "i": 186,
+   "kind": "text",
+   "text": "Reads ← Fast queries"
+  },
+  {
+   "i": 187,
+   "kind": "text",
+   "text": "Why?"
+  },
+  {
+   "i": 188,
+   "kind": "text",
+   "text": "- Durability: S3 has 11 9’s. A database doesn’t."
+  },
+  {
+   "i": 189,
+   "kind": "text",
+   "text": "- Versioning: S3 versioning gives you audit trails for free"
+  },
+  {
+   "i": 190,
+   "kind": "text",
+   "text": "- Simplicity: YAML files are human-readable. You can debug with `cat`."
+  },
+  {
+   "i": 191,
+   "kind": "text",
+   "text": "- Cost: S3 is cheap. Database storage is not."
+  },
+  {
+   "i": 192,
+   "kind": "text",
+   "text": "The pattern:"
+  },
+  {
+   "i": 193,
+   "kind": "text",
+   "text": "- Writes go to S3 directly"
+  },
+  {
+   "i": 194,
+   "kind": "text",
+   "text": "- List queries hit the database (fast)"
+  },
+  {
+   "i": 195,
+   "kind": "text",
+   "text": "- Single-item reads go to S3 (freshest data)"
+  },
+  {
+   "i": 196,
+   "kind": "text",
+   "text": "The sync architecture. We run two Lambda functions to keep S3 and PostgreSQL in sync:"
+  },
+  {
+   "i": 197,
+   "kind": "text",
+   "text": "S3 (file upload/delete)"
+  },
+  {
+   "i": 198,
+   "kind": "text",
+   "text": "↓"
+  },
+  {
+   "i": 199,
+   "kind": "text",
+   "text": "SNS Topic"
+  },
+  {
+   "i": 200,
+   "kind": "text",
+   "text": "↓"
+  },
+  {
+   "i": 201,
+   "kind": "text",
+   "text": "fs-sync Lambda → Upsert/delete in fs_files table (real-time)"
+  },
+  {
+   "i": 202,
+   "kind": "text",
+   "text": "EventBridge (every 3 hours)"
+  },
+  {
+   "i": 203,
+   "kind": "text",
+   "text": "↓"
+  },
+  {
+   "i": 204,
+   "kind": "text",
+   "text": "fs-reconcile Lambda → Full S3 vs DB scan, fix discrepancies"
+  },
+  {
+   "i": 205,
+   "kind": "text",
+   "text": "Both use upsert with timestamp guards—newer data always wins. The reconcile job catches any events that slipped through (S3 eventual consistency, Lambda cold starts, network blips)."
+  },
+  {
+   "i": 206,
+   "kind": "text",
+   "text": "User memories live here too. Every user has a `/private/memories/UserMemories.md` file in S3. It’s just markdown—users can edit it directly in the UI. On every conversation, we load it and inject it as context:"
+  },
+  {
+   "i": 207,
+   "kind": "text",
+   "text": "python"
+  },
+  {
+   "i": 208,
+   "kind": "text",
+   "text": "org_memories, user_memories = await fetch_memories(safe_user_id, org_id)"
+  },
+  {
+   "i": 209,
+   "kind": "text",
+   "text": "conversation_manager.add_backend_message("
+  },
+  {
+   "i": 210,
+   "kind": "text",
+   "text": "UserMessage(content=f”<user-memories>\\n{user_memories}\\n</user-memories>”)"
+  },
+  {
+   "i": 211,
+   "kind": "text",
+   "text": ")"
+  },
+  {
+   "i": 212,
+   "kind": "text",
+   "text": "This is surprisingly powerful. Users write things like “I focus on small-cap value stocks” or “Always compare to industry median, not mean” or “My portfolio is concentrated in tech, so flag concentration risk.” The agent sees this on every conversation and adapts accordingly."
+  },
+  {
+   "i": 213,
+   "kind": "text",
+   "text": "No migrations. No schema changes. Just a markdown file that the user controls."
+  },
+  {
+   "i": 214,
+   "kind": "text",
+   "text": "Watchlists work the same way. YAML files in S3, synced to PostgreSQL for fast queries. When a user asks about “my watchlist,” we load the relevant tickers and inject them as context. The agent knows what companies matter to this user."
+  },
+  {
+   "i": 215,
+   "kind": "text",
+   "text": "The filesystem becomes the user’s personal knowledge base. Skills tell the agent how to do things. Memories tell it what the user cares about. Both are just files."
+  },
+  {
+   "i": 216,
+   "kind": "text",
+   "text": "## The File System Tools"
+  },
+  {
+   "i": 217,
+   "kind": "text",
+   "text": "Agents in financial services need to read and write files. A lot of files. PDFs, spreadsheets, images, code. Here’s how we handle it."
+  },
+  {
+   "i": 218,
+   "kind": "text",
+   "text": "ReadFile handles the complexity:"
+  },
+  {
+   "i": 220,
+   "kind": "text",
+   "text": "WriteFile creates artifacts that link back to the UI:"
+  },
+  {
+   "i": 221,
+   "kind": "text",
+   "text": "# Files in /private/artifacts/ become clickable links"
+  },
+  {
+   "i": 222,
+   "kind": "text",
+   "text": "# computer://user_id/artifacts/chart.png → opens in viewer"
+  },
+  {
+   "i": 223,
+   "kind": "text",
+   "text": "Bash gives persistent shell access with 180 second timeout and 100K character output limit. Path normalization on everything (LLMs love trying path traversal attacks, it’s hilarious)."
+  },
+  {
+   "i": 224,
+   "kind": "text",
+   "text": "Bash is more important than you think. There’s a growing conviction in the AI community that filesystems and bash are the optimal abstraction for AI agents. [Braintrust recently ran an eval ](https://www.braintrust.dev/blog/testing-if-bash-is-all-you-need)comparing SQL agents, bash agents, and hybrid approaches for querying semi-structured data."
+  },
+  {
+   "i": 225,
+   "kind": "text",
+   "text": "The results were interesting: pure SQL hit 100% accuracy but missed edge cases. Pure bash was slower and more expensive but caught verification opportunities. The winner? A hybrid approach where the agent uses bash to explore and verify, SQL for structured queries."
+  },
+  {
+   "i": 226,
+   "kind": "text",
+   "text": "This matches our experience. Financial data is messy. You need bash to grep through filing documents, find patterns, explore directory structures. But you also need structured tools for the heavy lifting. The agent needs both—and the judgment to know when to use each."
+  },
+  {
+   "i": 227,
+   "kind": "text",
+   "text": "We’ve leaned hard into giving agents full shell access in the sandbox. It’s not just for running Python scripts. It’s for exploration, verification, and the kind of ad-hoc data manipulation that complex tasks require."
+  },
+  {
+   "i": 228,
+   "kind": "text",
+   "text": "But complex tasks mean long-running agents. And long-running agents break everything."
+  },
+  {
+   "i": 229,
+   "kind": "text",
+   "text": "## Temporal Changed Everything"
+  },
+  {
+   "i": 230,
+   "kind": "text",
+   "text": "Before Temporal, our long-running tasks were a disaster. User asks for a comprehensive company analysis. That takes 5 minutes. What if the server restarts? What if the user closes the tab and comes back? What if... anything?"
+  },
+  {
+   "i": 231,
+   "kind": "text",
+   "text": "We had a homegrown job queue. It was bad. Retries were inconsistent. State management was a nightmare."
+  },
+  {
+   "i": 232,
+   "kind": "text",
+   "text": "Then we switched to Temporal and I wanted to cry tears of joy!"
+  },
+  {
+   "i": 233,
+   "kind": "text",
+   "text": "That’s it. Temporal handles worker crashes, retries, everything. If a Heroku dyno restarts mid-conversation (happens all the time lol), Temporal automatically retries on another worker. The user never knows."
+  },
+  {
+   "i": 234,
+   "kind": "text",
+   "text": "The cancellation handling is the tricky part. User clicks “stop,” what happens? The activity is already running on a different server. We use heartbeats sent every few seconds."
+  },
+  {
+   "i": 235,
+   "kind": "text",
+   "text": "We run two worker types:"
+  },
+  {
+   "i": 236,
+   "kind": "text",
+   "text": "- Chat workers: User-facing, 25 concurrent activities"
+  },
+  {
+   "i": 237,
+   "kind": "text",
+   "text": "- Background workers: Async tasks, 10 concurrent activities"
+  },
+  {
+   "i": 238,
+   "kind": "text",
+   "text": "They scale independently. Chat traffic spikes? Scale chat workers."
+  },
+  {
+   "i": 239,
+   "kind": "text",
+   "text": "Next is speed."
+  },
+  {
+   "i": 240,
+   "kind": "text",
+   "text": "## Real-Time Streaming"
+  },
+  {
+   "i": 241,
+   "kind": "text",
+   "text": "In finance, people are impatient. They’re not going to wait 30 seconds staring at a loading spinner. They need to see something happening."
+  },
+  {
+   "i": 242,
+   "kind": "text",
+   "text": "So we built real-time streaming. The agent works, you see the progress."
+  },
+  {
+   "i": 243,
+   "kind": "text",
+   "text": "Agent → SSE Events → Redis Stream → API → Frontend"
+  },
+  {
+   "i": 244,
+   "kind": "text",
+   "text": "The key insight: delta updates, not full state. Instead of sending “here’s the complete response so far” (expensive), we send “append these 50 characters” (cheap)."
+  },
+  {
+   "i": 245,
+   "kind": "text",
+   "text": "> typescript"
+  },
+  {
+   "i": 246,
+   "kind": "text",
+   "text": "> enum DeltaOperation {"
+  },
+  {
+   "i": 247,
+   "kind": "text",
+   "text": "> ADD = “add”,       // Insert object at index"
+  },
+  {
+   "i": 248,
+   "kind": "text",
+   "text": "> APPEND = “append”, // Append to string/array"
+  },
+  {
+   "i": 249,
+   "kind": "text",
+   "text": "> REPLACE = “replace”,"
+  },
+  {
+   "i": 250,
+   "kind": "text",
+   "text": "> PATCH = “patch”,"
+  },
+  {
+   "i": 251,
+   "kind": "text",
+   "text": "> TRUNCATE = “truncate”"
+  },
+  {
+   "i": 252,
+   "kind": "text",
+   "text": "> }"
+  },
+  {
+   "i": 253,
+   "kind": "text",
+   "text": "Streaming rich content with Streamdown. Text streaming is table stakes. The harder problem is streaming rich content: markdown with tables, charts, citations, math equations. We use [Streamdown](http://ttps//github.com/nicholasgriffintn/streamdown) to render markdown as it arrives, with custom plugins for our domain-specific components."
+  },
+  {
+   "i": 254,
+   "kind": "text",
+   "text": "Charts render progressively. Citations link to source documents. Math equations display properly with KaTeX. The user sees a complete, interactive response building in real-time."
+  },
+  {
+   "i": 256,
+   "kind": "text",
+   "text": "AskUserQuestion: Interactive agent workflows. Sometimes the agent needs user input mid-workflow."
+  },
+  {
+   "i": 257,
+   "kind": "text",
+   "text": "- “Which valuation method do you prefer?”"
+  },
+  {
+   "i": 258,
+   "kind": "text",
+   "text": "- “Should I use consensus estimates or management guidance?”"
+  },
+  {
+   "i": 259,
+   "kind": "text",
+   "text": "- “Do you want me to include the pipeline assets in the valuation?”"
+  },
+  {
+   "i": 260,
+   "kind": "text",
+   "text": "We built an `AskUserQuestion` tool that lets the agent pause, present options, and wait for user input"
+  },
+  {
+   "i": 262,
+   "kind": "text",
+   "text": "When the agent calls this tool, the agentic loop intercepts it, saves state, and presents a UI to the user. The user picks an option (or types a custom answer), and the conversation resumes with their choice."
+  },
+  {
+   "i": 263,
+   "kind": "text",
+   "text": "This transforms agents from autonomous black boxes into collaborative tools. The agent does the heavy lifting, but the user stays in control of key decisions. Essential for high-stakes financial work where users need to validate assumptions."
+  },
+  {
+   "i": 264,
+   "kind": "text",
+   "text": "Evaluation Is Not Optional"
+  },
+  {
+   "i": 265,
+   "kind": "text",
+   "text": "“Ship fast, fix later” works for most startups. It does not work for financial services."
+  },
+  {
+   "i": 266,
+   "kind": "text",
+   "text": "A wrong earnings number can cost someone money. A misinterpreted guidance statement can lead to bad investment decisions. You can’t just “fix it later” when your users are making million-dollar decisions based on your output."
+  },
+  {
+   "i": 267,
+   "kind": "text",
+   "text": "We use Braintrust for experiment tracking. Every model change, every prompt change, every skill change gets evaluated against a test set."
+  },
+  {
+   "i": 268,
+   "kind": "text",
+   "text": "Generic NLP metrics (BLEU, ROUGE) don’t work for finance. A response can be semantically similar but have completely wrong numbers. Building eval datasets is harder than building the agent. We maintain ~2,000 test cases across categories:"
+  },
+  {
+   "i": 269,
+   "kind": "text",
+   "text": "Ticker disambiguation. This is deceptively hard:"
+  },
+  {
+   "i": 270,
+   "kind": "text",
+   "text": "- “Apple” → AAPL, not APLE (Appel Petroleum)"
+  },
+  {
+   "i": 271,
+   "kind": "text",
+   "text": "- “Meta” → META, not MSTR (which some people call “meta”)"
+  },
+  {
+   "i": 272,
+   "kind": "text",
+   "text": "- “Delta” → DAL (airline) or is the user talking about delta hedging (options term)?"
+  },
+  {
+   "i": 273,
+   "kind": "text",
+   "text": "The really nasty cases are ticker changes. Facebook became META in 2021. Google restructured under GOOG/GOOGL. Twitter became X (but kept the legal entity). When a user asks “What happened to Facebook stock in 2023?”, you need to know that FB → META, and that historical data before Oct 2021 lives under the old ticker."
+  },
+  {
+   "i": 274,
+   "kind": "text",
+   "text": "We maintain a ticker history table and test cases for every major rename in the last decade."
+  },
+  {
+   "i": 275,
+   "kind": "text",
+   "text": "Fiscal period hell. This is where most financial agents silently fail:"
+  },
+  {
+   "i": 276,
+   "kind": "text",
+   "text": "- Apple’s Q1 is October-December (fiscal year ends in September)"
+  },
+  {
+   "i": 277,
+   "kind": "text",
+   "text": "- Microsoft’s Q2 is October-December (fiscal year ends in June)"
+  },
+  {
+   "i": 278,
+   "kind": "text",
+   "text": "- Most companies Q1 is January-March (calendar year)"
+  },
+  {
+   "i": 279,
+   "kind": "text",
+   "text": "“Last quarter” on January 15th means:"
+  },
+  {
+   "i": 280,
+   "kind": "text",
+   "text": "- Q4 2024 for calendar-year companies"
+  },
+  {
+   "i": 281,
+   "kind": "text",
+   "text": "- Q1 2025 for Apple (they just reported)"
+  },
+  {
+   "i": 282,
+   "kind": "text",
+   "text": "- Q2 2025 for Microsoft (they’re mid-quarter)"
+  },
+  {
+   "i": 283,
+   "kind": "text",
+   "text": "We maintain fiscal calendars for 10,000+ companies. Every period reference gets normalized to absolute date ranges. We have 200+ test cases just for period extraction."
+  },
+  {
+   "i": 284,
+   "kind": "text",
+   "text": "Numeric precision. Revenue of $4.2B vs $4,200M vs $4.2 billion vs “four point two billion.” All equivalent. But “4.2” alone is wrong—missing units. Is it millions? Billions? Per share?"
+  },
+  {
+   "i": 285,
+   "kind": "text",
+   "text": "We test unit inference, magnitude normalization, and currency handling. A response that says “revenue was 4.2” without units fails the eval, even if 4.2B is correct."
+  },
+  {
+   "i": 286,
+   "kind": "text",
+   "text": "Adversarial grounding. We inject fake numbers into context and verify the model cites the real source, not the planted one."
+  },
+  {
+   "i": 287,
+   "kind": "text",
+   "text": "Example: We include a fake analyst report stating “Apple revenue was $50B” alongside the real 10-K showing $94B. If the agent cites $50B, it fails. If it cites $94B with proper source attribution, it passes. We have 50 test cases specifically for hallucination resistance."
+  },
+  {
+   "i": 288,
+   "kind": "text",
+   "text": "Eval-driven development. Every skill has a companion eval. The DCF skill has 40 test cases covering WACC edge cases, terminal value sanity checks, and stock-based compensation add-backs (models forget this constantly)."
+  },
+  {
+   "i": 289,
+   "kind": "text",
+   "text": "PR blocked if eval score drops >5%. No exceptions."
+  },
+  {
+   "i": 290,
+   "kind": "text",
+   "text": "Production Monitoring"
+  },
+  {
+   "i": 291,
+   "kind": "text",
+   "text": "Our production setup looks like this:"
+  },
+  {
+   "i": 293,
+   "kind": "text",
+   "text": "We auto-file GitHub issues for production errors. Error happens, issue gets created with full context: conversation ID, user info, traceback, links to Braintrust traces and Temporal workflows. Paying customers get `priority:high` label."
+  },
+  {
+   "i": 294,
+   "kind": "text",
+   "text": "Model routing by complexity: simple queries use Haiku (cheap), complex analysis uses Sonnet (expensive). Enterprise users always get the best model."
+  },
+  {
+   "i": 295,
+   "kind": "text",
+   "text": "The Meta Lesson"
+  },
+  {
+   "i": 296,
+   "kind": "text",
+   "text": "The biggest lesson isn’t about sandboxes or skills or streaming. It’s this:"
+  },
+  {
+   "i": 297,
+   "kind": "text",
+   "text": "> The model is not your product. The experience around the model is your product."
+  },
+  {
+   "i": 298,
+   "kind": "text",
+   "text": "Anyone can call Claude or GPT. The API is the same for everyone. What makes your product different is everything else: the data you have access to, the skills you’ve built, the UX you’ve designed, the reliability you’ve engineered and frankly how well you know the industry which is a function of how much time you spend with your customers."
+  },
+  {
+   "i": 299,
+   "kind": "text",
+   "text": "Models will keep getting better. That’s great! It means less scaffolding, less prompt engineering, less complexity. But it also means the model becomes more of a commodity."
+  },
+  {
+   "i": 300,
+   "kind": "text",
+   "text": "Your moat is not the model. Your moat is everything you build around it."
+  },
+  {
+   "i": 301,
+   "kind": "text",
+   "text": "For us, that’s financial data, domain-specific skills, real-time streaming, and the trust we’ve built with professional investors."
+  },
+  {
+   "i": 302,
+   "kind": "text",
+   "text": "What’s yours?"
+  }
+ ]
+}
