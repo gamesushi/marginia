@@ -1,0 +1,916 @@
+{
+ "id": "2076556282195329249",
+ "title": "How To Use GPT-5.6 All Day Without Hitting Limits",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "You paid $200 for Codex Pro."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "You hit your limit in 4 hours."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "4 hours of a 5-hour window. Gone."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "And the worst part?"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Most of that burn was completely avoidable."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "I've burned over $200,000 of tokens on GPT-5.6 Sol figuring this out."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Here's everything I learned — so you don't have to."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "━━━━━━━━━━━━━━━━━━"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "# Why you're burning limits so fast"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "## One setting. One bug. Costing you everything."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "When Codex spawns subagents, it copies the parent model exactly."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Set Sol to Ultra? Every subagent also runs Sol Ultra. 3 subagents on one task = 3 Sol Ultra instances burning simultaneously."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "That is why your 5-hour window disappears in 90 minutes."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "The Codex spawn_agent tool has no option to pick a different model for child agents."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "It just clones whatever you're running."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "This is not your fault. It's a routing flaw in the system."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "But now you know. And there's a fix."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "━━━━━━━━━━━━━━━━━━"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "## Model you should never touch"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Ultra."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Not a reasoning level. A multiplier."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Ultra spawns 4 parallel sub-subagents inside a single agent call."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "On a simple task: subagents spawning subagents spawning more subagents."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Recursive. Uncontrolled. Ruinously expensive."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "The performance difference?"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "Sol Ultra scores 91.9% on coding benchmarks. Sol Extra High scores 88.8%."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "3.1 extra points. 3x the cost."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "OpenAI didn't even publish Ultra results for their two main coding benchmarks."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "That should tell you everything."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Avoid Ultra entirely. Full stop."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "━━━━━━━━━━━━━━━━━━"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "## 3-model system that fixes everything"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "You need three agents doing three different jobs."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Not one model doing everything at max power."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Sol Extra High → The Orchestrator"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Plans. Architects. Delegates. Makes the hard decisions."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "This is your main brain. The one that reads your prompt and figures out what needs to happen."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Extra High gives you 58/100 on benchmarks. Max gives you 59/100. One point difference. Three times cheaper."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Extra High is the right call here."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Sol Medium → The Executor"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Writes code. Fixes bugs. Runs tests. Implements the plan."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Sol Medium still beats Claude Fable 5 by 11.4 points on long-running agent workflows."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "At roughly a quarter of the cost."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "It doesn't need to make architectural decisions. It just needs to follow instructions well. Medium does that perfectly."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Luna Extra High → The Scanner"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "File searches. Codebase exploration. Lightweight reads. Evidence gathering."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Luna at Extra High is:"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "→ 1.3x faster than Terra"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "→ 2.5x cheaper than Terra"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "→ Same performance on lightweight tasks"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "This is the sleeper pick most people miss."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "Luna looks cheap on paper ($1/$6 per million tokens) but burns more steps than Terra."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "At Extra High, that step count drops. It becomes the obvious choice for read-only work."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "━━━━━━━━━━━━━━━━━━"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "## Sol + Luna routing trick (48 hours, zero limits hit)"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Here's the exact setup that runs continuously without burning your window:"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "→ Sol Extra High writes the plan"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "→ Luna Extra High executes it"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "→ Sol Extra High reviews the output"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "That's it."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "One loop. No recursive spawning. No Ultra clones burning in the background."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "The person who shared this ran it for 48 hours straight without hitting the 5-hour limit once."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "The reason it works: Sol stays focused on decisions. Luna handles the token-heavy execution work at 2.5x cheaper rates. The total token burn drops dramatically even though you're doing more."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "Your [AGENTS.md](http://AGENTS.md) setting to add right now:"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "> Only spawn subagents when I explicitly ask you to.\nDo not spawn subagents automatically."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "This stops Sol from eagerly spinning up agents on every task."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Add it to your global [AGENTS.md](http://AGENTS.md) and restart Codex."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "━━━━━━━━━━━━━━━━━━"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "## Fix your config.toml in 5 minutes"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "This is the actual file that controls everything."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Codex reads it on startup."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "Set it once. Every session after routes automatically."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Open Codex. Paste this prompt exactly:"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "> Read my current ~/.codex/config.toml and the docs at [https://developers.openai.com/codex/subagents](https://developers.openai.com/codex/subagents) for custom agent definitions."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "> Then do the following:"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "> 1. Create three agent TOML files under ~/.codex/agents/:"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "> fast_scan — for quick searches, codebase exploration, file reads, and lightweight analysis. - model: gpt-5.6-luna - model_reasoning_effort: extra-high - sandbox_mode: read-only - Instructions: gather evidence quickly, return a concise summary, do not edit files."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "> routine_worker — for routine coding, tests, documentation, and bounded fixes. - model: gpt-5.6-sol - model_reasoning_effort: medium - Instructions: implement the assigned task and verify the result."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "> deep_worker — for difficult debugging, architecture, security, and ambiguous multi-step work. - model: gpt-5.6-sol - model_reasoning_effort: extra-high - Instructions: handle complex work carefully, validate assumptions, provide strong verification."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "> 2. Update the [agents] section of my config.toml with this routing policy:"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "> \"Automatically decide whether delegation is useful. Choose fast_scan for lightweight read-only work, routine_worker for normal implementation, and deep_worker for complex or high-risk reasoning. Do not ask the user to choose a model unless the required model is unavailable. Keep simple tasks on the main agent.\""
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "> 3. Make sure max_threads = 6 and max_depth = 1 are set under [agents]."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "> 4. Show me the final config.toml and all three agent files so I can review before you save.\""
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "Codex creates every file. You review. You save. Done."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "━━━━━━━━━━━━━━━━━━"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "## What your 3 agent files look like"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "Codex generates these automatically from the prompt above."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "Here's what they should look like — so you know what to review:"
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "> # ~/.codex/agents/fast-scan.toml\nname = \"fast_scan\"\ndescription = \"Quick searches, codebase exploration, lightweight read-only analysis.\"\nmodel = \"gpt-5.6-luna\"\nmodel_reasoning_effort = \"extra-high\"\nsandbox_mode = \"read-only\"\ndeveloper_instructions = \"\"\"\nGather evidence quickly and return a concise summary.\nDo not edit files.\n\"\"\""
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "> # ~/.codex/agents/routine-worker.toml\nname = \"routine_worker\"\ndescription = \"Routine coding, tests, documentation, and bounded fixes.\"\nmodel = \"gpt-5.6-sol\"\nmodel_reasoning_effort = \"medium\"\ndeveloper_instructions = \"\"\"\nImplement the assigned bounded task and verify the result.\n\"\"\""
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "> # ~/.codex/agents/deep-worker.toml\nname = \"deep_worker\"\ndescription = \"Difficult debugging, architecture, security, and ambiguous multi-step work.\"\nmodel = \"gpt-5.6-sol\"\nmodel_reasoning_effort = \"extra-high\"\ndeveloper_instructions = \"\"\"\nHandle complex work carefully, validate assumptions,\nand provide strong verification.\n\"\"\""
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "> # ~/.codex/config.toml — [agents] section\n[agents]\nmax_threads = 6\nmax_depth = 1\nrouting_policy = \"\"\"\nAutomatically decide whether delegation is useful.\nChoose fast_scan for lightweight read-only work,\nroutine_worker for normal implementation,\nand deep_worker for complex or high-risk reasoning.\nDo not ask the user to choose a model.\nKeep simple tasks on the main agent.\n\"\"\""
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "max_depth = 1 is critical."
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "It stops subagents from spawning their own subagents."
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "One level of delegation. No recursive spawning. No runaway burns."
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "━━━━━━━━━━━━━━━━━━"
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "## How to write prompts that don't burn limits"
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "The model will keep going."
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "And going."
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "And going."
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "5.6 can complete tasks end to end without stopping. That's mostly good."
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "But without clear stop points, it overshoots. Rewrites things it didn't need to. Burns through 15% of your window on a task that needed 3%."
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "Add stop points to every prompt:"
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "For planning tasks:"
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "> Build this new feature.\n\nStart by writing a plan only.\nWhen the plan is done, stop and ask for my feedback.\nDo not write any code yet."
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "For implementation tasks:"
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "> The plan looks great. Build it out now.\n\nUse computer use to test as you go.\nKeep going until tests pass and you're satisfied.\nOpen a PR when done.\nStop after the PR is open. I'll handle reviews from there."
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "For debugging:"
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "> Fix the bug in auth.ts.\n\nRead the file first. Write your diagnosis.\nStop and show me the diagnosis before making changes.\nI'll confirm before you proceed."
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "The pattern: tell it exactly when to stop."
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "Not vague. Not \"use your judgment.\""
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "Explicit checkpoints. Clear handoffs back to you."
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "━━━━━━━━━━━━━━━━━━"
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "## Effort level guide"
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "Not all tasks need the same horsepower."
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "→ Low / Medium — routine tasks, simple fixes, documentation, tests"
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "→ High — features, multi-file changes, debugging"
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "→ Extra High — architecture decisions, security reviews, complex multi-step work"
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "→ Max — save for genuinely hard problems you've already failed at"
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "→ Ultra — avoid. Always."
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "The default for most developers: High."
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "It's plenty capable. Subagents on High are \"not too bad\" on burn."
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "The daily driver recommendation from the Codex team: Sol Medium."
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "Sol Medium beats Claude Fable 5 on agent benchmarks. At a fraction of the price."
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "You do not need extra high for everything."
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "> Effort level cheat sheet:\n\nSimple fix     → Sol Low or Medium\nNew feature    → Sol High\nHard problem   → Sol Extra High\nFast scan      → Luna Extra High\nNever          → Ultra"
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "━━━━━━━━━━━━━━━━━━"
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "## Benchmark numbers that explain everything"
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "Sol Extra High vs Max: 58 vs 59 points. One point. Three times cheaper. Use Extra High."
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "Sol Medium vs Fable 5: Sol Medium wins by 11.4 points on agent workflows. At 4x lower cost."
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "Luna Extra High vs Terra: Same performance. 1.3x faster. 2.5x cheaper. Use Luna."
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "Ultra vs Extra High: 3.1 extra points. 3x more expensive. OpenAI didn't even publish Ultra's coding results. Use Extra High."
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "The pattern: one tier down = same quality, dramatically cheaper."
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "Most developers are running one or two tiers too high on everything."
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "That's the entire reason limits disappear in 4 hours."
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "Drop one tier. Keep the same output. Double your active window."
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "━━━━━━━━━━━━━━━━━━"
+  },
+  {
+   "i": 153,
+   "kind": "text",
+   "text": "## Before and after"
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "Before this setup:"
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "→ Sol Ultra running everything"
+  },
+  {
+   "i": 156,
+   "kind": "text",
+   "text": "→ Subagents cloning parent model and effort"
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "→ 3 subagents = 3 Sol Ultra instances burning simultaneously"
+  },
+  {
+   "i": 158,
+   "kind": "text",
+   "text": "→ 5-hour window gone in 90 minutes"
+  },
+  {
+   "i": 159,
+   "kind": "text",
+   "text": "→ No context on what burned it"
+  },
+  {
+   "i": 160,
+   "kind": "text",
+   "text": "After this setup:"
+  },
+  {
+   "i": 161,
+   "kind": "text",
+   "text": "→ Sol Extra High as orchestrator"
+  },
+  {
+   "i": 162,
+   "kind": "text",
+   "text": "→ Sol Medium for implementation"
+  },
+  {
+   "i": 163,
+   "kind": "text",
+   "text": "→ Luna Extra High for scanning"
+  },
+  {
+   "i": 164,
+   "kind": "text",
+   "text": "→ max_depth = 1 stopping recursive spawning"
+  },
+  {
+   "i": 165,
+   "kind": "text",
+   "text": "→ [AGENTS.md](http://AGENTS.md) telling Sol not to spawn agents automatically"
+  },
+  {
+   "i": 166,
+   "kind": "text",
+   "text": "→ Stop points in every prompt controlling how far the model goes"
+  },
+  {
+   "i": 167,
+   "kind": "text",
+   "text": "Result: 48 hours of continuous work. Zero limit hits."
+  },
+  {
+   "i": 168,
+   "kind": "text",
+   "text": "Same $200 plan. Completely different experience."
+  },
+  {
+   "i": 169,
+   "kind": "text",
+   "text": "━━━━━━━━━━━━━━━━━━"
+  },
+  {
+   "i": 170,
+   "kind": "text",
+   "text": "## Full setup checklist"
+  },
+  {
+   "i": 171,
+   "kind": "text",
+   "text": "Do these five things right now:"
+  },
+  {
+   "i": 172,
+   "kind": "text",
+   "text": "→ 1. Open [AGENTS.md](http://AGENTS.md). Add: \"Only spawn subagents when I explicitly ask you to.\""
+  },
+  {
+   "i": 173,
+   "kind": "text",
+   "text": "→ 2. Paste the config.toml prompt into Codex. Let it create the 3 agent files."
+  },
+  {
+   "i": 174,
+   "kind": "text",
+   "text": "→ 3. Set max_depth = 1 and max_threads = 6 in your config.toml."
+  },
+  {
+   "i": 175,
+   "kind": "text",
+   "text": "→ 4. Switch your default effort to Sol High. Not Ultra. Not Extra High for everything."
+  },
+  {
+   "i": 176,
+   "kind": "text",
+   "text": "→ 5. Add explicit stop points to every long-running prompt."
+  },
+  {
+   "i": 177,
+   "kind": "text",
+   "text": "Takes 10 minutes."
+  },
+  {
+   "i": 178,
+   "kind": "text",
+   "text": "Saves you hours of burned limits every single week."
+  },
+  {
+   "i": 179,
+   "kind": "text",
+   "text": "━━━━━━━━━━━━━━━━━━"
+  },
+  {
+   "i": 180,
+   "kind": "text",
+   "text": "## One more thing"
+  },
+  {
+   "i": 181,
+   "kind": "text",
+   "text": "Spend time in ~/.codex and ~/.claude."
+  },
+  {
+   "i": 182,
+   "kind": "text",
+   "text": "These directories are where the real power lives."
+  },
+  {
+   "i": 183,
+   "kind": "text",
+   "text": "Custom agents. Routing policies. Model preferences. Default instructions."
+  },
+  {
+   "i": 184,
+   "kind": "text",
+   "text": "Most people never open them."
+  },
+  {
+   "i": 185,
+   "kind": "text",
+   "text": "The developers getting the most out of Codex right now?"
+  },
+  {
+   "i": 186,
+   "kind": "text",
+   "text": "They've made changes that felt stupid and were surprised how much it mattered."
+  },
+  {
+   "i": 187,
+   "kind": "text",
+   "text": "Experiment. Adjust. Monitor your usage through the Codex dashboard."
+  },
+  {
+   "i": 188,
+   "kind": "text",
+   "text": "Small config changes compound into dramatically different token burn rates."
+  },
+  {
+   "i": 189,
+   "kind": "text",
+   "text": "This is the most fun time to be building with AI."
+  },
+  {
+   "i": 190,
+   "kind": "text",
+   "text": "The tools reward the people who actually dig in."
+  },
+  {
+   "i": 191,
+   "kind": "text",
+   "text": "━━━━━━━━━━━━━━━━━━"
+  },
+  {
+   "i": 192,
+   "kind": "text",
+   "text": "If this saved your limits:"
+  },
+  {
+   "i": 193,
+   "kind": "text",
+   "text": "→ Repost so other Codex Pro users see it before they burn another window"
+  },
+  {
+   "i": 194,
+   "kind": "text",
+   "text": "→ Follow @sairahul1 for more AI system breakdowns"
+  },
+  {
+   "i": 195,
+   "kind": "text",
+   "text": "→ Bookmark this — the config prompt works, paste it tonight"
+  },
+  {
+   "i": 196,
+   "kind": "text",
+   "text": "Subscribe to [theaibuilders.co](http://theaibuilders.co) for more such interesting articles"
+  },
+  {
+   "i": 197,
+   "kind": "text",
+   "text": "I write about AI, building products, and systems that work without you."
+  }
+ ]
+}

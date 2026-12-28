@@ -1,0 +1,486 @@
+{
+ "id": "2085005175228616724",
+ "title": "Claude Graph Engineering 101",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "## A practical guide to graph engineering: wtf is a graph & how do I deploy one today?"
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Over the past month, graph engineering has taken 𝕏 by storm - and for good reason. It's the next logical step to loop engineering."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "In this article, I'm breaking down exactly why loops fall apart at scale, what graph engineering actually is, and how to build one yourself."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Table of Contents"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "I: The Problem With Loops"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "II: wtf is a Graph?"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "III: How to Build a Graph"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "IV: Final Tips"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "This is one of the highest-leverage things you can learn right now - be sure to bookmark this so you don't lose it."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "## l: The Problem With Loops"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "A quick intro to loops"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "In case you're unfamiliar, \"loops\" allow AI agents to complete tasks end-to-end on their own."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "For the last couple of years, using AI worked like this:"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "You send a prompt → AI replies → You read it → You re-prompt"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "This is classic prompt engineering - where you're the one running every step of the process for getting AI outputs."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Loop engineering automates this entire process."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Instead of typing message after message, you set up a goal once, and the AI keeps working on it by itself."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "The problem with loops is that once the work gets complex, they very easily hit a wall."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "A traditional agent loop runs four phases in order:"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Observe → Act  → Verify → Repeat"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "All actions happen one step at a time. That's the whole design, and it's also the whole problem."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Loops can't run things in parallel, and this is the biggest limitation."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "For example: if your task has four independent pieces of research, a loop does them one after another."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "The reality is, work isn't linear like loop engineering structures it. Real work has branches, dependencies, things that could happen simultaneously, and things that genuinely have to wait."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "In theory, building loops that can work concurrently is the next logical step to loop engineering - aka graph engineering."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "## II: wtf is a graph?"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Understanding graph engineering (explain like I'm 5)"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Where did graph engineering come from?"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Graphs as a term exploded on 𝕏 when Peter Steinberger (creator of OpenClaw) posted this tweet."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Within days, there were competing definitions, a wave of copycat posts, and even a fabricated study claiming a Stanford grant that never existed."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "I like to think of graphs as the fourth step in a progression you've probably lived through:"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "2023 → prompt engineering"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "2025 → context engineering"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "June 2026 → loop engineering"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "July 2026 →  graph engineering"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "wtf is a graph?"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Think of graph engineering as designing your AI workflow as a network rather than a line."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Instead of one agent working through steps in order, you build a structure."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Nodes then do specific jobs, connected by paths with conditions attached."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Work branches out, runs in parallel, then converges."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "What a graph actually looks like"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Here's the most common shape (and the one that went viral when people started posting about graphs):"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "- A planner node defines the task."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "- A worker node does it."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "- Three reviewer nodes run at the same time. One checks security, one checks logic, one checks style."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "- A synthesizer node collects all three reviews."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "- A gate decides: pass, and it goes to output. Fail, and it routes back to the worker."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "This is essentially the same work as a loop, but with a fraction of the time needed to complete the task since multiple loops are running at once."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "This type of graph structure is why you've probably seen many viral \"graph\" images floating around like the ones below:"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "This is a relatively accurate and simple way to physically visualize graphs. They are essentially just tasks branching off of nodes that run concurrently."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "So, how do you actually build and implement graphs into real AI workflows for better productivity?"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "## III: How to Build a Graph"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "The good news is, you don't need to be technical to understand and implement effective graphs."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "There is a very specific step-by-step process that anyone can use to start deploying graphs:"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "Step 1: Audit your current loops"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Before changing anything, look at what you already run."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "For each workflow, ask yourself:"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "- How many steps does this take?"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "- Where do my loops retry most often?"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "- How long does it take to finish, and what does it cost to complete tasks?"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "This audit process is to find bottlenecks in your existing loops. Once you clearly define 1-2 bottlenecks, you can move on to step two:"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Step 2: Find what can run in parallel"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Go through your audit and ask one question of every step:"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Does this depend on another step's output?"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "If the answer is no, it's a candidate for parallel execution."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "The patterns that I've found come up most:"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "- Research tasks"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "- Styling/design"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "- Logic/strategy"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "These tasks can often run on their own and aren't dependent on a prior output like a verification would be."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "Step 3: Physically draw the graph"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "You can use a tool like the Excalidraw MCP for this step, or literally hand-draw how you envision your graph being deployed."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "A real example\n\nLet's say the task is: research five competitors and produce a positioning report.\n\nAs a loop, that runs one competitor at a time. Research the first, then the second, then the third, then write everything up, and if the write-up is weak, start the whole thing again.\n\nAs a graph, it looks like this:\n\nPlanner node → Reads the brief and defines what needs finding for \neach competitor"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "Five research nodes → One per competitor\n\nSynthesizer node → Collects all five research outputs and writes \nthe positioning report\n\nReview node → Checks the report against the original brief"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "Step 4. Graph prompt"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "Next, go ahead and take a screenshot of your graph, and send it to Claude with this prompt:"
+  },
+  {
+   "i": 86,
+   "kind": "markdown",
+   "text": "```\nGRAPH PROMPT\n\n\"Run this as a graph, not a sequence.\n\n1. Plan: define what to research for each competitor - pricing, \npositioning, features, recent launches.\n\n2. Dispatch 5 subagents IN PARALLEL, one per competitor. Do not \nrun these sequentially.\n\n3. Synthesize: collect all 5 outputs into a single positioning \nreport.\n\n4. Review: check the report against the brief for coverage, \nsourcing, and whether it answers the question.\n\n5. Gate: if the review fails, route feedback back to the specific \nnode that caused it. Do not re-run the whole graph.\n\nTell me which nodes ran, in what order, and what each returned.\"\n```"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "To be clear, the mechanism used here is subagents. A graph is just what you get when you give those subagents defined roles, dispatch them in parallel, and write a rule for where failures go."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "For most people, this four-step framework will work perfectly for deploying graphs in Claude and even Codex."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "Of course, you can make this significantly more complex by adding nodes/agents and getting very specific with the failure rules, success criteria, and so on."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "## IV: Final Tips"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "A few tips worth knowing before you start deploying graphs:"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "- Start smaller than you think: My recommendation is to start with three to five nodes."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "- Graphs are faster, not always cheaper (just keep this in mind)"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "- Not everything needs a graph: /loop in Claude is still a very helpful command and worth running. Graphs are best when you value time and speed > cost."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "- Be specific about your connections: As always, be specific in your drawings/descriptions about each agent's role. This ensures you deploy the best graphs possible."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "- Draw: I've really found drawing graphs to be helpful. As mentioned above, you can connect the Excalidraw MCP and prompt Claude to draw/visualize graphs for you. Then, all you have to do is deploy the visual with the prompt above. Much better than trying to explain in words what you need."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "## Closing Out"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "I hope you found this simple and practical guide to graph engineering helpful."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "In future articles, I might dive deeper into graph engineering, but this is a good starting place for most of you."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "If you enjoy AI content in a written format, feel free to subscribe to my free AI newsletter."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "Every Wednesday, I send a practical AI guide you can implement. Whether it's a cool AI workflow or a prompting guide, I try to cover the things I'm actually using in AI each week."
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "Sign up & visit the most recent publication here:"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "https://newsletter.aiedgehq.co/"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "100% free, no spam ever & unsub anytime"
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "Lastly, be sure to follow me here @aiedge_ for weekly article uploads.💙"
+  }
+ ]
+}

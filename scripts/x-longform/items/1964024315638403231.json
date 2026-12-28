@@ -1,0 +1,451 @@
+{
+ "id": "1964024315638403231",
+ "title": "How to build with Nano Banana: Complete Developer Tutorial",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "From @patloeber: Google has recently released [Gemini 2.5 Flash Image](https://developers.googleblog.com/en/introducing-gemini-2-5-flash-image/), a powerful new model for image generation and editing, also known by its codename, Nano Banana. This model introduces state-of-the-art capabilities for creating and manipulating images, unlocking a wide range of new applications."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "This guide provides a comprehensive walkthrough for developers looking to integrate Gemini 2.5 Flash Image aka Nano Banana into their applications using the [Gemini Developer API](https://ai.google.dev/gemini-api/docs)."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "This guide will cover:"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "1. Using Nano Banana in AI Studio"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "1. Project setup"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "1. Image creation"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "1. Image editing"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "1. Photo restoration"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "1. Multiple input images"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "1. Conversational image editing"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "1. Best practices and effective prompting"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "1. Community examples and inspiration"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "1. Resources"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Here's an example of what you'll build in this tutorial:"
+  },
+  {
+   "i": 14,
+   "kind": "markdown",
+   "text": "```python\nprompt = \"Restore and colorize this image from 1932\"\n\nresponse = client.models.generate_content(\n    model=\"gemini-2.5-flash-image-preview\",\n    contents=[prompt, image],\n)\n```"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Let's get started!"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "# 1. Using Nano Banana in Google AI Studio"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "While end-users can access Nano Banana in the [Gemini app](https://gemini.google.com/), the best environment for developers to prototype and test prompts is [Google AI Studio](https://aistudio.google.com/). AI Studio is a playground to experiment with all available AI models before writing any code, and it's also the entry point for building with the Gemini API."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "You can use Nano Banana free of charge within AI Studio. To get started, go to [aistudio.google.com](https://aistudio.google.com/), sign in with your Google account, and select Nano Banana from the model picker."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "For direct access, use this link to start a new session with the model: [ai.studio/banana](https://ai.studio/banana)"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "> Tip: You can also vibe code Nano Banana web apps directly in AI Studio at [ai.studio/apps](https://ai.studio/apps), or explore the code and remix one of the [existing apps](https://ai.studio/apps/bundled/pixshop)."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "# 2. Project setup"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "To follow this guide, you will need the following:"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "- An API key from [Google AI Studio](https://aistudio.google.com/)."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "- Billing set up for your project."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "- The Google Gen AI SDK for [Python](https://github.com/googleapis/python-genai) or [JavaScript/TypeScript](https://github.com/googleapis/js-genai)."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "## Step A: Generate an API Key"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Follow these steps:"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "- In Google AI Studio, click Get API key in the left navigation panel."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "- On the next page, click Create API key."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "- Select an existing Google Cloud project or create a new one. This project is used to manage billing for API usage."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Once the process is complete, your API key will be displayed. Copy and store it securely."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "## Step B: Enable Billing"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "While prototyping in AI Studio is free, using the model via the API is a paid service. You must enable billing on your Google Cloud project."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "In the API key management screen, click Set up billing next to your project and follow the on-screen instructions."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "How much does Nano Banana cost?"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Image generation with Nano Banana costs $0.039 per image *. For $1, you can generate approximately 25 images."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "> * The official pricing is $0.30/1M input tokens and $30/1M output tokens. A standard 1024x1024px output image consumes 1290 tokens, which equates to $0.039 per image. For details, refer to the [Gemini 2.5 Flash Image pricing table](https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-flash-image-preview)."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "## Step C: Install the SDK"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Choose the SDK for your preferred language."
+  },
+  {
+   "i": 44,
+   "kind": "markdown",
+   "text": "```python\npip install -U google-genai\n# Install the Pillow library for image manipulation\npip install Pillow\n\n```"
+  },
+  {
+   "i": 45,
+   "kind": "markdown",
+   "text": "```javascript\nnpm install @google/genai\n```"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "> The following examples use the Python SDK for demonstration. Equivalent code snippets to use Nano Banana in JavaScript are provided in this [GitHub Gist](https://gist.github.com/patrickloeber/0f46c39d86e83c9c9cb16440b2655353)."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "# 3. Image Generation from Text"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Use Nano Banana to generate one or more images from a descriptive text prompt. Use the model ID gemini-2.5-flash-image-preview for all API requests."
+  },
+  {
+   "i": 50,
+   "kind": "markdown",
+   "text": "```python\nfrom google import genai\nfrom PIL import Image\nfrom io import BytesIO\n\n# Configure the client with your API key\nclient = genai.Client(api_key=\"YOUR_API_KEY\")\n\nprompt = \"\"\"Create a photorealistic image of an orange cat\nwith a green eyes, sitting on a couch.\"\"\"\n\n# Call the API to generate content\nresponse = client.models.generate_content(\n    model=\"gemini-2.5-flash-image-preview\",\n    contents=prompt,\n)\n\n# The response can contain both text and image data.\n# Iterate through the parts to find and save the image.\nfor part in response.candidates[0].content.parts:\n    if part.text is not None:\n        print(part.text)\n    elif part.inline_data is not None:\n        image = Image.open(BytesIO(part.inline_data.data))\n        image.save(\"cat.png\")\n\n```"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "The model is multimodal, so the response is structured as a list of parts that can contain interleaved text and image data (inline_data). The code above iterates through these parts to extract and save the generated image."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "# 4. Image Editing with Text and Image Inputs"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Provide an existing image along with a text prompt to perform edits. The model excels at maintaining character and content consistency from the input image."
+  },
+  {
+   "i": 56,
+   "kind": "markdown",
+   "text": "```python\nfrom google import genai\nfrom PIL import Image\nfrom io import BytesIO\n\nclient = genai.Client(api_key=\"YOUR_API_KEY\")\n\nprompt = \"\"\"Using the image of the cat, create a photorealistic,\nstreet-level view of the cat walking along a sidewalk in a\nNew York City neighborhood, with the blurred legs of pedestrians\nand yellow cabs passing by in the background.\"\"\"\n\nimage = Image.open(\"cat.png\")\n\n# Pass both the text prompt and the image in the 'contents' list\nresponse = client.models.generate_content(\n    model=\"gemini-2.5-flash-image-preview\",\n    contents=[prompt, image],\n)\n\nfor part in response.candidates[0].content.parts:\n    if part.text is not None:\n        print(part.text)\n    elif part.inline_data is not None:\n        image = Image.open(BytesIO(part.inline_data.data))\n        image.save(\"cat2.png\")\n\n```"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "# 5. Photo restoration with Nano Banana"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "One of the model's powerful applications is photo restoration. With a simple prompt, it can restore and colorize old photographs with impressive results."
+  },
+  {
+   "i": 61,
+   "kind": "markdown",
+   "text": "```python\nfrom google import genai\nfrom PIL import Image\nfrom io import BytesIO\n\nclient = genai.Client(api_key=\"YOUR_API_KEY\")\n\nprompt = \"Restore and colorize this image from 1932\"\n\nimage = Image.open(\"lunch.jpg\")  # \"Lunch atop a Skyscraper, 1932\"\n\nresponse = client.models.generate_content(\n    model=\"gemini-2.5-flash-image-preview\",\n    contents=[prompt, image],\n)\n\nfor part in response.candidates[0].content.parts:\n    if part.text is not None:\n        print(part.text)\n    elif part.inline_data is not None:\n        image = Image.open(BytesIO(part.inline_data.data))\n        image.save(\"lunch-restored.png\")\n\n```"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "# 6. Working with Multiple Input Images"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "You can provide multiple images as input for more complex editing tasks."
+  },
+  {
+   "i": 66,
+   "kind": "markdown",
+   "text": "```python\nfrom google import genai\nfrom PIL import Image\nfrom io import BytesIO\n\nclient = genai.Client(api_key=\"YOUR_API_KEY\")\n\nprompt = \"Make the girl wear this t-shirt. Leave the background unchanged.\"\n\nimage1 = Image.open(\"girl.png\")\nimage2 = Image.open(\"tshirt.png\")\n\nresponse = client.models.generate_content(\n    model=\"gemini-2.5-flash-image-preview\",\n    contents=[prompt, image1, image2],\n)\n\nfor part in response.candidates[0].content.parts:\n    if part.text is not None:\n        print(part.text)\n    elif part.inline_data is not None:\n        image = Image.open(BytesIO(part.inline_data.data))\n        image.save(\"girl-with-tshirt.png\")\n\n```"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "# 7. Conversational Image Editing"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "For iterative refinement, you can use a chats session to maintain context across multiple requests. This allows you to edit images conversationally."
+  },
+  {
+   "i": 71,
+   "kind": "markdown",
+   "text": "```python\nfrom google import genai\nfrom PIL import Image\nfrom io import BytesIO\n\nclient = genai.Client(api_key=\"YOUR_API_KEY\")\n\n# Create a chat\nchat = client.chats.create(\n    model=\"gemini-2.5-flash-image-preview\"\n)\n\n# Make the first image edit\nresponse1 = chat.send_message(\n    [\n        \"Change the cat to a bengal cat, leave everything else the same\",\n        Image.open(\"cat.png\"),\n    ]\n)\n# display / save image...\n\n# Continue chatting and editing\nresponse2 = chat.send_message(\"The cat should wear a funny party hat\")\n# display / save image...\n\n```"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "> Tip: If you notice image features starting to degrade or \"drift\" after many conversational edits, it's best to start a new session with the latest image and a more detailed, consolidated prompt to maintain high fidelity."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "# 8. Best Practices and prompting tips for Nano Banana"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "To achieve the best results with Nano Banana, follow these prompting guidelines:"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "- Be Hyper-Specific: The more detail you provide about subjects, colors, lighting, and composition, the more control you have over the output."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "- Provide Context and Intent: Explain the purpose or desired mood of the image. The model's understanding of context will influence its creative choices."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "- Iterate and Refine: Don't expect perfection on the first try. Use the model's conversational ability to make incremental changes and refine your image."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "- Use Step-by-Step Instructions: For complex scenes, break your prompt into a series of clear, sequential instructions."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "- Use Positive Framing: Instead of negative prompts like \"no cars,\" describe the desired scene positively: \"an empty, deserted street with no signs of traffic.\""
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "- Control the Camera: Use photographic and cinematic terms to direct the composition, such as \"wide-angle shot\", \"macro shot\", or \"low-angle perspective\"."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "For a deeper dive into best practices, review the official blog post on [prompting best practices](https://developers.googleblog.com/en/how-to-prompt-gemini-2-5-flash-image-generation-for-the-best-results/) and the [prompting guide](https://ai.google.dev/gemini-api/docs/image-generation#prompt-guide) in the documentation."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "# 9. Community Examples and Inspiration"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "Explore what the community is building with Nano Banana:"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "- Shifting camera perspective by @henrydaubrez: [X post](https://x.com/henrydaubrez/status/1960382130107580739)"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "- Few-shot learning for consistent character design by @multimodalart: [X post](https://x.com/multimodalart/status/1960466141035528428)"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "- \"What does the red arrow see\" Google Maps transforms by @tokumin: [X post](https://x.com/tokumin/status/1960583251460022626)"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "- Generating images from stick figure annotations by @yachimat_manga: [X post](https://x.com/yachimat_manga/status/1960471174758195494)"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "- Creating 3D models from still images by @deedydas: [X post](https://x.com/deedydas/status/1960523596054585593)"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "- Generating location-based AR experiences by @bilawalsidhu: [X post](https://x.com/bilawalsidhu/status/1960529167742853378)"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "- Converting a 2D map into a 3D graphic by @demishassabis: [X post](https://x.com/demishassabis/status/1961077016830083103)"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "# 10. Resources and Next Steps"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "This guide has covered the fundamentals of building with Nano Banana aka Gemini 2.5 Flash Image. You've learned how to set up your environment, generate and edit images, and apply advanced techniques. Now you're ready to start incorporating these powerful capabilities into your own projects."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "For further reading, check out the official resources:"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "- [Google AI Studio](https://aistudio.google.com/)"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "- [Gemini API docs](https://ai.google.dev/gemini-api/docs)"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "- [Nano Banana Gemini API docs](https://ai.google.dev/gemini-api/docs/image-generation)"
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "- [How to prompt Gemini 2.5 Flash Image Generation for the best results](https://developers.googleblog.com/en/how-to-prompt-gemini-2-5-flash-image-generation-for-the-best-results/)"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "- [Nano Banana docs prompting guide](https://ai.google.dev/gemini-api/docs/image-generation#prompt-guide)."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "- [Pixshop app](https://ai.studio/apps/bundled/pixshop) in AI Studio"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "If you're building something cool with this, I'd love to see it! Feel free to DM or tag me on X: [@patloeber](https://x.com/patloeber)."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "[Original post at [Dev.to](https://dev.to/googleai/how-to-build-with-nano-banana-complete-developer-tutorial-646)]"
+  }
+ ]
+}

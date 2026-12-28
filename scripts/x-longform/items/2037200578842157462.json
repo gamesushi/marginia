@@ -1,0 +1,366 @@
+{
+ "id": "2037200578842157462",
+ "title": "Harness Engineering: Why the Best AI Engineers in 2026 Stopped Writing Code",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "A researcher tested the same AI model on the same coding benchmark twice. The first time, it scored 42%. The second time, it scored 78%. Same model. Same test. Same everything."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "The only thing that changed was the harness."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Not the prompts. Not the model. Not the temperature setting. The harness — the system of rules, tools, skills, memory files, and feedback loops that wraps around the AI and tells it how to behave."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "This is the most important finding in AI-assisted development right now. And almost nobody outside of a few engineering teams is talking about it."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "LangChain proved the same thing independently. Their coding agent went from outside the top 30 to the top 5 on Terminal Bench 2.0 by changing nothing about the model. They only changed the harness. OpenAI proved it too. Their Codex team built a production application with over one million lines of code where zero lines were written by human hands. The engineers did not write code. They designed the harness."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "The skill of designing these harnesses has a name now: harness engineering. It was coined weeks ago. It is already getting traction on YouTube and in engineering blogs. But there is almost zero mainstream coverage. Most developers have never heard the term."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "That is about to change. And the developers who learn it first will have a career advantage that is extremely hard to replicate."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "This is the complete guide. What harness engineering is. Why it matters more than the model you use. How to start doing it today. And why it is the $0 skill that will make you irreplaceable."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "# What harness engineering actually means"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Let me make this as simple as possible."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "When you use an AI coding agent like Claude Code, Cursor, or Codex, the AI model is only one part of the system. The model is the brain. But the brain needs instructions. It needs tools. It needs rules. It needs memory. It needs feedback loops that catch mistakes before they ship."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "All of that stuff around the model? That is the harness."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Think of it like horse riding. The horse is powerful. But without reins, a saddle, and a bit, the horse goes wherever it wants. The harness is what channels that power in the direction you need."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "An AI coding agent is the same. The model is powerful. But without a properly designed harness, it guesses, it drifts, it makes the same mistakes over and over, and it produces code that looks impressive but breaks in production."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Harness engineering is the practice of designing and configuring that harness so your AI coding agent never makes the same mistake twice."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Mitchell Hashimoto, the creator of Terraform and one of the most respected engineers in the industry, defined it this way: \"Anytime you find an agent makes a mistake, you take the time to engineer a solution such that the agent never makes that mistake again.\""
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "That is the entire philosophy in one sentence. Do not pray for better models. Fix the system around the model."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "# The five levers of a coding agent harness"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Every coding agent has five configuration points you can adjust. These are your levers. Pull the right ones and the same model produces dramatically better code."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "## 1. The system prompt (CLAUDE.md / AGENTS.md)"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "This is a markdown file at the top of your repository that gets injected into the agent's context at the start of every session. It tells the agent what your codebase is about, what conventions to follow, and what to avoid."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Most people either skip this file entirely or let the AI generate it. Both are mistakes. An ETH Zurich study tested 138 agent files across different repositories and found that AI-generated ones actually hurt performance while costing 20% more in tokens. Human-written ones helped, but only when they were concise and specific."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "The rule: keep it under 60 lines. Include only universal instructions that apply to every task. No directory listings (the agent can discover structure on its own). No conditional rules (\"if doing X, then Y\" creates confusion). Just the essentials: your tech stack, your testing commands, your coding conventions, and your hard rules."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "## 2. Skills (progressive disclosure of knowledge)"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Skills are instruction files that the agent loads only when the task matches. Instead of stuffing everything into your system prompt, you break your knowledge into focused modules that the agent discovers as needed."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "For example, you might have a skill for database migrations, another for API endpoint creation, and another for frontend component patterns. When the agent encounters a migration task, it loads the migration skill automatically. The rest stay out of the context window."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "This is called progressive disclosure. The agent starts with minimal context and pulls in more as it needs it. This keeps the context window clean and prevents the agent from getting confused by irrelevant instructions."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "## 3. MCP servers (tools and capabilities)"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Model Context Protocol servers extend what your agent can do beyond reading files and running commands. They can connect your agent to Linear for issue tracking, Sentry for error monitoring, your database for live queries, or any other external system."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "But here is the warning: every MCP tool you connect adds to your agent's system prompt. Too many tools create what the HumanLayer team calls \"tool thrash\" — the agent wastes time deciding which tool to use instead of doing the work. Start with two or three. Add more only when you hit a real limitation."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "## 4. Sub-agents (context firewalls)"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "This is the lever most people misunderstand. Sub-agents are not about having a \"frontend engineer\" agent and a \"backend engineer\" agent. That does not work. The HumanLayer team tried it and abandoned it."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Sub-agents work as context firewalls. When your main agent encounters a task that would fill up its context window with intermediate noise, it delegates that task to a sub-agent. The sub-agent runs in its own isolated context, does the work, and sends back only the result. None of the intermediate steps pollute the parent thread."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "This is how you keep your main agent in the \"smart zone.\" Research from Chroma shows that AI models perform measurably worse at longer context lengths. Sub-agents let you break big problems into small, focused sessions where the model stays sharp."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "## 5. Hooks (automated checkpoints)"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Hooks are scripts that run automatically at specific points in the agent's workflow. They add deterministic control to a non-deterministic system."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "For example, a pre-commit hook can run your linter before the agent commits code. A pre-completion hook can force the agent to run tests before declaring a task finished. A loop-detection hook can catch the agent when it starts making the same edit over and over."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "LangChain built a \"PreCompletionChecklistMiddleware\" that intercepts the agent before it finishes any task and forces a verification pass against the original requirements. That single hook was one of the biggest performance gains in their entire harness."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "# Why the harness matters more than the model"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "This is the part most developers get wrong. They spend hours debating Claude versus GPT versus Gemini. They chase every new model release. They believe the next version will fix everything."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "The data says otherwise."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "A researcher demonstrated in March 2026 that the same AI model can swing from 42% to 78% accuracy based solely on the surrounding harness. That is nearly double the performance. No model upgrade in history has delivered a 2x improvement. But a well-designed harness does it routinely."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "LangChain proved the same thing on the industry-standard Terminal Bench 2.0 benchmark. Same model. Different harness. Jumped from outside the top 30 to the top 5."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "OpenAI's own Codex team said it directly: \"When the agent struggles, we treat it as a signal. We identify what is missing — tools, guardrails, documentation — and feed it back into the repository.\" They do not switch models. They fix the harness."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "The model is the engine. The harness is the steering, the brakes, and the road. You can have the most powerful engine in the world. Without steering, it crashes."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "# How to start harness engineering today ($0 required)"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "You do not need new tools. You do not need a course. You do not need to change your AI coding agent. You need to change how you respond when it fails."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "## Step 1: Change your failure reflex"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Old reflex: the agent makes a mistake, you fix it manually and move on."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "New reflex: the agent makes a mistake, you ask \"how do I make sure it never makes this mistake again?\" Then you encode the fix into your harness."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "That is the entire mindset shift. Every failure is a signal that something is missing from your harness. Find what is missing. Add it. Move on. The agent will never fail that way again."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "## Step 2: Write a concise CLAUDE.md / AGENTS.md"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Create a markdown file at the root of your repository. Keep it under 60 lines. Include your tech stack, your testing commands, your hard rules (\"never delete migration files,\" \"always run tests before committing,\" \"use TypeScript strict mode\"), and nothing else. No directory maps. No conditional logic. No AI-generated content."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "## Step 3: Build your first skill"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Identify a repeating pattern in your codebase. API endpoint creation. Database migration. Component scaffolding. Write a focused instruction file that explains how to do it correctly, including edge cases and common mistakes. Save it as a skill. The agent loads it automatically when the pattern matches."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "## Step 4: Add one hook"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Start with a pre-commit hook that runs your linter and your test suite. If the agent tries to commit code that fails either check, the hook catches it before it reaches your repository. One hook. Enormous impact."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "## Step 5: Use sub-agents for context-heavy tasks"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "When you notice the agent losing coherency on a long task, break it into sub-tasks. Delegate each sub-task to a sub-agent. Let the sub-agent do the work in isolation and return only the result. Your main thread stays clean."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "## Step 6: Iterate weekly"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Every Friday, review the failures from the week. For each one, add one rule, one skill, or one hook to your harness. Five minutes of harness engineering per failure. Over time, your harness accumulates fixes. Your agent gets more reliable every week. Not because the model improved. Because your system improved."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "# The career moat nobody sees coming"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "Here is why this matters for your career."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "AI models are commoditizing. Every company has access to the same frontier models. Claude, GPT, Gemini — they are all available to everyone. The model is not a competitive advantage anymore."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "But a well-engineered harness is. It is specific to your codebase. It is specific to your team's patterns. It is specific to your domain's edge cases. It cannot be copied by downloading a model. It is built through weeks and months of encoding real-world failures into a system that learns from them."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "The developers who can design these harnesses are the ones companies cannot replace. Not because they write the best code. Because they design the systems that let AI write the best code."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "OpenAI said it explicitly: the engineer's job is no longer to write code. It is to design environments, specify intent, and build feedback loops that allow agents to do reliable work."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "That is harness engineering. And the developers who learn it now, while the term is still new, while the discipline is still forming, will have a two-year head start on everyone who waits."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "Prompt engineering was the skill of 2023. Context engineering was the skill of 2025. Harness engineering is the skill of 2026."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "It costs $0 to learn. It requires no new tools. It is available to every developer with access to a coding agent."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "The only question is whether you start engineering your harness today, or whether you keep praying for the next model release to fix everything."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "The data already answered that question."
+  }
+ ]
+}

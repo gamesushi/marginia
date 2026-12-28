@@ -1,0 +1,186 @@
+{
+ "id": "2089466749943152806",
+ "title": "Get started with Origin",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Origin is finally in early beta and is currently rolling out"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "With Origin, you can create a repo, push and pull with git, or mirror one from GitHub. Browse and search the code, open and merge PRs, and attach cloud agents to the same remotes. All of the things you're used to!"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "We've been running on it internally for the last month, and it's our daily driver. Early beta starts today on Pro, Teams, and Enterprise (not free). Access opens in stages, so you might not see it as soon as it unlocks for your plan."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "## Open Codebase"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Open [cursor.com/codebase](https://cursor.com/codebase) to get started. This is where your team's repos live now. The first time you open it, you go through a short onboarding where you can sync repos from GitHub (if you still use legacy privacy mode, switch to current Privacy Mode first, or Origin will not enable)."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "From this screen, select Get Started to sync a GitHub repo or create a new one."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "There are two repo types:"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "- Origin-hosted: you create it on Origin. Origin is the source of truth, and PRs stay on Origin."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- Mirrored from GitHub: Origin keeps a live copy, but GitHub is the source of truth."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "## Sync your GitHub repos"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "You'll most likely start here. Mirror a GitHub repo and you get Origin browse, search, PRs, and agents on that history. You need Origin access, the Cursor GitHub app on the org, and GitHub admin on the repo."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Select Sync from GitHub, pick the org and repo, then confirm."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Git history, branches, tags, and PRs come over. PRs sync both ways, and Origin stays up to date. Issues, Actions workflows, and secrets stay on GitHub (for now)"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Clone from Origin if you want a local checkout, but pushes still go to GitHub. Leave a review on Origin and it shows up on GitHub in seconds, and the other way around!"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "To make Origin the source of truth, go to Settings → General → Detach from GitHub. This does not change the GitHub repo."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "## Create a new repo"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "After onboarding, you can also create a new repo: select New, name it, choose Internal or Private, then select Create Repo. Internal is visible to anyone on your team, same idea as GitHub. Private is only people you grant."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "To get started with Origin and your codebase, install the CLI. (No, this is not the same as the Cursor CLI.)"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Install from downloads.cursor.com/origin, then run:"
+  },
+  {
+   "i": 23,
+   "kind": "markdown",
+   "text": "```\norigin auth login\n```"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "The binary is at ~/.local/bin/origin. (ask your agent to add that path if your shell cannot find origin) Login also sets the git credential helper, so push and pull work after that."
+  },
+  {
+   "i": 25,
+   "kind": "markdown",
+   "text": "```\norigin repo create my-project\norigin repo clone acme/checkout\ngit remote add origin https://origin.cursor.com/{owner}/{repo}.git\ngit push -u origin main\n```"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "## Browse and review your code"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "The web UI is a lot like GitHub. File tree, branch picker, Go to file (T), commit history."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Cmd+I opens agents on the file you're looking at. It can answer questions, edit, update a PR, or push a branch. That kicks off a cloud agent in the sidebar."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "PRs have Activity, Commits, Checks, and Files Changed. Comment on a line, request reviewers, merge when checks are green. Conflicts show up before you merge."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "On a mirrored repo, GitHub PRs show up here and your comments write back. PRs you open on an Origin-hosted repo stay on Origin."
+  },
+  {
+   "i": 32,
+   "kind": "markdown",
+   "text": "```\norigin pr create\norigin pr list -R acme/checkout\n```"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "## Connect agents and apps"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Cloud agents and automations talk to Origin the same way they talk to GitHub. They can clone, branch, commit, push, and open PRs, with your account's permissions."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Set one up at [cursor.com/automations](https://cursor.com/automations), from the Agents Window, or with /automate. Trigger on push, or when a PR opens or gets a new push. E.g, when PR is merged on main, open a PR to update docs on another repo."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Apps like Vercel, Buildkite etc  live in Settings → Apps. There's not a lot of them right now, but we're working on adding more! The [Origin API](https://cursor.com/docs/api/origin) is there if you want to build on it."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "## Try the early beta"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Repos, PRs, browse, GitHub sync, agents, and a few apps work today. Public repos, issues, and a full Actions replacement are not built yet. More agent stuff is coming, and permissions and branch protections are still being redesigned."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Docs: [cursor.com/docs/origin](https://cursor.com/docs/origin)"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "We're very curious to hear what you think, please let us know!"
+  }
+ ]
+}

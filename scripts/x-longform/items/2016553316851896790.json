@@ -1,0 +1,391 @@
+{
+ "id": "2016553316851896790",
+ "title": "How to Prompt Claude for Elite Outputs (Anthropic's Guide)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Anthropic recently released a masterclass on prompt engineering."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "This internal framework is built to deliver top-tier AI responses, and if you use Claude regularly, you need to add this to your prompting toolkit."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Anthropic's optimal prompting structure follows 10 steps, but before I dive into the step-by-step process, we have to talk about model selection."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Model Selection Process - 4.5 Family"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Opus 4.5 - Anthropic's smartest model. Best for complex reasoning, deep analysis, coding tasks, and tasks requiring genuine intelligence."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Sonnet 4.5 - Balanced workhorse. Strong reasoning with faster speed and lower cost than Opus. Best for most everyday tasks."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Claude Haiku 4.5 - The speed demon. Fastest and cheapest. Best for high-volume, straightforward tasks - I personally really like this option in the Claude Chrome extension."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "## Prompting Structure"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Below is Anthropic's recommended prompting structure."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Let's break this down step by step with real examples."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "1. Task Context"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "This is arguably the most essential part of any prompt."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Think of this as setting the role + task at hand."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Example:"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "2.   Tone Context"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "This step defines the communication style with the LLM (e.g., professional, casual, warm)."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "The exact tone content you use will depend on the model you're prompting."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Example of combined Task + Tone Context:"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "3.    Background Data"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Background data is key in any prompt that requires a detailed answer."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "Think: Uploading PDFs, Files, Context Profiles."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Example: Use this doc [insert doc] to execute the above Task + Tone context."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "4.    Detailed Task Description & Rules"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Now it's time to expand on your task/goal with the proper constraints/guidelines."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Example:"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "5.    Examples"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "My best LLM outputs have always included tangible examples to give the model."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "If you've received a desired output and want the LLM to reference it, use this tag in your prompts:  <example>"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "6.    Conversation History"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Most people don't know this, but you can actually tell most LLMs to reference conversation history (this is a good alternative if you don't have any examples of the desired outputs)."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Just include this in your prompts:"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "\"Call back on our previous conversations that have talked about this topic...\""
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Or use the tag <HISTORY> in your prompts to inject previous conversation history."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "7.    Immediate Task Description"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "This is the thing you want the AI to do right now."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "It's different from the broader task context (step one) as it's the immediate action item."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Pro tip here: Use Verbs"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Cheatsheet from Claude itself:"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "8.    Deep Thinking"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Enabling deep thinking is key to solving complex tasks."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "It prompts the model to reason and greatly increases output accuracy."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "In LLMs like Claude, inserting mini prompts such as \"Think Deeply\" triggers the model's deep reasoning capabilities."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "With vs Without Thinking Prompting:"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "9.    Output Formatting"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Before sending your prompt, [@AnthropicAI](https://x.com/AnthropicAI) recommends specifying the exact output format you want."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "I often use bullet points (they're concise, quick), but feel free to use any of these output formats below:"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "10.    Prefilled Response"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Lastly, [@AnthropicAI](https://x.com/AnthropicAI) recommends using a prefilled response (if any). A great way to organize data and the task at hand."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "This isn't a necessity, more like icing on the cake for prompting structure."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "A couple of examples below:"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "## Bringing it all together"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "So for optimal Claude responses, your prompts should include as many puzzle pieces as possible:"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "[Task Context] + [Tone Context] + [Background data] + [Detailed task description] + [Examples] + [Conversation history] + [Immediate action] + [Deep thinking] + [Output formatting] + [Prefilled respose]"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "Anthropic's complete diagram does a great job of putting all 10 pieces of the prompting structure together."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "You can see the color-coded segment below:"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "While this process may seem long for writing prompts, it doesnt have to be."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "I highly recommend automating this detailed prompt-building process."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "One way is to vibe-code a prompt generator based on these principles."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "You input a prompt, and the website/app/dashboard then turns it into a detailed prompt based on these 10 principles."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "Another option is to create an LLM prompt generator project."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Just add this article as a context file, and whenever you send text to the project, the LLM will convert it into a detailed prompt."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "## Tools/Resources"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "In addition to the above prompting structure, the following prompting resources will help you get elite outputs."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "Prompt Engineering Overview Docs by Anthropic"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "https:// platform.claude. com/docs/en/build-with-claude/prompt-engineering/overview"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "Anthropic's Interactive Prompt Engineering Guide"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "https://github. com/anthropics/prompt-eng-interactive-tutorial"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "Prompt Engineering PDF Guide by Anthropic"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "https:// www-cdn.anthropic. com/62df988c101af71291b06843b63d39bbd600bed8.pdf"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "Anthropic Prompt Library"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "https://platform.claude. com/docs/en/resources/prompt-library/library"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "Awesome Claude Prompts"
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "https://github. com/langgptai/awesome-claude-prompts"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "## Outro"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "If you made it this far, thank you for reading, and I hope you extracted value from this guide."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "I'm uploading 100% hand-written articles 3x/week on this account (no AI slop) - so if you enjoyed this, be sure to follow me @aidege_, so you don't miss any upcoming content."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "To support my X page, please Like/Repost this article💙"
+  }
+ ]
+}

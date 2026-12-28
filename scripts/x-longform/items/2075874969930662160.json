@@ -1,0 +1,316 @@
+{
+ "id": "2075874969930662160",
+ "title": "How to run a quant desk with four AI agents and zero people",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "You keep trading by hand, getting chopped up, and telling yourself you'll build a bot one day. Then you remember you can't code."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "This is how I built one anyway: the research, the rules in plain English, and turning it into a bot that trades itself."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "No code, no all-nighters staring at charts. You describe it once and it runs."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Here's the whole build you need 👇"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Before we dive in, I share daily notes on AI & vibe coding in my Telegram channel: https://t.me/zodchixquant 🧠"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "## The desk, and the one thing we are building"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "A trading desk is four jobs: an analyst who reads the market, a quant who writes strategies, an execution trader who places orders, and a risk manager who stops the bleeding."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Minara runs all four as agents on one account."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Instead of touring all four, I made them build one real thing: a SOL trend-following bot on the 1-hour that goes long and short, from the first hunch to a live position."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Every screenshot is a step I actually did👇"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "## 1. The hunch"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "SOL trends for weeks, then chops sideways for weeks. Trading every move by hand kept getting me chopped up."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "I wanted a bot that only trades a clear trend and sits out the mess, so I checked the idea before building it."
+  },
+  {
+   "i": 15,
+   "kind": "markdown",
+   "text": "```\nOver the last 6 months on the 1-hour, how much of the time was SOL in a clean trend versus chopping sideways? Would a trend-follower that can go long or short have beaten buy-and-hold?\n\n```"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "This is the part that used to cost me five open tabs and an hour:"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "The read was clear: SOL had a couple of real trend windows and a lot of chop, and it moved enough in both directions that a long-and-short trend-follower had an edge."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Good enough to turn into rules."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "## 2. From a read to exact rules"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "A hunch cannot be traded by a machine. A rule can. So I wrote the setup down with no room for interpretation, and called it the SOL Regime Trend Follower."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "The whole idea is one line: only trade when SOL is genuinely trending, and stay flat the rest of the time. Most bots lose money because they trade constantly."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "This one is built to wait."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "## 3. Build it in Studio"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Here is the vibe coding part."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "I did not write a single line. I described the strategy in plain words and Strategy Studio wrote the whole thing in Pine Runtime, Minara's language for strategies."
+  },
+  {
+   "i": 28,
+   "kind": "markdown",
+   "text": "```\nBuild me a SOL strategy on the 1-hour chart. Only trade when SOL is clearly trending, and stay out when it's moving sideways. Buy when the trend is up, short when the trend is down. Wait for a small pullback before entering instead of chasing. Cut losses quickly with a stop, and get out when the trend flips. Trade smaller when the price is jumpy, bigger when it's calm. After a loss, wait a bit before trying again.\n\n```"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "My paragraph became working code I could read and edit. You never touch the code unless you want to."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "## 4. The first backtest"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "I backtested the first version on SOL, 1-hour, over six months."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "It made money, but it lost too often and the drawdown was deeper than I wanted to sit through. On a hand-built platform this is where I would burn a weekend nudging parameters by hand, one run at a time."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "I did something faster."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "## 5. Push it until the numbers were good"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "I did not get here from one lucky message. I told Minara what \"good\" looked like, then went back and forth with it until the strategy actually cleared the bar."
+  },
+  {
+   "i": 38,
+   "kind": "markdown",
+   "text": "```\nImprove the strategy until it's solidly profitable and beats buy-and-hold by a wide margin. \nDo not stop until it does. \nProfit > 30%.\n```"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Every round looked the same. Minara ran its Optimize sweep across the moving-average lengths, the trend filter, the stop distance, the cooldown, and the position size, then came back with a new set of parameters and a fresh backtest."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "I read the result, kept what improved, told it what still bothered me, and sent it back in."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "It reworked the strategy on its own and came back far stronger: +161% return, beating buy-and-hold SOL by 204% while SOL itself fell 43%. Sharpe 2.10, profit factor 1.37, across 71 trades."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "That is the part a hand-built bot cannot do. You state the target, and the assistant optimizes toward it instead of you grinding through fifty versions."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "## 6. Paper trade before real money"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "A backtest is a promise the past makes. Paper trading checks if it holds right now. I let it run on live prices with no money at stake."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "If it fell apart here, it was overfit and I just saved myself the loss. It traded the way the backtest did, so I moved to a tiny live size."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "## 7. Go live on Autopilot"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "When I was satisfied, I sent it to Autopilot. It now trades the rules 24/7, puts a stop on every position, and exits when the trend breaks."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "I set the guardrails before starting: $100 minimum, and a forced exit if equity hits $5. It runs leveraged perps, so this is not free money, and I sized it like I could lose it."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "## 8. Keep it honest with a schedule"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "The last piece turns a one-time build into something that maintains itself. One Workflow checks the setup every morning and messages me if conditions change."
+  },
+  {
+   "i": 55,
+   "kind": "markdown",
+   "text": "```\nEvery morning at 8am, check whether SOL is still trending on the 1-hour, and DM me on Telegram if the trend breaks.\n```"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "Now I am not babysitting a chart. The bot trades, and it tells me when something has shifted."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "## The part that lets it hold your keys"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Most people never check the one piece that makes it safe to let software touch a wallet."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Minara runs on its own finance model, DMind, split across three places:"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "A model on your device checks every transaction and keeps your portfolio local. The cloud model only sees market-wide questions and can never sign anything."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "Your wallet is an on-chain contract you can audit, not a balance hidden on a server."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Hand-built setups skip this guardrail. DMind is open source, so you can verify the claim instead of trusting it."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "## The honest part"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "None of this removes market risk. Mandatory stops help, but leveraged trades can still liquidate and a clean backtest can fall apart live. Risk only what you can lose, paper trade first, and treat the assistant as a fast analyst, not an oracle."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "The strategy above is a build I ran, not a guarantee. Yours will have different numbers. What travels is the process: hunch, research, rules, backtest, improve, live."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Partners include Circle, Ripple, Hyperliquid, Particle Network, Kite, and imToken, with a SlowMist audit on the site."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "## Bottom line"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "A real desk needs four teams. You just ran all four from one chat box: asked what was moving, turned it into a plan, built the strategy, sent it live, and put it on a schedule."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Start with one question and one scheduled workflow. Grow into the full desk when it earns your trust."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "- Try it:[ https://minara.ai](https://minara.ai/)"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "- Read the architecture:[ https://minara.ai/docs](https://minara.ai/docs)"
+  }
+ ]
+}

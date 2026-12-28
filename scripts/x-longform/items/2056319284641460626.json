@@ -1,0 +1,356 @@
+{
+ "id": "2056319284641460626",
+ "title": "The Claude Code Setup Behind Shopify's 23,000 Engineers (Exact Config You Can Copy)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Shopify's 23,000 engineers are racing to automate 96% of their coding by Q3 this year."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "They run multiple Claude Code agents in parallel, each handling a different part of the codebase while engineers just review and merge."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Bessemer published their full AI-first playbook."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Here's their exact setup, and you can copy in 5 minutes 👇"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "## The infrastructure layer (why their setup works)"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Shopify didn't standardize on one AI tool. They standardized the layer underneath it."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "They built an internal LLM proxy that routes every AI request through one gateway. Claude Code, GitHub Copilot, Cursor, all of them flow through the same infrastructure."
+  },
+  {
+   "i": 8,
+   "kind": "markdown",
+   "text": "```\nShopify's LLM Proxy Architecture:\n\nEngineer → Claude Code / Copilot / Cursor\n         ↓\n    LLM Proxy (centralized gateway)\n         ↓\n    OpenAI / Anthropic / Google models\n         ↓\n    Usage analytics + cost control + model routing\n```"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "This gives them centralized cost control, usage analytics, and the ability to swap models without changing any engineer's workflow."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "The lesson for smaller teams: don't pick one tool and go all-in. Build the infrastructure so you can experiment with multiple tools while keeping control of costs and data."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "## Pattern 1: Parallel agents, not single chat"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Shopify's senior engineers don't use Claude Code as a single-prompt-single-response tool."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "They launch multiple agents simultaneously working on different parts of the codebase."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "One agent refactors the auth module. Another writes tests. A third updates documentation. The engineer reviews outputs, discards what doesn't work, merges what does."
+  },
+  {
+   "i": 16,
+   "kind": "markdown",
+   "text": "```bash\n# Terminal 1: Agent working on auth refactor\nclaude -p \"refactor src/auth/ to use the new session handler\"\n\n# Terminal 2: Agent writing tests\nclaude -p \"write integration tests for the payment flow\"\n\n# Terminal 3: Agent updating docs\nclaude -p \"update API documentation for all changed endpoints\"\n```"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "The engineer's job shifts from writing code to reviewing and merging agent outputs. Farhan Thawar (VP Engineering) calls this \"orchestrating intelligent systems.\""
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "## Pattern 2: Extended critique loops"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Not every task benefits from parallelism. For complex architectural decisions, Shopify engineers run a single agent through extended critique loops."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "The agent generates an answer, evaluates it, revises it, and continues refining over long reasoning cycles."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Instead of accepting the first output, they force the agent to argue with itself."
+  },
+  {
+   "i": 22,
+   "kind": "markdown",
+   "text": "```\nPrompt pattern:\n\n\"Propose an architecture for [X].\nThen critique your own proposal: what breaks at scale?\nThen revise based on your critique.\nThen critique the revision.\nGive me the final version with confidence levels for each decision.\"\n```"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "This produces dramatically better results than a single prompt because Claude catches its own mistakes before you have to."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "## Pattern 3: The Shopify AI Toolkit (MCP)"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "In April 2026, Shopify released an open-source MCP server that connects Claude Code directly to Shopify's documentation, GraphQL API schemas, and live store operations."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "One command to install:"
+  },
+  {
+   "i": 27,
+   "kind": "markdown",
+   "text": "```bash\nclaude mcp add --transport stdio shopify-dev-mcp -- npx -y @shopify/dev-mcp@latest\n\n```"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "This gives Claude Code 7 tools:"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "- Search current Shopify docs (not stale training data)"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "- Validate GraphQL queries against live schemas"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "- Execute store operations through Shopify CLI"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "- Create products, manage metafields, modify themes"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "- Run bulk operations with natural language"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Without this, Claude hallucinates API fields and invents component patterns. With it, Claude works with real platform data."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "## Pattern 4: CLAUDE.md as team infrastructure"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Shopify doesn't treat CLAUDE.md as personal config. It's team infrastructure committed to git and shared across all 23,000 engineers."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Their approach from the conference:"
+  },
+  {
+   "i": 39,
+   "kind": "markdown",
+   "text": "```markdown\n# CLAUDE.md (Shopify internal pattern)\n\n## Stack\nRuby on Rails, React, GraphQL, MySQL\n\n## Commands\n- Dev: `dev up && dev server`\n- Test: `dev test [path]`\n- Lint: `dev style`\n- Type check: `bin/srb tc`\n\n## Architecture\n- app/models/ → ActiveRecord models, business logic\n- app/controllers/ → thin controllers, delegate to services\n- app/services/ → service objects for complex operations\n- app/graphql/ → GraphQL types, mutations, resolvers\n\n## Rules\n- NEVER bypass Sorbet type checking\n- All new code must have type signatures\n- Database queries only through established patterns\n- IMPORTANT: run `dev test` after every change\n```"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Key insight from the conference: stuffing CLAUDE.md with every standard and convention makes performance worse, not better."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "You pay for all of it on every turn."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "## Pattern 5: Strategy-first validation"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Here's where Shopify's approach diverges from most teams."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "In 2024, engineers spent 70% of time on execution and 30% on strategy."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "In 2026, Shopify flipped that ratio."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Because AI handles most of the coding, engineers now spend 70% of time on strategy: mapping user flows, validating market demand, choosing the right architecture. Only 30% on execution."
+  },
+  {
+   "i": 47,
+   "kind": "markdown",
+   "text": "```\n2024 workflow:\nStrategy: 30% → Execution: 70%\n\n2026 workflow (Shopify):\nStrategy: 70% → Execution: 30%\n\nThe AI writes the code.\nThe engineer decides what code should exist.\n```"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Farhan's team estimates roughly 20% productivity improvement. Not from writing more code, but from testing 10 approaches instead of 2, faster prototyping, and higher-fidelity deliverables."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "## Pattern 6: Safe autonomy with guardrails"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Shopify doesn't let agents run wild. Their guardrail setup:"
+  },
+  {
+   "i": 51,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"permissions\": {\n    \"allow\": [\n      \"Read\", \"Glob\", \"Grep\", \"LS\", \"Edit\",\n      \"Bash(dev test *)\",\n      \"Bash(dev style *)\",\n      \"Bash(git status)\",\n      \"Bash(git diff *)\",\n      \"Bash(git add *)\",\n      \"Bash(git commit *)\"\n    ],\n    \"deny\": [\n      \"Read(**/.env*)\",\n      \"Bash(git push *)\",\n      \"Bash(dev deploy *)\",\n      \"Bash(bin/rails db:drop *)\",\n      \"Bash(rm -rf *)\"\n    ],\n    \"defaultMode\": \"acceptEdits\"\n  }\n}\n\n```"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Agents can read, write, test, and commit. They cannot push to remote, deploy to production, drop databases, or read secrets."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Human stays in the loop for anything irreversible."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "## The setup you can copy today"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "You don't need 23,000 engineers to use these patterns. Here's the starter version:"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "## Step 1: Standardize your CLAUDE.md"
+  },
+  {
+   "i": 57,
+   "kind": "markdown",
+   "text": "```\nKeep it under 60 lines. Stack, commands, architecture, rules.\nCommit to git. Share with your team.\n```"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "## Step 2: Set up parallel agents"
+  },
+  {
+   "i": 59,
+   "kind": "markdown",
+   "text": "```\n# Run 2-3 agents in separate terminals for larger tasks\n# Each agent works on a different part of the codebase\n```"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "## Step 3: Install relevant MCP servers"
+  },
+  {
+   "i": 61,
+   "kind": "markdown",
+   "text": "```bash\n# Shopify teams:\nclaude mcp add --transport stdio shopify-dev-mcp -- npx -y @shopify/dev-mcp@latest\n\n# Everyone else: connect your stack's MCP servers\n# GitHub, Slack, database, whatever you use daily\n```"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "## Step 4: Add guardrails"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "Allow: read, write, test, lint, commit\nDeny: push, deploy, delete, secrets\nDefault mode: acceptEdits"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "## Step 5: Flip the ratio"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Stop spending 70% on execution.\nLet the agent write the code.\nSpend your time deciding what code should exist."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "## The number that matters"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "Shopify's 20% productivity gain doesn't come from writing more code. It comes from exploring 10 approaches instead of 2, prototyping faster, and catching mistakes earlier."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "The teams getting the most out of Claude Code aren't the ones with the best prompts. They're the ones who built the infrastructure to let agents work safely, in parallel, on real codebases."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "90% autonomous coding by Q3 2026. That's not a vision statement. That's a deadline with 23,000 engineers working toward it."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Step 4: Add guardrails"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Allow: read, write, test, lint, commit\nDeny: push, deploy, delete, secrets\nDefault mode: acceptEditsI share daily notes on AI, finance, and vibe coding in my Telegram channel: https://t.me/zodchixquant"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "Ghb"
+  }
+ ]
+}

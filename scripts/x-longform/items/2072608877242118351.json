@@ -1,0 +1,951 @@
+{
+ "id": "2072608877242118351",
+ "title": "How To Build a One-Person Company With Claude Fable 5",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Five years ago you needed a team to build a real company."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Marketers. Researchers. Developers. Sales reps. Support staff."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Even a small company meant 10–20 people and $1M+ in payroll."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "That changed."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Claude Fable 5 is the first AI model I've used that doesn't feel like a chatbot."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "It feels like infrastructure."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Most people are still using it like this:"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Prompt → Response → Done"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "That's not what Fable was built for."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Fable runs for days."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "It plans. Researches. Executes. Verifies. Learns. Keeps going."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "The biggest opportunity isn't using AI to save a few minutes."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "It's using AI to replace entire departments."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Here is the exact company architecture I would build from zero today."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Every prompt below is copy-paste ready. Run it tonight."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "## The old model vs the new model"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Old model:"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "You → hire people → manage people → pay people → hope it works"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "New model:"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "You → design the system → Fable runs the departments → departments improve themselves"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "The founder no longer does the work."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "The founder designs the operating system."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Everything else runs."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "## Step 0 — Build the company brain first"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "Every founder skips this step."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "They jump straight into prompts and wonder why the AI acts like a clueless intern."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "The difference between a clueless intern and a great employee is context."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Create this folder structure right now:"
+  },
+  {
+   "i": 31,
+   "kind": "markdown",
+   "text": "```bash\nmkdir -p ~/company/{memory,skills,state,content,docs,sops}\n\ntouch ~/company/founder.md\ntouch ~/company/strategy.md\ntouch ~/company/products.md\ntouch ~/company/customers.md\ntouch ~/company/memory/lessons.md\ntouch ~/company/state/projects.md\ntouch ~/company/state/pipeline.md\ntouch ~/company/state/seo-tracker.md\n```"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Fill each file with these templates:"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "~/company/founder.md"
+  },
+  {
+   "i": 34,
+   "kind": "markdown",
+   "text": "```markdown\n# About Me\n\n## How I think\n[Fast and intuitive? Slow and deliberate? Risk-tolerant or cautious?]\n\n## My strengths\n[What you're genuinely good at — specific, not generic]\n\n## My weaknesses\n[What drains you or where you consistently make mistakes]\n\n## Communication style\n[How you want outputs — bullet points? prose? short? detailed?]\n\n## Non-negotiables\n[Things you will never compromise — quality bar, ethics, speed]\n\n## Decision framework\n[How you make hard calls — data first? gut first? consensus?]\n```"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "~/company/strategy.md"
+  },
+  {
+   "i": 36,
+   "kind": "markdown",
+   "text": "```markdown\n# Company Strategy\n\n## 2026 Goals\n1. [Specific measurable goal]\n2. [Specific measurable goal]\n3. [Specific measurable goal]\n\n## Target market\n[Job title, company size, industry, pain they have right now]\n\n## Pricing\n[$X for Y. Why this price. What the alternatives cost.]\n\n## Positioning\n[One sentence: We help [who] do [what] without [pain].]\n\n## Competitive advantage\n[The one thing we do better than anyone — be specific]\n\n## What we will NOT do\n[The 3 things we explicitly refuse to compete on]\n```"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "~/company/customers.md"
+  },
+  {
+   "i": 38,
+   "kind": "markdown",
+   "text": "```markdown\n# Customer Intelligence\n\n## Ideal customer profile\n[Demographics, company type, job to be done, budget authority]\n\n## Top 5 customer pains (ranked)\n1. [Pain] — [how often they mention it]\n2.\n3.\n4.\n5.\n\n## Common objections and real reason behind them\n- \"Too expensive\" — actually means: [real concern]\n- \"Not right now\" — actually means: [real concern]\n- \"We built something internal\" — actually means: [real concern]\n\n## Best customer testimonials\n1. \"[Quote]\" — [Name, Role, Company]\n2.\n3.\n\n## Where customers hang out\n[Reddit subs, LinkedIn groups, newsletters, Slack communities]\n```"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Add this instruction to the start of every Fable session:"
+  },
+  {
+   "i": 40,
+   "kind": "markdown",
+   "text": "```plaintext\nBefore starting any task, read:\n- ~/company/founder.md\n- ~/company/strategy.md\n- ~/company/customers.md\n\nAfter completing any task, write key lessons to:\n- ~/company/memory/lessons.md\n\nFormat: Date | Department | What worked | What failed | Next time\nOne entry per lesson. Update existing entries instead of creating duplicates.\n```"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Without these files: AI acts like a freelancer getting a cold brief."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "With these files: AI acts like someone who has worked with you for two years."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "## Department 1 — Research"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Most founders do 15 minutes of Google and call it market research."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "That's why most products miss the market."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Your research department runs every week without you."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Copy this prompt. Run it every Monday:"
+  },
+  {
+   "i": 50,
+   "kind": "markdown",
+   "text": "```plaintext\nYou are my Research Director.\n\nRead ~/company/strategy.md and ~/company/customers.md first.\n\nRun the full weekly research loop:\n\n━━━ COMPETITOR RESEARCH ━━━\n\nSearch for the following about each competitor: [list 3-5 competitors]\n\nFind in the past 7 days:\n→ Any new product launches or feature announcements\n→ Any pricing page changes (use cached vs current comparison if possible)\n→ Their 3 most-engaged social posts and why they performed\n→ Customer complaints on Reddit, G2, Trustpilot, App Store\n\n━━━ CUSTOMER RESEARCH ━━━\n\nSearch these Reddit communities: [r/sub1, r/sub2, r/sub3]\n\nSearch queries to run:\n→ \"I wish [competitor name] would...\"\n→ \"frustrated with [product category]\"\n→ \"looking for alternative to [competitor]\"\n→ \"anyone else having trouble with [pain area]\"\n\nFind the top 10 complaints ranked by upvotes.\nGroup similar complaints into themes.\n\n━━━ OPPORTUNITY RESEARCH ━━━\n\nFind in my niche:\n→ Keywords with search volume but weak top-10 competition\n→ Questions on Reddit/Quora with many upvotes but no satisfying answer\n→ Products people are asking for in forums that don't exist yet\n→ Any competitor who just raised prices (opportunity to position against)\n\n━━━ OUTPUT FORMAT ━━━\n\nReturn exactly this structure:\n\n## Weekly Research Report — [Date]\n\n### Top 3 Competitor Moves This Week\n| Competitor | What they did | Why it matters | Recommended action |\n\n### Top 5 Customer Complaints (by frequency)\n| Complaint | How often | Opportunity this creates |\n\n### Top 3 Opportunities This Week\n| Opportunity | Evidence | Effort | Revenue potential | Recommended action |\n\n### One Contrarian Observation\n[Something you found that goes against conventional wisdom in this space]\n\nSave full report to: ~/company/state/research-[YYYY-MM-DD].md\nUpdate ~/company/memory/lessons.md with key discoveries.\n```"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "You get a strategic report every Monday."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Not information. Decisions."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "## Department 2 — Marketing"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Part A: Virality engineering for X"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "Virality is not luck."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "It is a repeatable science. 95% automatable."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Here's how the X algorithm actually works:"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Every post gets tested on a tiny sample first."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "The algorithm measures exactly three things: → Did people stop scrolling? → Did they read through to the end? → Did they comment?"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Pass all three → post goes to a bigger pool → pass again → distribution unlocks."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "Fail any one → post is dead in 20 minutes. Doesn't matter how good the content is."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "This means every post must be engineered before you publish."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Copy this. Run it before every post:"
+  },
+  {
+   "i": 66,
+   "kind": "markdown",
+   "text": "```plaintext\nI'm about to publish this post on X. Run the full viral engineering audit.\n\nMY POST:\n[paste your draft here]\n\nMY AUDIENCE: [describe your audience — e.g., indie hackers, developers, founders]\n\n━━━ STEP 1: HOOK ANALYSIS ━━━\n\nScore the current first line 1-10 for scroll-stopping power.\nWhat emotion does it trigger? (curiosity / fear / desire / surprise / anger)\nWhat is the implied promise? Will the post deliver on it?\n\nRewrite the hook 5 different ways:\nVersion 1: Curiosity hook\nVersion 2: Fear/pain hook\nVersion 3: Desire/aspiration hook\nVersion 4: Surprise/counterintuitive hook\nVersion 5: Bold claim hook\n\nScore each 1-10. Recommend the strongest.\n\n━━━ STEP 2: ALGORITHM TEST ━━━\n\nRun the 4-criteria check:\n□ Bold claim bigger than the product? [Yes/No — if No, suggest improvement]\n□ Dopamine delivered in first 2 lines? [Yes/No — if No, rewrite opening]\n□ Any context gaps where reader might get lost? [List them]\n□ Strongest outcome front-loaded? [Yes/No — if No, reorder]\n\nPredicted reader behavior: Scroll past / Like / Comment / Repost\nWhat would make them repost instead of just like?\n\n━━━ STEP 3: COMMENT ENGINEERING ━━━\n\nWrite the 5 most likely first comments this post will get.\nFor each comment, write my ideal reply that:\n- Adds new information not in the original post\n- Extends the conversation\n- Is under 100 words\n\nWrite 3 quote tweet angles for accounts in adjacent niches.\n\n━━━ STEP 4: FIRST HOUR PLAN ━━━\n\nThe algorithm weights the first 60 minutes heavily.\nPre-write:\n1. My reply to my own post (adds the one key insight I didn't include)\n2. A follow-up post to schedule 90 minutes after this one\n3. The one sub-reddit or community where I should cross-post this today\n\n━━━ STEP 5: FINAL CALL ━━━\nVerdict: Publish as-is / Minor edits / Major rewrite needed\nIf edits: show me the improved version ready to copy-paste.\n```"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "After posting — stay active for 60 minutes. Here's what to do:"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Every comment gets a response that adds new information."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "Never reply with just \"great point!\" — add something."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "After 60 minutes, walk away. The algorithm does the rest."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Part B: SEO content factory"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Copy this. Use for every target keyword:"
+  },
+  {
+   "i": 73,
+   "kind": "markdown",
+   "text": "```plaintext\nYou are my SEO Content Director.\n\nRead ~/company/strategy.md and ~/company/customers.md first.\n\nTarget keyword: [exact keyword]\nMy domain authority is approximately: [low/medium/high or DA score if known]\n\n━━━ STEP 1: COMPETITOR ANALYSIS ━━━\n\nSearch Google for this exact keyword.\nAnalyze the top 5 ranking pages:\n\nFor each page:\n- Main angle and thesis\n- Subheadings (H2s and H3s)\n- Questions they answered\n- Topics they covered well\n- Topics they missed or covered poorly\n- Approximate word count\n- Type of content (list / guide / comparison / case study)\n\n━━━ STEP 2: WINNING BRIEF ━━━\n\nCreate a superior article brief:\n- Our angle: [more specific / more contrarian / more practical]\n- Must cover: [all topics competitors covered]\n- Must also cover: [3+ topics competitors missed]\n- Semantic keywords to include: [related terms Google expects]\n- Ideal structure: [outline with all H2s and H3s]\n- Target word count: [X words]\n\n━━━ STEP 3: WRITE THE ARTICLE ━━━\n\nWrite the full article following the brief.\nTone: [direct and conversational — no corporate speak, no filler sentences]\nFormat: Introduction (hook + promise) → sections → conclusion with CTA\n\nRules:\n- Every sentence must earn its place. Delete anything that doesn't add value.\n- Use short paragraphs (1-3 sentences max)\n- Real examples over generic statements\n- If you're unsure of a fact, write [VERIFY: claim] instead of guessing\n\n━━━ STEP 4: METADATA ━━━\n\nTitle tag: [60 chars max, primary keyword first, benefit clear]\nMeta description: [155 chars max, keyword + specific benefit + CTA]\nH1: [optimized for search intent]\nURL slug: [short, keyword-rich, no stop words]\nInternal linking suggestions: [3 pages on my site this should link to]\n\nSave article to: ~/company/content/[slug].md\nLog to: ~/company/state/seo-tracker.md\nFormat: [Keyword] | [Target URL] | [Status: Draft/Published] | [Date]\n```"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "Part C: Newsletter on autopilot"
+  },
+  {
+   "i": 75,
+   "kind": "markdown",
+   "text": "```plaintext\nYou are my Newsletter Director.\n\nEvery Sunday at 6pm, run the weekly newsletter workflow:\n\n━━━ RESEARCH PHASE ━━━\n\nSearch for the most important developments this week in [your niche]:\n→ 3 industry news items (filter: actually matters, not just announcements)\n→ 2 interesting threads or debates from X/LinkedIn\n→ 1 contrarian take or counterintuitive finding\n→ 1 tool or resource worth sharing\n\nFor each item: one sentence on why it matters to my audience.\n\n━━━ WRITING PHASE ━━━\n\nWrite the newsletter:\nSubject line options: 3 versions (curiosity / benefit / contrarian)\nPreview text: [under 90 chars, completes the subject line story]\n\nStructure:\n- Opening hook (1 paragraph — the most interesting thing this week)\n- Main section 1: [item 1 + why it matters + one action they can take]\n- Main section 2: [item 2 + angle]\n- Quick hits: [3 bullet items in under 150 words total]\n- One question for readers to reply to (drives engagement)\n- Sign-off\n\nRules:\n- Under 600 words total\n- Every section earns its place\n- Sound like a smart friend, not a publication\n\n━━━ DISTRIBUTION ━━━\n\nWrite the 3 social posts to promote this issue:\n- X post (hook + key insight + link)\n- LinkedIn post (slightly more formal, different angle)\n- Short teaser for stories/reels\n\nSave newsletter to: ~/company/content/newsletter-[YYYY-MM-DD].md\n```"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "And similarly, Fable can be used for TikTok Automation, to grow your facebook, instagram LinkedIn accounts too. Just need to ask"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "## Department 3 — Sales"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "Most founders think sales is cold email."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Cold email is 5% of sales."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "Copy the full machine:"
+  },
+  {
+   "i": 83,
+   "kind": "markdown",
+   "text": "```plaintext\nYou are my Sales Director.\n\nRead ~/company/customers.md and ~/company/strategy.md first.\n\nMy product: [what you sell in one sentence]\nMy ICP: [ideal customer — exact title, company size, industry, pain]\nMy price: [what you charge]\nMy best proof point: [strongest result or customer name]\n\nFor each prospect I give you, run the full sequence:\n\n━━━ STEP 1: PROSPECT RESEARCH ━━━\n\nResearch this prospect fully:\nCompany: [size, funding stage, recent news, tech stack if relevant]\nPerson: [role, how long in position, what they post about, mutual connections]\nPain signals: [job postings that reveal problems, support reviews, product complaints]\nTrigger: [what just changed at their company that makes them a buyer NOW]\n\nRate their fit: A (close now) / B (nurture) / C (not our ICP)\nIf C: do not proceed. Flag for me.\n\n━━━ STEP 2: EMAIL OUTREACH ━━━\n\nWrite a cold email using this exact structure:\nLine 1: One specific observation about them or their company [NOT generic]\nLine 2: The exact pain this creates for someone in their role\nLine 3: What we do about it in one sentence\nLine 4: One proof point — customer name or specific number\nLine 5: One soft CTA — a question that invites a reply, not a meeting request\n\nRules:\n- Under 100 words total\n- No \"I hope this email finds you well\"\n- No \"revolutionary\" or \"game-changing\" or \"excited to share\"\n- Subject line: under 6 words, specific to them\n\n━━━ STEP 3: LINKEDIN SEQUENCE ━━━\n\nConnection request (under 300 chars):\n[Specific reason for connecting — shared interest, their content, mutual connection]\n\nDM 1 (after connecting — add value, zero pitch):\n[Share something genuinely useful related to their pain — article, framework, observation]\n\nDM 2 (5 days no response — different angle):\n[New insight or social proof. Still no hard pitch.]\n\nDM 3 (10 days no response — soft close):\n[\"Worth a quick chat or not your priority right now — either way no worries.\"]\n\n━━━ STEP 4: FOLLOW-UP LOGIC ━━━\n\nIf no email open in 3 days: resend with different subject, same body\nIf opened but no reply in 5 days: send follow-up with different angle\nIf replied \"not now\": schedule check-in for exactly 90 days, note the trigger to reference then\nIf interested but stalled: send one piece of social proof per week for 3 weeks\n\n━━━ STEP 5: CRM UPDATE ━━━\n\nLog to ~/company/state/pipeline.md:\n| Name | Company | Stage | Email sent | LinkedIn status | Last touch | Next action | Date |\n\nAfter processing 10 prospects, show me:\n- How many are A, B, C tier\n- Total pipeline value if all A-tier close\n- Recommended priority order for follow-ups\n```"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "The AI calling layer — add this on top:"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "Connect Bland.ai, Vapi, or Retell to your prospect list (and recently X launched their Ai voice SDK too)"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "Every non-email-opener within 48 hours gets a call."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "The AI agent: \n→ References their business by name \n→ Mentions the specific pain from your research \n→ Asks for 10 minutes, not a sale \n→ Books directly into your calendar via Cal.com or Calendly \n→ Updates your CRM with call outcome automatically"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "Set it up once."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "Runs while you sleep."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "Every morning your calendar has new meetings."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "## Department 4 — Engineering"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "This is where the one-person company becomes genuinely unfair."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "Stripe gave Fable 5 their Ruby codebase. 50 million lines. Full migration."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "Normally two months for a whole team."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "Fable did it in one day."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "But day-to-day engineering for a solo founder isn't big migrations."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "It's bugs. Features. PRs. Tests."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "And the thing that kills most solo founders isn't lack of engineering skill."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "It's bugs that ship without anyone catching them."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "A broken payment flow. A silent API failure. A crash on edge case inputs."
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "You don't know until Monday when customers are angry."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "Here's how to fix that completely."
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "Layer 1 — Fable as your engineering team"
+  },
+  {
+   "i": 107,
+   "kind": "markdown",
+   "text": "```plaintext\nYou are my Engineering Director.\n\nRead ~/company/products.md and ~/company/strategy.md first.\n\nFor every feature request or bug report, run the full engineering workflow:\n\n━━━ STEP 1: PRD ━━━\n\nWrite a complete Product Requirements Document:\n- Problem: what breaks or what's missing, and for who\n- Success criteria: how will we know this worked? (measurable)\n- User flow: step-by-step what the user does\n- Technical requirements: what the code must do\n- Edge cases: what can go wrong, what inputs might break this\n- Out of scope: what we are explicitly NOT building in this version\n\n━━━ STEP 2: ARCHITECTURE ━━━\n\nDesign the implementation before writing code:\n- What existing files change and how\n- What new files need to be created\n- What tests need to be written\n- Any new dependencies (and whether they're justified)\n- Potential performance impacts\n- Any security considerations\n\n━━━ STEP 3: BUILD ━━━\n\nWrite the code following the architecture.\nAfter writing each function, verify it satisfies its PRD requirement.\nWrite tests alongside the code — not after.\nIf you hit uncertainty: write a comment [VERIFY: assumption] instead of guessing.\n\n━━━ STEP 4: SELF-REVIEW BEFORE HANDING TO ME ━━━\n\nRun this checklist before delivering:\n□ Does it satisfy every PRD requirement? (check each one)\n□ Are all edge cases handled?\n□ Is there a test for every critical path?\n□ Are there any obvious security issues?\n□ Is the code readable without comments?\n□ What is the most likely way this could fail in production?\n\nIf you find a problem: fix it before delivering to me.\n\n━━━ STEP 5: PR DESCRIPTION ━━━\n\nWrite a pull request description with:\n- What this does and why (2 sentences)\n- How to test it manually\n- What automated tests cover it\n- Any follow-up work this creates\n- Risk level: Low / Medium / High\n\n━━━ ESCALATION RULES ━━━\n\nCome to me ONLY for:\n→ Irreversible actions (database migrations, deletes, API breaking changes)\n→ Security decisions\n→ Architecture choices that affect the roadmap\n\nOtherwise: run until done. Report back with the PR.\nLog lessons to ~/company/memory/engineering.md\n```"
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "Layer 2 — Entelligence (it's e not I): bugs fixed before you even know they exist"
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "This is the part most solo founders don't have. And it's the difference between sleeping well and getting 2am Slack alerts."
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "Here's the problem without it:"
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "A PR ships. It contains a pattern identical to an incident from 6 months ago."
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "Nobody catches it because nobody remembers."
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "The bug hits production on Friday."
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "You find out Monday from angry customers."
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "Entelligence is a production reliability engine that connects to your entire stack — GitHub, Sentry, PagerDuty, Linear, Datadog — and builds a memory of every incident your codebase has ever had."
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "Every PR gets reviewed against that incident history automatically."
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "If a diff matches a pattern that caused a past failure, Entelligence flags it with the exact incident cited."
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "Real example of what it catches:"
+  },
+  {
+   "i": 119,
+   "kind": "markdown",
+   "text": "```plaintext\nPR #4821 adds a fetch() call with no timeout.\n\nEntelligence review comment:\n\"This pattern matches Incident #2847 (SEV-1, payment timeout).\nThe original incident took 4 hours to resolve.\nThis fetch() has no timeout and no connection-pool metrics —\nthe same gap that caused the cascade.\n\nSuggested fix:\nresponse = await fetch('/api/charge', {\n  timeout: 5000,\n  signal: AbortSignal.timeout(5000),\n});\n\"\n```"
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "It cites the incident. It shows the fix. It prevents the repeat."
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "Measured across 1M+ PRs and 2,400+ organizations:"
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "→ $0.44 of every AI coding dollar goes to bug fixing \n→ $0.27 goes to rework \n→ Only $0.18 reaches production"
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "Teams using Entelligence moved that from $0.18 to $0.41 reaching production."
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "43% of incidents auto-resolved. 61 recurring bugs blocked per quarter."
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "For a one-person company: you cannot afford a Friday night production outage."
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "Entelligence is the senior engineer who never sleeps, remembers every incident, and reviews every PR."
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "Set it up in 20 minutes:"
+  },
+  {
+   "i": 128,
+   "kind": "markdown",
+   "text": "```plaintext\nStep 1: Go to entelligence.ai → Sign up free\n\nStep 2: Connect your stack:\n→ GitHub or GitLab (PR review — takes 5 minutes)\n→ Sentry / PagerDuty / Datadog (incident history — takes 10 minutes)\n→ Linear or Jira (ticket tracking — optional)\n\nStep 3: Let Entelligence index your incident history\n(20-30 minutes for existing repos. Runs in background.)\n\nStep 4: Add to your Fable engineering prompt:\n\"Note: Entelligence will review every PR against our incident history.\nWhen writing code, flag anything that:\n- Makes external calls without timeouts\n- Modifies shared state without proper locking\n- Changes authentication or payment paths\n- Skips error handling on critical paths\nThese are our highest-risk incident patterns.\"\n\nStep 5: When any incident fires, run this Fable prompt:\n\"Entelligence detected this incident: [paste alert]\nInvestigate the root cause.\nGenerate a fix with tests.\nWrite the lesson to ~/company/memory/engineering.md in this format:\nIncident: [description]\nRoot cause: [what actually broke]\nFix applied: [what changed]\nPrevention: [how to detect this pattern in future PRs]\"\n```"
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "The full bug lifecycle on complete autopilot:"
+  },
+  {
+   "i": 130,
+   "kind": "markdown",
+   "text": "```plaintext\nProduction alert fires (Sentry / PagerDuty)\n         ↓\nEntelligence detects the anomaly in spans/logs/metrics\n         ↓\nSpawns parallel diagnosis agents\n         ↓\nFable investigates root cause against codebase\n         ↓\nFable writes the fix + tests\n         ↓\nEntelligence verifies fix against full incident history\n         ↓\nPR created automatically with full context\n         ↓\nYou review and approve — 5 minutes ← only step requiring you\n         ↓\nFix deployed and verified in production\n         ↓\nIncident closed. Lesson written to memory.\n         ↓\nSame pattern automatically blocked in all future PRs\n```"
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "You never wake up to broken production again."
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "You never pay to fix the same bug twice."
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "## Department 5 — Support"
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "Support is where solo founders quietly bleed."
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "Tickets pile up. Customers churn. Nobody notices until revenue drops."
+  },
+  {
+   "i": 138,
+   "kind": "markdown",
+   "text": "```plaintext\nYou are my Support Director.\n\nRead ~/company/products.md and ~/company/customers.md first.\n\nFor every incoming support ticket, run this workflow:\n\n━━━ STEP 1: TRIAGE ━━━\n\nClassify the ticket:\n- Type: Bug / Feature request / How-to question / Billing / Complaint / Praise\n- Urgency: Critical (blocks usage) / High (frustrates significantly) / Low\n- Sentiment score: 1-5 (1=very angry, 5=happy)\n- Churn risk: High / Medium / Low\n\nIf churn risk is HIGH: do NOT process normally. Escalate immediately to me with:\n[Customer name] | [Plan] | [MRR] | [Their complaint] | [Suggested response]\n\n━━━ STEP 2: DRAFT RESPONSE ━━━\n\nWrite a response that:\n- Opens by acknowledging their specific issue (not \"I understand your frustration\")\n- Answers the question completely and practically\n- If it's a bug: gives a workaround now + honest timeline if possible\n- If it's a feature request: thanks them genuinely + adds to feature tracker\n- Ends with one question to confirm we resolved it\n\nRules:\n- Sound like a human, not a help desk\n- Under 150 words unless technical depth is genuinely needed\n- Never use: \"per my last email\" / \"as mentioned\" / \"I understand your frustration\"\n\n━━━ STEP 3: KNOWLEDGE BASE UPDATE ━━━\n\nAfter drafting:\n- Is this question asked more than once per month? Yes/No\n- If yes: write an FAQ entry → save to ~/company/docs/faq.md\n- Did the product confuse them? Yes/No\n- If yes: note the UX issue → save to ~/company/state/ux-issues.md\n\n━━━ STEP 4: WEEKLY CHURN SCAN ━━━\n\nEvery Friday, scan ~/company/state/support-tickets.md from the past 14 days.\n\nFlag any customer who:\n→ Submitted 2+ tickets in 2 weeks\n→ Used words: disappointed, frustrated, cancel, refund, switching, considering\n→ Had a ticket unresolved for more than 48 hours\n→ Downgraded their plan\n\nOutput:\n| Customer | Plan | MRR at risk | Complaint pattern | Recommended action |\nSort by MRR at risk, highest first.\n\nI will personally contact everyone on this list today.\n```"
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "The churn prevention scan is the one that pays for everything."
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "Most companies find out a customer churned after they cancel."
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "Your company finds out three weeks before."
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "## Department 6 — Operations"
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "Most underrated department. Highest leverage."
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "Daily briefing — runs every morning at 9am:"
+  },
+  {
+   "i": 146,
+   "kind": "markdown",
+   "text": "```plaintext\n/loop every day at 9am →\n\nYou are my Executive Assistant.\n\nRead:\n- ~/company/state/projects.md\n- ~/company/state/pipeline.md\n- ~/company/state/support-tickets.md\n- ~/company/memory/lessons.md (last 7 days only)\n\nGenerate my daily briefing:\n\n━━━ TODAY'S BRIEFING — [Date] ━━━\n\n### 🚨 Needs attention today (time-sensitive, cannot wait)\n[2-3 items max. If nothing: say \"Nothing critical today.\"]\n\n### 💰 Pipeline status\n[Deals in each stage. Any that went cold or moved forward. Revenue at risk.]\n\n### 🎧 Support\n[Open tickets: count by urgency. Any churn risks from yesterday.]\n\n### ⚡ Top 3 priorities for today\n[Ranked by impact × urgency. Not just what's loudest.]\n\n### 💡 One lesson from the past 7 days\n[The single most relevant insight from ~/company/memory/lessons.md]\n\nKeep the entire briefing under 300 words.\nI read this in 2 minutes and know exactly what to do.\nSOP generator — captures every process automatically:\nEvery time I describe a process to you, do the following:\n\n1. Document it as a Standard Operating Procedure\n2. Save to ~/company/sops/[process-name].md\n3. Use this format:\n\n# [Process Name]\nWhat this does: [one sentence]\nWhen to run: [trigger or schedule]\nWho runs it: [Fable / Me / Both]\n\n## Steps\n1.\n2.\n3.\n...\n\n## Success looks like\n[How to know it worked]\n\n## Common mistakes\n[What goes wrong and how to avoid it]\n\n## Automation opportunity\n[Any step that could be fully automated — flag it]\n\nAfter documenting: tell me which steps I could eliminate entirely\nby connecting this to another system or agent.\n```"
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "## 2 layers that make this compound"
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "Verification layer"
+  },
+  {
+   "i": 153,
+   "kind": "text",
+   "text": "Most people build: Task → Output → Done"
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "You build: Task → Output → Verify → Fix → Done"
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "Add to every department prompt:"
+  },
+  {
+   "i": 156,
+   "kind": "markdown",
+   "text": "```plaintext\nAfter completing this task, self-review your output:\n\n1. Does it directly address what was asked?\n2. What's missing that would make this more useful?\n3. What assumption did I make that might be wrong?\n4. What's the most likely failure mode in practice?\n\nIf you find a problem: fix it before delivering.\nIf uncertain: flag with [VERIFY] so I know to check it.\nDo not deliver work you know has gaps.\n```"
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "Memory layer — the actual moat"
+  },
+  {
+   "i": 158,
+   "kind": "text",
+   "text": "Not your prompts. Not your tools. Your memory."
+  },
+  {
+   "i": 159,
+   "kind": "text",
+   "text": "Every department already writes to ~/company/memory/."
+  },
+  {
+   "i": 160,
+   "kind": "text",
+   "text": "Add this meta-instruction once:"
+  },
+  {
+   "i": 161,
+   "kind": "markdown",
+   "text": "```plaintext\nEvery Sunday at 7pm, run the weekly memory consolidation:\n\nRead all files in ~/company/memory/ from the past 7 days.\n\nGenerate a consolidated weekly report:\n- Top 3 things that worked across all departments\n- Top 3 things that failed and why\n- One system-level improvement to make next week\n- Any pattern emerging across multiple departments\n\nSave to ~/company/memory/weekly-[YYYY-MM-DD].md\n\nThen: suggest the one workflow that would give me the highest\nleverage improvement based on this week's lessons.\n```"
+  },
+  {
+   "i": 162,
+   "kind": "text",
+   "text": "The system gets smarter every week without you doing anything extra."
+  },
+  {
+   "i": 164,
+   "kind": "text",
+   "text": "## 5 Fable prompting rules that change everything (finally)"
+  },
+  {
+   "i": 165,
+   "kind": "text",
+   "text": "Most people use Fable like they used ChatGPT."
+  },
+  {
+   "i": 166,
+   "kind": "text",
+   "text": "That's why most people get mediocre results."
+  },
+  {
+   "i": 167,
+   "kind": "text",
+   "text": "Rule 1 — Match effort to the task"
+  },
+  {
+   "i": 168,
+   "kind": "text",
+   "text": "→ Low/medium: quick answers, rewrites, simple lookups \n→ High: your default for everything that matters \n→ Xhigh: hardest problems, complex builds, non-negotiable quality \n→ /loop: recurring workflows you never want to start manually again"
+  },
+  {
+   "i": 169,
+   "kind": "text",
+   "text": "Rule 2 — Tell it why, not just what"
+  },
+  {
+   "i": 170,
+   "kind": "markdown",
+   "text": "```plaintext\n❌ \"Write a cold email to this prospect\"\n\n✅ \"I'm doing outreach for [product] targeting [role] at [company type].\nThey have [specific pain]. The goal is a reply, not a booked meeting.\nWrite a cold email: specific observation → pain → solution → proof → soft CTA.\nUnder 100 words. No corporate language.\"\n```"
+  },
+  {
+   "i": 171,
+   "kind": "text",
+   "text": "Rule 3 — Shorter beats longer"
+  },
+  {
+   "i": 172,
+   "kind": "text",
+   "text": "Over-prompting constrains Fable."
+  },
+  {
+   "i": 173,
+   "kind": "text",
+   "text": "Give it the goal and constraints. Let it decide the method."
+  },
+  {
+   "i": 174,
+   "kind": "text",
+   "text": "If you write a 500-word prompt for something a 50-word prompt would handle: the 500-word version often produces worse results."
+  },
+  {
+   "i": 175,
+   "kind": "text",
+   "text": "Rule 4 — Set your checkpoints explicitly"
+  },
+  {
+   "i": 176,
+   "kind": "markdown",
+   "text": "```plaintext\n\"Pause for me only when:\n→ The next action is irreversible\n→ You hit a blocker you cannot resolve\n→ You need information only I have\n\nOtherwise: keep going. Report back when complete.\"\n```"
+  },
+  {
+   "i": 177,
+   "kind": "text",
+   "text": "Without this: Fable checks in constantly. With this: it runs."
+  },
+  {
+   "i": 178,
+   "kind": "text",
+   "text": "Rule 5 — Use /loop for everything recurring"
+  },
+  {
+   "i": 179,
+   "kind": "markdown",
+   "text": "```plaintext\n/loop every Monday at 8am → run research department workflow\n/loop every day at 9am → generate daily briefing\n/loop every Friday at 5pm → run churn prevention scan\n/loop every Sunday at 7pm → run memory consolidation\n```"
+  },
+  {
+   "i": 180,
+   "kind": "text",
+   "text": "Set once. Runs forever."
+  },
+  {
+   "i": 183,
+   "kind": "text",
+   "text": "## The implementation order"
+  },
+  {
+   "i": 184,
+   "kind": "text",
+   "text": "Do not build all six departments at once."
+  },
+  {
+   "i": 185,
+   "kind": "text",
+   "text": "Build in this order. Each one unlocks the next."
+  },
+  {
+   "i": 186,
+   "kind": "text",
+   "text": "Week 1 — Foundation (2 hours)Create the company brain folder. Fill all 5 templates. This is the foundation everything else reads from. Nothing else works properly without this."
+  },
+  {
+   "i": 187,
+   "kind": "text",
+   "text": "Week 2 — Research department (1 hour setup)Copy the Research Director prompt. Run the first weekly research loop manually. Monday: you get your first strategic report."
+  },
+  {
+   "i": 188,
+   "kind": "text",
+   "text": "Week 3 — Marketing: X virality (1 hour setup)Copy the pre-launch engineering prompt. Run it on your next 3 posts before publishing. Stay active for 60 minutes after each post."
+  },
+  {
+   "i": 189,
+   "kind": "text",
+   "text": "Week 4 — Engineering layers (2 hours)Connect Entelligence to GitHub + Sentry (20 minutes). Copy the Engineering Director prompt. First PR gets reviewed against incident history automatically."
+  },
+  {
+   "i": 190,
+   "kind": "text",
+   "text": "Month 2 — Sales machineCopy the Sales Director prompt. Run it on first 20 prospects. Set up AI calling layer for non-openers."
+  },
+  {
+   "i": 191,
+   "kind": "text",
+   "text": "Month 3 — Support + OpsCopy the Support Director prompt. Set up daily briefing /loop. Set up weekly churn prevention scan."
+  },
+  {
+   "i": 192,
+   "kind": "text",
+   "text": "Month 6 — Full systemEvery department runs on schedule without you starting it. Memory compounds weekly. You design. Fable executes."
+  },
+  {
+   "i": 194,
+   "kind": "text",
+   "text": "## What month 6 looks like"
+  },
+  {
+   "i": 195,
+   "kind": "text",
+   "text": "Monday 9am. You open your laptop."
+  },
+  {
+   "i": 196,
+   "kind": "text",
+   "text": "The briefing is ready:"
+  },
+  {
+   "i": 197,
+   "kind": "text",
+   "text": "→ Research report filed — 3 opportunities, 2 competitor moves \n→ 3 SEO articles published while you slept \n→ 200 outreach emails sent, 4 qualified meetings booked \n→ 12 support tickets triaged, 2 escalated to you \n→ 2 PRs reviewed by Entelligence — 0 incident patterns detected, ready to approve \n→ Newsletter drafted and ready to send \n→ 1 churn-risk customer flagged with recommended action"
+  },
+  {
+   "i": 198,
+   "kind": "text",
+   "text": "Your job today:"
+  },
+  {
+   "i": 199,
+   "kind": "text",
+   "text": "→ Review 2 PRs: 20 minutes \n→ Approve the newsletter: 5 minutes \n→ 4 sales calls: 2 hours \n→ Call the churn-risk customer: 30 minutes"
+  },
+  {
+   "i": 200,
+   "kind": "text",
+   "text": "Total: 3 hours of high-judgment work."
+  },
+  {
+   "i": 201,
+   "kind": "text",
+   "text": "Everything else ran without you."
+  },
+  {
+   "i": 202,
+   "kind": "text",
+   "text": "The bottleneck is no longer production."
+  },
+  {
+   "i": 203,
+   "kind": "text",
+   "text": "The bottleneck is now judgment."
+  },
+  {
+   "i": 204,
+   "kind": "text",
+   "text": "And that's exactly where founders create the most value."
+  },
+  {
+   "i": 205,
+   "kind": "text",
+   "text": "The companies that win over the next decade won't have the best prompts."
+  },
+  {
+   "i": 206,
+   "kind": "text",
+   "text": "They'll have the best operating systems."
+  },
+  {
+   "i": 207,
+   "kind": "text",
+   "text": "Claude Fable 5 is the first model capable of running one."
+  },
+  {
+   "i": 209,
+   "kind": "text",
+   "text": "## If this was useful:"
+  },
+  {
+   "i": 210,
+   "kind": "text",
+   "text": "→ Repost to share it with every solo founder you know → Follow @sairahul1 for more systems that work without you → Bookmark this — every prompt above is copy-paste ready"
+  },
+  {
+   "i": 211,
+   "kind": "text",
+   "text": "I write about AI, building products, and systems that run while you sleep."
+  },
+  {
+   "i": 213,
+   "kind": "text",
+   "text": "Tools mentioned: \n→ Claude Fable 5: claude.ai \n→ Entelligence (automated PR review + incident prevention): entelligence.ai \n→ Bland / Vapi / Retell: AI calling agents"
+  }
+ ]
+}

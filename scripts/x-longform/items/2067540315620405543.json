@@ -1,0 +1,1136 @@
+{
+ "id": "2067540315620405543",
+ "title": "6 AI Concepts You Must Master to Build Production-Ready AI Systems",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "I watched a $200 bill appear on an AWS account overnight."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Not because the system crashed."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "An agent ran in a loop for six hours with no stop condition, calling the OpenAI API on every iteration."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Every monitoring dashboard said it was healthy."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Nobody noticed until the invoice hit in the morning."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "That is what happens when you build AI systems without understanding how they actually work."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Most people learn AI engineering backwards."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Install a library. Follow a tutorial. Call an API. Get something working. Feel like progress."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Then something breaks in a way that makes no sense."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "They change numbers randomly until it stops."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "That is not engineering. That's hope with a keyboard."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Here are the 6 concepts that fix this."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "## The one sentence that explains everything"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Every AI system, no matter how complex, is just:"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Memory (RAG) + Thinking (LLM + Tokens) + Actions (Agents) + Measurement (Evals)"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "…assembled through Context Engineering."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "That's the whole field."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Everything below is just unpacking what each part actually means."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "## 1. Tokens and the Context Window"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "LLMs don't read words. They read chunks called tokens."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "\"engineering\" → 1 token"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "\"unbelievable\" → 2 tokens Spaces and punctuation count too."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Every model has a context window — a hard limit on tokens it can hold at once."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "→ Claude: 200,000 tokens"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "→ GPT-5: 400,000 tokens"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Think of it like a whiteboard in a meeting room."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "The model only works with what's currently on the board."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "When the board fills up, old notes get erased to make room."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "The model doesn't lose the ability to think."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "It loses access to the earlier information."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Why this breaks production systems:"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "→ Tokens cost money — every API call bills per input and output token"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "→ Long chat histories fill the window fast"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "→ When context fills up, earlier instructions get silently dropped"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "→ What goes into context is an engineering decision, not a default"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "The failure that proves it:"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "A team built a customer support agent with full 12-month chat history as context on every request."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Worked beautifully in testing with 5 interactions."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "In production, after 50 interactions, the agent started ignoring its own system prompt."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "The instructions were still there."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "They were buried under 80,000 tokens of conversation history."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "The model had effectively stopped attending to them."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "The fix wasn't a better model."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "It was summarizing older history to keep the window focused."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "The uncomfortable truth:"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Most \"prompt engineering failures\" are actually token and context window failures in disguise."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Engineers blame the prompt when the real problem is that the critical instruction is on line 3 of a 500-line context, and the model stopped weighting it."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "## 2. Embeddings and Vector Search"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "Embeddings turn meaning into numbers so \"similar\" can be calculated mathematically."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "The problem they solve:"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "You have 50,000 documents. A user asks a question. You need the 3 most relevant ones — without reading all 50,000 every time."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "Keyword search fails here."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "If the document says \"automobile\" and the user asks about \"cars,\" keyword search misses it."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Not because the answer isn't there. Because the words didn't match."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Embeddings solve this differently."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "An embedding model converts text into a vector — a list of numbers representing meaning in mathematical space."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Semantically similar text → numerically similar vectors."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "\"car\" and \"automobile\" → close together"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "\"car\" and \"photosynthesis\" → far apart"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "How vector search actually works:"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "1. Every document gets converted to a vector and stored"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "1. The user's question also becomes a vector"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "1. The system finds stored vectors closest to the question vector"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "1. Those are your most relevant documents"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "This isn't approximate magic. It's geometry."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Similarity is a real mathematical property you can calculate."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Where this shows up in production:"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "→ Semantic search in any document system"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "→ Finding similar products, articles, user profiles"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "→ The retrieval step in RAG (next concept)"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "→ Memory in AI agents"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "## 3. RAG (Retrieval-Augmented Generation)"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "Instead of training a model on your data, you retrieve the relevant data at query time and feed it to the model as context."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "The problem RAG solves:"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "LLMs know a lot. They don't know your data."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "Your company's internal docs. Your product database. Your customer support history."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "None of that was in the training set."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "Two options: train a model on your data (expensive, slow, goes stale instantly) or give the model your data exactly when it needs it."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "RAG is the second option, done systematically."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "The 3-step pipeline:"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "→ RETRIEVE:"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "question becomes a vector → vector database finds the most similar stored documents → top 3-5 chunks retrieved"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "→ AUGMENT:"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "retrieved documents get added to the model's context → prompt becomes \"using this context, answer this question\""
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "→ GENERATE:"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "model answers grounded in your actual data — not hallucinated"
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Where RAG breaks down:"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "→ Bad retrieval = bad answer. The model can only work with what it received"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "→ Poor chunking splits the answer from its context"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "→ The model can still hallucinate if retrieval finds nothing useful"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "A real RAG failure:"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "A team built an internal knowledge assistant for a 500-page technical manual."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "Worked perfectly in demos. In production, answers were vague and sometimes wrong."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "The problem: chunk size."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "They'd split the manual into 1,000-token chunks by raw character count."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "Tables split mid-row. Step-by-step instructions split mid-step."
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "The retrieval was finding the right general area — but missing the actual answer."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "Halving the chunk size and adding overlap fixed 80% of the problems overnight."
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "The hard opinion:"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "RAG is overrated when your retrieval is bad."
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "The LLM cannot fix bad retrieval. It can only hallucinate around it."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "If you're seeing wrong answers, stop tweaking your prompt."
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "Start measuring your retrieval precision."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "That's where the answer is."
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "## 4. The Agentic Loop"
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "Agents work by repeatedly choosing an action, executing it, observing the result, and deciding what to do next — until the task is done."
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "A regular LLM call is stateless. You ask, it answers, done."
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "An agent is stateful. It acts, observes, decides, repeats."
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "The loop in plain English:"
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "1. Receive a goal"
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "1. Decide the next action"
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "1. Execute it — search, code, read a file"
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "1. Observe the result"
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "1. Decide the next action based on what was learned"
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "1. Repeat until the goal is complete"
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "1. Return the final answer"
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "Tools are what give agents their power."
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "Without tools, an LLM only responds with text."
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "With tools, it can search the web, read files, write code, call APIs, trigger any action you define."
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "Three things beginners always get wrong:"
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "→ Agents without stop conditions run forever. You must define when to stop — step limit, time limit, or goal condition"
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "→ More tools ≠ better performance. Too many tools confuse the model about which to use"
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "→ Tool errors need explicit handling. A silent failure makes the agent confidently produce garbage"
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "The $200 overnight failure, in detail:"
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "The agent had no maximum step count. Its goal: research a topic and produce a summary."
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "One of its web search tools returned an empty result."
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "The agent didn't know how to stop."
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "It kept searching, retrying, generating intermediate summaries — each one triggering another search."
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "Six hours later: 847 LLM calls. 2.1 million tokens consumed. A coherent-looking but completely circular summary. A $200 invoice."
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "The fix was three lines: a max step counter, an explicit handler for empty results, an escalation path when confidence was low."
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "The same agent now completes in under 12 calls on average."
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "The opinion you need to hear:"
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "Most agents fail not because the model is bad — but because engineers treat the loop like it's self-managing."
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "It is not."
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "Guardrails, stop conditions, error handlers — built in from the start, not added after the first incident."
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "## 5. Evals (Evaluation)"
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "Evals are how you know whether your AI system is actually working — and whether a change made it better or worse."
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "This is the concept most tutorials skip because it's unglamorous."
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "It's also what separates engineers who build demos from engineers who build production systems."
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "The problem without evals:"
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "You change your prompt. Update your retrieval logic. Switch to a newer model."
+  },
+  {
+   "i": 153,
+   "kind": "text",
+   "text": "Did it get better?"
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "You don't know. You could manually check a few examples — but that's a feeling, not evidence."
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "What evals actually look like:"
+  },
+  {
+   "i": 156,
+   "kind": "text",
+   "text": "→ A golden dataset: 25-50 real inputs with known correct outputs, covering main use cases plus 5 known tricky edge cases"
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "→ Binary metrics where possible:"
+  },
+  {
+   "i": 158,
+   "kind": "text",
+   "text": "— Did the RAG system retrieve the correct document? Yes/No"
+  },
+  {
+   "i": 159,
+   "kind": "text",
+   "text": "— Did the agent complete without error? Yes/No"
+  },
+  {
+   "i": 160,
+   "kind": "text",
+   "text": "— Did the response contain the required information? Yes/No"
+  },
+  {
+   "i": 161,
+   "kind": "text",
+   "text": "→ Aggregate scores tracked over time:"
+  },
+  {
+   "i": 162,
+   "kind": "text",
+   "text": "— Retrieval accuracy: 89% → change made → 84%. Regression found."
+  },
+  {
+   "i": 163,
+   "kind": "text",
+   "text": "— Task completion rate: 76% → new agent version → 81%. Improvement confirmed."
+  },
+  {
+   "i": 164,
+   "kind": "text",
+   "text": "The eval cycle:"
+  },
+  {
+   "i": 165,
+   "kind": "text",
+   "text": "Deploy → Measure with evals → Find failures → Add failures to golden dataset → Fix → Run evals again → Compare scores → Ship only if numbers improved"
+  },
+  {
+   "i": 166,
+   "kind": "text",
+   "text": "The honest truth:"
+  },
+  {
+   "i": 167,
+   "kind": "text",
+   "text": "\"Helpfulness: 3.7/5\" tells you nothing actionable."
+  },
+  {
+   "i": 168,
+   "kind": "text",
+   "text": "\"Retrieved the correct document: 84% of the time\" tells you exactly where the problem is and how much a fix improved it."
+  },
+  {
+   "i": 169,
+   "kind": "text",
+   "text": "An AI system without evals is not a product."
+  },
+  {
+   "i": 170,
+   "kind": "text",
+   "text": "It's a demo you cannot confidently change."
+  },
+  {
+   "i": 172,
+   "kind": "text",
+   "text": "## 6. Context Engineering"
+  },
+  {
+   "i": 174,
+   "kind": "text",
+   "text": "The discipline of deciding exactly what information goes into the model's context window, how it's structured, and what gets left out."
+  },
+  {
+   "i": 175,
+   "kind": "text",
+   "text": "Here's the opinion that makes people uncomfortable:"
+  },
+  {
+   "i": 176,
+   "kind": "text",
+   "text": "Context engineering matters more than prompt engineering."
+  },
+  {
+   "i": 177,
+   "kind": "text",
+   "text": "A mediocre prompt in a well-curated context outperforms a brilliant prompt buried in noise — every single time."
+  },
+  {
+   "i": 178,
+   "kind": "text",
+   "text": "Most teams spend 80% of their optimization effort on the prompt and almost none on the context."
+  },
+  {
+   "i": 179,
+   "kind": "text",
+   "text": "The results reflect that."
+  },
+  {
+   "i": 180,
+   "kind": "text",
+   "text": "The naive approach fails:"
+  },
+  {
+   "i": 181,
+   "kind": "text",
+   "text": "Include everything. All the history. All the retrieved documents. Every tool description. The system prompt. The user message. All of it."
+  },
+  {
+   "i": 182,
+   "kind": "text",
+   "text": "This fails for a consistent reason: the model gets confused about what matters most."
+  },
+  {
+   "i": 183,
+   "kind": "text",
+   "text": "There's a documented effect called \"lost in the middle\" — information buried deep in a long context is less likely to be used."
+  },
+  {
+   "i": 184,
+   "kind": "text",
+   "text": "What context engineering actually involves:"
+  },
+  {
+   "i": 185,
+   "kind": "text",
+   "text": "→ Selection: which documents, facts, or history does this specific decision need?"
+  },
+  {
+   "i": 186,
+   "kind": "text",
+   "text": "→ Compression: can older parts of the conversation be summarized to save tokens?"
+  },
+  {
+   "i": 187,
+   "kind": "text",
+   "text": "→ Ordering: critical instructions belong at the beginning and end — not the middle"
+  },
+  {
+   "i": 188,
+   "kind": "text",
+   "text": "→ Pruning: what can be removed without affecting output quality?"
+  },
+  {
+   "i": 189,
+   "kind": "text",
+   "text": "→ Structure: headers, separators, labeled sections affect how reliably the model uses information"
+  },
+  {
+   "i": 190,
+   "kind": "text",
+   "text": "A practical example:"
+  },
+  {
+   "i": 191,
+   "kind": "text",
+   "text": "An agent has been running for 45 minutes. It's accumulated 80,000 tokens of conversation history. Its window is 128,000."
+  },
+  {
+   "i": 192,
+   "kind": "text",
+   "text": "You don't want to lose the original goal and constraints, even as history fills the window."
+  },
+  {
+   "i": 193,
+   "kind": "text",
+   "text": "Context engineering: compress older tool outputs, summarize earlier reasoning, keep the task definition prominent throughout the session."
+  },
+  {
+   "i": 194,
+   "kind": "text",
+   "text": "Prompt engineering is writing good instructions."
+  },
+  {
+   "i": 195,
+   "kind": "text",
+   "text": "Context engineering is building the environment in which those instructions are actually followed."
+  },
+  {
+   "i": 197,
+   "kind": "text",
+   "text": "## How these 6 concepts form one system"
+  },
+  {
+   "i": 199,
+   "kind": "text",
+   "text": "MEMORY → RAG + Embeddings   (what the system knows)"
+  },
+  {
+   "i": 200,
+   "kind": "text",
+   "text": "THINKING → LLM + Tokens + Context Window (how it reasons with what it knows)"
+  },
+  {
+   "i": 201,
+   "kind": "text",
+   "text": "ACTIONS → Agentic Loop + Tools (what it can do in the world)"
+  },
+  {
+   "i": 202,
+   "kind": "text",
+   "text": "MEASUREMENT → Evals (how you know it's working)"
+  },
+  {
+   "i": 203,
+   "kind": "text",
+   "text": "GLUE → Context Engineering (what decides what flows between all of the above)"
+  },
+  {
+   "i": 204,
+   "kind": "text",
+   "text": "A simple chatbot is just Thinking."
+  },
+  {
+   "i": 205,
+   "kind": "text",
+   "text": "A customer support agent is Memory + Thinking + Actions."
+  },
+  {
+   "i": 206,
+   "kind": "text",
+   "text": "A reliable production system adds Measurement."
+  },
+  {
+   "i": 207,
+   "kind": "text",
+   "text": "The sophistication is in how well the pieces connect."
+  },
+  {
+   "i": 208,
+   "kind": "text",
+   "text": "The flow for any single request:"
+  },
+  {
+   "i": 209,
+   "kind": "text",
+   "text": "User question"
+  },
+  {
+   "i": 210,
+   "kind": "text",
+   "text": "→ Context Engineering decides what to include"
+  },
+  {
+   "i": 211,
+   "kind": "text",
+   "text": "→ Embeddings retrieve relevant Memory (RAG)"
+  },
+  {
+   "i": 212,
+   "kind": "text",
+   "text": "→ Tokens determine how much fits in the window"
+  },
+  {
+   "i": 213,
+   "kind": "text",
+   "text": "→ LLM reasons over the assembled context"
+  },
+  {
+   "i": 214,
+   "kind": "text",
+   "text": "→ Agentic Loop decides if more information is needed"
+  },
+  {
+   "i": 215,
+   "kind": "text",
+   "text": "→ Evals measure whether the output was actually correct"
+  },
+  {
+   "i": 217,
+   "kind": "text",
+   "text": "## Where to start"
+  },
+  {
+   "i": 218,
+   "kind": "text",
+   "text": "You don't need to master all six at once."
+  },
+  {
+   "i": 219,
+   "kind": "text",
+   "text": "→ Start with tokens and context windows — they affect everything you build → Add embeddings when you need semantic search or memory"
+  },
+  {
+   "i": 220,
+   "kind": "text",
+   "text": "→ Learn RAG when you need to ground a model in your own data"
+  },
+  {
+   "i": 221,
+   "kind": "text",
+   "text": "→ Learn the agentic loop when you need automation"
+  },
+  {
+   "i": 222,
+   "kind": "text",
+   "text": "→ Add evals before you ship anything to production"
+  },
+  {
+   "i": 223,
+   "kind": "text",
+   "text": "→ Apply context engineering as everything else becomes intuitive"
+  },
+  {
+   "i": 224,
+   "kind": "text",
+   "text": "That sequence isn't arbitrary."
+  },
+  {
+   "i": 225,
+   "kind": "text",
+   "text": "Each concept makes the next one learnable."
+  },
+  {
+   "i": 227,
+   "kind": "text",
+   "text": "## The honest final take"
+  },
+  {
+   "i": 228,
+   "kind": "text",
+   "text": "Most teams that struggle with AI in production aren't struggling with the wrong model or the wrong library."
+  },
+  {
+   "i": 229,
+   "kind": "text",
+   "text": "They're struggling because they skipped one of these six concepts."
+  },
+  {
+   "i": 230,
+   "kind": "text",
+   "text": "The agent loops forever because nobody thought about stop conditions."
+  },
+  {
+   "i": 231,
+   "kind": "text",
+   "text": "The RAG answers are wrong because nobody measured retrieval."
+  },
+  {
+   "i": 232,
+   "kind": "text",
+   "text": "The prompt stops working over long sessions because nobody understood how the context window fills up."
+  },
+  {
+   "i": 233,
+   "kind": "text",
+   "text": "These aren't sophisticated problems."
+  },
+  {
+   "i": 234,
+   "kind": "text",
+   "text": "They're basic ones, dressed up in technical vocabulary."
+  },
+  {
+   "i": 235,
+   "kind": "text",
+   "text": "The tools change every six months."
+  },
+  {
+   "i": 236,
+   "kind": "text",
+   "text": "These six concepts are how the tools work."
+  },
+  {
+   "i": 237,
+   "kind": "text",
+   "text": "Learn the concepts, and you'll never be confused by a new tool again."
+  },
+  {
+   "i": 238,
+   "kind": "text",
+   "text": "More importantly — you'll never spend $200 watching an agent loop through the night, wondering what went wrong."
+  },
+  {
+   "i": 240,
+   "kind": "text",
+   "text": "If this was useful:"
+  },
+  {
+   "i": 241,
+   "kind": "text",
+   "text": "→ Repost to share it with every AI engineer you know"
+  },
+  {
+   "i": 242,
+   "kind": "text",
+   "text": "→ Follow @sairahul1 for more systems and breakdowns like this"
+  },
+  {
+   "i": 243,
+   "kind": "text",
+   "text": "→ Bookmark this — you'll reference it the next time something breaks in production"
+  },
+  {
+   "i": 244,
+   "kind": "text",
+   "text": "I write about AI, building products, and systems that work while you sleep."
+  }
+ ]
+}

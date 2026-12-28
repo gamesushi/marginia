@@ -1,0 +1,501 @@
+{
+ "id": "2062163097280979223",
+ "title": "Claude: Dynamic Workflows ULTIMATE GUIDE",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Anthropic just shipped the most powerful Claude feature, and 99% of people scrolled straight past it because Opus 4.8 was louder."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "The feature is Dynamic Workflows, and they're like Claude Skills on steroids."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "If you use Claude Code for anything complex, this changes everything."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "In this article, I'm covering everything you need to know about the Dynamic Workflows."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "I guarantee your Claude workflow productivity will skyrocket after this read."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Table of Contents"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "I: What Are Dynamic Workflows?"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "II: How to Use Them"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "III: Real World Examples"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "IV: Pro Tips"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "## Section I: What Are Dynamic Workflows?"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Anthropic's definition: \"A dynamic workflow is a JavaScript script that orchestrates subagents at scale. Claude writes the script for the task you describe, and a runtime executes it in the background while your session stays responsive.\""
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "In plain English, this now means that Claude works through a problem step by step inside a single conversation. It writes a plan as a script, spins up tens to hundreds of parallel agents to execute different parts of that plan simultaneously, and has those agents check each other's work."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "What Dynamic Workflows Do (in practice)"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Dynamic Workflows do three things that nothing else in Claude Code can do at the same scale."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "1. They Fan Out Across Parallel Agents"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Instead of working through a task sequentially, a Dynamic Workflow splits it into subtasks and runs them simultaneously."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "2. Agents Verify Their Own Work"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "A workflow can have independent agents adversarially review each other's findings before, or draft a plan from several angles and weigh them against each other."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "3. They Are Resumable"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Dynamic Workflows are resumable (good for long tasks)."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "4. The Orchestration Is Saved and Reusable"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Once a workflow does what you wanted, you save it. It becomes a slash command in your project or personal library. Every future run uses the same orchestration logic, so you don't have to describe it again."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "You might be thinking: \"What's the difference between Skills, Plugins, etc. ?\""
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "The simplest way to think about the difference:"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "- Skills tell Claude how to do something it already knows"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "- Plugins give Claude access to tools it didn't have"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "- Dynamic Workflows give Claude the ability to coordinate an entire workforce to tackle something too big for one conversation"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "For example, a skill can write a research brief, while a plugin can pull live data into that brief, and a Dynamic Workflow can fan out across hundreds of sources simultaneously, have agents cross-check each other's findings, filter out anything that doesn't hold up, and hand you a verified report."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "## Section II: How to Use Dynamic Workflows"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Luckily, creating and using dynamic workflows is actually extremely easy."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "There are three main methods for getting started with dynamic workflows:"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "1. Creating your own workflows"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "To create your own workflow, just type \"workflow\" directly inside your Claude prompts."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Examples:"
+  },
+  {
+   "i": 39,
+   "kind": "markdown",
+   "text": "```\nRun a workflow to audit every API endpoint in src/routes/ for missing authentication checks.\n\nCreate a workflow to research the top ten DeFi protocols by TVL, cross-check their recent security audits, and produce a risk-ranked summary.\n\nBuild a workflow to review every file in this repository for outdated dependencies and produce a prioritised upgrade list.\n```"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "The moment Claude sees the word \"workflow\" in your prompt, it switches to orchestration mode. It writes the script, shows you the planned phases, asks for approval, and then fans out across parallel agents to execute it."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Pro tip: If Claude Code highlights the word when you didn't mean to trigger one, press Alt + W to ignore it for that prompt. To stop the word from triggering at all, turn off the Workflow keyword trigger in /config."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "2.     Bundled Workflows"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "The quickest way to see a workflow in action is to run /deep-research, the built-in workflow Claude Code includes for investigating a question across many sources."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Example:"
+  },
+  {
+   "i": 46,
+   "kind": "markdown",
+   "text": "```\n/deep-research What changed in the Node.js permission model between v20 and v22?\n```"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "3.     UltraCode"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Ok, now this is powerful."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Ultracode is a Claude Code setting that combines xhigh reasoning effort with automatic workflow orchestration. With it on, Claude plans a workflow for each substantive task instead of waiting for you to ask."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "As expected, this does burn through tokens, though."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "To enable it, run \"/effort ultracode\" in Claude Code CLI."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Watching a Run in Progress"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "Once a workflow starts, you can monitor it in real time."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "\"/workflows\""
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "This opens a progress view showing each phase with its agent counts, token totals, and elapsed time."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "The key controls inside the progress view:"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "- p - pause or resume the run"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "- x - stop a selected agent or stop the entire workflow"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "- r - restart a selected running agent"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "- s - save the run's script as a reusable command"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "- Enter - drill into a phase or agent to see its prompt, tool calls, and result"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "Saving a Workflow for Reuse"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Run /workflows, select the run you want to keep, and press s. In the save dialog, Tab toggles between two save locations."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "## Section III: Real Examples"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "Ok, now that you have a good understanding of dynamic workflows, let's run through some real examples."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "One workflow I recently created with Claude is an AI Edge content pipeline workflow."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "It draws on all my AI Edge skills and maps the entire content ecosystem for this brand."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Step one: Content angle"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Step two: Channel distribution"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Step three: Polish"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "Step four: Visuals"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "Step five: Export"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "With this dynamic workflow, I can tell Claude to turn a tweet into a newsletter post, or simply give it a rough idea and have it run the entire workflow to complete the pipeline."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Deep Research Workflow"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "As mentioned above, /deep-research is a built-in workflow you can use now."
+  },
+  {
+   "i": 79,
+   "kind": "markdown",
+   "text": "```\n/deep-research What are the key narratives \ndriving the crypto market in June 2026 \nand which sectors are showing the strongest \non-chain activity?\n\n```"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "What happens: Claude fans out across dozens of web sources simultaneously, cross-checks claims across sources, filters out anything that doesn't hold up, and delivers a cited research report in minutes. The same research done manually would take hours."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Save this workflow and run it daily for a personalized market intelligence briefing that updates automatically."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "Content Research & Production Pipeline"
+  },
+  {
+   "i": 83,
+   "kind": "markdown",
+   "text": "```\nRun a workflow to identify the ten \nmost discussed AI developments \nfrom the last seven days. For each one: \nsummarise what happened, why it matters, \nfind three credible sources, and assess \nits relevance to a crypto and AI audience. \nProduce a ranked briefing with the three \nhighest potential article topics highlighted at the top.\n```"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "What happens: agents scan news sources, social platforms, and research publications simultaneously, cross-reference coverage across sources, filter noise, and deliver a ranked editorial briefing."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "The kind of research that takes a content team hours gets compressed into a single workflow run."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "Hopefully, these sample prompts/workflows give you an idea of what's possible with this new feature."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "Essentially, you can automate any repetitive task end-to-end with several agents."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "## Section IV: Pro Tips"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "A rapid-fire section of pro tips for maximizing your dynamic workflows."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "- Always check /model before starting a large run"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Every agent in the workflow uses whatever model is active in your session (running 100 agents on Opus 4.8 costs significantly more than running them on Sonnet)."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "- Connect your MCPs before triggering research workflows"
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "For example, a /deep-research run with CoinGecko, DeFiLlama, and Nansen produces dramatically richer crypto research than one that pulls from web search alone."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "- Combine with existing Claude Skills"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "As shown above, use your skills to build workflows. For example, if you have multiple content skills (hook writer, article writer, etc.), package them into a single workflow."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "- Workflows work in both CLI AND desktop app!"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "- Prompt for Claude"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "If you're ever unsure how to take advantage of workflows, just ask Claude:"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "\"Based on everything you know about me, what workflows should we build?\""
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "## Closing"
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "I hope you found this ultimate guide helpful."
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "I've been testing Dynamic Workflows for the past week, and they've genuinely changed how I use Claude - give them a go and let me know how you like them!"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "For more AI articles like this, be sure to follow me @aiedge_ - I post articles like this 2-3x/week only on the hottest topics in AI."
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "If you enjoy written AI content, feel free to subscribe to my free newsletter."
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "https://www.aiedgehq.co/"
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "100% free, no spam ever & unsub anytime!"
+  }
+ ]
+}

@@ -1,0 +1,366 @@
+{
+ "id": "2113424203345265053",
+ "title": "What is a \"harness\"?",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "I'm going to be honest here: I'm writing this because I'm tired of having to explain it, and it seems like there's no single \"resource\" that properly explains what a harness actually is."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "By the end of this article, you should know everything you'd ever need to know about what a harness is and how they work."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "## Humans use interfaces"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Generally speaking, humans don't use computers by writing code. They use an interface of some form, be it a terminal, a website, or an app."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Theoretically speaking, a human could just write unique python or js code for every task they want to complete. Instead of making them do that, we give them access to that code via buttons, hotkeys, commands, etc."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Examples of interfaces: Chrome, Claude Code, ChatGPT App (prev. Codex)"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "It is also worth noting that humans don't see the code underneath...usually. The human only sees the interface."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "## LLMs use harnesses"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "By default, all an LLM can do is generate text. In order for a language model to do anything more, it needs tools. Most llms are now trained to work with tools like \"read_file\" (for accessing files on your computer), \"edit_file\" (for changing those files), \"bash\" (for running commands), and \"search\" (for finding data online)."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "The LLM still just sends text though! It can't click a button like a human. As such, we need a custom text format for the LLM to use that indicates \"you should run some code\". Let's say we give the LLM a format for calling tools, such as:"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "<read_file name=\"README.md\">"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Now the LLM knows it can respond in this format. But it's still just text, it doesn't do anything! Would be like typing on a keyboard or moving a mouse while the computer is off."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Something has to interpret these responses, and then run the right code based on what the LLM responded with."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "In order for an LLM to actually do stuff, it needs:"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "- Tools that can do things (read_file, edit_file, bash, search etc)"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "- A special syntax for calling those tools via text"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "- A system that parses the message to identify that syntax and run the code"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "- A method to give the response from the tool back to the LLM"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "- A list of tools available w/ descriptions of how to use them"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "That is the harness."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "## \"Isn't Claude Code a harness?\""
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Kind of."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Claude Code has 2 parts: the interface and the harness"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "When you run \"claude\" in your terminal, the Claude TUI opens. When you go to the \"code\" tab in the Claude desktop app, the Claude Code GUI opens. Neither of these are harnesses."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Under the hood, Claude Code uses the Anthropic Agent SDK to interface with the agent. ChatGPT does the same, with the ChatGPT/Codex app interfacing with the Codex App Server (built into the CLI)."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "I understand why people are confused: Claude Code and Codex both bake the harness into their apps."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "You can bake the same harness into other apps though! Some examples of this:"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "- The Cursor harness is used by Grok Bot"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "- The Anthropic Agents SDK and Codex App Server are used by T3 Code"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "- Pi is used by OpenClaw"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "The harness is a separate piece, rarely if ever exposed to the humans using the apps."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "## Who owns the tools?"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Let's imagine a harness as a kitchen."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Kitchens have lots of different tools. Pots, pans, knives, spatulas, blenders and more."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "No kitchen has everything that every chef needs."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Good harnesses are built with this assumption, allowing users to bring their own tools."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "To be clear: most of the important tools are provided directly by a harness. Codex and Claude Code both include a lot of tools, while other harnesses like Pi are much more minimal."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "This is where things start to get messy, so let me draw another diagram."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "The orange box is meant to be \"things included by Claude Code\" (agents sdk to be clear)."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "There are lots of custom tools you can add, such as the TypeScript plugin to give your LLM some tools to check your code, or the CUA plugin to allow agents to control your computer."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Note the line between the \"tool plane\" and the human/llm layer. Neither the human nor the LLM can see or touch the tools. We have no way of knowing if they exist. The harness is what exposes them, both to the LLM and to the interface (which is how we see them)"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "## MCP makes things a bit messier"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "MCP (Model Context Protocol) is a standard to make it easier to let harnesses access external stuff. To put it simply: tools are \"run code here to do a thing\", MCPs are \"make an API request somewhere else to do a thing\"."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Tools provide the code directly. MCPs let the code live somewhere else, but the LLM can still make requests to do things using the MCP."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "The most common usecase for MCPs is to expose data to your LLMs. Want ChatGPT to look through your emails? MCP. Want Claude to go through the analytics for your site? MCP."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Chrome Extensions are kind of like tools. They can change how a website works, and they do that by running code on your computer in Chrome."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "MCPs are more like websites. You don't have to install anything, you just need to know the URL. Once you have that, you (should) get all the info you need to use it :)"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Pulled all together, it looks something like this:"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "...wait, what is T3 Code doing there? Let me explain."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "T3 Code exposes custom functionality to LLMs, to do things that the harnesses don't. For example, we allow threads using Claude Code to spawn subagents in Codex. Other tools do this too, see Herdr, Orca, and Superset for some examples."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "So why is this exposed as an MCP? Is this just some cheap trick to get out of making our own harness?"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Recall this quote from earlier:"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "> Tools provide the code directly. MCPs let the code live somewhere else, but the LLM can still make requests to do things using the MCP."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "T3 Code has a lot of code to enable cool functionality such as multi-harness subagents. Technically speaking, we could have rebuilt all of T3 Code's coolest features as a set of plugins for Claude Code, Codex, Antigravity, Pi, Cursor, Muse..."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Or we could keep all the code in T3 Code itself, and expose a simple MCP server for the LLMs to use instead :)"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "To go back to the kitchen example, MCPs are almost like recipes. They're a method to do a thing, but they aren't the thing itself."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "T3 Code is providing a cookbook to the kitchen. It doesn't change how the kitchen operates at all. If the chefs decide they want to look at our cook book, awesome! They can also ignore it entirely, changing nothing."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "## ...so what is an agent?"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Do you know how proud I am that I got this far without saying \"agent\" over and over without defining it? That was not easy lol."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "tl;dr - An agent is what happens when you combine a harness and an LLM."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "LLMs just generate text, they don't do anything. Harnesses are just kitchens, they can't cook anything. The combo of the LLM and the harness creates an \"agent\"."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Different \"agents\" are often simply different harness configurations, such as custom tools, instructions, MCP servers, etc."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "## Is T3 Code a harness?"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "No. T3 Code doesn't work if you don't bring a harness."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "To go back to the kitchen example:"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "- Chef = LLM"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "- Kitchen = harness"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "- T3 Code = restaurant"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "T3 Code is a restaurant that lets you bring whatever kitchen you want. We have our own recipes we like, and we provide that cookbook to each kitchen, but the chef won't open it unless you tell them to :)"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "## For those who want to go deeper..."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "If you like these types of top to bottom explanations, tell your boss to pay for the [Mega.dev ](https://soydev.link/mega)course I'm putting out next week. I go way more in depth on all this there :)"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Also check out [T3 Code](https://t3.codes/). It's [open source](https://github.com/pingdotgg/t3code), so you can ask your agent to explain how it works to go way deeper"
+  }
+ ]
+}

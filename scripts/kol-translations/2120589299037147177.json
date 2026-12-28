@@ -1,0 +1,30 @@
+{
+ "title_chs": "Gemini Decisions API：快速、校准良好的多模态决策",
+ "description": "谷歌发布 Gemini Decisions API 与 Gemini Decision 1 模型，可一次性对多模态输入做大量是非、选择和评分判断，延迟低、成本低，面向做路由、审核和分类的开发者。",
+ "translations": {
+  "0": "> 推出由 Gemini Decision 1 模型驱动的 Gemini Decisions API。可在一次快速的前向传播中评估多达 1,000 个是非题、选择题和评分量表题，支持文本、图像、音频、视频和 PDF。",
+  "1": "今天，我们推出 Gemini Decisions API，这是一个用于快速封闭集合决策的新端点，由我们全新的 Gemini Decision 1 模型（gemini-decision-1）驱动，可通过 [Google AI Studio](https://aistudio.google.com/apps/bundled/gemini-decisions-api-playground?fullscreenApplet=true) 中的 [Gemini API](https://aistudio.google.com/docs/decisions-api) 使用。",
+  "2": "Decisions API 为工具选择、策略检查、模型路由和上下文评分等有边界的选择提供了专用原语。你可以传入一个涵盖文本、图像、音频、视频和 PDF 的多模态输入（最多 256K token），并附带最多 1,000 个独立问题。Gemini Decision 1 不是逐 token 生成答案文本，而是在一次前向传播中为你的候选选项打分，返回概率和置信度分数，端到端延迟 150-250 毫秒，价格为每 100 万输入 token 0.10 美元，输出 token 不计费。",
+  "4": "## 出色的性能与校准",
+  "5": "在涵盖智能体路由、推理、排序和多模态理解的基准测试中，Gemini Decision 1 在整套测试中领先，并且校准误差最低。",
+  "7": "Gemini Decision 1 无需逐 token 解码即可对选项打分，在多模态输入和最长 16K token 的上下文下，模型计算的中位延迟保持在 50–100 毫秒（端到端 150–250 毫秒），每次请求从 1 个问题到 100 个问题时延迟几乎不变。由于输出 token 不计费，在共同的基准测试套件上，使用 Decisions API 的 Gemini Decision 1 比使用 Interactions API 的 Gemini 3.5 Flash-Lite 便宜近 5 倍。",
+  "8": "## 一次传播中原生多模态评估三种决策类型",
+  "9": "Gemini Decision 1 构建于 Gemini 原生多模态架构之上，可在一次前向传播中直接处理文本、图像、音频、视频和 PDF。你可以在一个共享输入中组合多种模态，例如把通话录音与账户元数据配对，或把扫描的 PDF 理赔单与受损照片配对，并可调整图像和视频输入的分辨率，以控制视觉细节和 token 成本。",
+  "10": "你可以在一次请求中针对该共享输入评估多个问题，混合使用是非检查、多项选择和量表评分。每个答案都带有一个置信度分数（0 到 1），这样你的代码可以把含糊的情况路由给备用方案或人工审核员：",
+  "11": "- noul（是/否）：估计某个是非条件成立的概率，可选提供“真”和“假”的描述标准。",
+  "12": "- choice（多项选择）：从 2 到 255 个选项中选择，返回获胜项以及每个候选项的归一化概率。",
+  "13": "- score（有序量表）：按有序量表（从 0 开始）为输入评分，返回连续的加权分数和各级别的概率。",
+  "14": "input 字段使用与 [Interactions API](https://aistudio.google.com/docs/interactions-overview) 相同的 Content 块格式。下面演示如何在一次请求中，用三种问题类型检查一张休息室台面的照片和一条文字备注：",
+  "15": "以下是示例代码（Python）原文。",
+  "17": "## 团队如何使用 Decisions API 构建产品",
+  "18": "谷歌内部的多个团队已经把 Decisions API 当作低延迟控制层，只需定义选项就能上线功能，而无需训练自定义分类器或等待生成式调用：",
+  "19": "- Gemini Notebook 中的动态模型路由：Gemini Notebook 把 Decisions API 用作实时路由器，立即把每个传入查询导向最合适的模型层级和思考级别。Decisions API 在毫秒内判断意图，使日常查询的延迟降低最多 40%，同时把深度推理模型留给复杂任务。",
+  "20": "- Stitch 中的快速设计迭代：[Stitch 中新的快速画布实验](https://stitch.withgoogle.com/rapid)使用 Decisions API，在几秒内生成产品流程的可操作线框图，并几乎即时地应用语音或点击做出的修改。当流程感觉对了，一键即可把这些界面交给完整的 Stitch 体验做更深入的设计打磨。",
+  "21": "- CC 中的表情选择：Google Labs 的 CC 使用 Decisions API，在不到一秒的时间里从 200 多个选项的调色板中挑出合适的表情回应，使回应即时出现，不增加延迟。",
+  "22": "- Search 中 MCP 工具的安全层：Google 搜索使用 Decision API 检测对抗性行为和内容，在对抗性评测中效果很高，同时保持在延迟预期之内。",
+  "24": "## 今天就开始构建",
+  "25": "Gemini Decision 1 的定价为每 100 万输入 token 0.10 美元，输出 token 为 0 美元，并提供 API 免费层，你可以在 [Google AI Studio](https://aistudio.google.com/apps/bundled/gemini-decisions-api-playground) 中用于原型开发。无论评估多少个问题，你的共享输入每次请求只计费一次（每个问题只增加它自己的指令和标准的 token）。没有输出 token 费用，没有可变的思考 token 账单，也没有单独的音频转写和 OCR 费用。",
+  "26": "你今天就可以开始：在 [Google AI Studio](https://aistudio.google.com/api-keys) 获取 API 密钥，试用我们的 [Doorstep Parcels](https://aistudio.google.com/apps/bundled/doorstep-parcels-qa)、[Speed Sketch](https://aistudio.google.com/apps/bundled/speed-sketch) 和 [Find the Zoo Keeper](https://aistudio.google.com/apps/bundled/find-the-zoo-keeper) 演示应用，并按照 [Decisions API 文档](https://aistudio.google.com/docs/decisions-api)中的 Python、JavaScript 和 REST 指南操作。",
+  "27": "生态集成正陆续推出，包括 [OpenRouter](https://openrouter.ai/google/gemini-decision-1)、[LangChain](https://docs.langchain.com/oss/python/integrations/providers/google)、[Vercel](https://ai-sdk.dev/providers/ai-sdk-providers/google)、[LiteLLM](https://docs.litellm.ai/docs/providers/gemini)、[Pydantic AI](https://pydantic.dev/docs/ai/models/google/)、[Pipecat](https://docs.pipecat.ai/api-reference/server/classifiers/google)、[LiveKit](https://docs.livekit.io/agents/integrations/google/) 和 [OpenCode](https://opencode.ai/)，以及 google-genai SDK；对 Google Cloud 中 Gemini 的支持[即将推出](https://forms.gle/NFt1W6pL1gCY9FGM8)。"
+ }
+}

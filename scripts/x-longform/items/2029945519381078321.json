@@ -1,0 +1,266 @@
+{
+ "id": "2029945519381078321",
+ "title": "The World's First Open-Source Trillion-Parameter Thinking Model Just Got Better",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "For years, the AI world chased one thing: scale."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Bigger models. More parameters. Better benchmarks. The logic was simple... if you throw enough compute at a problem, it solves itself."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "And it worked but it came with a catch nobody talks about loudly enough.."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "The most powerful models are locked. Behind expensive API bills, proprietary licenses, and corporate terms that give Big Tech full control over what you can build, how you can use it, and how much you'll pay for the privilege."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "That changed this month."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Ant Group (@AntLingAGI) just open-sourced Ring-2.5-1T - a 1 trillion parameter \"thinking\" model built on a hybrid linear architecture. Unlike the frontier models from OpenAI or Google, this one is yours. Download it. Fine-tune it. Self-host it. No bill, no license wall, no permission required."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "why that matters even if you've never trained a model in your life:"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "## What Is Ring-2.5-1T?"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Ring-2.5-1T is a reasoning model, meaning it doesn't just respond to your prompt instantly. It thinks through problems step by step, similar to how OpenAI's o1 or DeepSeek-R1 work. But Ring does this at a scale and with an architecture that nobody has attempted in open-source before."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "It belongs to Ant Group's Ling model family, which includes three series:"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- Ling — standard (non-thinking) models"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "- Ring — thinking/reasoning models"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "- Ming — multimodal models"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "## The Architecture That Makes It Different"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Here's where things get technically interesting."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Every major AI model you've used - GPT-4, Claude, Gemini, LLaMA is built on transformer attention. In this design, every token in a sequence \"looks at\" every other token. That works great for short contexts, but it becomes painfully slow and memory-intensive as sequences grow longer."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Ring-2.5-1T takes a fundamentally different approach: hybrid linear attention."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Specifically, it uses a 1:7 MLA + Lightning Linear Attention design. Without going too deep into the math, linear attention replaces the quadratic memory cost of standard attention with something far more efficient for long sequences."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "The real-world results:"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "- 10× less memory access overhead compared to standard transformers"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "- 3× faster generation throughput on sequences longer than 32,000 tokens"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "- Only 63 billion parameters active during inference, despite having 1 trillion total"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "That last point deserves emphasis. Ring-2.5-1T has the parameter depth of a trillion-parameter system, but runs at the speed and cost of a 63B model during actual inference. You get frontier-level reasoning without frontier-level compute costs."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "## The Benchmark Results Are Genuinely Impressive"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "I'll be honest, I was skeptical before looking at the numbers. \"Trillion parameters\" sounds like a marketing claim. But the benchmarks tell a different story."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "IMO 2025 (International Math Olympiad): Ring-2.5-1T scored 35 out of 42  gold medal level performance. These are competition mathematics problems that stump most humans, let alone AI models."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "CMO 2025 (Chinese Math Olympiad): Score of 105 out of 126, significantly above the gold medal threshold (78 points) and above the national team training squad selection cutoff (87 points)."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "For context: most proprietary frontier models score competitively here, but they cost money to run. Ring-2.5-1T delivers this performance as a fully open model."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Beyond math, Ring-2.5-1T achieved state-of-the-art performance on Gaia2-search, one of the most rigorous open-ended agent benchmarks available  which brings me to the part I find most exciting."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "## It's Built for AI Agents, Not Just Chat"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Most people interact with AI models through a simple back-and-forth chat interface. Ask a question, get an answer. But that's not where the most interesting AI applications live."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "The frontier is in AI agents, systems that can autonomously plan, execute, and adapt across long sequences of tasks without constant human input."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Ring-2.5-1T has been specifically trained for this. Through large-scale, fully-asynchronous agentic reinforcement learning, it's optimized for long-horizon autonomous task execution, meaning it can take on complex, multi-step problems and see them through without losing context or coherence."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "It natively supports popular agentic frameworks including Claude Code and OpenClaw. If you're building pipelines, autonomous research tools, or any kind of agent workflow, this model is designed to plug directly into those systems."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "The Gaia2-search SOTA result confirms this isn't just theoretical, it genuinely outperforms other open-source models on real agentic tasks."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "## What This Means for the Open-Source AI Ecosystem"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "The significance here isn't just about Ring-2.5-1T itself. It's about what this release represents for the broader trajectory of AI."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "For the past few years, the most capable reasoning models, the ones you'd actually trust to handle complex, multi-step problems, have been proprietary. You could access them through an API, pay per token, and accept that the underlying model would never be fully yours to inspect, modify, or deploy on your own infrastructure."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Ring-2.5-1T breaks that pattern at scale."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "A trillion-parameter thinking model, fully open, available to anyone, researchers at universities with no budget, solo developers building side projects, startups that can't afford frontier API costs, enterprises that need data sovereignty. This is the kind of release that genuinely expands access to AI capability."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "It also puts pressure on the broader AI development community to reconsider what \"open\" really means in the context of frontier-scale models."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "## How to Try It Right Now"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Self-host: The model is available on HuggingFace under the inclusionAI organization. → [inclusionAI/Ring-2.5-1T](https://huggingface.co/inclusionAI/Ring-2.5-1T)"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Download it, run it locally (if you have the hardware), or deploy it on your own cloud infrastructure."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "API access (no setup required): If you want to test Ring-2.5-1T without managing infrastructure, Ant Group has made it accessible via [zenmux.ai](https://zenmux.ai/), a clean API interface that lets you call the model directly."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "Configure it in OpenClaw:"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "> Configure a new model provider with the following settings, Provider: ZenMux (OpenAI-compatible), Base URL: https://zenmux.ai/api/v1, API Key: <your ZENMUX_API_KEY>, Model ID: inclusionai/ring-1t"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "# My Take"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Ring-2.5-1T is the most interesting open-source model release since DeepSeek-R1. The hybrid linear architecture is genuinely novel at this scale. The reasoning benchmarks are legitimately strong. And the agentic training gives it a practical edge for the workflows that actually matter in 2025."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "The open-source AI ecosystem has been closing the gap with proprietary models for a while. Ring-2.5-1T is another big step in that direction."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "If you're building anything that requires heavy reasoning, long context, or autonomous agent behavior, this is worth serious evaluation."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Have questions about Ring-2.5-1T or share what you're planning to build with it in comments."
+  }
+ ]
+}

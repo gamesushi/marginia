@@ -1,0 +1,256 @@
+{
+ "id": "2078088353946169370",
+ "title": "The Kimi K3 Setup Guide: How to Get Maximum Quality for Minimum Cost (Exact Config Inside)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Kimi K3 dropped yesterday: 2.8 trillion parameters, 1M context, $3 per million input tokens."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Most people will screenshot the benchmarks and never route a single real task to it."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Inside: where K3 actually beats your stack, the launch-week catches nobody mentions, and the exact routing setup."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Done right, your heaviest long-context work drops to a third of frontier prices."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Here's the full setup 👇"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Before we dive in, I share daily notes on AI & vibe coding in my Telegram channel: https://t.me/zodchixquant 🧠"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "## What actually happened, in plain terms"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Moonshot AI shipped its new flagship on July 16. The quick facts, all confirmed from the official launch:"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "- The model: Mixture-of-Experts, ~2.8 trillion total parameters with only 16 of 896 experts active per token. Marketed as the world's first open 3T-class model"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- Context: 1M tokens, and unlike some rivals, pricing stays flat across the whole window. No premium tier for long prompts"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- Input: text, images, and video natively. Thinking is always on"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "- Where to use it: the Kimi app (free tier included), kimi.com, Kimi Code, and the API at api.moonshot.ai/v1 with model id kimi-k3. OpenAI-compatible, so your existing SDK works"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "- Open weights: promised by July 27, with a technical report and a vLLM implementation alongside"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Two variants shipped: K3 Max for chat and agent work, K3 Swarm Max for large-scale parallel processing."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "## The price math that actually matte"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "- $3 input / $15 output per million tokens. That's exactly Sonnet 5's price after its intro window ends August 31, for a model swinging at a much higher weight class"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "- $0.30 per million on cache hits. Repeated context costs 10x less. For agent loops re-reading the same codebase, this is the biggest hidden lever in the whole rate card"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "- Flat across 1M context. An 800K-token prompt bills at the same rate as an 8K one. Compare that with long-context premium tiers elsewhere"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "- Launch bonus: API top-ups get 10-30% extra credits through August 11. If you're going to test seriously, top up inside the window"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "The honest comparison: K3 costs 3.3x less than Fable 5 ($10/$50) on input and matches Sonnet 5's future price today, while carrying a 1M window and native vision."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "## Where K3 fits your stack (and where it doesn't)"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Here's the detail that builds trust instead of hype: Moonshot's own tech blog admits K3 trails Claude Fable 5 and GPT-5.6 Sol overall. They claim frontier-level results across their suite (Terminal Bench 2.1: 88.3, SWE Marathon: 42.0, both self-reported), but they're not pretending it's the new king."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "That honesty gives you a clean routing rule:"
+  },
+  {
+   "i": 26,
+   "kind": "markdown",
+   "text": "```markdown\n## Model routing (CLAUDE.md / team docs)\n\n- Long-context reading, repo-wide analysis, doc synthesis → Kimi K3\n  (1M window at flat rate, cache hits at $0.30)\n- Frontend and UI-heavy coding → Kimi K3, then verify visually\n- Agent loops with repeated context → Kimi K3 via cache hits\n- Hardest multi-step reasoning, security-sensitive work → stay on\n  Fable 5 / Opus 4.8\n- Quick edits and everyday tasks → Sonnet 5 (cheaper until Aug 31)\n```"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "The pattern: K3 is a volume machine, not a peak-intelligence machine. Route by token weight, not by prestige."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "## The launch-week catches"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Four things the hype posts skip, all from official docs and Moonshot's own blog:"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "- reasoning_effort is max-only at launch. Low and high modes come \"in subsequent updates\". Until then every request burns full thinking output at $15/M, so short tasks are quietly expensive. Another reason to keep quick edits elsewhere"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "- All benchmarks are self-reported right now. Independent evals started landing only today. Treat every chart as a claim until third parties confirm"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "- Preserved thinking history mode. K3 was trained expecting its reasoning history kept in context across turns. Strip it in your pipeline and quality can degrade. Check your framework's handling before production"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "- Weights aren't on Hugging Face yet. July 27 is a promise, not a download link. And realistically, self-hosting a 2.8T model isn't a cost lever for anyone without a rack of accelerators"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "## The kickoff config (copy this)"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Point any OpenAI-compatible client at it:"
+  },
+  {
+   "i": 36,
+   "kind": "markdown",
+   "text": "```python\nfrom openai import OpenAI\n\nclient = OpenAI(\n    api_key=MOONSHOT_API_KEY,\n    base_url=\"https://api.moonshot.ai/v1\",\n)\n\nresponse = client.chat.completions.create(\n    model=\"kimi-k3\",\n    messages=[\n        {\"role\": \"system\", \"content\": STABLE_PROJECT_CONTEXT},\n        {\"role\": \"user\", \"content\": task},\n    ],\n)\n```"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "The cache-hit trick that cuts your bill 10x: keep your big stable context (codebase dump, project docs) in an identical prefix across requests. Identical prefixes hit the cache and bill at $0.30/M instead of $3."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Restructure your prompts so the stable part comes first and never changes, and the variable task comes last."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "## Common mistakes"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "- Testing it with chat questions. A 2.8T MoE with a 1M window shows nothing on \"write me a function\". Feed it a whole repo or a research corpus, that's the class of work it's built for"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "- Ignoring the cache pricing. Naive prompting pays $3/M every time. Structured prefixes pay $0.30 on repeats. Same model, 10x difference on agent workloads"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "- Quoting the benchmarks as fact. They're self-reported and the vendor itself says it trails Fable 5. Repeating \"beats Opus\" from launch threads is how you end up community-noted"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "- Moving all traffic overnight. Route one workload class first, long-context reading is the obvious pick, compare quality for a week, then expand"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "- Forgetting the effort catch. Max-only reasoning means K3 overthinks trivial tasks at full output price. It's the heavy machine, keep it on heavy work"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "## The 15-minute plan"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "1. Grab an API key and top up inside the bonus window (3 min)"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "1. Wire the OpenAI-compatible config above into your stack (4 min)"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "1. Restructure one heavy prompt for cache hits: stable prefix, task last (4 min)"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "1. Run your biggest long-context job on K3 and the same on your current model (3 min)"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "1. Compare output and cost, then add the routing block if K3 earns it (1 min)"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "New flagship, honest vendor, aggressive price. The window to figure out where it fits your stack is now, while everyone else is still arguing about benchmark charts."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Thanks for reading!"
+  }
+ ]
+}

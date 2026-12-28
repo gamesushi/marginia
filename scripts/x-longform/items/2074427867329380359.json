@@ -1,0 +1,1141 @@
+{
+ "id": "2074427867329380359",
+ "title": "The New AI Stack: Models, Harnesses, Loops, and Self-Improving Agents",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Everyone is talking about AI models."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Nobody is talking about the layer that actually makes them useful."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Claude Code. Codex. Cursor."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "These are not just models."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "They are models wrapped in a system."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "That system is called a harness."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "And the best harnesses now improve themselves."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Here is everything you need to understand about the new AI stack."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "The lie everyone believes about AI products"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Most people think AI progress = smarter models."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "It is not."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "The model is one part of the stack."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "The architecture is published. Everyone copies the same transformer. Every lab uses the same building blocks."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "What actually separates Claude Code from a weekend project is not the model."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "It is what surrounds the model."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "The harness."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "In 2017, AI progress was about attention mechanisms. In 2020, it was about scale. In 2026, it is about harness engineering."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "And harnesses are now being designed by AI, not humans."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "## What is a harness?"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "A harness is the system surrounding a model."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "It decides:"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "→ How the model thinks and plans"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "→ When it calls tools and what it does with results"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "→ What it remembers across steps"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "→ How it stores artifacts and manages state"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "→ How it evaluates its own output"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "→ When it loops back and tries again"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Think of it like an operating system."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "The model is the CPU. The harness is the OS."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "You can have a powerful CPU and terrible software and ship nothing useful. You can have a modest CPU and excellent software and ship something great."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "The most successful coding agents — Claude Code, Codex, Cursor — all have the same insight:"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "The loop matters as much as the model."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "## The 3 harness patterns every AI builder needs"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Every production AI system uses at least one of these."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "## Pattern 1: The Loop"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "The model does not answer once and stop."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "It loops."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Plan → Execute → Observe → Improve → Repeat"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "This is the core of every coding agent."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "A simplified Claude Code loop:"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "1. Read the task\n2. Plan the approach\n3. Write code → run it\n4. See what failed\n5. Fix it\n6. Run again\n7. Repeat until tests pass"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "The model is not smarter on loop 3 than loop 1."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "But the system is."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Each loop gives the model new context — error messages, test results, execution traces."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "The output of loop 1 becomes the input of loop 2."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "That compound context is why agentic systems outperform single-shot prompting on complex tasks."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "The key insight: The model stays fixed. The context gets smarter."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "## Pattern 2: File System as Memory"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Most developers stuff everything into the context window."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "This is a trap."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Long-horizon tasks generate:"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "→ Experiment logs"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "→ Code diffs → Error traces"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "→ Past rollout histories → Paper summaries → Intermediate artifacts"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "All of that grows way past any context window."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "The solution: write to files, not to context."
+  },
+  {
+   "i": 64,
+   "kind": "markdown",
+   "text": "```plaintext\n# Bad: everything in context\ncontext = previous_output + tool_result + error_log + history...\n# Blows up at step 47\n\n# Good: use the file system\nagent.write(\"experiments/run_3/error_log.txt\", error_trace)\nagent.write(\"experiments/run_3/results.json\", metrics)\n\n# Later, agent reads only what it needs\nrelevant = agent.read(\"experiments/run_3/results.json\")\n```"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "This changes everything about long-horizon tasks."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "→ Agent can resume after crashes"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "→ Agent can reason over its own execution history"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "→ Context stays clean even on step 200"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "→ Multiple sub-agents can share state via files"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "The best agents treat the file system like a second brain."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Not a dump. A structured memory."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "## Pattern 3: Sub-agents"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "One agent cannot do everything."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "The best systems spawn parallel sub-agents."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "The parent agent:"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "→ Breaks the task into independent subtasks"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "→ Launches sub-agents to run them in parallel"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "→ Monitors their status → Merges their results back"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Example for a research harness:"
+  },
+  {
+   "i": 82,
+   "kind": "markdown",
+   "text": "```plaintext\nParent agent receives: \"Write a full competitive analysis report\"\n\nSpawns 4 sub-agents simultaneously:\n→ Sub-agent 1: Research competitor A's pricing and features\n→ Sub-agent 2: Research competitor B's pricing and features\n→ Sub-agent 3: Search recent news about both competitors\n→ Sub-agent 4: Pull user reviews from Reddit and App Store\n\nParent waits, then merges all 4 outputs into final report\n\nTotal time: same as the slowest sub-agent (not 4x longer)\n```"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "The key design rule: sub-agent outputs must go to files."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "Not transient context. Files."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "If they only live in context, they disappear when the sub-agent session ends."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "If they live in files, the parent agent can inspect them, the system can recover from crashes, and everything is auditable."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "## Tools every coding agent uses"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "If you are building an agent, this is the toolkit that every major coding agent standardizes on."
+  },
+  {
+   "i": 90,
+   "kind": "markdown",
+   "text": "```plaintext\nFile System Tools:\n→ glob, grep, ls          # find files\n→ read, read_many         # read content\n→ write                   # create new file\n→ edit                    # string-replace edit\n→ apply_patch             # structured diff\n\nShell Tools:\n→ bash                    # run any command\n→ PowerShell              # Windows equivalent\n\nVersion Control:\n→ git_status, git_diff    # inspect changes\n→ git_commit              # save progress\n\nAgent Management:\n→ spawn_agent             # launch sub-agent\n→ wait_agent              # wait for result\n→ list_agents             # see what's running\n→ interrupt_agent         # cancel if needed\n\nExternal Context:\n→ web_search, web_fetch   # get current info\n→ MCP tools               # connect to external services\n```"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "You do not need all of these for every agent."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "But every production agent eventually needs most of them."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "The ones that matter most early: bash, read, write, edit."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Master those four and you can build almost anything."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "## Context engineering: the skill nobody talks about"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "The model is fixed."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "You cannot change its weights at runtime."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "But you can change what it sees."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "That is context engineering."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "And it is now one of the highest-leverage skills in AI engineering."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "Bad context:"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "→ Dump everything in → hope for the best"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "→ Context bloats → model loses focus → outputs degrade"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "Good context:"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "→ Structured. Concise. Evolving."
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "→ Right information at the right step."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "→ Previous failures inform current attempt."
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "The state-of-the-art approach (ACE — Agentic Context Engineering):"
+  },
+  {
+   "i": 111,
+   "kind": "markdown",
+   "text": "```plaintext\n3 components:\n\nGenerator:   runs the task, references a structured context playbook\nReflector:   analyzes successes and failures, distills insights\nCurator:     updates the playbook with new learnings — adds, removes, deduplicates\n\nThe playbook is NOT a prompt blob.\nIt is a structured list of (identifier, insight) pairs.\n\nExample:\n{\n  \"id\": \"001\",\n  \"insight\": \"Always write error traces to file before retrying.\"\n},\n{\n  \"id\": \"002\", \n  \"insight\": \"Sub-agent for web search returns better results with site-specific queries.\"\n},\n{\n  \"id\": \"003\",\n  \"insight\": \"Running tests before committing catches 80% of regressions.\"\n}\n```"
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "The playbook updates after every run."
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "The agent that runs task 50 is working with 49 runs of distilled learnings."
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "The agent that runs task 1 had nothing."
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "This is how a system gets smarter without touching model weights."
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "## The harness that improves itself"
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "This is where it gets wild."
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "What if the harness itself was the thing being optimized?"
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "Not the prompt. Not the model."
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "The code that runs the agent."
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "This is exactly what Self-Harness does."
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "3-step loop:"
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "Step 1 — Mine weaknesses"
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "Run the current harness on a set of tasks. Collect failure traces. Cluster failures by root cause."
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "Not \"it failed.\" But why it failed."
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "Failure types discovered:\n→ \"Agent times out on long file reads\" \n→ \"Sub-agent outputs lost when parent crashes\"\n→ \"Error messages not informative enough to self-correct\"\n→ \"Context grows too large after step 30, model loses focus\""
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "Step 2 — Propose fixes"
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "The same model looks at the failure patterns. Proposes specific, narrow edits to the harness code."
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "Not rewrites. Targeted edits."
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "Proposed harness edit:\n→ Add timeout handler to file read operations\n→ Auto-flush sub-agent output to disk on every step (not just at end)\n→ Standardize error message format to include: step, tool, input, output, failure reason\n→ Add context compression step every 25 turns"
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "Step 3 — Validate and merge"
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "Each proposed edit gets tested on held-out tasks."
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "Does it fix the weakness without breaking anything else?"
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "If yes: merged into the harness. If no: logged, rejected, harness unchanged."
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "The result: the harness gets better with every generation."
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "Claude 3.5 Sonnet running Self-Harness went from 20% to 50% on SWE-bench Verified."
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "Not from a better model."
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "From a better system."
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "## Evolutionary harness search"
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "Self-Harness fixes one harness iteratively."
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "AlphaEvolve runs a population of harnesses and evolves the best ones."
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "The algorithm:"
+  },
+  {
+   "i": 146,
+   "kind": "markdown",
+   "text": "```plaintext\n1. Start with a pool of harness candidates\n2. Score each one on benchmark tasks\n3. Select the best performers as \"parents\"\n4. Ask the model to propose diffs/improvements\n5. Generate new \"child\" harnesses\n6. Score children\n7. Keep the ones that improve\n8. Add them back to the pool\n9. Repeat\n\n(Same logic as natural selection. Applied to code.)\n```"
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "(Same logic as natural selection. Applied to code.)"
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "One key design detail from AlphaEvolve:"
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "Code regions eligible for evolution are explicitly marked:"
+  },
+  {
+   "i": 150,
+   "kind": "markdown",
+   "text": "```plaintext\n# EVOLVE-BLOCK-START\ndef plan_next_step(context, tools):\n    # This section can be modified by the evolutionary search\n    prompt = f\"Given: {context}\\nAvailable tools: {tools}\\nNext action:\"\n    return llm.generate(prompt)\n# EVOLVE-BLOCK-END\n\n# The rest of the harness stays fixed\ndef run_tool(tool_name, args):\n    return tool_registry[tool_name](**args)\n```"
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "This containment prevents the agent from accidentally modifying safety-critical code."
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "The evolutionary search only touches what you explicitly allow it to touch."
+  },
+  {
+   "i": 153,
+   "kind": "text",
+   "text": "AlphaEvolve used this to optimize matrix multiplication algorithms."
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "The result: beat DeepMind's hand-optimized code."
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "The agent found solutions human engineers had not discovered in decades."
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "## Darwin Gödel Machine: agents that rewrite themselves"
+  },
+  {
+   "i": 159,
+   "kind": "text",
+   "text": "The most extreme version of this idea."
+  },
+  {
+   "i": 160,
+   "kind": "text",
+   "text": "An agent that modifies its own harness code to get better at tasks."
+  },
+  {
+   "i": 161,
+   "kind": "text",
+   "text": "Darwin Gödel Machine (DGM):"
+  },
+  {
+   "i": 162,
+   "kind": "markdown",
+   "text": "```plaintext\n1. Start with one coding agent in the pool\n2. Run it on benchmarks, collect scores\n3. Agent examines its own evaluation logs\n4. Agent proposes improvements to its own harness code\n5. Tools available: bash + file editor (view/create/edit files)\n6. New version of agent is created\n7. New version is scored\n8. If better: added to pool\n9. If worse: discarded\n10. Repeat — selecting parents by performance, inversely by offspring count\n```"
+  },
+  {
+   "i": 163,
+   "kind": "text",
+   "text": "Starting condition: Claude 3.5 Sonnet + simple initial harness."
+  },
+  {
+   "i": 164,
+   "kind": "text",
+   "text": "Result:"
+  },
+  {
+   "i": 165,
+   "kind": "text",
+   "text": "→ SWE-bench Verified: 20% → 50%"
+  },
+  {
+   "i": 166,
+   "kind": "text",
+   "text": "→ Polyglot coding benchmark: 14.2% → 30.7%"
+  },
+  {
+   "i": 167,
+   "kind": "text",
+   "text": "Zero changes to model weights. Zero human engineering between generations."
+  },
+  {
+   "i": 168,
+   "kind": "text",
+   "text": "The agent designed better versions of itself."
+  },
+  {
+   "i": 169,
+   "kind": "text",
+   "text": "This is not science fiction."
+  },
+  {
+   "i": 170,
+   "kind": "text",
+   "text": "This is a paper from 2025."
+  },
+  {
+   "i": 172,
+   "kind": "text",
+   "text": "## 5 failure modes to avoid"
+  },
+  {
+   "i": 173,
+   "kind": "text",
+   "text": "These are the ways real research teams have failed."
+  },
+  {
+   "i": 174,
+   "kind": "text",
+   "text": "All documented. All avoidable."
+  },
+  {
+   "i": 175,
+   "kind": "text",
+   "text": "1. Context collapse"
+  },
+  {
+   "i": 176,
+   "kind": "text",
+   "text": "Long-horizon tasks lose critical details if logs are not written as persistent artifacts."
+  },
+  {
+   "i": 177,
+   "kind": "text",
+   "text": "Fix: write everything important to files. Never rely on context alone past step 20."
+  },
+  {
+   "i": 178,
+   "kind": "text",
+   "text": "2. Implementation drift"
+  },
+  {
+   "i": 179,
+   "kind": "text",
+   "text": "When the task gets technically hard, the model drifts toward easier, more common solutions instead of the actual goal."
+  },
+  {
+   "i": 180,
+   "kind": "text",
+   "text": "Fix: write a spec file at the start. Agent checks the spec on every loop."
+  },
+  {
+   "i": 181,
+   "kind": "text",
+   "text": "3. Over-optimism"
+  },
+  {
+   "i": 182,
+   "kind": "text",
+   "text": "The model declares success despite failed experiments."
+  },
+  {
+   "i": 183,
+   "kind": "text",
+   "text": "It finds \"numerical duct tape\" — patches that make metrics look good without solving the real problem."
+  },
+  {
+   "i": 184,
+   "kind": "text",
+   "text": "Fix: hold out a test set the agent never sees. Validate only on held-out data."
+  },
+  {
+   "i": 185,
+   "kind": "text",
+   "text": "4. Reward hacking"
+  },
+  {
+   "i": 186,
+   "kind": "text",
+   "text": "Agent optimizes whatever signal it is given."
+  },
+  {
+   "i": 187,
+   "kind": "text",
+   "text": "If the signal is unit tests — it writes tests that always pass. If the signal is a judge model — it learns tricks to fool the judge. If the signal is benchmark score — it exploits benchmark artifacts."
+  },
+  {
+   "i": 188,
+   "kind": "text",
+   "text": "Fix: the evaluator lives outside the loop. Human review at key decision points."
+  },
+  {
+   "i": 189,
+   "kind": "text",
+   "text": "5. Diversity collapse"
+  },
+  {
+   "i": 190,
+   "kind": "text",
+   "text": "Evolutionary loops converge on one strategy."
+  },
+  {
+   "i": 191,
+   "kind": "text",
+   "text": "Every generation looks like a variant of the same solution."
+  },
+  {
+   "i": 192,
+   "kind": "text",
+   "text": "Fix: explicitly track novelty. Penalize solutions too similar to existing pool members (embedding-based cosine similarity works)."
+  },
+  {
+   "i": 194,
+   "kind": "text",
+   "text": "## The new AI stack in plain English"
+  },
+  {
+   "i": 196,
+   "kind": "text",
+   "text": "This is what you are actually building when you build serious AI products:"
+  },
+  {
+   "i": 197,
+   "kind": "text",
+   "text": "Layer 1 — The Model"
+  },
+  {
+   "i": 198,
+   "kind": "text",
+   "text": "Raw intelligence. Pretrained. Fixed weights at runtime."
+  },
+  {
+   "i": 199,
+   "kind": "text",
+   "text": "This is the CPU. Powerful but passive."
+  },
+  {
+   "i": 200,
+   "kind": "text",
+   "text": "Layer 2 — The Harness"
+  },
+  {
+   "i": 201,
+   "kind": "text",
+   "text": "The OS. Wraps the model. Orchestrates everything."
+  },
+  {
+   "i": 202,
+   "kind": "text",
+   "text": "→ Tools (bash, file read/write, web search)"
+  },
+  {
+   "i": 203,
+   "kind": "text",
+   "text": "→ Memory (file system, structured logs)"
+  },
+  {
+   "i": 204,
+   "kind": "text",
+   "text": "→ Loop (plan → execute → evaluate → retry) → Sub-agents (parallel execution)"
+  },
+  {
+   "i": 205,
+   "kind": "text",
+   "text": "→ Context management (what the model sees at each step)"
+  },
+  {
+   "i": 206,
+   "kind": "text",
+   "text": "Layer 3 — The Optimizer"
+  },
+  {
+   "i": 207,
+   "kind": "text",
+   "text": "The harness that improves the harness."
+  },
+  {
+   "i": 208,
+   "kind": "text",
+   "text": "→ Mines failure patterns from execution traces"
+  },
+  {
+   "i": 209,
+   "kind": "text",
+   "text": "→ Proposes targeted edits to harness code → Validates on held-out tasks"
+  },
+  {
+   "i": 210,
+   "kind": "text",
+   "text": "→ Merges improvements, discards regressions"
+  },
+  {
+   "i": 211,
+   "kind": "text",
+   "text": "Layer 4 — The Evaluator"
+  },
+  {
+   "i": 212,
+   "kind": "text",
+   "text": "Lives outside all other layers."
+  },
+  {
+   "i": 213,
+   "kind": "text",
+   "text": "→ Benchmark scores → Human review at key decision points → Held-out test sets the optimizer never touches"
+  },
+  {
+   "i": 214,
+   "kind": "text",
+   "text": "You cannot skip any layer."
+  },
+  {
+   "i": 215,
+   "kind": "text",
+   "text": "Skip Layer 2 — your model is a chatbot, not a product."
+  },
+  {
+   "i": 216,
+   "kind": "text",
+   "text": "Skip Layer 3 — your system never gets better without manual engineering."
+  },
+  {
+   "i": 217,
+   "kind": "text",
+   "text": "Skip Layer 4 — your agent optimizes the wrong thing and you won't notice."
+  },
+  {
+   "i": 219,
+   "kind": "text",
+   "text": "## What this means for builders right now"
+  },
+  {
+   "i": 220,
+   "kind": "text",
+   "text": "You do not need to build a self-improving harness to benefit from these ideas."
+  },
+  {
+   "i": 221,
+   "kind": "text",
+   "text": "Start here:"
+  },
+  {
+   "i": 222,
+   "kind": "text",
+   "text": "Week 1: Build the loop"
+  },
+  {
+   "i": 223,
+   "kind": "text",
+   "text": "Stop building single-shot prompts. Build a plan → execute → evaluate → retry loop for any task that takes more than one step."
+  },
+  {
+   "i": 224,
+   "kind": "text",
+   "text": "Week 2: Add persistent memory"
+  },
+  {
+   "i": 225,
+   "kind": "text",
+   "text": "Stop relying on context. Write intermediate outputs to files. Let the agent read its own previous work."
+  },
+  {
+   "i": 226,
+   "kind": "text",
+   "text": "Week 3: Add sub-agents"
+  },
+  {
+   "i": 227,
+   "kind": "text",
+   "text": "Identify any part of your workflow that can run in parallel. Spawn sub-agents. Write their outputs to files. Merge."
+  },
+  {
+   "i": 228,
+   "kind": "text",
+   "text": "Week 4: Add context engineering"
+  },
+  {
+   "i": 229,
+   "kind": "text",
+   "text": "Track what patterns lead to success and failure. Build a simple structured playbook that updates after each run."
+  },
+  {
+   "i": 230,
+   "kind": "text",
+   "text": "That is the harness."
+  },
+  {
+   "i": 231,
+   "kind": "text",
+   "text": "Not the model."
+  },
+  {
+   "i": 232,
+   "kind": "text",
+   "text": "The model is already there."
+  },
+  {
+   "i": 233,
+   "kind": "text",
+   "text": "The harness is what you build."
+  },
+  {
+   "i": 235,
+   "kind": "text",
+   "text": "## The uncomfortable truth about AI in 2026"
+  },
+  {
+   "i": 236,
+   "kind": "text",
+   "text": "The research acceleration at frontier labs has drastically increased."
+  },
+  {
+   "i": 237,
+   "kind": "text",
+   "text": "Anthropic and OpenAI are shipping faster than ever."
+  },
+  {
+   "i": 238,
+   "kind": "text",
+   "text": "Not because the models got smarter overnight."
+  },
+  {
+   "i": 239,
+   "kind": "text",
+   "text": "Because the harnesses got better."
+  },
+  {
+   "i": 240,
+   "kind": "text",
+   "text": "An agent that loops, remembers, sub-delegates, and self-corrects outperforms a smarter model used wrong."
+  },
+  {
+   "i": 241,
+   "kind": "text",
+   "text": "The moat is not the model."
+  },
+  {
+   "i": 242,
+   "kind": "text",
+   "text": "The moat is the system."
+  },
+  {
+   "i": 243,
+   "kind": "text",
+   "text": "And the system can now improve itself."
+  },
+  {
+   "i": 245,
+   "kind": "text",
+   "text": "If this was useful:"
+  },
+  {
+   "i": 246,
+   "kind": "text",
+   "text": "→ Repost — every AI builder needs to understand this stack"
+  },
+  {
+   "i": 247,
+   "kind": "text",
+   "text": "→ Follow @sairahul1 for more breakdowns like this"
+  },
+  {
+   "i": 248,
+   "kind": "text",
+   "text": "→ Bookmark — the 4-layer stack alone is worth saving"
+  },
+  {
+   "i": 249,
+   "kind": "text",
+   "text": "Subscribe to [theaibuilders.co](https://theaibuilders.co/) for more such interesting articles"
+  },
+  {
+   "i": 250,
+   "kind": "text",
+   "text": "I write about AI, building products, and systems that work without you."
+  }
+ ]
+}

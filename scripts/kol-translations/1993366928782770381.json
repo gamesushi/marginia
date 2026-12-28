@@ -1,0 +1,32 @@
+{
+ "title_chs": "Gemini 3 的 Gemini API 新更新：思考级别、思想签名等",
+ "description": "介绍 Gemini 3 在 Gemini API 中的新参数与功能，包括思考级别、媒体分辨率、思想签名和定价变化，并给出提示词最佳实践，写给开发者。",
+ "translations": {
+  "0": "Gemini 3 是我们最智能的模型，现已通过 Gemini API 向开发者开放。为支持其最先进的推理、自主编码、多模态理解和强大的智能体能力，我们对 Gemini API 做了多项更新。这些改动旨在让你更好地控制模型如何推理、如何处理媒体，以及如何与外部世界交互。",
+  "1": "> Shrestha Basu Mallick，Google DeepMind 产品负责人 (@shresbm)\nPhilipp Schmid，开发者关系工程师 (@_philschmid)",
+  "2": "以下是 Gemini API 中针对 Gemini 3 的新内容：",
+  "3": "## 简化的思考控制参数：",
+  "4": "从 Gemini 3 开始，我们引入了一个名为 [thinking_level](https://ai.google.dev/gemini-api/docs/gemini-3?thinking=high#thinking_level) 的新参数，用来控制模型在给出回复前思考过程的最大深度。Gemini 3 将这些级别视为推理的相对指引，而不是严格的 token 保证。thinking_level 参数可让你调整模型内部推理的深度。对于需要最佳思考的复杂任务（例如商业战略分析，或扫描代码中的漏洞），可以设为 \"high\"。对于对延迟和成本敏感的应用（例如结构化数据提取、摘要等），可以设为 \"low\"。更多内容见[这里](https://ai.google.dev/gemini-api/docs/thinking#thinking-levels)",
+  "6": "## 对多模态视觉处理的精细控制：",
+  "7": "media_resolution 参数可让你配置图像、视频和文档输入使用多少 token，从而在视觉保真度和 token 用量之间取得平衡。分辨率可以设为 media_resolution_low、media_resolution_medium 或 media_resolution_high，可针对单个媒体部分设置，也可全局设置。如果不指定，模型会使用[基于媒体类型的最优默认值](https://ai.google.dev/gemini-api/docs/gemini-3?thinking=high#media_resolution)。更高的分辨率能提升模型阅读细小文字或识别微小细节的能力，但会增加 token 用量和延迟。",
+  "9": "## 用思想签名提升函数调用和图像生成的表现：",
+  "10": "从 Gemini 3 开始，我们强制要求回传“[思想签名（Thought Signatures）](https://ai.google.dev/gemini-api/docs/thought-signatures)”。它们是模型内部思考过程的加密表示。在后续 API 调用中把这些签名传回给模型，可以确保 Gemini 3 在整个对话中保持推理链。这对复杂的多步骤智能体工作流至关重要，因为保留决策背后的“为什么”与决策本身同样重要。如果你[使用官方 SDK](https://ai.google.dev/gemini-api/docs/libraries) 和标准的聊天历史，思想签名会自动为你处理。在 API 上，校验规则如下",
+  "11": "- 函数调用对“[当前轮次](https://ai.google.dev/gemini-api/docs/thought-signatures#how_it_works)”有严格校验。缺少签名会导致 400 错误。要了解各种函数调用场景下签名如何出现，请阅读[这里](https://ai.google.dev/gemini-api/docs/thought-signatures#function-calling)",
+  "12": "- 对于文本/聊天生成，不严格强制校验，但省略签名会降低模型的推理和回答质量。",
+  "13": "- 图像生成/编辑对包含 thoughtSignature 的所有模型部分都有严格校验。缺少签名会导致 400 错误。",
+  "15": "## 将 Grounding 和 URL 上下文与结构化输出结合：",
+  "16": "你现在可以组合使用我们的内置工具，特别是[将 Google 搜索 Grounding 和 URL 上下文与结构化输出结合](https://ai.google.dev/gemini-api/docs/structured-output?example=recipe#structured_outputs_with_tools)。这对构建需要从网络或特定网页获取实时信息、并把数据提取成精确 JSON 格式供下游任务使用的智能体尤其强大。",
+  "18": "## Google 搜索 Grounding 定价更新：",
+  "19": "为更好地支持动态的智能体工作流，我们将定价模式从统一费率（每 1000 个提示 35 美元）改为更精细的按用量计费，每 1000 次搜索查询 14 美元。",
+  "21": "# 通过我们的 API 使用 Gemini 3 Pro 的最佳实践",
+  "22": "我们看到大家对 Gemini 3 Pro 非常兴奋，尤其是在 vibe coding、零样本生成、数学问题求解、复杂的多模态理解挑战和各种其他用例中。以下做法可以帮助你在突破 Gemini 3 边界的同时获得最佳结果。更多细节见[这里](https://www.philschmid.de/gemini-3-prompt-practices)。",
+  "23": "- 温度：我们强烈建议将 temperature 参数保持在默认值 1.0",
+  "24": "- 一致性与明确定义的参数：在整个提示中保持统一的结构（例如标准化的 XML 标签），并明确定义含糊的术语。",
+  "25": "- 输出详略：默认情况下，Gemini 3 不那么啰嗦，更倾向于给出直接、高效的回答。如果你需要更口语化或“健谈”的回复，必须明确提出。",
+  "26": "- 多模态一致性：文本、图像、音频或视频都应被视为同等级别的输入。指令应清楚地指明具体模态，以确保模型跨模态综合，而不是孤立地分析它们。",
+  "27": "- 约束的位置：把行为约束和角色定义放在系统指令中或提示的最开头，以确保它们锚定模型的推理过程。",
+  "28": "- 长上下文结构：处理大型上下文（书籍、代码库、长视频）时，把你的具体指令放在提示末尾（数据上下文之后）。",
+  "29": "Gemini 3 Pro 是我们用于[智能体编码](https://ai.google.dev/gemini-api/docs/prompting-strategies#agentic-workflows)的最先进模型。为帮助开发者充分发挥其能力，我们与研究团队合作为该模型创建了[系统指令模板](https://ai.google.dev/gemini-api/docs/prompting-strategies#agentic-si-template)，它在多项智能体基准测试上提升了表现。",
+  "30": "要开始使用这些新功能进行构建，请查看 [Gemini 3 文档](https://ai.google.dev/gemini-api/docs/gemini-3)，并阅读[开发者指南](https://ai.google.dev/gemini-api/docs/gemini-3)了解技术实现细节。"
+ }
+}

@@ -58,3 +58,8 @@ node scripts/x-longform/author-queue.mjs --mark h1,h2
   node scripts/x-longform/screen-topics.mjs --file <候选 id 列表.json>
   ```
 - 已入库但涉政的文章改为 `visibility='private'`（不删，批注保留），清单在 `scripts/x-longform/political-hidden.json`。
+
+## X 原帖数据（阅读 / 点赞 / 转发 / 收藏）
+- 每次导入后跑：`NO_PROXY='*' node scripts/x-longform/export-x-stats.mjs`，写 `public/x-stats.json`（按 document id）。
+- 文库卡片和阅读页顶栏读这个文件显示原帖数据；数值是抓取时的记录，不是实时。
+- 更新文件后要重新部署才生效。

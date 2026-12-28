@@ -1,0 +1,391 @@
+{
+ "id": "2063919809281110474",
+ "title": "How to build a 4-agent trading desk that finds and trades opportunities while you sleep",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Four AI agents can run your trades while you sleep."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Most people just open the app, see a tweet about some coin, ape in, refresh the chart all day, and bail when it dumps 10%."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Real setup looks different."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "4 agents - each doing one job. First one digs up ideas. Second one stress-tests them. Third one actually places the trade. Fourth one babysits the position once it's live."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Here's the exact setup for it👇"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "## The 4-agent setup"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Each agent has one job. The handoff between them is what makes the system work."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "1. Hunter scans markets, news, sentiment, and finds potential setups"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "1. Analyst validates each setup with backtests and risk math"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "1. Executor places the trade through your broker"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "1. Monitor watches the position and exits when rules say so"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Skip any of them and the system breaks."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "[Horizon](https://horizon.trade/) is the infrastructure that lets agents 2 and 3 work without you writing a single line of Python. More on that as we walk through each agent."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "## Agent 1: Hunter"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "The Hunter scans for setups around the clock."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Inputs it pulls from:"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "- News feeds (Reuters, Bloomberg API, earnings calendars)"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "- Social sentiment (X, Reddit r/wallstreetbets, StockTwits)"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "- Technical scanners (RSI extremes, breakouts, gap-ups)"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "- Macro events (Fed dates, CPI prints, NFP releases)"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Output: a list of 5 to 15 potential setups per day with a short description of why each one is interesting."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "How to build it: a Claude agent running on a 15-minute cron job, pulling from 3 to 5 data sources, scoring each finding against your watchlist criteria, and dropping the shortlist into a shared file or Notion page."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Cost to run: around $30 a month in Claude API calls if you scan 200 tickers four times a day."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "The Hunter doesn't trade. It only reports. That separation matters."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "## Agent 2: Analyst"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "The Analyst takes Hunter's shortlist and decides what's actually tradeable."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "For each setup, it checks:"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "- Backtest performance on 5 plus years of historical data"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "- Sharpe ratio, max drawdown, win rate vs profit factor"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "- Correlation with your existing positions (don't run 5 long-tech trades and call it diversification)"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "- Risk/reward at current price (1:2 minimum, otherwise skip)"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "This is where @horizon_trade_x does the heavy lifting. You type the idea in plain English, like \"buy when the price drops too fast but the long-term trend is still up.\""
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Horizon turns that sentence into real rules, tests it on 5 years of past data, and shows if it actually made money. If the numbers look bad, the idea gets thrown out. If they look good, it moves to the next agent."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Without a tool like this, you'd be writing code by hand and waiting hours for a result. The Analyst is only as fast as the tool it uses to check ideas."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "## Agent 3: Executor"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "The Executor places the trade."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Three things it handles:"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "- How to buy (right away vs wait for a better price)"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "- How much to risk (never more than 1% of your account on a single trade)"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "- Where to buy (Alpaca for US stocks, Binance for crypto, Kraken or Coinbase as backup, E*TRADE for options)"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "The Executor doesn't think. It just does what the Analyst already approved."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "This is where [Horizon](https://horizon.trade/) becomes the engine that actually runs trades. It's already connected to Alpaca, Binance, Kraken, Coinbase, and E*TRADE. One click and the approved strategy goes live, 24/7, with no setup."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "## Agent 4: Monitor"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "The Monitor watches everything after the trade goes live."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "What it does:"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "- Tracks your profit and loss in real time (Telegram message every time a position moves more than 1%)"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "- Locks in profit once a trade is up (moves the stop to break-even so you can't lose what you already made)"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "- Hits the brakes if you have a bad day (closes everything if your account drops 3% in one day)"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "- Spots weird behavior (alerts if any strategy suddenly trades way bigger or way more often than usual)"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "- Keeps a log of every move the system made"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "When the AI decides to bet against Bitcoin at 3am because it misread a news headline, Monitor catches it in 30 seconds and closes the position."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Built right, Monitor runs on the same Horizon kill-switch the Executor uses. Same dashboard, same rules, nothing extra to manage."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "## Common failure modes"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Most people who try to build this end up with one of these:"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "- Built only the Hunter. You wake up to a list of \"hot picks\" and still buy them by hand. Same emotional mistakes, you just outsourced the research."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "- Skipped the Analyst. Hunter finds ideas, Executor blindly buys them, you blow up in week 2 because nobody checked if the idea actually works."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "- Built Hunter and Executor, no Monitor. The AI runs fine for 10 days, then one bad move at 3am wipes 30% of your account."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "- Used ChatGPT as the Analyst without real testing tools. It made up fake numbers and indicators that don't exist."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "The Analyst and Executor are where 90% of homemade setups die. Building them yourself takes 2 to 3 months of coding. Doing it through Horizon takes a weekend."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "## The cost stack"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "What it actually costs to run:"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "- Claude API for Hunter and Analyst prompts: $30 to $60 a month"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "- Horizon for strategy translation, backtest, and execution: check pricing at https://join.horizon.trade/x"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "- Broker accounts (Alpaca, Binance, Kraken, Coinbase, E*TRADE): free to open"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "- Telegram bot for Monitor alerts: free"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "- Cloud server if running Hunter/Analyst yourself: $5 to $15 a month on Railway"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Total: under $100 a month for the full stack. The same setup at a hedge fund costs $50K a month in infrastructure plus salaries."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "## The build order"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "Don't build all 4 agents at once. Order matters:"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "1. Start with Analyst plus Executor (this is what Horizon gives you out of the box). Test on paper with one strategy."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "1. Add Monitor. Get Telegram alerts working before you go live with real money."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "1. Add Hunter last. By the time you build it, you'll know what setups actually pass your Analyst's filters."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "1. Iterate. Most setups Hunter finds will be rejected. That's correct."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "Build the boring layers first. Build the fun layer last."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "Thanks for reading!"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "If you want the infrastructure that runs agents 2 and 3 without writing a line of code:"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "https://join.horizon.trade/x"
+  }
+ ]
+}

@@ -1,0 +1,706 @@
+{
+ "id": "2084692256460816541",
+ "title": "Benchmarking Fable 5, GPT-5.6 Sol, and Kimi K3 on SlopCodeBench",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Last week when Opus 5 came out, I [ran some benchmarks](https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/benchmarking-opus-5-on-slop-code-bench.md) against my favorite new coding agent eval - [SlopCodeBench](https://arxiv.org/abs/2603.24755)."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "The primary takeaway was: this is a hard benchmark and even brand-new models didn't break 25% pass rate (that's 2024 SWE-Bench territory, the sonnet 3.5 days)."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "But everyone was asking: where do Fable, Sol, and Kimi K3 land?"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "So on Thursday I ran it again, for"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "1. Fable, Sol, Kimi K3 on Baseten (red), and Kimi K3 on Modal (green)"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "1. a larger subset of problems: six challenges and 30 checkpoints per model"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "> The two Kimi K3 runs scored close to each other and traded wins across a number of dimensions. I only did one run on each provider, so these results should not be read as statistically significant or as an endorsement of either provider. They're both awesome!"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Thanks to both Modal and Basten for sponsoring the Kimi inference for this benchmark!"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "## The Results"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Fable and Sol tied on this set at 33.3% (10/30 strict checkpoint passes), with Kimi K3 (Modal) and Kimi K3 (Baseten) close behind at 26.7% and 23.3%, respectively."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "## Why SlopCodeBench"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "[You can learn a bit more in the original post](https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/benchmarking-opus-5-on-slop-code-bench.md), but briefly:"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "SlopCodeBench is a new-ish (March 2026, last update May 2026) long-horizon coding benchmark from [@GOrlanski](https://x.com/GOrlanski)'s lab at UW Madison. It addresses the thing that bothers me most about most coding benchmarks - that even \"larger\" more complex ones still divulge the whole problem up front."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Each challenge in SlopCodeBench has multiple \"checkpoints\" - the model doesn't know the whole problem up front, it has to evolve the codebase over time as new requirements are divulged."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "It's a good paper. It's not that long. You should [read it](https://arxiv.org/html/2603.24755v1)."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "From my personal (perhaps a little biased) perspective, the biggest takeaway from \"the fact that SlopCodeBench is unsaturated\" is probably \"don't turn the lights off in your software factory because over time code quality degradation will bit you\""
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "## the benchmark subset"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "i pinged Gabe and asked him for a slightly broader subset of problems for this run - this one ran with 6 challenges, with circuit_eval being the overlap challenge. These are subsets, meant to be directional, not exhaustive."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "- xjq — easy (5 checkpoints): an XML, HTML, and JSON query CLI that grows from XPath into CSS selectors and structured output"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "- file_backup — easy (4 checkpoints): a scheduled backup tool that adds archive strategies, destinations, verification, and incremental state"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "- dag_execution — hard (3 checkpoints): a task-pipeline DSL with execution, caching, and dynamic cache overrides"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "- circuit_eval — medium (8 checkpoints): a circuit parser and evaluator that grows into vectors, three-valued logic, analysis, equivalence, and optimization"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "- code_search — easy (5 checkpoints): a multi-language code-search and rewrite tool with regex, structural patterns, AST selectors, and fixes"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "- etl_pipeline — easy (5 checkpoints): a JSON ETL pipeline that adds execution, branches, reusable definitions, and namespaced composition"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "There's an appendix at the end with all 30 checkpoints explained in detail, but I won't put that all here."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "I ran them across all four models, in parallel, with a fresh context window per checkpoint. All models got the same prompts, and a mix of harnesses:"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "- Fable - Claude Code 2.1.219"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "- Sol - Codex CLI 0.145.0"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "- Kimi K3 (Baseten) - OpenCode 1.18.0"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "- Kimi K3 (Modal) - OpenCode 1.18.0"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "the metric we decided on for the prior benchmark run is the strict pass: everything new is green including every regression test that was inherited from previous checkpoints. So I carried that forward here."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "A model fails a checkpoint if the solution has a defect - defects are detected by taking the models output, a CLI to run or in some cases e.g. an api server to poke at, and running a set of held-out black-box tests against the produced entrypoint."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "- Model writes code for ck1"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "- Eval harness runs black-box tests against ck1"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "- Model writes code for ck2"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "- Eval runs black-box tests for ck1 and ck2"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "- etc"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Again, the strict pass criteria means that if a model bungles something in checkpoint 4, it can't pass the following checkpoints because that failing part of the code carries forward (unless the model indavertently fixes an eval case in checkpoint 6 that was broken in checkpoint 4, but we didn't see this happen in practice)."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "## live progress"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "While each model got a few strict passes, they all steadily accumulated defects throughout the run"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "## final result"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "If our definition of success is \"reached the final checkpoint with no defects\" then opus 5 failed all three problems, but it failed slightly-less-badly than the other models."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "As far as cost vs. final defect rate goes, we see a similarly vague inverse relationship. Modal did not report a cost, so I estimated its $26.93 total from the saved token counts using the same rates as Baseten: $3/M input, $0.30/M cache read, and $15/M output."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Fable and Sol tied for strict passes with 10 each. If you want a tiebreaker, Fable got 16 isolated passes while Sol got only 14."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "circuit_eval was the one challenge shared with the previous run. The newer models earned more strict passes across its eight checkpoints."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "The previous Opus 5 run still technically left the fewest final defects, but that result is kinda disqualified by the fact that Opus 5's version of the test suite only has 557 tests, and the newer suite we used for Kimi/Sol/Fable has 566 tests."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "## the slop meter"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "You can check the previous [post](https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/benchmarking-opus-5-on-slop-code-bench.md#the-slop-meter) for a breakdown of the code quality metrics in play here."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "I reproduced the same spread chart from the last post, for the new run. Looks like fable got the highest growth in cloned lines (9x increase betwen ck1 and ck8!!)"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Just as with the Opus 5 bench set, these models are close on growth in most metrics, with Fable growing more in some slop metrics, and Sol/Kimi growing more in others. What's interesting is Sol and Kimi K3 (Modal) did the best at reducing normalized cognitive complexity. Somehow not as well as sonnet 5 though...?"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Again, I like that these measures are repeatable and don't use a model for judgement. But the link between any one of them and \"is this codebase easy to change and evolve\" is not really established."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "## Volume"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Sol is the outlier here but not by much."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "## Tests written"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Sol left 1,318 SLOC in persistent Python test files; the other agents also tested their work, but used shell scripts, fixtures, or temporary files that this narrow count excludes. So idk what to do with this chart. I guess the new frontier likes shell-scripts and more black-box / computer-use style testing?! (I think we need to dig into this data more, there may be a bug in reporting here.)"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "Compact output was not always simple: Kimi had the highest single-function complexity, while Fable had the largest clone share."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "## almost all the code written triggered the slop meter"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "For all models, a huge majority of the code lines tripped at least one of the benchmark's slop rules. These are the averages across each run's final problem snapshots:"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Results from this run:"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "- Fable 5 — 86%"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "- GPT-5.6 Sol — 95%"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "- Kimi K3 (Baseten) — 82%"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "- Kimi K3 (Modal) — 79%"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Previous results, for context:"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "- opus 4.8 — 98%"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "- opus 5 — 93%"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "- sonnet 5 — 89%"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "Again, I'd probably say that more than anything else, this is a sign that some of the code quality measures are a bit over-aggressive. But its nice to see the comparison"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "## Complexity grows over time for all models"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "All four new runs ended circuit_eval with higher mean cyclomatic complexity than the previous three models."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "The numbers are all pretty close, but weirdly enough opus 5 had the least duplication by the end of circuit_eval. That could be a sign that opus did a better job of refactoring/reusing as it went, but my guess is that less duplication might also map onto \"less consistency\". Without digging into the code samples we can't say for sure (and I wanted to get this data out before going deep on that)."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "The new runs used far fewer callables than prior Opus 5, but their functions were more complex on average."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "Again - here's what the first three checkpoints of circuit_eval ask for (full listing for all challenges in the appendix at the end):"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "- ck1 — a CLI with --help, --version, a JSON output mode, and a check command that parses and validates a .circ circuit file. Every signal is a single bit."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "- ck2 — an eval command: pass the circuit some inputs, get the outputs back. Still one bit per signal, standard boolean operators."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "- ck3 — signals become vectors. data[7:0] instead of data, plus slicing, indexing, concatenation, new operators, and a width check on every operand."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "## back to the shape of a better oracle for software quality"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "I haven't made progress on this part ([where does the time go!?](https://riptide-artifacts-dev-ltjsbv.s3.us-east-1.amazonaws.com/019c26f8-5a48-7256-a1d3-9b7ab52ff22d/019f9558-abcd-732c-a53e-744ad661d4c6/side-quests/where-does-the-time-go.md)), but the idea is to have a small dumb model try each checkpoint."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "I might even make sense to have a small model do checkpoint N+1 for EVERY checkpoint and factor that into the pass rates for the smart model's checkpoint N - grading the quality of the codebase left behind."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "## that's it for now"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "The frontier is getting better, but I'm still not trusting them to run around lights off in my codebase. I had the vibe since the [week fable launched](https://x.com/dexhorthy/status/2064747631885398231), but this is just more proof that there are hard coding problems."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "Thanks again to both Modal and Basten for sponsoring the Kimi inference for this benchmark!"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "Next up:"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "I am prototyping a new prompt/flow for the harness - where we incorporate either/both of"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "1. Deterministic linters"
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "1. LLM-based \"adversarial review\" with alternating models"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "after each checkpoint, and see if it makes the results (strict pass rates) better or worse."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "Shameless plug - if you wanna ship code that doesn't suck, but still go really dang fast - check out [humanlayer.com](https://humanlayer.com/) and [humanlayer.com/discord](https://humanlayer.com/discord)."
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "good luck."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "🫡 -dex"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "## Links From This Post"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "- [Benchmarking Opus 5 on SlopCodeBench](https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/benchmarking-opus-5-on-slop-code-bench.md)"
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "- [SlopCodeBench paper](https://arxiv.org/html/2603.24755v1)"
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "- [SlopCodeBench website](https://www.scbench.ai/)"
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "- [SlopCodeBench runner](https://github.com/SprocketLab/slop-code-bench)"
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "- [SlopCodeBench problem catalog](https://github.com/gabeorlanski/scb-problems)"
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "- [Gabe Orlanski on X](https://x.com/GOrlanski)"
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "- [Claude Code](https://github.com/anthropics/claude-code) — harness used for Fable"
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "- [Codex CLI](https://github.com/openai/codex) — harness used for Sol"
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "- [OpenCode](https://github.com/anomalyco/opencode) — harness used for both Kimi K3 runs"
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "- [Where Does the Time Go?](https://riptide-artifacts-dev-ltjsbv.s3.us-east-1.amazonaws.com/019c26f8-5a48-7256-a1d3-9b7ab52ff22d/019f9558-abcd-732c-a53e-744ad661d4c6/side-quests/where-does-the-time-go.md)"
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "- [HumanLayer](https://humanlayer.dev/)"
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "## Appendix: the challenge checkpoints"
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "All 30 checkpoints, in order, condensed from the prompts the models received. Each checkpoint arrives without revealing the later requirements."
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "xjq — easy, developer tools, 5 checkpoints"
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "- ck1 — Build an XPath 1.0 CLI that reads XML or HTML from stdin, matches elements case-sensitively, normalizes text and attribute results, serializes the first matching XML node, and reports XPath or parse errors."
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "- ck2 — Add CSS selectors, including custom direct and descendant ::text modes, plus --text and --text-all extraction with defined precedence and whitespace normalization."
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "- ck3 — Auto-detect top-level JSON objects and arrays, convert them to a typed XML tree under <root>, preserve key order and numeric formatting, and reject keys that cannot form valid XML element names."
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "- ck4 — Read from an optional input file in preference to stdin, accept UTF-8 BOMs, ignore extra positional arguments, and add --first and compact XML output."
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "- ck5 — Add JSON export for XML element results, formalize output-flag precedence, and support XPath unions with defined behavior for text extraction and first-result selection."
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "file_backup — easy, file systems, 4 checkpoints"
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "- ck1 — Build a YAML-driven backup scheduler that finds daily, weekly, and one-time jobs due within an inclusive time window, applies glob exclusions to mounted files, and emits deterministic JSONL events while simulating backup selection."
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "- ck2 — Add optional full, pack, and verify strategies: hash individual files, build deterministic size-bounded GNU tar archives, or verify files without copying, with strategy-specific JSONL events."
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "- ck3 — Add backup destinations and SHA-256 incremental state for full and verify jobs, skipping files whose stored copies have not changed; pack jobs remain non-incremental at this checkpoint."
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "- ck4 — Make pack jobs incremental by loading existing tar archives, repacking current files under the size limit, and reporting loaded, unchanged, updated, and skipped pack contents."
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "dag_execution — hard, DSL, 3 checkpoints"
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "- ck1 — Build a CLI that parses a task-pipeline DSL and optional TOML config, type-checks parameters, evaluates control-flow and success expressions, runs required tasks and shell commands in order, enforces workspace and dependency rules, and writes task events plus detailed job JSONL records."
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "- ck2 — Add per-task inputs and caches with content, TTL-based stale, and always-use strategies; support global cache settings and forced refreshes while restoring cached output, files, status, and success results."
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "- ck3 — Add dynamic cache overrides inside requires expressions through CachedTask(...), merging omitted values from the base task and supporting both dotted nested fields and full nested-object replacement."
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "circuit_eval — medium, simulation, 8 checkpoints"
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "- ck1 — Build a CLI with help, version, JSON output, and a check command that parses and validates scalar .circ files, including declarations, assignments, operator arity, undefined signals, duplicate assignments, and cycles."
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "- ck2 — Add eval for scalar two-valued circuits, with explicit or default inputs, extra-input handling, standard Boolean operators, and sorted text or JSON output."
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "- ck3 — Add vector signals, sized and unsized literals, indexing, slicing, concatenation, strict width checks, MUX/ITE, reductions, EQ, and binary, hexadecimal, or decimal output formatting."
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "- ck4 — Add three-valued evaluation with runtime X values, binary-only output, and defined unknown-value behavior for every Boolean, multiplexer, equality, and reduction operator."
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "- ck5 — Let check and eval read .circ, JSON, and scalar BENCH circuits through explicit or extension-based format selection, with format-specific parsing and validation."
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "- ck6 — Add stats for structural metrics, lint for unused-input and constant-output checks, and dot for deterministic Graphviz export with optional output-cone filtering."
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "- ck7 — Add deterministic cone extraction, exhaustive truth-table output, and exhaustive or seeded randomized equiv checks that return counterexamples and a distinct non-equivalence exit code."
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "- ck8 — Add deterministic opt output with configurable normalization, constant folding, algebra, common-subexpression elimination, dead-code removal, and fan-in passes, plus compact wire renaming, reports, BENCH export, and optional equivalence verification."
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "code_search — easy, developer tools, 5 checkpoints"
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "- ck1 — Build a Python source-search CLI that applies exact-text and regular-expression rules, skips undecodable files, and emits deterministically ordered JSONL matches with one-based source ranges."
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "- ck2 — Extend file discovery and rule filtering to JavaScript and C++, while retaining the same exact and regex matching and output rules."
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "- ck3 — Add structure-aware pattern rules with required, optional, repeated, and escaped metavariables, reporting capture text and every capture range in deterministic order."
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "- ck4 — Add AST node selector rules and replacement fixes, with dry-run previews, on-disk application, capture templates, $MATCH, escaped dollar signs, and deterministic overlap handling."
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "- ck5 — Extend exact, regex, pattern, selector, capture, and fix behavior to Rust, Java, Go, and Haskell, bringing the supported language set to seven."
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "etl_pipeline — easy, data processing, 5 checkpoints"
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "- ck1 — Build a stdin/stdout JSON CLI that validates and normalizes select, filter, map, rename, and limit steps, including expression checks, canonical field handling, and structured error paths."
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "- ck2 — Add --execute to run linear pipelines over in-memory JSON rows with a defined expression language, null and type behavior, column checks, transformed data, and row-count metrics."
+  },
+  {
+   "i": 153,
+   "kind": "text",
+   "text": "- ck3 — Add nested branch steps with first-match routing, an optional final otherwise branch, per-branch sub-pipelines, declaration-order concatenation, and nested error paths."
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "- ck4 — Add top-level named definitions and parameterized call steps, including params.key expression access, unknown-definition errors, and direct or indirect recursion checks."
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "- ck5 — Add namespaced pipeline libraries and a top-level compose list that expands library references and inline step fragments for either normalized output or execution"
+  }
+ ]
+}

@@ -1,0 +1,531 @@
+{
+ "id": "2075605460745687047",
+ "title": "GPT-5.6 Prompting Masterclass (by OpenAI)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "TLDR: OpenAI just published the official playbook for prompting the GPT-5.6 model family - I translated it."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Master these principles, and GPT-5.6 becomes 10x more powerful and efficient."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "This article is the plain-English version of OpenAI's guidance, translated so you don't have to wade through the developer docs yourself."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Here's everything you need to know."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Table of Contents"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "I: What's Changed in GPT-5.6\nII: How to Prompt GPT-5.6 Properly\nIII: New Features \nIV: Optimal Prompting Framework for GPT-5.6\nV: Caveats with GPT-5.6"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "For reference, this is the resource I've translated. Feel free to review it in depth and verify my analysis:"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "[https://developers.openai.com/api/docs/guides/latest-model](https://developers.openai.com/api/docs/guides/latest-model)"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "## I: What's Changed in GPT-5.6"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "A brief overview of the fundamental changes in GPT-5.6, important context before you touch a single prompt."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "1. It's Dramatically More Token-Efficient"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "GPT-5.6 reaches frontier-level performance while using fewer output tokens than prior models."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "2. It Reads Your Intent Better"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "GPT-5.6 can infer the underlying goal and the appropriate level of effort without you spelling out every step. You still need to state your constraints, approval boundaries, and success criteria explicitly, but the model needs less hand-holding to get there."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "3. Responses Are Shorter by Default"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "This is one of the biggest behavioral shifts. GPT-5.6 responses run shorter than prior models across the board: fewer generic intros, fewer speculative branches, shorter lists, and less repetition between the answer and the reasoning behind it."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "4. Design and Frontend Judgment Improved"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "GPT-5.6 produces more polished, usable websites and applications, with noticeably stronger layout, visual hierarchy, and design judgment."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "5. New Reasoning & Execution Modes"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "GPT-5.6 introduces a new max reasoning effort (beyond xhigh) for the hardest tasks, plus an entirely new Pro Mode (more on these later)."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "6. Tool Calling Got a New Execution Path"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "GPT-5.6 can write and run its own lightweight programs to call tools, process results, and filter intermediate output, called Programmatic Tool Calling."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "7. Multi-Agent Coordination (Beta)"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "A single GPT-5.6 instance can now coordinate multiple subagents in parallel and synthesize their results, similar to ultra mode in Codex."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "## II: How to Prompt GPT-5.6 Properly"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "1. Use Shorter Prompts"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "This is the single biggest adjustment you need to make."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "In OpenAI's internal evaluations, they found that replacing long, explicit system prompts with minimal prompts improved scores by ~15%, while reducing total tokens by 60%+."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "2. Define Autonomy & Permissions Clearly"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "GPT-5.6 can be proactive and persistent, which means you need to define what level of action each request actually authorizes."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "When using GPT-5.6, just be clear with where you want the model to stop and what it actually has authorization to pursue."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "One important note: don't repeat \"ask first,\" \"do not mutate,\" or \"wait for approval\" throughout your prompt. Repetition can actually trigger unnecessary permission checks, even for safe, expected actions."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "3. Avoid Generic Instructions"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Use prioritization instructions - this tells GPT-5.6 your underlying goals."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Example: If you want shorter responses, don't say \"be shorter,\" instead say \"lead with the conclusion.\""
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "4. Tone"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "GPT-5.6 doesn't meaningfully improve when you tell it to \"be friendlier\" or \"more empathetic.\""
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Generic warmth instructions no longer move the needle the way they did with previous models."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Instead, be concrete:"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "TONE PROMPT EXAMPLE"
+  },
+  {
+   "i": 43,
+   "kind": "markdown",
+   "text": "```\n\"Be direct and tactful. Acknowledge friction specifically when relevant. Avoid canned reassurance and unnecessary sign-offs.\"\n\n```"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "5. Keep Structure Lightweight"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "GPT-5.6 benefits from a small amount of task-specific structure, a lightweight outline, not a full response template imposed on every answer."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Add narrow constraints only if your own testing proves you actually need them."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "TLDR: Less is genuinely more with GPT-5.6. Shorter prompts, clearer permission boundaries instead of repeated warnings, specific instructions instead of vague ones. Over-engineering your prompt is now more likely to hurt than help."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "## III: New Features"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Overview of all the new features shipped with GPT-5.6"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "1. Pro Mode"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Pro Mode works with any GPT-5.6 model (Sol, Terra, or Luna) and any of its supported reasoning effort levels."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "You don't switch to a separate \"Pro\" model; you just keep your existing model choice and add the Pro Mode setting on top of it."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "2.    ChatGPT Work"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "ChatGPT Work is OpenAI's direct competitor to Claude Cowork."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Work mode is separate from the regular ChatGPT chat and is meant to automate real workflows in your industry."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "3.     GPT-Live"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "OpenAI's new advanced voice prompting."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "More fluent conversations, live language translations & more"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "4.     New Reasoning Effort"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "GPT-5.6 now supports six reasoning effort levels:"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "None, Low, Medium, High, xHigh, and Max. The new one is max, sitting above xhigh for the most complex tasks."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "You can change reasoning efforts directly in the model selector in ChatGPT."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "5.     Hosted Sites"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "A new way to share ideas."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Sites is accessed through ChatGPT Work on the web, or through Work/Codex mode in the ChatGPT desktop app."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "## IV: Optimal Prompting Framework for GPT-5.6"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "The exact framework to use for most prompts, combining everything from the sections above:"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Step 1: Pick Your Model"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "GPT-5.6 comes in three tiers:"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "- Sol: Use for your hardest tasks"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "- Terra: Daily driver"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "- Luna: Fastest and most affordable - built for high-volume workloads"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Step 2: Set Your Reasoning Effort"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "None/Low: Basic prompts"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "Medium: Default (for prompts involving things like MCP calls, API calls, etc.)"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "High or xHigh: Complex tasks"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Max: Last resort (for extremely complex work)"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "Step 3: Decide If You Need Pro Mode"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "Separate from the reasoning effort."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "Reserve it for tasks where a marginal gain in quality genuinely matters."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "Step 4: Build the Prompt"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "Every high-quality GPT-5.6 prompt has four components:"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "1. Outcome: What does done actually look like"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "1. Constraints: Approval boundaries, what must not happen, scope"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "1. Evidence/success criteria: What proof or format confirms it's correct"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "1. Autonomy policy: What the model can do without asking first"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "Put together, it looks like this:"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "OPTIMAL PROMPT STRUCTURE"
+  },
+  {
+   "i": 93,
+   "kind": "markdown",
+   "text": "```\n\"Goal: [the outcome you actually want, stated plainly]\nFor requests to answer, explain, review, or plan: inspect the relevant materials and report the result. Do not implement changes unless requested.\nFor requests to change or build: make the requested in-scope changes and run relevant non-destructive validation without asking first. Require confirmation only for external writes, destructive actions, or a material scope change.\nSuccess criteria: [how you or the model will know it's actually done]\nOutput format: [exactly how you want it delivered]\"\n```"
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Step 5: Keep Things Short"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "Once you've built the prompt, cut it down and remove what isn't 100% necessary."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "## V: Caveats with GPT-5.6"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "- Cache writes cost more now. Billed at 1.25x the uncached input rate."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "- PTC isn't always the right call. Skip it when one call is sufficient."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "- Pro Mode costs more. All the extra background work gets billed at standard token rates."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "- Sites' deployment URLs are always production. No separate staging step by default. Save a version first if you want to review before going live."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "- GPT-5.4 is being retired July 23. GPT-5.5 stays available. Best to migrate now rather than waiting."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "- Old GPT-5.5 prompts may not transfer cleanly. Ask GPT-5.6 to rewrite your workflows so the new 5.6 models can work more efficiently."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "## Closing"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "I hope you've found this GPT-5.6 masterclass helpful."
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "If you did, be sure to follow me here @aiedge_ - Every week, I post several guides covering the hottest topics in AI, and I have exciting GPT-5.6 content in the works."
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "If you enjoy AI content in a written format, feel free to subscribe to my free AI newsletter."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "I genuinely believe it's the best AI newsletter in the game. Covering: AI news, real workflows I'm building, AI tips & more."
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "By joining, you also get free access to my AI assets library, where I post AI skills, prompts & more."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "Subscribe and read the archive for free here:"
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "https://newsletter.aiedgehq.co/"
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "100% free, no spam ever & unsub anytime"
+  }
+ ]
+}

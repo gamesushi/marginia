@@ -1,0 +1,346 @@
+{
+ "id": "2053389500668121402",
+ "title": "12 Things You Didn't Know Claude Code Can Do (No Extensions Needed)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Claude Code has 60+ built-in commands and keyboard shortcuts.\n\nMost people use 5 of them. The other 55 are sitting right there in the terminal, waiting."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Every feature on this list is built into Claude Code. You already have all of this installed."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Here are the 12 that change how you work 👇"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Before we dive in, I share daily notes on AI & vibe coding in my Telegram channel: https://t.me/zodchixquant🧠"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "## 1. /init - Auto-generate your CLAUDE.md"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "You don't need to write CLAUDE.md from scratch. /init scans your project structure, detects your stack, finds your build/test/lint commands, and generates a starter CLAUDE.md automatically."
+  },
+  {
+   "i": 7,
+   "kind": "markdown",
+   "text": "```\n/init\n\n```"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "It reads your package.json, tsconfig, Dockerfile, whatever exists. You get a working CLAUDE.md in 10 seconds that you then refine over time. Most people write theirs from memory and miss half their commands."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "## 2. Shift+Tab - Switch permission modes instantly"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Six permission modes exist and you can cycle through them mid-session without touching any config file:"
+  },
+  {
+   "i": 11,
+   "kind": "markdown",
+   "text": "```\nShift+Tab → cycles through: default → acceptEdits → plan\n\n```"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Use plan when exploring an unfamiliar codebase (Claude shows what it will do before doing it). Switch to acceptEdits when you trust the direction. No restart needed."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "## 3. /compact with custom instructions"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Most people run /compact bare and lose important context. You can tell it exactly what to keep:"
+  },
+  {
+   "i": 15,
+   "kind": "markdown",
+   "text": "```\n/compact preserve all architecture decisions, file paths, and error messages from this session\n\n```"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Your project-specific context survives the summarization. The difference between \"Claude forgot everything\" and \"Claude remembers what matters.\""
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "## 4. /memory - Persistent project knowledge"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Claude auto-learns patterns from your sessions and stores them at ~/.claude/projects/<project>/memory/."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Check what it knows:"
+  },
+  {
+   "i": 20,
+   "kind": "markdown",
+   "text": "```\n/memory\n\n```"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Add entries manually for things Claude keeps getting wrong:"
+  },
+  {
+   "i": 22,
+   "kind": "markdown",
+   "text": "```\n/memory add \"this project uses pnpm, not npm\"\n/memory add \"never put business logic in components, always use services/\"\n\n```"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "These persist across sessions. No more re-explaining."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "## 5. Headless mode with -p"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Turn Claude Code into a Unix-style command-line tool. No interactive session, no UI. Just input and output:"
+  },
+  {
+   "i": 26,
+   "kind": "markdown",
+   "text": "```bash\n# One-shot task\nclaude -p \"find all TODO comments in src/ and list them with file paths\"\n\n# Pipe input\ncat error.log | claude -p \"explain what went wrong\"\n\n# Chain commands\ngit diff | claude -p \"write a commit message for this diff\"\n\n# JSON output for scripts\nclaude -p \"list all exported functions in src/api/\" --output-format json\n```"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "This is how you build automation around Claude Code. CI/CD pipelines, cron jobs, git hooks, monitoring scripts."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "## 6. $ARGUMENTS in skills"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Custom skills can accept arguments. $ARGUMENTS captures everything after the command name, $1 and $2 capture positional args:"
+  },
+  {
+   "i": 30,
+   "kind": "markdown",
+   "text": "```\n/review src/auth/         → $ARGUMENTS = \"src/auth/\"\n/fix-issue 423 high       → $1 = \"423\", $2 = \"high\"\n```"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "In your SKILL.md:"
+  },
+  {
+   "i": 32,
+   "kind": "markdown",
+   "text": "```\nReview the files in $ARGUMENTS for bugs, security issues, and style violations. If no path is specified, review the current git diff.\n```"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "One skill handles both /review (reviews diff) and /review src/auth/ (reviews specific folder)."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "## 7. @ file mentions with autocomplete"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Reference files directly in your prompt with @ and get path autocomplete:"
+  },
+  {
+   "i": 36,
+   "kind": "markdown",
+   "text": "```\nlook at @src/lib/auth/session.ts and fix the token refresh logic\n```"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Claude reads exactly that file. No more \"read the auth file... no, the other one... the one in lib.\""
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "## 8. /rewind - Undo without starting over"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Double-tap Escape or type /rewind to open the checkpoint menu:"
+  },
+  {
+   "i": 40,
+   "kind": "markdown",
+   "text": "```\nOptions:\n1. Rewind conversation and code → full reset to that point\n2. Rewind code only → files revert, conversation stays\n3. Rewind conversation only → files stay, conversation resets\n```"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Option 2 is the one most people don't know about. Claude's approach was wrong but its analysis was right. Rewind the files, keep the context, try a different approach without re-explaining the problem."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "## 9. Git worktree isolation (-w)"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Claude edits files in your working branch by default. One bad refactor and your uncommitted work is mixed with Claude's changes."
+  },
+  {
+   "i": 44,
+   "kind": "markdown",
+   "text": "```\nclaude -w\n```"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Claude works in a separate git worktree. Your main branch is completely untouched. When Claude finishes, you review the changes in the worktree and merge what you want."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Perfect for \"try this risky refactor\" without risking anything."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "## 10. /btw - Side questions without breaking flow"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Claude is in the middle of a complex task. You want to ask a quick question without polluting the conversation context:"
+  },
+  {
+   "i": 49,
+   "kind": "markdown",
+   "text": "```\n/btw what does the useSession hook return in our codebase?\n\n```"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Single-turn response. No tool calls. Full context of the conversation but doesn't add to it. Claude answers and continues where it left off."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "Built by Erik Schluntz (Anthropic engineer) as a side project. The launch tweet got 1.5M views."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "## 11. --max-budget-usd - Hard spend cap"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Set a dollar limit on any Claude Code task:"
+  },
+  {
+   "i": 54,
+   "kind": "markdown",
+   "text": "```\nclaude -p \"refactor the auth module\" --max-budget-usd 5.00\n\n```"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Claude stops after spending $5 on that task. Essential for headless mode and CI/CD where nobody is watching the terminal. Without this, a loop can burn $50+ in one run."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "## 12. Ctrl+S - Stash your prompt"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "You're halfway through typing a complex prompt when you realize you need to ask Claude something else first."
+  },
+  {
+   "i": 58,
+   "kind": "markdown",
+   "text": "```\nCtrl+S → stashes your current input\n\n```"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Type your quick question, get the answer. Your original prompt automatically restores in the input field. Sounds minor until you use it once. Then you use it constantly."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "## The keyboard shortcuts most people don't know"
+  },
+  {
+   "i": 61,
+   "kind": "markdown",
+   "text": "```\nEscape          → stop Claude's generation (not Ctrl+C)\nEscape Escape   → open rewind menu\nShift+Tab       → cycle permission modes\nCtrl+S          → stash current input\nCtrl+O          → toggle transcript viewer\nAlt+P           → switch model\nAlt+T           → toggle thinking visibility\nAlt+O           → toggle fast mode\n! prefix        → run shell commands directly (! ls -la)\n\n```"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "All built in. All available right now."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "## Where to start"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "If you're only going to try 3 things from this list:"
+  },
+  {
+   "i": 65,
+   "kind": "markdown",
+   "text": "```\n1. /init → generate your CLAUDE.md in 10 seconds\n2. Shift+Tab → stop clicking \"Allow\" 30 times per session\n3. /memory → stop re-explaining your project every chat\n```"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "Everything else builds on top of these three."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "Thanks for reading!"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "I share daily notes on AI, finance, and vibe coding in my Telegram channel: https://t.me/zodchixquant"
+  }
+ ]
+}

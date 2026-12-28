@@ -1,0 +1,181 @@
+{
+ "id": "2133129226161102937",
+ "title": "OCDDE: An Open Drug Design Engine That Needs No Crystal Structure",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "OCXLabs and BAAI have released an open engine that addresses four core drug-design questions from a protein sequence and a molecule written as text. On one public benchmark, its potency-ranking score is promising; published physics-based results come from a separate evaluation."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Early drug discovery raises four questions:"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "1. Where on the protein can a drug attach?"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "1. What else will this molecule stick to?"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "1. Does the predicted fit make physical sense?"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "1. Which version of the molecule is the strongest?"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "These questions often call for different tools. Some approaches start from an experimentally solved protein structure."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "OCXLabs and BAAI have released OCDDE, an open engine that addresses all four from two inputs: the protein's sequence and, where needed, the molecule's 2D structure written as text (SMILES). No crystal structure and no pocket box needed."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Figure 1: OCDDE’s four tasks and inputs. Source: OCDDE technical report."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "# The headline result"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "One question is which molecule is strongest. Physics-based simulations such as FEP+ are one established way to answer it, but they need a protein structure and a lot of computing power."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "On the OpenFE benchmark, OCDDE's predictions correlated with lab measurements at a Pearson r of 0.731, averaged across groups of compounds. The report cites 0.72 for FEP+ and 0.73 for Isomorphic Labs’ closed engine, IsoDDE, from separate evaluations with different subsets and averaging."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "The result is promising, but the separate evaluations are not a direct comparison."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Figure 7: Potency-ranking scores across public benchmarks. OCDDE averages ten predictions per complex. Source: OCDDE technical report."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "# The big idea: proteins move"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Many AI structure predictors, including AlphaFold 3 in its standard use, give you one static snapshot of a protein. But proteins are always moving. Some of the best places for a drug to attach only open for a moment, and a single snapshot can miss them."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "For several of its tasks, OCDDE generates hundreds of possible shapes and studies them together."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Figure 2: Sampling multiple structures can reveal binding sites that a single selected pose may miss. Source: OCDDE technical report."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "One example from the report makes this clear. The compound staurosporine attaches to the same protein in two different spots. Among up to 1,000 sampled poses, OCDDE's closest poses matched both sites. This counts the closest pose, not a top-ranked prediction. In the report's comparison, AlphaFold 3 matched the first site almost exactly but missed the second."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Figure 6a: Multi-pocket recovery and the closest retained staurosporine poses at two sites. Source: OCDDE technical report."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "# How it did on each question"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "- Hidden pockets: across 34 test pairs, it recovered both the closed and the open shape an estimated 85.3% of the time, after sampling hundreds of structures per state."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "- Finding the target: 17 clinical drugs were screened against their known targets and 100 decoy proteins. On average, 55.9% of the known targets landed in the top 10 picks. AlphaFold 3 managed 35.3%."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "- Realistic fits: given 25 tries per molecule, it produced at least one fit that was both accurate and physically valid for 86.0% of 307 test complexes (Oracle@25 in the report). Boltz-2, another open model, scored 56.7% under the same setup. AlphaFold 3's 72.3% counts only its single released pose, so the two aren't like for like."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "- Ranking molecules: on OpenFE, OCDDE scored a group-averaged Pearson r of 0.731. It outscored the report’s reproduced Boltz-2 on three public benchmarks; the FEP+ result comes from a separate evaluation."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Table 1: The report’s preclinical scorecard. Protocols and evaluation sets differ; see footnotes. Source: OCDDE technical report."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "# Why open matters"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "OCDDE is built to run locally. Teams can work on their own molecules on their own machines instead of sending them to an outside server. BAAI's release contrasts this with proprietary platforms that restrict model inspection and cloud data transfers."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "OCXLabs and BAAI have released the code on [GitHub](https://github.com/ocx-lab/ocdde) and the model weights on [Hugging Face](https://huggingface.co/ocxlabs/OpenComplex2). To download the weights, you sign in to Hugging Face and accept the access conditions. Approval is automatic. Scientists and AI agents can run its modules locally. The [OpenComplex2](https://github.com/ocx-lab/OpenComplex2/) code is also on GitHub."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "# What to keep in mind"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Most of the structure-sampling scores count a hit if any one of many generated tries is right, from 25 up to several hundred. Picking the best one automatically is still being improved. The 0.731 ranking score works differently: it averages 10 predictions, and a single prediction still scores 0.726."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "All benchmarks are retrospective. Broader use on multimeric and membrane targets needs further validation. The scores are for OCDDE v0.1, as evaluated in the report. The current code release on GitHub is v0.4.0."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "# What's next"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "OCXLabs says ongoing work covers automatic top-1 pose ranking, protein complexes, membrane proteins and covalent drugs."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Source: [\"OCDDE: An Open Harness for Preclinical Drug Discovery\"](https://github.com/ocx-lab/ocdde/blob/v0.4.0/docs/ocdde-technical-report.pdf), The OpenComplex Team, OCXLabs & BAAI, December 2026. All figures are from the report. See also the [main-branch report](https://github.com/ocx-lab/ocdde/blob/main/docs/ocdde-technical-report.pdf)."
+  }
+ ]
+}

@@ -1,0 +1,366 @@
+{
+ "id": "1846209244284219703",
+ "title": "Final Reflection 70B Update — My Post-Mortem",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Now that I have completed my own training run and benchmarking on Sahil’s code and dataset, I’d like to share some of my findings, as well as a more detailed timeline of the entire Reflection 70B scenario. While in some ways it would be more convenient and perhaps even advantageous to let this run its course and fade from memory as we all just move on, I believe that the community deserves more insight into the situation. And, I'm hoping that we all can benefit by laying out the lessons learned from this failure."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "I’ve spent the last four years putting out open-source projects (see [here](https://github.com/mshumer/gpt-prompt-engineer), [here](https://github.com/mshumer/gpt-llm-trainer), [here](https://github.com/mshumer/ai-researcher), etc.) and [open-sourcing improvements to models](https://x.com/mattshumer_/status/1782576964118675565) to help others learn, grow, and build in the AI space. I’m motivated by genuine curiosity, and love to share what I build and learn. Some of these projects have been successful and advanced our capabilities with this technology. Many—especially those that haven’t been shared—have not. This isn't uncommon when you're trying to push limits."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Reflection 70B was no exception — it was a curiosity-driven experiment to see if I could leverage my learnings from prompt engineering and fine-tuning over the last few years to create a recipe that could significantly improve stock LLM performance, cheaply and efficiently."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "To date, I have not been able to replicate the results that Sahil initially reported to me and that I shared publicly. I still believe in the approach, but clearly, execution was lacking here."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Here’s how it all happened:"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "The Initial Idea"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "I’ve been thinking about Reflection-Tuning for almost a year now. The idea was simple: LLMs tend to make mistakes in their chains of thought (so do humans!), but unlike humans, LLMs struggle to recognize and correct those mistakes, leading to compounding errors."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "The hypothesis was that if somehow you could train a LLM to detect mistakes as they happen, and then correct them, you could potentially improve performance significantly. So many PhDs have been focused on making the core LLM architecture better, scaling up data + compute, etc., but often, the simplest things can have a huge impact."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "I’ve also been interested in teaching LLMs to “think” for more tokens before generating a final response for the user, reflecting on mistakes they make during those chains of thought. My early experiments with “super-prompts” (see [here](https://x.com/mattshumer_/status/1700169043406123294), [here](https://x.com/mattshumer_/status/1773385952699789808), [here](https://x.com/mattshumer_/status/1766515138335584397), etc.) led me to believe that this could be a very promising way to improve the usefulness of LLMs, and that it could lead to more accurate and helpful responses and improved reasoning."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "This idea was in the back of my mind for months, but I never had time to explore it seriously. It would take time, data, and compute, and even if successful, it wouldn’t have an impact on HyperWrite (my main focus)."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "That is, until I was on vacation in late July/early August. As any entrepreneur knows, it’s quite hard to truly disconnect from work, but I promised myself I’d give it a go for one week, and wait until I got back home to get back to work on HyperWrite."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Towards the end of the week, I wanted to get back to work. But as I promised myself I wouldn’t work on HyperWrite unless there was an urgent need, I convinced myself that it’d be fine to work on something that wasn’t HyperWrite-related."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "The idea for Reflection-Tuning popped back into my head. Still, I knew this was more than a two-day experiment. It’d take real resources and a bit of time. So I started on it as what I thought would be a low-stakes side project."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Getting Glaive Involved"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "I’d known Sahil, the CEO of [Glaive](https://glaive.ai/), for years. I first met him when he was an engineer at [Banana.dev](http://banana.dev/) (I was friends with @erikdunteman, Banana’s CEO, and put a small ($1,000) check into the company)."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Sahil left Banana to start Glaive, and given a strong recommendation from Erik, I decided to invest $1,000 in Glaive’s seed round. I’m a big believer in synthetic data (you can see that theme in a few of my open-source projects) and I thought we could make use of Glaive for some of our HyperWrite projects. At this point, early on in Glaive’s journey, their tech was a bit too early for our needs, but I still wanted to work with Sahil in some way when their stack matured."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "So, when I thought about working on Reflection-Tuning, Sahil seemed the obvious person to reach out to. The experiment would require a significant amount of high-quality synthetic data, which is what Glaive specialized in. I also had never run generalized benchmarks (MMLU, HumanEval, etc.) before, and I knew Sahil had experience with them."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "I shared my idea with Sahil over Slack, and he was immediately interested in helping out. I detailed exactly what the data would need to look like, wrote the initial system prompt for the model, and Sahil quickly generated the first iteration of the dataset."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Training the Initial Versions"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Once the dataset was ready, I started training initial versions of the Reflection model. I started out with Llama 3.1 8B, as smaller models allow for faster iteration. After each iteration of the 8B was trained, Sahil benchmarked them and provided me with the results. The first few attempts were promising. Some benchmarks saw improvements, while others saw regressions. We hypothesized that model scale was the issue — 8B models may be too small to grok complex chains of thought and reflection adequately."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "We decided to scale up to 70B models. I trained an initial Llama 3.1 70B using LoRA, but the results were only okay. In my experience, for tasks like this, LoRA often isn’t strong enough to provide the results we expected to see. So, we decided to use full fine-tuning to maximize the potential."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "There was a problem, though. I didn’t have the compute or resources to run many iterations of full fine-tunes over 70B models. Sahil, however, had extra compute available at Glaive. So, he offered to take over the training process."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Scaling Up"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "From that point forward, my role was essentially creative direction. Sahil would train a model and run benchmarks on it, report the scores to me, sometimes send me outputs, and I would suggest ways to improve performance. I did not at any point have direct access to the training process, model weights, or benchmarks."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "On August 29th, Sahil sent me an API endpoint that he said served the most recent model version. I tested the API and had a great experience, although I still didn't have direct access to the API's server or the model's weights. Based on Sahil's reports over the past several weeks and my own testing of the provided API, we decided to launch on September 5th. For context, he shared the final dataset he told me he trained the model on (though admittedly, there’s no way for me to confirm the model was trained on it). I created a frontend to test the API and wrote a thread announcing the launch. The benchmarks Sahil reported to me for this model were the ones we posted at launch."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "In retrospect, this was my biggest mistake and I should have validated everything more thoroughly. I have known Sahil for years, and having multiple people I trust implicitly vouch for him, I trusted that everything was as it seemed."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "I’m deeply sorry for not doing more due diligence here. However, I had no reason to suspect anything was amiss at this point. The benchmarks looked incredible, and from my testing of the API (without any access to the underlying server or model), I was very impressed by the outputs."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "The Launch"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "In early September, based on what we had seen so far, and the information I had, we decided to launch the model."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "We aimed to launch on September 5th, partially due to rumors that a major lab would soon be putting out a SoTA model and we wanted to get ahead of it. Neither Sahil nor I slept much in the two days leading up to the launch, as we were working to get everything ready in time."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Importantly, Sahil mentioned to me that he was starting on a shift in positioning for Glaive, focused on emphasizing their data generation capabilities, and de-emphasizing model training. We agreed that the project would be under my name with Glaive credited for the dataset."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "This is where my second big mistake came into play. I had a meeting at 3pm EST on September 5th, and wanted to ship the model before the meeting so I could focus on my other responsibilities during the day. We had a couple of delays due to Hugging Face rate limits so it was down to the wire. Sahil wanted to test the model he’d uploaded once more before we launched, but I figured it wouldn’t get that much attention anyway, and if there was anything wrong, we could just roll it back quickly and re-upload the weights."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "After all, I’d uploaded weights to Hugging Face hundreds of times before without any issues."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "So as soon as Sahil’s machine had finished the upload, I [posted the announcement](https://x.com/mattshumer_/status/1831767014341538166) on X. I knew we’d get some attention, but I truly didn’t expect the level of interest we got."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "The launch went very viral and Sahil's API endpoint became overwhelmed (I had built a playground to try it out). He messaged me that the compute was saturated, and he scaled up the compute behind the API to handle the traffic. As I value transparency and was surprised by the interest, I started communicating what we were seeing to the community via my X account. I also built a proxy to enable Sahil's endpoint to communicate with the playground, but it crashed due to the high traffic. Sahil quickly set up his own proxy on Railway, which I didn't have access to."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "As the community started reporting issues, I relayed them to Sahil. @danielhanchen reported a problem with the tokenizer (Sep. 5), which Sahil adjusted in the repo. People continued to experience issues with the Hugging Face model, and I sent some of these reports to Sahil."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "On September 6th, I started testing the weights using providers that hosted them and noticed significant differences in the outputs compared to the playground output. I asked Sahil to re-upload the weights directly from the folder he was serving the API from to Hugging Face."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "I created a fresh repo, and Sahil uploaded the weights. However, when I tested them, the outputs were abnormal. The retrained model was uploaded, but when I tried it on September 7th, I frequently saw strange tokens being generated (e.g., <glphan>). Sahil confirmed that these weights were uploaded directly from the folder he was serving them from."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Sahil then retrained the model, but it didn't perform as well as the original numbers he reported. Upon reviewing the config, I realized that he had omitted the special tokens in the training run. He started retraining the model with special tokens, but the new model still didn't feel close to the API I was initially provided."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "At ~5:30pm ET on September 8th, I then started seeing reports that the API was outputting weird behavior when being asked to write the word \"Claude\". I tested this myself on the API, and found the same thing once, but then it didn't replicate when trying it again. There were other similar reports."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Sahil was able to upload the original weights he said were behind the API, and he sent me a HumanEval result of 90.8%. Though when I hosted the model myself and started testing questions like `Alice has N brothers and she also has M sisters. How many sisters does Alice's brother Andrew have?` that the API consistently got right… however, this model got it wrong."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Looking back, the launch period was a surreal blur. Neither of us had slept for days. The intense virality, coupled with the mounting technical issues, created an incredibly stressful environment. While I projected optimism publicly, I grappled with my own confusion and anxieties behind the scenes. My long-standing relationship with Sahil and the positive recommendations I'd received from trusted friends heavily influenced my decision to trust his explanations and remain publicly optimistic."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Investigation"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "On September 9th, a group of community members, including @xanderatallah, @corbtt, @alecvxyz, and @erikdunteman, joined Sahil and I to investigate the issues. We audited the servers and proxies used to serve the API, but found nothing out of the ordinary. Sahil discovered a discrepancy in the system prompt used for benchmarking (at some point he had replaced my system prompt with a new one — I’m still unsure why), which we thought may have contributed to the inconsistent results."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Sahil reported that he was able to achieve 85.9% on HumanEval using the corrected prompt, but through September 10th, others were unable to replicate this result. @[alecvxyz](https://x.com/@alecvxyz) ran the same setup, but only achieved 81% on HumanEval, 77% on MMLU, 61% on MATH, and 43% on GPQA."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "On September 11th, Sahil reproduced most benchmarks and found a problem that skewed his GSM8K testing. We verified that the model he benchmarked was trained and uploaded to Hugging Face before the launch, and it behaved similarly to the way people saw the API behave."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "@[alecvxyz](https://x.com/@alecvxyz) and @[erikdunteman](https://x.com/@erikdunteman) were able to independently reproduce the benchmarks."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Interestingly, though, the tested model often added Answer: A, Answer: C, Answer: $option etc. at the end of outputs, even if it wasn't being asked a multiple choice question."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "At this point, I felt that the only way I could be sure of the model's performance was to train it from scratch, using Sahil’s dataset and training scripts, on my own compute."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "It took a while for Sahil to send over the scripts and final data. When he finally did, I noticed and pointed out a few inconsistencies in the data compared to the dataset he had sent me and the investigation team earlier. He said these were minor inconsistencies — I wasn’t sure, but if the dataset was clean from contamination, and the resulting trained model reached the performance originally claimed, I figured it didn’t matter too much."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "I started by testing the script + data on an 8B model to ensure it would run properly. However, immediately, there was an issue. I reported it to Sahil, and he updated the code to address it. I was confused, however, as he had just told me that the code was tested and ready-to-train."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "Once the 8B model was running, I started looking for compute to do a full 70B reproduction."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "@sfcompute was able to help me out, and as of October 4th, I had a full 70B model trained on Sahil’s dataset and scripts."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Based on Sahil’s new open-source benchmarking repo, I was able to run the same benchmarks as Sahil had."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "Unfortunately, the scores were far below anything reported."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Seeing this, I posted my findings on X."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Moving Forward"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "I still believe in the Reflection-Tuning approach. Especially after the o1 release, it seems obvious that teaching models to think for longer and reflect on their mistakes has the potential to significantly improve performance across virtually all LLM applications."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "But clearly, something went wrong here — and even though I am still personally confused about what happened, I accept responsibility for not being more vigilant earlier on."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "I've learned a lot from this (terrible) experience. I need to be less trusting and excitable. I took the benchmark scores and API capabilities at face value, and I should have dug deeper and confirmed everything myself before sharing it with the world."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "This experience also showed me the significant influence my public statements hold. When we were talking about announcing this model, we expected it to get some traction, but we certainly didn’t expect it to blow up like it did. This has highlighted the responsibility that I, as a public figure, carry. It’s a sobering experience, and I will be more mindful of this going forward."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "I also want to express my gratitude:"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "First, during this period, I was at the lowest I have ever been. Miserable doesn’t begin to describe it. But many of the amazing folks in the community who I’ve known and worked with for years reached out to me, checked in on me, and were an absolute rock. There were even folks who I’d never met doing the same. You know who you are. I appreciate you all."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "Second, I want to thank the team of investigators that came together, and put their jobs and lives on hold to help us figure out what happened. They are the best of our community — [@xanderatallah](https://x.com/@xanderatallah), @[corbtt](https://x.com/@corbtt), [@alecvxyz](https://x.com/@alecvxyz), [@erikdunteman](https://x.com/@erikdunteman)."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Third, my co-founder, @JasonKuperberg. I don’t think I would’ve made it through this without him. He kept me sane, kept me focused, and kept me going."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Fourth, my family and friends who put up with my emotional rollercoaster over the past few weeks, and were there for me through it all."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "Finally, I want to thank everyone who has followed along with this saga, offered their support, and shared their thoughts. I know it’s been a wild ride, but I appreciate you all sticking with me."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "Redemption"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Many of you know me personally, so you won’t be surprised to hear that I’m already working on a new version of Reflection. This time, I’m doing everything myself, from data generation and model training to benchmarking (this reproduction experience forced me to learn how to run major benchmarks :)) and evaluation. I’m not going to rush it, and I’m going to be incredibly thorough in my testing and validation."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "If and when I get it working well, I'll share more with the community."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "I’m not giving up on the idea of Reflection-Tuning. Neither should you."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Thank you all for your continued support."
+  }
+ ]
+}

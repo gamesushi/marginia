@@ -1,0 +1,786 @@
+{
+ "id": "2118687582355865848",
+ "title": "Claude code/Codex+Seedance AI Video: The Full Process from an Idea to a Finished Film",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "This article solves only one problem: how to rely on a multi-model workflow and the things to watch out for during actual operation to make an AI video you are satisfied with, using as little money as possible and as low a re-roll rate as possible."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "A few days ago I published a post that briefly shared which AIs I use to make videos, namely Claude code, Codex, and Seedance."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "But actually I think knowing how to use the tools is actually not the hardest part; on the contrary, it may even be the simplest."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "From starting with an idea to making a film, you will run into a great many problems along the way, for example: coordination between models, plot conception, frame composition, camera placement, camera movement, how to write prompts, video re-rolls, and a whole series of other problems."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "And I have actually run into all of these problems, and I have also summarized these things and written them into this article, so almost the vast majority of problems you run into in video production should be answerable from this article!"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "The article is divided into 2 parts, one is the tool level and one is the practical operation level. The main content is the second part: starting from an idea and then step by step making a complete film, with complete prompts given."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "# I. Tool Layer: Let Claude Be the Chief Director, and I Only Communicate with It"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "I use 3 models in total, Claude code, Codex, and Seedance, plus two tools: ffmpeg and Python."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "The division of labor between the models is all different. The most important one is Claude code, it is the chief director, and the other 2 are both connected to Claude, and you just let Claude call them."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "One benefit of setting it up this way is that throughout the whole process I only need to communicate with Claude, with no need to switch windows or copy and paste everywhere. It's very hassle-free, and the efficiency is very high."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "If you don't have Claude for now, using Codex is also fine. It's just that I feel Claude is a bit smarter and then its taste is a bit higher, but Codex can do all the actual work."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Then there's how to connect Seedance and Codex to Claude Code. It's very simple. If your computer already has Claude and Codex installed, you just tell Claude directly to call Codex to generate the images. And for Seedance, go to Volcano Engine and register an account, then apply for an API key, then let Claude write the scripts that need to be written by itself, fill in the Key as it asks, and that's it. It will handle the rest for you."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "The division of labor of each model can be seen in this table:"
+  },
+  {
+   "i": 15,
+   "kind": "markdown",
+   "text": "| Role | Responsible for |\n| --- | --- |\n| Me | Choose the direction, confirm the art style, approve spending; watch the motion, listen to the sound |\n| Claude (Director) | Write the story and storyboard, write all prompts, check every image and every video clip, write code for post-production |\n| Codex (Illustrator) | Draw design sheets, sample frames, and the first and last frames of every shot |\n| Seedance (Animator) | Turn the first and last frames into a few seconds of video |"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "An important principle of this design is:"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Changing a prompt only takes changing a few words, and redrawing an image doesn't cost extra either, but regenerating a video is paid by the second (everyone knows how expensive Seedance is, right!)."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "So mistakes that can be found in the text, don't leave them for the image."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Mistakes that can be found in the image, don't leave them for the video."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "I wrote this collaboration mode into a complete prompt. Before making a video, just send this to Claude/codex first:"
+  },
+  {
+   "i": 22,
+   "kind": "markdown",
+   "text": "```\nYou are the chief director of this short film, responsible for the whole process, and I only communicate with you.\nBefore starting, do two things first:\n1. Ask me: film length, aspect ratio, total budget, whether to add music and subtitles.\n2. Check whether Codex, ffmpeg, Python, and ARK_API_KEY are usable, and tell me what's missing.\n\nRemember to put all files in a new project folder.\n\nDivision of labor:\n- You: write the story and storyboard, write all prompts, call the other models, extract frames and zoom in to check every image and every video clip, and write code with ffmpeg and Python for post-production.\n- Codex (Illustrator): draws design sheets, sample frames, and the first and last frames of every shot. You don't draw yourself.\n\nIf you are Codex, use your own image generation tool.\n\n- Seedance (Animator): turns the first and last frames into a few seconds of video.\n\n- Me: choose the direction, confirm the art style, approve spending, watch the motion, listen to the sound.\n\nCalling Codex:\ncodex exec --skip-git-repo-check -s read-only -i reference.png - < prompt.txt\nAt the start of the prompt write: Use your image generation tool to create exactly ONE image. Do not run shell commands.\nFinished images are in ~/.codex/generated_images/<session id from the log>/.\n\nCalling Seedance:\nPOST https://ark.cn-beijing.volces.com/api/v3/contents/generations/tasks\nThe key is in the environment variable ARK_API_KEY; don't print it out. For the request format, check the Volcano Ark documentation.\nFor the model choose doubao-seedance-2-5-260628 (720p about ¥1.5/second) or doubao-seedance-2-0-mini-260615 (720p about ¥0.5/second); the bill is the final word on price.\n\nOverall principle: stop mistakes before money is spent. Mistakes that can be found in the text are not left for the image; mistakes that can be found in the image are not left for the video.\n\nRules:\n1. Before I confirm the story, don't draw any images.\n2. Before I confirm the art style, don't draw the official shots.\n3. Before submitting for video generation, open another agent to review every detail of the prompt and the images; it only finds mistakes and doesn't change files. After it passes, give me a quote, and only submit once I agree.\n4. If a video has a problem, first think about whether it can be fixed with code; only reshoot if it can't be fixed, and only shoot this one shot.\n5. Save new versions as new files; don't overwrite or delete old files.\n6. You can't see the real motion, and you can't hear the sound either. Things you haven't seen or heard, you must tell me clearly.\n7. Don't top up, don't buy credits. If the API returns an out-of-funds error, stop, and first make a rough cut of the existing clips for me to watch.\n```"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "# II. The Full Process from an Idea to a Complete Video"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "## 1. From an Idea to a Complete Plot"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "First of all, well, if you want to make a video, you yourself must have an idea, that is, roughly what kind of story this is, roughly what the plot is and so on. Then you tell this idea or this initial plot to the AI, it doesn't need to be too detailed, and then you chat with the AI and let it help you refine the plot, until the complete plot and story line are finalized."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "Then I think a complete good story actually has standards, and it needs to meet at least the following requirements:"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "1.1. The story must follow real-world logic"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "After the first draft of the story is written, every twist should be questioned once against reality: Why would this happen? Where does the thing come from? Can it be reached? Would this really happen in reality? Unless the video you're making doesn't need to consider real-world logic in the first place."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "1.2. Be able to say clearly in one sentence what you want to express"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "After writing, ask yourself: What exactly does this film want to say? Which parts of the plot are designed best? If you can't even say it yourself, then this film's plot is very likely flat, and in this case, revise it some more."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "1.3. The opening must grab people"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Nowadays when we watch a video, we might swipe away directly after watching just a few seconds, so the most eye-catching picture should be put at the front."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "1.4. The reactions of bystanders must be like real people"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "This is actually a very important point. I suggest that every gag or twist in the plot be written in 3 parts: problem → how the protagonist solves it → how the bystanders react."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "What needs special attention is that the reactions must come in sequence. Something like several people raising their hands in the same second is obviously made by a model at a glance. In the real world it's impossible for several people to raise their hands at the same time; it's very unrealistic."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "There are also some details to pay attention to, such as a real person's body shrinking back when surprised, that kind of thing."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "1.5. The plot pictures you design must be something AI can shoot, or can shoot easily."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "AI video has some fixed weaknesses, for example: characters crossing each other, hands holding small objects, text, mirrors and reflections, left-right asymmetric features, changing light within one shot, one person doing three actions in a row, top-down shots where the face can't be seen, too many supporting characters. These pictures are all very likely to need re-rolls, which means they're hard to get right in one go, so these should be avoided as much as possible right at the first step when writing the story."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Another thing is that the story structure also needs consideration. The first choice is the segmented structure, which is the most stable, because the shots don't need continuity with each other. And a continuous plot structure like this feels like the easiest to have continuity errors, and it also needs more attention to the connections between each segment."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Likewise I've organized it into a prompt; send it directly to the AI:"
+  },
+  {
+   "i": 43,
+   "kind": "markdown",
+   "text": "```\nThe film I want to make: [one sentence, or my initial plot]. Film length: [seconds].\nSong: [song title, length, BPM; delete if no song].\nReference film: [write it if there is one, delete if not].\n\nFirst help me refine this idea into a complete story. If anything is unclear, ask me, we'll talk it through together, and wait until I confirm before writing further.\nFor story structure, the first choice is segmented, because the shots don't need continuity with each other; it's the most stable. Continuous is the easiest to have continuity errors; unless I ask for it, don't use it.\n\nOnce the story is settled, expand it into a shot-by-shot story that meets the following requirements:\n1. Follows real-world logic. Question every twist once against reality: Why would this happen? Where does the thing come from? Can it be reached? Would this really happen in reality?\n2. Can say clearly in one sentence what it wants to express. Write this sentence out first; if you can't say it, it means the story still needs revising.\n3. The opening must grab people. Put the most eye-catching picture at the front, and write clearly what appears at which second.\n4. The reactions of bystanders must be like real people. Write every gag or twist in 3 parts: problem → how the protagonist solves it → how the bystanders react. The reactions must come in sequence; several people can't do the same action in the same second. The details must also be realistic, for example a person's body shrinks back when surprised.\n5. It must be something AI can shoot. Avoid these weaknesses: characters crossing each other, hands holding small objects, text, mirrors and reflections, left-right asymmetric features, changing light within one shot, one person doing three actions in a row, top-down shots where the face can't be seen, too many supporting characters.\n\nIf there's a song, align the twists with the chorus and the key actions with the downbeats.\n```"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "By this point, your story should be just about finalized, but you still can't start the next step."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "I strongly suggest at this point opening another agent to review this story again. Just say directly to Claude \"open a new agent to review this story\" and that's it. Remember to only give the reviewer the finalized story; don't give it any other files."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "This is mainly because the main agent has already been chatting with you for a long time. It knows what you want to say, so when it reads the story it automatically fills in the gaps in its head. And the newly opened agent knows nothing, just like an audience member watching the film for the first time. Wherever it doesn't understand shows where it really wasn't explained clearly. This is very helpful for revising the plot haha."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "The review steps in the later steps are the same too: give it only the story, don't give any conclusions, let it go through it once according to the requirements, and give revision conclusions."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "You can use this prompt:"
+  },
+  {
+   "i": 49,
+   "kind": "markdown",
+   "text": "```\nThis is a shot-by-shot story for a short film. You are reading it for the first time, and you are only responsible for finding mistakes; don't change files.\n1. Read only in shot order, and first write out the story as you understood it.\n2. In order, question every twist: Why would this happen? Where does the thing come from? Can it be reached? Would this really happen in reality?\n3. Can it say clearly in one sentence what it wants to express?\n4. Does the opening grab people? Is the most eye-catching picture put at the front?\n5. Are the bystanders' reactions like real people? Do they come in sequence?\n6. Which shots are AI video models likely to get wrong? (characters crossing each other, hands holding small objects, text, mirrors and reflections, left-right asymmetric features, changing light within one shot, one person doing three actions in a row, top-down shots where the face can't be seen, too many supporting characters)\nFor each item write: shot, problem, suggested fix. Write \"maybe\" if you're not sure. At the end write \"pass\" or \"fail\".\n```"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Once this step is also done, the step of writing the complete plot can be completely finalized."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "## 2. Storyboard: Set the Camera Language, Composition, and Color Scheme"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "This is the most important step of all the pre-production work, because it determines the quality of this video. I even think composition and color scheme are more important than the plot."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "No matter how good the story is, if the shots aren't designed well, the picture is very flat."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "But, well, camera language is actually very hard for many people to describe directly in words. Push-ins, pull-outs, lateral moves, and camera placement are all very professional things. What do you do if you can't describe them clearly?"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "The most effective method is to find reference films. If you haven't eaten pork, surely you've at least seen a pig run!"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Then let Claude watch the reference film frame by frame, let it measure things like the camera positions and the proportions of entering and exiting the frame, and then learn and imitate."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "It doesn't matter if you don't have a reference film; then let claude conceive it by itself according to the requirements below."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "But every shot must be written clearly: shot size, camera position, camera movement, who walks where (write screen left/right), what expression drives it forward, how it transitions to the next shot."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "For details, you can refer to the requirements below:"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "2.1. Change the angle every shot"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "My experience is that eye-level frontal shots appear at most twice in the whole film; for the rest, use camera positions like high angle, low angle, from behind, over the shoulder, and shooting through things."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "The more camera positions, the richer the picture."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "2.2. There must always be something moving in the picture"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "If in a shot the person stands still and things don't move either, it looks to the audience like they're looking at a picture,"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "This is what I mean by the picture being dead."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "So in most shots, it's best to have a person or thing walk in from outside the frame, or walk out from inside the frame. This requires designing clearly how the people walk in each shot."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "If the person in this shot just doesn't walk around, for example this shot is designed for him to sit the whole time, then make other things move, such as a piece of paper drifting past, or a passerby walking behind him."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "There's also a situation where the camera doesn't move from start to finish; this is called a fixed camera position."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "But I think a fixed camera position is very hard to use. If it's not used well, the picture very easily becomes stiff, so it's even more necessary to have people walk around in the picture, for example walking from far to near."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Also, don't have several consecutive shots that are all the same picture size, for example several in a row all shooting the full body. Full body, half body, and facial close-ups should all be alternated."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "2.3. Every shot must write clearly what specifically is moving"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Before writing each shot, first ask yourself: what exactly is moving in this shot? It can be the camera moving, it can be the focus switching from one person to another, it can be the light changing, it can also be something drifting in front of the lens, or just a small action of the character, like a hand trembling."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "There must be at least one of these. If you can't write a single one, it means this shot hasn't been thought through yet and needs to be reconceived."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "But it's also not the more movement the better; the whole film constantly shaking and constantly moving doesn't work either."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Move where it should move, be still where it should be still, and that way there's contrast."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "2.4. Camera movement must have a reason; don't move just for the sake of moving."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "When the camera moves, it must be because there's something it wants to show the audience. The three most commonly used are:"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "The first is following a thing or a character as it goes, for example wherever a letter flies, the camera follows it there."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "The second is slowly pushing in for a close-up."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "The third is shooting very close at the start, then slowly pulling back, from near to far."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "2.5. Every second's screenshot must look good"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "If the film stops at any second, the screenshot taken should look good."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "The simplest method is to use the golden ratio composition method. Put simply, well, it's to have the person's head or eyes land at about 38% or 62% of the frame from left to right, rather than in the dead center of the frame. If you don't understand it, that's fine too; just tell your AI to use golden ratio composition as much as possible."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "2.6. The color scheme should be designed separately"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "Don't leave the color scheme to the model to improvise; it should be settled before drawing the first image."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "Here just go by your own preferences."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "Here's a little trick: after designing the color scheme, be sure to have Claude list what colors each scene uses separately as a color chart."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "Finally, convert the picture to black and white and have claude look it over once. If after converting to black and white the person and the background can't be distinguished, it means the light-dark contrast isn't obvious, and at this point you need to readjust the color scheme."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "I've also organized these requirements into a prompt:"
+  },
+  {
+   "i": 91,
+   "kind": "markdown",
+   "text": "```\nWrite the finalized story into a storyboard table. One row per shot, writing clearly: time in the film (count by bars if there's a song), generation seconds (round the in-film duration up, and leave an extra 0.5 seconds where possible), shot size, camera position, camera movement, who walks where (write screen left/right), what expression drives it forward, what is moving in this shot, and how it transitions to the next shot.\n\nIf there's a reference film, first watch the reference film frame by frame, measure things like the camera positions and the proportions of entering and exiting the frame, and then learn and imitate. If there's no reference film, conceive it yourself according to the requirements below.\n\nRequirements:\n1. Change the angle every shot. Eye-level frontal shots at most twice in the whole film; for the rest use high angle, low angle, from behind, over the shoulder, shooting through things.\n2. There must always be something moving in the picture. Most shots should have a person or thing walk into the frame or walk out of the frame. For shots where the person doesn't walk around, make other things move, such as a piece of paper drifting past, or a passerby walking behind. With a fixed camera position it's even more necessary to have people walk around in the picture, for example walking from far to near.\n3. Don't have several consecutive shots that are all the same picture size; full body, half body, and facial close-ups should be alternated.\n4. Every shot must write clearly what is moving: the camera, the focus, the light, something drifting in front of the lens, or a small action of the character; there must be at least one. Also don't keep moving all the time; move where it should move, be still where it should be still.\n5. Camera movement must have a reason: following a thing as it goes, slowly pushing in for a close-up, or slowly pulling back from near.\n6. Every second's screenshot must look good. The person's head or eyes land at about 38% or 62% of the frame from left to right, not in the dead center.\n\nThe color scheme should be designed separately and settled before drawing the first image. The color scheme I want: [my preferences; if I haven't decided, give me a few options to choose from].\nList what colors each scene uses separately as a color chart.\n\nFinally, use code to draw a 1920×1080 color-block sketch for each shot, marking the 38% and 62% positions and the main things, and stitch them into one overview sheet for me to confirm. Then convert the sketches to black and white and look them over once; if the person and the background can't be distinguished, it means the light-dark contrast isn't obvious, and the color scheme needs readjusting.\n```"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "## 3. Settle the Art Style, Draw the Design Sheets"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "After the storyboard is settled, next is to settle the art style."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "The art style is the painting style of this animation. For example, Hayao Miyazaki's animation is the hand-drawn, soft, warm-colored kind."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "There's also the style with simple lines, like paper-cut, or the realistic art style, which looks more like a real photo, and then there's the American animation kind, with a hand-drawn line feel."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "For this it's still best to have reference images; just send them to the ai."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "In this step Claude is responsible for writing the prompts, Codex is responsible for drawing, and we ourselves are just responsible for checking whether it's the style we want."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "After the art style is settled, then draw a design sheet for each character and each fixed prop."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "Generally it's this person's front, side, and a few expressions. This step is equivalent to settling his appearance."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "For fixed things on a character, the position must be written clearly, for example the tattoo is on the left arm, otherwise later the tattoo position might be different in every image."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "## 4. Make the First and Last Frame Images for Each Video Clip"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "After the art style and the design sheets are both confirmed, you can start drawing the first and last frames of each shot."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "The first and last frames are the first picture and the last picture of this shot."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "This is the most crucial step for lowering the re-roll rate."
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "Because if you only rely on text to generate video, the model very easily makes logic errors."
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "And some things, like rain, hats, and tattoos, simply don't work if only written in the text; they often disappear partway through the shot, so these small items must be drawn in both the first frame and the last frame to be safe."
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "When drawing, follow this order:"
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "- Don't start drawing right away. Have the AI write out what to draw in each shot's first frame, what to draw in the last frame, and what happens in between, and have the review agent approve it before drawing. This saves a lot of Codex credits. (One very ridiculous thing is that ever since openai merged the credits, I feel I can't generate many images before I run out of credits)"
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "- First draw the one with the most content, usually the last frame, then modify the last frame to get the first frame. This guarantees that the camera position and composition of the two images are the same."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "- For shots of the same location and the same camera position, modify directly on the previous image; there's no need to redraw. codex supports partial edits of images."
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "- If the shot's movement is set to slowly push in, the last frame can directly be a piece cropped out of the first frame and enlarged. Because if the composition of the first frame and the last frame is exactly the same, then this shot is equivalent to not moving, and when generating the video there will be no slow push-in effect."
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "- The images Codex produces are not necessarily exactly 16:9. Check them once before submitting to Seedance; if there's a problem, have the ai crop them in advance. The size of the first frame and the last frame must also stay the same."
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "There are also these places that are very error-prone; after drawing, also have the ai check them once. I've organized it into a prompt; send it to the AI and have it check accordingly:"
+  },
+  {
+   "i": 115,
+   "kind": "markdown",
+   "text": "```\nThe first and last frames are drawn. Help me check them item by item according to the following, zooming in on every image. If there's a problem, tell me which image and what's wrong, and only change it after I agree.\nMaterials: [first frame], [last frame], [design sheet], [this shot's storyboard]\n\n1. Things that the action will use must be in the first frame. For example, if a cup is picked up later, the cup must be visible in the first frame, otherwise the cup will pop up out of thin air.\n2. Other people's reactions must be set up in advance. One video clip is one shot; there's no way to cut over to film someone else midway, so the first frame must be arranged: one person doing something in front, another person behind, face toward the camera.\n3. When many people appear together, they can't strike the same pose, otherwise the model will make everyone move at the same time.\n4. Leave room for the action. The places where things will land or drift to must be cleared in advance, and leave some space above people's heads too.\n5. The direction the wind blows must be consistent; a scarf can't drift left while a bedsheet drifts right.\n6. Shrink it to phone size and look once; if the people in the distance are too small to see clearly, change it.\n7. Zoom in to see if there's anything extra, such as an extra kettle, or an extra strange thin line.\n8. Overlay the first frame and the last frame to see if anything is misaligned. Places that shouldn't change must be the same in both images. For example, if the wall color is different, the wall will slowly change color in the video; if the cup is a bit bigger, the cup will slowly get bigger in the video.\n\nWhen changing images, pay attention to two points:\n- Even if Codex only changes a small piece, it will reprocess the whole image. So when only changing a small piece, paste the changed piece back onto the original image.\n- When Codex's credits run out, wait for them to recover; don't buy credits, and don't draw too many images at the same time.\n```"
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "## 5. Write Video Prompts, Review Before Submitting"
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "After the first and last frames are drawn, you can write the video prompts."
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "Before, every time I ran into problems in the generated picture, I thought the video model wasn't good enough, but later I found that a lot of the time it was a problem with the prompt."
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "So when problems come up, first suspect the prompt, and then suspect the model. Of course, suspecting doesn't do any good either; you still have to honestly reshoot, but no matter what, the prompt must be written in fine detail."
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "Here I strongly recommend always using a seven-part prompt, writing down what happens in every second:"
+  },
+  {
+   "i": 121,
+   "kind": "markdown",
+   "text": "```\n【Art style】[one sentence on the art style, for example: clean modern 2D hand-drawn animation, flat color blocks, crisp lines, no grain or texture]. The art style, colors, and character design of the whole clip are completely consistent with the first frame and the last frame.\n【Camera】The whole clip is [X] seconds, [shot size], [camera position], [camera movement; if it doesn't move write \"no push, no pull, no pan, no cuts\"].\n【Composition and color】[where the people and things are in the frame, what color the walls and the light are. Must match the first frame]\n【Characters】[each person's appearance, clothes, fixed props, spelled out exactly]\n【Second by second】\n0–0.2 seconds: The picture is completely still, exactly the same as the first frame.\n[each segment: who does what, how the expression changes, where the hands are and what they can't touch, toward which side of the frame]\nLast 0.3 seconds: Everyone stops completely, and the picture is completely consistent with the last frame.\n【Sound】Only [sounds whose cause can be seen]. The characters don't speak.\n【Constraints】The picture always has only these few people and these things from the first frame, faces and body shapes stay unchanged throughout, one continuous take. The picture is clean, with no text, subtitles, or watermarks.\n```"
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "The table below is the mistakes the model most easily makes, and the useful ways of writing I've tried. When writing prompts you can check against it:"
+  },
+  {
+   "i": 123,
+   "kind": "markdown",
+   "text": "| Mistakes the model easily makes | How it should be written |\n| --- | --- |\n| A group of people doing the same action at the same time | Write clearly who goes first and who goes later: \"Dad first……one or two seconds later the old lady……the little girl last……\", and also don't put them in the same pose in the first frame |\n| Something the wind was supposed to do, a person did by hand, for example the mailman opening the mailbag with his hand | Write the reason clearly, then add \"both hands never touch the mailbag from start to finish\" |\n| Clouds, the moon, and plants grow eyes and mouths | Don't write \"cartoon clouds\"; write \"fluffy grey-white cumulus clouds, with only cotton-like texture and shadows\", and for actions only write how it moves |\n| People walk in the opposite direction | Write directions according to the frame: \"walking toward the left of the frame, crossing the shop door on the left\" |\n| One sentence has two meanings, for example writing \"the old man behind the window\", and a person popped out of the car | Write it more specifically: \"in the window of the stone house in the upper left corner\", then add \"the driver's seat stays empty the whole time\" |\n| The number of things changed | Write the number directly: \"only one yellow envelope, after that his arms are full of white envelopes\" |\n| Writing \"don't do such-and-such\" often doesn't work, for example writing \"no water comes out of the spout\" and water still comes out | Try to change it to a positive phrasing: \"the picture always has only these few people from the first frame\" |\n| The model will associate uses for props by itself, for example a kettle always pours water | Simply don't let this prop appear in shots with action |\n| Things appear out of thin air | Only use things already in the first frame |\n| Things suddenly fly away or teleport | Write clearly how it moves: \"slides backward along the back of the head, caught, put back on the head\" |\n| Rain, hats, and tattoos disappear partway through the shot | Draw them in both the first frame and the last frame |\n| Lightning is drawn too realistically | Write \"a flash of white light in the clouds\", then cut off the beginning |\n| Too many actions in one shot and it gets messy | Write only one or two main actions per shot |\n| The timing of the actions differs from what was written | Written times only count as approximate; leave a bit of extra time, and later match the beat with editing and speed changes in post |\n| The camera push isn't as obvious as written | In post have Claude push a bit more with code |\n| People's mouths move on their own | Write clearly \"the characters don't speak\"; if it still moves, fix it with code |\n| Wrote \"no music\" and music still got mixed in (Seedance 2.5) | Don't use the clip's built-in sound; add it separately in post |\n| The last few frames suddenly jump to the look of the last frame (Seedance 2.5) | In post pick a picture with no problems, and hold on this one for everything after |\n| The first picture is especially sharp (Seedance 2.5) | Just remove this one |\n| The video gets darker and colder toward the end (Seedance 2.0 mini) | Grade each video's color back according to its own first frame |"
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "Another method I often use is: before each video is submitted, you must open another agent and check every detail of the prompt and the images once. Only after it passes review can it be submitted to seedance."
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "This step is very useful. Using this method has helped me catch many problems, for example the cup size in the two images differed by 13%, the hat brim was in one image and not in the other, and left and right were written backwards."
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "This is also the reason my re-roll rate is extremely low."
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "The pre-submission review prompt; open a new agent and send it this:"
+  },
+  {
+   "i": 128,
+   "kind": "markdown",
+   "text": "```\nYou are the reviewer; read only, don't change anything. This shot is about to be submitted for video generation, and it costs real money.\nMaterials: [prompt file], [first frame], [last frame], [design sheet], [storyboard table], [color scheme rules].\nCheck item by item, zooming in on the images:\n1. Does every sentence of the prompt match the two images? (position, left/right, color, number of people, number of props, clothes, expressions)\n2. Are the camera position, size, and background of the two images consistent?\n3. Does it match the design sheet, the color scheme rules, and the shots before and after?\n4. Are the actions realistic? Is the reason for each action written? Where are the hands?\n5. Where might the model go wrong? (simultaneous actions, appearing out of thin air, growing faces, walking in the wrong direction, ambiguous words)\nAt the end write only \"pass\" or \"fail\". If it fails, list item by item what needs changing.\n```"
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "## 6. Generate the Videos"
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "This step is very simple; it's all done automatically by the ai, and we don't need to manage it."
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "But there are some money-saving tips you can send to your ai:"
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "- Generate at 720p, then upscale to 1080p in post."
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "- No need to specially shoot a test clip; directly shoot the first official shot, and if it's usable that's a win."
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "- For a new approach, first try it with one or two of the hardest shots, and if it works then submit them all."
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "- Think clearly about whether to use Seedance 2.5. Its price is about 3 times that of 2.0 mini; if the budget is tight, use 2.0 mini. (I feel that as long as it's not an especially complex shot that really tests the model's ability, using 2.0mini is quite enough)"
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "- Listen to the sound before using it. The sound effects that come with 2.0 mini can often be used directly. With 2.5, even if you write \"no music\", sometimes music still gets mixed in; in that case don't use it, and sound effects can be added separately in post."
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "When you find a problem, don't reshoot right away either, because reshooting costs money again. You can see whether it can be handled from the following aspects:"
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "1. Can it be cut? If the problem only appears in those few frames at the beginning or the end, just cut them."
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "1. Can it be fixed with code? Let Claude try writing code to fix it; if it can't be fixed, then consider reshooting."
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "1. If you need to reshoot, first change the prompt or the first and last frame images, otherwise shooting again as-is will most likely still be wrong. After reshooting, don't delete the old clip either. The reshot new clip isn't necessarily better than the old one; keep them all, and finally put them together and pick. They were all shot with money, so if they're usable, use them all."
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "## 7. Stitching, Transitions, Color Grading, Upscaling"
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "Since our video is generated clip by clip, after generation is done you need to start stitching each clip together and generate the complete video, then add transitions, color grading, upscaling and so on."
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "I suggest doing all of it with code; just let Claude do it."
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "These are likewise organized into a prompt; send it to the ai:"
+  },
+  {
+   "i": 145,
+   "kind": "markdown",
+   "text": "```\nDo post-production with code:\n1. Transitions: [which shot to which shot, what thing covers the screen or carries it over]. Split motion blur into 8–16 slices, half-frame shutter.\n2. Color grading: by story segment. Only adjust saturation and brightness, don't touch hue, protect the accent colors, keep skin tones unchanged. Don't add grain, soft glow, or vignette.\n3. Decode Seedance's mp4 as BT.601, use lossless formats for intermediate files, and tag deliverables as BT.709.\n4. Upscaling: upscale 720p to 1080p with lanczos, and add light sharpening. Don't use frame interpolation on whole clips.\n5. Cut to the bars: measure the beat points only from the original song, not on edited files.\nWhen done, spot-check 3 frames before and after each cut point.\n```"
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "## 8. Full-Film Review and Delivery"
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "This step, well, is to open another new review agent, give it only the finished film, don't tell it any conclusions, and let it watch it from start to finish like an audience member."
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "Then have the AI write a summary, saving the art style, the prompts, and the mistakes made, that is, to let the experience from every time you make a video settle and build up."
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "The full-film review prompt; open a new agent and send it this:"
+  },
+  {
+   "i": 150,
+   "kind": "markdown",
+   "text": "```\nThis is the finished film: [file]. You are watching it for the first time, and I won't tell you any conclusions.\n1. Decode all of it, take multiple full-resolution frames per shot, and take 3 frames each before and after each cut point.\n2. First write the story as you understood it, then list the parts you didn't understand.\n3. Check shot by shot: repeated actions, number of props, continuity errors, sudden jumps, color jumps, face deformation, text problems.\n4. State clearly the things you can't check (feel of the motion, sound).\nFor each item write: time, frame number, problem. Divide them into \"serious flaws\" and \"minor problems\".\n```"
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "# Finally, Let Me Also Share My Four-Thread Work Mode"
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "This is mainly for claude or codex, that is, the director."
+  },
+  {
+   "i": 153,
+   "kind": "text",
+   "text": "Simply put, it's opening four agents to work together so Claude does the director's job well."
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "They are the following 4:"
+  },
+  {
+   "i": 156,
+   "kind": "markdown",
+   "text": "| Role | Responsible for what |\n| --- | --- |\n| Lead | Responsible for all production |\n| Reviewer | Checks every step; must write \"pass\" before submitting to generate video |\n| Supervisor | Lists everything I've said as a checklist, and watches whether anyone has forgotten |\n| Proxy | Makes decisions for me according to my usual choices, and approves submissions within the budget I agreed to in advance |"
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "The other three agents are all sub-agents that Claude opens itself; you just need to send it the prompt below."
+  },
+  {
+   "i": 158,
+   "kind": "text",
+   "text": "The four-thread prompt:"
+  },
+  {
+   "i": 159,
+   "kind": "markdown",
+   "text": "```\nThis film will be made with four threads. You are the lead; open three more sub-agents, and the four work together, all the way until the film is finished, or until the account runs out of funds.\nWhat I've said is at: [path to the conversation log or the requirements file; Claude Code's logs are under ~/.claude/projects/].\nTotal budget: ¥[amount].\n\nDivision of labor:\n- Lead: that's you, responsible for all production.\n- Reviewer: open a sub-agent that only finds mistakes and doesn't change files. Check every step, and before submitting to generate video it must explicitly write \"pass\".\n- Supervisor: open a sub-agent, read everything I've said, and organize it into a requirements checklist. At every step check whether anyone has forgotten a requirement, including you.\n- Proxy: open a sub-agent, read everything I've said, and organize it into my preferences. When you and the reviewer aren't sure, or when submitting to generate video, it decides according to my preferences, and writes down the basis and its confidence. It can only approve submissions within the total budget; if it's over budget, stop and wait for me.\n\nOrder of cooperation:\n1. Every time you finish a step, first give it to the reviewer, then give it to the supervisor.\n2. If there's disagreement, give it to the proxy to decide.\n3. Record all decisions and spending in the review log; when I come back I can overturn any decision.\n\nDon't top up, don't buy credits. If the account runs out of funds, stop, and first make a rough cut of the existing clips for me to watch.\n```"
+  },
+  {
+   "i": 161,
+   "kind": "text",
+   "text": "Finally, I think making videos is a very interesting thing,"
+  },
+  {
+   "i": 162,
+   "kind": "text",
+   "text": "but how to make a film well is actually very hard,"
+  },
+  {
+   "i": 163,
+   "kind": "text",
+   "text": "I'm also always learning, and I hope this article is useful to you."
+  },
+  {
+   "i": 164,
+   "kind": "text",
+   "text": "I'm Eian, thanks for your support!"
+  }
+ ]
+}

@@ -1,0 +1,666 @@
+{
+ "id": "2103668051468300701",
+ "title": "We're open sourcing the company brain, Here's how we designed the multi-player harness",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "It's been just 2 weeks since we discontinued the company brain harness. We had to offboard tons of people to other products, but many of our customers, and others suggested us to open source our work on the company brain."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "So, we have decided to open source it. You can use it here."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "[https://github.com/supermemoryai/company-brain](https://github.com/supermemoryai/company-brain)"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "It's just one click to deploy on cloudflare, and will take less than 5 minutes to setup. You'll own all the data. https://deploy.workers.cloudflare.com/?url=https://github.com/supermemoryai/company-brain"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "In this blog, I wanted to talk through the architecture and some of the work we (mainly @maheshthedev, legend) did on the harness. It's honestly great engineering, built on top of Cloudflare Agents SDK, with many little cool things around permissioning, proactiveness, and more! Thanks @threepointone  for cloudflare Agents :)"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "as for why we shut it down, blog below. But the TLDR is that we want to build the best memory system, and be the best in the world at it."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "> unlike other blogs on X this one is not gonna be AI slop but kinda long because it's months of our work that ill condense into simple architecture decisions that we made. i write these myself so comment any feedback! this time, instead of boring you with words, this blog is full of diagrams and ascii flows. should be a fun read!"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "# Designing a teammate, not a bot."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "When you think about a slackbot, or an agent, only one thing comes to mind \"Send it prompt, it will do the task, and reply with something\""
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "We built the company brain around a different premise: Instead of just getting the answer, it decides when to participate, gathers the right context, acts within the correct privacy boundaries, and can do extremely long-running tasks and sometimes just produce the most useful, smallest intervention."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "The Company Brain harness is the runtime, policy layer, memory boundary, tool system, and conversation protocol surrounding the models. It turns raw model capability into the behavior of a dependable teammate: responsive when asked, selectively proactive, capable of investigation, quiet when appropriate, and recoverable when infrastructure fails."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "## The harness experience"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "A language model can classify a message, call a tool, or write a fluent answer. It does not inherently know:"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "This is a multi-player agent. So, there were a few things with multiplayer"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "- Proactivity with slack events (even huddles, notes, etc. should be learnt from)"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "- Is the bot is allowed to speak in the channel?"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "- If a memory container is safe to search"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "- The right approval and access control policy. (Approve before email send - yes or no?). If you ask for too many approvals that's bad too."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "- Whether a newer message has replaced the current request (Steering and other stuff around it.)"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "- Whether a model-produced “working on it” is a final answer"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "- How to recover if the runtime disappears halfway through a tool call"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "- When silence is the correct outcome... when to shut up."
+  },
+  {
+   "i": 26,
+   "kind": "markdown",
+   "text": "```\n┌──────────────────────────────────────────────────────────────────────┐\n│                     COMPANY BRAIN EXPERIENCE                         │\n├──────────────────────────────────────────────────────────────────────┤\n│  Slack UX                                                            │\n│  mentions · DMs · threads · reactions · progress · approval cards    │\n├──────────────────────────────────────────────────────────────────────┤\n│  HARNESS                                                             │\n│  routing · state · policy · memory scope · tools · concurrency        │\n│  recovery · budgets · side effects · telemetry                       │\n├──────────────────────────────────────────────────────────────────────┤\n│  MODELS                                                              │\n│  triage · main reasoning · classifiers · salvage · entity resolution │\n├──────────────────────────────────────────────────────────────────────┤\n│  INFRASTRUCTURE                                                      │\n│  Cloudflare · Postgres · AI Gateway · providers · connected apps     │\n└──────────────────────────────────────────────────────────────────────┘\n```"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "## Our architecture"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "We built completely on @Cloudflare, since the team has experience with it, it's the best DX for us and our agent, and scales really, really well. We also get a lot of features by using the Agents SDK out of the box."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "CompanyBrainAgent is the main thing, a Cloudflare Durable Object keyed by organization ID. It owns:"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "- Fiber-backed turn lifecycles and recovery checkpoints"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "- Durable local SQL for active turns, inboxes, approvals, bot threads, cooldowns, rollout cursors, and traces"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "- Slack API operations after decrypting the bot token"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "- Triage, proactivity resolution, and action evaluation"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "- The main model/tool loop"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "- Approval suspension and resumption"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "- Billing and telemetry scheduling"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "ok. so we have this. now, let's walk through what happens when an event comes in from slack."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "An event may be:"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "- Explicit: an @mention, DM, assistant thread, or name wake"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "- Passive: a top-level message in a channel where proactive participation is possible"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "- Context-only: conversation that should be retained but not answered at the HTTP routing layer"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "- Ignored: bot/self traffic, unsupported subtypes, or ineligible events"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Based on these events, we classify them:"
+  },
+  {
+   "i": 45,
+   "kind": "markdown",
+   "text": "```\nSlack message\n    │\n    ├─ bot or self message? ─────────────────────────────► DROP\n    ├─ unsupported subtype? ─────────────────────────────► DROP\n    ├─ clearly addressed to another person? ─────────────► CONTEXT / DROP\n    ├─ membership or entitlement failure? ───────────────► NOTICE or DROP\n    ├─ emoji-only passive message? ──────────────────────► DROP\n    ├─ quiet channel and not explicit? ──────────────────► DROP\n    ├─ proactive cooldown unavailable? ──────────────────► DROP\n    └─ active turn already running? ─────────────────────► STEERING GATE\n                                                             │\n                                                             ▼\n                                                        TRIAGE ELIGIBLE\n```"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "## Talking only when needed."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "One of the things that we really cared about is the impactfulness of the bot. A lot of the agents we tried out in public were proactive, and they honestly should not be. It gets annoying quite fast!"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "A proactive agent must answer two questions:"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "1. Could the agent do something useful?"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "1. Should it interrupt this conversation now?"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "We initially tried to make the proactivity based on a yes/no decision, but a lot of these things are not binary. It slowly switched to a confidence model based on various different thresholds that a small model decides."
+  },
+  {
+   "i": 52,
+   "kind": "markdown",
+   "text": "```\n                     MESSAGE + CONTEXT\n                            │\n                            ▼\n              ┌──────────────────────────┐\n              │ Triage model             │\n              │ estimates the situation │\n              │                          │\n              │ usefulness              │\n              │ confidence              │\n              │ urgency                 │\n              │ noise                   │\n              │ interruption cost       │\n              │ investigation value     │\n              │ reaction fit            │\n              └────────────┬─────────────┘\n                           │ 0–100 scores\n                           ▼\n              ┌──────────────────────────┐\n              │ Deterministic evaluator  │\n              │ formulas + mode policy   │\n              │ explicit-message rules   │\n              └────────────┬─────────────┘\n                           │\n          ┌────────────────┼────────────────┬────────────────┐\n          ▼                ▼                ▼                ▼\n       ANSWER         INVESTIGATE      ACKNOWLEDGE         PASS\n    full turn          tool check        reaction         silence\n```"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "This lets the evaluator understand cases such as:"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "- Useful but low-confidence → investigate instead of answer"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "- Socially appropriate but informationally empty → react"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "- Urgent but disruptive → investigate under a stricter mode"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "- Correct and useful but already answered → pass"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "- Explicit and lightweight → acknowledge rather than launch a full turn"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "The output to this is an action+reaction (like a slack emoji.)"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Primary action: ANSWER | INVESTIGATE | PASS"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Reaction:       allowlisted emoji | none"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "> btw for emojis we made this cool thing - https://github.com/supermemoryai/emoji-resolve\n\nSo that the agent can just use whatever emoji it needs to, the resolver resolves it.\n\nThis also means that the bot can use custom emojis that the organization has, once it learns that they exist."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "That allows four natural behaviors:"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "1. Reply without reacting"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "1. React without replying"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "1. React and reply"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "1. Do nothing"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Configuration of proactivity"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "Despite this, sometimes you just don't want the agent to be proactive. We built a way for users to control this behaviour per channel,"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Explicit @ tag is pretty much always set to answer."
+  },
+  {
+   "i": 73,
+   "kind": "markdown",
+   "text": "```\nExplicit message\n      │\n      ▼\nTriage model\n      │\n      ├─ ACK ───────────────► allowlisted reaction\n      ├─ ANSWER ────────────► full turn\n      ├─ INVESTIGATE ───────► full turn with investigation framing\n      ├─ PASS ──────────────► coerced to ANSWER\n      └─ error / bad parse ─► fallback ANSWER\n```"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "## Doing the answering."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "When triage selects ANSWER or INVESTIGATE, we gotta start working on the actual answer."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "And here's where the actual harness comes in - a phased state machine, with awareness of time etc. so that it can try to do the work in a certain way within expectations of the human."
+  },
+  {
+   "i": 77,
+   "kind": "markdown",
+   "text": "```\n┌────────────────────────────────────────────────────────────────────┐\n│                         computeTurn                                │\n├────────────────────────────────────────────────────────────────────┤\n│ A. TOOL ASSEMBLY                                                   │\n│    assemble tool set · determine active tools                      │\n│                            │                                       │\n│ B. CONTEXT LOADING                                                 │\n│    workspace prompt · company context · memory profile             │\n│    thread history · actor · directory · attachments                │\n│                            │                                       │\n│ C. MODEL GENERATION                                                │\n│    runModelLoop · streamed text · tool calls · live updates        │\n│                            │                                       │\n│ D. PROGRESS CHECK                                                  │\n│    final answer or merely “working on it”?                         │\n│                            │                                       │\n│ E. SALVAGE                                                         │\n│    one tool-free pass if only progress text exists                 │\n│                            │                                       │\n│ F. APPROVAL HANDSHAKE                                              │\n│    consequential action? → checkpoint and suspend                  │\n│                            │                                       │\n│ G. FINALIZATION                                                    │\n│    inbox empty? claim current revision; otherwise continue         │\n│                            │                                       │\n│ H. COMPLETION                                                      │\n│    publish · write memory · charge · telemetry · reflect           │\n└────────────────────────────────────────────────────────────────────┘\n```"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "The model will continue to update the humans on the work \"I found xyz. Next step, i'll work on abc.\"\n\nThis is just so that the human doesn't think the agent is stuck or something."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "We used AI sdk's streaming, and had a few pacing nudges that we inject using the onBeforeStep hooks."
+  },
+  {
+   "i": 80,
+   "kind": "markdown",
+   "text": "```\nrunModelLoop\n    │\n    ├─ streamText({\n    │    model: main profile,\n    │    system: policies + workspace context,\n    │    messages: conversation + turn state,\n    │    tools: assembled ToolSet,\n    │    activeTools: currently visible names,\n    │    stopWhen: step budget reached,\n    │    abortSignal: turn control\n    │  })\n    │\n    └─ EACH STEP\n         │\n         ├─ onBeforeStep\n         │    ├─ drain live thread inbox\n         │    └─ send pacing/progress nudge if needed\n         │\n         ├─ prepareStep\n         │    ├─ render latest turn state\n         │    └─ hide tools during forced wrap-up\n         │\n         ├─ model output\n         │    ├─ text\n         │    ├─ tool calls\n         │    └─ text + tool calls\n         │\n         ├─ execute tools and append results\n         ├─ record generated step\n         ├─ at limit − 3: warn about remaining budget\n         └─ at limit − 1: remove tools and force final text\n```"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "The step budget is an active control mechanism. Near the end, the harness tells the model how many steps remain. At the final boundary, it removes tool access so the model must synthesize an answer from what it already has."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "This prevents a common failure mode where an agent spends its final step launching one more search and never actually answers."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "## Tool assembly, progressive disclosure, and codemode."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "The model can access several classes of tools, but not all schemas need to be visible at once."
+  },
+  {
+   "i": 85,
+   "kind": "markdown",
+   "text": "```\n                         assembleTurnTools\n                                │\n     ┌──────────────┬────────────┼──────────────┬──────────────┐\n     ▼              ▼            ▼              ▼              ▼\n┌──────────┐  ┌───────────┐ ┌───────────┐ ┌───────────┐ ┌───────────┐\n│ Memory   │  │ Discovery │ │ Live apps │ │ Slack I/O │ │ Effects   │\n│ search   │  │ people    │ │ Gmail     │ │ channel   │ │ save      │\n│ inspect  │  │ entities  │ │ GitHub    │ │ search    │ │ connect   │\n│ resolve  │  │ org tree  │ │ Linear    │ │ progress  │ │ forget    │\n└──────────┘  └───────────┘ │ Notion    │ └───────────┘ └───────────┘\n                            └───────────┘\n                                  │\n                                  ▼\n                         ┌─────────────────┐\n                         │ Lazy families   │\n                         │ sandbox         │\n                         │ scheduler       │\n                         │ hidden until    │\n                         │ enable_tools    │\n                         └─────────────────┘\n```"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "We used codemode and an activeTools selector to do that"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "activeTools controls which names are available at each step. Sandbox and scheduler schemas are hidden until the model explicitly unlocks those families."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "This provides three benefits:"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "1. Lower context overhead: fewer schemas consume prompt space."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "1. Better tool selection: irrelevant tools do not compete for attention."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "1. Policy control: some capabilities only appear after an intentional transition."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "The harness can also remove all tools during final wrap-up without rebuilding the entire model context."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "## Memory: Controlling staleness, learning, and other things. in a multiplayer setup."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "This was a bit tricky. Typically a lot of the company brain startups are just injesting everything into the vector store - we think that that approach increases stale info and confused the model a lot."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "We wanted to make sure that there's clear boundary between the durable org knowledge and live operational state."
+  },
+  {
+   "i": 96,
+   "kind": "markdown",
+   "text": "```\n                 ┌────────────────────────┐\n                 │       Agent turn       │\n                 └───────────┬────────────┘\n                             │\n             ┌───────────────┴────────────────┐\n             ▼                                ▼\n┌────────────────────────┐       ┌────────────────────────┐\n│ Company Brain memory   │       │ Connected applications │\n│ decisions              │       │ current issue status   │\n│ ownership              │       │ latest email           │\n│ project context        │       │ live deployment        │\n│ historical knowledge   │       │ recent Slack messages  │\n└────────────────────────┘       └────────────────────────┘\n        durable / semantic                live / transactional\n```"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "A turn may start with memory to understand what “the migration” refers to, then query Linear or GitHub to verify the current status."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "Treating these sources as interchangeable would either make memory too volatile or live tools too context-poor."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "As for the memory hierarchy, instead of everything being user specific memory, we decided to take the channel based approach"
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "Inside supermemory, the containerTags were arranged somewhat like this:"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "Public channel - sm_org_shared\nDirect messageuser_{userId}\nPrivate channel or group DM - slack_channel_{channelId}"
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "@supermemory was all we need to do memory, ofc!"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "## You need to know stuff before answering."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "One more interesting thing about our setup was that instead of it just deciding whether or not to reply, the agent could decide to INVESTIGATE"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "investigate, and then decide whether you wanna talk"
+  },
+  {
+   "i": 107,
+   "kind": "markdown",
+   "text": "```\nINVESTIGATE\n    │\n    ▼\nGather evidence\nmemory · Slack · traces · connected apps\n    │\n    ▼\nIs there something actionable or useful?\n    │\n    ├─ yes ─► synthesize and reply\n    │\n    └─ no ──► silentConclusion\n              no Slack message\n              release proactive slot\n```"
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "This is crucial for ambient intelligence. If every background check had to result in prose, the agent would pollute channels with messages like “I checked and found nothing.”"
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "A silent conclusion lets the system optimize for useful outcomes rather than visible activity."
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "## Approval flow for consequential tools"
+  },
+  {
+   "i": 111,
+   "kind": "markdown",
+   "text": "```\nModel requests consequential tool\n              │\n              ▼\n      Approval classifier\n              │\n      ┌───────┴────────┐\n      ▼                ▼\n no approval       approval required\n      │                │\n execute          store pending_approval\n                       │\n                       ▼\n                checkpoint messages,\n                tool state, and revision\n                       │\n                       ▼\n                post Approve / Deny card\n                       │\n                 ┌─────┴─────┐\n                 ▼           ▼\n               Deny       Approve\n                 │           │\n              finish     resumeTurnAfterApproval\n                             │\n                             ▼\n                      same model loop,\n                      preserved context\n```"
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "Approval is not delegated to a separate agent. The current turn is suspended with a serializable resume state. If approved, the same reasoning process continues with the decision recorded."
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "That preserves causality: the agent that proposed the action is the agent that sees the approval and completes the work."
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "## Multiplayer and concurrency"
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "Slack is not a request-response form. Threads continue while the agent works. A teammate can add evidence, correct a premise, replace the request, or ask the agent to stop."
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "New messages entering an active thread go through an active-turn gate rather than normal triage."
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "When a new turn comes in, the small model decides whether to replace and supersede the original request, stop it, ignore the new message, or append and add context to the existing chain of thought."
+  },
+  {
+   "i": 119,
+   "kind": "markdown",
+   "text": "```\nNew message arrives in active thread\n                 │\n                 ▼\n       Active-turn gate model\n                 │\n    ┌────────────┼─────────────┬─────────────┐\n    ▼            ▼             ▼             ▼\n IGNORE        APPEND        REPLACE       STOP\n unrelated     add context   supersede     cancel\n                 │             request       │\n                 ▼                          ▼\n         durable inbox                abort signal\n                 │\n                 ▼\n        drain before next step\n                 │\n                 ▼\n    <live_thread_updates> injected\n```"
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "# But, but that's too much complexity in a harness!!!"
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "I know most of you would be thinking that that's too much complexity in the harness, but it was needed. Here's why."
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "1. Unlike Pi, opencode, codex etc harnesses, we can't just YOLO and put everything in there.\n\nWe needed determinism, because this would be an agent that would work in larger organizations - Permissioning, tool use, and bunch of things are important.\n\nAlso, didn't want it to just be a question answer thing, that's easy and boring. Making it truly multiplayer was a challenge."
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "1. Product specific things\n\n we wanted to make sure that none of our users are scared of anything that the agent could do that would be bad for the company. That's why we made sure that the memory tool use, access control, and approval flow are something that we have control over and something that we can adjust based on our customers' needs"
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "1. We were optimizing for different things\n\nWe weren't just concerned about the response quality. For us, the larger objective was value provided as an employee."
+  },
+  {
+   "i": 125,
+   "kind": "markdown",
+   "text": "```\n              usefulness × correctness × timeliness\nAgent value = ─────────────────────────────────────\n                 noise × risk × interruption cost\n```"
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "A technically correct answer can still be a bad intervention if it arrives in the wrong channel, exposes private context, duplicates what a human already said, interrupts a sensitive discussion, or ignores a newer message."
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "It gives the system a way to ask not only “What should I say?” but also:"
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "- Should I say anything?"
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "- Should I check first?"
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "- Is a reaction enough?"
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "- Which information boundary applies?"
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "- Has the request changed?"
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "- Do I need permission?"
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "- Can I finish reliably?"
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "That is the difference between placing a model inside Slack and building an AI teammate!!"
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "## Bored you enough. Now, try it!"
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "Everything i mentioned is open sourced, so you can try it, change it, hack it, give us feedback, whatever works :)"
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "https://github.com/supermemoryai/company-brain"
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "I also tried to make the onboarding super simple so it should literally just be one click deploy (the deploy to cloudflare button!)"
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "Thanks for reading, follow for more!"
+  }
+ ]
+}

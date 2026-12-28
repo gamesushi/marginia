@@ -1,0 +1,441 @@
+{
+ "id": "1992267030050083091",
+ "title": "Complete Developer Tutorial for Nano Banana Pro",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Discover how this next-generation AI model's advanced features—including thinking, search grounding, and stunning 4K output—will empower you to build complex and creative applications."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "While the Flash model (Nano Banana) brought speed and affordability, the Pro version introduces \"thinking\" capabilities, search grounding, and high-fidelity 4K output. It's time to go bananas with complex creative tasks!"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "This guide will walk you through the advanced features of Nano Banana Pro using the [Gemini Developer API](https://ai.google.dev/)."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "This guide will cover:\n1. Using Nano Banana Pro in Google AI Studio\n2. Project setup\n3. Initialize the Client\n4. Basic Generation (The Classics)\n5. The \"Thinking\" Process\n6. Search Grounding\n7. High-Resolution 4K Generation\n8. Multilingual Capabilities\n9. Advanced Image Mixing\n10. Pro-Exclusive Demos\n11. Best Practices and prompting tips"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "> Note: for an interactive version of this post, check out the [python cookbook](https://colab.sandbox.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_Started_Nano_Banana.ipynb) or the AI Studio's [Javascript Notebook](https://ai.studio/apps/bundled/get_started_image_out?fullscreenApplet=true)."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "# 1. Using Nano Banana Pro in Google AI Studio"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "While end-users can access Nano Banana Pro in the [Gemini app](https://gemini.google.com/), the best environment for developers to prototype and test prompts is [Google AI Studio](https://aistudio.google.com/banana-pro). AI Studio is a playground to experiment with all available AI models before writing any code, and it's also the entry point for building with the Gemini API."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "You can use Nano Banana Pro within AI Studio. To get started, go to [aistudio.google.com](https://aistudio.google.com/banana-pro), sign in with your Google account, and select Nano Banana Pro (Gemini 3 Pro Image) from the model picker."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Contrary to Nano-Banana, the pro version doesn't have a free tier, which means you need to select an API key with billing enabled (see \"project setup\" section below)."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "> Tip: You can also vibe code Nano Banana web apps directly in AI Studio at [ai.studio/apps](https://ai.studio/apps), or explore the code and remix one of the [existing apps](https://aistudio.google.com/apps?source=showcase&showcaseTag=nano-banana)."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "# 2. Project setup"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "To follow this guide, you will need the following:"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "- An API key from [Google AI Studio](https://aistudio.google.com/)."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "- Billing set up for your project."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "- The Google Gen AI SDK for [Python](https://github.com/googleapis/python-genai) or [JavaScript/TypeScript](https://github.com/googleapis/js-genai)."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "If you already are a hardcore Gemini API user with all of that, great! just skip this section and move to the next one. Otherwise, here's how to get started:"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "## Step A: Get your API Key"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "When you first log in on AI Studio, a Google Cloud project and an API key should be automatically created."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Open the [API key management screen](https://aistudio.google.com/api-keys) and click on the \"copy\" icon to copy your API key."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "## Step B: Enable Billing"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Since Nano Banana Pro doesn't have a free tier. You must enable billing on your Google Cloud project."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "In the [API key management screen](https://aistudio.google.com/projects), click Set up billing next to your project and follow the on-screen instructions."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "How much does Nano Banana Pro cost?"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Image generation with Nano Banana Pro is more expensive than the Flash version, especially for 4K images. At the time this post is published, a 1K or 2K image costs $0.134, while a 4K one costs $0.24 (plus the token cost of the input and the text output)."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Check the [pricing](https://ai.google.dev/gemini-api/docs/pricing#gemini-3-pro-image-preview) in the documentation for the latest details."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "> Pro tip: To save 50% on your generation costs, you can use the [Batch API](https://ai.google.dev/gemini-api/docs/image-generation?batch=file#batch-api). In exchange you might have to wait up to 24h before getting your images."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "## Step C: Install the SDK"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Choose the SDK for your preferred language.\n\nPython:"
+  },
+  {
+   "i": 33,
+   "kind": "markdown",
+   "text": "```shell\npip install -U google-genai\n# Install the Pillow library for image manipulation\npip install Pillow\n```"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "JavaScript / TypeScript:"
+  },
+  {
+   "i": 35,
+   "kind": "markdown",
+   "text": "```shell\nnpm install @google/genai\n```"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "> Note: The following examples use the Python SDK for demonstration. Equivalent code snippets to use Nano Banana in JavaScript are provided in this [JS Notebook](https://ai.studio/apps/bundled/get_started_image_out?fullscreenApplet=true)."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "# 3. Initialize the Client"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "To use the Pro model, you'll need to use the gemini-3-pro-image-preview model ID."
+  },
+  {
+   "i": 40,
+   "kind": "markdown",
+   "text": "```python\nfrom google import genai\nfrom google.genai import types\n\n# Initialize the client\nclient = genai.Client(api_key=\"YOUR_API_KEY\")\n\n# Set the model ID\nPRO_MODEL_ID = \"gemini-3-pro-image-preview\"\n```"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "# 4. Basic Generation (The Classics)"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Before we get into the fancy stuff, let's look at a standard generation. You can control the output using response_modalities (to get text and images or only images) and aspect_ratio."
+  },
+  {
+   "i": 44,
+   "kind": "markdown",
+   "text": "```python\nprompt = \"Create a photorealistic image of a siamese cat with a green left eye and a blue right one\"\naspect_ratio = \"16:9\" # \"1:1\",\"2:3\",\"3:2\",\"3:4\",\"4:3\",\"4:5\",\"5:4\",\"9:16\",\"16:9\" or \"21:9\"\n\nresponse = client.models.generate_content(\n    model=PRO_MODEL_ID,\n    contents=prompt,\n    config=types.GenerateContentConfig(\n        response_modalities=['Text', 'Image'], # Or just ['Image']\n        image_config=types.ImageConfig(\n            aspect_ratio=aspect_ratio,\n        )\n    )\n)\n\n# Display the image\nfor part in response.parts:\n    if image:= part.as_image():\n        image.save(\"cat.png\")\n\n```"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Chat mode is also an option (it's actually what I would recommend for multi-turn editing). Check the 8th example, \"Polyglot Banana\", for an example."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "# 5. The \"Thinking\" Process"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Nano Banana Pro isn't just drawing; it's thinking. This means it can reason through your most complex, twisted prompts before generating an image. And the best part? You can peek into its brain!"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "To enable this, set include_thoughts=True in the thinking_config."
+  },
+  {
+   "i": 51,
+   "kind": "markdown",
+   "text": "```python\nprompt = \"Create an unusual but realistic image that might go viral\"\naspect_ratio = \"16:9\"\n\nresponse = client.models.generate_content(\n    model=PRO_MODEL_ID,\n    contents=prompt,\n    config=types.GenerateContentConfig(\n        response_modalities=['Text', 'Image'],\n        image_config=types.ImageConfig(\n            aspect_ratio=aspect_ratio,\n        ),\n        thinking_config=types.ThinkingConfig(\n            include_thoughts=True # Enable thoughts\n        )\n    )\n)\n\n# Display the image and thoughts\nfor part in response.parts:\n  if part.thought:\n    print(f\"Thought: {part.text}\")\n  elif image:= part.as_image():\n    image.save(\"viral.png\")\n```"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "And you should get something like:"
+  },
+  {
+   "i": 53,
+   "kind": "markdown",
+   "text": "```shell\n## Imagining Llama Commuters\n\nI'm focusing on the llamas now. The goal is to capture them as\ndaily commuters on a bustling bus in La Paz, Bolivia. My plan\ninvolves a vintage bus crammed with amused passengers. The image\nwill highlight details like one llama looking out the window,\nanother interacting with a passenger, all while people take\nphotos.\n\n[IMAGE]\n\n## Visualizing the Concept\n\nI'm now fully immersed in the requested scenario. My primary\nfocus is on the \"unusual yet realistic\" aspects. The scene is\nstarting to take shape with the key elements established.\n```"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "This transparency helps you understand how the model interpreted your request. It's like having a conversation with your artist!"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "# 6. Search Grounding (Real-time magic)"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "One of the most game-changing features is Search Grounding. Nano Banana Pro isn't stuck in the past; it can access real-time data from Google Search to generate accurate, up-to-date images. Want the weather? You got it."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "For example, you can ask it to visualize the current weather forecast:"
+  },
+  {
+   "i": 60,
+   "kind": "markdown",
+   "text": "```python\nprompt = \"Visualize the current weather forecast for the next 5 days in Tokyo as a clean, modern weather chart. add a visual on what i should wear each day\"\n\nresponse = client.models.generate_content(\n    model=PRO_MODEL_ID,\n    contents=prompt,\n    config=types.GenerateContentConfig(\n        response_modalities=['Text', 'Image'],\n        image_config=types.ImageConfig(\n            aspect_ratio=\"16:9\",\n        ),\n        tools=[{\"google_search\": {}}] # Enable Google Search\n    )\n)\n\n# Save the image\nfor part in response.parts:\n    if image:= part.as_image():\n        image.save(\"weather.png\")\n\n# Display sources (you must always do that)\nprint(response.candidates[0].grounding_metadata.search_entry_point.rendered_content)\n\n```"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "# 7. Go Big or Go Home: 4K Generation"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Need print-quality images? Nano Banana Pro supports 4K resolution. Because sometimes, bigger is better."
+  },
+  {
+   "i": 65,
+   "kind": "markdown",
+   "text": "```python\nprompt = \"A photo of an oak tree experiencing every season\"\nresolution = \"4K\" # Options: \"1K\", \"2K\", \"4K\", be careful lower case do not work.\n\nresponse = client.models.generate_content(\n    model=PRO_MODEL_ID,\n    contents=prompt,\n    config=types.GenerateContentConfig(\n        response_modalities=['Text', 'Image'],\n        image_config=types.ImageConfig(\n            aspect_ratio=\"1:1\",\n            image_size=resolution\n        )\n    )\n)\n\n```"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "> Note: 4K generation comes at a higher cost, so use it wisely!"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "# 8. Polyglot Banana (Multilingual Capabilities)"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "The model can generate and even translate text within images across over a dozen languages. It's basically a universal translator for your eyes."
+  },
+  {
+   "i": 71,
+   "kind": "markdown",
+   "text": "```python\n# Generate an infographic in Spanish\nmessage = \"Make an infographic explaining Einstein's theory of General Relativity suitable for a 6th grader in Spanish\"\n\nresponse = chat.send_message(message,\n    config=types.GenerateContentConfig(\n        image_config=types.ImageConfig(aspect_ratio=\"16:9\")\n    )\n)\n\n# Save the image\nfor part in response.parts:\n    if image:= part.as_image():\n        image.save(\"relativity.png\")\n\n```"
+  },
+  {
+   "i": 73,
+   "kind": "markdown",
+   "text": "```python\n# Translate it to Japanese\nmessage = \"Translate this infographic in Japanese, keeping everything else the same\"\nresponse = chat.send_message(message)\n\n# Save the image\nfor part in response.parts:\n    if image:= part.as_image():\n        image.save(\"relativity_JP.png\")\n```"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "# 9. Mix it up! (Advanced Image Mixing)"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "While the Flash model can mix up to 3 images, the Pro model can handle up to 14 images! That's a whole party in one prompt. Perfect for creating complex collages or showing off your entire product line."
+  },
+  {
+   "i": 78,
+   "kind": "markdown",
+   "text": "```python\n# Mix multiple images\nresponse = client.models.generate_content(\n    model=PRO_MODEL_ID,\n    contents=[\n        \"An office group photo of these people, they are making funny faces.\",\n        PIL.Image.open('John.png'),\n        PIL.Image.open('Jane.png'),\n        # ... add up to 14 images\n    ],\n)\n\n# Save the image\nfor part in response.parts:\n    if image:= part.as_image():\n        image.save(\"group_picture.png\")\n\n```"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "> Note: If you want very high fidelity for your characters, limit yourself to 5, which is already more than enough for a party night!"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "# 10. Show off time! (Pro-Exclusive Demos)"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "Here are some examples of what's possible only with Nano Banana Pro. Prepare to be amazed:"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "## Personalized Pixel Art (Search Grounding)"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "> Prompt: \"Search the web then generate an image of isometric perspective, detailed pixel art that shows the career of Guillaume Vernade\""
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "This uses search grounding to find specific information about a person and visualizes it in a specific style."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "## Complex Text Integration"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "> Prompt: \"Show me an infographic about how sonnets work, using a sonnet about bananas written in it, along with a lengthy literary analysis of the poem. Good vintage aesthetics\""
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "The model can generate coherent, lengthy text and integrate it perfectly into a complex layout."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "## High-Fidelity Mockups"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "> Prompt: \"A photo of a program for the Broadway show about TCG players on a nice theater seat, it's professional and well made, glossy, we can see the cover and a page showing a photo of the stage.\""
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Create photorealistic mockups of print materials with accurate lighting and texture."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "# 11. Best Practices and prompting tips for Nano Banana and Nano Banana Pro"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "To achieve the best results with the Nano Banana models, follow these prompting guidelines:"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "Be Hyper-Specific: The more detail you provide about subjects, colors, lighting, and composition, the more control you have over the output."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "Provide Context and Intent: Explain the purpose or desired mood of the image. The model's understanding of context will influence its creative choices."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "Iterate and Refine: Don't expect perfection on the first try. Use the model's conversational ability to make incremental changes and refine your image."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "Use Step-by-Step Instructions: For complex scenes, break your prompt into a series of clear, sequential instructions."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "Use Positive Framing: Instead of negative prompts like \"no cars,\" describe the desired scene positively: \"an empty, deserted street with no signs of traffic.\""
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "Control the Camera: Use photographic and cinematic terms to direct the composition, such as \"wide-angle shot\", \"macro shot\", or \"low-angle perspective\"."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "Use search grounding to your advantage: When you know that you want the model to use real-time or real-world data, be very precise about it. \"Search the web about the last Olympic Lyonnais's game and make an infographics\" will work better than just \"an infographics of the OL last games\" (which should still work, but don't take chances)."
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "Use the [Batch API ](https://ai.google.dev/gemini-api/docs/image-generation?batch=file#batch-api)to lower your costs and get more quota: The batch API is a way to send small or very large batches of requests together. They might take up to 24 to be processed, but in exchange you can save 50% on your generation costs. And the quota is also higher!"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "For a deeper dive into best practices, check the [prompting guide](https://ai.google.dev/gemini-api/docs/image-generation#prompt-guide) in the documentation and the [prompting best practices](https://developers.googleblog.com/en/how-to-prompt-gemini-2-5-flash-image-generation-for-the-best-results/) for Nano Banana published on the official blog."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "# Wrap up"
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "Nano Banana Pro (Gemini 3 Pro Image) opens up a new frontier for AI image generation. With its ability to think, search, and render in 4K, it's a tool for serious creators (and serious fun)."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "Ready to try it out? Head over to [Google AI Studio](https://aistudio.google.com/), try or customize our [Apps](https://aistudio.google.com/apps?source=showcase&showcaseTag=nano-banana) or check out the [cookbook](https://colab.sandbox.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_Started_Nano_Banana.ipynb)."
+  }
+ ]
+}

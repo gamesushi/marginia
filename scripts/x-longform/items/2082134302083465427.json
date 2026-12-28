@@ -1,0 +1,211 @@
+{
+ "id": "2082134302083465427",
+ "title": "Gemini API Managed Agents: 3.6 Flash, hooks, and more",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "> Managed Agents in Gemini API now default to Gemini 3.6 Flash. New environment hooks let you block, lint, or audit tool calls inside the sandbox. Also, we’ve added budget controls, scheduled triggers, and free tier access."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "[Managed Agents in Gemini API](https://ai.google.dev/gemini-api/docs/agents) are getting [environment hooks](https://ai.google.dev/gemini-api/docs/agent-hooks), [model selection](https://ai.google.dev/gemini-api/docs/antigravity-agent#model-selection), and [free tier access](https://ai.google.dev/gemini-api/docs/pricing#pricing-for-agents). These capabilities build on our previous release introducing [background tasks and remote MCP server integration](https://blog.google/innovation-and-ai/technology/developers-tools/expanding-managed-agents-gemini-api/)."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "With managed agents in the [Gemini Interactions API](https://ai.google.dev/gemini-api/docs/interactions-overview), a single API call coordinates, reasoning, code execution, package installation, file management, and web retrieval inside an isolated cloud sandbox."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "If you're using an AI coding assistant, drop this in your terminal to give it access to the Interactions API skill: npx skills add google-gemini/gemini-skills --skill gemini-interactions-api"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Below are examples using the @google/genai TypeScript/JavaScript SDK. For Python or cURL, check out the [Antigravity agent documentation](https://ai.google.dev/gemini-api/docs/antigravity-agent)."
+  },
+  {
+   "i": 5,
+   "kind": "markdown",
+   "text": "```shell\nnpm install @google/genai\n```"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "## Gemini 3.6 Flash is now the default"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "The antigravity-preview-05-2026 agent now runs [Gemini 3.6 Flash](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/) by default. No code changes are required. Your next interaction picks it up automatically."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "You can also explicitly select models by passing agent_config.model when creating an interaction or managed agent. Use Gemini 3.5 Flash-Lite for lower cost, or pin to your model of preference."
+  },
+  {
+   "i": 9,
+   "kind": "markdown",
+   "text": "```typescript\nimport { GoogleGenAI } from \"@google/genai\";\n\nconst client = new GoogleGenAI({});\n\nconst interaction = await client.interactions.create({\n  agent: \"antigravity-preview-05-2026\",\n  input: \"Audit all dependencies in package.json, upgrade outdated packages, and verify the build by running npm test.\",\n  environment: \"remote\",\n  agent_config: {\n    type: \"antigravity\",\n    model: \"gemini-3.5-flash-lite\",\n  },\n});\n\nconsole.log(interaction.output_text);\n```"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Supported models include:"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- Gemini 3.6 Flash (gemini-3.6-flash, default): Balanced model for reasoning, coding, and tool use."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "- Gemini 3.5 Flash (gemini-3.5-flash): Previous generation for general agentic workflows."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "- Gemini 3.5 Flash-Lite (gemini-3.5-flash-lite): Lowest latency and cost on the Gemini 3.5 family."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "## Environment hooks: block, lint, and audit tool calls inside the sandbox"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "[Environment hooks](https://ai.google.dev/gemini-api/docs/agent-hooks) let you run your custom scripts before or after every tool call the agent makes inside its sandbox. Add a .agents/hooks.json into your environment and the runtime executes your handlers on pre_tool_execution or post_tool_execution events."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "The matcher field supports regular expressions, allowing you to target multiple tools with | or catch everything with *:"
+  },
+  {
+   "i": 17,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"security-gate\": {\n    \"pre_tool_execution\": [\n      {\n        \"matcher\": \"code_execution|write_file\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"python3 /.agents/hooks-scripts/gate.py\",\n            \"timeout\": 10\n          }\n        ]\n      }\n    ]\n  },\n  \"auto-format\": {\n    \"post_tool_execution\": [\n      {\n        \"matcher\": \"*\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"python3 /.agents/hooks-scripts/auto_lint.py\",\n            \"timeout\": 15\n          }\n        ]\n      }\n    ]\n  }\n}\n```"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "In this configuration:"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "- The security-gate group runs gate.py before every code_execution or write_file call. If the script returns {\"decision\": \"deny\", \"reason\": \"...\"}, the tool call is skipped and the rejection reason is passed into the model’s context."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "- The auto-format group runs auto_lint.py after every tool finishes to enforce code styling."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "- Hooks also support http type handlers that POST directly to an external endpoint."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "For complete HTTP hook definitions and failure handling semantics, refer to the [hooks documentation](https://ai.google.dev/gemini-api/docs/agent-hooks)."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Teams are already using hooks to build production-grade validation pipelines. For example, AI-native investment bank Offdeal uses post_tool_execution hooks to run automated image verification inside the remote sandbox."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "> OffDeal is an AI-native investment bank, and Archie is the AI analyst our bankers use every day. A requirement for banker-ready decks is company logos: buyer tables, sponsor columns, tombstone grids, often 30+ logos in a single deck, every one of which must be the right company, the appropriate size and aspect ratio, contain the name, have a transparent background, and have a high contrast when placed on a white slide."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "> Before agent hooks, we couldn’t do this on Gemini’s managed agents: the sandbox is remote, so our validation code had nowhere to run. With hooks, a post_tool_execution hook triggers our pipeline inside the sandbox the moment Archie writes its company list, fetching candidates, enforcing pixel-level quality checks, verifying each logo with Gemini vision, and publishing a manifest of approved files that are the only images allowed into the deck."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "— Alston Lin, Founder & CTO of OffDeal"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "## Cost control and automation features"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Free tier availability"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Managed agents are now available on [free tier projects](https://ai.google.dev/gemini-api/docs/pricing#pricing-for-agents). Developers can experiment with agentic workflows using an [API key from a project without active billing](https://ai.google.dev/gemini-api/docs/api-key)."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Budget controls"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Because managed agents execute multi-turn autonomous loops, complex tasks can consume significant token budgets. To prevent runaway tasks, you can pass max_total_tokens inside agent_config to cap total consumption (input + output + thinking)."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "When the agent reaches the limit, execution safely pauses and the interaction returns status: \"incomplete\". The environment state is preserved, enabling you to [continue where it stopped](https://ai.google.dev/gemini-api/docs/antigravity-agent#continuing-incomplete-interaction) by passing previous_interaction_id with a fresh budget."
+  },
+  {
+   "i": 33,
+   "kind": "markdown",
+   "text": "```typescript\nconst interaction = await client.interactions.create({\n  agent: \"antigravity-preview-05-2026\",\n  input: \"Audit all modules in this repo and generate a migration report.\",\n  agent_config: {\n    type: \"antigravity\",\n    max_total_tokens: 10000,\n  },\n  environment: \"remote\",\n});\n```"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "## Scheduled execution with triggers"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Automate recurring agent tasks with [scheduled triggers](https://ai.google.dev/gemini-api/docs/antigravity-agent#triggers). A trigger binds an agent, environment, prompt, and cron schedule into a persistent resource that fires without manual intervention. Each run reuses the same sandbox, so files persist across executions."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "## Environments API"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "The [Environments API](https://ai.google.dev/gemini-api/docs/agent-environment#environments-api) lets you list, inspect, and delete sandbox sessions from code. Recover environment IDs after a disconnect, or clean up sandboxes when your pipeline finishes instead of waiting for the 7-day TTL."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "## Get started with managed agents"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "These updates turn managed agents into cost-controlled, scheduled workers that operate autonomously inside real development environments without breaking your budget or requiring external orchestration."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Check out the [Gemini Interactions API overview](https://ai.google.dev/gemini-api/docs/interactions-overview) and the [managed agents quickstart](https://ai.google.dev/gemini-api/docs/managed-agents-quickstart) to explore custom agent definitions, environment configurations, network rules, and advanced streaming patterns."
+  }
+ ]
+}

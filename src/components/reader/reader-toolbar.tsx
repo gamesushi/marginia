@@ -16,6 +16,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { ThemeSwitcher } from '@/components/layout/theme-switcher';
 import { OfflineButton } from '@/components/offline/offline-button';
+import { XStatsRow } from '@/components/documents/x-stats-row';
 import { SpeechToggleButton } from './speech-controls';
 import { useWikiSpace } from '@/hooks/use-wiki-space';
 import type { SpeechReader } from '@/hooks/use-speech-reader';
@@ -74,6 +75,7 @@ export function ReaderToolbar({
         <h1 className="editorial text-base font-semibold truncate">
           {document.title}
         </h1>
+        <XStatsRow documentId={document.id} fileUrl={document.file_url} linked className="hidden shrink-0 sm:flex" />
       </div>
 
       {/* Right controls */}

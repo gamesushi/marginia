@@ -1,0 +1,216 @@
+{
+ "id": "2036888404890378258",
+ "title": "Open-Sourcing Our Office Skills: Crafting Deliverable Documents",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "M2.7 kicked off a new phase of model self-evolution — it's our first model that deeply participates in its own iteration. Alongside that work, we made major improvements to M2.7's ability to handle complex edits across Excel, PowerPoint, and Word, with significantly better support for multi-round revisions and high-fidelity output."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Here's what we learned building agents for office work: the hard part isn't generating the document. It's generating one that's actually deliverable."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Formulas get saved as static numbers. A template loses its formatting after one round of edits. Pivot tables silently vanish on save. The file opens, but it can't be delivered."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "We built a complete set of Office Skills to solve this: a pipeline that produces documents that hold up under real-world use. Today, we're open-sourcing all of it under the MIT license — the code for four Office Skills, the reasoning behind our technical decisions, and the self-evolution mechanism that makes each Skill improve over time."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "If you're building agents for office workflows, or if you've been burned by generated documents that look fine but fall apart the moment someone opens them, this post covers two things:"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "1. Why we made different technical choices for each document format"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "1. How skills can iteratively get more stable and capable through automated evaluation"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "All four Skills have been through multiple rounds of automated testing in production. A user gives a single instruction — \"Write me a Q3 strategy report\" — and the Skill handles everything from content organization to layout to final output, producing a document ready for delivery."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "## Technical choices: the trade-offs behind every decision"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "1. Word: .NET OpenXML SDK over python-docx"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "This was the most heavily debated decision in the project. python-docx is the standard community choice as it's lightweight and easy to use. But when we pushed into complex scenarios like nested tables, multi-level tables of contents, header/footer control, and revision tracking, we kept running into cases where features were either unsupported or produced structurally broken output."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "The .NET OpenXML SDK is Microsoft's own low-level library and has the most complete implementation of ECMA-376, the official Word format standard. It costs more to deploy — you need a .NET runtime — but it gives you reliable, complete control over Word document structure. Our call was that document quality matters more than deployment convenience."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "On this foundation, we built for three core scenarios: generating a complete document from scratch, editing an existing document without destroying its formatting, and applying a design template with automatic structural compliance checks. We also wrote supporting material — an OpenXML format reference, CJK typesetting guidelines, and 10+ runnable code examples — all available in the GitHub repo."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "2. Excel: raw XML manipulation instead of openpyxl"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Excel's failure modes are more insidious. What seems like a perfect AI-generated spreadsheet may silently break in future edits."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "openpyxl is the most common Python library for working with Excel, but it has a problem that's hard to accept in production: when it reads a file and writes it back, advanced features get silently dropped. Open a spreadsheet that has pivot tables, sparklines, and VBA macros, save it through openpyxl, and those features may simply disappear with no errors or warnings. For the most common workflow of read → edit → write back, that's a dealbreaker."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Our approach skips all Python Excel libraries and works directly at the XML layer. An .xlsx file is just a zip archive containing XML. We decompress it, modify only the XML nodes for the target cells, and repackage. Every edit touches only what needs to change. Styles, charts, and macros stay intact."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "We also enforce a strict rule on formulas: every derived value must remain a real Excel formula — SUM(B2:B9), not a pre-computed number. Users need to be able to open the file and have everything still linked and editable."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "To support all of this, we built 13 standalone Python utility scripts covering decompression, packaging, column insertion, row offsets, formula validation, dynamic recalculation, format auditing, and more. We also wrote a 34,000-word financial formatting spec aligned to investment-banking-grade standards for number formatting and layout."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "3. PDF: two rendering engines — one for the cover, one for the body"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "The core challenge with PDF isn't rendering text. It's building a reusable, extensible design system. We designed independent visual languages for 15 document types, each with its own cover layout, typography, and color palette."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Our key architectural decision: we use different rendering engines for the cover page and the body. Covers are authored in HTML + CSS and rendered to PDF via Playwright, because CSS natively supports gradients, grids, blend modes, and custom fonts — things most PDF drawing APIs struggle with. The body uses ReportLab, which gives us stable, predictable control over paragraph flow, pagination, and headers/footers. A merge script combines both halves into a single PDF."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "This adds system complexity, but it means covers can be bold and expressive while the body stays engineering-stable."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "4. PowerPoint: constraint-led generation"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "The challenge with PPT generation isn't putting content on slides. It's visual consistency. A mismatch in font size, spacing, color, or corner radius anywhere in the deck makes the whole thing look rough."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Our approach defines the constraint system first, then generates within it. We specified five standard page types — Cover, Table of Contents, Section Divider, Content, Summary — each with explicit layout rules and element positioning. We designed four style \"recipes\" — Sharp, Soft, Rounded, Pill — where each recipe defines a complete set of values for corner radii, shadow parameters, border weights, and spacing ratios. Switching recipes changes the visual identity of an entire deck without page-by-page adjustments."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "The implementation uses PptxGenJS, one of the most capable PPT generation libraries in the JavaScript ecosystem. For editing existing templates, we use the same strategy as Excel: decompress the .pptx, modify the XML directly, and repackage, preserving the original structure as much as possible."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "## Self-evolving Skills: how they get better on their own"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Building a Skill isn't hard. The hard part is knowing whether the next version is actually better, and whether fixing one thing just broke something else."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "In office document work, the real difficulty isn't getting it right the first time. It's that there's always a harder document, a trickier template, another round of real user edits. A Skill that can't learn from its own failures quickly plateaus at demo quality."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "So instead of relying entirely on human review, we built a fixed three-stage loop: Execute → Evaluate → Fix."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "It works like this: run a set of real use cases, check outputs against rules, distill failures into actionable issues, and feed them into the next iteration. Each cycle gives us clearer signal on whether the root cause is structural, formula-related, stylistic, or a template constraint violation. And after each fix, we verify immediately — did it actually improve, or did it just break in a new way?"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Our definition of \"passing\" goes well beyond \"the file opens.\" We check whether the structure is intact, whether formulas are still formulas, whether layouts deform silently during read/write, and whether template constraints were preserved. An .xlsx that saves successfully but loses its pivot table, a .docx with a table of contents that renders but can't update are all failures."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "This is why we chose the more complex technical approach for every format. Only when the underlying pipeline is controllable enough can your evaluations measure what actually matters, not just \"the program didn't throw an error.\""
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "# Open source"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "We're releasing the code, design docs, and evaluation framework together. We hope this saves teams doing similar work from duplicating effort and from stepping on the same format-level landmines we already found."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "If you're working on AI document generation, agent tool calling, or trying to push past \"it runs\" to \"it ships\" — check out the repo. If you get a case working, fix an edge case, or have a real-world document scenario to share, PRs and issues are welcome."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "GitHub: [github.com/MiniMax-AI/skills](https://github.com/MiniMax-AI/skills)"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "License: MIT"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "All four Skills are live on MiniMax Agent and MaxClaw today: [agent.minimaxi.com](https://agent.minimaxi.com/)"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "The open-source code works best paired with M2.7, available via the Token Plan: [platform.minimaxi.com/subscribe/token-plan](https://platform.minimaxi.com/subscribe/token-plan)"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Intelligence with Everyone."
+  }
+ ]
+}

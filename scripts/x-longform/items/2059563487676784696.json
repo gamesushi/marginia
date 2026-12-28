@@ -1,0 +1,271 @@
+{
+ "id": "2059563487676784696",
+ "title": "How to Make Claude Code Fix Its Own Mistakes Automatically (Exact Setup You Can Copy)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Claude writes code, tests fail, you explain what went wrong.\nThen it fixes it, but breaks something else. Every session, same loop."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "There's a setup that makes Claude catch, fix, and learn from its own mistakes automatically. \n\nHere's the full config you can just copy 👇"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Before we dive in, I share daily notes on AI & vibe coding in my Telegram channel: [https://t.me/zodchixquant](https://t.me/zodchixquant)🧠"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "## Why Claude keeps making the same mistakes"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Claude has no memory of what went wrong last session. Every new session starts from zero."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "The same bug that took you 20 minutes to fix yesterday will happen again tomorrow."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "CLAUDE.md fixes this. Anthropic's own power user guide says it directly:"
+  },
+  {
+   "i": 8,
+   "kind": "markdown",
+   "text": "```\n\"Anytime Claude does something incorrectly, \nadd it to CLAUDE.md so it knows not to repeat the mistake.\"\n\n\"After every correction, end with: \n'Update your CLAUDE.md so you don't make that mistake again.'\"\n\n```"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Claude is good at writing rules for itself. The problem is most people never ask it to."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "## Step 1: The self-correcting CLAUDE.md"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Your CLAUDE.md should grow every time Claude makes a mistake. Not with personality instructions, but with specific, actionable rules."
+  },
+  {
+   "i": 13,
+   "kind": "markdown",
+   "text": "```markdown\n## Rules\n\n- NEVER refactor, rename, or clean unrelated code\n- All database queries through services/, never in components\n- Run `npx tsc --noEmit` after every code change\n- Run tests after every change, fix failures before moving on\n- Prefix commits: feat:, fix:, docs:, refactor:, test:, chore:\n- NEVER use enums, always prefer literal unions\n- NEVER force push. Rewrites shared history.\n- Run migrations before tests, not after\n\n## Learned from mistakes\n\n- Don't install packages in packages/ui that belong in apps/web\n- Don't average two existing patterns, pick one and follow it\n- When unsure about folder structure, check existing files first\n- Stop-loss function must return a number, not a boolean (broke prod on 2026-05-12)\n```"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "The \"Learned from mistakes\" section is key. Every time you correct Claude, end with:"
+  },
+  {
+   "i": 15,
+   "kind": "markdown",
+   "text": "```\n\"Update CLAUDE.md so you don't make that mistake again.\"\n\n```"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "After a month, your CLAUDE.md has captured every mistake Claude has made in your project. Error rate drops because Claude literally reads the list of things not to do before starting work."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Research shows the sweet spot is ~12 rules under 200 lines. Past that, compliance drops sharply."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "## Step 2: PostToolUse hooks (catch mistakes in real-time)"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Hooks fire automatically at specific points. PostToolUse runs after Claude writes or edits a file."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "This is where you catch problems before they compound."
+  },
+  {
+   "i": 21,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"hooks\": {\n    \"PostToolUse\": [\n      {\n        \"matcher\": \"Write(*.ts)\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"npx prettier --write $file\"\n          }\n        ]\n      },\n      {\n        \"matcher\": \"Write(*.ts)\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"npx tsc --noEmit 2>&1 | head -20\"\n          }\n        ]\n      },\n      {\n        \"matcher\": \"Write(*.tsx)\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"npx eslint --fix $file\"\n          }\n        ]\n      }\n    ]\n  }\n}\n\n```"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Every .ts file: auto-format with Prettier, then type-check. Every .tsx file: auto-lint with ESLint."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Claude sees the type errors immediately in the same turn and fixes them before moving on."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Without hooks: Claude writes 5 files, you run type check, 12 errors across 3 files, you explain each one."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "With hooks: Each file is checked the moment Claude writes it. Errors fixed in real-time."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "## Step 3: Stop hooks (the quality gate)"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "This is the most powerful hook. Stop hooks run every time Claude says \"I'm done.\" They check if the work actually meets your standards before Claude finishes."
+  },
+  {
+   "i": 28,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"hooks\": {\n    \"Stop\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"npm test 2>&1 | tail -5; echo \\\"Exit code: $?\\\"\"\n          }\n        ]\n      }\n    ]\n  }\n}\n```"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "If tests fail, Claude sees the failure output and automatically continues working to fix it. No manual intervention."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "For more complex validation, use a prompt hook that asks Claude to evaluate its own work:"
+  },
+  {
+   "i": 31,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"hooks\": {\n    \"Stop\": [\n      {\n        \"hooks\": [\n          {\n            \"type\": \"prompt\",\n            \"prompt\": \"Check if all requested tasks are complete. Review the code changes for bugs, missing edge cases, and test coverage. If anything is incomplete or broken, continue working. If everything looks good, confirm done.\"\n          }\n        ]\n      }\n    ]\n  }\n}\n```"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Critical rule: always check stop_hook_active in Stop hooks."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "When it's true, Claude is already continuing because of a previous Stop hook. Exit 0 immediately."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Without this check, your hook blocks Claude forever."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "## Step 4: PreToolUse hooks (prevent mistakes before they happen)"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "PreToolUse runs before Claude executes a tool. Use it to filter inputs and prevent expensive mistakes."
+  },
+  {
+   "i": 37,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"Bash(cat *log*)\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"grep -n 'ERROR\\\\|WARN' $file | head -50\"\n          }\n        ]\n      },\n      {\n        \"matcher\": \"Write(**/.env*)\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"echo 'BLOCKED: Cannot write to .env files' && exit 1\"\n          }\n        ]\n      }\n    ]\n  }\n}\n```"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Claude tries to read a 10,000-line log? Hook filters it to 50 lines of errors first. Claude tries to write to .env? Blocked before it happens."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "## Step 5: The auto-retry pattern"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "For tasks that need multiple attempts, set up a retry loop with a token budget:"
+  },
+  {
+   "i": 41,
+   "kind": "markdown",
+   "text": "```\nPrompt pattern:\n\n\"Fix the failing tests. You have 3 attempts maximum.\n\nAfter each attempt:\n1. Run the tests\n2. If they pass, you're done\n3. If they fail, read the error, try a different approach\n4. If all 3 attempts fail, explain what you tried and what's still broken\n\nDo NOT try the same fix twice.\"\n```"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Combined with the Stop hook from Step 3, this creates a self-correcting loop: Claude writes code → tests run → if fail → Claude reads errors → tries different approach → tests run again → repeat until pass or budget exhausted."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "The token budget prevents infinite loops. Without it, Claude can spiral into retry loops that burn hundreds of dollars."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "## Step 6: Memory for cross-session learning"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Hooks catch mistakes within a session. Memory prevents them across sessions."
+  },
+  {
+   "i": 47,
+   "kind": "markdown",
+   "text": "```bash\n# Check what Claude has learned\n/memory\n\n# Add rules manually\n/memory add \"this project uses pnpm, not npm\"\n/memory add \"auth module was refactored on May 15, new pattern is in src/lib/auth/v2/\"\n\n```"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "With Dreaming enabled, Claude processes past sessions in the background and builds persistent knowledge automatically. No manual /memory add needed."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "The combination: CLAUDE.md catches project-level patterns, /memory catches session-level learnings, Dreaming consolidates everything overnight."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "## The full self-correcting settings.json (copy-paste ready)"
+  },
+  {
+   "i": 51,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"permissions\": {\n    \"allow\": [\n      \"Read\", \"Glob\", \"Grep\", \"LS\", \"Edit\", \"MultiEdit\",\n      \"Write(src/**)\", \"Write(tests/**)\",\n      \"Bash(npm test *)\", \"Bash(npx tsc *)\", \"Bash(npx prettier *)\",\n      \"Bash(npx eslint *)\", \"Bash(git add *)\", \"Bash(git commit *)\"\n    ],\n    \"deny\": [\n      \"Read(**/.env*)\", \"Write(**/.env*)\",\n      \"Bash(rm -rf *)\", \"Bash(git push *)\"\n    ],\n    \"defaultMode\": \"acceptEdits\"\n  },\n  \"hooks\": {\n    \"PostToolUse\": [\n      {\n        \"matcher\": \"Write(*.ts)\",\n        \"hooks\": [\n          { \"type\": \"command\", \"command\": \"npx prettier --write $file\" },\n          { \"type\": \"command\", \"command\": \"npx tsc --noEmit 2>&1 | head -20\" }\n        ]\n      },\n      {\n        \"matcher\": \"Write(*.tsx)\",\n        \"hooks\": [\n          { \"type\": \"command\", \"command\": \"npx prettier --write $file\" },\n          { \"type\": \"command\", \"command\": \"npx eslint --fix $file\" }\n        ]\n      }\n    ],\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"Bash(cat *log*)\",\n        \"hooks\": [\n          { \"type\": \"command\", \"command\": \"grep -n 'ERROR\\\\|WARN' $file | head -50\" }\n        ]\n      }\n    ],\n    \"Stop\": [\n      {\n        \"hooks\": [\n          { \"type\": \"command\", \"command\": \"npm test 2>&1 | tail -10; echo \\\"Exit: $?\\\"\" }\n        ]\n      }\n    ]\n  }\n}\n\n```"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "## The before and after"
+  },
+  {
+   "i": 53,
+   "kind": "markdown",
+   "text": "```\nBEFORE:\n\n- Claude writes code, you run tests, 4 failures\n- You explain each failure manually\n- Claude fixes 3, introduces 1 new bug\n- You explain again\n- 45 minutes of back-and-forth per feature\n- Same mistake happens again tomorrow\n\nAFTER:\n\n- Claude writes code, hooks auto-format and type-check every file\n- Tests run automatically when Claude says \"done\"\n- If tests fail, Claude reads errors and keeps fixing\n- CLAUDE.md prevents yesterday's mistakes from repeating\n- Memory prevents last week's mistakes from repeating\n- 10 minutes per feature, most of it unattended\n```"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "Thanks for reading!"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "I share daily notes on AI, finance, and vibe coding in my Telegram channel: https://t.me/zodchixquant"
+  }
+ ]
+}

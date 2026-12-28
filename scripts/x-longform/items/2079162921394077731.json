@@ -1,0 +1,261 @@
+{
+ "id": "2079162921394077731",
+ "title": "How to Build Your First AI Agent Loop With Kimi K3 (Exact Setup Inside)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "An agent loop is the difference between asking AI for help and waking up to finished work. Most people never build one because a hundred iterations on a frontier model costs real money."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Inside: the loop pattern explained in one diagram, two exact setups (Claude Code and raw API), and the cache math that makes K3 the loop machine."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Your first loop runs tonight at about $0.39 per turn."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Here's the full setup 👇"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Before we dive in, I share daily notes on AI & vibe coding in my Telegram channel: https://t.me/zodchixquant 🧠"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "## What a loop actually is"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Strip the hype and a loop is four steps on repeat:"
+  },
+  {
+   "i": 8,
+   "kind": "markdown",
+   "text": "```\nGOAL → ATTEMPT → CHECK → (better? keep : retry)\n        ↑__________________________|\n```"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "- Goal: a measurable finish line, not a vibe. \"All tests pass\", \"page loads under 1s\", \"score above 90\""
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- Attempt: the model does one unit of work toward it"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- Check: something verifies the result against the goal. A test suite, a linter, a second model"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "- Repeat: feed the check result back, go again, stop when the goal is met or the budget dies"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "That's it. Everything else (memory, subagents, overnight runs) is decoration on this cycle."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "## Why K3 specifically: the loop economics"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Loops re-read the same context every turn: the codebase, the goal, the history. On most models you pay full price for that repetition. On K3 you don't:"
+  },
+  {
+   "i": 16,
+   "kind": "markdown",
+   "text": "```\nTurn cost = fresh_tokens × $3/M + cached_tokens × $0.30/M\n\nReal shape (800K stable context + 50K fresh per turn):\nK3:       $0.24 + $0.15 = $0.39/turn\nFable 5:  850K × $10/M  = $8.50/turn\n```"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "A 50-turn overnight loop: about $20 on K3, about $425 on Fable 5. That's not a discount, that's the difference between \"let it run\" and \"watch it like a hawk\"."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "The one rule: keep your stable context as an identical prefix every turn, task at the end, so the cache actually hits."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "## Setup A: Claude Code (the 5-minute path)"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "If you live in Claude Code, loops are built in and K3 slots underneath via Moonshot's official config:"
+  },
+  {
+   "i": 22,
+   "kind": "markdown",
+   "text": "```bash\nexport ANTHROPIC_BASE_URL=https://api.moonshot.ai/anthropic\nexport ANTHROPIC_AUTH_TOKEN=${YOUR_MOONSHOT_API_KEY}\nexport ANTHROPIC_MODEL=kimi-k3\nexport ANTHROPIC_DEFAULT_OPUS_MODEL=kimi-k3\nexport ANTHROPIC_DEFAULT_SONNET_MODEL=kimi-k3\nexport ANTHROPIC_DEFAULT_HAIKU_MODEL=kimi-k3\nexport CLAUDE_CODE_SUBAGENT_MODEL=kimi-k3\nexport ENABLE_TOOL_SEARCH=false\nexport CLAUDE_CODE_AUTO_COMPACT_WINDOW=1048576\nclaude\n```"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Then the loop is two commands:"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "- /goal sets the finish line: \"all tests in tests/ pass and coverage stays above 80%\". Claude Code keeps working toward it instead of stopping at the first answer"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "- /loop makes it recurring: the session re-runs on a schedule or until the goal holds"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Confirm you're on K3 via /status (the /model menu won't show it). The 1M auto-compact window in the config means long loops compact rarely, which keeps iteration history alive."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "## Setup B: the raw API loop (full control)"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "For loops outside Claude Code, here's a complete minimal loop, OpenAI-compatible:"
+  },
+  {
+   "i": 29,
+   "kind": "markdown",
+   "text": "```python\nfrom openai import OpenAI\n\nclient = OpenAI(\n    api_key=MOONSHOT_API_KEY,\n    base_url=\"https://api.moonshot.ai/v1\",\n)\n\n# Stable prefix: identical every turn = cache hits at $0.30/M\nSTABLE = f\"\"\"You are a coding agent in a loop.\nGOAL: make all tests pass in the project below.\nPROJECT:\n{project_dump}\nRULES:\n- One focused change per turn\n- Explain what you changed and why in 2 lines\n- If tests pass, reply exactly: GOAL_REACHED\n\"\"\"\n\nhistory = []\nMAX_TURNS = 30\n\nfor turn in range(MAX_TURNS):\n    result = run_tests()          # your check: pytest, npm test, etc.\n    if result.passed:\n        print(f\"Done in {turn} turns\")\n        break\n\n    response = client.chat.completions.create(\n        model=\"kimi-k3\",\n        messages=[\n            {\"role\": \"system\", \"content\": STABLE},\n            *history[-6:],        # last 3 exchanges, capped\n            {\"role\": \"user\", \"content\":\n                f\"Turn {turn}. Test output:\\n{result.output}\\n\"\n                f\"Fix the next failure.\"},\n        ],\n    )\n    change = response.choices[0].message.content\n    apply_change(change)          # write the edit, commit to a branch\n    history += [\n        {\"role\": \"user\", \"content\": f\"Turn {turn} test output given\"},\n        {\"role\": \"assistant\", \"content\": change},\n    ]\n\n```"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Three load-bearing details:"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "- The check is code, not vibes. run_tests() decides progress, the model never grades itself"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "- History is capped. Last 3 exchanges only; the stable prefix carries the durable context and stays cache-friendly"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "- Every change goes to a branch. The loop can be wrong 10 times as long as main never sees it"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "## Guardrails before you walk away"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "- Budget stop: count tokens per turn, kill the loop at a dollar cap. MAX_TURNS is not enough, one bloated turn can out-eat ten normal ones"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "- Progress stop: if the same test fails 3 turns in a row, halt and flag. Loops that can't converge burn money politely"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "- One K3 catch: reasoning runs at max-only for now, so every turn carries full thinking output at $15/M. Keep turns focused, one failure per turn, and the output side stays sane"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "## Common mistakes"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "- Vague goals. \"Improve the code\" loops forever. A loop is only as good as its finish line is checkable"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "- Letting the model self-grade. \"Looks correct to me\" is how loops ship garbage. The checker must be external: tests, linter, or a second model with a rubric"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "- Breaking the cache. Timestamps, random IDs, or reordered files in your prefix mean every turn bills at $3/M instead of $0.30. Identical means identical"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "- No branch discipline. An unsupervised loop with write access to main is a horror story with extra steps"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "- Starting with overnight runs. Run your first loops while watching, 10-15 turns. Earn the trust before you sleep on it"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "## The 15-minute setup"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "1. Grab a Moonshot API key, top up inside the 10-30% bonus window, live to August 11 (3 min)"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "1. Pick Setup A or B and wire it (5 min)"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "1. Write one checkable goal for a real small task: a failing test, a lint pass (2 min)"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "1. Run 10 supervised turns, watch the check drive the work (4 min)"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "1. Note the cost. Then decide how big the next loop gets (1 min)"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "The loop is the oldest idea in programming applied to the newest tool. K3 just made it cheap enough to actually use."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "Thanks for reading!"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "I share daily notes on AI & vibe coding in my Telegram channel: https://t.me/zodchixquant 🧠"
+  }
+ ]
+}

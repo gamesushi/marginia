@@ -1,0 +1,736 @@
+{
+ "id": "2069710540654645550",
+ "title": "Claude Code Hooks: The Most Powerful Feature Nobody Uses",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "CLAUDE.md tells Claude how to behave."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Hooks make Claude actually obey."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "That is the difference most people miss."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "You can write \"do not modify prod.env\" in CLAUDE.md."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "But whether Claude follows it depends entirely on Claude's judgment in that moment."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Hooks bypass that judgment."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "They are programmable checkpoints that run inside Claude Code's execution flow — before the action happens, not after."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "This is the complete guide."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "## The problem Hooks solve"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Claude Code is powerful."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "It reads files. Writes code. Executes commands. Calls APIs."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "The more you give it, the more useful it becomes."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "But also the more dangerous."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "What stops it from modifying a production config at 2am?"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "What enforces your linting rules every single time?"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "What logs every sensitive file read without relying on Claude remembering to do it?"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "CLAUDE.md is guidance."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Hooks are guarantees."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "The difference: Hooks run real code. Their logic does not depend on whether the model understands or remembers the rule. It depends on the code you wrote in advance."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "## What a Hook actually is"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "A Hook is not a prompt."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "It is not another way to inject context."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "It is a programmable control mechanism that runs inside Claude Code's execution flow."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "When Claude Code is about to call a tool, write a file, or execute a command — a Hook steps in before the action happens and decides:"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "→ Allow it → Block it → Ask a human to confirm it"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "The decision is made by code you wrote in advance."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Not by the model."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Here is the minimal Hook configuration in settings.json:"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "json"
+  },
+  {
+   "i": 32,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"Write\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"echo 'about to write a file'\"\n          }\n        ]\n      }\n    ]\n  }\n}\n```"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "The word \"hooks\" appears three times. Each means something different."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Let me unpack the three layers once."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Layer 1 — The event registry."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "The outer hooks object. Each key is an event name — PreToolUse, PostToolUse, Stop. Where do you want to intervene? Register that event here."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Layer 2 — The matching rule."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Under each event: an array of matcher objects. matcher: \"Write\" means this group only triggers when Claude tries to call the Write tool. No matcher = matches everything."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Layer 3 — The actual Hook."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Inside each matcher: the Hooks array. This is the real logic. type: command runs a shell script. type: http calls a URL. type: mcp_tool calls an MCP tool."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "> hooks                  ← Entry point for the whole system\n  └── PreToolUse       ← Event: fires before any tool call\n        └── matcher    ← Filter: only match \"Write\" tool\n              └── hook ← Action: run this shell command"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "## The Hook event system"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Claude Code has 28 Hook events."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "They cover every key point in Claude's execution:"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "→ Sessions starting and stopping \n→ Tool calls before and after \n→ Permission requests \n→ File changes \n→ Subagent tasks \n→ Notifications"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "One thing most people get wrong: events are siblings, not parents and children."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "PreToolUse and PermissionRequest often fire back to back. This makes it look like one causes the other."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "They don't. They are completely independent intervention points. Each has its own matching rules and executes without interfering with the other."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "The events split into two types:"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Main-flow events — run through the core execution path. These can block Claude. PreToolUse, PermissionRequest, PostToolUse, Stop."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Side-path events — observation and notification channels. They fire at the right moment but don't change the main flow. Notification, ConfigChange."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "The critical difference between them:"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "→ Blocking: Hook result determines what Claude does next. Main flow pauses until the Hook returns. \n→ Non-blocking: Hook runs, but Claude doesn't wait for it. Useful for logging, pushing notifications, syncing state."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "## How to actually block Claude"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "This is the part the documentation buries."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Two ways to block a blocking event. They mean completely different things."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Exit 2 → System error"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Claude thinks something broke. A tool is unavailable, resources are missing, the environment is broken. It may try to understand the error. It may try a workaround."
+  },
+  {
+   "i": 63,
+   "kind": "markdown",
+   "text": "```bash\n#!/bin/bash\n# Block with system error signal\nif [[ \"$TOOL_INPUT\" == *\"prod.env\"* ]]; then\n    echo \"Environment error: target file locked\" >&2\n    exit 2\nfi\nExit 0 + JSON → Policy rejection\n```"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Claude understands this as an explicit business rule saying the operation is not allowed. It doesn't try to bypass it. It accepts the decision and adjusts behavior."
+  },
+  {
+   "i": 65,
+   "kind": "markdown",
+   "text": "```bash\n#!/bin/bash\n# Block with policy decision (much better for rules)\nTOOL_INPUT=$(cat)\nFILE=$(echo \"$TOOL_INPUT\" | jq -r '.path // \"\"')\n\nif [[ \"$FILE\" == *\"prod.env\"* ]]; then\n    echo '{\n        \"decision\": \"deny\",\n        \"reason\": \"Writing to prod.env is not allowed. Use staging.env instead.\"\n    }'\n    exit 0\nfi\n\n# Allow everything else\necho '{\"decision\": \"allow\"}'\nexit 0\n```"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "The JSON approach does more too:"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "→ Attach a readable rejection reason \n→ Modify tool input parameters before Claude uses them via updatedInput\n→ Ask for human confirmation instead of auto-denying via \"decision\": \"ask\""
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "The mistake everyone makes:"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "exit 1 does nothing. In Unix conventions it means failure. In Claude Code's Hook system, exit 1 is non-blocking. Claude ignores it and continues."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Only exit 2 or exit 0 + JSON actually affects the flow."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "## Where Hooks live"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "Hooks don't only live in your personal settings.json."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "They can be registered in 4 different places. Each has a different scope and lifecycle."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "1. Settings-level Hooks — the resident Hooks."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Written in settings.json at user, project, or local level. Active from the start of Claude Code to the end. Never cleaned up between tasks."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "> ~/.claude/settings.json          ← user-level, your machine\n.claude/settings.json            ← project-level, shared with team\n.claude/settings.local.json      ← local overrides, not committed"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "2. Plugin Hooks — loaded with the plugin."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "A Plugin bundles its own CLAUDE.md, Skills, and Hooks. When Claude Code loads the Plugin, its Hooks merge with the main Hooks and run equally. No priority difference — they participate together."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "One hard limit: Plugin Subagents cannot define Hooks. This is intentional. A Subagent is a restricted execution unit. Letting it register Hooks would give a lower-privileged role the ability to modify execution-flow control. That breaks the security model."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "3. Skill Hooks — scoped to the Skill."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "Registered when the Skill is invoked. Automatically cleaned up when the Skill finishes. They don't pollute the global environment."
+  },
+  {
+   "i": 84,
+   "kind": "markdown",
+   "text": "```yaml\n---\nname: planning-with-files\nhooks:\n  PreToolUse:\n    - matcher: \"Write|Edit|Bash|Read\"\n      hooks:\n        - type: command\n          command: \"cat task_plan.md 2>/dev/null | head -30 || true\"\n  PostToolUse:\n    - matcher: \"Write|Edit\"\n      hooks:\n        - type: command\n          command: \"echo 'File updated. Update task_plan.md status.'\"\n  Stop:\n    - hooks:\n        - type: command\n          command: \"./scripts/final-check.sh\"\n---\n```"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "Every time this Skill calls Write, Edit, or Bash, it first prints the first 30 lines of the task plan. After every file write, it reminds Claude to update plan status. When the Skill ends, it runs a final check."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "4. Subagent Hooks — scoped to the Subagent."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "Same as Skill Hooks. Temporary, auto-cleaned-up. One extra behavior: if you register a Stop Hook in a Subagent's frontmatter, it automatically converts to SubagentStop at runtime. Because what ends is the Subagent, not the whole session."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "## How multiple Hooks merge"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "At any moment, Hooks from multiple layers may be active simultaneously."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "When a Write operation fires PreToolUse, it might match Hooks from your user settings, your project config, and the currently active Skill — all at once."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "Three rules govern what happens."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Rule 1: Parallel execution."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "All matched Hooks run simultaneously. Not serially. Not by priority order."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "Your logging Hook and your security check Hook start at the same time and complete independently. Claude waits for all of them before deciding."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "Rule 2: Automatic deduplication."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "If two layers register the exact same Hook — same event, same matcher, same command string — Claude Code keeps only one copy and runs it once."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "This matters in practice: you don't need to worry about the same script running twice if it appears in multiple config files. But the reverse: if you want the same script to run separately under two different conditions, make sure their command strings are different."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "Rule 3: Strictest result wins."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "When multiple Hooks return different decisions, Claude picks the strictest one."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "deny > ask > allow"
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "One deny is enough. It doesn't matter which layer it came from."
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "> User-level Hook:    allow     (ordinary writes are fine)\nProject-level Hook: ask       (.env files need confirmation)\nPlugin Hook:        deny      (prod.env is forbidden)\n─────────────────────────────\nFinal decision:     deny      (one veto is enough)"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "Why this design makes sense: in a security system, allowing requires everyone to agree. Rejecting only needs one veto. This is how every serious security model works."
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "## Two real Hooks worth studying"
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "Theory is easy. Let's look at two production Hooks and understand why they were designed the way they were."
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "Case 1: Superpowers plugin — inject context at session start"
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "The superpowers plugin provides a complete Skill system for engineering discipline: requirement clarification, planning, test-driven development, code review."
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "But it only registers one Hook."
+  },
+  {
+   "i": 113,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"hooks\": {\n    \"SessionStart\": [\n      {\n        \"matcher\": \"startup|clear|compact\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"\\\"${CLAUDE_PLUGIN_ROOT}/hooks/run-hook.cmd\\\" session-start\"\n          }\n        ]\n      }\n    ]\n  }\n}\n```"
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "One event. One Hook. What does it do?"
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "It injects the Superpowers skill instructions into every session as additional context. Every time a session starts, Claude gets the right initial context automatically."
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "The insight: Hooks don't always have to block or approve. Sometimes bringing the right information in at the right moment is the entire job."
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "Case 2: claude-code-warp plugin — bridge Claude's lifecycle to a terminal"
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "Warp is a terminal. When you use Claude Code inside Warp, Warp had no idea what Claude was doing — working, waiting, requesting permission, done."
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "The claude-code-warp plugin fixes this with 6 Hooks:"
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "> SessionStart → sends initialization info to Warp\nUserPromptSubmit → tells Warp: Claude started working\nPostToolUse → tells Warp: blocking state cleared\nNotification → triggers Warp notification when Claude is idle\nPermissionRequest → sends tool name + input preview to Warp\nStop → reads session, extracts summary, sends completion notification"
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "The Stop Hook is the most interesting one."
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "It doesn't just say \"done.\" It reads the current session content, extracts the last user prompt and Claude's response, truncates to notification-friendly length, and sends a structured summary to Warp's notification center."
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "One Hook turns Claude Code's internal session record into a completion notification the user can actually read."
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "The insight: Hooks can act as event bridges — synchronizing Claude Code's execution state to external systems that have no native awareness of Claude."
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "## A practical Hook you can use today"
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "Protect your production environment files. One script. Copy-paste ready."
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "Create .claude/hooks/protect-prod.sh:"
+  },
+  {
+   "i": 130,
+   "kind": "markdown",
+   "text": "```bash\n#!/bin/bash\n\n# Read tool input from stdin\nTOOL_INPUT=$(cat)\n\n# Extract file path from the input JSON\nFILE_PATH=$(echo \"$TOOL_INPUT\" | jq -r '.path // .file_path // \"\"')\n\n# Check if target is a production config file\nPROTECTED_PATTERNS=(\"prod.env\" \".env.production\" \"prod-secrets\" \"production.yaml\")\n\nfor pattern in \"${PROTECTED_PATTERNS[@]}\"; do\n    if [[ \"$FILE_PATH\" == *\"$pattern\"* ]]; then\n        echo '{\n            \"decision\": \"deny\",\n            \"reason\": \"'\"$FILE_PATH\"' is a protected production file. Use staging environment instead. If you genuinely need to edit production config, do it manually.\"\n        }'\n        exit 0\n    fi\ndone\n\n# Not a protected file — allow\necho '{\"decision\": \"allow\"}'\nexit 0\n```"
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "Register it in .claude/settings.json:"
+  },
+  {
+   "i": 132,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"Write|Edit\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"bash .claude/hooks/protect-prod.sh\"\n          }\n        ]\n      }\n    ]\n  }\n}\n```"
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "Make it executable:"
+  },
+  {
+   "i": 134,
+   "kind": "markdown",
+   "text": "```bash\nchmod +x .claude/hooks/protect-prod.sh\n```"
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "Now every Write and Edit that targets a production config is blocked — with a clear reason — before Claude touches the file. Not because Claude remembers the rule. Because the code enforces it."
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "## The mental model that makes Hooks click"
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "Think of Claude Code's execution flow as a pipeline."
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "Without Hooks: Claude runs the whole pipeline. CLAUDE.md guides it. Skills organize it. But the execution itself is uninterrupted."
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "With Hooks: you insert checkpoints at any point in the pipeline. Each checkpoint runs real code. It can inspect what Claude is about to do, decide whether to allow it, and optionally modify the input before Claude uses it."
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "The system has three layers working together:"
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "→ CLAUDE.md — tells Claude how to understand the project \n→ Skills — organizes Claude into reliable workflows \n→ Hooks — guards the boundary at key execution points"
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "None of these replaces the others."
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "CLAUDE.md without Hooks: good guidance, inconsistent enforcement. Hooks without CLAUDE.md: strict enforcement of rules the model doesn't understand. Both together: reliable behavior at every level."
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "One warning before you go build Hooks."
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "Hooks run real code. Effects are immediate and sometimes irreversible."
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "A script with the wrong exit code can unexpectedly interrupt the flow."
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "A Stop Hook with poorly handled exit logic can trap the session in a loop."
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "Test every Hook the way you would test production code."
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "Handle edge cases. Handle error paths. Log failures explicitly."
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "The power of Hooks is that they can't be ignored."
+  },
+  {
+   "i": 153,
+   "kind": "text",
+   "text": "That same property makes bugs in Hooks expensive."
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "## 5 things to remember"
+  },
+  {
+   "i": 156,
+   "kind": "text",
+   "text": "→ 1. Hooks are not prompts. They are code. They run regardless of model state."
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "→ 2. exit 1 does nothing. Use exit 2 for system errors. Use exit 0 + JSON for policy decisions."
+  },
+  {
+   "i": 158,
+   "kind": "text",
+   "text": "→ 3. Events are siblings. PreToolUse and PermissionRequest fire independently. One does not cause the other."
+  },
+  {
+   "i": 159,
+   "kind": "text",
+   "text": "→ 4. Strictest result wins. One deny from any layer blocks the operation. Allow requires everyone to agree."
+  },
+  {
+   "i": 160,
+   "kind": "text",
+   "text": "→ 5. Skill and Subagent Hooks are temporary. They register on invocation and clean up on completion. They don't pollute global state."
+  },
+  {
+   "i": 162,
+   "kind": "text",
+   "text": "## If this was useful:"
+  },
+  {
+   "i": 163,
+   "kind": "text",
+   "text": "→ Repost to share it with every developer building with Claude Code \n→ Follow @sairahul1 for more deep dives like this \n→ Bookmark this"
+  },
+  {
+   "i": 164,
+   "kind": "text",
+   "text": "I write about AI, building products, and systems that work without you."
+  }
+ ]
+}

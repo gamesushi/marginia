@@ -1,0 +1,276 @@
+{
+ "id": "2057071039314542668",
+ "title": "The Claude Code Setup Behind Anthropic's Own Engineers (Exact Config You Can Copy)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "The people who built Claude Code spend over $1,000/month using it. They run 5 instances in parallel and ship full features without typing a single line of code."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Their entire setup is one folder you already have on your machine. You just never configured it."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Here's their exact config,  copy it in 5 minutes 👇"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "🧠Before we dive in, I share daily notes on AI & vibe coding in my Telegram channel:[ https://t.me/zodchixquan](https://t.me/zodchixquant)t"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "## Pattern 1: CLAUDE.md as an engineering manager"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Boris Cherny's CLAUDE.md reads less like a config file and more like expectations from a senior engineering manager. Not \"use TypeScript\" but \"here's how our team makes decisions.\""
+  },
+  {
+   "i": 7,
+   "kind": "markdown",
+   "text": "```markdown\n# CLAUDE.md (Anthropic internal pattern)\n\n## Project\nClaude Code - agentic coding environment\n\n## Principles\n- Make minimal changes. Don't refactor unrelated code.\n- Prefer simple, readable solutions over clever ones.\n- Always run tests after changes. Fix failures before moving on.\n- Ask before making architectural decisions.\n- When unsure between approaches, explain both and let me choose.\n\n## Workflow\n- Plan before executing on anything non-trivial.\n- Create separate commits per logical change.\n- Commit messages: type(scope): description under 50 chars\n- Run type check after every code change.\n\n## What NOT to do\n- Never commit .env files or secrets\n- Never modify CI/CD without asking\n- Never bypass type checking\n- Don't add dependencies without discussing first\n```"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Key insight from Anthropic's best practices docs: every line should answer \"would removing this cause Claude to make a mistake?\" If the answer is no, delete it."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "A 5,000-token CLAUDE.md costs 5,000 tokens every turn."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "## Pattern 2: The interview pattern"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Before building any large feature, Anthropic engineers have Claude interview them first using the AskUserQuestion tool:"
+  },
+  {
+   "i": 12,
+   "kind": "markdown",
+   "text": "```\nI want to build [brief description]. \nInterview me in detail using the AskUserQuestion tool. \nAsk about technical implementation, UI/UX, edge cases, concerns, \nand tradeoffs. Don't ask obvious questions, dig into the hard parts \nI might not have considered. Keep interviewing until we've covered \neverything, then write a complete spec to SPEC.md.\n\n```"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "After the spec is written, they start a fresh session to execute it. Fresh context = no bias from the planning conversation."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "This consistently produces better results than going straight to coding because Claude catches edge cases during the interview that you wouldn't think to mention in a prompt."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "## Pattern 3: Writer/Reviewer separation"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Anthropic engineers never let Claude review code it just wrote. The same session that wrote the code is biased toward defending it."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Instead, they use two separate sessions:"
+  },
+  {
+   "i": 18,
+   "kind": "markdown",
+   "text": "```bash\nbash# Session 1: Write the code\nclaude -p \"implement the payment flow based on SPEC.md\"\n\n# Session 2: Review with fresh context\nclaude -p \"review the changes in the last commit for bugs, \nsecurity issues, and edge cases. Be critical.\"\n\n\n```"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Same pattern works for tests: one Claude writes tests, another writes code to pass them. The adversarial setup catches bugs that self-review misses."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Boris Cherny takes this further with subagent fan-out: spawn several agents checking style, bugs, and history in parallel."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Then spawn 5 more agents whose job is to challenge the first group's findings. The result filters out false positives and catches real issues."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "## Pattern 4: Skills as folders, not files"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "The most common misconception about skills: they're \"just Markdown files.\" Internally, Anthropic treats them as full folders with scripts, assets, data, and reference docs."
+  },
+  {
+   "i": 24,
+   "kind": "markdown",
+   "text": "```\n.claude/skills/\n└── frontend-design/\n    ├── SKILL.md           → core instructions\n    ├── references/\n    │   ├── colors.md      → color tokens\n    │   ├── typography.md  → font rules\n    │   └── components.md  → component patterns\n    ├── assets/\n    │   └── template.html  → starting template\n    └── examples/\n        ├── good-card.html → what good looks like\n        └── bad-card.html  → what to avoid\n```"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "An Anthropic engineer built the frontend-design skill iteratively with users to improve Claude's design taste and avoid clichés like Inter font and purple gradients."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "The most valuable section in any skill is the Gotchas section: common mistakes based on real problems Claude encounters."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "Internally, their skills fall into categories:"
+  },
+  {
+   "i": 28,
+   "kind": "markdown",
+   "text": "```\nLibrary skills     → how to use a specific SDK correctly\nVerification skills → how to test and verify behavior\nWorkflow skills     → step-by-step processes (deploy, migrate)\nStyle skills        → design and code patterns to follow\n\n```"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Verification skills are the highest-value: they include scripts inside the skill, record video of Claude's output for visual verification, and add programmatic assertions at every step."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Anthropic says it's often worth dedicating an engineer for a full week to polish one."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "## Pattern 5: Plugins from the marketplace"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "New in 2026: plugins bundle skills, hooks, subagents, and MCP servers into a single installable unit."
+  },
+  {
+   "i": 33,
+   "kind": "markdown",
+   "text": "```\n/plugin\n```"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Browse and install community and Anthropic-built plugins. One command adds an entire capability."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "If you work with a typed language, the code intelligence plugin gives Claude precise symbol navigation and automatic error detection after edits."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "This is how Anthropic scales internally: instead of every engineer configuring their own skills from scratch, shared plugins standardize the setup across teams."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "## Pattern 6: Hooks for automated quality"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Anthropic's internal hooks run automatically at every stage of a session:"
+  },
+  {
+   "i": 39,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"hooks\": {\n    \"PostToolUse\": [\n      {\n        \"matcher\": \"Write(*.ts)\",\n        \"hooks\": [{\n          \"type\": \"command\",\n          \"command\": \"npx prettier --write $file\"\n        }]\n      },\n      {\n        \"matcher\": \"Write(*.py)\",\n        \"hooks\": [{\n          \"type\": \"command\",\n          \"command\": \"python -m black $file\"\n        }]\n      }\n    ],\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"Bash(cat *log*)\",\n        \"hooks\": [{\n          \"type\": \"command\",\n          \"command\": \"grep -n 'ERROR\\\\|WARN' $file | head -50\"\n        }]\n      }\n    ]\n  }\n}\n\n```"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Every file auto-formats after Claude writes it. Every log file gets filtered before Claude reads it. No manual steps and forgotten formatting or wasted tokens on 10,000-line logs."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "## Pattern 7: Batch operations with headless mode"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "For large migrations or analyses, Anthropic engineers distribute work across many parallel Claude invocations:"
+  },
+  {
+   "i": 43,
+   "kind": "markdown",
+   "text": "```bash\n# Step 1: Have Claude list all files that need migrating\nclaude -p \"list all Python files that need migrating\" > files.txt\n\n# Step 2: Process each file in parallel\nfor file in $(cat files.txt); do\n  claude -p \"Migrate $file from React to Vue. Follow MIGRATION.md rules.\" \\\n    --allowedTools \"Read,Write,Edit\" \\\n    --max-budget-usd 2.00 &\ndone\nwait\n\n```"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Each invocation runs in its own context with scoped permissions and a budget cap. No single task can run away. The engineer monitors progress and reviews results."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "## The full settings.json (copy-paste ready)"
+  },
+  {
+   "i": 46,
+   "kind": "markdown",
+   "text": "```json\njson{\n  \"permissions\": {\n    \"allow\": [\n      \"Read\", \"Glob\", \"Grep\", \"LS\", \"Edit\", \"MultiEdit\",\n      \"Write(src/**)\", \"Write(tests/**)\", \"Write(docs/**)\",\n      \"Bash(npm run *)\", \"Bash(npm test *)\", \"Bash(npx tsc *)\",\n      \"Bash(npx prettier *)\", \"Bash(npx eslint *)\",\n      \"Bash(git status)\", \"Bash(git diff *)\", \"Bash(git log *)\",\n      \"Bash(git add *)\", \"Bash(git commit *)\"\n    ],\n    \"deny\": [\n      \"Read(**/.env*)\", \"Read(**/*.pem)\", \"Read(**/.ssh/**)\",\n      \"Read(**/.aws/**)\", \"Write(**/.env*)\", \"Write(**/secrets/**)\",\n      \"Bash(rm -rf *)\", \"Bash(sudo *)\", \"Bash(git push *)\",\n      \"Bash(npm publish *)\", \"Bash(curl * | sh)\"\n    ],\n    \"defaultMode\": \"acceptEdits\"\n  },\n  \"hooks\": {\n    \"PostToolUse\": [\n      {\n        \"matcher\": \"Write(*.ts)\",\n        \"hooks\": [{ \"type\": \"command\", \"command\": \"npx prettier --write $file\" }]\n      },\n      {\n        \"matcher\": \"Write(*.tsx)\",\n        \"hooks\": [{ \"type\": \"command\", \"command\": \"npx prettier --write $file\" }]\n      }\n    ],\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"Bash(cat *log*)\",\n        \"hooks\": [{ \"type\": \"command\", \"command\": \"grep -n 'ERROR\\\\|WARN' $file | head -50\" }]\n      }\n    ]\n  },\n  \"env\": {\n    \"CLAUDE_CODE_DEFAULT_EFFORT\": \"high\",\n    \"CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING\": \"1\",\n    \"CLAUDE_CODE_SUBAGENT_MODEL\": \"claude-sonnet-4-5-20250929\",\n    \"CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC\": \"1\"\n  }\n}\n```"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "## The workflow they actually follow"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Every complex task at Anthropic follows this loop:"
+  },
+  {
+   "i": 49,
+   "kind": "markdown",
+   "text": "```\n1. Interview → Claude asks questions, writes SPEC.md\n2. Fresh session → Plan the implementation from the spec\n3. Execute → Claude writes code with plan mode on\n4. Review → Separate session reviews with fresh context\n5. Challenge → Subagents challenge the review findings\n6. Commit → Structured commits, one per logical change\n7. Update CLAUDE.md → Add rules for any new mistakes\n```"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Step 7 is the most underrated. \"Update CLAUDE.md so this doesn't happen again\" is the most powerful prompt in Claude Code."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "Over time, your CLAUDE.md captures every mistake Claude has made in your project and prevents all of them automatically."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Thanks for reading!"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "I share daily notes on AI, finance, and vibe coding in my Telegram channel:"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "[https://t.me/zodchixquant](https://t.me/zodchixquant)"
+  }
+ ]
+}

@@ -1,0 +1,646 @@
+{
+ "id": "2024144511245644015",
+ "title": "Mastering OpenClaw - The Complete Guide (Feb. 26')",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "## The only guide you need to master OpenClaw."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "OpenClaw has been live for ~3 months, and there have been some significant changes since then."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "My goal with this guide is simple: lay out absolutely everything you need to start using OpenClaw right now - from a completely unbiased, updated POV."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Table of Contents"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "l: VPS versus Local Hardware"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "ll: Optimal Setup (+ exact steps)"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "lll: Should You Even Use OpenClaw? (+ alternative options)"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "IV: Practical Workflows"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Closing Thoughts"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "## Section l: VPS versus Local Hardware"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Do I need a Mac Mini? Private server? What's most secure/cost-effective?"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Since OpenClaw's release, a lot of useful information has emerged to answer these questions."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "The first step to mastering OpenClaw is to give the agent the proper infrastructure to run efficiently."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Before blindly installing OpenClaw, here's everything you need to know to pick the right setup environment:"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Local Hardware = Running OpenClaw directly on your own computer (laptop, desktop, or workstation)"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "VPS (Virtual Private Server) = Running OpenClaw on a rented remote server in a data center"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "TLDR: There’s no clear winner - local is ideal for personal, low-volume, or sensitive workflows where uptime and scale aren’t critical (most people), but it's worth considering a VPS for 24/7 availability, multi-device access, and anything that may need to scale."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "I personally choose to run my OpenClaw agents locally."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "## Section ll: Optimal Setup (+ exact steps)"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "So, you picked your setup environment - now, how do you actually set up OpenClaw?"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "## Local Setup"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Prerequisites"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "- Mac, Linux, or Windows with WSL2"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "- 8GB+ RAM (16GB recommended)"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "- Node.js 22+ (installer handles this automatically)"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Steps"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "1. Open your computer terminal"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "2.    Visit: OpenClaw . AI"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "3.    Run the download command in your terminal"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "\" curl -fsSL https://openclaw.ai/install.sh | bash \""
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "4.    Accept Permissions"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Once installed, you'll be prompted with a safety guardrails screen."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Click 'yes' and continue."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "5.    AI Model Selection Process"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Before continuing with the steps below, make sure you have downloaded and logged in to the Claude Code CLI in your Terminal if you plan to use your Anthropic account."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "After you have successfully logged in to Claude Code in your Terminal, you'll want to pick Anthropic as your AI provider."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Continue forward, and you'll be prompted to choose one of the available Anthropic login options."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Select \"paste token setup\" to use your existing Anthropic account."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "In a new terminal window, paste: \" claude setup-token \""
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "The Terminal will then connect to Claude Code and output a private key."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Copy that private key and paste it back into your OpenClaw setup terminal."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Keep this private key safe."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "You're now connected to your Claude account."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Lastly, select the Claude model you want to use."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "I personally opted for Opus 4.5."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Note: If you want to use a different AI provider (e.g., OpenAI), select it instead of Anthropic and follow the similar on-screen steps."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "6.    Channel Selection"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Next, you'll choose where you want to interact with OpenClaw."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "You can set up Telegram, WhatsApp, Discord, Slack, iMessage, and more."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "I personally use Telegram."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "7.    Final Setup"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "You'll then continue with a few final setup steps in your Terminal."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Custom skills, hooks, and a few other optional miscellaneous options."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Once you complete those steps (or skip them), your new AI assistant will be ready, and Terminal will launch you into a gateway website."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "## VPS (Cloudflare - Moltworker)"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Uses Cloudflare Sandbox containers & runs OpenClaw serverless on Cloudflare workers (still in experimentation)."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Prerequisites"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "- Cloudflare account"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "- Workers Paid Plan ($5/month - required for Sandboxes)"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "- Anthropic API key (or OpenAI/other provider)"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "- Optional: R2 storage enabled (free tier available)"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "- Optional: Cloudflare Access configured (for security)"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "This GitHub has everything you need:"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "https://github. com/cloudflare/moltworker"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Click: \"Deploy to Cloudflare\" to get started (and read all the instructions below)"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "TLDR: \"Deploy Cloudflare\" → Login/verify → Enable services → Connect Github → Config deployment → Setup Cloudflare access"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "## Should You Even Use OpenClaw? (+ alternatives)"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Look, OpenClaw is a very powerful tool, but there are a few questions you need to answer before investing in a proper OpenClaw setup."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "a) What are your daily workflows? Will OpenClaw even be helpful for you?"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "A blue-collar worker will likely get significantly less from OpenClaw than someone who works in tech."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "My recommendation: conduct a full audit of your life (daily tasks, manual processes - everything), then feed this data to Claude and ask it if/how OpenClaw can help you."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "OpenClaw is most valuable if you:"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "- Spend hours each day on computer tasks"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "- Manage multiple communication channels (Slack, Gmail, etc.)"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "- Need to automate file management, web scraping, or data processing"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "- Integrate multiple services (Google Calendar, GitHub, email, etc.)"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "- You want to execute tasks while away from your computer"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "b) Are you willing to maintain it?"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "OpenClaw isn't \"set it and forget it.\" It requires:"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "- Initial setup time: 1-3 hours, depending on your configuration"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "- Ongoing maintenance: Updates, skill management, debugging"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "- Security vigilance: Regular audits (openclaw doctor), permission management, monitoring logs"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "- Learning curve: Understanding the gateway architecture, device pairing, and skill system"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "c) Do you trust it & what's your budget?"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "Are you willing to let an AI execute tasks on your desktop?"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "What's your comfortable budget for the estimated ROI you'll get from OpenClaw (based on your life audit completed above)?"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "Spending hundreds per month for simple web scraping is likely -EV."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Should I use OpenClaw (decision tree matrix):"
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "## OpenClaw Alternatives"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "If you followed the decision tree matrix above and concluded that OpenClaw probably isn't worth it for you, don't worry, you can 100% still take advantage of other AI tools."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "There are two camps of people:"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "1. Those with nothing to automate"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "1. Those with tasks to automate but are unwilling to commit to OpenClaw (maybe due to security concerns or cost)"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "If you're the first group, I recommend getting creative with how you use AI."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "AI is much more than just automation. Even if you have nothing to automate, you should get fluent in using basic AI tools like Claude/CoWork, Perplexity, etc., to level up other areas of your life."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "I.e, Perplexity is great for financial research and can help you formulate investment plans."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "Claude is great for writing, brainstorming, scanning PDFs, and other basic tasks."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "If you're in the second group, who are unwilling to commit to OpenClaw but have tasks to automate, you should try experimenting with these agentic tools instead:"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "- ManusAI - An excellent daily-driver AI agent"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "- RunableAI - Agentic research"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "- LindyAI - Deploy simple AI agents"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "- Zapier - Basic automations"
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "- n8n - Automate repetitive tasks"
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "I think everyone can get value from OpenClaw, even if it's a simple workflow like sending daily research reports. The question is really whether it's +EV for you."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "## IV: Practical Workflows"
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "1. X personal assistant"
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "I recently came across an awesome AI skill by @frankdegods which allows OpenClaw to connect to the new X API and transforms the agent into a personal research assistant."
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "Instead of manually scrolling X, just connect your agent to this new skill to conduct X research for you (source hot topics, summarize articles, source skills, and more)"
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "You can download and use the skill for yourself here:"
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "https:// github. com/rohunvora/x-research-skill"
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "2.     Vibe coding"
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "By connecting OpenClaw to Opus 4.5+, you have access to the most powerful coding agent 24/7."
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "I recently had my agent code a market trading journal that automatically tracks my daily market data & I can update the app directly through Telegram."
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "I recommend everyone set up a similar \"daily app\" for anything you do daily - reading, meditating, gym, etc."
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "3.     Competitor & daily/weekly research"
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "I think everyone should be using OpenClaw for this."
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "Daily/weekly research, news, and web scraping."
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "For example, I have a dedicated app that keeps me up to date with all things AI."
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "What my competitors posted, any new model releases, hot topics, and more."
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "It filters all the news from levels \"Low → Critical.\""
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "Whatever field you're in, you should build something similar."
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "Combine this with the X research skill in workflow #1, and you'll literally never miss anything in your niche."
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "Last week's AI report was massive. Here's the executive summary so you can still visualize the idea:"
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "## Closing Thoughts"
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "Overall, there's no doubt that OpenClaw is one of the most powerful AI tools out right now."
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "If you haven't tested it yet, I highly recommend doing so. If not, at the very least, you should get your hands dirty with some of the other agentic tools I mentioned here."
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "I just got an absolutely insane OpenClaw setup (10+ Mac Minis professionally installed) - I'm excited to show you guys what my new agents build. Be sure to follow me here @aiedge_ & @milesdeutscher, so you don't miss all the upcoming content!"
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "Lastly, if you found this post helpful, please Like/Repost this article so others get the chance to see it 💙"
+  }
+ ]
+}

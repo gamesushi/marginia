@@ -1,0 +1,316 @@
+{
+ "id": "2064648905564815815",
+ "title": "The Claude Fable 5 Setup Guide: How to Get the Most Out of New Model (Exact Config Inside)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "The most powerful Claude ever is free until June 22. Then it costs 2x Opus. Here's how to actually use it."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Anthropic released the most powerful Claude ever yesterday."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "You have 13 days to test it for free before it gets expensive."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Most people will run everything through it and burn out the free window."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Here's the setup that uses it only where it wins 👇"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Before we dive in, I share daily notes on AI & vibe coding in my Telegram channel: [https://t.me/zodchixquant](https://t.me/zodchixquant)🧠"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "## What actually changed"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Fable 5 is in a new tier. It's not Opus 5, it's something Anthropic calls Mythos-class, which sits above Opus."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "The numbers that matter:"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- Solves 8 out of 10 hard coding problems on the standard test. Opus solves 7. GPT-5.5 solves under 6."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- Reads your entire codebase in one go (about 2,500 pages of code at once)."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "- Writes a 300-page document in one response without breaking."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "- Knows everything up to January 2026."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "- You call it claude-fable-5 in your code."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Stripe used it during early access to run a codebase-wide migration in one day. The same migration would have taken their team over two months by hand."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "That's the kind of task Fable is built for. Long, complex, multi-stage work that previous models couldn't sustain."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "## The pricing reality"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Fable costs 2x Opus across the board:"
+  },
+  {
+   "i": 20,
+   "kind": "markdown",
+   "text": "```\nInput    Output   Cached\nFable 5       $10/M    $50/M    $1/M\nOpus 4.8      $5/M     $25/M    $0.50/M\n```"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "If you spent $100 last week on Opus, you spend $200 this week running everything through Fable."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Real-world math on a typical 5,000-token task:"
+  },
+  {
+   "i": 23,
+   "kind": "markdown",
+   "text": "```\nPer task   100/day   Per month\nFable 5       $0.25      $25       $750\nOpus 4.8      $0.125     $12.50    $375\n```"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "## When Fable 5 is worth the $50"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Use Fable only when the task pays off the price difference. Three categories."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Long autonomous work. Multi-step migrations, codebase-wide refactors, week-long research tasks. The kind of work where you'd otherwise babysit 4 hours of Opus retries. One clean Fable run beats 8 Opus retries on cost and time."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "Vision-heavy tasks. Fable is now state-of-the-art for vision. Rebuilding a web app from screenshots, extracting numbers from scientific figures, parsing complex diagrams. If your task involves images, Fable is the right model."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "The hardest coding problems. Tasks where Opus stalls or needs explicit hand-holding. If you've ever asked Opus the same thing 3 times in different ways, that task is Fable territory."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "## When Opus 4.8 still wins"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Most daily work doesn't need Fable."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Short focused tasks. Single file edit, small refactor, one bug fix. Opus handles these in one shot. Paying 2x for the same outcome makes no sense."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "High-volume work. Doc updates, commit messages, routine reviews. If you run a task 50 times a day, the math is brutal: $0.125 per task on Opus vs $0.25 on Fable is the difference between $375 and $750 a month for the same output."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Latency-sensitive work. Fable is bigger and runs longer per token. If you need fast iteration, Opus is faster."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "The pattern most teams settle on: route by task complexity, hard high-value jobs to Fable, everything else to Opus or Sonnet."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "## The exact CLAUDE.md routing config"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Drop this in your CLAUDE.md:"
+  },
+  {
+   "i": 38,
+   "kind": "markdown",
+   "text": "```markdown\n## Model routing rules\n\nDefault model: claude-opus-4-8\n\nSwitch to claude-fable-5 only when at least one is true:\n- Task spans more than 5 files or is expected to take more than 30 minutes\n- Task involves images, screenshots, or vision (extract data, rebuild from\n  visual, parse figures)\n- Previous attempts on Opus stalled or needed more than 2 retries\n- Task is async/autonomous and will run without human check-in for over\n  an hour\n\nFor everything else, stay on Opus 4.8. Do not switch up because the task\nfeels complex. Switch up only when the criteria above are met.\n\nFor doc updates, commit messages, simple migrations, single-file edits,\nuse claude-sonnet-4-6.\n```"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Claude reads this on session start and routes itself. You don't need to think about it task by task."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "## Prompt caching for the 90% discount"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Fable's input drops to $1 per million with prompt caching. Set it up in your client:"
+  },
+  {
+   "i": 42,
+   "kind": "markdown",
+   "text": "```python\nclient.messages.create(\n    model=\"claude-fable-5\",\n    max_tokens=8000,\n    system=[\n        {\n            \"type\": \"text\",\n            \"text\": large_system_prompt,\n            \"cache_control\": {\"type\": \"ephemeral\"}\n        }\n    ],\n    messages=[...]\n)\n```"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "If you run the same system prompt or CLAUDE.md across 20 sessions a day, caching pays for itself in the first hour."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "For Claude Code users, caching is on by default for project-level prompts, so the discount is automatic."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "## The free window: June 9 to June 22"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Pro, Max, Team, and seat-based Enterprise plans include Fable 5 at no extra cost from June 9 through June 22."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "After June 22, using Fable on those plans needs usage credits. The Anthropic team said they might extend the window if capacity allows, but plan as if it ends on the 22nd."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "This is 13 days to test Fable on real work without paying for it."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "The right move: route your top 5 complex tasks of the week to Fable, see if the output justifies the $50 per million for your specific workload, and decide before the window closes."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "## Common mistakes after a model release"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "You swap the model string globally and forget about routing. This is how budgets double. Always pair a model change with explicit routing rules in CLAUDE.md."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "You don't test on your own work first. Anthropic's benchmark numbers are real, but your codebase is different. Run Fable on 5 of your hardest tasks before committing to it."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "You ignore the free window. June 9 through June 22 is the rare moment when you can test the most capable Claude on real work without paying. Use it."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "You assume bigger means slower means worse latency. Fable is bigger per token but it also stalls less and self-corrects more. Real-world tasks often finish faster on Fable than 3 retries on Opus."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "You skip prompt caching. Without it, Fable is twice as expensive on input as it needs to be. Turn it on."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "## The 5-minute setup"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "1 minute: copy the routing rules into your CLAUDE.md."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "1 minute: update model to claude-fable-5 in the calls that match the routing criteria (or let Claude Code route itself based on CLAUDE.md)."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "1 minute: turn on prompt caching for your system prompts."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "2 minutes: queue your 5 hardest pending tasks and run them on Fable. See if the output justifies the cost."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Done. Before June 22 you'll know whether Fable belongs in your daily workflow or only in your hardest 5% of tasks."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "The model didn't change your workflow. Your routing did."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Thanks for reading!"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "I share daily notes on AI, finance, and vibe coding in my Telegram channel: https://t.me/zodchixquant"
+  }
+ ]
+}

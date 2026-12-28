@@ -1,0 +1,301 @@
+{
+ "id": "2078793381396804035",
+ "title": "How to Choose Between Kimi K3, Sonnet 5, and Fable 5 (The Exact Routing Rules)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Three frontier models, three ticking clocks: Fable 5 goes paid July 19, Sonnet 5's intro price dies August 31, and K3 just landed with weights dropping July 27."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Inside: what each model actually costs, the decision tree by task type, and the catches that change the math."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Pick right this weekend and every model in your stack earns its price."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Here's the full breakdown 👇"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Before we dive in, I share daily notes on AI & vibe coding in my Telegram channel: https://t.me/zodchixquant 🧠"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "## The three deadlines that force the choice"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "This comparison only exists because of timing. Mark these:"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "- July 19, 11:59 PM PT: Fable 5 leaves the free window on paid plans (third deadline in 18 days, no promises after). From July 20 it runs on usage credits"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "- August 31: Sonnet 5's intro price ends. $2/$10 becomes $3/$15, a 50% jump on both sides"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- July 27: K3's open weights are promised on Hugging Face, and Moonshot's API top-up bonus (10-30% extra credits) runs to August 11"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Every routing decision below has a date attached. That's the whole point of doing this now."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "## What each model actually costs"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Per million tokens, verified as of today:"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "- Sonnet 5: $2 input / $10 output until August 31, then $3/$15. The cheapest frontier-class option on the board right now"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "- Kimi K3: $3 input / $15 output, with cache hits at $0.30. Flat across the full 1M context, no long-prompt premium"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "- Fable 5: $10 input / $50 output on usage credits after July 19. The most expensive generally available model Anthropic has ever listed"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "The subtle part is K3's cache math. The effective rate formula:"
+  },
+  {
+   "i": 18,
+   "kind": "markdown",
+   "text": "```\neffective_rate = (fresh_tokens × $3 + cached_tokens × $0.30) / total_tokens\n\n```"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Worked example, a real agent-loop shape: 800K tokens of stable codebase context + 50K fresh tokens per turn."
+  },
+  {
+   "i": 20,
+   "kind": "markdown",
+   "text": "```\nKimi K3:    800K × $0.30/M + 50K × $3/M  = $0.24 + $0.15 = $0.39/turn\nSonnet 5:   850K × $2/M                   = $1.70/turn\nFable 5:    850K × $10/M                  = $8.50/turn\n\n```"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "On this shape K3 runs 4x cheaper than Sonnet 5 and 21x cheaper than Fable 5, purely from cache hits."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Flip it to one-shot prompts with no repeated context, and Sonnet 5 is cheapest until September."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "The shape of your workload decides, not the sticker price."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "## The decision tree"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Route by task, not by loyalty:"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "- Everyday coding, quick edits, drafts → Sonnet 5. Near-Opus quality at the lowest price on the board. It even edges Opus 4.8 on knowledge work, so research and docs live here too"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "- Long-context volume work → Kimi K3. Repo-wide reading, doc synthesis, agent loops with repeated context. The 1M window at flat rate plus $0.30 cache hits make it the volume machine"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "- The hardest 5% → Fable 5, on credits, deliberately. Multi-week-by-hand migrations, proof-heavy reasoning, the tasks where quality gaps compound. Stripe's 50M-line migration in one day is the reference class"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "- Frontend and UI work → K3 first, verify visually. Native vision helps, and the price makes iteration cheap"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "- Security-sensitive work → Fable 5 or Opus 4.8. Both Anthropic models carry the safeguards; K3 is three days old and unproven here"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "## The exact routing rules (copy this)"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "The decision tree above, as a CLAUDE.md block your agent follows automatically:"
+  },
+  {
+   "i": 34,
+   "kind": "markdown",
+   "text": "```markdown\n## Model routing rules\n\nDefault model: Sonnet 5, medium effort.\n\nRoute to Kimi K3 when:\n- The task reads 3+ files or 100K+ tokens of context\n- The same context will be re-read across multiple turns\n  (cache hits bill at $0.30/M instead of $3/M)\n- The work is frontend/UI and benefits from vision\n\nRoute to Fable 5 (usage credits) when:\n- The task would take 2+ weeks by hand\n- Reasoning depth visibly changes the outcome\n  (architecture, migrations, proof-heavy work)\n- State the expected credit cost before starting\n\nNever:\n- Send quick questions to K3 (max-only effort burns\n  full thinking output at $15/M on trivial tasks)\n- Send security-sensitive work to K3 (unproven, 3 days old)\n- Escalate to Fable 5 without naming why Sonnet 5\n  wasn't enough\n```"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "And the default in settings.json:"
+  },
+  {
+   "i": 36,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"model\": \"claude-sonnet-5\",\n  \"effortLevel\": \"medium\"\n}\n\n```"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Drop both in and the choice stops being a per-task decision. The cheap path is the default path, and escalation needs a stated reason."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "## Where each one honestly stands"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "The credibility check, because every launch thread oversells:"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "- Sonnet 5 trails Opus 4.8 on the hardest agentic coding (roughly 63% vs 69%), which is invisible daily and real on the toughest changes. Everything else, it's the value king"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "- K3's benchmarks are self-reported, independent evals are still landing, and Moonshot's own blog admits it trails Fable 5 and GPT-5.6 Sol overall. Respect a vendor that prints its own gap, but price that honesty in"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "- Fable 5 is the strongest model here and the only one you'll now pay premium for. The question is never \"is it better\", it's \"is this task worth 3-5x the tokens\""
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "## The catches, one per model"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "- Sonnet 5: the high-effort trap. Maxed-out effort can cost more than Opus at comparable reasoning while delivering slightly less. High effort is for the middle band of difficulty, not the ceiling"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "- Kimi K3: max-only reasoning at launch. Low and high effort modes come later, so every request burns full thinking output at $15/M. Short tasks are quietly expensive, keep them off K3 for now"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "- Fable 5: the safeguard reroute. Security-flavored requests can silently downgrade to Opus 4.8 mid-session with a notice. If output quality suddenly drops on one request, check whether you got rerouted before blaming the model"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "## Common mistakes"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "- Picking one model for everything. The whole opportunity of July 2026 is that the three are priced for different jobs. Monogamy is the expensive option"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "- Letting the Fable window close on quick questions. Half your weekly limit on the strongest model, ending Sunday, spent on things Sonnet 5 does fine. That's the single most common waste right now"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "- Judging K3 on day-3 vibes. Max-only effort makes it look slow and chatty on small tasks. Test it on the work it's built for: heavy context, high volume"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "- Ignoring the September cliff. Sonnet 5 at $2/$10 is a limited-time price that feels permanent. Batch jobs pushed past August 31 cost 50% more for no reason"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "- Waiting for the dust to settle. The dust is the opportunity. By the time independent benchmarks bless a winner, the intro prices and free windows are gone"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "## The 10-minute setup"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "1. Confirm Fable 5 is still free on your plan and queue tonight's heavy job (3 min)"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "1. Set Sonnet 5 as default with medium effort in settings.json (2 min)"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "1. Paste the routing rules block from this article into CLAUDE.md (3 min)"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "1. Set two reminders: July 27 for K3 weights, August 31 for the Sonnet price cliff (2 min)"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Three models, three clocks, one weekend where the timing is entirely in your favor. It won't be by August."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Thanks for reading!"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "I share daily notes on AI & vibe coding in my Telegram channel: https://t.me/zodchixquant 🧠"
+  }
+ ]
+}

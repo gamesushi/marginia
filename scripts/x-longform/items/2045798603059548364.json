@@ -1,0 +1,486 @@
+{
+ "id": "2045798603059548364",
+ "title": "Imagine if naked people were stupider. It turns out, naked models actually are.",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Sorry, not that kind of naked model. But the disappointment you're feeling right now? That's exactly how Kyle Kingsbury feels about LLMs."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Kyle Kingsbury is one of the best systems engineers alive. His [Jepsen](https://jepsen.io/) project spent a decade methodically proving that distributed databases didn't work as advertised. That CockroachDB, MongoDB, Redis, and dozens of others made consistency guarantees they couldn't keep. He published the results, the vendors fixed the bugs, and the entire industry got more honest. Jepsen is a masterwork of applied skepticism."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Last week he published a 32-page essay called [\"The Future of Everything is Lies, I Guess: Bullshit About Bullshit Machines.\"](https://aphyr.com/data/posts/411/the-future-of-everything-is-lies.pdf) It's beautifully written, deeply researched, genuinely funny, and wrong about the most important thing."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "His observations are correct. His conclusion is not."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "A note on scope: this essay addresses Kingsbury's technical claims: that LLMs are unreliable bullshit machines incapable of producing trustworthy output. His broader concerns about labor displacement, information ecology, and cultural impact are real, separate questions that deserve their own essays. I'm not dismissing them by not addressing them here. I'm addressing the architecture question: does model unreliability make useful systems impossible, or does it make them an engineering problem? I think it's the latter. Kingsbury's essay assumes the former. That's where we disagree."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "## Testing the engine on a bench"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Kingsbury's essay is structured as a catalogue of LLM failures. He asked Gemini to apply materials to a 3D bathroom rendering. It forgot the toilet and changed the room's shape. He asked Claude to do image-to-image transformation. It produced thousands of lines of JavaScript creating an incomprehensible garble of nonsense polygons. He asked ChatGPT to put white patches on a blue shirt. It changed the color, moved the patches, deleted them. He watched a colleague's LLM claim to download stock data and produce a graph of randomly generated numbers."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Every single one of these failures is real. I've seen failures like them. Everyone building with LLMs has. Kingsbury is not making anything up."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "But here's what's happening in each example: a human sits in front of a raw language model, types a request in natural language, and watches it fail."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "No skill file telling the model how to approach the task. No deterministic tool handling the parts that require precision. No resolver routing the request to the right capability. No harness managing context, enforcing safety, or constraining behavior."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "He's testing the engine on a bench and concluding that cars are unsafe."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "## The architecture question"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Some terms for readers who haven't read the [first essay in this series](https://x.com/garrytan/status/2042925773300908103). A skill file is a reusable markdown document that teaches the model how to approach a task — a procedure, not a prompt. A resolver is a routing table that tells the model which document to read for which task. Deterministic code is software that produces the same output every time — SQL queries, API calls, math — the parts the model should never touch. A harness is the thin conductor that runs the model in a loop, reads files, and manages context. Together: [thin harness, fat skills](https://x.com/garrytan/status/2042925773300908103)."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Kingsbury's central claim is that LLMs are \"bullshit machines.\" They confabulate, they're chaotic, they're vulnerable to manipulation, and they can't be trusted. He arrives at this by testing models in isolation, the way you'd test a function: input in, output out, evaluate the output."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "The people having Kingsbury's problems are the ones doing exactly this:  chatting with a raw model and expecting reliable output. The people who aren't having those problems built harnesses. Not because harnesses make the model trustworthy. Because harnesses make the system trustworthy, even when the model inside it is not."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Kingsbury knows the harness exists, incidentally. He cites the Claude Code source leak: 512,000 lines of engineering that Anthropic built around their own model. Even the makers of the best LLM in the world don't trust the model naked. They wrapped it in live repo context, prompt caching, purpose-built tools, session memory, and parallel sub-agents. That's 512,000 lines of evidence that model reliability is an engineering problem, not a philosophical one."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "But I want to be honest about something: 512,000 lines is not simple. The pattern I'll describe: skills, resolvers, deterministic code, testing— is conceptually clean. Robust implementation is real engineering. Harnesses fail. Skills encode wrong procedures. Verification layers are only as good as the invariants they check. The claim is not that harnesses make everything easy. The claim is that they turn model unreliability from a reason-to-stop into a problem-to-solve. That distinction matters."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "The stock data example is the clearest illustration. An LLM claimed to download stock prices and produced a graph. The data was random. Kingsbury presents this as evidence that LLMs lie. But what actually happened? Someone asked a language model (a text prediction machine) to fetch data from the internet. It can't fetch data from the internet. It has no tools. It has no HTTP client. It has no API keys. So it did what language models do: it produced text that looked like what a stock data response would look like."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "The fix isn't a better model. The fix is a deterministic tool: a function that actually calls a stock API, returns real numbers, and hands them to the model as context. The model never touches the data retrieval. It decides what to look up. The code decides how. Same input, same output, every time."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "That's the architecture I described in [\"Thin Harness, Fat Skills.\"](https://x.com/garrytan/status/2042925773300908103) Push intelligence up into skills. Push execution down into deterministic code. Keep the harness thin. When you do this, the class of failures Kingsbury describes becomes far less likely. Not because the model got smarter, but because the model was never asked to do something it can't do. Not all failures vanish. But the failure mode shifts from \"the model hallucinated\" to \"the skill was wrong\" or \"the tool had a bug.\"  And those are debuggable, testable, fixable problems. That's the difference between chaos and engineering."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "## The bathroom problem"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Take Kingsbury's bathroom example. He asked Gemini (a language model) to apply materials to a 3D rendering. Gemini isn't an image editor. It's not a 3D modeling tool. It's a text prediction system that has been given image capabilities as a bolted-on feature. Of course it forgot the toilet. Of course it changed the room's shape. It was playing improv with pixels."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "A properly harnessed system would handle this differently. The skill file would say: decompose the task into steps."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "- Step 1: identify every surface in the image (use a vision model)"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "- Step 2: for each surface, select the appropriate material (latent — the model decides)"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "- Step 3: apply the material using a deterministic image processing tool (code — Pillow, OpenCV, a Blender script)"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "- Step 4: verify the output geometry matches the input geometry (deterministic comparison)"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "The model does the judgment. The code does the execution. The resolver routes between them. The harness orchestrates the sequence."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Would this always work? No. The skill might decompose the task wrong. The vision model might misidentify a surface. The deterministic comparison might have the wrong tolerance. These are real failure modes, and I've hit every one of them. But they're debuggable failure modes — you can find the step that went wrong, fix it, and run it again. Kingsbury's failures aren't debuggable because there's no system to debug. There's just a model playing improv."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "## Jagged doesn't mean broken"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "One of Kingsbury's best observations is the [\"jagged technology frontier\"](https://www.hbs.edu/ris/Publication%20Files/24-013_d9b45b68-9e74-42d6-a1c6-c72fb70c7571.pdf) — the idea that LLMs have irregular, unpredictable capability boundaries. They do multivariable calculus and fail simple word problems. They write essays and can't count letters."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "This is correct and important. But Kingsbury draws the wrong conclusion. He argues that the jagged frontier makes LLMs unsuitable for tasks requiring reliability. What it actually means is that you need routing."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "A resolver is a routing table for context. When task type X appears, load skill Y. When the task requires letter-counting, route it to code. A three-line Python function. When the task requires essay writing, route it to the model. When the task requires image editing, route it to a pipeline that combines both."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "The jagged frontier is an argument for harness engineering, not against AI. The irregularity is real. The solution is routing around it! You must put deterministic code where the model is weak and model judgment where the code can't reason. The resolver maps the territory."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "In my own system, I designed my OpenClaw's brain resolver to be [80 lines of markdown](https://x.com/garrytan/status/2044479509874020852), in a numbered decision tree that routes every piece of knowledge to the right directory. When we didn't have it, skills made their own filing decisions and 10 out of 13 were wrong. When we added it, misfilings dropped to zero. The model didn't get smarter. The routing got explicit."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "## Chaos is an argument for constraints"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Kingsbury argues that LLMs are chaotic systems. They're sensitive to small input perturbations, vulnerable to adversarial manipulation, unpredictable in behavior. He's right. Rephrasing a question changes the answer. Rearranging sentences changes the output. Invisible Unicode characters can hijack behavior."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "He presents this as a fundamental problem. It is! If you're feeding raw, unstructured input to a naked model."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "But it's doesn't have to be if you're constraining the input through skill files."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "A skill file is a structured markdown document that defines the procedure. It tells the model what to read, what to consider, what format to output, and what constraints to observe. The input to the model isn't \"fix this image\" — it's a 200-line document that says: here's the task, here's the process, here's what good output looks like, here are the tools you have, here are the ones you don't, here's what to do if you're uncertain."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Structured input through a skill file is dramatically less chaotic than freeform natural language. The skill constrains the trajectory. It doesn't eliminate chaos (nothing does in a stochastic system) but it channels it, the way banks channel a river. Kingsbury is right that unbanked rivers flood. That's not an argument against rivers. It's an argument for banks."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "## The reasoning red herring"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Kingsbury makes a clever point about \"reasoning\" models. He notes that chain-of-thought traces (the stream-of-consciousness text that models emit while \"thinking\") are \"essentially LLMs writing fanfic about themselves.\" He cites [Anthropic's finding](https://www.anthropic.com/research/reasoning-models-dont-say-think) that Claude's chain-of-thought traces don't reliably reflect its actual reasoning process."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "This is true and irrelevant. The chain-of-thought trace is the scratchpad, not the product. When a human does long division, the intermediate steps on paper aren't a truthful record of their neuronal activity — they're a tool for organizing the computation. Nobody evaluates a mathematician by the beauty of their scratch work."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "What matters is the output. Does the system (model plus harness plus tools) produce correct, verifiable results? That's the testable question. Kingsbury doesn't test it, because he doesn't build the system."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "He evaluates the scratchpad instead of the answer."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "## We don't know why aspirin works either"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Near the end of his essay, Kingsbury observes that \"we don't really know why transformer models have been so successful, or how to make them better.\" This is true. It's also true of aspirin (the mechanism of action wasn't fully understood until the 1970s), general anesthesia (still incompletely understood), and bicycle stability (the gyroscopic theory was wrong — it was definitively explained only in 2011)."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Practical utility doesn't require theoretical completeness. Engineering can proceed while research continues, which is how it always has."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "We didn't stop prescribing aspirin while waiting for the 1971 mechanism paper. We didn't ground planes while debating exactly why wings generate lift. The question isn't whether we understand the mechanism. The question is whether we can build reliable systems with the capabilities that exist, test them rigorously, and improve them as understanding deepens. Kingsbury implicitly assumes that incomplete understanding means we can't build. The entire history of engineering says otherwise."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "## What Jepsen would actually find"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "Here's the irony. Kingsbury's Jepsen methodology is exactly the right approach for AI systems. But it is just applied to the wrong layer."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Jepsen tests databases by injecting failures and checking invariants. It doesn't test the CPU. It doesn't test the operating system. It tests the database — the full system, under stress, against its own claims. When CockroachDB claimed linearizable consistency, Jepsen injected network partitions and checked whether the claim held."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Apply the same methodology to AI systems and the targets are obvious. Don't test whether the model hallucinates! Of course it does. Test whether the system hallucinates:"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "- Does the harness prevent hallucinated data from reaching the user?"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "- Does the skill file route the task to deterministic code where precision matters?"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "- Does the resolver fire for the right inputs?"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "- Does the entity propagation complete?"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "These are testable claims. We test them."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "- Unit tests for deterministic code."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "- Integration tests for pipeline correctness."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "- [Resolver trigger evals](https://x.com/garrytan/status/2044479509874020852) for routing accuracy."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "- LLM-as-judge evals for output quality."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "- End-to-end tests for the full pipeline."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "The testing pyramid for agent systems exists. It's just not what Kingsbury tested. He tested the raw model, which is like running Jepsen against the bare filesystem instead of the database."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "## The aesthetics of truth"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "Let me address Kingsbury's deepest argument, the one that most readers will feel even if they can't articulate it. LLMs don't produce truth. They produce text that looks like truth. The aesthetics of truth-telling without the epistemological grounding. They are, in the philosophical sense that Harry Frankfurt defined, bullshit machines: systems indifferent to the truth-value of their output."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "This is correct. And it's precisely why the architecture matters."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "A naked model produces plausible text. A harnessed system produces verified text."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "1. The skill file says \"check your work against the source data.\""
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "1. The deterministic code says \"compare this output to the ground truth and reject if it diverges.\""
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "1. The model produces a draft."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "1. The system produces a verified result."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "1. The gap between plausible and verified is exactly the gap that harness engineering fills."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "But here's the part Kingsbury misses entirely: the quality of the verification depends on the quality of the skill file. And the skill file is written by a human, who is the founder, the developer, or the prompt writer."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "This is why open source matters so much. A closed-source agent can never let you write the skill that verifies its output, because legalism and safetyism prevent the kind of deep customization that real verification requires. You need to be able to say: \"here is my schema, here are my invariants, here is what correct looks like in my domain, now verify against that.\" You can't do that through an API that guards its system prompt."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "The epistemological problem is real. The solution is open harnesses where the user controls the verification layer. Not trust. Engineering."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "This is exactly what my YC partner and friend Pete Koomen talks about in [AI Horseless Carriages](https://koomen.dev/essays/horseless-carriages/). The user must write their prompt, otherwise we'll be slaves to a system prompt that we can't see."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "## Cars"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "At the end of his essay, Kingsbury compares AI to the automobile. He asks the reader to consider not how fast cars are, but what they did to cities.  His answer? Sprawl, lead poisoning, bulldozed communities, car dependency. It's a good metaphor."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "But he draws exactly the wrong lesson from it. We didn't solve car problems by being skeptical of engines. We solved them with engineering: seatbelts, crumple zones, catalytic converters, traffic lights, highway design, fuel injection, ABS, airbags, emissions standards. Every decade brought new engineering that made the system safer, more efficient, and more useful — not by making the engine smarter, but by building better systems around it."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Skepticism about engines never saved a life. Engineering the chassis did."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "That's the answer to Kingsbury's essay. Not \"be careful.\" Not \"these machines are liars.\""
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "The answer is:"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "- Build the system."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "- Write the skills."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "- Test the code."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "- Route with resolvers."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "- Make the deterministic parts deterministic."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "- Make the latent (model) parts constrained."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "- Test the system, not the model."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "- And when the system fails — because it will — debug the step that broke, fix the skill, and run it again."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Kingsbury is right that naked models are unreliable. He is right that they confabulate, that they're chaotic, that they produce the aesthetics of truth rather than truth itself. Where he goes wrong is in treating these properties as verdicts rather than constraints. The model is unreliable. The system doesn't have to be."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "The model is the engine. The harness is the car. Build the car."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "--"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "I open-sourced the architecture described in this series. [GBrain](https://github.com/garrytan/gbrain) is the knowledge layer to let you build your own personal OpenClaw/Hermes Agent that does work for you. [GStack](https://github.com/garrytan/gstack) is the skill layer to go fast with Claude Code."
+  }
+ ]
+}

@@ -1,0 +1,1386 @@
+{
+ "id": "2016251900249964865",
+ "title": "The RAG Obituary: Killed by Agents, Buried by Context Windows",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "As I wrote in Oct 2025, after three years of building, optimizing, and scaling LLMs with retrieval-augmented generation (RAG) systems, I believe we’re witnessing the twilight of traditional RAG-based architectures especially ones relying on embeddings. As context windows explode and agent-based architectures mature, my controversial opinion is that the current RAG infrastructure we spent so much time building and optimizing is on the decline."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "I’ve been working in AI and search for a decade. First building Doctrine, the largest European legal search engine and now building @fintool an AI-powered financial research platform that helps institutional investors analyze companies, screen stocks, and make investment decisions."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "The Rise of Retrieval-Augmented Generation"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "In late 2022, ChatGPT took the world by storm. People started endless conversations, delegating crucial work only to realize that the underlying model, GPT-3.5 could only handle 4,096 tokens... roughly six pages of text!"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "The AI world faced a fundamental problem: how do you make an intelligent system work with knowledge bases that are orders of magnitude larger than what it can read at once?"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "The answer became Retrieval-Augmented Generation (RAG), an architectural pattern that would dominate AI for the next three years."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "## The Mathematical Reality of Early LLMs"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "GPT-3.5 could handle 4,096 token and the next model GPT-4 doubled it to 8,192 tokens, about twelve pages. This wasn’t just inconvenient; it was architecturally devastating."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Consider the numbers: A single SEC 10-K filing contains approximately 51,000 tokens (130+ pages)."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "With 8,192 tokens, you could see less than 16% of a 10-K filing. It’s like reading a financial report through a keyhole!"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "## The RAG Architecture: A Technical Deep Dive"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "RAG emerged as an elegant solution borrowed directly from search engines. Just as Google displays 10 blue links with relevant snippets for your query, RAG retrieves the most pertinent document fragments and feeds them to the LLM for synthesis."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "The core idea is beautifully simple: if you can’t fit everything in context, find the most relevant pieces and use those. It turns LLMs into sophisticated search result summarizers."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Basically, LLMs can’t read the whole book but they can know who dies at the end; convenient!"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "## The Chunking Challenge"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Long documents need to be chunked into pieces and it’s when problems start. Those digestible pieces are typically 400-1,000 tokens each which is basically 300-750 words."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "The problem? It isn’t as simple as cutting every 500 words."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Consider chunking a typical SEC 10-K annual report. The document has a complex hierarchical structure:"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "- Item 1: Business Overview (10-15 pages)"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "- Item 1A: Risk Factors (20-30 pages)"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "- Item 7: Management’s Discussion and Analysis (30-40 pages)"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "- Item 8: Financial Statements (40-50 pages)"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "After naive chunking at 500 tokens, critical information gets scattered:"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "- Revenue recognition policies split across 3 chunks"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "- A risk factor explanation broken mid-sentence"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "- Financial table headers separated from their data"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "- MD&A narrative divorced from the numbers it’s discussing"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "If you search for “revenue growth drivers,” you might get a chunk mentioning growth but miss the actual numerical data in a different chunk, or the strategic context from MD&A in yet another chunk!"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "At Fintool, we’ve developed sophisticated chunking strategies that go beyond naive text splitting:"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "- Hierarchical Structure Preservation: We maintain the nested structure from Item 1 (Business) down to sub-sections like geographic segments, creating a tree-like document representation"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "- Table Integrity: Financial tables are never split like income statements, balance sheets, and cash flow statements remain atomic units with headers and data together"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "- Cross-Reference Preservation: We maintain links between narrative sections and their corresponding financial data, preserving the “See Note X” relationships"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "- Temporal Coherence: Year-over-year comparisons and multi-period analyses stay together as single chunks"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "- Footnote Association: Footnotes remain connected to their referenced items through metadata linking"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Each chunk at Fintool is enriched with extensive metadata:"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "- Filing type (10-K, 10-Q, 8-K)"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "- Fiscal period and reporting date"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "- Section hierarchy (Item 7 > Liquidity > Cash Position)"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "- Table identifiers and types"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "- Cross-reference mappings"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "- Company identifiers (CIK, ticker)"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "- Industry classification codes"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "> This allows for more accurate retrieval but even our intelligent chunking can’t solve the fundamental problem: we’re still working with fragments instead of complete documents!"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Once you have the chunks, you need a way to search them. One way is to embed your chunks."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "## The Embedding and Retrieval Pipeline"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Each chunk is converted into a high‑dimensional vector (typically 1,536 dimensions in most embedding models). These vectors live in a space where, theoretically, similar concepts are close together."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "When a user asks a question, that question also becomes a vector. The system finds the chunks whose vectors are closest to the query vector using cosine similarity."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "> It’s elegant in theory and in practice, it’s a nightmare of edge cases."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Embedding models are trained on general text and struggle with specific terminologies. They find similarities but they can’t distinguish between “revenue recognition” (accounting policy) and “revenue growth” (business performance)."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "Consider that example: Query: “What is the company’s litigation exposure?"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "RAG searches for “litigation” and returns 50 chunks:"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "- Chunks 1-10: Various mentions of “litigation” in boilerplate risk factors"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "- Chunks 11-20: Historical cases from 2019 (already settled)"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "- Chunks 21-30: Forward-looking safe harbor statements"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "- Chunks 31-40: Duplicate descriptions from different sections"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "- Chunks 41-50: Generic “we may face litigation” warnings"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "What RAG Reports: $500M in litigation (from Legal Proceedings section)"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "What’s Actually There:"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "- $500M in Legal Proceedings (Item 3)"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "- $700M in Contingencies note (”not material individually”)"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "- $1B new class action in Subsequent Events"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "- $800M indemnification obligations (different section)"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "- $2B probable losses in footnotes (keyword “probable” not “litigation”)"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "The actual Exposure is $5.1B. 10x what RAG found. Oupsy! By late 2023, most builders realized pure vector search wasn’t enough."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "## Hybrid Search: The Complexity That Actually Works"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "Enter hybrid search: combine semantic search (embeddings) with the traditional keyword search (BM25). This is where things get interesting."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "BM25 (Best Matching 25) is a probabilistic retrieval model that excels at exact term matching. Unlike embeddings, BM25:"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "- Rewards Exact Matches: When you search for “EBITDA,” you get documents with “EBITDA,” not “operating income” or “earnings”"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "- Handles Rare Terms Better: Financial jargon like “CECL” (Current Expected Credit Losses) or “ASC 606” gets proper weight"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "- Document Length Normalization: Doesn’t penalize longer documents"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "- Term Frequency Saturation: Multiple mentions of “revenue” don’t overshadow other important terms"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "At Fintool, we’ve built a sophisticated hybrid search system:"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "1. Parallel Processing: We run semantic and keyword searches simultaneously"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "2. Dynamic Weighting: Our system adjusts weights based on query characteristics:"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "- Specific financial metrics? BM25 gets 70% weight"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "- Conceptual questions? Embeddings get 60% weight"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "- Mixed queries? 50/50 split with result analysis"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "3. Score Normalization: Different scoring scales are normalized using:"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "- Min-max scaling for BM25 scores"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "- Cosine similarity already normalized for embeddings"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "- Z-score normalization for outlier handling"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "So at the end the embeddings search and the keywords search retrieve chunks and the search engine combines them using Reciprocal Rank Fusion. RRF merges rankings so items that consistently appear near the top across systems float higher, even if no system put them at #1!"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "So now you think it’s done right? But hell no!"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "## The Reranking Bottleneck: RAG’s Dirty Secret"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "Here’s what nobody talks about: even after all that retrieval work, you’re not done. You need to rerank the chunks one more time to get a good retrieval and it’s not easy. Rerankers are ML models that take the search results and reorder them by relevance to your specific query limiting the number of chunks sent to the LLM."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "Not only LLMs are context poor, they also struggle when dealing with too much information. It’s vital to reduce the number of chunks sent to the LLM for the final answer."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "The Reranking Pipeline:"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "1. Initial search retrieval with embeddings + keywords gets you 100-200 chunks"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "2. Reranker ranks the top 10"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "3. Top 10 are fed to the LLM to answer the question"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Here is the challenge with reranking:"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "- Latency Explosion: Rerank adds between 300-2000ms per query. Ouch."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "- Cost Multiplication: it adds significant extra cost to every query. For instance, Cohere Rerank 3.5 costs $2.00 per 1,000 search units, making reranking expensive."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "- Context Limits: Rerankers typically handle few chunks (Cohere Rerank supports only 4096 tokens), so if you need to re-rank more than that, you have to split it into different parallel API calls and merge them!"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "- Another Model to Manage: One more API, one more failure point"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "Re-rank is one more step in a complex pipeline."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "## The Infrastructure Burden of Traditional RAG"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "What I find difficult with RAG is what I call the “cascading failure problem”."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "1. Chunking can fail (split tables) or be too slow (especially when you have to ingest and chunk gigabytes of data in real-time)"
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "2. Embedding can fail (wrong similarity)"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "3. BM25 can fail (term mismatch)"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "4. Hybrid fusion can fail (bad weights)"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "5. Reranking can fail (wrong priorities)"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "Each stage compounds the errors of the previous stage. Beyond the complexity of hybrid search itself, there’s an infrastructure burden that’s rarely discussed."
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "Running production Elasticsearch is not easy. You’re looking at maintaining TB+ of indexed data for comprehensive document coverage, which requires 128-256GB RAM minimum just to get decent performance."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "And the real nightmare comes with re-indexing. Every schema change forces a full re-indexing that takes 48-72 hours for large datasets. On top of that, you’re constantly dealing with cluster management, sharding strategies, index optimization, cache tuning, backup and disaster recovery, and version upgrades that regularly include breaking changes."
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "## The Fundamental Limitations of RAG for Complex Documents"
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "Here are some structural limitations:"
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "1. Context Fragmentation"
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "- Long documents are interconnected webs, not independent paragraphs"
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "- A single question might require information from 20+ documents"
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "- Chunking destroys these relationships permanently"
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "2. Semantic Search Fails on Numbers"
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "- “$45.2M” and “$45,200,000” have different embeddings"
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "- “Revenue increased 10%” and “Revenue grew by a tenth” rank differently"
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "- Tables full of numbers have poor semantic representations"
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "3. No Causal Understanding"
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "- RAG can’t follow “See Note 12” → Note 12 → Schedule K"
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "- Can’t understand that discontinued operations affect continuing operations"
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "- Can’t trace how one financial item impacts another"
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "4. The Vocabulary Mismatch Problem"
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "- Companies use different terms for the same concept"
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "- “Adjusted EBITDA” vs “Operating Income Before Special Items”"
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "5. Temporal Blindness"
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "- Can’t distinguish Q3 2024 from Q3 2023 reliably"
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "- Mixes current period with prior period comparisons"
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "- No understanding of fiscal year boundaries"
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "These aren’t minor issues. They’re fundamental limitations of the retrieval paradigm."
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "Three months ago I stumbled on an innovation on retrievial that blew my mind"
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "## The Emergence of Agentic Search - A New Paradigm"
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "In May 2025, Anthropic released Claude Code, an AI coding agent that works in the terminal. At first, I was surprised by the form factor. A terminal? Are we back in 1980? no UI?"
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "Back then, I was using Cursor, a product that excelled at traditional RAG especially with embeddings. I gave it access to my codebase to embed my files and Cursor ran a search accross my codebase before answering my query. Life was good. But when testing Claude Code, one thing stood out:"
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "> It was better and faster and not because their RAG was better but because there was no RAG."
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "How Claude Code Search Works"
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "Instead of a complex pipeline of chunking, embedding, and searching, Claude Code uses direct filesystem tools:"
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "1. Grep (Ripgrep)"
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "- Lightning-fast regex search through file contents"
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "- No indexing required. It searches live files instantly"
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "- Full regex support for precise pattern matching"
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "- Can filter by file type or use glob patterns"
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "- Returns exact matches with context lines"
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "2. Glob"
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "- Direct file discovery by name patterns"
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "-"
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "files like `**/*.py` or `src/**/*.ts` instantly"
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "- Returns files sorted by modification time (recency bias)"
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "- Zero overhead—just filesystem traversal"
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "3. Task Agents"
+  },
+  {
+   "i": 153,
+   "kind": "text",
+   "text": "- Autonomous multi-step exploration"
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "- Handle complex queries requiring investigation"
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "- Combine multiple search strategies adaptively"
+  },
+  {
+   "i": 156,
+   "kind": "text",
+   "text": "- Build understanding incrementally"
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "- Self-correct based on findings"
+  },
+  {
+   "i": 158,
+   "kind": "text",
+   "text": "By the way, Grep was invented in 1973. It’s so... primitive. And that’s the genius of it!!"
+  },
+  {
+   "i": 159,
+   "kind": "text",
+   "text": "Claude Code doesn’t retrieve. It investigates:"
+  },
+  {
+   "i": 160,
+   "kind": "text",
+   "text": "- Runs multiple searches in parallel (Grep + Glob simultaneously)"
+  },
+  {
+   "i": 161,
+   "kind": "text",
+   "text": "- Starts broad, then narrows based on discoveries"
+  },
+  {
+   "i": 162,
+   "kind": "text",
+   "text": "- Follows references and dependencies naturally"
+  },
+  {
+   "i": 163,
+   "kind": "text",
+   "text": "- No embeddings, no similarity scores, no reranking"
+  },
+  {
+   "i": 164,
+   "kind": "text",
+   "text": "It’s simple, it’s fast and it’s based on a new assumption that LLMs will go from context poor to context rich."
+  },
+  {
+   "i": 165,
+   "kind": "text",
+   "text": "Claude Code proved that with sufficient context and intelligent navigation, you don’t need RAG at all. The agent can:"
+  },
+  {
+   "i": 166,
+   "kind": "text",
+   "text": "- Load entire files or modules directly"
+  },
+  {
+   "i": 167,
+   "kind": "text",
+   "text": "- Follow cross-references in real-time"
+  },
+  {
+   "i": 168,
+   "kind": "text",
+   "text": "- Understand structure and relationships"
+  },
+  {
+   "i": 169,
+   "kind": "text",
+   "text": "- Maintain complete context throughout investigation"
+  },
+  {
+   "i": 170,
+   "kind": "text",
+   "text": "As you can see in this quick [benchmark](https://rlancemartin.github.io/2025/04/03/vibe-code/) by @RLanceMartin, a simple TXT file with urls+description outperforms complex RAG. Ouch. That’s a paradigm shift; [LLMs eat the RAG scaffolding for breakfast](https://www.nicolasbustamante.com/p/llms-eat-scaffolding-for-breakfast)."
+  },
+  {
+   "i": 172,
+   "kind": "text",
+   "text": "This isn’t just better than RAG. It’s a fundamentally different paradigm. And what works for code can work for any long documents that are not coding files."
+  },
+  {
+   "i": 174,
+   "kind": "text",
+   "text": "## The Context Revolution: From Scarcity to Abundance"
+  },
+  {
+   "i": 175,
+   "kind": "text",
+   "text": "The context window explosion made Claude Code possible:"
+  },
+  {
+   "i": 176,
+   "kind": "text",
+   "text": "2022-2025 Context-Poor Era:"
+  },
+  {
+   "i": 177,
+   "kind": "text",
+   "text": "- GPT-4: 8K tokens (~12 pages)"
+  },
+  {
+   "i": 178,
+   "kind": "text",
+   "text": "- GPT-4-32k: 32K tokens (~50 pages)"
+  },
+  {
+   "i": 179,
+   "kind": "text",
+   "text": "2025 and beyond Context Revolution:"
+  },
+  {
+   "i": 180,
+   "kind": "text",
+   "text": "- Claude Sonnet 4: 200k tokens (~700 pages)"
+  },
+  {
+   "i": 181,
+   "kind": "text",
+   "text": "- Gemini 2.5: 1M tokens (~3,000 pages)"
+  },
+  {
+   "i": 182,
+   "kind": "text",
+   "text": "- Grok 4-fast: 2M tokens (~6,000 pages)"
+  },
+  {
+   "i": 183,
+   "kind": "text",
+   "text": "At 2M tokens, you can fit an entire year of SEC filings for most companies."
+  },
+  {
+   "i": 185,
+   "kind": "text",
+   "text": "The trajectory is even more dramatic: we’re likely heading toward 10M+ context windows by 2027, with Sam Altman hinting at billions of context tokens on the horizon. This represents a fundamental shift in how AI systems process information. Equally important, attention mechanisms are rapidly improving."
+  },
+  {
+   "i": 186,
+   "kind": "text",
+   "text": "> LLMs are becoming far better at maintaining coherence and focus across massive context windows without getting “lost” in the noise."
+  },
+  {
+   "i": 187,
+   "kind": "text",
+   "text": "## The Claude Code Insight: Why Context Changes Everything"
+  },
+  {
+   "i": 188,
+   "kind": "text",
+   "text": "Claude Code demonstrated that with enough context, search becomes navigation:"
+  },
+  {
+   "i": 189,
+   "kind": "text",
+   "text": "- No need to retrieve fragments when you can load complete files"
+  },
+  {
+   "i": 190,
+   "kind": "text",
+   "text": "- No need for similarity when you can use exact matches"
+  },
+  {
+   "i": 191,
+   "kind": "text",
+   "text": "- No need for reranking when you follow logical paths"
+  },
+  {
+   "i": 192,
+   "kind": "text",
+   "text": "- No need for embeddings when you have direct access"
+  },
+  {
+   "i": 193,
+   "kind": "text",
+   "text": "It’s mind-blowing. LLMs are getting really good at agentic behaviors meaning they can organize their work into tasks to accomplish an objective."
+  },
+  {
+   "i": 194,
+   "kind": "text",
+   "text": "Here’s what tools like ripgrep bring to the search table:"
+  },
+  {
+   "i": 195,
+   "kind": "text",
+   "text": "- No Setup: No index. No overhead. Just point and search."
+  },
+  {
+   "i": 196,
+   "kind": "text",
+   "text": "- Instant Availability: New documents are searchable the moment they hit the filesystem (no indexing latency!)"
+  },
+  {
+   "i": 197,
+   "kind": "text",
+   "text": "- Zero Maintenance: No clusters to manage, no indices to optimize, no RAM to provision"
+  },
+  {
+   "i": 198,
+   "kind": "text",
+   "text": "- Blazing Fast: For a 100K line codebase, Elasticsearch needs minutes to index. Ripgrep searches it in milliseconds with zero prep."
+  },
+  {
+   "i": 199,
+   "kind": "text",
+   "text": "- Cost: $0 infrastructure cost vs a lot of $$$ for Elasticsearch"
+  },
+  {
+   "i": 200,
+   "kind": "text",
+   "text": "So back to our previous example on SEC filings. An agent can SEC filing structure intrinsically:"
+  },
+  {
+   "i": 201,
+   "kind": "text",
+   "text": "- Hierarchical Awareness: Knows that Item 1A (Risk Factors) relates to Item 7 (MD&A)"
+  },
+  {
+   "i": 202,
+   "kind": "text",
+   "text": "- Cross-Reference Following: Automatically traces “See Note 12” references"
+  },
+  {
+   "i": 203,
+   "kind": "text",
+   "text": "- Multi-Document Coordination: Connects 10-K, 10-Q, 8-K, and proxy statements"
+  },
+  {
+   "i": 204,
+   "kind": "text",
+   "text": "- Temporal Analysis: Compares year-over-year changes systematically"
+  },
+  {
+   "i": 205,
+   "kind": "text",
+   "text": "For searches across thousands of companies or decades of filings, it might still use hybrid search, but now as a tool for agents:"
+  },
+  {
+   "i": 206,
+   "kind": "text",
+   "text": "- Initial broad search using hybrid retrieval"
+  },
+  {
+   "i": 207,
+   "kind": "text",
+   "text": "- Agent loads full documents for top results"
+  },
+  {
+   "i": 208,
+   "kind": "text",
+   "text": "- Deep analysis within full context"
+  },
+  {
+   "i": 209,
+   "kind": "text",
+   "text": "- Iterative refinement based on findings"
+  },
+  {
+   "i": 210,
+   "kind": "text",
+   "text": "My guess is traditional RAG is now a search tool among others and that agents will always prefer grep and reading the whole file because they are context rich and can handle long-running tasks."
+  },
+  {
+   "i": 211,
+   "kind": "text",
+   "text": "Consider our $6.5B lease obligation question as an example:"
+  },
+  {
+   "i": 212,
+   "kind": "text",
+   "text": "Step 1: Find “lease” in main financial statements"
+  },
+  {
+   "i": 213,
+   "kind": "text",
+   "text": "→ Discovers “See Note 12”"
+  },
+  {
+   "i": 214,
+   "kind": "text",
+   "text": "Step 2: Navigate to Note 12"
+  },
+  {
+   "i": 215,
+   "kind": "text",
+   "text": "→ Finds “excluding discontinued operations (Note 23)”"
+  },
+  {
+   "i": 216,
+   "kind": "text",
+   "text": "Step 3: Check Note 23"
+  },
+  {
+   "i": 217,
+   "kind": "text",
+   "text": "→ Discovers $2B additional obligations"
+  },
+  {
+   "i": 218,
+   "kind": "text",
+   "text": "Step 4: Cross-reference with MD&A"
+  },
+  {
+   "i": 219,
+   "kind": "text",
+   "text": "→ Identifies management’s explanation and adjustments"
+  },
+  {
+   "i": 220,
+   "kind": "text",
+   "text": "Step 5: Search for “subsequent events”"
+  },
+  {
+   "i": 221,
+   "kind": "text",
+   "text": "→ Finds post-balance sheet $500M lease termination"
+  },
+  {
+   "i": 222,
+   "kind": "text",
+   "text": "Final answer: $5B continuing + $2B discontinued - $500M terminated = $6.5B"
+  },
+  {
+   "i": 223,
+   "kind": "text",
+   "text": "The agent follows references like a human analyst would. No chunks. No embeddings. No reranking. Just intelligent navigation."
+  },
+  {
+   "i": 224,
+   "kind": "text",
+   "text": "Basically, RAG is like a research assistant with perfect memory but no understanding:"
+  },
+  {
+   "i": 225,
+   "kind": "text",
+   "text": "- “Here are 50 passages that mention debt”"
+  },
+  {
+   "i": 226,
+   "kind": "text",
+   "text": "- Can’t tell you if debt is increasing or why"
+  },
+  {
+   "i": 227,
+   "kind": "text",
+   "text": "- Can’t connect debt to strategic changes"
+  },
+  {
+   "i": 228,
+   "kind": "text",
+   "text": "- Can’t identify hidden obligations"
+  },
+  {
+   "i": 229,
+   "kind": "text",
+   "text": "- Just retrieves text, doesn’t comprehend relationships"
+  },
+  {
+   "i": 230,
+   "kind": "text",
+   "text": "Agentic search is like a forensic accountant:"
+  },
+  {
+   "i": 231,
+   "kind": "text",
+   "text": "- Follows the money systematically"
+  },
+  {
+   "i": 232,
+   "kind": "text",
+   "text": "- Understands accounting relationships (assets = liabilities + equity)"
+  },
+  {
+   "i": 233,
+   "kind": "text",
+   "text": "- Identifies what’s missing or hidden"
+  },
+  {
+   "i": 234,
+   "kind": "text",
+   "text": "- Connects dots across time periods and documents"
+  },
+  {
+   "i": 235,
+   "kind": "text",
+   "text": "- Challenges management assertions with data"
+  },
+  {
+   "i": 236,
+   "kind": "text",
+   "text": "## Why Agentic Search Represents the Future"
+  },
+  {
+   "i": 237,
+   "kind": "text",
+   "text": "1. Increasing Document Complexity"
+  },
+  {
+   "i": 238,
+   "kind": "text",
+   "text": "- Documents are becoming longer and more interconnected"
+  },
+  {
+   "i": 239,
+   "kind": "text",
+   "text": "- Cross-references and external links are proliferating"
+  },
+  {
+   "i": 240,
+   "kind": "text",
+   "text": "- Multiple related documents need to be understood together"
+  },
+  {
+   "i": 241,
+   "kind": "text",
+   "text": "- Systems must follow complex trails of information"
+  },
+  {
+   "i": 242,
+   "kind": "text",
+   "text": "2. Structured Data Integration"
+  },
+  {
+   "i": 243,
+   "kind": "text",
+   "text": "- More documents combine structured and unstructured data"
+  },
+  {
+   "i": 244,
+   "kind": "text",
+   "text": "- Tables, narratives, and metadata must be understood together"
+  },
+  {
+   "i": 245,
+   "kind": "text",
+   "text": "- Relationships matter more than isolated facts"
+  },
+  {
+   "i": 246,
+   "kind": "text",
+   "text": "- Context determines meaning"
+  },
+  {
+   "i": 247,
+   "kind": "text",
+   "text": "3. Real-Time Requirements"
+  },
+  {
+   "i": 248,
+   "kind": "text",
+   "text": "- Information needs instant processing"
+  },
+  {
+   "i": 249,
+   "kind": "text",
+   "text": "- No time for re-indexing or embedding updates"
+  },
+  {
+   "i": 250,
+   "kind": "text",
+   "text": "- Dynamic document structures require adaptive approaches"
+  },
+  {
+   "i": 251,
+   "kind": "text",
+   "text": "- Live data demands live search"
+  },
+  {
+   "i": 252,
+   "kind": "text",
+   "text": "4. Cross-Document Understanding"
+  },
+  {
+   "i": 253,
+   "kind": "text",
+   "text": "Modern analysis requires connecting multiple sources:"
+  },
+  {
+   "i": 254,
+   "kind": "text",
+   "text": "- Primary documents"
+  },
+  {
+   "i": 255,
+   "kind": "text",
+   "text": "- Supporting materials"
+  },
+  {
+   "i": 256,
+   "kind": "text",
+   "text": "- Historical versions"
+  },
+  {
+   "i": 257,
+   "kind": "text",
+   "text": "- Related filings"
+  },
+  {
+   "i": 258,
+   "kind": "text",
+   "text": "RAG treats each document independently. Agentic search builds cumulative understanding."
+  },
+  {
+   "i": 259,
+   "kind": "text",
+   "text": "5. Precision Over Similarity"
+  },
+  {
+   "i": 260,
+   "kind": "text",
+   "text": "- Exact information matters more than similar content"
+  },
+  {
+   "i": 261,
+   "kind": "text",
+   "text": "- Following references beats finding related text"
+  },
+  {
+   "i": 262,
+   "kind": "text",
+   "text": "- Structure and hierarchy provide crucial context"
+  },
+  {
+   "i": 263,
+   "kind": "text",
+   "text": "- Navigation beats retrieval"
+  },
+  {
+   "i": 264,
+   "kind": "text",
+   "text": "The evidence is becoming clear. While RAG served us well in the context-poor era, agentic search represents a fundamental evolution. The potential benefits of agentic search are compelling:"
+  },
+  {
+   "i": 265,
+   "kind": "text",
+   "text": "- Elimination of hallucinations from missing context"
+  },
+  {
+   "i": 266,
+   "kind": "text",
+   "text": "- Complete answers instead of fragments"
+  },
+  {
+   "i": 267,
+   "kind": "text",
+   "text": "- Faster insights through parallel exploration"
+  },
+  {
+   "i": 268,
+   "kind": "text",
+   "text": "- Higher accuracy through systematic navigation"
+  },
+  {
+   "i": 269,
+   "kind": "text",
+   "text": "- Massive infrastructure cost reduction"
+  },
+  {
+   "i": 270,
+   "kind": "text",
+   "text": "- Zero index maintenance overhead"
+  },
+  {
+   "i": 271,
+   "kind": "text",
+   "text": "The key insight? Complex document analysis (whether code, financial filings, or legal contracts) isn’t about finding similar text. It’s about understanding relationships, following references, and maintaining precision."
+  },
+  {
+   "i": 272,
+   "kind": "text",
+   "text": "The combination of large context windows and intelligent navigation delivers what retrieval alone never could."
+  },
+  {
+   "i": 273,
+   "kind": "text",
+   "text": "RAG was a clever workaround for a context-poor era. It helped us bridge the gap between tiny windows and massive documents, but it was always a band-aid. The future won’t be about splitting documents into fragments and juggling embeddings. It will be about agents that can navigate, reason, and hold entire corpora in working memory."
+  },
+  {
+   "i": 274,
+   "kind": "text",
+   "text": "> The next decade of AI search will belong to systems that read and reason end-to-end. Retrieval isn’t dead but traditional RAG has just been demoted."
+  },
+  {
+   "i": 276,
+   "kind": "text",
+   "text": "## The Future: Desktop Agents and the Bitter Lesson of Simplicity"
+  },
+  {
+   "i": 277,
+   "kind": "text",
+   "text": "Today's state of the art is agents running sandboxes in the cloud with a mounted filesystem they can navigate ([see my article on the topic](https://x.com/nicbstme/status/2015174818497437834?s=20)). Manus and Claude ai are good examples of top notch applications in the field."
+  },
+  {
+   "i": 278,
+   "kind": "text",
+   "text": "Tomorrow's paradigm is software running directly on your desktop that accesses your local filesystem."
+  },
+  {
+   "i": 279,
+   "kind": "text",
+   "text": "For instance, @felixrieseberg's Claude Cowork runs inside an isolated virtual machine using Apple's Virtualization Framework with a custom Linux filesystem."
+  },
+  {
+   "i": 280,
+   "kind": "text",
+   "text": "It reads files to understand context, creates new documents when needed, reorganizes existing ones based on content rather than arbitrary naming conventions. As you can see it doesn't index, chunk, or embed documents."
+  },
+  {
+   "i": 281,
+   "kind": "text",
+   "text": "Some database vendors have obvious commercial interests in keeping the embedding/vector infrastructure relevant, but my guess is that it is not needed for most applications and it's clearly not where desktop app are going (but again, I can be wrong!)"
+  },
+  {
+   "i": 282,
+   "kind": "text",
+   "text": "Also regarding legal and compliance, the simplest approach will win."
+  },
+  {
+   "i": 283,
+   "kind": "text",
+   "text": "This is the bitter lesson of agents today: simplicity wins. Grep invented in 1973 outperforms trillion-parameter embedding models when paired with an intelligent navigator. A filesystem mount beats a vector database. Direct file access beats similarity search. The most sophisticated RAG pipeline in the world cannot compete with an agent that simply reads the whole document and follows the references."
+  },
+  {
+   "i": 285,
+   "kind": "text",
+   "text": "We are entering the post-retrieval age. The winners will not be the ones who maintain the biggest vector databases, but the ones who design the smartest agents to traverse abundant context and connect meaning across documents. In hindsight, RAG will look like training wheels. Useful, necessary, but temporary."
+  }
+ ]
+}

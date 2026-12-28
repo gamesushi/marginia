@@ -1,0 +1,91 @@
+{
+ "id": "2135785481103090090",
+ "title": "How to build your own family archive with AI",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Every family has a story nobody can quite remember. The answers are sitting in church books, ship manifests, census pages and gravestones, scanned and online, mostly for free. AI agents can now read them for you: the old handwriting, the Latin, the German, the Polish."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "This prompt does a few things:"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "1. It researches public archives that the world began digitizing over the past few decades."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "1. It defines verification criteria. Every discovery is unproven by default. The model must prove the relationship is real."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "1. It presents discoveries to you with its proof."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "1. It builds an interactive personal site for your to browse the archive"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "This will take time, and it may be shallower at first than you hope."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "The model is conservative: a family archive full of ancestors that aren't actually yours is worse than none. The point is to find the real records and learn the real stories."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "It also entirely depends on how much of your ancestor's information exists online. That will vary by country, society, and religion."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Here's the prompt I use. To run it:"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "1. Open a coding agent that has browser access (Claude Code or Codex) in a new, empty folder."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "1. Fill in the \"What I know\" section. Ask your parents and grandparents first: one sentence from them can unlock a whole line."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "1. Paste it in. When it hits a sign-in page, sign in yourself. See what it finds first. Have it keep going for a couple generations before you set it on a /goal loop."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "You will want at a ChatGPT Pro, or Claude Max plan. It will use a lot of tokens."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "# THE PROMPT"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "> You're my family historian. Build a private family-history archive for me in this folder, then research my ancestry as far back as the records allow..\n\nWHAT I KNOW\n- Me: [name], born [year] in [place]\n- Parents: [names, surnames, birth years, places]\n- Grandparents: [what you know, even partial]\n- Family stories and tips: [e.g. \"great-grandpa changed his name\", \"came from near Palermo\", \"Mennonites from Germany\"]\n\nRESEARCH RULES\n1. No fact without a source. Never invent a record, an archive reference or a citation. If you didn't see it, it isn't in the tree.\n2. Every discovery is unproven by default. Grade every link Proven, Probable, Possible, Unresolved or Disproven, and say why. A family archive full of ancestors that aren't actually mine is worse than none. An index, its transcription and its image count as one source, not three.\n3. Read the original image wherever one exists, not just the index. Quote the key words you read, and save a crop of the entry.\n4. Unproven candidates go in leads, with a claim, a caution and what record would settle it.\n5. When a line stalls, widen out: siblings, godparents, witnesses, neighbours, banns, the next parish over, a wider date range. Add those relatives to the archive too. They're how lines get cracked.\n6. Before you say \"not found\", state exactly what you checked: which register, which years, which pages.\n7. Work back one generation at a time. After each round, list the open slots and the best next record for each.\n8. When you decide something is proven, share your proof with me as a short brief with your findings\n\nARCHIVES (start with free ones)\nFamilySearch (catalogue and record images), Matricula, Antenati, Geneteka, JRI-Poland, irishgenealogy.ie, NLI parish registers, FreeBMD, Find a Grave, national census sites. Search for others that fit each place and era. There are plenty more, discover them as you discover the places my ancestors are from.\n\nBROWSER AND ACCOUNTS\n- I sign in to sites myself. You never create accounts, enter passwords, pay for anything, or get past CAPTCHAs or \"verify you're human\" pages. When you hit one, stop and tell me exactly what to do.\n- Don't contact anyone (relatives, tree owners, archives) without asking me first.\n- Use as few browser tabs as you can, and close them when you're done.\n- Respect each site's terms. Cite records; don't republish whole databases.\n\nPRIVACY\n- Keep everything private. Don't publish or deploy anywhere public without asking me.\n- Living people: names only. No birth dates or other details on any page I might share.\n- Never put ID numbers from certificates (social security, case numbers and so on) into the site.\n\nWORKING STYLE\n- If you can run parallel agents, give each branch of the family its own (for example, father's side and mother's side), each writing its own findings file. Then check their key readings against the images before merging.\n- After each round, tell me in plain language what's new, what's proven versus a lead, what blocked you, and what you'd do next.\n\nTHE SITE\nBuild a static site (no backend), private by default. Keep the research data in plain files (JSON or similar) so each research round adds to it. Design it as a quiet, archival reading app, inspired by Tyler Beauchamp's family-tree app (x.com/TylerJBeauchamp/status/2135126507156906114). Take the ideas below, not his exact look.\n\nLook and feel\n- Warm off-white \"paper\" background, a serif for names and headings, a small clean sans for controls.\n- Each major branch of the family gets its own muted colour (sand, sage, dusty blue, rose), used everywhere that branch appears.\n- Controls float as small rounded pills: a view switcher bottom-left, zoom and fullscreen bottom-right, search (⌘K) top-right. No heavy chrome.\n\nFive views\n1. Tree: a half-circle fan chart with me at the centre, every generation as a ring. It zooms smoothly from the whole family down to readable names and dates. A generations picker sits beside it. Unknown parents show as empty slots, not blank space. Leads (unproven candidates) are hatched or outlined, with an on/off toggle.\n2. Artifacts: every source image (register pages, census sheets, gravestones, letters) as a gallery, with an index list as an alternative. Click one to open a dark full-screen viewer showing:\n- a counter (e.g. 123 / 1228) and a caption with the title, date, archive reference and image number;\n- a side panel with a plain-English summary, the key facts, and links to related documents;\n- a transcription and translation panel, with uncertain words marked.\n3. Timeline: the family's story in time order. Big year numbers run down the left. Each event is a short story card: a title, two or three sentences, a thumbnail of the source, and the people involved. Switch between \"stories\" and \"all events\".\n4. Places: a map with clustered, numbered markers that split apart as you zoom, and a year filter. Click a place for a panel showing its year range, counts of people, events and images, and a searchable list of who was born, married or died there.\n5. Summary: a long-form, book-like narrative of the family. It reads like an essay, with source images and captions inline, numbered footnotes, a small section rail at the side, and a download option.\n\nPerson panel\nClicking anyone opens a side panel with:\n- their initials or photo, their relationship to me (e.g. \"8th great-grandfather\"), life dates, and a \"show in tree\" button;\n- tabs for Story, Family, Sources and Notes;\n- a short narrative, thumbnails of their records, and a life-events list with the sources under each event.\n\nDESIGN REFERENCE (optional)\nTo see the original video: fetch https://api.fxtwitter.com/status/2135126507156906114 (public JSON, no login). From tweet.media.videos[0].variants, take the 720p .mp4 (not the default 4K link, which is about 150 MB), download it to a temporary folder, and pull a frame every 3 seconds with ffmpeg (ffmpeg -i video.mp4 -vf fps=1/3 frame_%02d.jpg). Look at the frames for reference only, and don't copy any of its family data. If that fails, use the description above.\n\nStart by setting up the site with what I know. Then begin the first research round, or ask me further questions you need as leads to get started."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Keep it private: your tree has living people in it."
+  }
+ ]
+}

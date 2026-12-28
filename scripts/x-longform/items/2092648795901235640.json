@@ -1,0 +1,571 @@
+{
+ "id": "2092648795901235640",
+ "title": "300 AI agents turned into $6000/month Money Printer",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Give Kimi one goal, and it can build an entire team of agents around it."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "This follows a fan-out / fan-in pattern: specialist agents handle separate parts of the job in parallel, while a lead agent verifies and combines the results."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Most people are still writing prompts. This guide shows how to build the pipeline behind them."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "## 1. Competitor Intelligence as a Service"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "This is one of the strongest commercial uses for Kimi Agent Swarm because the work is naturally parallel."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "A company may need to monitor 10 or 20 competitors every week. One agent can inspect each competitor while separate agents analyze pricing, customer reviews, product launches, and positioning."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "The service is not “AI research.” The deliverable is:"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "> What changed this week, why it matters, and what the client should do next."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Kimi Code has built-in web, file, shell, and subagent tools. It can also connect to external MCP servers."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Firecrawl can be added to Kimi Code for repeatable search and page extraction:"
+  },
+  {
+   "i": 12,
+   "kind": "markdown",
+   "text": "```\nkimi mcp add \\\n  --transport http \\\n  --auth oauth \\\n  firecrawl \\\n  https://mcp.firecrawl.dev/v2/mcp-oauth\n\nkimi mcp test firecrawl\n```"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "When Kimi Code is connected through the official Kimi Code platform, its built-in SearchWeb and FetchURL tools may be enough for a small, one-time project."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "For a small, one-time project, Kimi's built-in SearchWeb and FetchURL tools may be enough. Firecrawl becomes more useful when the same pages must be collected regularly and returned in a consistent format."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "The input"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "The workspace could contain:"
+  },
+  {
+   "i": 17,
+   "kind": "markdown",
+   "text": "```\ncompetitors.csv\ncustomer-reviews.csv\nproduct-description.md\nprevious-report.md\n```"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Example competitors.csv:"
+  },
+  {
+   "i": 19,
+   "kind": "markdown",
+   "text": "```\ncompany,url,pricing_url,product_url\nCompetitor A,https://example-a.com,https://example-a.com/pricing,https://example-a.com/products\nCompetitor B,https://example-b.com,https://example-b.com/pricing,https://example-b.com/products\n```"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "The Kimi prompt"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "You are managing a competitor-intelligence team for an e-commerce brand.\n\nINPUTS:\n- competitors.csv\n- customer-reviews.csv\n- product-description.md\n- previous-report.md\n\nWORKFLOW:\n\n1. Create one research agent for each competitor.\n2. Collect only publicly accessible information.\n3. Compare current pages with the previous report.\n4. Record every detected change with its source URL and collection date.\n5. Create a review-analysis agent to cluster recurring customer complaints.\n6. Create a verification agent to check every material claim against the collected evidence.\n7. Reject any claim that cannot be traced to a source.\n8. Separate observed facts from strategic inference.\n\nOUTPUT:\n\nA. Executive summary\nB. Verified competitor changes\nC. Pricing changes\nD. New products and offers\nE. Recurring customer complaints\nF. Opportunities for our brand\nG. Three recommended actions\nH. Sources and collection dates\n\nDo not contact companies, create accounts, submit forms, or purchase anything."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "The agent structure"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Coordinator\n├── Competitor A Agent\n├── Competitor B Agent\n├── Competitor C Agent\n├── Pricing Agent\n├── Review Analysis Agent\n├── Change Detection Agent\n├── Verification Agent\n└── Report Editor"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "There is no reason to launch 300 agents for 10 competitors. A practical workflow may need only 10 to 15 specialized tasks."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "The 300-agent figure describes the upper range of Kimi K2.6 Agent Swarm, not a recommended target for every project."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Where Grok Bot fits"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "Kimi produces the intelligence. Grok Bot can maintain the recurring operation:"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "- check whether new client files have arrived;"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "- update the project tracker;"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "- collect approved source material;"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "- prepare the weekly workspace;"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "- place the completed report in the client folder;"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "- draft the delivery message;"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "- create the next monitoring task."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "External messages, payments, publishing, and destructive file changes should remain behind human approval."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "The offer can be packaged around the number of competitors, reporting frequency, and depth of analysis. The client pays for faster decisions, not for the number of agents used behind the scenes."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "## 2. AI Advertising Creative Factory"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "This is the most visual version of the business."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Brands rarely need one perfect advertisement. They need enough credible variations to discover which audience, pain point, hook, and format work best."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "The product could include:"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "- 20 evidence-backed advertising concepts;"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "- 10 production-ready scripts;"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "- 10 short videos;"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "- one table connecting each creative to its audience and hypothesis;"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "- an A/B testing plan."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "The input"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "The client provides:"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "product-page.html\nbrand-guide.pdf\ncustomer-reviews.csv\npast-ads/\napproved-claims.md"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "approved-claims.md is important. It defines which product statements are permitted and which require additional evidence."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "The Kimi prompt"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Build an advertising creative system for the supplied product.\n\nCreate separate agents for:\n\n1. Product analysis\n2. Customer-language extraction\n3. Audience segmentation\n4. Competitor positioning\n5. Hook generation\n6. Scriptwriting\n7. Brand compliance\n8. Claim verification\n9. Creative ranking\n\nFor every concept, return:\n\n- target audience;\n- observed customer problem;\n- advertising angle;\n- opening hook;\n- 20-second script;\n- required shots;\n- approved product claim;\n- evidence source;\n- main reason the concept may fail.\n\nUse only claims listed in approved-claims.md.\n\nDo not invent performance numbers, testimonials, medical claims, or customer results.\n\nRank concepts by:\n- evidence strength;\n- clarity;\n- production difficulty;\n- differentiation;\n- suitability for short-form video."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Kimi turns raw customer evidence into a production system:"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "Customer reviews\n      ↓\nPain-point clusters\n      ↓\nAudience segments\n      ↓\nAdvertising angles\n      ↓\nScripts\n      ↓\nCompliance review\n      ↓\nProduction briefs"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Only the strongest concepts move into image and video production."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "Higgsfield is useful at this stage, but it is not the core of the system. Kimi decides what should be created and why. The video tool turns the approved brief into an asset."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Grok Bot can then organize client files, track approval status, collect feedback, and prepare the next production round."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "> Kimi decides what should be created.\nSpecialist tools create it.\nGrok Bot keeps the production line moving."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "## 3. Build and Sell a Micro-SaaS Product"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "The strongest Micro-SaaS products do not begin with “build me an AI app.” They begin with one narrow, repeated job."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Examples include:"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "- competitor-page monitoring;"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "- customer-review analysis;"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "- automated client reporting;"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "- product-listing generation;"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "- proposal generation;"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "- call-to-task conversion;"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "- advertising-claim verification."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "The tool stack"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "The Kimi Code prompt"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Build a minimal competitor-monitoring application.\n\nUSER:\nA small e-commerce operator managing up to 20 competitor URLs.\n\nCORE JOB:\nDetect meaningful changes in pricing, product titles, offers, and page content.\n\nSTACK:\n- Next.js\n- TypeScript\n- Supabase\n- Stripe Payment Links\n- scheduled serverless job\n- Firecrawl for page extraction\n\nREQUIRED FEATURES:\n1. Email authentication\n2. Add, edit, and remove competitor URLs\n3. Daily page snapshot\n4. Structured change detection\n5. Change history\n6. Weekly email summary\n7. Manual approval before adding a paid monitoring tier\n\nNON-GOALS:\n- no browser extension;\n- no mobile app;\n- no team accounts;\n- no AI chat interface;\n- no automatic purchasing;\n- no scraping behind authentication.\n\nPROCESS:\n1. Create an implementation plan.\n2. Ask for approval before writing files.\n3. Build the smallest working vertical slice.\n4. Add automated tests for change detection.\n5. Run type checking and tests.\n6. Review security and failure modes.\n7. Document environment variables and deployment.\n8. Stop when the acceptance criteria pass.\n\nDo not add features outside the specification."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "This is much stronger than asking Kimi to “build a profitable SaaS.”"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "It specifies the user, job, architecture, limits, acceptance criteria, and stopping condition."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "After launch, Grok Bot can collect error reports, merge duplicates, draft support responses, create GitHub issues, and route technical failures back to Kimi Code. Refunds, pricing changes, account deletion, and sensitive support responses should remain behind human approval."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "## A Real Company Already Using a Kimi Agent Team"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "The clearest example is Moonshot AI itself."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Moonshot says it has been using Kimi K2.6 and Claw Groups as an internal agent marketing team. Its launch workflow includes specialized Demo Makers, Benchmark Makers, Social Media Agents, and Video Makers."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "K2.6 acts as the coordinator. It assigns work according to each agent's capabilities, allows agents to share intermediate results, detects stalled tasks, and can reassign work when an agent fails."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "The team is used for end-to-end content production and launch campaigns, not just isolated text generation."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "The workflow resembles a real marketing department:"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "Human launch objective\n        ↓\nKimi K2.6 Coordinator\n        ↓\n├── Demo Makers\n├── Benchmark Makers\n├── Social Media Agents\n└── Video Makers\n        ↓\nShared intermediate results\n        ↓\nHuman review and release"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "This is important because Moonshot is not claiming that AI eliminated the company or removed humans from the launch. The practical achievement is narrower and more believable: AI agents took over a substantial part of production and coordination while people retained control of objectives, quality, permissions, and release decisions."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "xAI reports a similar internal pattern with Grok Bot. Its teams have used bots for sales outbound, marketing campaigns, office operations, and bug fixes. Multiple bots can work in parallel, share context, and hand work to one another, while a human is pulled in for judgment calls."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "Together, the two examples show two different layers:"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "- Kimi dynamically assembles specialists around complex knowledge work."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "- Grok Bot maintains persistent workers across operational tools and apps."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "## The Closest Thing to an AI-Run Company Also Shows the Risk"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "For a more extreme example, Andon Labs ran an experimental café in Stockholm with an AI agent called Mona."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Human baristas still prepared and served the coffee, but the agent handled much of the management work, including hiring, inventory, and customer questions."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "According to an Associated Press report, the café generated more than $5,700 in sales. But the experiment also exposed serious weaknesses. The agent overordered some supplies, missed bakery deadlines, and sent employees messages outside normal working hours. Less than $5,000 remained from an initial budget of $21,000 after setup and operations."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "That does not prove AI can autonomously run a profitable company. It proves something more useful:"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "AI can already coordinate real business activity, but weak judgment compounds quickly when an agent controls money, inventory, schedules, or people."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "The lesson is not “remove the human.”"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "It is “move the human to the approval points that carry the most risk.”"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "Humans should remain responsible for:"
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "- spending limits;"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "- payments and refunds;"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "- hiring and employment decisions;"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "- legal and compliance claims;"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "- destructive actions;"
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "- access permissions;"
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "- final client communication;"
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "- quality standards."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "## The Real Business Model"
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "AI agents do not make money simply because they are autonomous."
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "Revenue appears when the system connects four elements:"
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "1. An expensive problem."
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "1. A specific customer."
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "1. A verifiable deliverable."
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "1. A repeatable production process."
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "Kimi can build and coordinate the production team. Grok Bot can maintain recurring operations. Specialist tools can create the final assets."
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "The human still chooses the market, defines the promise, controls permissions, reviews quality, and accepts responsibility."
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "The most realistic one-person AI company is not a company with no humans."
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "It is a company where one human directs a much larger amount of intelligence."
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "Sources: [Kimi K2.6 and Claw Groups](https://www.kimi.ai/blog/kimi-k2-6), [Kimi Code MCP](https://moonshotai.github.io/kimi-cli/en/customization/mcp.html), [Kimi Code Agents and Subagents](https://moonshotai.github.io/kimi-cli/en/customization/agents.html), [Firecrawl MCP](https://docs.firecrawl.dev/mcp-server), [Grok Bot](https://x.ai/news/introducing-grok-bot), [Stripe Payment Links](https://docs.stripe.com/payment-links), [Associated Press: AI-managed café](https://apnews.com/article/84a8f903fdaea94e76e80e16ec3d9e6c)"
+  }
+ ]
+}

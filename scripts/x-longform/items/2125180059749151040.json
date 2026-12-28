@@ -1,0 +1,506 @@
+{
+ "id": "2125180059749151040",
+ "title": "How To Set Up Claude Ship: The Complete Guide (Exact Config Inside)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Anthropic dropped Claude Ship yesterday."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "It reviews your code, fixes it and gets it ready to merge on its own, and most people think it's for big teams."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Inside: the one command that runs it in your Claude Code, the file that stops nitpicks, and the setting that can merge without you."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Set it up once and stop babysitting your code."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Here's the full setup 👇"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Before we dive in, I break down every new Claude release, test the configs and publish what works on my Substack: https://zodchiii.substack.com/ 🧠"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "## What Claude Ship actually is"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Three agents that pick up a PR after you open it:"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "- Code Review finds bugs and posts them inline as 🔴 Important, 🟡 Nit or 🟣 Pre-existing"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- PR Steward fixes failing checks, merge conflicts and review comments, then pushes"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- Claude Approvals applies an approval policy you write in .claude/approvals.yml"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "The cloud agents need a Team or Enterprise plan."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "The local version, /ship, runs in Claude Code on your normal usage."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Steps 1 to 6 work with it. Steps 7 and 8 tune the cloud review if your team has it."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "## Step 1: check your versions"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "On old tools /ship runs but does less. With an old gh Claude can't push fixes, and with an old git it leaves merges to you."
+  },
+  {
+   "i": 17,
+   "kind": "markdown",
+   "text": "```bash\nclaude --version   # 2.1.330 or later\ngh --version       # 2.63 or later\ngit --version      # 2.38 or later\ngh auth login\n```"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "## Step 2: clean the branch before you ship"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "/ship commits all uncommitted changes, new files included, with no confirmation prompt."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "You get a few seconds of \"Esc to cancel\" before the commit and again before the push."
+  },
+  {
+   "i": 21,
+   "kind": "markdown",
+   "text": "```bash\ngit status\ngit stash push -u -- scratch-notes.md   # keep a file out of the PR\n```"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Before you press Enter, check these:"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "- It only checks secrets by file name, like .env. A key pasted inside config.ts goes up with everything else."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "- In a public repo it won't commit your uncommitted work at all. Commit on a branch first."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "- Run it in the same session you built the feature in. Claude writes the commit message from that conversation, and anyone who sees the PR can read it."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Cancelled after the commit? Your files are safe:"
+  },
+  {
+   "i": 27,
+   "kind": "markdown",
+   "text": "```bash\ngit reset HEAD~1\n```"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Want a review before anything leaves your laptop? Run the local reviewer first. It reads your CLAUDE.md, pushes nothing and opens no PR:"
+  },
+  {
+   "i": 29,
+   "kind": "markdown",
+   "text": "```\n/code-review\n```"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "## Step 3: run it with arguments"
+  },
+  {
+   "i": 31,
+   "kind": "markdown",
+   "text": "```\n/ship                      # review at high effort, then watch the PR\n/ship low                  # cheaper review for small changes\n/ship 41 +coderabbitai     # work on PR #41 and also read CodeRabbit's comments\n/ship terms                # see exactly what Claude may do during the watch\n/tasks                     # a running watch shows up as /steward --tend\n/ship stop                 # end the watch after the current turn\n/steward                   # skip the review, just watch an open PR\n```"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Put the effort level first when you combine them: /ship low 41 +my-lint-bot."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "The default is high, so a one-line fix on default settings pays for a full deep pass."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "## Step 4: keep the watch alive"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "After the review, Claude watches the PR from your session for up to seven days, pushing fixes as checks fail and comments land. These end the watch:"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "- Pressing Esc once can end it, with no confirmation"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "- /clear, /resume, /branch or sending the session to the background end it"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "- Checking out another branch or running git push -u ends it"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "- bypassPermissions mode never starts a watch. Use auto mode for unattended runs"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "So start your next feature in a second clone:"
+  },
+  {
+   "i": 42,
+   "kind": "markdown",
+   "text": "```bash\ngit clone git@github.com:you/app.git app-2\ncd app-2 && claude\n```"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "And when you push by hand, name the remote and branch so git settings stay untouched:"
+  },
+  {
+   "i": 44,
+   "kind": "markdown",
+   "text": "```bash\ngit push origin feature/billing-fix\n```"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Two risks to know before you leave a watch running:"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "- During a watch Claude merges the base branch and runs your tests with your gh and git logins. Code anyone merged to main runs on your machine. Only run watches on repos where you trust everyone with merge rights."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "- Claude Code blocks merges, approvals and force-pushes only while Claude acts on its own. If you type a message while it's idle, those limits are off for that reply, and in auto mode Claude may be allowed to merge."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "## Step 5: make Claude ask before it acts"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Paste this while the review is still running:"
+  },
+  {
+   "i": 51,
+   "kind": "markdown",
+   "text": "```\nFrom now on, don't push code changes or reply to reviewers without asking me first. Show me the review findings and wait.\n\n```"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Claude follows it, but Claude Code doesn't enforce it. For a hard rule, use settings."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "A deny rule on push stops the watch completely, an ask rule on all git commands makes it wait at every step, even in auto mode:"
+  },
+  {
+   "i": 54,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"permissions\": {\n    \"ask\": [\"Bash(git *)\"]\n  }\n}\n```"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "## Step 6: one file for every watch"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "/ship, /steward and the cloud PR Steward all read the same file. Commit it once:"
+  },
+  {
+   "i": 57,
+   "kind": "markdown",
+   "text": "```markdown\n---\nname: steward\ndescription: House rules for PR fixes in this repo\nuser-invocable: false\ndisable-model-invocation: true\n---\n\n- Fix failing checks, merge conflicts and Important findings.\n- Leave design feedback from human reviewers to me.\n- Regenerate package-lock.json with npm install, never edit it.\n- The e2e-nightly check is flaky. Re-run it once before debugging.\n\n```"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Save it at .claude/skills/steward/SKILL.md."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Editing it during a running watch ends that watch, so change it between PRs."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Write it against the defaults, so you only add what's different."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Out of the box Steward re-runs a flaky job once, regenerates lockfiles, pushes small review requests like renames, and only replies to design-level comments without changing code."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "On a Team plan you can also save up to 1,000 characters of personal rules in Settings > Code > PR Steward > My instructions for Steward:"
+  },
+  {
+   "i": 63,
+   "kind": "markdown",
+   "text": "```\nKeep commits small.\nDon't reply to reviewers for me.\n```"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "## Step 7: tune what the review flags"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "The section that saves the most money is the list of things Claude should stay quiet about. Every nit costs tokens and a round trip, so start with the \"Do not report\" list and add checks later."
+  },
+  {
+   "i": 66,
+   "kind": "markdown",
+   "text": "```\n# Review instructions\n\n## What Important means here\nOnly bugs that break behavior, leak data or block a rollback.\nStyle and naming are Nit at most.\n\n## Cap the nits\nReport at most five Nits per review.\n\n## Do not report\n- Anything CI already checks: lint, formatting, types\n- Generated files under src/gen/ and any *.lock file\n\n## Always check\n- New API routes have an integration test\n- Logs never include emails or user IDs\n- Behavior claims need a file:line citation, not a guess from naming\n```"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "Save it as REVIEW.md in the repo root. Two catches: the cloud review reads it from your default branch, never from the PR, so merge it first."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "And local /code-review ignores REVIEW.md and reads only CLAUDE.md, so rules you want everywhere go in CLAUDE.md."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "## Step 8: gate merges in your own CI"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "The Claude Code Review check never fails, so GitHub won't block anything on its own. Read the hidden severity line instead:"
+  },
+  {
+   "i": 72,
+   "kind": "markdown",
+   "text": "```bash\ngh api repos/OWNER/REPO/check-runs/CHECK_RUN_ID \\\n  --jq '.output.text | split(\"bughunter-severity: \")[1] | split(\" -->\")[0] | fromjson'\n# {\"nit\": 1, \"normal\": 2, \"pre_existing\": 0}\n```"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "normal is the count of Important findings. Fail the job when it's above zero, and treat a missing line as \"no verdict\", never as zero."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "## If your team is on Team or Enterprise"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "Check these settings before the first PR:"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "- PR Steward has no spend cap until you set one in Organization settings > Usage"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "- Approvals in observe mode is still billed when the policy reads Claude's review"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "- Auto-merge plus a policy with no human seat can merge a PR with nobody acting"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "On the PR itself:"
+  },
+  {
+   "i": 81,
+   "kind": "markdown",
+   "text": "```\n@claude review          # one full review now, no subscription\n@claude review always   # review on every push from here on\n@claude stop            # stop PR Steward on this PR\n```"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "- Automatic re-reviews after a push focus on what changed and post fewer findings. Comment @claude review before merging for one full pass."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "- Replying to a finding doesn't dismiss it. Resolve the thread or push a fix."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "- If you also run the Claude Code GitHub Action, @claude review starts both. Change the Action's trigger_phrase."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "Turn things off in this order: Approvals, then PR Steward, then Code Review. A policy can start billed reviews even where Code Review is off."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "## The cost math"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "Code Review has no flat price. Your monthly bill follows one formula:"
+  },
+  {
+   "i": 88,
+   "kind": "markdown",
+   "text": "```\nmonthly cost = average cost per review x PRs \nper month x reviews per PR\n\n```"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "New repos start on \"After every push\". At 40 PRs a month with 4 pushes each, that's 160 reviews. On \"Once after PR creation\" the same PRs get 40 reviews, a quarter of the bill."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "Start on Once, read the Average cost column after a week, then decide."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "## Common mistakes"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "- Shipping a dirty tree. /ship commits everything uncommitted. Run git status first."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "- Leaving auto-merge on. A pushed fix can trigger the merge. Run gh pr merge --disable-auto 41."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "- Editing REVIEW.md inside the PR. The review reads the default branch copy, so your change does nothing until it merges."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "- Reverting before stopping. PR Steward can push the same fix again. Comment @claude stop, then revert."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "- Expecting the check to block merges. It concludes neutral every time. Gate with the severity line."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "## The 10-minute setup"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "1. Update Claude Code, gh and git, then gh auth login (2 min)"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "1. Commit .claude/skills/steward/SKILL.md and REVIEW.md to your default branch (3 min)"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "1. Switch to auto mode and run /ship low on a small branch (3 min)"
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "1. Check /tasks, then open the PR and read what Claude pushed (2 min)"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "Want PR Steward to skip one PR entirely? Put <!-- claude-pr-steward-disable --> in the PR description."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "Thanks for reading!"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "I break down every new Claude release and publish full guides on my Substack: https://zodchiii.substack.com/ 🧠"
+  }
+ ]
+}

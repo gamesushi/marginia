@@ -1,0 +1,166 @@
+{
+ "id": "2107993075205214665",
+ "title": "Support for OpenAI, Cloudflare, Perplexity and Databricks joins Jev in RubyDecisionModel v0.2",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Today I added native providers for OpenAI's Decisions API (gpt-6-luna), Cloudflare Workers AI (Clef and Clef-flash), Perplexity (pplx-decider) and Databricks ai_decide. They join Typesafe's Jev, which the gem already reached directly or through OpenRouter. A new system_one provider covers any self-hosted server that speaks Typesafe's System One API. Your Ruby code can now ask its questions the same way regardless of who answers."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "## What a decision model does"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "You give it a state, which can be any JSON you like: a support ticket, an order, the next step an agent wants to take. Then you ask typed questions about it. Every answer comes back as a calibrated probability, so it goes straight into an if statement with no text to parse."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "The gem supports the three question types these models share:"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "- noul whether a statement is true and returns a probability from 0 to 1."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "- choice picks one of the options you define, with a probability for each."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "- score places the state on a scale you label, say from No impact up to Critical, and returns a position along it."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "In my tests a call took between a third of a second and a second and a half."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "## Same ticket, five models"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "I sent this support ticket to five models today:"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "> Checkout returns 500 for every customer. Since 09:10 UTC every checkout attempt fails with a server error. Revenue is blocked."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "I asked four questions about it. Does it describe a production outage? Is it urgent? Which team should take it: billing, platform or design? And how bad is the customer impact, on a scale from No impact (0) to Critical (3)?"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "- Typesafe Jev, through OpenRouter: outage 0.96, urgent 0.97, platform (1.00), severity 3.00"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "- OpenAI gpt-6-luna: outage 0.95, urgent 1.00, platform (1.00), severity 2.96"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "- Perplexity pplx-decider-v1.1-27b: outage 1.00, urgent 1.00, platform (0.97), severity 2.99"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "- Cloudflare Clef: outage 0.98, urgent 0.94, platform (0.78), severity 2.95"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "- Cloudflare Clef-flash: outage 0.93, urgent 0.93, platform (0.96), severity 2.80"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Every model sent the ticket to platform and rated it close to Critical. Clef was the least sure about the team. Say your code routes a ticket by itself when confidence is above 0.9 and hands it to a person otherwise. Clef's 0.78 would send this ticket to a person. The other four clear the bar."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "## The code"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Changing vendors means changing the provider:"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "You can also set RUBY_DECISION_MODEL_PROVIDER in the environment and call Client.new with no arguments."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "OpenAI's Decisions API uses its own request format. Questions go out as a named list, and answers come back as arrays of values with probabilities attached. The gem converts both ways, so a noul asked of gpt-6-luna comes back in the same shape as one asked of Jev. OpenAI can also refuse a question. When that happens the gem raises MissingAnswers, which lists the refused questions and still carries the answers OpenAI did give."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "## Images"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "OpenAI, Perplexity, Cloudflare and System One servers accept images alongside the state:"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "To test it I made two fake screenshots, a 500 error page and an order confirmation, and asked each model whether the screenshot showed an error. The four models I tried (gpt-6-luna, pplx-decider, Clef and Clef-flash) put the error page between 0.967 and 1.0 and the confirmation between 0 and 0.012."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "## What I tested"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Before posting this I ran the gem's live smoke test against OpenAI, Perplexity and both Clef models on their own APIs, and against Jev, Luna, Clef, Clef-flash and pplx-decider through OpenRouter. All of them passed."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "I don't use Databricks, so that provider follows their docs and has unit tests but hasn't made a live call yet. If you have a workspace, clone the repo, set DATABRICKS_HOST and DATABRICKS_TOKEN, run rake smoke TARGETS=databricks, and tell me what happens."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "## Install"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Add gem \"ruby_decision_model\", \"~> 0.2\" to your Gemfile. It needs Ruby 3.2 or newer and nothing outside the standard library."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "When the next vendor ships a decision model, supporting it takes one provider class. The README lists the hooks under Writing a provider."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Code: [github.com/obie/ruby_decision_model](https://github.com/obie/ruby_decision_model)\nRelease notes: [github.com/obie/ruby_decision_model/releases/tag/v0.2.0](https://github.com/obie/ruby_decision_model/releases/tag/v0.2.0)"
+  }
+ ]
+}

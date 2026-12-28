@@ -1,0 +1,1436 @@
+{
+ "id": "2118736658006769893",
+ "title": "How i reverse-engineered 10 paid apps with Opus 5.5 (Full-Guide)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "You pay $40 a year for apps Opus 5.5 can reverse-engineer in an afternoon."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Most people use Opus 5.5 as Google, that's not what it's for anymore."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Point it at an app people already pay for. Give it an app you pay for, connect the reverse-engineering GitHub repos, and walk away."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "3 hours 12 minutes later you have a native app for Windows and Mac. Installers. A landing page. A public GitHub release."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "> Follow my Github to get fresh AI apps: github.com/0xCodez"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "This article isn’t a demo, it’s a step-by-step guide to rebuilding any app, written by someone who shipped 10+ apps in two weeks and got 13K installs."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "- Cloudflare did the same to Next.js. ~$1,100 in tokens. Builds up to 4x faster. Bundles 57% smaller."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "- An open Cursor. An AirDrop for Windows. An open Claude Design with 5,500 stars."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Every week someone rebuilds a product people pay for, and gives it away."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Here's the truth nobody tells you: the code is the easy part now.The hard part is the pipeline. What to map."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "How to brief 27 agents so they don't break each other's files."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "How to design it so it doesn't look \"made by AI\". How to launch it so anyone cares."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "I've run that pipeline 10 times in 18 days. 13,000+ downloads. ~850 stars. 0 lines typed by hand."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "- Full-projects lists: beyond-media.ai/projects"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "This is the whole machine. Every prompt. Every agent team. 12 design concepts, rebuilt. The analytics database. The launch film, frame by frame. The open-source repos."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "## 01. What Reverse-Engineering Means"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "The reverse-engineering repo everyone is starring right now isn't a decompiler. It's a toolkit for agents."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "This is the repo that turned reverse-engineering into an agent job. You don't open a decompiler; you plug REA into Claude Code and ask."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "It maps an app's behaviour, its bundles, its binaries, and writes down evidence. Opus 5.5 does the rest."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "What led up to it, and what came right after:"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "- Claude gets inside the decompiler. MCP servers for the classic RE tools ( 2025 )"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "- Cloudflare rebuilds Next.js with AI in one week. ~$1,100 in Claude API tokens. ( Feb 2026 )"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "- REA: reverse-engineer anything with agents. Apps, APKs, Electron, .NET, firmware, sites [morluto/rea](https://github.com/morluto/rea) 433k ★"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "- Study → build engines.[craft-anything](https://github.com/storytold/craft-anything) 11.3k ★: 320 tools, studies an app, then Claude Code builds your own version."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "- Open rebuilds of paid products. open-codesign 7.7k ★ · OpenMausBot 6.0k ★ ·"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "- open-cursor · [ArtCraft](https://getartcraft.com/)"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "So in 2026 \"reverse-engineering\" covers two jobs."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "- Binary RE: Claude + Ghidra/IDA over MCP, for analysis and security."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "- Product RE: study what a product does, then rebuild it clean."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "This article is about the second."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "## REA and Craft Anything"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Two open-source projects changed how agent reverse-engineering works in 2026. Both plug straight into Claude Code."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "→ [REA](https://github.com/morluto/rea) (Reverse Engineer Anything, MIT) is \"one MCP for reverse engineering across binaries, applications, and runtime behavior\"."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "It gives Opus 5.5 the tools to open an app, trace a feature and save every finding as evidence."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "→ [Craft Anything](https://github.com/storytold/craft-anything) (MIT or Apache-2.0, pure Rust) comes from the [ArtCraft](https://getartcraft.com/) suite. Its tagline is \"See how any website, app or game works, then have AI build your own version\"."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "You give it a target and a request. It studies the target, builds your version, checks it against the original and tells you when it's ready."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "The short version: REA tells you how it works. Craft Anything builds your version."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "> REA: setup in 3 commands"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Setup registers REA with every agent it finds on your machine (Claude Code, Codex, Cursor, Gemini CLI) and installs a matching REA skill. Restart Claude Code afterwards."
+  },
+  {
+   "i": 53,
+   "kind": "markdown",
+   "text": "```python\n# 1. register the MCP + skill with your agents (Node 22.19+ or 24.11+)\nnpx --yes rea-agents@latest setup\n\n# 2. check what works on this machine\nnpx -y rea-agents@latest doctor --json\n\n# 3. see which analysis providers are available\nnpx -y rea-agents@latest providers --json\n\n# optional: global CLI, so you can type `rea` directly\nnpm install --global rea-agents\n\n# optional, Linux x64: Ghidra 12.1.4 + JDK 21 as a provider\nexport GHIDRA_INSTALL_DIR=/absolute/path/to/ghidra_12.1.4_PUBLIC\nexport JAVA_HOME=/absolute/path/to/jdk-21\nrea doctor --json\n```"
+  },
+  {
+   "i": 54,
+   "kind": "markdown",
+   "text": "```python\n{\n  \"mcpServers\": {\n    \"rea\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"rea-agents@latest\", \"mcp\"]\n    }\n  }\n}\n```"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "> REA: which tools Claude calls, by target"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "You never type these names. You describe the job and Opus 5.5 picks the tool. Knowing them helps you write prompts that point at the right one."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "> REA: the CLI, for when you want to look yourself"
+  },
+  {
+   "i": 61,
+   "kind": "markdown",
+   "text": "```python\n# what is this file?\nrea inspect-artifact ./Target.dmg --json\n\n# an Electron / JS app: map processes, IPC, modules\nrea analyze-javascript-application ./Target.app --json\n\n# a native binary through Ghidra, saved as a reusable snapshot\nrea analyze ./target-bin --provider ghidra --snapshot /abs/path/analysis/program.json --json\nrea search    ./target-bin \"Export failed\" --provider ghidra --json\nrea function  ./target-bin exportReport --provider ghidra --json\nrea decompile ./target-bin 0x1000 --provider ghidra --json\nrea xrefs     ./target-bin 0x1000 --provider ghidra --json\nrea trace     ./target-bin \"search\" --provider ghidra --json\n\n# two builds side by side, then keep the evidence\nrea compare ./v1.2/App ./v1.3/App\nrea evidence-export ./evidence ./research/evidence-bundle\n```"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Output is TOON by default and JSON with --json. Every result carries an evidence_id, so MAP.md can cite the exact finding behind each line."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "Results from the target are marked untrusted_content: true, and REA tells the agent never to follow instructions found inside them."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "## REA prompts for Claude:"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "- Trace one feature. The prompt from REA's own README, written out properly: one feature, with evidence, then a spec for your version."
+  },
+  {
+   "i": 67,
+   "kind": "markdown",
+   "text": "```python\nUse REA. Target: [/Applications/App.app], an app I own a licence for.\nFeature: [pairing two devices and sending a file].\n\n1. Inspect the artifact first and tell me what kind of app it is.\n2. If it ships JavaScript, analyse it as a JavaScript application, then trace the feature end to end:\n   UI action → handler → IPC channel → native module or network call.\n3. Write research/FEATURE.md: each step, the file or function it lives in, and its evidence_id.\n4. Anything you could not prove: record it as an unknown. Do not guess.\n5. Finish with a spec for OUR version: same behaviour, our own code, our own protocol names.\nDo not copy code, strings, icons or brand names from the target.\n```"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "- Fork audit. Before you fork an open-source app, check that the binary people download is really built from the repo you're forking."
+  },
+  {
+   "i": 69,
+   "kind": "markdown",
+   "text": "```python\nUse REA. I am forking [REPO] (licence: [GPL-3.0]).\nSource: ./upstream. Release I downloaded: ./release/[App].\n\n1. Compare the source to the shipped bundle. List modules that exist in one but not the other.\n2. Compare the export shapes of the main modules.\n3. Write research/FORK.md: what matches, what differs, and which differences would break us.\n4. List every file that must keep its licence header in our fork.\nEvery row cites an evidence_id.\n```"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "- Release diff. Point it at two builds of your own app before a release. It catches t he change you forgot to put in the changelog."
+  },
+  {
+   "i": 71,
+   "kind": "markdown",
+   "text": "```python\nUse REA. Compare ./builds/[v1.2] with ./builds/[v1.3] of my own app.\n\n1. List added, removed and changed functions and modules.\n2. For each change, tell me which user-facing feature it touches.\n3. Flag anything that touches file deletion, permissions or network calls. Those need a manual test.\n4. Draft the changelog from the evidence, not from my commit messages.\nExport the evidence bundle to ./research/release-[v1.3].\n```"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "- Native function. For a compiled app you're licensed to inspect. Start from a string you can see in the UI and walk back to the code."
+  },
+  {
+   "i": 73,
+   "kind": "markdown",
+   "text": "```python\nUse REA with the [ghidra] provider. Binary: [./target-bin], licensed to me for analysis.\n\n1. Open the binary. Search for the string \"[Scan complete]\".\n2. Find the function that uses it, decompile it, and get its callers and callees.\n3. Trace the call path from the UI entry point to that function.\n4. Explain in plain English what the function does, with inputs, outputs and side effects.\n5. Close the binary when done.\nOutput research/FUNC-[name].md with evidence_ids. Pseudocode stays in research/, never in src/.\n```"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "- Unknows ledger. The step that stops Claude from building on a guess. REA keeps a list of open questions that each have a status."
+  },
+  {
+   "i": 75,
+   "kind": "markdown",
+   "text": "```python\nUse REA. Read research/MAP.md and research/FEATURE*.md.\n\n1. For every claim without an evidence_id, record an unknown.\n2. List all unknowns, grouped by feature.\n3. For each one: can we resolve it with another REA tool? If yes, run it and update the unknown.\n4. Whatever is still unknown: mark it \"design our own\" in MATRIX.md.\nWe start the build only when the list is empty or every item is \"design our own\".\n```"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "## Craft Anything: the 4-step loop"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "Craft Anything doesn't stop at a report. You give it a target (a URL, an app, a game, or - for nothing) and a sentence. It runs Claude Code through four steps:"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "- Study - capture the target"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "- Build - write your version"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "- Check - compare to original"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "- Ready - or refine again"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "> Set-up Craft Anything:"
+  },
+  {
+   "i": 86,
+   "kind": "markdown",
+   "text": "```python\ngit clone https://github.com/storytold/craft-anything && cd craft-anything\n\n# the desktop app\ncargo run --release -p craft-anything\n\n# the CLI\ncargo install --path apps/craft-anything-cli\ncraft-anything-cli doctor        # checks install, coding agents, engines\n\n# it drives YOUR Claude Code, so sign in first\nclaude auth status || claude auth login\n\n# Debian/Ubuntu desktop libraries\nsudo apt-get install libxkbcommon-dev libwayland-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev libgtk-3-dev\n```"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "> Craft Anything: rebuild commands:"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "The first four are the README's own examples. The last three are how I'd write them for projects like mine."
+  },
+  {
+   "i": 90,
+   "kind": "markdown",
+   "text": "```python\n# from the README\ncraft-anything-cli rebuild https://example.com \"Recreate this website\"\ncraft-anything-cli rebuild - \"A snake game in Rust\" --rounds 1\ncraft-anything-cli rebuild https://example.com \"Make the header blue\" --continue-in \"<project folder>\"\ncraft-anything-cli rebuild - \"Add a contact form\" --project-folder \"<your folder>\" --existing edit\n\n# a Motion Atlas entry: rebuild the feel of a site, clean room\ncraft-anything-cli rebuild https://reference-site.com \\\n  \"Recreate the scroll animation and layout rhythm with my own copy, fonts and images. No logos, no text from the site.\" \\\n  --clean-room --rounds 3\n\n# a Roadster City-style game from published specs only, no target\ncraft-anything-cli rebuild - \\\n  \"A browser driving game: 0-100 km/h in [spec] s, top speed [spec], open city map, original car model\" --rounds 2\n\n# refine what it built\ncraft-anything-cli rebuild https://reference-site.com \"Match the hero easing on mobile width\" \\\n  --continue-in \"~/Documents/Craft Anything/<project>\"\n```"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Craft Anything: 298 tools, by toolset"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "The engine ships 298 tools in 17 toolsets (the README rounds it to 320 with the AI and setup layers). craft-anything-cli commands lists them all. craft-anything-cli mcp serves them to any MCP client, including a normal Claude Code session."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "> The ones worth naming in a prompt:"
+  },
+  {
+   "i": 95,
+   "kind": "markdown",
+   "text": "```python\ncore_target_triage (what is this?), core_feature_find,\nweb_site_capture, web_walkthrough_record, web_pixels_compare, \njs_app_map, js_electron_walkthrough_record, android_package_show, \nnative_function_pseudocode, app_ledger_build and \napp_rebuild_claim_check, which checks every claim your rebuild makes \nagainst the evidence.\n```"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "## Craft Anything from inside Claude Code:"
+  },
+  {
+   "i": 98,
+   "kind": "markdown",
+   "text": "```python\nclaude mcp add craft-anything -- craft-anything-cli mcp\nclaude mcp list\n```"
+  },
+  {
+   "i": 99,
+   "kind": "markdown",
+   "text": "```python\nUse the craft-anything tools. Clean room only: do not read page source, scripts or files.\nTarget: [https://reference-site.com].\n\n1. Triage the target and open it.\n2. Capture the site and record a walkthrough of [the hero → pricing → footer].\n3. Capture the page states at three widths: 390, 834, 1440.\n4. Write a brief: layout grid, type scale, colour roles, every animation with duration and easing.\n5. Build our version in ./app with our own copy and images.\n6. Compare pixels against the capture at all three widths. Fix the biggest differences. Repeat twice.\n7. Run the rebuild claim check and save the report.\nAsk me in the inbox before installing any npm or cargo package.\n```"
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "Using both: map with REA, build with Craft Anything"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "They overlap, but they're strongest at different ends. REA's evidence and unknowns make the best MAP.md. Craft Anything's study, build and check loop makes the best first version."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "This is the order I'd run for a Cleanly-type desktop app."
+  },
+  {
+   "i": 104,
+   "kind": "markdown",
+   "text": "```python\nTarget: [APP], which I'm licensed to inspect. Goal: our own version, published as open source.\n\nPHASE 1 · REA (understand)\n- Inspect the artifact, analyse it, trace the [3] core features.\n- Write research/MAP.md. Every line cites an evidence_id.\n- Record an unknown for every gap. Resolve what you can. The rest becomes \"design our own\".\n- Export the evidence bundle to research/evidence.\n\nPHASE 2 · Craft Anything (build)\n- Run: craft-anything-cli rebuild - \"[one-sentence product], spec in research/MAP.md\" --clean-room --rounds 3\n- The build only reads MAP.md and my screenshots. It never reads the target's code.\n\nPHASE 3 · Check\n- Read checks/ and inbox/. Fix every failing check. Answer what you can, ask me the rest.\n- Run python tools/nocopy.py against the target's strings. Zero hits or we don't ship.\n\nReport: features matched, features designed our own, open questions.\n```"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "# 02. Results: 10 Projects"
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "Real numbers from real launches. Not vibes. Three things in this data surprised me."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "1. Downloads by platform. Every visual reference I used was an Apple product. And yet:"
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "2. Stars after launch.[ DuoDesk](https://github.com/0xCodez/DuoDesk) sat at 5 stars for a full day while the repo was quiet. Then the post went out. 210 by hour 48. Same code. Different day."
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "3. Traffic sources. 977 of DuoDesk's repo views came from its own landing page. More than X sent. Then repo aggregators picked it up for free."
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "Peak day: 2,151 repo views (Cleanly, Oct 30). 29 stars in a single hour."
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "# 03. Open-Source Rebuilds"
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "Editors. Agent apps. Design tools. Entire frameworks. Here are the rebuilds worth studying, and what each one teaches."
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "- OpenCursor - github.com/Noah-Thing/open-cursor"
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "\"The free, open source Cursor alternative.\" Code-OSS fork with Cmd+K, Tab, Agent/Plan/Debug modes. Runs on your Claude Code or Codex login."
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "- OpenMausBot - github.com/milind-soni/OpenMausBot"
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "Open take on the Grok Bot idea: bots you message like contacts, each with a model, a cloud computer and apps."
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "Local, through Claude / Codex / Grok CLIs."
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "- ArtCraft - getartcraft.com/"
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "Open-source desktop studio for controllable AI image and video. Scene composition, 3D posing, compositing. \"No subscription required.\""
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "> More REA examples:"
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "- https://x.com/the2ndfloorguy/status/2110743227297153036"
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "- [x.com/samhenrigold/status/1960432961288835377](https://x.com/samhenrigold/status/1960432961288835377)"
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "- https://x.com/icanberk/status/2109031477484937571"
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "- https://x.com/alexzfunk/status/2108585025205592408"
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "- https://x.com/ozgrozer/status/2035124755854979272"
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "- https://x.com/_StanGirard/status/2020979746931085772"
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "- https://x.com/xcarnn/status/2117195578836926852"
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "- https://x.com/gathint/status/2112174627925705109"
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "- https://x.com/SimbasJungles/status/2112231637840765012"
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "# 04. The Toolkit"
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "Four layers. The brain, the reverse-engineering eyes, the shipping rails and the film studio."
+  },
+  {
+   "i": 147,
+   "kind": "markdown",
+   "text": "```python\nnpx rea-agents setup        # then restart Claude Code\n\n# Craft Anything: study → build → compare\ngit clone https://github.com/storytold/craft-anything && cd craft-anything\ncargo install --path apps/craft-anything-cli\ncraft-anything-cli doctor\n\n# snapcn: launch-film components for Remotion\nnpx create-video@latest\nnpx skills add snapcndev/snapcn\n```"
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "> The RE Kit - REVERSE-ENGINEERING PROMPTS & CODE:"
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "- Setup · 3 minutes"
+  },
+  {
+   "i": 151,
+   "kind": "markdown",
+   "text": "```python\n# REA: the agent RE toolkit (MCP + CLI). Restart Claude Code after.\nnpx rea-agents setup\n\n# Craft Anything: study → build → check loop (Rust 1.97+, see the section above)\ncargo install --path apps/craft-anything-cli && craft-anything-cli doctor\n\n# Optional: Ghidra over MCP, for native binaries you're allowed to analyse\n# (install Ghidra + the GhidraMCP plugin first, start Ghidra, then:)\nclaude mcp add ghidra -- python /path/to/bridge_mcp_ghidra.py --ghidra-server http://127.0.0.1:8080/\n\n# CLI helpers the prompts below call\nbrew install ffmpeg jadx apktool          # or winget / apt\nnpm i -g @electron/asar playwright\n\n# check what Claude can see\nclaude mcp list\n```"
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "- Rules · put this in CLAUDE.md first"
+  },
+  {
+   "i": 153,
+   "kind": "markdown",
+   "text": "```python\n# Reverse-engineering rules\n## Scope\n- Targets: software I own or am licensed to inspect, open-source code, public websites, MY hardware.\n- Goal: understand behaviour → write a spec → build our own version from scratch.\n- Never: crack licences, bypass DRM or auth, unlock paid features, log in to anything, brute force.\n\n## Evidence\n- Every claim in MAP.md cites evidence: file path + line, screenshot, network request, or command output.\n- No evidence → write \"unknown\". Never describe a target from memory.\n\n## Clean room\n- Research lives in /research. Our code lives in /src. Nothing is copied from /research to /src.\n- No copied strings, icons, images, fonts, names or logos. Run tools/nocopy.py before every commit.\n\n## Safety\n- Read-only on the target. Work on copies. Network probes: local subnet, fixed port list, TCP connect only.\n```"
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "- Black-box map · from the outside, no code"
+  },
+  {
+   "i": 155,
+   "kind": "markdown",
+   "text": "```python\nTarget: [PRODUCT]. I attached [8–12 screenshots] and [a 60 s screen recording].\nCut the recording into 3x3 contact sheets (one per 18 s) so you can see the motion.\n\nWrite research/MAP.md:\n1. SCREENS: every screen, what's on it, how you get there. Draw the navigation as a Mermaid graph.\n2. FEATURES: table: feature / what the user sees / what must happen under the hood / evidence (screenshot #, timecode).\n3. DATA: what the app reads, writes, stores, sends. Mark guesses as \"unknown\".\n4. THE 20%: the 5 features that deliver 80% of the value.\n5. THE GAP: 3 things users hate about it (check public reviews) and one killer feature it lacks.\n6. LEGAL LINE: anything that needs their servers, accounts, DRM or assets → \"skip\".\nDon't propose an architecture yet.\n```"
+  },
+  {
+   "i": 156,
+   "kind": "markdown",
+   "text": "```python\n# one 3x3 sheet every 18 s of video (9 frames, one every 2 s)\nffmpeg -i recording.mp4 -vf \"fps=1/2,scale=480:-1,tile=3x3\" research/sheet_%02d.png\n\n# scene cuts only: catches every screen change, ignores idle time\nffmpeg -i recording.mp4 -vf \"select='gt(scene,0.3)',scale=480:-1,tile=3x3\" -vsync vfr research/cuts_%02d.png\n```"
+  },
+  {
+   "i": 158,
+   "kind": "text",
+   "text": "- Inside the target · pick your target type"
+  },
+  {
+   "i": 159,
+   "kind": "text",
+   "text": "## > Electron apps"
+  },
+  {
+   "i": 160,
+   "kind": "text",
+   "text": "Most desktop apps you pay for are JavaScript in a box. The app bundle is a readable archive."
+  },
+  {
+   "i": 161,
+   "kind": "text",
+   "text": "You learn the architecture in minutes: which processes exist, which IPC channels the UI calls, which native modules do the heavy lifting."
+  },
+  {
+   "i": 162,
+   "kind": "markdown",
+   "text": "```python\n# macOS: /Applications/App.app/Contents/Resources/app.asar\n# Windows: %LOCALAPPDATA%\\Programs\\App\\resources\\app.asar\nnpx @electron/asar extract \"/path/to/app.asar\" research/app-src\ncat research/app-src/package.json | jq '{name, main, dependencies}'\nfind research/app-src -name \"*.node\"          # native modules = the hard parts\n```"
+  },
+  {
+   "i": 163,
+   "kind": "markdown",
+   "text": "```python\nimport { readFileSync, readdirSync, statSync } from 'node:fs';\nimport { join } from 'node:path';\n\nconst root = process.argv[2];\nconst RX = /(ipcMain\\.(?:handle|on)|ipcRenderer\\.(?:invoke|send|on)|contextBridge\\.exposeInMainWorld)\\(\\s*['\"`]([^'\"`]+)/g;\nconst hits = [];\nconst scan = p => { for (const m of readFileSync(p, 'utf8').matchAll(RX))\n  hits.push({ api: m[1], channel: m[2], file: p.slice(root.length) }); };\nconst walk = d => readdirSync(d).forEach(f => {\n  const p = join(d, f);\n  if (f === 'node_modules') return;\n  statSync(p).isDirectory() ? walk(p) : /\\.(c?js|mjs)$/.test(f) && scan(p);\n});\nwalk(root);\nconsole.table(hits);                                  // → paste into MAP.md \"IPC surface\"\n```"
+  },
+  {
+   "i": 164,
+   "kind": "markdown",
+   "text": "```python\nI extracted [APP] into research/app-src (read-only). Run tools/ipc-map.mjs on it.\nAdd to MAP.md:\n- PROCESSES: main / renderer / preload / workers, and which file is the entry of each.\n- IPC SURFACE: every channel, direction, payload shape (infer from call sites, cite file:line).\n- NATIVE: every .node module and dependency that touches the OS (fs, child_process, keychain, network). What each is for.\n- STORAGE: where it keeps settings and data on disk (paths per OS).\nThen write shared/types.ts for OUR app: the same capabilities as typed IPC methods, our own names, no copied code.\n```"
+  },
+  {
+   "i": 166,
+   "kind": "text",
+   "text": "## > Websites & web apps"
+  },
+  {
+   "i": 167,
+   "kind": "text",
+   "text": "Never let Claude describe a site from memory. Open it in a real browser, record it, and measure the live DOM."
+  },
+  {
+   "i": 168,
+   "kind": "text",
+   "text": "This script gives the agent hard data: real fonts, colours, radii, shadows, transitions, and every request the page makes."
+  },
+  {
+   "i": 169,
+   "kind": "markdown",
+   "text": "```python\nimport { chromium } from 'playwright';\nimport { writeFileSync } from 'node:fs';\n\nconst url = process.argv[2];\nconst browser = await chromium.launch();\nconst ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, recordVideo: { dir: 'research/video' } });\nconst page = await ctx.newPage();\nconst requests = [];\npage.on('request', r => requests.push({ method: r.method(), type: r.resourceType(), url: r.url() }));\n\nawait page.goto(url, { waitUntil: 'networkidle' });\nfor (let y = 0; y < 8; y++) { await page.mouse.wheel(0, 700); await page.waitForTimeout(600); }\n\nconst tokens = await page.evaluate(() => {\n  const els = [...document.querySelectorAll('h1,h2,h3,p,a,button,[class*=card],[class*=btn]')].slice(0, 60);\n  return els.map(e => { const c = getComputedStyle(e); return {\n    tag: e.tagName, text: e.textContent.trim().slice(0, 30),\n    font: c.fontFamily, size: c.fontSize, weight: c.fontWeight, tracking: c.letterSpacing,\n    color: c.color, bg: c.backgroundColor, radius: c.borderRadius, shadow: c.boxShadow,\n    transition: c.transition, animation: c.animationName };\n  });\n});\nwriteFileSync('research/tokens.json', JSON.stringify({ url, tokens, requests }, null, 2));\nawait ctx.close(); await browser.close();       // video lands in research/video/*.webm\n```"
+  },
+  {
+   "i": 170,
+   "kind": "markdown",
+   "text": "```python\nRun tools/capture.mjs on [URL]. Cut research/video/*.webm into contact sheets.\nFrom research/tokens.json (not from memory) write research/STYLE-REF.md:\n- type scale (font, size, weight, tracking) per role, with free alternatives for paid fonts\n- palette as hex, radii, shadows, the easing curves and durations in \"transition\"\n- motion: what moves on scroll, the ONE signature moment, timecode in the sheets\n- API: group requests by host/path; which are first-party JSON endpoints and what they seem to return\nThen a STYLE.md for OUR product that keeps the feeling and changes every asset, word and colour.\n```"
+  },
+  {
+   "i": 172,
+   "kind": "text",
+   "text": "## > Android APKs"
+  },
+  {
+   "i": 173,
+   "kind": "text",
+   "text": "Good for learning how a mobile companion talks to its desktop app, what permissions it really needs, and how screens are wired."
+  },
+  {
+   "i": 174,
+   "kind": "text",
+   "text": "Read and document; don't patch or redistribute."
+  },
+  {
+   "i": 175,
+   "kind": "markdown",
+   "text": "```python\napktool d app.apk -o research/apk            # manifest, resources, layouts\njadx -d research/jadx app.apk                  # readable Java/Kotlin\n\n# what it asks the OS for\ngrep -o 'android.permission.[A-Z_]*' research/apk/AndroidManifest.xml | sort -u\n# every screen\ngrep -o 'activity android:name=\"[^\"]*\"' research/apk/AndroidManifest.xml\n# where it talks to the network\ngrep -rnE 'https?://|Retrofit|OkHttp|WebSocket' research/jadx --include=*.java | head -50\n```"
+  },
+  {
+   "i": 176,
+   "kind": "markdown",
+   "text": "```python\nresearch/apk and research/jadx hold [APP] (read-only). Add to MAP.md:\n- SCREENS: every activity/fragment and what it does.\n- PERMISSIONS: each one, why the app needs it (cite the call site), and whether OUR version needs it.\n- PROTOCOL: how it discovers and talks to [the desktop app / its server]: transport, ports, message types, auth. Cite file:line.\nThen design OUR protocol in PROTOCOL.md: same capabilities, our own message format, encrypted, no reuse of their keys, endpoints or code.\n```"
+  },
+  {
+   "i": 178,
+   "kind": "text",
+   "text": "## > Native binaries (.exe, Mach-O, ELF)"
+  },
+  {
+   "i": 179,
+   "kind": "text",
+   "text": "For understanding a native tool you're allowed to analyse: which OS APIs it calls, which files and registry keys it touches, what format its data uses."
+  },
+  {
+   "i": 180,
+   "kind": "text",
+   "text": "Start with cheap static commands, then let Claude drive Ghidra through MCP."
+  },
+  {
+   "i": 181,
+   "kind": "markdown",
+   "text": "```python\nfile ./tool                                   # arch + format\nstrings -n 8 ./tool | grep -iE '(\\\\|/)[A-Za-z]+(\\\\|/)|\\.json|\\.db|HKEY_|https?://' | sort -u > research/strings.txt\notool -L ./tool                               # macOS: linked libraries\nobjdump -p ./tool.exe | grep 'DLL Name'       # Windows PE imports (binutils)\n\n# headless Ghidra analysis, no GUI\nanalyzeHeadless research/ghidra proj -import ./tool -scriptPath tools -postScript ListFunctions.java\n```"
+  },
+  {
+   "i": 182,
+   "kind": "markdown",
+   "text": "```python\nUsing the ghidra MCP server on [tool] (loaded in Ghidra, read-only):\n1. List imports and group them: file system, registry, network, crypto, UI.\n2. Find the functions that call the file-system group. Decompile each, rename it to what it does, and summarise in one line.\n3. Reconstruct the on-disk data format it reads/writes ([config / cache / database]) as a table of fields with evidence.\n4. Write research/BINARY.md: behaviour, files touched, data formats.\nAnalysis only: no patching, no licence or protection code, nothing copied into /src.\n\n```"
+  },
+  {
+   "i": 184,
+   "kind": "text",
+   "text": "- Feature matrix · reference vs ours"
+  },
+  {
+   "i": 185,
+   "kind": "markdown",
+   "text": "```python\nFrom research/MAP.md (+ BINARY.md / STYLE-REF.md if present) build research/MATRIX.md:\n| Feature | Reference does | Evidence | We build? (v1 / later / never) | How OUR version does it | Risk |\nRules: \"never\" for anything needing their servers, accounts, DRM, or assets.\nAdd 3 rows for features THEY don't have (from user complaints). Sort by value ÷ effort.\nv1 = the top rows that fit in one day of agent work.\n```"
+  },
+  {
+   "i": 187,
+   "kind": "text",
+   "text": "- Contract · the file every agent builds against"
+  },
+  {
+   "i": 188,
+   "kind": "markdown",
+   "text": "```python\nexport type Category = 'system' | 'browser' | 'downloads' | 'large';\n\nexport interface ScanItem {\n  id: string; category: Category;\n  path: string;          // realpath, validated in main\n  bytes: number | null;  // null = unknown, never guessed\n  safe: 'auto' | 'review';\n}\n\nexport interface Api {\n  scan(cats: Category[]): Promise<ScanItem[]>;\n  clean(ids: string[]): Promise<{ moved: number; freed: number; failed: string[] }>; // → Trash only\n  disk(): Promise<{ total: number; free: number }>;\n  onProgress(cb: (pct: number, label: string) => void): () => void;\n}\n```"
+  },
+  {
+   "i": 190,
+   "kind": "text",
+   "text": "- Parity + clean-room check · before you ship"
+  },
+  {
+   "i": 191,
+   "kind": "markdown",
+   "text": "```python\n# Fails the build if a long string from the reference shows up in our build.\nimport re, sys, pathlib\n\ndef strings(root, minlen=24):\n    out = set()\n    for p in pathlib.Path(root).rglob(\"*\"):\n        if p.is_file() and \"node_modules\" not in p.parts and p.stat().st_size < 50_000_000:\n            out.update(re.findall(rb\"[\\x20-\\x7e]{%d,}\" % minlen, p.read_bytes()))\n    return out\n\nNOISE = re.compile(rb\"use strict|sourceMappingURL|https?://|Copyright|license\", re.I)\nshared = [s for s in strings(sys.argv[1]) & strings(sys.argv[2]) if not NOISE.search(s)]\nprint(f\"{len(shared)} shared strings\")\nfor s in sorted(shared)[:40]: print(\"  \", s[:100].decode(errors=\"replace\"))\nsys.exit(1 if shared else 0)\n```"
+  },
+  {
+   "i": 192,
+   "kind": "markdown",
+   "text": "```python\nParity check against research/MATRIX.md:\n1. For every v1 row, screenshot OUR app (URL flag ?state=…&data=demo) next to the matching reference screenshot. Put pairs on one page: research/parity.html.\n2. Mark each row: ✅ parity, ⚠ weaker (why), ⭐ better (why).\n3. Run tools/nocopy.py. Any shared string → rewrite it, don't whitelist it.\n4. List what's still missing for \"people would switch\". Fix the top 3, then show me parity.html.\n```"
+  },
+  {
+   "i": 195,
+   "kind": "text",
+   "text": "# 05.  9-Step Pipeline"
+  },
+  {
+   "i": 196,
+   "kind": "text",
+   "text": "The same pipeline ran Hop, Cleanly, Bastion and DuoDesk. Each project reused the last one's infrastructure."
+  },
+  {
+   "i": 197,
+   "kind": "text",
+   "text": "That's why each one shipped faster than the one before."
+  },
+  {
+   "i": 199,
+   "kind": "text",
+   "text": "## 01. Pick the target"
+  },
+  {
+   "i": 200,
+   "kind": "text",
+   "text": "Most people start from \"what should I build?\". That's backwards."
+  },
+  {
+   "i": 201,
+   "kind": "text",
+   "text": "Start from a famous product with a price tag and one annoying limitation. CleanMyMac costs ~$30–40 a year."
+  },
+  {
+   "i": 203,
+   "kind": "text",
+   "text": "AirDrop ignores Windows. TeamViewer wants a subscription for something your own two computers should just do."
+  },
+  {
+   "i": 204,
+   "kind": "markdown",
+   "text": "```python\nI want to build my own version of [PRODUCT] for [Mac / Windows / both].\n\nBefore we build anything, give me a 1-page brief:\n1. What [PRODUCT] really does, as user-visible features. Mark the 20% that delivers 80% of the value.\n2. What people complain about most: price, lock-in, ads, privacy, bloat. Search the web.\n3. What I can build cleanly: from public behaviour, public docs, my own device or open-source code. Flag anything that needs copied assets, DRM bypass or their brand. We skip those.\n4. One killer feature [PRODUCT] doesn't have that I could add.\n5. 10 names that don't touch their trademark.\n```"
+  },
+  {
+   "i": 206,
+   "kind": "text",
+   "text": "## 02. Map the app"
+  },
+  {
+   "i": 207,
+   "kind": "text",
+   "text": "This is the reverse-engineering part. For DuoDesk, the original's GitHub URL was the entire spec. My first message, word for word:"
+  },
+  {
+   "i": 209,
+   "kind": "text",
+   "text": "Claude cloned it (939 files) and sent 4 read-only agents to map the shell before a single line changed: the CSP rules, script load order, the page registry, the renderer API. Every later agent built from those reports."
+  },
+  {
+   "i": 210,
+   "kind": "text",
+   "text": "For Bastion, the \"target\" was my own router. The engine probed it from inside the LAN: TR-069 on port 7547, Telnet, SSH, plain-HTTP admin, UPnP forwards, DNS. It never logged in. It never tried a password."
+  },
+  {
+   "i": 211,
+   "kind": "text",
+   "text": "First real scan of my own network: 77/100. My provider could read every DNS lookup. In plain text."
+  },
+  {
+   "i": 212,
+   "kind": "markdown",
+   "text": "```python\nMap how [TARGET] works before we change anything. Read-only. Nothing gets modified.\nTarget: [GitHub URL / path to an app I own / my device on the local network]\n\nWrite MAP.md:\n- Architecture in 10 lines: processes, languages, frameworks, how UI talks to backend\n- Every user-visible feature → the files / endpoints / modules behind it\n- What data it stores, where, in what format\n- Network calls (hosts, ports, protocols)\n- What's hard to replicate and why\n- The license and what it allows me to do\n\nUse REA tools where they help (Electron asar, APK, .NET, web app analysis).\nSplit mapping across parallel read-only agents by area.\nEvery claim cites a file or evidence. If you can't verify it, write \"unknown\". Never guess.\n```"
+  },
+  {
+   "i": 214,
+   "kind": "text",
+   "text": "## 03. Collect references"
+  },
+  {
+   "i": 215,
+   "kind": "text",
+   "text": "Opus doesn't need a 40-page spec. It needs taste. You give it taste with three kinds of references."
+  },
+  {
+   "i": 217,
+   "kind": "text",
+   "text": "The magic line from every one of my prompts:"
+  },
+  {
+   "i": 218,
+   "kind": "markdown",
+   "text": "```python\n\"I attached screenshots of [PRODUCT] as a visual quality bar. \nMatch the polish, not the brand.\"\n\n```"
+  },
+  {
+   "i": 219,
+   "kind": "text",
+   "text": "Claude can't watch video. So it cuts every MP4 into a 3×3 grid and reads the frames. I once sent it a random clip of smoky gradients."
+  },
+  {
+   "i": 220,
+   "kind": "text",
+   "text": "It came back as a live WebGL shader rising behind Cleanly's scan result."
+  },
+  {
+   "i": 221,
+   "kind": "markdown",
+   "text": "```python\n# 9 frames → one image Claude can read\nD=$(ffprobe -v error -show_entries \\\n  format=duration -of csv=p=0 ref.mp4)\nffmpeg -i ref.mp4 -vf \\\n \"fps=9/$D,scale=480:-1,tile=3x3\" \\\n -frames:v 1 sheet.png\n\n# lift your own app's style\nnpx @electron/asar extract \\\n \"C:\\Program Files\\Cleanly\\resources\\app.asar\" ./ui\n```"
+  },
+  {
+   "i": 223,
+   "kind": "text",
+   "text": "## 04. Design concepts"
+  },
+  {
+   "i": 224,
+   "kind": "text",
+   "text": "Let Claude jump straight into scaffolding and you get a working app that looks like a 2014 admin panel. Then you spend six hours repainting it."
+  },
+  {
+   "i": 225,
+   "kind": "text",
+   "text": "For Cleanly, Opus didn't write one line of app code until we'd clicked through 9 concepts in ~50 minutes."
+  },
+  {
+   "i": 226,
+   "kind": "markdown",
+   "text": "```python\nThrow me 3 UI/UX concepts before we launch into production.\n\nMake them real web pages on a design canvas, not images.\nEvery concept uses the SAME fake data ([512 GB disk, 31.7 GB reclaimable]) so I can compare fairly.\nName each one. Different moods: one closest to my references, one bold, one minimal.\nDo NOT scaffold the app yet.\n```"
+  },
+  {
+   "i": 227,
+   "kind": "text",
+   "text": "Every concept used the same fake data (512 GB disk, 31.7 GB reclaimable), so I compared design, not numbers."
+  },
+  {
+   "i": 228,
+   "kind": "markdown",
+   "text": "```python\nBuild me 4 of them as a website, everything animated, so I can click around.\nWorking buttons with demo data. I want to feel it, not look at a screenshot.\nOne agent per concept. Publish each one the moment it's ready, don't wait for all four.\nWhen each lands, run a QA pass: JS errors, mobile layout, match to my references.\n```"
+  },
+  {
+   "i": 230,
+   "kind": "text",
+   "text": "## 05. Remix and refine"
+  },
+  {
+   "i": 231,
+   "kind": "text",
+   "text": "You don't need to know what \"kerning\" means. You need to point at things. These are real lines from my sessions, straight from voice notes:"
+  },
+  {
+   "i": 232,
+   "kind": "text",
+   "text": "- \"layout-wise I like Aurora, but styling-wise Prism came out well, can we merge them into one\"Cleanly · concept round 2"
+  },
+  {
+   "i": 233,
+   "kind": "text",
+   "text": "- \"the app looks pretty similar to the original. I want you to rework it conceptually. Rethink it, don't repaint it.\""
+  },
+  {
+   "i": 234,
+   "kind": "text",
+   "text": "- \"No, buddy, too bright, not minimalist… not like Apple. It's junk. Good thing we noticed early.\"DuoDesk · page illustrations"
+  },
+  {
+   "i": 235,
+   "kind": "text",
+   "text": "\"Rethink it, don't repaint it\" is the line between a reskin and a product."
+  },
+  {
+   "i": 236,
+   "kind": "text",
+   "text": "When you kill a direction late, don't argue with 20 running agents. Write one file that beats everything:"
+  },
+  {
+   "i": 237,
+   "kind": "markdown",
+   "text": "```python\nWrite MINIMAL.md: the new style rule. It overrides all earlier instructions.\nStop the running workflows. Update every brief to read MINIMAL.md first, then restart.\nKeep finished code, refine it, don't throw it away.\nShow me 2 sample screens for approval before you fan out the rest.\n```"
+  },
+  {
+   "i": 239,
+   "kind": "text",
+   "text": "## 06. Write the contract"
+  },
+  {
+   "i": 240,
+   "kind": "text",
+   "text": "Without a contract, 8 parallel agents build 8 apps that don't fit together."
+  },
+  {
+   "i": 241,
+   "kind": "text",
+   "text": "Before a single agent started on Cleanly, the lead session wrote shared/types.ts itself: 24 typed IPC methods. A missing handler became a type error, not a 2 a.m. surprise."
+  },
+  {
+   "i": 242,
+   "kind": "text",
+   "text": "Bastion had docs/CONTRACT.md. DuoDesk had a keep-list: the IDs that must NOT be renamed (bundle IDs, the URL scheme, ports 47800/47801), so old devices still paired after a 370-file rebrand."
+  },
+  {
+   "i": 243,
+   "kind": "markdown",
+   "text": "```python\nexport interface CleanlyAPI {\n  scanJunk(opts: { drives: string[] }): Promise<JunkReport>;\n  trashItems(paths: string[]): Promise<TrashResult>;      // user files → Trash, always\n  purgeCache(root: string, paths: string[]): Promise<PurgeResult>; // only inside root\n  listStartupApps(): Promise<StartupApp[]>;\n  setStartupApp(id: string, enabled: boolean): Promise<void>;\n  askAI(q: { question: string; files: FileMeta[] }): Promise<AIVerdict[]>; // names + sizes only\n}\n```"
+  },
+  {
+   "i": 244,
+   "kind": "markdown",
+   "text": "```python\nBefore any agent starts, YOU write the contract:\n- CONTRACT.md: the IPC surface between UI and backend, every data type, every event\n- shared/types.ts implementing it, so a missing handler is a type error\n- The app shell, main process, preload and design system ported from the chosen concept\nIf forking: first write KEEP.md, the identifiers that must NOT be renamed.\n\nThen split the work so no two agents ever edit the same file.\nPrint the ownership table (agent → files) before launching.\n```"
+  },
+  {
+   "i": 246,
+   "kind": "text",
+   "text": "## 07.  Build with agents"
+  },
+  {
+   "i": 247,
+   "kind": "text",
+   "text": "This is where the speed comes from, and where quality usually dies. It gets its own section below, with the team structure, the roles and the prompts."
+  },
+  {
+   "i": 249,
+   "kind": "text",
+   "text": "## 08. Test on real hardware"
+  },
+  {
+   "i": 250,
+   "kind": "text",
+   "text": "Claude launched the packaged app with --remote-debugging-port and screenshotted every screen over the Chrome DevTools Protocol. Real scans ran read-only. Pressing \"Clean\" on my real system was left to me."
+  },
+  {
+   "i": 251,
+   "kind": "text",
+   "text": "> Here's what real hardware found that no mock ever would:"
+  },
+  {
+   "i": 253,
+   "kind": "markdown",
+   "text": "```python\nBuild it and run the PACKAGED app on this machine now, not just the dev build.\nLaunch it with --remote-debugging-port and screenshot every screen over CDP.\nRun every scan read-only on my real system. Never press a destructive action yourself. Leave that to me.\nWhatever real hardware breaks (localised OS output, permissions, rate limits, path length): fix it and add a test.\nMake silent failures loud. If something is refused, log WHY.\n```"
+  },
+  {
+   "i": 255,
+   "kind": "text",
+   "text": "## 09. Ship the release"
+  },
+  {
+   "i": 256,
+   "kind": "text",
+   "text": "Every desktop app had all of this on launch day: CI-built installers for every OS, version-less asset names so releases/latest/download never breaks, a full-history secrets scan, a landing page, a private dashboard, tips and feedback."
+  },
+  {
+   "i": 257,
+   "kind": "markdown",
+   "text": "```python\non:\n  push:\n    tags: ['v*']\njobs:\n  build:\n    strategy:\n      matrix: { os: [windows-latest, macos-latest] }  # Mac build on Apple hardware you don't own\n    runs-on: ${{ matrix.os }}\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with: { node-version: 22 }\n      - run: npm ci && npm run build\n      - run: npx electron-builder --publish never   # or CI asks for a GitHub token\n      - uses: softprops/action-gh-release@v2\n        with: { files: \"dist/*.exe\\ndist/*.dmg\" }\n```"
+  },
+  {
+   "i": 260,
+   "kind": "text",
+   "text": "# 06. Agent Teams & Workflows"
+  },
+  {
+   "i": 261,
+   "kind": "text",
+   "text": "My trigger line, every project: \"can you somehow speed up without losing quality? go parallel? spawn agents.\""
+  },
+  {
+   "i": 262,
+   "kind": "text",
+   "text": "\"Spawn agents\" alone gives you speed and chaos. What gives you speed and quality is a team with roles that attack each other's work."
+  },
+  {
+   "i": 264,
+   "kind": "text",
+   "text": "> Agent roles:"
+  },
+  {
+   "i": 265,
+   "kind": "text",
+   "text": "- Builders - one per module, disjoint files. Cleanly: scanner, system, AI, home UI, files UI, system UI, support, packaging."
+  },
+  {
+   "i": 266,
+   "kind": "text",
+   "text": "- Reviewer + fixer - every builder gets a reviewer. Every reviewer gets a fixer. Findings outside your files go to their owner."
+  },
+  {
+   "i": 267,
+   "kind": "text",
+   "text": "- Safety agent - one job: attack every line that deletes something, on a fake home folder. Found 11 real issues in Cleanly, including DOCUME~1."
+  },
+  {
+   "i": 268,
+   "kind": "text",
+   "text": "- Design critic - screenshots every screen, asks one question: \"would Apple ship this?\" For sites: an \"Awwwards jury\"."
+  },
+  {
+   "i": 269,
+   "kind": "text",
+   "text": "- Integration - last in line. Typecheck, build, smoke test. Green or it's not done."
+  },
+  {
+   "i": 270,
+   "kind": "text",
+   "text": "- Competing studios  - for subjective assets: two studios, three judges. Cleanly's film spheres: 3D won ~8/10 vs 5.5–6.5."
+  },
+  {
+   "i": 272,
+   "kind": "text",
+   "text": "> Prompt the team:"
+  },
+  {
+   "i": 273,
+   "kind": "markdown",
+   "text": "```python\nSplit the build across parallel agents, one per module, using the ownership table.\nFor each builder: spawn a reviewer when it finishes, then a fixer for the reviewer's findings.\nCross-module findings go to the owner of that file. No two agents edit the same file.\n\nThen, in order:\n1. SAFETY agent: attack every path that deletes, overwrites, runs a command or sends data. Test on a fake home folder. Canonicalise every path with realpath before checking guards.\n2. DESIGN CRITIC: screenshot every screen. \"Would Apple ship this?\" If no, send it back with specific fixes.\n3. INTEGRATION: typecheck, build, smoke test. Green or it's not done.\n\nGive each agent its own isolated test window on its own port so they never fight over one running app.\nSend me a status table (agent / status / ETA) and 2 screenshots every 15 minutes.\n```"
+  },
+  {
+   "i": 275,
+   "kind": "text",
+   "text": "> Workflow script:"
+  },
+  {
+   "i": 276,
+   "kind": "text",
+   "text": "This is a simplified version of the script shape I use for every app. Real Claude Code workflow scripts look like this: a meta block, then plain JavaScript that calls agent(), parallel() and pipeline()."
+  },
+  {
+   "i": 277,
+   "kind": "text",
+   "text": "The power is in three details: owned files per agent, a schema for every result, and a gate that refuses to pass red."
+  },
+  {
+   "i": 278,
+   "kind": "markdown",
+   "text": "```python\nexport const meta = {\n  name: 'cleanly-build',\n  description: '8 builders → review → fix, then safety, critic, integration',\n  phases: [{ title: 'Build' }, { title: 'Attack' }, { title: 'Ship gate' }],\n}\n\n// 1. Ownership: no two agents ever touch the same file\nconst MODULES = [\n  { key: 'scanner',  owns: ['src/main/scan/**'] },\n  { key: 'system',   owns: ['src/main/system/**'] },\n  { key: 'ai',       owns: ['src/main/ai/**'] },\n  { key: 'home-ui',  owns: ['src/renderer/home/**'] },\n  // … files-ui, system-ui, support, packaging\n]\nconst RULES = `Read CONTRACT.md, shared/types.ts, STYLE.md first.\nEdit ONLY files you own. Findings in other files → report, don't fix.`\n\n// 2. Each module runs its own build → review → fix chain, all in parallel\nconst built = await pipeline(MODULES,\n  m => agent(`Build ${m.key}. You own ${m.owns}. ${RULES}`,\n          { label: `build:${m.key}`, phase: 'Build' }),\n  (res, m) => agent(`Review ${m.key} against CONTRACT.md. List defects.`,\n          { label: `review:${m.key}`, schema: FINDINGS }),\n  (rev, m) => agent(`Fix these in ${m.owns} only: ${JSON.stringify(rev.findings)}`,\n          { label: `fix:${m.key}` }),\n)\n\n// 3. Attackers run after everything exists\nconst [safety, critic] = await parallel([\n  () => agent(SAFETY_PROMPT,  { label: 'safety', phase: 'Attack', schema: FINDINGS }),\n  () => agent(CRITIC_PROMPT,  { label: 'design-critic', phase: 'Attack', schema: FINDINGS }),\n])\n\n// 4. The gate: integration must be green, or nothing ships\nconst gate = await agent(`Apply ${safety.findings.length + critic.findings.length} findings\n  via their owners, then typecheck + build + smoke test. Report pass/fail.`,\n  { label: 'integration', phase: 'Ship gate', schema: GATE })\nreturn { built: built.length, gate }\n\n```"
+  },
+  {
+   "i": 279,
+   "kind": "text",
+   "text": "You don't need to write that by hand. You describe the shape and Claude writes the script. This is the prompt:"
+  },
+  {
+   "i": 280,
+   "kind": "markdown",
+   "text": "```python\nUse a workflow for this build. Shape:\n- Phase Build: one agent per module from the ownership table in CONTRACT.md, in parallel. Each runs build → review → fix as a pipeline, so a fast module doesn't wait for a slow one.\n- Phase Attack: SAFETY and DESIGN CRITIC in parallel, both return findings as JSON {file, line, severity, fix}.\n- Phase Ship gate: one INTEGRATION agent routes each finding to the file's owner, then typecheck + build + smoke test.\nEvery agent prompt starts with: read CONTRACT.md, shared/types.ts, STYLE.md; edit only owned files.\nShow me the script before you run it. Keep it under 30 agents.\n```"
+  },
+  {
+   "i": 282,
+   "kind": "text",
+   "text": "> Team patterns"
+  },
+  {
+   "i": 283,
+   "kind": "text",
+   "text": "Every workflow I've run is one of these four shapes. Learn the shapes and you can describe any team in one sentence."
+  },
+  {
+   "i": 286,
+   "kind": "text",
+   "text": "> Agent brief template:"
+  },
+  {
+   "i": 287,
+   "kind": "text",
+   "text": "An agent knows only what's in its brief. Bad briefs are why \"spawn agents\" produces chaos."
+  },
+  {
+   "i": 288,
+   "kind": "text",
+   "text": "This is my template; the safety agent's version found the DOCUME~1 short-path hole that would have let a cache guard be bypassed."
+  },
+  {
+   "i": 289,
+   "kind": "markdown",
+   "text": "```python\nROLE: [Safety agent for Cleanly]\nGOAL: [Prove no code path can delete a file outside an allow-listed cache root, or move a user file anywhere but the Trash.]\nREAD FIRST: CONTRACT.md, shared/types.ts, MAP.md (risk column), src/main/clean/**\nYOU OWN: tests/safety/** (write tests here). Everything else is READ-ONLY.\nALREADY RULED OUT: [symlinks are rejected by realpath check — verify, don't re-report]\nHOW: build a fake home folder in a temp dir with tricky cases: symlinks, junctions, 8.3 short paths (C:\\DOCUME~1), unicode names, paths with \"..\", files in use, read-only files.\nRETURN: JSON [{file, line, severity: critical|high|low, repro, fix}]. No prose.\nSTOP WHEN: every delete/move call site has a passing test or a finding.\n```"
+  },
+  {
+   "i": 292,
+   "kind": "text",
+   "text": "# 07. Design Concepts"
+  },
+  {
+   "i": 293,
+   "kind": "text",
+   "text": "This is the step that separates a \"made with AI\" app from one people screenshot and share. Concepts are live web pages, not Figma frames and not prose."
+  },
+  {
+   "i": 295,
+   "kind": "text",
+   "text": "Every concept uses the exact same fake data (for Cleanly: a 512 GB disk with 31.7 GB reclaimable) so you compare style, not content."
+  },
+  {
+   "i": 296,
+   "kind": "markdown",
+   "text": "```python\nBefore ANY app code: design [6] radically different concepts for [APP].\nEach concept is ONE self-contained HTML page in /concepts/[name].html, openable by double-click.\nAll concepts use IDENTICAL fake data: [512 GB disk · 31.7 GB reclaimable · 4 categories: System junk 12.4, Browser cache 8.9, Downloads 6.1, Large files 4.3].\n\nConcepts must differ in MOOD, not colour: light glass / dark pro / spatial-3D / editorial / playful physics / terminal.\nGive each a short name (Aurora, Graphite, Orbit…). One concept = one signature interaction that works on click.\nFonts: no Inter, no Roboto. Pair a display face with character + a quiet text face + a mono for numbers.\n\nThen open them all in the browser, screenshot each at 1440×900, and put them on one canvas page /concepts/index.html with the names.\nDo NOT scaffold the app. Wait until I pick by name.\n```"
+  },
+  {
+   "i": 297,
+   "kind": "text",
+   "text": "Below are the actual concepts from three of my projects, rebuilt in plain HTML/CSS right inside this article. Each card has the concept prompt that produced it. Copy it, change the app, keep the structure."
+  },
+  {
+   "i": 299,
+   "kind": "text",
+   "text": "> Design tokens"
+  },
+  {
+   "i": 300,
+   "kind": "text",
+   "text": "The picked concept becomes code that every agent imports. Not \"make it look like Fusion\": real variables."
+  },
+  {
+   "i": 301,
+   "kind": "text",
+   "text": "This is the file that stops 10 parallel builders from inventing 10 shades of blue."
+  },
+  {
+   "i": 302,
+   "kind": "markdown",
+   "text": "```python\n:root {\n  /* surface */\n  --bg:            #F5F6FB;\n  --glass:         rgba(255,255,255,.55);\n  --glass-border:  rgba(255,255,255,.9);\n  --blob-1: #D7ECFF;  --blob-2: #FFE1EF;  --blob-3: #E3FFF3;\n  --ink:           #2A2F45;\n  --ink-dim:       #7A7F99;\n\n  /* type */\n  --f-display: 'Unbounded', system-ui;\n  --f-text:    'Onest', system-ui;\n  --f-mono:    'JetBrains Mono', monospace;\n\n  /* shape + depth */\n  --r-card: 28px;  --r-pill: 999px;\n  --sh-bubble: 0 8px 24px rgba(90,100,170,.14),\n               inset 0 -6px 14px rgba(160,170,230,.25);\n\n  /* motion: one easing family for the whole product */\n  --ease-out:    cubic-bezier(.22,1,.36,1);\n  --ease-spring: cubic-bezier(.34,1.56,.64,1);   /* never on destructive actions */\n  --t-fast: 160ms;  --t-base: 320ms;  --t-hero: 900ms;\n}\n@media (prefers-reduced-motion: reduce) { :root { --t-base: 0ms; --t-hero: 0ms; } }\n```"
+  },
+  {
+   "i": 303,
+   "kind": "markdown",
+   "text": "```python\nI pick Fusion: [Aurora]'s palette + [Prism]'s holographic light. Merge them, don't average them.\n1. Build v2 of the concept page. Then run a DESIGN CRITIC agent: screenshot at 1440 and 390, answer \"would Apple ship this?\", list 10 concrete fixes. Apply them. Repeat until the critic scores 8+.\n2. Write STYLE.md: palette, type scale, radii, shadows, motion (durations, easings, the ONE signature moment), do / don't.\n3. Export src/styles/tokens.css with CSS variables. Every component must import tokens; hard-coded hex values fail review.\n4. Go through the rejected concepts and list one idea from each worth keeping as a feature.\nThen wait for \"go\".\n```"
+  },
+  {
+   "i": 305,
+   "kind": "text",
+   "text": "> Style references sites:"
+  },
+  {
+   "i": 306,
+   "kind": "text",
+   "text": "- https://styles.refero.design/"
+  },
+  {
+   "i": 307,
+   "kind": "text",
+   "text": "- https://www.inspora.design/"
+  },
+  {
+   "i": 308,
+   "kind": "text",
+   "text": "- https://60fps.design/"
+  },
+  {
+   "i": 309,
+   "kind": "text",
+   "text": "- https://bencho.dev/"
+  },
+  {
+   "i": 310,
+   "kind": "text",
+   "text": "- https://recent.design/"
+  },
+  {
+   "i": 311,
+   "kind": "text",
+   "text": "- https://www.getlayers.ai/"
+  },
+  {
+   "i": 312,
+   "kind": "text",
+   "text": "- http://motionin.design/"
+  },
+  {
+   "i": 313,
+   "kind": "text",
+   "text": "- https://beyond-media.ai/aiweb-design"
+  },
+  {
+   "i": 314,
+   "kind": "markdown",
+   "text": "```python\nDESIGN REFERENCE: [URL]\nOpen it in a real browser. Screencast 6–8 seconds of scrolling over CDP and cut it into a contact sheet.\nMeasure from the live page: fonts (+ free alternatives), hex palette, radii, shadows, easing curves, durations.\n\nWrite STYLE.md:\n- VISUAL STYLE: palette, type scale, spacing, components\n- MOTION SYSTEM: durations, easings, the ONE signature moment\n- PAGE STRUCTURE: section by section\n- TECH: libraries, 60 fps budget, DPR cap, reduced-motion fallback, responsive to 375px\n\nRecreate the feeling, not its content or assets. No copied images, logos or text.\n```"
+  },
+  {
+   "i": 317,
+   "kind": "text",
+   "text": "# 09. The Landing Page"
+  },
+  {
+   "i": 318,
+   "kind": "text",
+   "text": "DuoDesk's own site sent 977 views to the repo. More than X did. A landing page isn't decoration. It's a salesperson that works while you sleep."
+  },
+  {
+   "i": 320,
+   "kind": "text",
+   "text": "My honest feedback on the first version of every single site: \"the first screen is really cool, but all the other screens look maximally plain.\" So here's the anatomy that fixed it."
+  },
+  {
+   "i": 321,
+   "kind": "text",
+   "text": "Don't want to shoot these by hand? This script does all of them in one go, consistently:"
+  },
+  {
+   "i": 322,
+   "kind": "markdown",
+   "text": "```python\nimport { chromium } from 'playwright';\nconst SITES = ['getcleanly.vercel.app', 'getduodesk.vercel.app', 'bastion-wifi.vercel.app', 'hop-drop.vercel.app'];\nconst VIEWS = { desk: { width: 1440, height: 900 }, phone: { width: 390, height: 844 } };\n\nconst browser = await chromium.launch();\nfor (const site of SITES) for (const [name, viewport] of Object.entries(VIEWS)) {\n  const page = await browser.newPage({ viewport, deviceScaleFactor: 2 });\n  await page.goto(`https://${site}`, { waitUntil: 'networkidle' });\n  await page.waitForTimeout(3000);                          // let the hero animation settle\n  await page.screenshot({ path: `shots/${site}-${name}.png` });\n  await page.close();\n}\nawait browser.close();\n```"
+  },
+  {
+   "i": 323,
+   "kind": "markdown",
+   "text": "```python\nIn parallel, start building a launch site on Vercel for [APP]. Make it max stylish, as if it's Apple's site.\nWork in your own folder/worktree. Don't touch the app code.\n\nSource of truth for the look: [the chosen concept / STYLE.md].\nHero: a live HTML recreation of the real app window (or the app's own 3D scene, synced from the app repo), labelled \"sample data\".\nSections: promise + one number, 4 feature stories (each with its own animation), what it does NOT do, privacy, FAQ (incl. \"why does my computer warn me on first launch?\"), download, tips, feedback.\nDownloads: one OS-aware button → /api/download?os=mac|win → 302 to releases/latest/download/[asset].\nFonts: self-hosted [display] + [text] + [mono].\nTargets: Lighthouse 90+, no horizontal scroll at 390px, reduced motion respected.\nDeploy a preview first, show me 1440 / 1920 / 390 px screenshots, promote only after my OK.\n```"
+  },
+  {
+   "i": 324,
+   "kind": "markdown",
+   "text": "```python\nBelow the hero the site looks template-ish. Get inspired by [inspora.design / reference] for section motion, in OUR style.\nEvery section gets its own treatment: transitions between sections, pinned scroll stories, a different animation per block.\nGSAP + ScrollTrigger + Lenis. Phones get unpinned versions. Reduced-motion users get static ones.\nThen run an \"Awwwards jury\" agent: screenshot every section, score WOW 1–10, list bugs. Anything under 8 goes back.\n```"
+  },
+  {
+   "i": 327,
+   "kind": "text",
+   "text": "# 10. Analytics Database"
+  },
+  {
+   "i": 328,
+   "kind": "text",
+   "text": "Born in Hop, copied into every project since with one line: \"do we have a dashboard on this site like on HopDrop?\""
+  },
+  {
+   "i": 329,
+   "kind": "text",
+   "text": "It answers the only questions that matter after a launch: how many people came, from which OS, which button they clicked, and how many actually downloaded."
+  },
+  {
+   "i": 331,
+   "kind": "text",
+   "text": "No Google Analytics, no cookie banner, nothing stored raw. One Upstash Redis database for all 10 products, one key prefix each."
+  },
+  {
+   "i": 333,
+   "kind": "text",
+   "text": "> Key schema:"
+  },
+  {
+   "i": 334,
+   "kind": "text",
+   "text": "- track.js"
+  },
+  {
+   "i": 335,
+   "kind": "markdown",
+   "text": "```python\nimport { Redis } from '@upstash/redis';\nimport crypto from 'node:crypto';\nconst redis = Redis.fromEnv();\nconst APP = process.env.APP_PREFIX;                       // 'cleanly', 'hop', …\nconst EVENTS = new Set(['view', 'click', 'tip', 'feedback']);\n\nexport default async function handler(req, res) {\n  if (req.method !== 'POST') return res.status(405).end();\n  const day = new Date().toISOString().slice(0, 10);\n  const ip = (req.headers['x-forwarded-for'] ?? '').split(',')[0];\n  const visitor = crypto.createHash('sha256')\n    .update(ip + req.headers['user-agent'] + day + process.env.SALT)\n    .digest('hex').slice(0, 16);                  // rotates daily, nothing raw stored\n\n  let { event = 'view', os = 'other', placement = 'none' } = req.body ?? {};\n  if (!EVENTS.has(event)) return res.status(400).end();     // whitelist, no free-form keys\n  os = ['mac', 'win', 'linux', 'android'].includes(os) ? os : 'other';\n  placement = String(placement).slice(0, 24).replace(/[^a-z0-9-]/g, '');\n\n  await redis.pipeline()\n    .pfadd(`${APP}:${day}:visitors`, visitor)\n    .hincrby(`${APP}:${day}:events`, `${event}:${os}:${placement}`, 1)\n    .expire(`${APP}:${day}:events`, 60 * 60 * 24 * 400)\n    .exec();                                                 // 1 request, not 3\n  res.status(204).end();\n}\n```"
+  },
+  {
+   "i": 336,
+   "kind": "text",
+   "text": "- download.js"
+  },
+  {
+   "i": 337,
+   "kind": "text",
+   "text": "Every download button on the site points here, never at a versioned file."
+  },
+  {
+   "i": 338,
+   "kind": "text",
+   "text": "The release workflow uploads version-less asset names, so latest/download always resolves."
+  },
+  {
+   "i": 339,
+   "kind": "markdown",
+   "text": "```python\nconst REPO = '0xCodez/cleanly';\nconst ASSETS = {\n  mac:     'Cleanly-arm64.dmg',\n  mac_x64: 'Cleanly-x64.dmg',\n  win:     'Cleanly-Setup.exe',\n  win_portable: 'Cleanly-Portable.exe',\n};\n\nexport default async function handler(req, res) {\n  const os = ASSETS[req.query.os] ? req.query.os : guessOs(req.headers['user-agent']);\n  redis.incr(`${APP}:dl:${os}`).catch(() => {});           // never block the download on analytics\n  res.setHeader('Cache-Control', 'no-store');\n  res.redirect(302, `https://github.com/${REPO}/releases/latest/download/${ASSETS[os]}`);\n}\n```"
+  },
+  {
+   "i": 340,
+   "kind": "text",
+   "text": "dashboard.js"
+  },
+  {
+   "i": 341,
+   "kind": "markdown",
+   "text": "```python\nexport default async function handler(req, res) {\n  const who = hash(clientIp(req));\n  const fails = Number(await redis.get(`auth:fail:${who}`) ?? 0);\n  if (fails >= 10) return res.status(429).json({ error: 'locked for 15 min' });\n\n  if (!safeEqual(req.headers['x-dash-pass'], process.env.DASHBOARD_PASSWORD)) {\n    await redis.pipeline().incr(`auth:fail:${who}`).expire(`auth:fail:${who}`, 900).exec();\n    return res.status(401).end();\n  }\n\n  // 30 days × 2 keys would be ~62 round trips. Batch them into 3.\n  const days = lastNDays(30);\n  const p = redis.pipeline();\n  days.forEach(d => p.pfcount(`${APP}:${d}:visitors`));      // 1 HTTP request\n  days.forEach(d => p.hgetall(`${APP}:${d}:events`));        // same request\n  const [results, downloads, gh] = await Promise.all([\n    p.exec(),                                                  // request 1\n    redis.mget(`${APP}:dl:mac`, `${APP}:dl:win`),                // request 2\n    githubCounts(),                                            // request 3 (cached 10 min in Redis)\n  ]);\n  res.setHeader('Cache-Control', 'private, max-age=300');   // the dashboard doesn't need per-minute data\n  res.json(shape(days, results, downloads, gh));\n}\n```"
+  },
+  {
+   "i": 344,
+   "kind": "text",
+   "text": "# 11. The Launch Film"
+  },
+  {
+   "i": 345,
+   "kind": "text",
+   "text": "A launch film has one job: make someone think \"wait, I want that\" in under 5 seconds."
+  },
+  {
+   "i": 346,
+   "kind": "text",
+   "text": "Before you prompt anything, watch 30 of them. Sort by views. Study the top 10."
+  },
+  {
+   "i": 348,
+   "kind": "text",
+   "text": "DuoDesk's film follows the same rule. 58 seconds, one hero beat at 16.00 s: half a second of silence, the cursor crosses from the PC to the Mac, the second keyboard dissolves. \"One desk.\""
+  },
+  {
+   "i": 349,
+   "kind": "text",
+   "text": "The first DuoDesk cut, in \"the Cleanly format\", came out \"very template-like\". Claude's own diagnosis: same layout, different pictures. The fix is storyboards first."
+  },
+  {
+   "i": 351,
+   "kind": "text",
+   "text": "> Launch video prompts:"
+  },
+  {
+   "i": 352,
+   "kind": "markdown",
+   "text": "```python\nI want a launch film for [APP]. Before any production:\n1. Study these references: [2–3 launch videos]. Write what makes each work: the hook in the first 2 s, pacing, the hero beat, how the product appears, type, sound.\n2. Write 3 DIFFERENT storyboard concepts, not 3 variations. Each: logline, 12–18 shots with timings, ONE hero beat with its exact frame, voiceover lines, music BPM.\n3. Two judge agents score them. Synthesise the winner.\nShow me the storyboards as stills before you render anything.\n```"
+  },
+  {
+   "i": 353,
+   "kind": "markdown",
+   "text": "```python\nProduce the film in Remotion. One timeline.ts is the single source of truth: 30 fps, 1920×1080, every beat in frames.\nReuse the app's real CSS, icons and components so the real UI is on screen, not a mockup.\nUse snapcn components where they fit (device frames, terminal, captions, logo sting).\n\nSplit into scene teams. Each team has a DIRECTOR agent that renders stills, compares them to the storyboard and writes per-frame fixes.\nA CONTINUITY EDITOR checks every cut. An AUDIO team: voiceover, music with the drop on the hero beat, SFX synced to events. Mix to −14 LUFS with ducking under the voice.\nFor subjective assets (3D objects, backgrounds): two competing studios, three judges (premium feel / variety / in motion).\nAlso export a 9:16 cut.\n```"
+  },
+  {
+   "i": 354,
+   "kind": "markdown",
+   "text": "```python\nWrite the voiceover: max 11 lines, max 60 words. Apple keynote rhythm.\n\"Two computers. Two keyboards. Two mice.\" / \"And a gap between them.\" / \"What if there were no gap?\"\nGenerate it with [Fish Audio S2.1 Pro via OpenRouter]. The key is in [keyfile]: only the script reads it, never print it.\nAlign word timings to the timeline and add karaoke captions.\nThen package all of this as a reusable skill \"video-voiceover\" so next time it's one line.\n```"
+  },
+  {
+   "i": 355,
+   "kind": "markdown",
+   "text": "```python\nDesign 6 micro-animations for [APP] that we reuse in the app, the site and the film:\n1 primary button press · 2 scan / progress sweep · 3 success moment · 4 empty → filled · 5 card hover · 6 the signature effect: [e.g. the \"hop\" burst when a file lands]\n\nFor each: purpose, duration (ms), easing curve, keyframes, and what it must NOT do (no bounce on destructive actions).\nBuild them first as one HTML page I can click. Then export the signature one as a Rive state machine (idle / hover / press / success) and give me a Jitter-ready spec for the hero shot.\nRespect prefers-reduced-motion everywhere.\n```"
+  },
+  {
+   "i": 357,
+   "kind": "text",
+   "text": "> Sites for launch video inspiration:"
+  },
+  {
+   "i": 358,
+   "kind": "text",
+   "text": "- https://recent.design/launch-videos"
+  },
+  {
+   "i": 359,
+   "kind": "text",
+   "text": "- https://launchvideos.gallery/category/agents"
+  },
+  {
+   "i": 360,
+   "kind": "text",
+   "text": "- https://rentmyheader.com/launch-videos"
+  },
+  {
+   "i": 361,
+   "kind": "text",
+   "text": "- https://snapcn.dev/"
+  },
+  {
+   "i": 364,
+   "kind": "text",
+   "text": "# 12. The launch post"
+  },
+  {
+   "i": 365,
+   "kind": "text",
+   "text": "This article is the destination of every launch CTA I've posted. Here's the format that got you here."
+  },
+  {
+   "i": 367,
+   "kind": "text",
+   "text": "Every step is a real event, including real bugs. That's what survives the comments. The full prompt goes in the first reply. And on X, Markdown lists break when pasted: use \"→\", \"•\" and blank lines."
+  },
+  {
+   "i": 369,
+   "kind": "text",
+   "text": "> The Master Prompt"
+  },
+  {
+   "i": 370,
+   "kind": "text",
+   "text": "Everything above in one prompt. Paste it into Claude Code on Opus 5.5 in an empty folder with 1–3 screenshots of the reference."
+  },
+  {
+   "i": 371,
+   "kind": "text",
+   "text": "Every bug I hit is pre-baked as a rule, so you don't hit them."
+  },
+  {
+   "i": 372,
+   "kind": "markdown",
+   "text": "```python\nYou are building \"[APP NAME]\": a free, open-source desktop app for [Windows and macOS] that [does X for the user].\nI attached screenshots of [REFERENCE PRODUCT] as a visual quality bar. Match the polish, not the brand. Never use their name, logo, assets or text.\nIf forking: I attached [OPEN-SOURCE REPO] ([LICENSE]) as the starting point. Map it read-only first. Keep the license, headers and credit.\n\nPHASE 1 — MAP (read-only)\n- MAP.md: what the reference does, the 20% that gives 80% of the value, what I can build cleanly, one killer feature it lacks.\n- Anything that needs DRM bypass, copied assets or their brand: we skip it.\n\nPHASE 2 — DESIGN FIRST, CODE SECOND\n- 4 concepts as interactive web pages with identical fake data. Different moods. Name each.\n- Wait for me to pick BY NAME. Then polish it until it looks like Apple made it. Write STYLE.md.\n- Motion references: cut each video into a 3x3 ffmpeg contact sheet, rebuild the motion in CSS/WebGL.\n- Do NOT scaffold the app until I say \"go\".\n\nPHASE 3 — WHAT IT MUST REALLY DO (no fake data, ever)\n- [Feature 1]\n- [Feature 2]\n- [Feature 3]\n- If something can't be measured, show \"unknown\" and say why. Never guess.\n\nPHASE 4 — SAFETY (non-negotiable)\n- User files go to Trash, never deleted permanently. Caches only after realpath proves they're inside the cache root.\n- Shell out only with fixed arguments. User text goes through stdin, never argv.\n- AI sees names, sizes and metadata only, never contents. Keys in the OS keychain.\n- Never type, read or store my passwords. Open a terminal and let me type them.\n\nPHASE 5 — BUILD WITH A TEAM\n- Electron + React + TypeScript, one codebase.\n- YOU write CONTRACT.md + shared/types.ts before any agent starts.\n- One builder per module, disjoint files. Every builder → reviewer → fixer.\n- SAFETY agent attacks every delete / command / network path on a fake home folder.\n- DESIGN CRITIC screenshots every screen: \"would Apple ship this?\"\n- INTEGRATION agent gets typecheck and build green.\n- Run the PACKAGED app on my real machine early, screenshot over CDP, fix what real hardware breaks.\n\nPHASE 6 — SHIP + LAUNCH\n- Full-history scan for keys, tokens, email, username, IPs, MACs, Wi-Fi names. Commit with my GitHub noreply.\n- Public repo, English README (does / does NOT do / privacy / unsigned install), LICENSE.\n- GitHub Actions: .exe (installer + portable) and .dmg (arm64 + x64) on every v* tag. publish: 'never'. Version-less asset names.\n- In parallel: Vercel landing page in the same STYLE.md, OS-aware download button, cookieless dashboard behind a password, tips + feedback.\n- Vercel git auto-deploy OFF. No agent deploys. I approve every production deploy.\n\nPRE-BAKED FIXES\n- No backdrop-filter blur over animated WebGL. Shaders at 0.3–0.5x resolution. Real dt.\n- Windows: PowerShell 5.1 loses elevated exit codes → re-read state after UAC. reg.exe is OEM code page 866. Build from a short path. OS output may be localised.\n- Versioned asset URLs on the site, so a deploy never serves old JS against new HTML.\n\nDONE MEANS\nA public GitHub release with installers for every platform, a live landing page with working downloads, and a dashboard I can open.\nSend me screenshots at every phase. When a step doesn't need me, keep going.\n```"
+  },
+  {
+   "i": 375,
+   "kind": "text",
+   "text": "# Conclusion:"
+  },
+  {
+   "i": 376,
+   "kind": "text",
+   "text": "A clean-room rebuild isn't a copy. It's a study that ships."
+  },
+  {
+   "i": 377,
+   "kind": "text",
+   "text": "Most people will bookmark this and keep paying $40 a year to delete their own cache."
+  },
+  {
+   "i": 378,
+   "kind": "text",
+   "text": "The ones who open Claude Code tonight, paste the master prompt with three screenshots, will have their own version on GitHub by tomorrow. With a landing page. With a film."
+  },
+  {
+   "i": 379,
+   "kind": "text",
+   "text": "Pick one app you pay for. Rebuild it this week. Then tag me. I want to see it."
+  }
+ ]
+}

@@ -1,0 +1,601 @@
+{
+ "id": "2047376179414421957",
+ "title": "GPT-5.5 Review: A Big Upgrade That Doesn't Always Feel Like One",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "# TL;DR"
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "- GPT-5.5 is a real upgrade, but the weird thing is that for a lot of day-to-day engineering work, the upgrade does not always matter. The previous models were already insanely good."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "- For serious software work, it is exceptional: thoughtful, careful, able to make many of the same decisions I would make, and very good at iterating against a goal until the thing actually works."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "- The biggest story is range. GPT-5.5 rounds out the weaker parts of the GPT line: design from existing context, iOS/native Mac apps, security, etc."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "- Design is much better, especially when extending an existing product or working from a Figma. And now that GPT-Image-2 is so good at generating UI mockups, pairing it with GPT-5.5 shores up a lot of the model's design weaknesses."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "- Security is the most interesting improvement. In my testing, GPT-5.5 found vulnerabilities that previous GPT models and Opus missed. Everyone should be running this against their codebases."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "- As the model gets this reliable, the bottleneck starts to become the harness around it. I think the real power will show up in multi-agent systems working together toward larger goals."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "- It feels more Opusified: faster in the hand, more token-efficient, and more fun to use. Lower thinking modes feel much less like a compromise now."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "- Pro is more complicated. It can be amazing, and it is fast, but I have not had the greatest experience with it. For Pro, I often want it to use more tokens, not fewer. The writing is also a massive regression for me."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "The Good"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- It is an exceptional engineer, especially on logic-heavy work where judgment, architecture, and persistence matter."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- It can work until it is done. Give it a clear goal and validation, and it will keep iterating in a way that feels very close to a strong human engineer."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "- It is meaningfully better at design than previous GPT models when the style is already established."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "- It is really good at implementing GPT-Image-2 UI mockups and getting close to the design."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "- Mobile and native app development feel more well-rounded, especially Swift and Mac app work."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "- Security work is a big step up. It is much better at finding real issues in messy codebases."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "- The code is more readable. It tends to leave behind cleaner work that is easier to understand later."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "- Medium and high thinking modes seem to go a lot further than they used to, and the model feels more fun because of it."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "The Not-So-Good"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "- If you mostly use models for normal engineering tasks, it can be hard to feel the difference because the last generation was already more than good enough."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "- It is still not my first choice for beautiful frontend work from scratch."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "- Pro sometimes feels less thorough than previous Pro models. Fast is great, but not when I explicitly wanted the model to spend more time thinking."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "- Pro's writing is bad right now. It often writes one sentence per line, over and over, and I have not been able to reliably prompt around it."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "- Pro has made judgment mistakes for me, including putting *my* behind-the-scenes reasoning into a document meant for someone else to read."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "- It is not 100% there. You still need clear goals, strong constraints, and real validation for important work."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "- For some tasks, this is a large upgrade in capability but only a small upgrade in lived experience."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "# The Full Review"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "GPT-5.5 is one of the strangest model upgrades I have tested, because it is clearly better, and yet for a lot of the work I do, I do not always feel the difference in the way I expected to."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "That sounds more negative than I mean it. My experience with the model has been really good. I have enjoyed using it a lot. It is smarter, more reliable, more rounded, and better across a bunch of categories that used to be weaker spots for OpenAI's models."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "But the honest reaction is a little weird: this is the first time where the upgrade feels relatively large, but most of the time it does not matter that much."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Not because the model is disappointing. Because the last set of models was already so good."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "The Frontier Is Getting Weird"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "For engineering, we are now in a strange place. The best models are already exceptional engineers. They can read a codebase, understand the architecture, make good decisions, write the code, test it, notice what went wrong, fix it, and keep going until the thing works."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "That used to be science fiction. Now it is just normal."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "So when GPT-5.5 is better, the improvement is real, but it does not always translate into a dramatic change in my daily workflow. If I ask it to build something normal, it crushes it. But GPT-5.3-Codex already crushed it. GPT-5.4 already crushed it. Opus often crushed it. The ceiling is getting so high that a lot of normal work does not stress the models anymore."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "This is the best way I can describe it: you do not need Hemingway to write a product description. At some point, the model is already good enough for the task, and additional intelligence is only visible when you push into harder territory."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "GPT-5.5 is clearly more capable. I just notice it most when I give it tasks that are annoying, ambiguous, security-sensitive, design-constrained, or likely to break in subtle ways."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "The Harnesses Are Starting to Matter More"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "One thing I keep coming back to: now that the model is this reliable, I think we are increasingly limited by the harnesses around it."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "A single model run is already extremely powerful. But the real power of GPT-5.5 probably will not come from one chat window, or one coding agent sitting in one repo, doing one task at a time. I think it will show up as people build better systems around the model: multi-agent setups where several instances can split work, critique each other, specialize, test each other's output, and coordinate toward larger goals, with a higher-level agent orchestrating the whole thing almost like a CEO managing a team."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "This is one of the areas where I am most excited. I have seen enough from using GPT-5.5 to manage sub-agents that I think orchestration may end up being one of the biggest unlocks. A strong worker model is useful. A strong model that can break work apart, delegate it, monitor progress, compare outputs, and keep a larger goal moving is a different thing."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "That is where things get really interesting. The model is strong enough now that the limiting factor is often not \"can it do the work?\" It is \"have we built the right environment for it to keep doing more of the work, across more moving pieces, without losing the thread?\""
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "I expect a lot of the surprising GPT-5.5 use cases to come from better harnesses, not just better prompts."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Engineering: It Was Already Great, Now It Is More Stable"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "On pure software engineering, GPT-5.5 is fantastic. It is thoughtful. It makes good decisions. A lot of the time, it makes the same decisions I would make. If you have read my other Codex reviews, this is the same basic direction, just pushed forward again."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "The thing I care about most is not whether the model can write a clever function. Every frontier model can do that now. I care about whether it can keep the whole job in its head."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Can it understand what I actually want? Can it avoid breaking unrelated things? Can it make reasonable judgment calls when I did not spell out every detail? Can it test its work? Can it notice when the first attempt is wrong and keep going?"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "GPT-5.5 is very, very good at this."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "The code is more readable, too. This is a small thing that matters a lot over time, as the cleaner the code is, the easier it'll be for models to update it as the codebase grows larger."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "It can work until it is done. That is still the core unlock. You give it a clear goal, enough context, and real validation, and it will iterate against the target until the work is actually finished. It does not just produce a plausible patch and call it a day. It keeps pushing."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "But again, this is where the review gets hard to write. Is it a big leap over the previous best coding models for the things they were already amazing at? Yes... it is better, definitely. But the difference is often hard to feel because the previous models were already operating at a level that would have sounded absurd a year ago."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "For most things most people care about, GPT-5.5 is more than good enough. Honestly, it is far past that."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "The Real Story Is Rounding Out"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "The bigger deal with GPT-5.5 is not that it suddenly became good at engineering. It already was. The bigger deal is that it rounds out the capabilities around engineering."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Design is the clearest example."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "OpenAI models have historically been weaker at design than I wanted. They could build functional UIs, but the taste was often not there. You could get something usable, but not something that felt like it had been designed by a good designer."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "GPT-5.5 is a lot better here, with an important caveat: it is much better when the design direction already exists."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "If you give it a Figma design, it is pretty great. If you ask it to extend an existing site where the visual decisions are already in place, it is really solid. It can pick up the style, continue the patterns, and avoid the usual \"AI frontend\" smell much better than previous GPT models."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "I would say it is relatively close to Opus in that kind of work, though not on par. From a blank canvas, I now usually try the GPT-Image-2 into GPT-5.5 workflow first. If that does not go well, Gemini is still a strong backup for initial designs from scratch."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "One thing has changed recently, though: GPT-Image-2 is so damn good at generating screenshots of UI mockups that pairing it with GPT-5.5 shores up a lot of this model's design weaknesses."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "My new workflow for generating new UI is basically: make the image first, then have GPT-5.5 implement it. Generate a screenshot or mockup with GPT-Image-2, give it to the model, and let it build from there. It is really good at getting close to the design."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "This also explains the remaining split for me. Once I already have a UI in place, I still tend to go with Opus for a lot of frontend work because Opus can build new UI without image references really well. GPT-5.5 is only okay at that. If I just want to add a button, a small panel, or a new state, generating another image reference can be a lot of work. For that kind of fast incremental UI work, Opus still feels easier."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "But for new UI where I can start from a strong mockup, GPT-Image-2 plus GPT-5.5 is a very strong combination."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "For most frontend work, I still default to Opus. But when the task is more engineering-heavy or logic-heavy than pure design, GPT-5.5 becomes much more appealing. If the UI needs to work correctly, respect a lot of constraints, handle state cleanly, and fit into an existing system, GPT-5.5 is excellent."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "Mobile and Native Apps Feel Better"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "I also found GPT-5.5 better and more well-rounded for mobile app development and native Mac app development."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Swift work in particular feels stronger. This matters a lot because mobile and native app work can punish models in ways web apps do not. There are lots of platform-specific details, little issues and annoying build problems, and more places where a model can produce broken code."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "GPT-5.5 feels generally more comfortable there. More rounded. Less brittle."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "I do not have one dramatic \"it built the impossible app overnight\" story here. It is more that, across repeated use, I found myself trusting it more with the whole task instead of carving off tiny pieces."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Security Is the Biggest New Reason to Care"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "The area where GPT-5.5 surprised me most was security."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "In the wake of Anthropic's [Project Glasswing / Claude Mythos Preview](https://www.anthropic.com/glasswing) announcement, and [OpenAI's GPT-5.4-Cyber and Trusted Access for Cyber ](https://openai.com/index/scaling-trusted-access-for-cyber-defense/)release, I spent time testing GPT-5.5 on security use cases."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "I am going to keep examples general for obvious reasons, but the short version is: it is really quite good."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "It found vulnerabilities in codebases that previous GPT models and Opus did not find in my testing. Not theoretical nonsense. Real issues. The kind of thing where you look at the result and go, okay, that actually matters."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "I have not personally tested every class of security problem here, but another early reviewer I trust found GPT-5.5 Pro shockingly strong on crypto and security problems. That lines up with what I have seen in codebase security review: when the task is crisp and the model has room to think, there is something very real happening here."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "It was not as strong as GPT-5.4-Cyber when that model was properly harnessed for security work. That model is tuned and deployed for this kind of thing, and that matters. But GPT-5.5 is still a huge step up from existing general-purpose models in my experience."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "Everyone should be running GPT-5.5 against their codebases to look for vulnerabilities."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "Give it a clear task, tell it exactly what kind of issues you care about, and let it go deep."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "The clarity of the task matters a lot. Do not just say \"is this secure?\" That is too vague. Ask it to look for specific classes of problems, trace sensitive flows, inspect auth boundaries, check permission assumptions, look for injection risks, review dependency usage, or audit a subsystem with a clear threat model."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "When you give it a crisp target, it goes against that target extremely well."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "This is one of those capabilities that I think people will underuse at first because they are still thinking of security review as a specialized thing you do occasionally. That is going to change. If a model can inspect code cheaply, repeatedly, and with increasing depth, security review becomes something you do all the time."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "GPT-5.5 makes that feel much more real."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "It Feels More Opusified"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "After using it more, this is the thing I keep coming back to: GPT-5.5 feels more Opusified."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "What I mean by that is: Claude Opus and Claude Code have always felt faster in the hand. Not necessarily better overall, but more fun. You ask for something, it gets moving, it gives you a strong answer quickly, and you stay in flow. Codex has often been better for serious engineering, but it has not always been as fun to use."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "GPT-5.5 starts to close that gap."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "I do not know if this is because the model is bigger, because the harness is better, or because it is just more token-efficient. But it often feels like it can use fewer tokens to get to the same result. Smarter per token, basically. That changes the day-to-day experience a lot."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "You can seemingly get more out of less intense thinking modes than before. I still use extra-high reasoning when I care most about depth. If I am running a lot of tasks at once, or if something really matters, I am not racing. I am happy to let it think."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "But when I just want to get things done quickly, the lower modes feel really good now. High and even medium can produce excellent results, and I have heard from early testers getting strong results from low or minimal thinking too. I personally have not built my workflow around low or minimal, but the fact that people are getting useful work out of those modes is exciting."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "This makes GPT-5.5 feel more fun. Less waiting, and much more momentum."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Pro Is Fast, But I Have Mixed Feelings"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "The same thing shows up with Pro in a stranger way. GPT-5.5 Pro is very fast. Sometimes it is amazing. But I have not had the greatest experience with it overall."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "My issue is not exactly that it returns answers in a few minutes. Speed is obviously good. The issue is that it sometimes does not feel as thorough as previous Pro models. It feels like it is more token-efficient, which is usually a good thing, but for Pro I often want the opposite."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "I also really dislike the writing from Pro right now. This has been one of the biggest regressions for me. It writes these weird one-liner pieces: one sentence, new line, another sentence, new line, another sentence. It makes the final piece feel choppy and unnatural, and I have not been able to reliably prompt around it. I reported this to the team because it is bad enough that I just do not want to use Pro for writing in its current form."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "I have also seen some strange judgment failures. One example: I was drafting a document for someone else, and Pro included the behind-the-scenes reasoning for why I was saying certain things directly in the document itself. That is obviously not what you want. If you are sending someone a carefully framed note, you do not want the model including the strategy behind the framing."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "When I use Pro, I want it to burn the tokens. I want it to turn the problem over a few extra times. I want the answer that feels overthought in the useful way. GPT-5.5 Pro can be great, but there are times where it comes back quickly and I am left thinking: wait, that was it?"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "So the lower modes getting faster and stronger is a clear win. Pro being faster is more complicated. For that tier, I care less about speed and more about whether it used enough compute to justify being Pro in the first place."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "When to Use What"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "This is how I am thinking about it right now."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "GPT-5.5 is what I reach for when the task is engineering-heavy, logic-heavy, security-sensitive, or needs strong execution inside an existing system. Backend work, architecture, mobile apps, native apps, tricky integrations, code review, vulnerability hunting, and anything where I want the model to keep iterating until the result is solid. I am also using lower reasoning modes more than I expected, because they now feel good enough for a lot of real work. And if I have a GPT-Image-2 mockup, I am very comfortable using GPT-5.5 to turn it into the actual UI."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "Opus is still my default for a lot of frontend work, especially when I need the model to invent or extend UI without an image reference. If I need a small UI change quickly, and I do not want to go generate a new mockup first, I still often start there."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "Gemini is more of a backup for me now. If the GPT-Image-2 into GPT-5.5 workflow does not go well, or if I just cannot get the mockup I want, I will still try Gemini for initial design from scratch."
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "That split is not permanent. These models are moving too fast for any workflow to stay stable for long. But for now, this is the stack."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "The Oddest Part: Better, But Less Dramatic"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "There is something psychologically strange about this release."
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "GPT-5 felt like a phase change because it moved the ceiling of what I thought was possible. GPT-5.3-Codex felt like a phase change because it made long-running autonomous engineering feel operationally real."
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "GPT-5.5 does not feel like that in the same way. It feels more like the frontier getting filled in. The rough edges getting smoother. The weak categories becoming less weak. The model becoming more useful across more of the messy work that real people actually do."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "That is not as flashy. It is also extremely valuable."
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "If you mostly care about engineering, GPT-5.5 is already an exceptional engineer. It is thoughtful, persistent, and makes good decisions. For many tasks, it is hard to tell the difference between this and the previous best models because the previous best models were already amazing."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "But when you push it into the areas around engineering -- design-constrained UI work, native apps, mobile apps, security review, lower-thinking-mode usage, and faster Opus-like workflows -- the improvement becomes much more visible."
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "Final Thoughts"
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "GPT-5.5 is a real upgrade. It is better on the things GPT was already good at, and it is much better at a bunch of things where previous versions felt weaker."
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "It is not perfect. It is not suddenly the best design model. It is not magic. You still need to give it clear goals, real context, and validation if you want serious work done well."
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "But it is very, very good."
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "The best summary I can give is this: for most people, on most tasks, GPT-5.5 is less about a new kind of capability and more about making the existing capability feel broader, safer, and more dependable. It rounds out the model."
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "But when you need to push harder, and the current models just are not cracking it, GPT-5.5 is significantly better. You will not need that 99% of the time. But when you do, it matters a lot."
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "And for engineering, that may be exactly what matters now. The raw capability is already here. The question is how often you can trust it, how many domains it covers, and how reliably it can keep working until the job is actually done."
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "On that front, GPT-5.5 is a big step forward."
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "Read my original review here: https://shumer.dev/gpt55review.html"
+  }
+ ]
+}

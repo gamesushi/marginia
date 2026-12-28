@@ -1,0 +1,421 @@
+{
+ "id": "2095168454773154185",
+ "title": "Fable 5.1: FULL GUIDE (by Anthropic)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "The ultimate Fable 5.1 masterclass."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "TL;DR: Anthropic just published the official playbook for getting the most productivity from the new Fable 5.1 model - I translated the most important concepts you need to know."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Table of Contents"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "I: Complete Overview"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "II: How to Prompt Fable 5.1"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "III: Migrating Your Setup"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "IV: Things Worth Knowing"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "## I: Complete Overview"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "The most important things you need to know about Fable 5.1"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Anthropic is calling this their model for \"long-running problem-solving.\""
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Think tasks like coding, research, and deep automation work that require the model to stay coherent across many steps rather than answer just one question."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Benchmark overview (biggest increases)"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "1. Business workflows (AutomationBench): 17.1% → 31.4% - nearly doubled."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "1. Agentic scientific research: 24.7% → 52.6%"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "1. Agentic coding (Terminal-Bench 4.0): 42.0% → 55.8%"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "1. Computer use: 36.1% → 41.7%"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Pricing"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "TL;DR: Fable 5.1 is essentially the same price as Fable 5 (but with all the intelligence increases added on top)."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "- Cache reads: $1.00 → $0.25 per million tokens (a 75% cut)"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "- Typical workloads: ~25% cheaper overall"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "- Heavily agentic workloads: up to 45% cheaper"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "- Input pricing: $10 per million tokens - unchanged from Fable 5."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "- Output pricing: $50 per million tokens - unchanged from Fable 5."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Capabilities"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "[Context window](https://platform.claude.com/docs/en/build-with-claude/context-windows): 1M tokens"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Max output: 128K tokens"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Knowledge cutoff: June 2026"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Main differences from Fable 5"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "- It's much better at long, hard tasks."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "- Cache reads are 75% cheaper. Input and output pricing hasn't moved, but running long agent sessions that hold context across many turns now costs significantly less."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "- It aims to address root causes rather than quick fixes."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "- Generally, fewer false alarms in Claude Code (and cybersecurity false positives)."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "## II: How to Prompt Fable 5.1"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Your existing Fable 5 prompts, skills & workflows should work fine, but there are a few tweaks you'll need to make to properly optimize 5.1:"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "1. Managing effort levels"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Effort is still the primary dial for trading off intelligence, speed, and cost."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Start at the default (high), then scale up if needed."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Effort selection matrix"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Low - simple, scoped tasks. Cheapest and fastest."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Medium - cost-sensitive work. Roughly matches Fable 5's quality at lower cost."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "High - the default, and the right starting point for most tasks."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "xHigh - hard coding and agentic work."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Max - the hardest problems, with no constraint on token spend."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "2.     Progress Update Prompt"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Fable 5.1 writes fewer visible updates during long tool-calling tasks than Fable 5 did. You'll see it go silent for minutes, then return a final message that only covers the last step instead of the whole task."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "You can use this progress update prompt for frequent updates if you prefer the old Fable 5 update style."
+  },
+  {
+   "i": 51,
+   "kind": "markdown",
+   "text": "```\nPROGRESS UPDATE PROMPT  \"Before you start, say in a line what you're about to do; brief  updates while you work help the user follow along. Close with a  short recap that stands on its own - what you found, what you  did, and what's next.\"  Also worth checking: if you've got an old instruction telling it  to \"hold findings for the final response,\" remove it. That was a  workaround for older models being too chatty. It now suppresses  updates you probably want.\n```"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "3.     Writing Density"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Fable 5.1 tends to write blockier sentences."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "The simple fix is a preference stating you want concise outputs."
+  },
+  {
+   "i": 55,
+   "kind": "markdown",
+   "text": "```\n\"I prefer concise outputs - keep responses direct and avoid \nunnecessary elaboration.\"\n```"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Final tips from Anthropic"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "- Fable 5.1 uses far fewer bullet points and formatting styles. If you prefer this old Fable 5 style, just specify."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "- Give the model autonomy. Start with general direction, then let Fable 5.1 run (this is the entire point of the model)."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "- Leave room for long outputs on xhigh and max effort"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "## III: Migrating Your Setup"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "If you're already running Fable 5, Opus 5, or Opus 4.8, here's how you can smoothly shift to the new Fable model."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Anthropic built a skill for exactly this purpose. In Claude Code, run:"
+  },
+  {
+   "i": 65,
+   "kind": "markdown",
+   "text": "```\n/claude-api migrate this project to claude-fable-5-1\n\n```"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "It scans your codebase, swaps the model ID, and applies the breaking parameter changes automatically."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "At the end, it hands you a checklist of anything it couldn't fix automatically, for you to verify by hand."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "In Claude desktop, you can also run this prompt:"
+  },
+  {
+   "i": 69,
+   "kind": "markdown",
+   "text": "```\nMIGRATION PROMPT\n\n\"I want to migrate this project from [Fable 5 / Opus 5 / Opus 4.8] \nto Claude Fable 5.1. \n\nScan the codebase and identify every place the model is called, \nthen walk me through what needs to change:\n\n- Swap the model ID to claude-fable-5-1\n- Flag any use of forced tool use (tool_choice set to a specific \ntool or 'any') so I can update it to tool_choice: auto\n- Check whether my code edits conversation history in any way - \ninjecting reminders into old messages, trimming turns, changing \nthe system prompt mid-session - since Fable 5.1 rejects or drops \nthinking blocks when that happens\n- Check my data retention settings support the 30-day requirement \nFable 5.1 needs\n\nShow me the full list of changes before making any edits, and tell \nme which ones you can apply automatically versus which ones need \nmy manual review.\"\n```"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "To merge your Claude Skills to 5.1, run this:"
+  },
+  {
+   "i": 71,
+   "kind": "markdown",
+   "text": "```\nSKILL UPGRADE PROMPT\n\n\"I have a Claude skill I built for an earlier model. I want to \ncheck whether it needs updating for Fable 5.1.\n\nRead through the skill file and flag anything that might now be \nwrong or outdated, specifically:\n\n- Any instruction telling the model to hold updates until the end, \nor suppress progress narration - Fable 5.1 already writes fewer \nupdates by default, so this makes it worse\n- Any anti-formatting rules like 'avoid bullet points' or 'don't \nuse headers' - Fable 5.1 under-formats by default now, so old \nsuppression rules may need loosening or removing\n- Any instruction that assumes the model checks in before acting - \nFable 5.1 is built to finish tasks autonomously, so permission-\nseeking language may need rewriting into scope and approval \nboundaries instead\n- Any assumption about how verbose or dense the writing should be, \ngiven Fable 5.1's prose runs denser by default\n- Any place the skill relies on forced tool use, since that no \nlonger works on this model\n\nFor each issue you find, tell me what it currently does, why it's \nlikely wrong for Fable 5.1, and suggest the exact replacement text. \nDon't change anything yet - just show me the list first.\"\n```"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "## IV: Final Things Worth Knowing"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "1. What \"thinking\" actually is"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Thinking is Fable 5.1 working through a problem in its own words before it answers you, rather than jumping straight to a response."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "With Fable 5.1, thinking is always on. You can't turn it off, unlike some earlier models. It's baked into how the model operates now."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "2.     Reasoning tips"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "Don't rearrange, edit, or delete Fable 5.1's reasoning once it's been generated, and don't change your system prompt or tools partway through a conversation."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "Fable 5.1's thinking is tied to the exact conversation it was produced in. Change anything earlier in that conversation, and the model either rejects the request outright or silently drops the affected reasoning."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "3.     System prompt"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "If you're interested in reading the entire system prompt, visit here:"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "https://platform.claude.com/docs/en/release-notes/system-prompts/claude-fable-5-1"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "4.     Retry"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "One of the biggest problems with Fable 5 was false positives for \"dangerous\" work."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "With Fable 5.1, Anthropic has a built-in retry option so that if Fable 5.1 declines a request, you can have it automatically retried on a different model that Anthropic recommends."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "I hope you've found this article helpful."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "If you enjoy reading content about the hottest topics in AI, be sure to follow me here @aiedge_. Every single week, I post deep-dive, practical articles covering the most important AI topics."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "If you enjoy AI content in a written format, feel free to subscribe to my free AI Edge newsletter. Every week, I send a publication covering workflows, tips, AI news & more free value."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "https://newsletter.aiedgehq.co/"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "100% free, no spam ever & unsub anytime."
+  }
+ ]
+}

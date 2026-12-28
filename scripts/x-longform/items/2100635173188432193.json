@@ -1,0 +1,196 @@
+{
+ "id": "2100635173188432193",
+ "title": "Managed Agents in the Gemini API: an updated agent harness, a Files API, and managed credentials",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Gemini managed agents are getting an updated harness. antigravity-preview-09-2026 brings the agent's tools and behavior closer to what you get in the Antigravity Coding Agent, it's live today in the [Interactions API](https://ai.google.dev/gemini-api/docs/interactions-overview) and [AI Studio](https://aistudio.google.com/), and runs on Gemini 3.8 Flash with the model [configurable](https://ai.google.dev/gemini-api/docs/antigravity-agent#model-selection) per interaction."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "We're also shipping two new APIs that make building with managed agents easier and more secure. A [Files API](https://ai.google.dev/gemini-api/docs/agent-environment#download-files) for getting data in and out of the agent's environment, and a [Credentials API](https://ai.google.dev/gemini-api/docs/agent-credentials) so the agent can use the services you already use, from MCP servers to third-party APIs, in a secure way."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "## Gemini managed agents: Antigravity in the Gemini API"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "A [single API call](https://ai.google.dev/gemini-api/docs/managed-agents-quickstart) gives you an Gemini agent that reasons, executes code, manages files, and browses the web inside an isolated [Linux sandbox](https://ai.google.dev/gemini-api/docs/agent-environment) hosted by Gemini API. You send a prompt; the agent plans, acts, observes the results, and repeats until the task is done."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "The sandbox [persists across turns](https://ai.google.dev/gemini-api/docs/agent-environment#environment-lifecycle), and the agent is equipped with [tools](https://ai.google.dev/gemini-api/docs/antigravity-agent#supported-tools) for:"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "- code_execution: runs bash in the sandbox, so Python, Node, git, and anything you can do in a terminal one command away."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "- Filesystem tools, enabled with [environment](https://ai.google.dev/gemini-api/docs/agent-environment#the-environment-parameter), read, write, edit, search, and list files."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "- [google_search](https://ai.google.dev/gemini-api/docs/google-search) and [url_context](https://ai.google.dev/gemini-api/docs/url-context) for the web."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "- Automatic context compaction at around 135k tokens, so long sessions keep going."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- Custom [function](https://ai.google.dev/gemini-api/docs/antigravity-agent#function-calling) tools and remote [mcp_server](https://ai.google.dev/gemini-api/docs/antigravity-agent#mcp-servers) tools when you need your own systems."
+  },
+  {
+   "i": 11,
+   "kind": "markdown",
+   "text": "```typescript\nimport { GoogleGenAI } from \"@google/genai\";\n\nconst ai = new GoogleGenAI({});\n\nconst interaction = await ai.interactions.create({\n  agent: \"antigravity-preview-09-2026\",\n  environment: \"remote\",\n  input: `Clone https://github.com/pallets/click, find every place that still uses the\ndeprecated \\`autocompletion\\` parameter, migrate it to \\`shell_complete\\`, run the test\nsuite, and write a short CHANGELOG entry describing what you changed.`,\n});\n\nconsole.log(interaction.output_text);\n```"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "You can configure the harness via agent_config, [model](https://ai.google.dev/gemini-api/docs/antigravity-agent#model-selection) changes the underlying Gemini model and [max_total_tokens](https://ai.google.dev/gemini-api/docs/antigravity-agent#budget-controls) caps how much a single run can spend. tools allows you to customize what the agent can do. You can pass all of this inline on each interaction, or save it once as a [managed agent](https://ai.google.dev/gemini-api/docs/custom-agents#save-agent) with agents.create() and call it by id. Here's a cheap research agent that can only search and read the web."
+  },
+  {
+   "i": 13,
+   "kind": "markdown",
+   "text": "```typescript\nconst research = await ai.interactions.create({\n  agent: \"antigravity-preview-09-2026\",\n  environment: \"remote\",\n  agent_config: {\n    type: \"antigravity\",\n    model: \"gemini-3.5-flash-lite\",\n    max_total_tokens: \"500000\",\n  },\n  tools: [{ type: \"google_search\" }, { type: \"url_context\" }],\n  input: `Find the 5 most-cited papers on speculative decoding from the last 12 months.\nFor each, give the title, venue, one-sentence claim, and a link.`,\n});\n\nconsole.log(research.output_text);\n```"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "## What improved in antigravity-preview-09-2026"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "- Better caching on long conversations. Cache hit rate is up 7% on multi-turn coding and research tasks and 16% on long question-answering runs."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "- Cheaper, more accurate edits. Based on internal evals, 40% fewer output tokens on file edits and up to ~8% higher task completion completion on multi-turn software engineering and research tasks."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "- New tools. Requests that work on antigravity-preview-05-2026 work unchanged. Tool names in [step events](https://ai.google.dev/gemini-api/docs/interactions/streaming#event-types) have changed (file tools now report as view_file, write_to_file, and replace_file_content, for example), so update any code that filters on them."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "## Files API: get data in, get results out"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Agents create files and work with files, a CSV you hand them, a report they write, a repo they clone. The [Files API](https://ai.google.dev/gemini-api/docs/agent-environment#download-files) makes moving those in and out of an agent's [environment](https://ai.google.dev/gemini-api/docs/agent-environment) simple. Your first interaction creates the sandbox and returns its environment_id; from then on you can list what's there, upload into it, and download individual files or directories."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Here's an example: Hand the agent a CSV, ask for a self-contained HTML dashboard, pull the file out."
+  },
+  {
+   "i": 21,
+   "kind": "markdown",
+   "text": "```typescript\nimport { GoogleGenAI } from \"@google/genai\";\nimport * as fs from \"node:fs\";\n\nconst ai = new GoogleGenAI({});\n\n// 1. First turn: seed the sandbox with the CSV and ask for a dashboard\nconst first = await ai.interactions.create({\n  agent: \"antigravity-preview-09-2026\",\n  environment: {\n    type: \"remote\",\n    sources: [\n      {\n        type: \"inline\",\n        target: \"/workspace/data/q3_sales.csv\",\n        content: fs.readFileSync(\"./q3_sales.csv\", \"utf8\"),\n      },\n    ],\n  },\n  input: `Read /workspace/data/q3_sales.csv and build a single-file HTML dashboard at\n/workspace/output/dashboard.html: revenue by region, top 10 products, and a\nmonth-over-month trend. Inline all CSS and JS. No external requests.`,\n});\n\nconst envId = first.environment_id!;\nconsole.log(first.output_text);\n\n// 2. See what the agent wrote\nconst { files } = await ai.environments.files.list({\n  environment: envId,\n  path: \"workspace/output\",\n});\nfor (const f of files ?? []) console.log(`${f.path} (${f.size_bytes} bytes)`);\n\n// 3. Download the one file you want\nconst html = await ai.environments.files.download({\n  environment: envId,\n  path: \"workspace/output/dashboard.html\",\n});\nfs.writeFileSync(\"./dashboard.html\", html);\n```"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "The environment persists, so the next interaction can build on it. Upload new data with files.upload() and [continue the conversation](https://ai.google.dev/gemini-api/docs/managed-agents-quickstart#continue-conversation)."
+  },
+  {
+   "i": 24,
+   "kind": "markdown",
+   "text": "```typescript\nawait ai.environments.files.upload({\n  environment: envId,\n  path: \"workspace/data/q4_sales.csv\",\n  file: fs.readFileSync(\"./q4_sales.csv\"),\n  mime_type: \"text/csv\",\n});\n\nconst second = await ai.interactions.create({\n  agent: \"antigravity-preview-09-2026\",\n  environment: envId,\n  previous_interaction_id: first.id,\n  input: \"Q4 data is in /workspace/data/q4_sales.csv. Add a Q3 vs Q4 comparison section to the dashboard.\",\n});\n```"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "## Credentials API: Secrets the model never sees"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Agents get useful when they can reach the services you already use, an [MCP server](https://ai.google.dev/gemini-api/docs/antigravity-agent#mcp-servers), a SaaS API, an internal tool behind OAuth. All of those need credentials."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "The [Credentials API](https://ai.google.dev/gemini-api/docs/agent-credentials) extends our initial [secrets support](https://ai.google.dev/gemini-api/docs/agent-environment#refresh-credentials) into a full API, so you can avoid passing clear-text tokens in every request. You register a credential once with credentials.create(); we store it encrypted and only put it on the wire, for the destination you defined. It supports 3 types of credentials"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "- [bearer_token](https://ai.google.dev/gemini-api/docs/agent-credentials#bearer-token) for MCP servers and APIs that take an Authorization header (header name and prefix are configurable)"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "- [environment_variable](https://ai.google.dev/gemini-api/docs/agent-credentials#environment-variable) for anything the agent calls from the sandbox with curl, requests, or an SDK, scoped to trusted_domains"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "- [oauth2](https://ai.google.dev/gemini-api/docs/agent-credentials#oauth2) for providers that hand out refresh tokens; we refresh the access token before it expires and store a rotated refresh token if the provider sends one"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "A credential can go in three places. Attach it to a remote [mcp_server](https://ai.google.dev/gemini-api/docs/antigravity-agent#mcp-servers) tool, and the Gemini API adds the Authorization header when it calls that server, bind it to an environment variable in the sandbox and the container gets a placeholder that the [egress proxy](https://ai.google.dev/gemini-api/docs/agent-environment#network-configuration) swaps for the real value on the way out, or simply create a mutation rule for headers at egress for a specific domain."
+  },
+  {
+   "i": 33,
+   "kind": "markdown",
+   "text": "```typescript\nimport { GoogleGenAI } from \"@google/genai\";\n\nconst ai = new GoogleGenAI({});\n\n// GitHub: bearer token for a remote MCP server. Injected by the Gemini API.\nconst github = await ai.credentials.create({\n  id: \"github-mcp\",\n  type: \"bearer_token\",\n  token: process.env.GITHUB_PAT!,\n});\n\n// Slack: env var credential. The sandbox only ever sees a placeholder.\nconst slack = await ai.credentials.create({\n  id: \"slack-bot-token\",\n  type: \"environment_variable\",\n  value: process.env.SLACK_BOT_TOKEN!,\n  trusted_domains: [\"slack.com\", \"*.slack.com\"],\n  injection_location: [\"header\"],\n});\n\nconst interaction = await ai.interactions.create({\n  agent: \"antigravity-preview-09-2026\",\n  tools: [\n    {\n      type: \"mcp_server\",\n      name: \"github\",\n      url: \"https://api.githubcopilot.com/mcp\",\n      credential: github.id,\n    },\n  ],\n  environment: {\n    type: \"remote\",\n    // Inside the sandbox: SLACK_BOT_TOKEN=__GEMINI_CRED_slack-bot-token__\n    env: { SLACK_BOT_TOKEN: { credential: slack.id } },\n    network: {\n      allowlist: [{ domain: \"slack.com\" }, { domain: \"*.slack.com\" }],\n    },\n  },\n  input: `Use the GitHub MCP server to list open pull requests in my-org/payments-service\nwith failing checks. Then post a summary table to #release-ops using the Slack Web API\nand $SLACK_BOT_TOKEN.`,\n});\n\nconsole.log(interaction.output_text);\n```"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "No credentials live in the environment: not in memory, not in stdout, not in the model's context. If the agent gets tricked into sending $SLACK_BOT_TOKEN to a host outside trusted_domains, the proxy sees an unreplaced placeholder and returns 403. Read the [Credentials docs](https://ai.google.dev/gemini-api/docs/agent-credentials) to learn more about injection_location, wildcard domains, and OAuth2 setup."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "## Start building"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Switch to antigravity-preview-09-2026 today, with the [Python or JavaScript SDK](https://ai.google.dev/gemini-api/docs/libraries) or [REST](https://ai.google.dev/gemini-api/docs/interactions-overview). Pricing is unchanged and benefit from:"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "- [Updated harness](https://ai.google.dev/gemini-api/docs/antigravity-agent): Sandbox, filesystem tools, bash, Google Search, context compaction, configurable model. Better caching than the first preview."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "- [Files API](https://ai.google.dev/gemini-api/docs/agent-environment#download-files): Upload into a running sandbox, list what the agent wrote, download the one file you need."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "- [Credentials API](https://ai.google.dev/gemini-api/docs/agent-credentials): Register a secrets once, attach it to an MCP server or a sandbox env var, and the model never sees it."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Note: antigravity-preview-05-2026 will be deprecated on October 5, 2026. After that date, requests to it are redirected to the updated harness. We'll track the date in the [changelog](https://ai.google.dev/gemini-api/docs/changelog)."
+  }
+ ]
+}

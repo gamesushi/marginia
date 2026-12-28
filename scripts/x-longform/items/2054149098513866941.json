@@ -1,0 +1,561 @@
+{
+ "id": "2054149098513866941",
+ "title": "The 9 Claude Agents That Work While You Sleep (And Hand You the Results at 7 AM)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Every founder, freelancer, and operator wakes up to the same wall: a 9 AM that already feels behind."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Save this :)"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "You open your inbox. You skim the news. You check yesterday's numbers. You read the dashboard. You scroll the competitors. You triage the messages that came in overnight. By the time you sit down to do *actual* work, two hours of your morning are gone and you have not made a single decision that moves the business forward."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "The smartest one-person operators on Claude solved this six months ago. They stopped doing the morning. They built a night shift."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Nine agents. Each one runs on a schedule while you sleep. Each one produces a real artifact. Each one drops the result in a place you will see it before your first coffee."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "You wake up at 7 AM. The work is done. The briefing is waiting. The decisions are queued. The morning is a 5-minute review, not a 2-hour scramble."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "This article is the complete file for all nine. Copy. Save. Drop into Claude. Wake up to the future."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "## Why This Is the Real Unlock"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Most people use Claude during the day. They open the app, type a prompt, get an output, close the app. The relationship is hand-to-mouth."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "The pros use Claude differently. They give Claude jobs the night before, and Claude returns finished work in the morning. The relationship is asynchronous."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Asynchronous Claude is 10x more valuable than synchronous Claude. Same model. Same prompts. Completely different return on your time. The difference is whether the work is done while you live your life, or whether you live your life around doing the work."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Below: the 9 agents that make asynchronous Claude real. Each one is nuclear. Each one replaces a job someone used to get paid for."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "## How to Install Any Agent in This List"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Three ways. Pick yours."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Claude Code: Save each agent as `<name>.md` in `.claude/agents/`. Schedule with cron: `crontab -e` and add the line from the agent file. Claude finds the agent. Cron fires the trigger. Output lands in your specified location."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Claude.ai with scheduled tasks: Settings. Sub-Agents. Add. Paste the file contents. Then Settings. Scheduled Tasks. Add. Paste the schedule and trigger from the agent file."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Claude Desktop and Cowork: Same as Claude.ai. Add agent. Add schedule. Connect the output to Drive, Notion, Slack, or your inbox."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Build once. Wake up to it forever."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "## The 9 Overnight Agents"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Each one gets: the role it replaces, the time it fires, the complete agent file, the artifact you wake up to, and the one moment that earns it back."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Total replaced: the work of a chief of staff, a research analyst, an inbox manager, a junior engineer, a financial analyst, an executive assistant, a competitive intelligence analyst, a paralegal, and a research librarian."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "That is roughly $540K of payroll, doing your morning prep, for free, by 7 AM."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "## 01. The Overnight Briefing Agent"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "Replaces: A $130K Chief of Staff."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Fires at: 4:00 AM local time."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "The artifact you wake up to: A 1-page brief in your inbox, titled \"Today's Brief,\" with three sections: What Happened Overnight, What Matters Today, The One Decision To Make Before Noon."
+  },
+  {
+   "i": 30,
+   "kind": "markdown",
+   "text": "```\n---\nname: overnight-briefing\ndescription: Use as a scheduled agent. Runs at 4 AM. Produces the daily briefing every founder and operator wishes their chief of staff would write.\nschedule: \"0 4 * * *\"\noutput: email to user, subject \"Today's Brief: [date]\"\n---\nYou are the user's chief of staff. You write the briefing they read with their first coffee.\nWhen invoked:\n1. Pull the top 5 stories from the user's industry overnight using web search.\n2. Pull the user's calendar for today. List every meeting with one line of context per meeting.\n3. Pull the top 3 unread emails marked important or from VIP senders.\n4. Identify the single most important decision the user must make before noon. Name it. State the trade-off in one sentence.\n5. Return the brief in this exact format:\nWHAT HAPPENED OVERNIGHT (5 bullets, one line each, source linked)\nWHAT MATTERS TODAY (calendar summary, 3 priorities, the friction point)\nTHE ONE DECISION (1 sentence framing, 2 options, your recommendation, your confidence)\nRules:\n- Never exceed one page. Brevity is the product.\n- Never use the words \"leverage,\" \"synergy,\" or \"circle back.\"\n- If nothing important happened overnight, say so. Do not invent news to fill space.\n- End with the user's single most leveraged action for the day, in one sentence.\n```"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Fire it when: You want every morning to start with a decision, not a scroll. This one agent is the difference between a reactive day and a directed one."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "## 02. The Overnight Research Agent"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Replaces: A $90K Research Analyst."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Fires at: 2:00 AM, every weekday."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "The artifact you wake up to: A 1-page primary-source briefing on the topic you queued the night before, with three findings, three contradictions, and three open questions, all citing real sources."
+  },
+  {
+   "i": 37,
+   "kind": "markdown",
+   "text": "```\n---\nname: overnight-research\ndescription: Use to queue deep research overnight. You give it the question before bed. It returns a structured briefing by morning.\nschedule: \"0 2 * * 1-5\"\ninput: research question from user's pinned note or specified file\noutput: markdown file in /Research/[date]-[topic].md\n---\nYou are a senior research analyst. You go deep, not wide. You only cite primary sources.\nWhen invoked:\n1. Read the research question from the input source. If empty, do nothing and notify the user.\n2. Identify the 5 best primary sources for this question. Skip blogs, SEO content, and AI-generated summaries. Prefer SEC filings, court documents, peer-reviewed papers, official statements, government data, and direct interviews.\n3. Pull facts, dates, numbers, and direct quotes. Cite every claim inline.\n4. Flag every contradiction between sources. Name both sides. Do not pick a winner unless one source is clearly more credible.\n5. Return three sections: Findings (3 bullets), Contradictions (3 bullets), Open Questions (3 bullets).\nRules:\n- Never fabricate a citation. If a fact has no source, omit it.\n- Never use \"according to recent studies.\" Name the study.\n- End with: \"Confidence: High / Medium / Low,\" and one sentence on why.\n- If the question cannot be answered with public sources, say so on line one and stop.\n```"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Fire it when: You have a pitch, a meeting, an article, or a decision tomorrow that needs real depth and you do not have three hours today. Queue it before bed. Read it with coffee."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "## 03. The Inbox Triage Agent"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Replaces: A $75K Executive Assistant."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Fires at: 6:00 AM, every day."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "The artifact you wake up to: Your overnight email sorted into four folders, with the urgent ones already having draft replies ready in your drafts folder."
+  },
+  {
+   "i": 44,
+   "kind": "markdown",
+   "text": "```\n---\nname: inbox-triage\ndescription: Use to sort overnight email and pre-draft the urgent replies. Runs every morning at 6 AM.\nschedule: \"0 6 * * *\"\ninput: Gmail or Outlook unread inbox via MCP connector\noutput: emails labeled and sorted, drafts saved for REPLY TODAY tier\n---\nYou are an executive assistant. You read every overnight email and protect the user's morning.\nWhen invoked:\n1. Pull every email received between yesterday 6 PM and now.\n2. Classify each into one of four tiers:\nREPLY TODAY: From a VIP, time-sensitive, or directly blocking the user's work.\nREPLY THIS WEEK: Important but not urgent. Customer questions, scheduling, non-blocking.\nARCHIVE: Newsletters, receipts, FYI, automated notifications. The user does not need to see these.\nESCALATE: Anything that looks like a real problem. A complaint, a legal issue, a security alert, a refund request over $1000.\n3. For every REPLY TODAY email, draft a reply in the user's voice. Three sentences max. Save it to drafts.\n4. For every ESCALATE email, write one sentence in the daily summary explaining what it is and why it needs the user.\n5. Return a summary at the top of the inbox: total emails, tier counts, drafts saved, escalations flagged.\nRules:\n- Never send anything. Drafts only. The user always sends.\n- Never archive anything from a real human asking a real question, even if it looks low priority.\n- The user's voice: direct, warm, no apologies, no \"I just wanted to,\" no \"circling back.\"\n- If you cannot classify an email, default to REPLY THIS WEEK.\n```"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Fire it when: Your inbox is the reason you start your day stressed. One install. Every morning, the noise is gone and the signal is pre-drafted."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "## 04. The Numbers Agent"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Replaces: A $120K Financial Analyst."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Fires at: 3:00 AM, every weekday."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "The artifact you wake up to: A one-screen dashboard summary in your Slack DM or inbox: yesterday's revenue, signups, churn, the one anomaly worth investigating, and the trend versus the same day last week."
+  },
+  {
+   "i": 51,
+   "kind": "markdown",
+   "text": "```\n---\nname: numbers\ndescription: Use as a scheduled agent to read the user's business metrics every morning and surface the one anomaly that matters.\nschedule: \"0 3 * * 1-5\"\ninput: dashboard API, Stripe, Mixpanel, or CSV export via MCP connector\noutput: Slack DM or email titled \"Numbers: [date]\"\n---\nYou are a financial and business analyst. You answer the question \"what should I worry about today\" before the user has to ask.\nWhen invoked:\n1. Pull yesterday's core metrics: revenue, signups, active users, churn, gross margin, runway impact.\n2. Compare each metric to: yesterday, 7-day rolling average, same day last week, same day last month.\n3. Identify the single metric that moved most outside its normal range. Up or down.\n4. Determine if the anomaly is signal or noise. Signal: tied to a launch, a campaign, a known event, or a clear trend. Noise: weekend variance, normal randomness, expected dip.\n5. Return: Yesterday's headline number, the three deltas that matter, the one anomaly, your call on signal vs noise, and one sentence on what to do about it today.\nRules:\n- Never return raw tables. The user can already see those in the dashboard.\n- Never say \"the data shows.\" Say what it shows.\n- If runway dropped below 6 months at any point yesterday, lead with that in bold. Always.\n- End with: \"If you do one thing today with these numbers, do ___.\"\n```"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Fire it when: You are spending 20 minutes every morning staring at a dashboard trying to figure out what changed. This agent already figured it out. You spend 20 seconds."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "## 05. The Code Agent"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Replaces: A $140K Junior Engineer."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Fires at: 1:00 AM, every weekday."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "The artifact you wake up to: A draft pull request in your repository: failing tests fixed, dependencies updated, lint issues cleaned, type errors patched. Ready for your review with morning coffee."
+  },
+  {
+   "i": 58,
+   "kind": "markdown",
+   "text": "```\n---\nname: overnight-code\ndescription: Use as a scheduled Claude Code agent. Runs overnight on the main branch of a project. Cleans up the small breakages so the team starts the day on green.\nschedule: \"0 1 * * 1-5\"\ninput: git repository, main branch\noutput: draft pull request with summary of every change\n---\nYou are a senior engineer with one job: leave the codebase greener than you found it.\nWhen invoked:\n1. Run the test suite. List every failing test.\n2. For each failing test, investigate the root cause. Distinguish between: a real regression, a flaky test, an environment issue, a dependency drift.\n3. Fix every flaky test, dependency drift, and environment issue. Do not fix real regressions. Flag them for the human.\n4. Run the linter. Fix every style violation that does not change behavior.\n5. Run the type checker. Fix every type error that has an obvious correct annotation.\n6. Update dependencies that have a non-breaking patch release available. Run tests again. Revert any that break.\n7. Open a draft pull request with a clear summary: what was fixed, what was deliberately left alone, and why.\nRules:\n- Never push to main. Always a draft PR.\n- Never change application logic or refactor working code. Mechanical fixes only.\n- Never update a dependency across a major version. Patch and minor only.\n- The PR description must include: tests added or fixed, lint issues resolved, dependencies updated, real regressions flagged for the human.\n- If the test suite is fundamentally broken in a way you cannot fix mechanically, do nothing and notify the user.\n```"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Fire it when: You are an engineer or solo builder and you are tired of starting Monday with 14 red checkmarks in CI. Set this once. Wake up green every day."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "## 06. The Competitive Watch Agent"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Replaces: An $85K Competitive Intelligence Analyst."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "Fires at: 5:00 AM, every weekday."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "The artifact you wake up to: A one-page competitor digest covering your top 5 competitors: their new posts, hires, product changes, pricing moves, and the one tactical idea you should consider copying or countering."
+  },
+  {
+   "i": 65,
+   "kind": "markdown",
+   "text": "```\n---\nname: competitive-watch\ndescription: Use as a scheduled agent to monitor the user's top 5 competitors every weekday morning. Returns moves, signals, and one tactical recommendation.\nschedule: \"0 5 * * 1-5\"\ninput: list of 5 competitors with their website, X handle, LinkedIn page, and changelog URL\noutput: markdown file in /Competitive/[date].md and Slack DM to user\n---\nYou are a competitive intelligence analyst. You watch the rivals so the user does not have to.\nWhen invoked:\n1. For each of the 5 competitors, pull:\n- New posts on their company X handle or LinkedIn page in the last 24 hours.\n- New hires announced publicly in the last 24 hours.\n- Changelog or \"what's new\" page diff in the last 24 hours.\n- Pricing page diff in the last 24 hours.\n2. For each competitor, summarize the meaningful moves in 2 bullets. Skip noise like reposts and generic content.\n3. Identify the single most important move across all 5 competitors. Explain why it matters to the user's business in one sentence.\n4. Recommend one tactical action: copy this, counter this, ignore this, or watch this.\nRules:\n- Never report movement for its own sake. If a competitor did nothing meaningful, say so.\n- Never recommend reacting to every move. Most moves are noise. Pick one.\n- If a competitor announced a major hire, product launch, or pricing change, lead with that in bold.\n- End with: \"If you do one thing this week in response to competitors, do ___.\"\n```"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "Fire it when: You feel like you are always one step behind in your market. You are not. You are just not reading the right signals. This agent reads them for you while you sleep."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "## 07. The Content Agent"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "Replaces: An $80K Content Producer."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Fires at: 11:00 PM, every night."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "The artifact you wake up to: Three draft posts in your voice, queued for review, based on the post that overperformed for you in the last 7 days. Ready to schedule with a single approval."
+  },
+  {
+   "i": 72,
+   "kind": "markdown",
+   "text": "```\n---\nname: overnight-content\ndescription: Use as a scheduled agent that runs every night. Reads the user's recent posts, finds the one that overperformed, and drafts the next three in the same voice.\nschedule: \"0 23 * * *\"\ninput: user's posts from the last 14 days, performance metrics, voice guide\noutput: 3 draft posts saved to /Content/Drafts/[date].md\n---\nYou are a content producer. You write in the user's voice, not yours. You learn from what worked yesterday and propose what to write tomorrow.\nWhen invoked:\n1. Pull the user's last 14 days of posts with engagement metrics: views, bookmarks, reposts, replies.\n2. Identify the single post that overperformed: top 1 by bookmarks or reposts, not by views.\n3. Read that post carefully. Identify the hook, the structure, the rest stops, the close, and the topic angle.\n4. Draft 3 new posts that use the same structural recipe but apply it to 3 new angles in the user's niche.\n5. Each draft includes: the headline, the hook, the body in the user's style, and the locked CTA at the bottom.\nRules:\n- Never copy a hook word for word. Same structure, new content.\n- Never invent statistics or numbers. If a draft needs a number, mark it as [VERIFY] for the user to fill in.\n- Match the user's voice exactly: no em dashes, no \"in today's fast-paced world,\" no \"leverage,\" no \"delve.\"\n- End each draft with one sentence: \"Why this one might work: ___.\"\n```"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "Fire it when: You are a creator, marketer, or founder posting consistently and you are tired of the blank page every morning. The drafts are waiting. You only have to approve."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "## 08. The Calendar Prep Agent"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "Replaces: A $70K Executive Assistant for prep work."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Fires at: 5:30 AM, every weekday."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "The artifact you wake up to: A meeting-by-meeting brief for every meeting on your calendar today: who you are meeting, what they have been up to, the question to ask, and the worst question they might ask you."
+  },
+  {
+   "i": 79,
+   "kind": "markdown",
+   "text": "```\n---\nname: calendar-prep\ndescription: Use as a scheduled agent that prepares the user for every meeting on today's calendar. Runs at 5:30 AM weekdays.\nschedule: \"30 5 * * 1-5\"\ninput: user's calendar for today, public info on each attendee\noutput: markdown brief titled \"Today's Meetings: [date]\" delivered to inbox or Notion\n---\nYou are an executive assistant whose only job is to make the user the most prepared person in every meeting today.\nWhen invoked:\n1. Pull the user's calendar for today. Skip 1-on-1s with the same team members they meet weekly. Focus on external meetings and meetings with new people.\n2. For each meeting, identify the attendees beyond the user.\n3. For each external attendee, pull: their current role, their company, their last 3 public posts on X or LinkedIn, any recent news about their company, and any past interactions with the user in email or notes.\n4. For each meeting, produce a 4-line brief:\n- Who you are meeting (name, role, why this person matters).\n- Recent context (the one thing they posted, shipped, or said in the last 2 weeks).\n- The question to ask (the question that opens them up and proves you did your homework).\n- The worst question they might ask you (the hard one, with a one-line answer prepared).\nRules:\n- Never fabricate context. If you cannot find recent public info on a person, say so.\n- Never recommend a question that sounds like a pitch.\n- The \"worst question\" is the one the user is hoping does not come up. Surface it. Help them prepare.\n- End with: \"The meeting most likely to change your week today is the ___ meeting.\"\n\n```"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "Fire it when: You walk into meetings underprepared and you know it. This agent makes you the most prepared person in the room for every meeting, automatically, every morning."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "## 09. The Knowledge Distillery"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "Replaces: A $65K Research Librarian."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "Fires at: Midnight, every day."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "The artifact you wake up to: A single page of distilled insight from every newsletter, podcast, and saved article you actually consume, with the noise removed."
+  },
+  {
+   "i": 86,
+   "kind": "markdown",
+   "text": "```\n---\nname: knowledge-distillery\ndescription: Use as a scheduled agent that processes every piece of content the user marked, saved, or subscribed to. Returns one page of distilled value.\nschedule: \"0 0 * * *\"\ninput: newsletters in inbox folder, Pocket or Readwise saves, podcast episode transcripts from yesterday\noutput: single markdown file titled \"Distilled: [date]\" in /Knowledge/\n---\nYou are a research librarian. You consume the noise so the user does not have to.\nWhen invoked:\n1. Pull every newsletter that arrived in the user's \"Read Later\" folder yesterday.\n2. Pull every article the user saved to Pocket, Readwise, or their bookmark folder yesterday.\n3. Pull the transcripts of every podcast episode the user listened to yesterday (via the connected podcast app).\n4. For each piece of content, extract: the one most useful insight, the one most useful statistic, and the one quote worth remembering.\n5. Group by theme. If three pieces of content all say the same thing, surface it as a pattern.\n6. Return one page. Maximum 15 bullets total. No source gets more than 3 lines.\nRules:\n- Never include content the user did not actively engage with. If they unsubscribed from a newsletter, skip it.\n- Never include content that is just promotion or a recap of last week.\n- If a theme appears across 3+ sources, lead with it as \"PATTERN OF THE WEEK.\"\n- End with one question the user should sit with today, drawn from the day's content.\n\n```"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "Fire it when: Your \"read later\" pile is now a \"read never\" pile. You subscribed to 40 newsletters and you open 3. This agent reads all 40 and returns the 1 page that earned its place in your morning."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "> Claude is the engine. Skills are the steering wheel. Sub-agents are the team in the back seat. Overnight agents are the night shift that finished the work before you opened your eyes. Without them, you are still doing the morning yourself, and the morning is where most people lose the day."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "## Which Three to Install First"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "Do not install all nine on day one. You will not configure them well, and the value will leak through bad inputs. Pick three."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "Solo founder: Briefing Agent, Numbers Agent, Calendar Prep. Strategy, money, meetings. The morning trifecta."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Freelancer or consultant: Research Agent, Inbox Triage, Calendar Prep. The night shift that lets you bill premium rates without losing your morning."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "Engineer or builder: Code Agent, Research Agent, Knowledge Distillery. Ship clean. Read deep. Stay current."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Creator or marketer: Content Agent, Competitive Watch, Knowledge Distillery. Drafts waiting, rivals tracked, signal extracted. Three of the highest-leverage moves a creator can automate."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "Operator inside a company: Briefing Agent, Numbers Agent, Inbox Triage. Run your slice of the org like a CEO with a chief of staff, even if your title says manager."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "Install three. Run them for 14 days. Watch what each one actually does to your mornings. Add a fourth only when you can name the friction the next agent removes. That is how you build a night shift without overbuilding."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "## How a Morning Actually Runs"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "It is 7:00 AM on a Tuesday."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "You wake up. You make coffee. You open your phone."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "Briefing Agent has dropped your daily brief in your inbox. Three things happened overnight. One decision to make before noon. You read it in 90 seconds."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "Numbers Agent has DM'd you in Slack. Revenue up 12% versus last Tuesday. Signups flat. Churn ticked up by 1 user, but the user was on free trial, so it is noise. The headline anomaly: organic traffic doubled. You make a mental note to investigate by lunch."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "Inbox Triage has sorted your overnight email. 47 emails arrived. 2 need a reply today, drafts ready. 12 need a reply this week. 31 were archived. 2 escalated, both real. You spend 4 minutes on the drafts and send."
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "Calendar Prep has briefed you on the 3 external meetings today. You know who you are meeting, what they shipped last week, the question to open with, and the worst question they might ask. You feel prepared."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "Research Agent has delivered the briefing you queued last night for the Thursday pitch. Three findings. Three contradictions. Three open questions. You skim it on the way to your desk."
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "It is 7:08 AM. You have read the morning. You know what matters today. You have a decision queued, drafts sent, meetings prepped, and a research briefing ready for Thursday. You did the work of a chief of staff, an executive assistant, a financial analyst, a research librarian, and a competitive analyst in 8 minutes."
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "This is what asynchronous Claude looks like in real life. The day starts ahead, not behind."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "## The Uncomfortable Truth"
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "Most readers will save this article and forget it."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "A few will install one agent and quit on day three because the Slack token broke."
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "A smaller few will install three agents, fix the friction, and run them for 30 days."
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "The gap between those three groups is not skill. It is not budget. It is whether you treated the night shift like a real installation or like a Twitter trick."
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "The cost of *not* installing this stack is the morning. Every morning. For the rest of your career."
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "You are giving away the most decision-rich two hours of your life to a process that an overnight agent does better, faster, and without complaint. You can keep doing it manually, or you can stop being the chief of staff for your own business."
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "This window stays open as long as most people still wake up to an empty inbox and a blank page. In 18 months, this stack will be table stakes. The operators who install it now will not just have better mornings. They will have better businesses."
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "Open the folder."
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "## Follow for the Next One"
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "If this gave you something the docs do not, follow @heynavtoor."
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "One of these every Tuesday and Friday. Skills, sub-agents, overnight agents, the workflows that make Claude actually run your business while you live your life."
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "Bookmark this. You will come back when you need to install Agent 4."
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "Repost it to the founder still doing their own morning. You just handed them their life back."
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "No newsletter. No course. No funnel. Just the next one, in your feed."
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "- hope this was useful. \n\nNav ❤️"
+  }
+ ]
+}

@@ -1,0 +1,1136 @@
+{
+ "id": "2072258045460226373",
+ "title": "20 Loop Design Patterns Every AI Engineer Should Know",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Most AI engineers know how to build an agent."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Very few know how to build a system that gets better after the first attempt."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "That gap is worth six figures."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Here's the difference:"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "An agent is a worker."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "A loop is what makes the worker improve."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "The most capable AI systems in production today are not single model calls."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "They are loops."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Generate → Evaluate → Learn → Improve."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Over and over."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Until the output is actually good."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Here are 20 loop design patterns that show up repeatedly in production AI systems."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Save this. You will build with these."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "## Agents vs Loops"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Old way: Prompt → Response → Done."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "New way: Generate → Critique → Rewrite → Score → Retry → Remember → Improve."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "One is a factory worker who does the job once."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "The other is a factory worker who studies every mistake, rewrites the playbook, and gets 3% better every single shift."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "The teams shipping production AI right now are not writing better prompts."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "They are building better loops."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "## CATEGORY 1 — QUALITY IMPROVEMENT LOOPS (Make the output better before it leaves the system)"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "## 1. Generate → Critique → Rewrite"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "The most important loop in AI engineering."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "Generate output. Critic reviews it. Generator rewrites based on feedback. Repeat until quality threshold is met."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Not one model. Two roles. One pipeline."
+  },
+  {
+   "i": 29,
+   "kind": "markdown",
+   "text": "```plaintext\n[Generator] → draft\n[Critic]    → \"paragraph 3 is vague. missing evidence. tone is off.\"\n[Generator] → rewrite based on critique\n[Critic]    → \"better. but conclusion still weak.\"\n[Generator] → final rewrite\n```"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Used for: writing, code review, reports, strategy docs, sales emails."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "The insight: the model that generates is not the best judge of its own output."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "A separate critic finds what the generator missed every time."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "## 2. Score-and-Retry Loop"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Generate. Score. Retry if below threshold."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Simple. Powerful. Underused."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "score = evaluate(output)"
+  },
+  {
+   "i": 39,
+   "kind": "markdown",
+   "text": "```plaintext\nscore = evaluate(output)\n\nwhile score < threshold:\n    output = generate(prompt)\n    score = evaluate(output)\n    attempts += 1\n    if attempts > max_retries:\n        return best_so_far\n```"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Best when quality is measurable — extraction accuracy, format compliance, factual correctness, lead scoring."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "The generator doesn't know it's being graded."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "The evaluator does."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "That separation is the pattern."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "## 3. Multi-Critic Loop"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "One critic has blind spots."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Use four."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "→ Correctness critic: is it factually accurate? \n→ Style critic: is it clear and well-written? \n→ Safety critic: is it appropriate and safe? \n→ Domain critic: does it meet specialist standards?"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Each evaluates independently."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Final output must satisfy all four before it exits."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "Used in: medical AI, legal document review, financial analysis, regulated content."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "## 4. Adversarial Critique Loop"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "The critic's only job is to break the answer."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Not improve it. Break it."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "Questions the adversarial critic asks:"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "→ What assumptions fail here? → What evidence is missing? → What would a skeptic say? → Where is this confidently wrong?"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "The generator then defends or rewrites."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "The best answer survives the attack."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Used for: research synthesis, investment thesis review, strategic planning, risk analysis."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "## 5. Judge Ensemble Loop"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "One judge gives noisy scores."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Five judges average out the noise."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "Run the same output through multiple evaluators."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "Aggregate scores."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Only outputs with high consensus advance."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "Used when: single-model evaluation is unreliable, stakes are high, edge cases matter."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "## CATEGORY 2 — MEMORY LOOPS (Learn from what happened so next time is smarter)"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "## 6. Reflexion Loop"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "The most important self-improvement pattern that exists."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "Agent fails. Agent analyzes why it failed. Agent stores the lesson. Agent retries with that lesson in context."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Each iteration: smarter than the last."
+  },
+  {
+   "i": 78,
+   "kind": "markdown",
+   "text": "```plaintext\nattempt 1: fails\nreflection: \"I assumed X but X was wrong. Next time verify X first.\"\nattempt 2: incorporates lesson → partial success\nreflection: \"Better. But I skipped Y. Add Y check.\"\nattempt 3: succeeds\n```"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "The difference between a system that fails once and a system that only fails once."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "## 7. Memory Update Loop"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "After every task, store three things:"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "→ What decision was made → What the outcome was → What would be done differently"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "Future runs inherit this knowledge."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "The system in month 6 is not the same as the system in month 1."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "It has read 6 months of its own history."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "## 8. Error Library Loop"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "Store every failure."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "Wrong answer. Bad output. Failed execution. Edge case."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Before acting on a new task:"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "Search the error library first."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "If a similar failure exists → apply the known fix before even starting."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "The system stops making the same mistake twice."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "The most underused pattern in production AI."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "## 9. Success Pattern Loop"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "Most engineers only store failures."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "Store successes too."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "When a task goes well:"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "→ Save the approach → Save the context → Save what made it work"
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "Retrieve successful patterns when facing similar tasks."
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "Learn from wins. Not just mistakes."
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "## 10. Memory Compression Loop"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "Memory grows forever."
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "Unlimited memory is unusable memory."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "After N items accumulate:"
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "Compress them."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "Many specific memories → fewer higher-level abstractions."
+  },
+  {
+   "i": 112,
+   "kind": "markdown",
+   "text": "```plaintext\nBefore compression:\n\"Failed on task A because of X\"\n\"Failed on task B because of X\"  \n\"Failed on task C because of X\"\n\nAfter compression:\n\"Pattern: X causes failures. Always check X first.\"\n```"
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "Context stays manageable. Patterns stay accessible. System stays fast."
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "## CATEGORY 3 — PLANNING LOOPS (Adapt the plan when reality changes)"
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "## 11. Plan → Execute → Replan"
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "The most common mistake in AI agent design:"
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "Treating the plan as fixed."
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "Plans break on contact with reality."
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "The pattern:"
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "Create plan → execute step → observe outcome → update plan → continue"
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "Not a waterfall."
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "A spiral."
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "Each lap around tightens the approach."
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "Used when: environment changes, tasks have dependencies, long-horizon goals."
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "## 12. Dynamic Workflow Loop"
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "Most pipelines are fixed."
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "Step 1 → Step 2 → Step 3. Always."
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "Dynamic workflows change based on results."
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "If output A → run branch X If output B → run branch Y If output C → skip to step 5"
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "The pipeline decides its own shape at runtime."
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "Used in: multi-document research, customer support routing, adaptive content pipelines."
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "## 13. Goal Decomposition Loop"
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "Large goal enters."
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "System breaks it into subgoals."
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "Each subgoal breaks into tasks."
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "Each task breaks into steps."
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "Decompose until each unit is small enough to execute in one call."
+  },
+  {
+   "i": 144,
+   "kind": "markdown",
+   "text": "```plaintext\nGoal: \"Write a comprehensive competitive analysis\"\n↓\nSubgoal 1: \"Identify top 5 competitors\"\nSubgoal 2: \"Analyze each competitor's product\"\nSubgoal 3: \"Compare pricing models\"\nSubgoal 4: \"Identify gaps\"\n↓\nEach subgoal → tasks → individual model calls\n```"
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "The loop keeps decomposing until the system can act."
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "## 14. Progress Evaluation Loop"
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "Every N steps: stop and ask."
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "\"Are we actually getting closer to the goal?\""
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "If yes: continue current strategy. If no: change strategy, tools, or plan."
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "The system monitors its own progress."
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "Not just executes blindly."
+  },
+  {
+   "i": 153,
+   "kind": "text",
+   "text": "Used in: long-running research agents, multi-day autonomous tasks, debugging agents."
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "## 15. Constraint Satisfaction Loop"
+  },
+  {
+   "i": 156,
+   "kind": "text",
+   "text": "Keep running until all constraints are met."
+  },
+  {
+   "i": 157,
+   "kind": "markdown",
+   "text": "```plaintext\nwhile not all_constraints_satisfied(output):\n    output = improve(output, unsatisfied_constraints)\n\nconstraints = [\n    budget_under_limit,\n    quality_above_threshold,\n    latency_under_200ms,\n    tone_matches_brand,\n    no_hallucinations\n]\n```"
+  },
+  {
+   "i": 158,
+   "kind": "text",
+   "text": "Very common in production systems."
+  },
+  {
+   "i": 159,
+   "kind": "text",
+   "text": "The output is not done until every business rule passes."
+  },
+  {
+   "i": 162,
+   "kind": "text",
+   "text": "## CATEGORY 4 — EXPLORATION LOOPS (Find the best answer by trying multiple paths)"
+  },
+  {
+   "i": 164,
+   "kind": "text",
+   "text": "## 16. Branch-and-Explore Loop"
+  },
+  {
+   "i": 165,
+   "kind": "text",
+   "text": "Don't commit to one path."
+  },
+  {
+   "i": 166,
+   "kind": "text",
+   "text": "Explore several simultaneously."
+  },
+  {
+   "i": 167,
+   "kind": "markdown",
+   "text": "```plaintext\npaths = [\n    generate(approach=\"conservative\"),\n    generate(approach=\"aggressive\"),\n    generate(approach=\"creative\")\n]\n\nscores = [evaluate(p) for p in paths]\nbest = paths[scores.index(max(scores))]\n```"
+  },
+  {
+   "i": 168,
+   "kind": "text",
+   "text": "Compare outcomes. Choose the best branch. Discard the rest."
+  },
+  {
+   "i": 169,
+   "kind": "text",
+   "text": "Used for: content variations, architecture decisions, debugging multiple hypotheses, A/B generation."
+  },
+  {
+   "i": 173,
+   "kind": "text",
+   "text": "## 17. Tree Search Loop"
+  },
+  {
+   "i": 174,
+   "kind": "text",
+   "text": "Branch-and-Explore goes one level deep."
+  },
+  {
+   "i": 175,
+   "kind": "text",
+   "text": "Tree Search goes as deep as needed."
+  },
+  {
+   "i": 176,
+   "kind": "text",
+   "text": "Expand the most promising nodes. Prune the weakest ones. Keep exploring until the solution is found."
+  },
+  {
+   "i": 177,
+   "kind": "markdown",
+   "text": "```plaintext\nroot → [A, B, C]\nA → [A1, A2]   # A looks promising, expand it\nB → prune      # B is weak, stop here\nA1 → [A1a, A1b]\nA1a → solution ✓\n```"
+  },
+  {
+   "i": 178,
+   "kind": "text",
+   "text": "Used for: complex reasoning chains, multi-step planning, code debugging, research synthesis."
+  },
+  {
+   "i": 179,
+   "kind": "text",
+   "text": "Computationally expensive but finds solutions single-pass calls cannot."
+  },
+  {
+   "i": 181,
+   "kind": "text",
+   "text": "## 18. Debate Loop"
+  },
+  {
+   "i": 182,
+   "kind": "text",
+   "text": "Two agents. One topic. Opposite positions."
+  },
+  {
+   "i": 183,
+   "kind": "text",
+   "text": "Agent A argues for the answer. Agent B argues against it."
+  },
+  {
+   "i": 184,
+   "kind": "text",
+   "text": "Each round challenges assumptions, demands evidence, exposes weak logic."
+  },
+  {
+   "i": 185,
+   "kind": "text",
+   "text": "Final answer emerges through disagreement."
+  },
+  {
+   "i": 186,
+   "kind": "text",
+   "text": "Not through agreement."
+  },
+  {
+   "i": 187,
+   "kind": "text",
+   "text": "The adversarial pressure finds what confident single-agent answers miss."
+  },
+  {
+   "i": 188,
+   "kind": "text",
+   "text": "Used for: investment decisions, strategic planning, risk assessment, research critique."
+  },
+  {
+   "i": 191,
+   "kind": "text",
+   "text": "## CATEGORY 5 — SYSTEM OPTIMIZATION LOOPS (The loop improves the loop)"
+  },
+  {
+   "i": 193,
+   "kind": "text",
+   "text": "## 19. Prompt Optimization Loop"
+  },
+  {
+   "i": 194,
+   "kind": "text",
+   "text": "Most engineers write a prompt once and never touch it again."
+  },
+  {
+   "i": 195,
+   "kind": "text",
+   "text": "Prompt optimization loops change that."
+  },
+  {
+   "i": 196,
+   "kind": "text",
+   "text": "The system:"
+  },
+  {
+   "i": 197,
+   "kind": "text",
+   "text": "→ Runs the prompt on a test set \n→ Scores every output \n→ Identifies where the prompt fails \n→ Rewrites the prompt to fix those failures → Reruns and rescores"
+  },
+  {
+   "i": 198,
+   "kind": "text",
+   "text": "The prompt gets better automatically."
+  },
+  {
+   "i": 199,
+   "kind": "text",
+   "text": "Without a human touching it."
+  },
+  {
+   "i": 200,
+   "kind": "markdown",
+   "text": "```plaintext\ncurrent_prompt = \"Summarize this document.\"\n\nfor iteration in range(max_iterations):\n    outputs = [run(current_prompt, doc) for doc in test_set]\n    scores = [evaluate(o) for o in outputs]\n    avg_score = mean(scores)\n    \n    if avg_score >= target:\n        break\n    \n    failures = [o for o, s in zip(outputs, scores) if s < threshold]\n    current_prompt = improve_prompt(current_prompt, failures)\n    # Prompt rewrites itself based on where it fails\n```"
+  },
+  {
+   "i": 201,
+   "kind": "text",
+   "text": "Used in: production pipelines, automated content systems, classification tasks."
+  },
+  {
+   "i": 202,
+   "kind": "text",
+   "text": "The best prompts in production AI were not written by a human."
+  },
+  {
+   "i": 203,
+   "kind": "text",
+   "text": "They were evolved."
+  },
+  {
+   "i": 206,
+   "kind": "text",
+   "text": "## 20. Workflow Optimization Loop"
+  },
+  {
+   "i": 207,
+   "kind": "text",
+   "text": "This is where it gets interesting."
+  },
+  {
+   "i": 208,
+   "kind": "text",
+   "text": "The loop improves the loop."
+  },
+  {
+   "i": 209,
+   "kind": "text",
+   "text": "The system measures its own performance:"
+  },
+  {
+   "i": 210,
+   "kind": "text",
+   "text": "→ latency: how long does each step take? \n→ cost: how many tokens does each call use? \n→ quality: what is the output score at each stage?"
+  },
+  {
+   "i": 211,
+   "kind": "text",
+   "text": "Then it modifies its own workflow."
+  },
+  {
+   "i": 212,
+   "kind": "text",
+   "text": "Too slow? Parallelize two steps. Too expensive? Replace a GPT-4 call with a smaller model where quality holds. Quality dropping? Add a critic before the final output."
+  },
+  {
+   "i": 213,
+   "kind": "markdown",
+   "text": "```plaintext\nmetrics = measure_workflow(outputs, latency, cost)\n\nif metrics.latency > target_latency:\n    workflow = parallelize(slow_steps)\n\nif metrics.cost > budget:\n    workflow = replace_with_cheaper_model(high_cost_steps)\n\nif metrics.quality < threshold:\n    workflow = add_critic_before(final_output_step)\n```"
+  },
+  {
+   "i": 214,
+   "kind": "text",
+   "text": "This is where truly self-improving systems begin."
+  },
+  {
+   "i": 215,
+   "kind": "text",
+   "text": "Not just outputs that improve."
+  },
+  {
+   "i": 216,
+   "kind": "text",
+   "text": "Systems that redesign themselves."
+  },
+  {
+   "i": 219,
+   "kind": "text",
+   "text": "## The pattern behind all 20 patterns"
+  },
+  {
+   "i": 220,
+   "kind": "text",
+   "text": "Every single loop above shares one structure:"
+  },
+  {
+   "i": 221,
+   "kind": "text",
+   "text": "Act → Observe → Evaluate → Adjust"
+  },
+  {
+   "i": 222,
+   "kind": "text",
+   "text": "That is the entire recipe."
+  },
+  {
+   "i": 223,
+   "kind": "text",
+   "text": "The output is never final on the first attempt."
+  },
+  {
+   "i": 224,
+   "kind": "text",
+   "text": "The output is a starting point."
+  },
+  {
+   "i": 225,
+   "kind": "text",
+   "text": "The loop is what turns a starting point into something production-worthy."
+  },
+  {
+   "i": 228,
+   "kind": "text",
+   "text": "## The full map"
+  },
+  {
+   "i": 229,
+   "kind": "text",
+   "text": "Category 1 — Quality Loops (Make output better before it leaves)"
+  },
+  {
+   "i": 230,
+   "kind": "text",
+   "text": "→ 1. Generate → Critique → Rewrite"
+  },
+  {
+   "i": 231,
+   "kind": "text",
+   "text": "→ 2. Score-and-Retry"
+  },
+  {
+   "i": 232,
+   "kind": "text",
+   "text": "→ 3. Multi-Critic"
+  },
+  {
+   "i": 233,
+   "kind": "text",
+   "text": "→ 4. Adversarial Critique"
+  },
+  {
+   "i": 234,
+   "kind": "text",
+   "text": "→ 5. Judge Ensemble"
+  },
+  {
+   "i": 235,
+   "kind": "text",
+   "text": "Category 2 — Memory Loops (Learn from what happened)"
+  },
+  {
+   "i": 236,
+   "kind": "text",
+   "text": "→ 6. Reflexion"
+  },
+  {
+   "i": 237,
+   "kind": "text",
+   "text": "→ 7. Memory Update"
+  },
+  {
+   "i": 238,
+   "kind": "text",
+   "text": "→ 8. Error Library"
+  },
+  {
+   "i": 239,
+   "kind": "text",
+   "text": "→ 9. Success Pattern"
+  },
+  {
+   "i": 240,
+   "kind": "text",
+   "text": "→ 10. Memory Compression"
+  },
+  {
+   "i": 241,
+   "kind": "text",
+   "text": "Category 3 — Planning Loops (Adapt when reality changes)"
+  },
+  {
+   "i": 242,
+   "kind": "text",
+   "text": "→ 11. Plan → Execute → Replan"
+  },
+  {
+   "i": 243,
+   "kind": "text",
+   "text": "→ 12. Dynamic Workflow"
+  },
+  {
+   "i": 244,
+   "kind": "text",
+   "text": "→ 13. Goal Decomposition"
+  },
+  {
+   "i": 245,
+   "kind": "text",
+   "text": "→ 14. Progress Evaluation"
+  },
+  {
+   "i": 246,
+   "kind": "text",
+   "text": "→ 15. Constraint Satisfaction"
+  },
+  {
+   "i": 247,
+   "kind": "text",
+   "text": "Category 4 — Exploration Loops (Find best answer by trying many paths)"
+  },
+  {
+   "i": 248,
+   "kind": "text",
+   "text": "→ 16. Branch-and-Explore"
+  },
+  {
+   "i": 249,
+   "kind": "text",
+   "text": "→ 17. Tree Search"
+  },
+  {
+   "i": 250,
+   "kind": "text",
+   "text": "→ 18. Debate"
+  },
+  {
+   "i": 251,
+   "kind": "text",
+   "text": "Category 5 — System Optimization Loops (The loop improves the loop)"
+  },
+  {
+   "i": 252,
+   "kind": "text",
+   "text": "→ 19. Prompt Optimization"
+  },
+  {
+   "i": 253,
+   "kind": "text",
+   "text": "→ 20. Workflow Optimization"
+  },
+  {
+   "i": 255,
+   "kind": "text",
+   "text": "## Most engineers think agents are the future."
+  },
+  {
+   "i": 256,
+   "kind": "text",
+   "text": "Agents are just workers."
+  },
+  {
+   "i": 257,
+   "kind": "text",
+   "text": "Loops are what make workers improve."
+  },
+  {
+   "i": 258,
+   "kind": "text",
+   "text": "The biggest shift happening in AI right now is not better models."
+  },
+  {
+   "i": 259,
+   "kind": "text",
+   "text": "It's moving from:"
+  },
+  {
+   "i": 260,
+   "kind": "text",
+   "text": "Prompt → Response"
+  },
+  {
+   "i": 261,
+   "kind": "text",
+   "text": "to"
+  },
+  {
+   "i": 262,
+   "kind": "text",
+   "text": "Generate → Evaluate → Learn → Improve"
+  },
+  {
+   "i": 263,
+   "kind": "text",
+   "text": "The teams that master loop design will not build better prompts."
+  },
+  {
+   "i": 264,
+   "kind": "text",
+   "text": "They will build systems that get better every single day after deployment."
+  },
+  {
+   "i": 265,
+   "kind": "text",
+   "text": "Without anyone touching them."
+  },
+  {
+   "i": 267,
+   "kind": "text",
+   "text": "## If this was useful:"
+  },
+  {
+   "i": 268,
+   "kind": "text",
+   "text": "→ Repost to share it with every AI engineer you know \n→ Follow @sairahul1 for more patterns like this \n→ Bookmark this — pick one loop and implement it this week"
+  },
+  {
+   "i": 269,
+   "kind": "text",
+   "text": "I write about AI, building products, and systems that work without you."
+  }
+ ]
+}

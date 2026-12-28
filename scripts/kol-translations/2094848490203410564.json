@@ -1,0 +1,32 @@
+{
+ "title_chs": "推出 Gemini 智能体视频理解",
+ "description": "Google 发布 Gemini 的智能体视频理解功能，动态检索视频片段，最多降低 66% 成本、减少 88% token。面向做长视频分析的开发者，含用法示例。",
+ "translations": {
+  "0": "> 我们新推出的视频分析智能体功能，在提高准确率的同时，最多可降低 66% 的成本，并最多减少 88% 的 token 消耗。",
+  "1": "今天，我们在最新的模型上推出[智能体视频理解](https://ai.google.dev/gemini-api/docs/video-understanding#agentic-video-understanding)：Gemini 3.7 Flash、3.6 Flash 和 3.5 Flash-Lite。这项新能力在提高准确率的同时，大幅减少视频分析的 token 用量和成本。与把代码执行与 Gemini 模型原生图像理解相结合的[智能体视觉](https://blog.google/innovation-and-ai/technology/developers-tools/agentic-vision-gemini-3-flash/)类似，智能体视频理解使用 Gemini 原生的视频工具来提升表现，并解锁视频处理的新能力，如亚秒级时刻检索、更准确的异常检测、精确计数等。",
+  "2": "该功能今天即可用于视频上传和 YouTube 视频，通过 Google AI Studio 中的 Gemini API 和 Gemini Enterprise Agent Platform 提供。",
+  "3": "## 基准测试",
+  "4": "当前的“静态”处理，是模型以固定的每秒帧数读取视频（默认 1 FPS，可通过 API 调整）。智能体视频理解则不同，它把模型的核心推理与原生视频工具结合，在视觉帧、音频和字幕之间动态搜索、扫描并检查目标视频片段。在标准视频分析基准测试中，采用智能体视频理解的 Gemini 模型最多可降低 66% 的分析成本、减少 88% 的 token 消耗，同时准确率最多提高 7%。",
+  "5": "这些效率提升在长视频上尤为明显（从 10 分钟的教程到 90 分钟的讲座和数小时的录像）。对这类视频，静态处理迫使开发者在高昂的 token 成本和会丢失关键细节的技术之间二选一。",
+  "7": "这些提升覆盖全部三个受支持的模型，其中采用智能体理解的 Gemini 3.7 Flash 整体质量最佳，质量与成本效率的组合也最好，在受测的视频理解模型中位于准确率与成本的帕累托前沿。",
+  "9": "## 工作原理",
+  "10": "静态处理是模型以固定帧率读取媒体流。智能体视频理解则让 Gemini 主动、以目标为导向地决定看什么、以多快的速度看、通过哪种模态（画面、音频或字幕）看，只获取所需的时刻和信号。开发者以前也可以手动做到这一点，而有了智能体视频理解，Gemini 能通过智能体循环自行完成，调用内部工具加载视频文件的相关部分，大幅减少开发负担。",
+  "12": "## 能力与使用场景",
+  "13": "智能体视频理解改变了开发者在各种高要求应用中处理长视频内容的方式。",
+  "14": "- 亚秒级时刻检索：精确定位在 1 FPS 下容易错过的瞬间状态变化和紧凑的剪辑边界，使精确的自动化视频剪辑成为可能。",
+  "15": "- 长视频大海捞针式搜索：在数小时的视频中回答复杂查询，而无需消耗数百万 token。",
+  "16": "- 异常检测：以更高的 FPS 对感兴趣的时间窗口重新采样，检查快速运动和细微的视觉瑕疵。",
+  "17": "- 动作与物体计数：准确追踪一段时间内重复的身体动作和不同的物体。",
+  "18": "节省 token 的长视频分析",
+  "20": "借助动态 FPS 实现准确的快速动作分析",
+  "22": "节省 token 的大海捞针式搜索",
+  "24": "## 真实世界的成果",
+  "25": "我们的许多早期访问合作伙伴在测试智能体视频理解时都取得了出色表现。以下是他们的评价：",
+  "27": "## 开始使用",
+  "28": "智能体视频理解通过 [Google AI Studio](https://ai.google.dev/gemini-api/docs/video-understanding#agentic-video-understanding) 和 [Gemini Enterprise Agent Platform](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/video-understanding) 中的 Gemini API 提供，在 Gemini 3.7 Flash、3.6 Flash 和 3.5 Flash-Lite 上推出。它按标准 Gemini API 的 token 定价计费，没有额外的功能费用。",
+  "29": "要启用它，只需在 API 配置中把 processing 设为 \"agentic\"。阅读我们的[开发者指南](http://ai.dev/learn/agentic-video-understanding-with-gemini)，进一步了解该功能以及如何上手。",
+  "30": "以下是 Python 示例代码原文。",
+  "31": "我们还将把智能体视频理解的效率和质量提升带给使用 Google 产品的数十亿用户。该功能很快会在 Gemini 应用中面向所有用户推出，覆盖 Flash 和 Flash-Lite 模型。未来几个月，智能体视频理解还将为视频观看页上 YouTube 的“[Ask YouTube](https://support.google.com/youtube/answer/14110396?hl=en&co=GENIE.Platform%3DAndroid)”功能提供支持，利用 Gemini 给出以画面为依据的更高质量回答。",
+  "32": "感谢以下人员对这项工作的贡献：Sergi Caelles、Filip Pavetić、Ahmet Iscen、Suhas Yogin，以及智能体视觉团队。"
+ }
+}

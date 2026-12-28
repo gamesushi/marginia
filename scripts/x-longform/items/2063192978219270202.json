@@ -1,0 +1,431 @@
+{
+ "id": "2063192978219270202",
+ "title": "How to Master Context Engineering in Claude Code: 5 Patterns and 13 Steps Anthropic Engineers Use",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Every long Claude Code session ends the same way: you lose hours of progress and start over from scratch."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "The fix isn't a smarter model, it's a system the Claude Code team uses internally and never wrote a guide for."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Most devs don't have it and don't know it exists."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Here's the full system 👇"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "🧠Before we dive in, I share daily notes on AI & vibe coding in my Telegram channel[:https://t.me/zodchixquan](https://t.me/zodchixquant)t"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "## What context engineering actually means"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Claude reads thousands of lines every session. Most of it is noise, and the 5% that matters gets buried by hour two."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "That's when Claude starts inventing functions and fixing bugs you never wrote. The fix isn't a bigger model, it's controlling what enters the session."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "These are the 6 patterns the Claude Code team runs on their own monorepo."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "## Pattern 1: Layered CLAUDE.md (Steps 1-3)"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "One CLAUDE.md isn't enough. The Claude Code team runs three layers, each scoped to a different concern."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Step 1: Root CLAUDE.md with project-wide rules"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Drop a CLAUDE.md in your repo root. Keep it under 100 lines. It should answer four questions Claude has on every prompt:"
+  },
+  {
+   "i": 15,
+   "kind": "markdown",
+   "text": "```markdown\n# Project: [name]\n\n## Stack\n- Runtime: Node 22, TypeScript 5.5\n- Framework: Next.js 15, React 19\n- Database: Postgres 16, Drizzle ORM\n- Testing: Vitest, Playwright\n\n## Conventions\n- Imports: absolute paths from `@/` only\n- Components: kebab-case files, PascalCase exports\n- Tests: colocated as `[file].test.ts`\n- Commits: conventional commits, no co-author footer\n\n## Don't touch\n- `infra/terraform/` (managed by ops)\n- `migrations/` (generated, never hand-edited)\n- `vendor/` (committed dependencies)\n\n## Defaults\n- Run `npm test` before declaring a task complete\n- Type-check with `tsc --noEmit` on every edit\n- Format with Prettier on save\n```"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Step 2: Subdirectory CLAUDE.md for module-specific context"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Add CLAUDE.md in any folder where the rules change. Claude reads the closest one when working in that folder, on top of the root one."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Example, src/auth/CLAUDE.md:"
+  },
+  {
+   "i": 19,
+   "kind": "markdown",
+   "text": "```markdown\n# Auth module\n\nThis module owns session management and OAuth flows.\n\n## Rules\n- Never log tokens, even truncated\n- All session reads go through `getSession()`, never raw cookies\n- New providers require a security review before merging\n\n## Files to read first\n- `session.ts` for the contract\n- `providers/index.ts` for the registry pattern\n\n```"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Step 3: Personal CLAUDE.md at ~/.claude/CLAUDE.md"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "This is your global preference layer. Lives outside any repo, applies everywhere."
+  },
+  {
+   "i": 22,
+   "kind": "markdown",
+   "text": "```markdown\n## My preferences - Explain what you're about to do before doing it on multi-file edits - Push back if my request looks like it'll break something - Prefer composition over inheritance - I work in zsh on macOS\n\n```"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "The three layers stack: global preferences + project rules + module rules. Claude reads all three on every prompt without re-uploading them through your context."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "## Pattern 2: Surgical file references (Steps 4-5)"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "The default \"let Claude figure out which files matter\" is the slowest, dumbest way to use context."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Step 4:[@file](https://x.com/@file) references with autocomplete"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "When you type @ in a prompt, Claude opens a fuzzy file picker. Use it instead of describing files in prose."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "> Bad: \"look at the user authentication code and the session helper\""
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "> Good: \"look at @src/auth/session.ts and @src/auth/providers/google.ts, fix the token refresh\""
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Surgical references load exactly those files. Prose descriptions force Claude to search, read 4-5 candidate files, and pick wrong half the time."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Step 5: /focus to scope an entire workflow"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "For longer tasks, scope Claude's whole session to specific folders:"
+  },
+  {
+   "i": 33,
+   "kind": "markdown",
+   "text": "```\n/focus src/auth src/api/auth-routes\n\n```"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Now every search, grep, and read operates inside those two folders only."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Cuts context usage by 60-80% on focused tasks, and Claude stops \"helpfully\" reading unrelated files for context it doesn't need."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Run /focus clear to reset."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "## Pattern 3: Compact-and-continue (Steps 6-8)"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Long sessions hit the context limit and crash. The trick isn't avoiding long sessions, it's running them through controlled compaction."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Step 6: Watch context usage with /stats"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Run /stats periodically."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "When you're past 70% context usage, you're in the danger zone. Past 85%, Claude starts dropping early messages without telling you."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Step 7: /compact with preservation instructions"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "/compact alone summarizes the conversation. With instructions, you tell Claude what to preserve verbatim:"
+  },
+  {
+   "i": 44,
+   "kind": "markdown",
+   "text": "```\n/compact preserve: current task plan, all decisions about the auth refactor, the failing test output from step 3\n\n```"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Step 8: /resume for sessions that span days"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "If a task spans multiple days, end each session with /compact preserve: ... and start the next one with:"
+  },
+  {
+   "i": 47,
+   "kind": "markdown",
+   "text": "```markdown\nclaude --resume [session-id]\n\n```"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Or just claude --continue for the most recent session. Picks up exactly where you left off with the compacted state intact."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "## Pattern 4: Plan-first reading (Steps 9-10)"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "The biggest context leak is Claude editing files before it understands them. Plan mode forces it to read first, write second."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "Step 9: Toggle plan mode on every risky task"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Hit Shift+Tab to drop into plan mode before any task that touches more than one file."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "In plan mode Claude can only read. It explains what it would do, lists every file it plans to touch, and shows the proposed changes. Nothing runs until you approve."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "The savings are real: one read, one edit, instead of read 8, edit 3 wrong, revert, re-read, edit again."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Step 10: Lock plan mode for sensitive paths via hooks"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Make plan mode mandatory for risky areas. In .claude/settings.json:"
+  },
+  {
+   "i": 57,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"Edit(src/auth/**)|Edit(migrations/**)\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"claude-require-plan-mode\"\n          }\n        ]\n      }\n    ]\n  }\n}\n```"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Any edit attempt in src/auth/** or migrations/** triggers a plan-mode requirement. Claude can't bypass it."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "## Pattern 5: Subagent context isolation (Steps 11-13)"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Subagents are the cleanest way to keep your main context small. Each subagent runs in its own window, so the parent session never sees the noise."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Step 11: Design subagents with minimal tool surface"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Restrict tools to what the job needs."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "A code-reviewer doesn't need Write or Edit."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "A doc-updater doesn't need Bash. Less surface, less context burned on irrelevant docs and tool descriptions."
+  },
+  {
+   "i": 65,
+   "kind": "markdown",
+   "text": "```yaml\n---\nname: code-reviewer\ndescription: Review code changes for bugs and security issues\ntools: Read, Grep, Glob\nmodel: sonnet\n---\n```"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "Step 12: Pass only the file references the agent needs"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "Don't say \"review the recent changes.\" Say \"review @src/auth/session.ts and @src/auth/providers/google.ts.\""
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "The subagent reads only those, not its best guess at what \"recent\" means."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "Step 13: Use cheaper models for subagents"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Set the model per agent based on the task."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Sonnet for review and test tasks, Haiku for doc updates and lints, Opus only for architecture or security audits where deep reasoning matters."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Set globally if needed:"
+  },
+  {
+   "i": 73,
+   "kind": "markdown",
+   "text": "```\nexport CLAUDE_CODE_SUBAGENT_MODEL=\"claude-sonnet-4-6\"\n\n```"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "Cheaper subagents = more subagent calls per dollar = more isolation = smaller main context."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "## The 30-minute context engineering starter"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "10 minutes: write a tight root CLAUDE.md with stack, conventions, don't-touch list, and defaults."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "5 minutes: add subdirectory CLAUDE.md in your 2-3 most-edited modules."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "5 minutes: drop a personal CLAUDE.md in ~/.claude/CLAUDE.md with your preferences."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "5 minutes: build one skill in .claude/skills/ for the workflow you do most often."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "5 minutes: bind Shift+Tab muscle memory and start every multi-file task in plan mode."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Done!"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "Your next session will use 50-70% less context for the same amount of work. By session 5 the patterns become reflex, and you stop hitting the limit at all."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "Context isn't something Claude manages for you. It's something you engineer."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "Now you have the system."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "Thanks for reading!"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "I share daily notes on AI, finance, and vibe coding in my Telegram channel: [https://t.me/zodchixquant](https://t.me/zodchixquant)"
+  }
+ ]
+}

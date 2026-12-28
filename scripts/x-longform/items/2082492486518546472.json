@@ -1,0 +1,576 @@
+{
+ "id": "2082492486518546472",
+ "title": "How To Prompt Claude 5 Models (by Anthropic)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "TL;DR: How to prompt the Claude 5 family (Fable, Opus & Sonnet) for maximum token efficiency, smarter responses & more Claude productivity."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "The bottom line is that the way you prompt the Claude 5 family needs to fundamentally change from any other Anthropic model you're used to."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Each model has its own unique quirks, and by the end of the article, you'll know exactly how to navigate them and use Fable, Opus & Sonnet 5 for maximum productivity."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "This is everything that you need to know (by Anthropic)."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Table of Contents"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "l: General Claude 5 Prompting Principles"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "II: Prompting Fable 5"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "III: Prompting Opus 5"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "IV: Prompting Sonnet 5"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "V: Recap & Practical Takeaways"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "All the tips, strategies, and methods suggested here are sourced directly from Anthropic themselves - at the end of this guide, I listed all my sources."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "## I: General Claude 5 Prompting Principles"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Before we get into each individual model, there are a few principles that apply across the entire Claude 5 family."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Get these right, and the model-specific stuff becomes far easier; in general, if you only make a few changes to how you prompt the Claude 5 family, make it these:"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "1.     Your old prompts may be working against you"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Anthropic is very clear about this. Prompts,  skills, and project instructions you tuned for older models can now actually produce worse results than a simple fresh prompt would (the reason is that older Claude models needed a lot of hand-holding)."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "If a prompt, skill, or system prompt was built for an older model, the best move is to start fresh rather than port it over."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "2.     Effort level"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Every Claude 5 model has an effort setting, and it is the primary control for the trade-off between intelligence, speed, and cost."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "The general scale looks like this:"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Low or medium: quick questions, simple rewrites, basic research,  anything conversational"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "High: the default, and right for most tasks"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Xhigh: your hardest problems, complex builds, multi-step analysis, anything where quality is non-negotiable"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Max: absolute maximum capability, no constraints on token spend."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "3.     Say what you want, because new models take you literally"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Older models would read between the lines and generalize. The  Claude 5 family is more literal."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "It does exactly what you ask,  and it does not silently assume you meant something broader."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "4.     Controlling output length"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Turning effort down does not reliably make responses shorter. If you want a shorter answer, you have to actually ask for one."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "A  short instruction like \"keep this concise, skip the caveats, get to the point\" does more than any effort setting will."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "## II: Prompting Fable 5"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Fable 5 is the most unique model on this list for a few reasons: it's extremely autonomous, expensive, and capable."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "It is built to run autonomously for hours, manage dozens of subagents, and complete multi-day tasks with very little hand-holding."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Here's how to maximize it:"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "1. Tell it why, not just what"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Other models run fine on pure instructions, but Fable does not. It wants the reasoning behind the task, because context lets it connect your request to the bigger picture rather than guessing at your intent, and this is also why it asks so many clarifying questions before it starts.  \\"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Anthropic recommends this exact structure:"
+  },
+  {
+   "i": 40,
+   "kind": "markdown",
+   "text": "```\nTELL IT WHY  \"I'm working on [the larger task] for [who it's for]. They need  [what the output enables]. With that in mind: [your actual  request].\"\n```"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "2.     Keep your instructions short"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "With Fable, over-engineering your prompt can actually make the output worse, because you are constraining a model that would have found the right approach on its own."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Add needed context but keep instructions short."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "3.     Checkpoints"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Fable is built to run on its own, which means if you do not set the checkpoints, it will set them itself. For anything important or sensitive, you want to draw those lines explicitly."
+  },
+  {
+   "i": 46,
+   "kind": "markdown",
+   "text": "```\nCHECKPOINT PROMPT  \"Pause for me only when the work genuinely requires my input: a  destructive or irreversible action, a real scope change, or  something only I can provide. Otherwise, keep going and report  back when done.\"\n```"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "4.     Give Fable a memory database"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Fable performs noticeably better when it can record lessons from previous runs and refer back to them. This can be as simple as pointing it at a markdown file to write notes in."
+  },
+  {
+   "i": 49,
+   "kind": "markdown",
+   "text": "```\nMEMORY INSTRUCTION\n\n\"Store one lesson per file with a one-line summary at the top. \nRecord corrections and confirmed approaches alike, including why \nthey mattered. Don't save what the repo or chat history already \nrecords. Update an existing note rather than creating a \nduplicate. Delete notes that turn out to be wrong.\"\n```"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Optimal Fable 5 Prompting Structure"
+  },
+  {
+   "i": 51,
+   "kind": "markdown",
+   "text": "```\nOPTIMAL FABLE PROMPT\n\n\"I'm working on [the larger task] for [who it's for].\nThey need [what the output enables].\n\nRequest: [your specific ask in one clear sentence]\n\nOutput format: [exactly how you want the result delivered]\n\nConstraints: [what Fable must not assume on its own]\"\n\n[Diagram: the four-part Fable prompt structure]\n```"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "These tips are the highest-leverage changes you should make to the way that you prompt Fable."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "But if you use Fable 5 often and want a deeper dive, read this:"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "## III: Prompting Opus 5"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "Just a few days ago, Anthropic published the new Opus 5 prompting guidelines. I haven't seen anyone talk about it yet, so you're getting the early scoop here."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Opus 5 is the model most of you will use day-to-day. It is a capable all-rounder that performs brilliantly out of the box, but there are a few tweaks you can implement to make it even better."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "1.     Stop telling it to double-check itself"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "No need to add \"verify your answer\" or \"double-check before responding\" to important prompts. Opus 5 already catches and fixes its own mistakes without being asked."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "When you tell it to re-check, you are stacking on top of what it already does, which burns tokens for no real gain."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "2.     Ask for short"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "Opus 5's default answers are longer than previous versions.  Again, if you want a shorter answer, you have to actually say so."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "A simple instruction handles it:"
+  },
+  {
+   "i": 65,
+   "kind": "markdown",
+   "text": "```\nCONCISENESS PROMPT  \"Keep responses focused, brief, and concise. Spend most of the  response on the main answer, and keep caveats short. When  explaining something, give a high-level summary unless I ask for  depth.\"\n```"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "3.     Constraining the scope"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "Opus 5 can expand a task on its own, adding steps you did not ask for or applying its own judgment about what the job should be."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Just make sure to be clear about exactly what you want Opus to do, and tell it to stay on track for only those goals."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "4.     Reviews"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Many of you will probably be using Opus 5 for review work. Things like codebase review, writing review, and so on."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Make sure to ask for everything, THEN filter."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "This one is slightly counterintuitive from the first point, but for review work, it's necessary."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "For example, if you ask Opus 5 to \"only flag the serious issues\" or \"be conservative\" when reviewing something, it takes you literally and reports less. This means other real problems may slip through, so the fix is to ask for full coverage first, then filter in a second pass."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "## IV: Prompting Sonnet 5"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "And lastly, Sonnet 5, the fastest model in the group."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "I like to think of Sonnet 5 as the workhorse. It's fast, cheap, and genuinely good at pretty much anything you throw at it. For most everyday work, it is the model you want to run."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "1. Raise the effort"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "Sonnet 5 respects effort levels strictly, especially at the low end. At low and medium, it scopes its work to exactly what was asked and nothing more.  This is great for speed and cost, but if you throw a genuinely complex problem at it on low effort, you can get extremely shallow reasoning back."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "The fix is not to write a cleverer prompt or switch models, but to simply swap reasoning efforts to xHigh+ and let the model think properly."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "Sonnet 5 on low/medium is best for daily tasks, but xHigh+ is still extremely capable while staying cost-efficient."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "2.     Sonnet calibrates its own length"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "Unlike Opus 5, Sonnet 5 adjusts response length to the complexity of the task."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "i.e., short answers on simple lookups and longer ones on open-ended analysis - just keep this in mind for how you prompt in terms of length & complexity. What you put in is generally what you get out."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "3.      Frontend design taste"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "This is the one most people will actually feel. On open-ended design and frontend briefs, Sonnet 5 settles into a consistent house style. It looks fine for some projects and completely wrong for others."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "Generic instructions like \"don't use that color\" or \"make it cleaner\" just move it to a different fixed style."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "To fix this, two things work: a) give it a concrete frontend spec and b) add taste/design skills so Sonnet 5's frontend capabilities improve."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "4.    Tone & writing style"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "Sonnet responds very well to tone & writing style instructions."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Feel free to add things like:"
+  },
+  {
+   "i": 93,
+   "kind": "markdown",
+   "text": "```\nUse a warm, collaborative tone. Acknowledge the user's framing before answering.\n\n```"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "## V: Recap & Practical Takeaways"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "This was a dense one, so here is everything condensed into what actually matters."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "The Universal Rules: these apply to all Claude 5 models"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "- Start fresh, don't port over. Prompts, skills, and instructions built for older models often make Claude 5 worse, not better."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "- Stop over-instructing."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "- Match effort to task. Low and medium for daily work. High as your default. xHigh and above for the genuinely hard stuff. Most"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "- Say exactly what you mean."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "Using Specific Models"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "Fable 5 → genuinely hard, long-running jobs."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "Opus 5 → capable all-rounder, daily use"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "Sonnet 5 → speed, cost, and volume."
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "If you take nothing else from this article, take these three things:"
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "1. With Fable, tell it why, and make sure to use checkpoints inside your loops."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "2.    With Opus, ask for less, and direct it towards only your end goal."
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "3.    With Sonnet, be specific. It does exactly what you ask, so vagueness gets you a vague result."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "Resources used for this article:"
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "Prompting Fable 5: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5"
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "Prompting Opus 5: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5"
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "Prompting Sonnet 5: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5"
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "## Closing"
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "I hope you found this article helpful."
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "If you did, be sure to follow me here @aiedge_. Every single week, I post articles that help you better understand and use AI."
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "If you enjoy AI content in a written format, feel free to subscribe to my newsletter."
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "Every Wednesday, I send a publication that contains one key AI workflow I built, an AI news recap, and my own personal research into robotics, AI & more."
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "If that interests you, subscribe here:"
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "https://newsletter.aiedgehq.co/"
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "100% free, no spam ever & unsub anytime"
+  }
+ ]
+}

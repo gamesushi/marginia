@@ -1,0 +1,541 @@
+{
+ "id": "2129218821215195431",
+ "title": "how to prepare your infrastructure for quantum attacks",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "on December 2, the NSA [called for an immediate transition to post-quantum cryptography](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/), revealing that leading AI companies had privately disclosed new discoveries affecting cryptographic systems currently in use."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle released a [joint statement](https://openai.com/index/joint-statement-post-quantum-cryptography/) supporting an accelerated migration."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Cloudflare has already moved its deadline for becoming fully post-quantum from 2029 to 2027. currently, 73% of human traffic to its network is protected by post-quantum encryption."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "so why should you care if we don't yet have a quantum computer powerful enough to break modern encryption?"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "there's an attack called \"harvest now, decrypt later.\" someone can collect your encrypted traffic today, store it for several years, and decrypt it once the technology becomes available."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "imagine someone recording all the communication between your application and its database. upgrading your encryption five years from now won't protect the data they've already collected."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "the first three post-quantum cryptography standards were published by NIST in August 2024. many of the tools you already use support them, so you can start protecting your infrastructure today."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "## who needs to protect themselves"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "the urgency depends on how long your data needs to remain confidential and how difficult your infrastructure is to upgrade."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "i would prioritize the migration if you:"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- run a fintech, healthcare, defense, or cybersecurity company;"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- store personal information, financial records, or private conversations;"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "- build AI products that process confidential user data;"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "- operate crypto infrastructure, wallets, or custody services;"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "- develop proprietary technology that will remain valuable for years;"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "- manage hardware or devices that are difficult to update remotely."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "hardware will be particularly difficult to migrate. firmware signatures and hardware roots of trust often can't be changed once a device ships. if you buy equipment today with vulnerable cryptographic algorithms built into its boot chain, you may eventually have to replace it entirely."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "make quantum-resistant firmware signing a purchasing requirement and ask vendors for migration plans with specific deadlines."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "crypto founders face an additional problem. most blockchain signature schemes are vulnerable to sufficiently powerful quantum computers, so securing your servers alone won't protect your users' assets. Bitcoin developers have already made post-quantum signatures a priority, and Hyperliquid has announced its transition. if you're building on either, follow these upgrades closely, as they'll affect how addresses and signatures work."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "even if you're an indie hacker running a small SaaS on a VPS, you can significantly improve your security with a few software updates."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "## step-by-step guide"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "step 1. audit your infrastructure"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "before updating anything, identify where your product relies on cryptography:"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "- HTTPS, CDNs, and reverse proxies;"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "- SSH connections and VPNs;"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "- communication between services and databases;"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "- certificates, JWTs, and authentication;"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "- backups and encrypted files;"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "- cloud key management and hardware security modules;"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "- software dependencies and code signing."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "look for RSA, Diffie-Hellman, and elliptic curve algorithms such as ECDSA, ECDH, X25519, and Ed25519. these are the main public-key cryptographic algorithms affected by quantum computing."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "you don't need to replace AES-256 or SHA-256 as part of this migration. focus on how encryption keys are established and how identities are verified."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "if you have a large codebase, use automated tools to build an inventory of your cryptographic dependencies. a manual review can easily miss algorithms used by third-party libraries, internal services, and older applications."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "step 2. update your HTTPS and TLS"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Cloudflare already supports hybrid post-quantum key exchange for incoming TLS 1.3 connections."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "the recommended algorithm is X25519MLKEM768, which combines traditional elliptic curve cryptography with ML-KEM, previously known as Kyber. when implemented correctly, an attacker would need to break both components to recover the shared secret."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "if you use a CDN, remember that your traffic passes through two separate encrypted connections:"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "user -> Cloudflare -> your server"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "even if the first connection is quantum-resistant, the second may still be vulnerable. make sure both support post-quantum key exchange."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "if you manage your own reverse proxy, OpenSSL 3.5 already supports hybrid post-quantum TLS. check that your NGINX or other proxy uses a compatible TLS library."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "to test a specific endpoint, run:"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "> openssl s_client -connect example.com:443 \\\n  -servername example.com -tls1_3 \\\n  -groups X25519MLKEM768"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "a successful handshake using X25519MLKEM768 confirms that the endpoint supports it. repeat the test without specifying the group to see which algorithm your client negotiates by default."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "if you get the following error:"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "> error:0A080106:SSL routines:gid_cb:passed invalid argument\ngroup 'X25519MLKEM768' cannot be set"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "your version of OpenSSL may be too old. ML-KEM support was introduced in version 3.5.0, while Ubuntu 24.04 still ships with 3.0.13."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "update your testing client before checking the endpoint again. also verify which TLS library your server actually uses."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "you can find the configuration instructions in [Cloudflare's documentation](https://developers.cloudflare.com/ssl/post-quantum-cryptography/) and check your browser's compatibility [here](https://pq.cloudflareresearch.com/)."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "step 3. update SSH"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "OpenSSH has supported hybrid post-quantum key exchange by default since version 9.0 in April 2022. version 9.9 introduced mlkem768x25519-sha256, which became the default in OpenSSH 10.0 in April 2025."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "update both your local SSH client and your servers to a current supported version."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "check which key exchange algorithms your client supports:"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "> ssh -Q kex | grep -E \"mlkem|sntrup\""
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "then establish a connection to your server:"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "> ssh -v user@your-server"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "check whether the connection negotiated either of these algorithms:"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "> mlkem768x25519-sha256\nsntrup761x25519-sha512"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "starting with OpenSSH 10.1, you'll also see a warning whenever a connection doesn't use post-quantum key exchange."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "however, securing the connection doesn't solve the problem of authentication. Ed25519 and RSA keys remain vulnerable to future quantum attacks, so they'll need to be migrated separately."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "remember to check your CI runners, deployment keys, jump hosts, and that one legacy server nobody has logged into since 2023."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "step 4. update your VPN"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "if you use Tailscale, update all your devices to version 1.106 or later. it automatically adds ML-KEM-768 to the WireGuard handshake when both devices support it."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "if either is running an older version, the connection falls back to the original handshake. include your exit nodes, subnet routers, and servers when rolling out the update."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "if you manage your own WireGuard infrastructure, you can use [Rosenpass](https://rosenpass.eu/) to add a post-quantum key exchange layer."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "step 5. review certificates and authentication"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "migrating digital signatures will take longer than updating key exchange algorithms, since certificate providers, browsers, and cryptographic libraries all need to support the new standards."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "there's also an upcoming deadline you should be aware of. starting March 15, 2027, Chrome intends to stop trusting certificate authorities using ECDSA P-256 keys. those keys were used to sign around 173 million TLS certificates in November alone."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "check your certificate chain and contact your provider to find out whether you're affected. otherwise, visitors to your website could see a full-page security warning."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Let's Encrypt plans to start issuing post-quantum certificates in February 2027, so for many websites the upgrade will eventually be possible through a certificate renewal."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "in addition to public TLS certificates, review:"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "- internal certificate authorities and mTLS;"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "- JWTs signed using RSA or elliptic curve algorithms;"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "- SSH authentication keys;"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "- software and firmware signatures;"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "- cloud KMS and HSM compatibility."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "NIST has already standardized ML-DSA and SLH-DSA for post-quantum digital signatures. use them wherever your infrastructure officially supports them and prepare a migration plan for the remaining systems."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "make sure you can rotate signing keys without rebuilding your entire application."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "step 6. protect your backups"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "your backups may contain information that needs to remain confidential for decades."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "even if the files themselves are encrypted with AES-256, check how the encryption keys are protected. if someone can recover them by breaking RSA or elliptic curve cryptography, they'll be able to decrypt your files."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "[age v1.4.0](https://github.com/FiloSottile/age/releases/tag/v1.4.0), an open-source file encryption tool, now generates post-quantum keys by default and warns users when legacy keys are used."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "if you're already using age with older public keys, generate new ones and re-encrypt your sensitive files. test that you can restore everything before removing the old backups."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "keep in mind that re-encrypting files won't protect copies that someone has already stolen."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "step 7. update your development stack"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "review your cryptographic libraries, container images, CI/CD pipelines, and third-party services. identify which dependencies already support post-quantum algorithms and which ones need to be updated or replaced."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "if you're working directly with cryptography, there are three standards you should know:"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "- ML-KEM (FIPS 203) for establishing shared encryption keys;"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "- ML-DSA (FIPS 204) for digital signatures;"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "- SLH-DSA (FIPS 205) for hash-based digital signatures."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "for experimentation, you can use Open Quantum Safe and its liboqs library."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "i would avoid implementing any of these algorithms yourself. use established cryptographic libraries with official production support."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "step 8. verify everything and make future upgrades easier"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "after rolling out the updates, verify which algorithms your systems actually negotiate. supporting post-quantum cryptography doesn't guarantee that every connection uses it."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "monitor the percentage of traffic using hybrid key exchange, track how often connections fall back to classical algorithms, and test compatibility with older clients. measure the impact on latency and performance before enforcing new configurations in production."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "decide in advance which systems can temporarily fall back to older algorithms, what risks that introduces, and who can authorize such a decision."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "build your infrastructure so that you can replace cryptographic algorithms without rewriting your application. this approach is called crypto agility, and it'll become increasingly valuable as AI accelerates cryptographic research."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "we don't know exactly when today's encryption will become practically breakable or how long the new standards will remain secure. what we do know is that data collected today could still be valuable when that happens."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "if i were building a startup today, i'd start with TLS, SSH, VPNs, and backups, then gradually migrate authentication and digital signatures as the ecosystem matures."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "there's no reason to postpone upgrades that are already available and compatible with your stack."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "additional resources:"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "- [Cloudflare's post-quantum migration update](https://blog.cloudflare.com/pq-is-still-safe/)"
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "- [NIST cryptographic transition timeline](https://csrc.nist.gov/pubs/ir/8547/final)"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "- [Meta's post-quantum migration framework](https://engineering.fb.com/2026/04/16/security/post-quantum-cryptography-migration-at-meta-framework-lessons-and-takeaways/)"
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "- [OpenSSH post-quantum migration guide](https://www.openssh.org/pq.html)"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "- [Tailscale post-quantum implementation](https://tailscale.com/blog/pqc-key-exchange)"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "- [Google's upcoming certificate requirements](https://blog.google/security/keeping-https-connections-safe-in-chrome/)"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "- [Open Quantum Safe](https://openquantumsafe.org/)"
+  }
+ ]
+}

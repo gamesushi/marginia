@@ -1,0 +1,451 @@
+{
+ "id": "2083206036656382272",
+ "title": "Context Engineering Claude 5 Models (by Anthropic)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Mastering these simple principles is the best thing you can do for your Claude setup right now."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Anthropic just deleted 80% of Claude 5's system prompt - and the way you fundamentally inject context into the new Claude 5 family is significantly different from previous models."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "If you're unfamiliar, context engineering is the art of structuring everything Claude reads before it processes your actual prompt."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "You don't need to be a full-stack AI developer to understand context engineering, but you do need to understand the basics if you want to get the most out of the new Claude models."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Everything written in this article comes from Anthropic's recent Context Engineering guide. Feel free to read it here and double-check my analysis:"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "https://claude.com/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Table of Contents"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "I: wtf is context engineering?"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "II: The New Context Rules of Claude 5"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "III: How to Structure Your Context"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "IV: Cleaning Up Your Claude Setup"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "## I: wtf is context engineering?"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "As mentioned above, context engineering is everything Claude reads before it gets to your actual message."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Think: prompt, system prompt, skills, Claude.md, memory, and so on."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "That whole bundle is the context Claude uses to give you as accurate an output as possible."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Context versus Prompt Engineering"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "These get used interchangeably, and they are not the same thing."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Prompt engineering = what you write in the moment. One message, one task, one outcome."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Context engineering = everything sitting underneath your prompt."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Anthropic recently came up with new rules for context engineering after reading transcripts of their own internal Claude Code usage and found that their instructions were contradicting each other."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "In practical terms, this means the system prompt, the skills, and the request were all fighting."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "The Claude 5 family (Fable, Opus & Sonnet) all have better judgment, and they can read the surrounding context and make the call themselves - leading to Anthropic cutting 80%+ of the old context engineering rules."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "## II: The New Context Rules of Claude 5"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "While Anthropic deleted a big chunk of the old context engineering rules, they did add a few new ones in their place."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "TL;DR (from @trq212 & Anthropic blog):"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "1. Let Claude Use Judgment"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Previous Claude system prompts used to say \"default to writing no comments, never write multi-paragraph docstrings, one short line max.\""
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "The problem is a rule like that is wrong some of the time."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "For example, sometimes a codebase genuinely needs documentation."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Their replacement is one line: \"write code that reads like the surrounding code, matching its comment density and naming.\""
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "2. Interface Design"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Showing examples used to be the number one rule."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Now, examples actually constrain the Claude 5 models."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "i.e., show it three ways to do something, and you have told it those are the only three viable options."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "3. Progressive Disclosure"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "People cram every rule, preference, and edge case into one giant CLAUDE.md, assuming Claude will miss anything that is not in there. It will not."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Claude now pulls in the right information at the right time, so most of that file is just sitting in context doing nothing on every single request (costs tokens)."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "4. Say Things ONLY Once"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Older models needed instructions repeated, so the same guidance ended up in both the system prompt and the tool description."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Anthropic deleted the duplicates."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "If you have said the same thing twice, delete one. Repetition is just garbage now and causing context bloat."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "5. Auto-Memory"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "You used to save things to memory yourself with the # hotkey."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Claude now saves what is relevant automatically."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "6. Rich References"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Plans used to live in plain markdown files."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "Now, HTML/artifacts are the most effective solution."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "## III: How to Structure Your Context"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "So what do these new six rules actually mean and look like in practice?"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "System Prompts"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "If you are using Claude Code, you will never touch this."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "However, if you are building your own agent, this is where you should spend most of your time."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Takeaway: Only worth your attention if you are building your own agent. Trim as much as possible if/when building system prompts."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "CLAUDE.md"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "This is where you describe your repo, and where most people go wrong by writing far too much."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Takeaway: Keep CLAUDE.md light."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Claude Skills"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "Skills work best when they encode something specific to you - your opinions, your team's practices - all knowledge that is not general."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Takeaway: Claude Skills should ONLY include vital, personal information. Not things Claude can figure out on its own."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "References"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "You can @ mention files to pull them in as references."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "An HTML mockup will now get you a better result than a paragraph describing the design, and better than a screenshot of it."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Takeaway: HTML/artifacts > markdown (generally - where applicable)"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "## IV: Cleaning Up Your Claude Setup"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Some final tips."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "Custom Slash Commands"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "We recommend taking this entire article and creating a \"Health Audit\" skill from it."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "For example, you run /HealthAudit and Claude tells you which skills are bloated, what instructions should be deleted, etc."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "Manual Audit"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Three simple questions to ask yourself:"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "1. Could Claude work this out on its own?"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "If the answer is yes, delete."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "2. Have I said this somewhere else?"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "If yes, delete."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "3. Is this loaded on every request when it is only relevant sometimes?"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "If yes, consider moving it into a personalized skill, so it loads when needed rather than always."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "The TL;DR from this entire article is: Trim, trim trim."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "For the first time ever, Claude actually performs better with less."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "Include vital instructions in your context, but for the most part, let Claude explore."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "## Closing Thoughts"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "I hope you found this article helpful."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "I also recommend reading Thariq's article on this."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "If you found this helpful, be sure to follow me here @aiedge_."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "Multiple times a week, I drop AI guides just like this one."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "If you enjoy AI content in a written format, feel free to subscribe to my free newsletter."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "Every Wednesday, I send a publication with one AI workflow I've been using, a recap of trending AI news, and AI research - it's your one-stop shop for keeping up with AI."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "https://newsletter.aiedgehq.co/"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "100% free, no spam ever & unsub anytime"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "Thank you for making it this far."
+  }
+ ]
+}

@@ -1,0 +1,1386 @@
+{
+ "id": "2067171101978071501",
+ "title": "Context Engineering for AI Agents: The Complete Playbook",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Your AI agent works great for the first 10 steps."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Then somewhere around step 15, it starts getting sloppy."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Wrong tool calls. Forgetting your original instructions. Low-quality outputs."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Most people blame the model."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "It's almost never the model."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "It's what the model is seeing."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Organizing what the model sees is called context engineering."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "It is quickly becoming the most important skill for anyone building AI agents."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Here is the complete playbook."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "## Prompt engineering is dead. Context engineering is what matters now."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "You've heard of prompt engineering."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Writing clear instructions. Good examples. Telling the model what role to play."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "That works perfectly for a chatbot."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "It stops working the moment you build an agent."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Here's why."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "A chatbot answers one question and stops."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "An agent takes actions — browsing the web, calling APIs, writing code, running commands — step after step after step, sometimes for dozens of steps."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Every single step produces output that gets added to the model's context."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "And that context is finite."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Anthropic's engineering team defines it like this:"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "\"Context is the set of tokens included when you sample from an LLM. Context engineering is optimizing the utility of those tokens to consistently achieve a desired outcome.\""
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Put simply: make sure your agent sees the right information, in the right format, at the right time."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Prompt engineering is a subset of context engineering."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Context engineering is everything."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "## Your agent's context window is RAM. And it's filling up."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "LangChain has the right analogy for this."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Think of an LLM like a new kind of operating system."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "The model is the CPU — it does the thinking."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "The context window is RAM — the working memory where everything the model can currently see and reason about lives."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Just like your computer slows down when RAM fills up, your agent's reasoning degrades when the context window gets crowded."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "This is called context rot."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Chroma ran a study evaluating 18 frontier models — GPT-4.1, Claude 4, Gemini 2.5, Qwen3, and others."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Every single model's performance degraded as input length increased."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Not at the hard limit. Well before it."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "A model with a 200K-token window might show significant degradation at 50K tokens."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "The decline is continuous. Not a cliff."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Why? Transformers work by having every token attend to every other token — creating n-squared relationships. As context grows, the model's ability to hold all those relationships thins out."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "And then there's the \"Lost in the Middle\" problem."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "LLMs show a U-shaped attention curve."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "→ Beginning of context: remembered well"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "→ End of context: remembered well"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "→ Middle: largely ignored"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Researchers measured a 30+ percentage point accuracy drop when relevant information moved from the beginning of context to the middle."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Your original instructions — buried under 50,000 tokens of tool outputs — effectively disappear."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Claude Code users have found output quality degrades at 40–60% of context capacity. Well before any hard limit."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "## What's actually competing for space in your agent's context"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "7 categories. All fighting for the same finite window."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "1. System Prompt"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "The agent's identity. Behavioral rules. Control flow logic. Instructions for different task types. In an agent, this isn't just \"be helpful.\" It can define the entire architecture."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "2. Tool Definitions"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Every tool the agent could call needs a schema describing what it does, what parameters it takes, and when to use it."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "3. Tool Call Results"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Every tool call adds its output to context. A web page retrieval: 5,000–10,000 tokens. A file read: similar. These accumulate fast."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "4. Retrieved Knowledge (RAG)"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Documents pulled from vector databases, search results, API responses — anything retrieved to inform the agent's decisions."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "5. Conversation History"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "The full transcript of everything that's happened. User messages, agent responses, reasoning, prior decisions. Grows linearly with every turn."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "6. Memory"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Short-term memory from the current session. Long-term memory from previous sessions — user preferences, prior outcomes, learned patterns."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "7. Agent State"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "Current plan, todo list, progress markers, scratchpad notes. The meta-information tracking where the agent is in a multi-step task."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "All 7 competing for the same window."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Context engineering is deciding what wins."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "## The 4 Core Strategies"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "LangChain published the framework that organizes every context engineering technique into 4 buckets."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Every technique you will ever learn fits into one of these."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "Write. Select. Compress. Isolate."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "## Strategy 1 — Write (Agents forget. Give them a way to remember.)"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "When an agent's context fills up and gets compacted, it loses information."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "If the agent didn't write anything down before that happened — that information is gone forever."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "Write means giving the agent ways to persist information outside the context window."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Three forms:"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "Scratchpads"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "Give the agent a tool that lets it take notes during a task. Intermediate findings. Decisions made. Information it knows it will need later."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "Anthropic built a \"think\" tool — a dedicated space for Claude to work through problems."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "On the tau-bench benchmark, this improved performance by up to 54% on certain tasks."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "Rules Files"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "Persistent procedural memory."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "If you've used Claude Code, you've seen CLAUDE.md."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "Instructions loaded at the start of every session — project architecture, conventions, how to run tests, what to be careful about."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "The agent reads it every time it starts."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "It never forgets the fundamentals."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Memory Extraction"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "The agent saves facts, user preferences, and learned patterns so it can retrieve them across sessions."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Lives outside the context window entirely."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "Information the agent needs tomorrow is there waiting when tomorrow comes."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "## Strategy 2 — Select (Don't give the agent everything. Give it what it needs right now.)"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "An agent with 40 tools, a large knowledge base, and several sessions of history cannot load all of that at once."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "Something has to decide what's relevant for this step."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "Traditional RAG: the system decides."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "User asks → retrieve documents → stuff into prompt → done."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "Static. One-shot. The model has no say."
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "Agentic RAG: the agent decides. It searches for what it needs, refines queries, picks tools, determines when it has enough information."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "Retrieval as an iterative process, not a one-shot pipeline."
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "This matters because what's relevant changes at every step — and only the agent knows what it needs next."
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "The tool selection problem is the one that trips people up most."
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "If your agent has 40+ tools, that's potentially 10,000 tokens of tool definitions sitting in context before any work begins."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "The fix: RAG over tool descriptions."
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "Instead of dumping all tool definitions in every call, use semantic search to surface only the tools relevant to the current step."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "A paper called RAG-MCP tested this."
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "Tool-selection accuracy: 14% → 43% (3x improvement). Token usage: cut roughly in half."
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "Anthropic calls it a hybrid strategy: load essential context up front (like CLAUDE.md), let the agent do just-in-time retrieval for everything else."
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "Front-load the basics. Retrieve the rest on demand."
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "## Strategy 3 — Compress (Context accumulates. Keep the meaning, cut the tokens.)"
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "Even with good selection, context accumulates."
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "Every tool call, retrieved document, and decision stays in the window."
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "Imagine your agent has made 20 tool calls."
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "Context: 80,000 tokens of accumulated tool outputs, conversation history, reasoning traces."
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "Most of that is no longer relevant. The agent already acted on it."
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "But it's still there, taking space, degrading attention, driving up cost and latency."
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "You can compress at 3 points."
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "Before information enters context:"
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "→ Chunk large documents into coherent pieces before retrieval"
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "→ Rerank so only the most useful chunks make it in"
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "→ Summarize tool outputs on the fly before they enter the main context"
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "While the agent is working:"
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "→ Rolling summary of conversation history — continuously updated"
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "→ Popular hybrid: keep last 10 messages verbatim + summarize everything older"
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "→ Hard trimming: remove older messages once context hits a size threshold"
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "→ Claude Code auto-compaction: triggers at 95% capacity, automatically summarizes full trajectory"
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "After the agent has acted on something:"
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "→ Tool result clearing: once a tool result was used 15 steps ago, drop it"
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "→ Replace with a one-line summary or remove entirely"
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "→ The agent does not need the full text of a web page it fetched 20 steps ago"
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "The goal: reduce token count. Preserve what actually matters."
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "## Strategy 4 — Isolate (The most powerful strategy. Enables multi-agent systems.)"
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "Here is the deeper problem with long agent runs."
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "It's not just space. It's contamination."
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "The detailed file searches from the research phase are still sitting in context when the agent moves to writing code."
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "That old research context is now noise. It's distracting the model during a phase where it needs to focus on clean implementation."
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "Isolation means giving different parts of the work their own separate context windows."
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "Sub-agents"
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "A parent agent delegates a focused subtask — \"search the codebase for all authentication-related files\" — to a sub-agent."
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "The sub-agent works in its own clean context window."
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "When it reports back, it returns only a condensed summary."
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "All the messy search operations stay isolated in the sub-agent's context and never pollute the parent."
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "State schema isolation (LangGraph's approach)"
+  },
+  {
+   "i": 153,
+   "kind": "text",
+   "text": "Design the agent's state so different fields store different types of context."
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "The LLM only sees the fields relevant to the current step."
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "Tool results sit in a \"backstage\" field — invisible to the model until explicitly surfaced."
+  },
+  {
+   "i": 156,
+   "kind": "text",
+   "text": "Fine-grained control over what the agent sees at each step without spinning up separate sub-agents."
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "Isolation is what makes complex multi-step workflows actually reliable."
+  },
+  {
+   "i": 158,
+   "kind": "text",
+   "text": "Different jobs. Different context windows. No contamination."
+  },
+  {
+   "i": 160,
+   "kind": "text",
+   "text": "## 4 Ways Agents Fail (Name the failure. Fix it.)"
+  },
+  {
+   "i": 161,
+   "kind": "text",
+   "text": "Drew Breunig identified four distinct failure modes as agent context grows."
+  },
+  {
+   "i": 162,
+   "kind": "text",
+   "text": "Every broken agent you've ever seen falls into one of these."
+  },
+  {
+   "i": 164,
+   "kind": "text",
+   "text": "Failure 1: Context Poisoning"
+  },
+  {
+   "i": 165,
+   "kind": "text",
+   "text": "A hallucination or error enters context."
+  },
+  {
+   "i": 166,
+   "kind": "text",
+   "text": "The agent references it again and again in subsequent steps."
+  },
+  {
+   "i": 167,
+   "kind": "text",
+   "text": "Bad data from step 5 compounds into every step after."
+  },
+  {
+   "i": 168,
+   "kind": "text",
+   "text": "Fix: Validate tool outputs before they enter context. After recovering from an error, compress the failed-attempt history. Don't leave 10 steps of dead-end debugging visible when only the resolution matters."
+  },
+  {
+   "i": 169,
+   "kind": "text",
+   "text": "━━━"
+  },
+  {
+   "i": 170,
+   "kind": "text",
+   "text": "Failure 2: Context Distraction"
+  },
+  {
+   "i": 171,
+   "kind": "text",
+   "text": "Context gets so long the model starts over-relying on recent history."
+  },
+  {
+   "i": 172,
+   "kind": "text",
+   "text": "Instead of synthesizing a novel plan, it just rehashes what it recently did."
+  },
+  {
+   "i": 173,
+   "kind": "text",
+   "text": "It stops thinking. It starts repeating."
+  },
+  {
+   "i": 174,
+   "kind": "text",
+   "text": "Fix: Summarize and prune aggressively. Even when you have a large context window available. Big window does not mean fill it."
+  },
+  {
+   "i": 175,
+   "kind": "text",
+   "text": "━━━"
+  },
+  {
+   "i": 176,
+   "kind": "text",
+   "text": "Failure 3: Context Confusion"
+  },
+  {
+   "i": 177,
+   "kind": "text",
+   "text": "Superfluous content leads the model to low-quality decisions."
+  },
+  {
+   "i": 178,
+   "kind": "text",
+   "text": "Classic example: a model failing on a benchmark when given 46 tools — even though the context was well within limits — but working fine with only 19 tools."
+  },
+  {
+   "i": 179,
+   "kind": "text",
+   "text": "The tools were not too many for the context to hold."
+  },
+  {
+   "i": 180,
+   "kind": "text",
+   "text": "They were too many for the model to reason about clearly."
+  },
+  {
+   "i": 181,
+   "kind": "text",
+   "text": "Fix: Dynamic tool management. Use RAG-MCP to surface only the tools relevant to the current step. Keep the tool set matched to the current phase."
+  },
+  {
+   "i": 182,
+   "kind": "text",
+   "text": "━━━"
+  },
+  {
+   "i": 183,
+   "kind": "text",
+   "text": "Failure 4: Context Clash"
+  },
+  {
+   "i": 184,
+   "kind": "text",
+   "text": "New information contradicts something already in context."
+  },
+  {
+   "i": 185,
+   "kind": "text",
+   "text": "The system prompt says one thing. A retrieved document says something different."
+  },
+  {
+   "i": 186,
+   "kind": "text",
+   "text": "The agent cannot reconcile the contradiction. Produces inconsistent behavior."
+  },
+  {
+   "i": 187,
+   "kind": "text",
+   "text": "Fix: Establish a clear authority ordering. System prompt > retrieved facts > conversation history. Validate new information against existing context before injecting. Use XML tags and clear headers so the model knows which source to trust."
+  },
+  {
+   "i": 189,
+   "kind": "text",
+   "text": "## How to Write System Prompts for Agents (Not chatbots. Agents.)"
+  },
+  {
+   "i": 191,
+   "kind": "text",
+   "text": "A chatbot system prompt sets a tone."
+  },
+  {
+   "i": 192,
+   "kind": "text",
+   "text": "\"You are a helpful assistant. Be concise and friendly.\""
+  },
+  {
+   "i": 193,
+   "kind": "text",
+   "text": "An agent system prompt defines architecture."
+  },
+  {
+   "i": 194,
+   "kind": "text",
+   "text": "It specifies control flow — how to approach task types, which tools to use when, what to do on errors, what guardrails to follow."
+  },
+  {
+   "i": 195,
+   "kind": "text",
+   "text": "It is closer to writing a job description for an autonomous employee than a personality prompt."
+  },
+  {
+   "i": 196,
+   "kind": "text",
+   "text": "Anthropic calls it writing at the \"right altitude.\""
+  },
+  {
+   "i": 197,
+   "kind": "text",
+   "text": "Too prescriptive:\"If the user mentions billing AND mentions a refund AND the amount is over $100, call tool X.\" Fragile. Breaks on every edge case you didn't anticipate."
+  },
+  {
+   "i": 198,
+   "kind": "text",
+   "text": "Too vague:\"Be helpful and use the appropriate tools.\" Gives the agent nothing. It can't make good autonomous decisions without concrete signals."
+  },
+  {
+   "i": 199,
+   "kind": "text",
+   "text": "The sweet spot:Specific enough to guide autonomous behavior. Flexible enough for the model to apply judgment in novel situations. Strong heuristics. Not rigid rules."
+  },
+  {
+   "i": 200,
+   "kind": "text",
+   "text": "Practical tips:"
+  },
+  {
+   "i": 201,
+   "kind": "text",
+   "text": "→ Organize with XML tags or markdown headers — Background, Instructions, Tool Guidance"
+  },
+  {
+   "i": 202,
+   "kind": "text",
+   "text": "→ Start minimal and iterate on failures — don't try to anticipate every edge case up front"
+  },
+  {
+   "i": 203,
+   "kind": "text",
+   "text": "→ Minimal doesn't mean short — a complex agent system prompt can be thousands of tokens and that's fine as long as every token earns its place"
+  },
+  {
+   "i": 204,
+   "kind": "text",
+   "text": "→ Use few-shot examples — show the agent what good behavior looks like rather than trying to describe every rule in words"
+  },
+  {
+   "i": 206,
+   "kind": "text",
+   "text": "## The KV-Cache: The $$$  reason to care about context order"
+  },
+  {
+   "i": 208,
+   "kind": "text",
+   "text": "Most agent builders don't know this exists."
+  },
+  {
+   "i": 209,
+   "kind": "text",
+   "text": "When you send tokens to an LLM, the model computes key-value representations for each token."
+  },
+  {
+   "i": 210,
+   "kind": "text",
+   "text": "Computationally expensive."
+  },
+  {
+   "i": 211,
+   "kind": "text",
+   "text": "So inference providers cache these representations."
+  },
+  {
+   "i": 212,
+   "kind": "text",
+   "text": "If the beginning of your context — the prefix — stays the same between API calls, the provider reuses the cached computation and only processes the new tokens at the end."
+  },
+  {
+   "i": 213,
+   "kind": "text",
+   "text": "Fast. Cheap."
+  },
+  {
+   "i": 214,
+   "kind": "text",
+   "text": "But if you rearrange or change the early part of your context between calls — you invalidate the cache. The provider recomputes everything from scratch."
+  },
+  {
+   "i": 215,
+   "kind": "text",
+   "text": "The cost difference on Claude Sonnet:"
+  },
+  {
+   "i": 216,
+   "kind": "text",
+   "text": "→ Cached input tokens: $0.30 per million"
+  },
+  {
+   "i": 217,
+   "kind": "text",
+   "text": "→ Uncached input tokens: $3.00 per million"
+  },
+  {
+   "i": 218,
+   "kind": "text",
+   "text": "10x difference."
+  },
+  {
+   "i": 219,
+   "kind": "text",
+   "text": "For an agent making 30–40 API calls per task, this adds up fast."
+  },
+  {
+   "i": 220,
+   "kind": "text",
+   "text": "Practical rules for KV-cache efficiency:"
+  },
+  {
+   "i": 221,
+   "kind": "text",
+   "text": "→ Stable content goes at the TOP of context — system prompt, tool definitions, anything that doesn't change between turns"
+  },
+  {
+   "i": 222,
+   "kind": "text",
+   "text": "→ Dynamic content goes at the BOTTOM — conversation history, current step, agent state → Don't dynamically add and remove tools mid-conversation — it invalidates the cache"
+  },
+  {
+   "i": 223,
+   "kind": "text",
+   "text": "→ Use tool masking instead of tool removal — keep all tool definitions stable in the prefix (cached), just mark irrelevant ones as unavailable for the current phase"
+  },
+  {
+   "i": 225,
+   "kind": "text",
+   "text": "## The Workflow That Ships 35,000 Lines of Code in 7 Hours"
+  },
+  {
+   "i": 227,
+   "kind": "text",
+   "text": "Dex Horthy (CEO of HumanLayer) presented this at the AI Engineer Code Summit."
+  },
+  {
+   "i": 228,
+   "kind": "text",
+   "text": "His team reportedly used it to ship ~35,000 lines of code to a large Rust codebase in one 7-hour session."
+  },
+  {
+   "i": 229,
+   "kind": "text",
+   "text": "The method: Frequent Intentional Compaction."
+  },
+  {
+   "i": 230,
+   "kind": "text",
+   "text": "Structure agent work into phases. Each phase produces a compacted artifact. Each new phase starts with a fresh context window containing only that artifact."
+  },
+  {
+   "i": 231,
+   "kind": "text",
+   "text": "Stay deliberately below 40–60% of the context window at all times."
+  },
+  {
+   "i": 232,
+   "kind": "text",
+   "text": "Phase 1 — Research"
+  },
+  {
+   "i": 233,
+   "kind": "text",
+   "text": "Sub-agents explore the codebase. Read files. Trace data flows. Map architecture."
+  },
+  {
+   "i": 234,
+   "kind": "text",
+   "text": "All the messy grep results and file contents stay in sub-agent contexts. Never touch the parent. (Isolate)"
+  },
+  {
+   "i": 235,
+   "kind": "text",
+   "text": "Output: a compact research.md — file paths, function signatures, patterns, gotchas. (Write)"
+  },
+  {
+   "i": 236,
+   "kind": "text",
+   "text": "Context reset: raw research used 60–80% of the window. The research artifact compresses it down to 15–20%. (Compress)"
+  },
+  {
+   "i": 237,
+   "kind": "text",
+   "text": "Phase 2 — Planning"
+  },
+  {
+   "i": 238,
+   "kind": "text",
+   "text": "New context window. Contains only: research document + problem definition."
+  },
+  {
+   "i": 239,
+   "kind": "text",
+   "text": "Agent produces a detailed implementation plan."
+  },
+  {
+   "i": 240,
+   "kind": "text",
+   "text": "This is the most important human review checkpoint."
+  },
+  {
+   "i": 241,
+   "kind": "text",
+   "text": "Catch logic errors here where fixing them is easy and free. Later it costs hours."
+  },
+  {
+   "i": 242,
+   "kind": "text",
+   "text": "Phase 3 — Implementation"
+  },
+  {
+   "i": 243,
+   "kind": "text",
+   "text": "Another fresh context window. Contains only: the plan."
+  },
+  {
+   "i": 244,
+   "kind": "text",
+   "text": "Agent follows it step by step."
+  },
+  {
+   "i": 245,
+   "kind": "text",
+   "text": "For complex tasks: a progress.md tracks what's been completed and what remains. (Write)"
+  },
+  {
+   "i": 246,
+   "kind": "text",
+   "text": "The result: a clean, focused agent at every phase. No contamination. No context rot. No \"sloppy step 20.\""
+  },
+  {
+   "i": 248,
+   "kind": "text",
+   "text": "## How the best platforms handle this differently"
+  },
+  {
+   "i": 249,
+   "kind": "text",
+   "text": "Claude Code"
+  },
+  {
+   "i": 250,
+   "kind": "text",
+   "text": "Hybrid retrieval. CLAUDE.md loads up front. Tools like glob and grep handle just-in-time codebase navigation."
+  },
+  {
+   "i": 251,
+   "kind": "text",
+   "text": "Auto-compaction at 95% — preserves architectural decisions and the 5 most recently accessed files."
+  },
+  {
+   "i": 252,
+   "kind": "text",
+   "text": "Can spawn sub-agents for complex subtasks, each with their own clean context."
+  },
+  {
+   "i": 253,
+   "kind": "text",
+   "text": "Philosophy: \"do the simplest thing that works.\" Let the model be smart about what it needs and give it tools to go find it."
+  },
+  {
+   "i": 254,
+   "kind": "text",
+   "text": "Manus"
+  },
+  {
+   "i": 255,
+   "kind": "text",
+   "text": "KV-cache-aware context ordering: stable prefix, dynamic suffix. Tool masking not removal."
+  },
+  {
+   "i": 256,
+   "kind": "text",
+   "text": "Observation compression pipeline — every tool output is processed before entering the agent's context."
+  },
+  {
+   "i": 257,
+   "kind": "text",
+   "text": "Persistent todo list for state tracking."
+  },
+  {
+   "i": 258,
+   "kind": "text",
+   "text": "File system as overflow memory for evicted context."
+  },
+  {
+   "i": 259,
+   "kind": "text",
+   "text": "Built for scale. Serving hundreds of thousands of users where efficiency is a cost-of-business problem."
+  },
+  {
+   "i": 260,
+   "kind": "text",
+   "text": "ChatGPT Agent"
+  },
+  {
+   "i": 261,
+   "kind": "text",
+   "text": "Visual-first approach. The agent interacts with a GUI browser."
+  },
+  {
+   "i": 262,
+   "kind": "text",
+   "text": "Screenshots added to context as visual snapshots. Model reasons over what it sees."
+  },
+  {
+   "i": 263,
+   "kind": "text",
+   "text": "Visual tokens are expensive so the agent is selective about screenshot count."
+  },
+  {
+   "i": 264,
+   "kind": "text",
+   "text": "Uses RL to learn optimal tool-use strategies across thousands of virtual machines rather than explicitly programming them."
+  },
+  {
+   "i": 265,
+   "kind": "text",
+   "text": "Google ADK"
+  },
+  {
+   "i": 266,
+   "kind": "text",
+   "text": "The most principled architectural approach."
+  },
+  {
+   "i": 267,
+   "kind": "text",
+   "text": "Three design principles:"
+  },
+  {
+   "i": 268,
+   "kind": "text",
+   "text": "1. Separate storage from presentation — durable state is not the same as what appears in each API call"
+  },
+  {
+   "i": 269,
+   "kind": "text",
+   "text": "1. Explicit transformations — named, ordered processors that transform context in testable, composable steps"
+  },
+  {
+   "i": 270,
+   "kind": "text",
+   "text": "1. Scope context by default — every model call sees only the minimum required information"
+  },
+  {
+   "i": 271,
+   "kind": "text",
+   "text": "Engineering discipline over prompt crafting."
+  },
+  {
+   "i": 273,
+   "kind": "text",
+   "text": "## The universal agent turn pipeline"
+  },
+  {
+   "i": 274,
+   "kind": "text",
+   "text": "Every serious platform converges on the same 5-step loop per agent turn:"
+  },
+  {
+   "i": 275,
+   "kind": "text",
+   "text": "→ Collect — user input, conversation history, tool results, retrieved docs, agent state"
+  },
+  {
+   "i": 276,
+   "kind": "text",
+   "text": "→ Select — what's relevant for this step within the remaining token budget"
+  },
+  {
+   "i": 277,
+   "kind": "text",
+   "text": "→ Compress — summarize, truncate, or restructure to fit the context → Arrange — stable content first (cache), dynamic content last"
+  },
+  {
+   "i": 278,
+   "kind": "text",
+   "text": "→ Assemble + call — final context → API call → get output → loop"
+  },
+  {
+   "i": 279,
+   "kind": "text",
+   "text": "This is the loop running inside every production agent you've ever used."
+  },
+  {
+   "i": 280,
+   "kind": "text",
+   "text": "Understanding it is what separates builders who ship reliable agents from builders who wonder why their agent goes sloppy at step 15."
+  },
+  {
+   "i": 282,
+   "kind": "text",
+   "text": "The summary"
+  },
+  {
+   "i": 283,
+   "kind": "text",
+   "text": "Context rot is real and starts well before your context limit."
+  },
+  {
+   "i": 284,
+   "kind": "text",
+   "text": "The 4 strategies that fix it:"
+  },
+  {
+   "i": 285,
+   "kind": "text",
+   "text": "→ Write — persist info outside context so agents don't forget"
+  },
+  {
+   "i": 286,
+   "kind": "text",
+   "text": "→ Select — pull in only what's needed for this step"
+  },
+  {
+   "i": 287,
+   "kind": "text",
+   "text": "→ Compress — cut tokens, keep meaning, proactively not reactively"
+  },
+  {
+   "i": 288,
+   "kind": "text",
+   "text": "→ Isolate — separate contexts for separate jobs, no contamination"
+  },
+  {
+   "i": 289,
+   "kind": "text",
+   "text": "The 4 failure modes to watch for:"
+  },
+  {
+   "i": 290,
+   "kind": "text",
+   "text": "→ Poisoning — bad data compounds through every step"
+  },
+  {
+   "i": 291,
+   "kind": "text",
+   "text": "→ Distraction — long history makes agents rehash instead of think"
+  },
+  {
+   "i": 292,
+   "kind": "text",
+   "text": "→ Confusion — too many tools degrades decision quality"
+  },
+  {
+   "i": 293,
+   "kind": "text",
+   "text": "→ Clash — contradictions produce inconsistent behavior"
+  },
+  {
+   "i": 294,
+   "kind": "text",
+   "text": "The KV-cache is worth 10x cost savings. Put stable content first."
+  },
+  {
+   "i": 295,
+   "kind": "text",
+   "text": "The best workflow: research → compact → plan → compact → implement. Fresh context at every phase."
+  },
+  {
+   "i": 296,
+   "kind": "text",
+   "text": "Context engineering is not optional for serious agent work."
+  },
+  {
+   "i": 297,
+   "kind": "text",
+   "text": "It is the work."
+  },
+  {
+   "i": 299,
+   "kind": "text",
+   "text": "If this was useful:"
+  },
+  {
+   "i": 300,
+   "kind": "text",
+   "text": "→ Repost to share it with every agent builder you know"
+  },
+  {
+   "i": 301,
+   "kind": "text",
+   "text": "→ Follow @sairahul1 for more systems that work while you sleep"
+  },
+  {
+   "i": 302,
+   "kind": "text",
+   "text": "→ Bookmark this — you will come back to the 4 strategies framework"
+  },
+  {
+   "i": 303,
+   "kind": "text",
+   "text": "I write about AI, building products, and systems that actually work."
+  }
+ ]
+}

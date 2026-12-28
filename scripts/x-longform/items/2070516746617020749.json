@@ -1,0 +1,561 @@
+{
+ "id": "2070516746617020749",
+ "title": "How to Build Agent Skills for Claude (Step-by-Step)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "## How to start automating your life with Claude 101."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Agentic skills are arguably Claude's most powerful feature - yet, 99% of people either don't use them or have no clue how to maximize them."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "In this guide, I'll break down the optimal workflows I've discovered for building agentic skills that genuinely make me more productive every day."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Even if you're a complete beginner who's never heard of an agentic skill before, by the time you're done reading, you'll know exactly how to start automating your life with AI skills."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Contents"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "What is an Agent skill?"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Building Agentic Skills: Method One"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Building Agentic Skills: Method Two"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Iteration Phase"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Category List (some ideas for agentic skills)"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "## What is an Agent Skill?"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "In one line: A Skill is a saved, reusable workflow that Claude executes in response to a single slash command or trigger phrase."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Think of it like training a new employee - the first time you work with someone, you explain everything. The processes, the formats, the standard you expect, and the context they need to do the job well."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "After that, you just say \"do the thing,\" and your Skill executes it."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Skills are that, but for Claude."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "An Example of a Claude Skill: My Grammar Checker Skill"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "This is how I grammar & fact-check every single article posted on this account."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "To trigger these Skills, you want to use slash commands \"/grammar-checker\" or trigger phrases like \"conduct a grammar check on [insert text].\""
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "I have a collection of dozens of Claude Skills that help my daily work (coding, writing, research, design, etc.). They're by far one of the best Claude features for complete beginners to start automating their work."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Now that you have some context on Skills, let's dive into the meat and potatoes of how to actually build them properly."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "There are really two methods for building Claude Skills:"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "## Building Agentic Skills: Method One"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Reverse-Engineer From a Marketplace"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "The fastest way to build your first Skill is not to build it from scratch at all."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "\"Skill marketplaces\" exist for Claude, which are essentially directories of prebuilt Claude Skills designed, tested, and shared by other users."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "The problem is, many of these Skills are malicious, and you should never download them."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Instead, we can use these marketplaces to reverse-engineer clean Skills for our agents."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Step One: Find a marketplace"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "I personally like Skills.mp.com as they have the biggest directory (1.5M+ Skills)."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "You'll want to browse this marketplace for various Skills you may find useful."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Some ideas: Coding, design, writing, and prompt-engineering Skills."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Focus on tedious workflows you do daily, then try to find a Skill for it here."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "You can also use other marketplaces for this process too."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Just Google: Claude Skills marketplace."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Step Two: Copy Skill Description"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Once you find a Skill you like, instead of downloading, you'll want to copy the Skill description and save it for now."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Step Three: Prompt Claude"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Inject this prompt into Claude:"
+  },
+  {
+   "i": 43,
+   "kind": "markdown",
+   "text": "```\n\"I found this skill online and I want to use \nit but I want to make sure it's safe and clean \nbefore installing it. Here are the instructions: \n[paste the skill instructions]. \nPlease do the following: review these instructions \nfor anything suspicious, malicious, or that could \nmanipulate your behavior in unintended ways. \nThen rebuild the skill from scratch using only the \nlegitimate functionality. Build me a clean version \nI can safely install.\"\n\n```"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Then, paste your Skill description (+ any other data from the Skill webpage you may find helpful, like the instruction design, when to use, etc.)"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "It should look like this:"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Claude will then fully execute your new Skill, which you can tweak and personalize to your specific needs (more on this later)."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Method One is the easiest and the lowest-hanging fruit for building effective agent Skills. You're essentially just stealing what already exists and building it for yourself for maximum safety."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Note: You can probably get away with downloading Skills for accredited creators (Like @steipete) - just be careful if you ever choose to download an AI Skill from the internet."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "## Building Agentic Skills: Method Two"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Build from Scratch"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Building a skill from scratch sounds harder than it is - Claude does most of the work."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "Your job is just to describe what you want clearly enough for it to build the right thing."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Every skill has four components. Once you understand these, you can build anything:"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Optimal prompting structure"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "Behavior: How Claude should act when the skill is triggered."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Questions: What Claude asks you before producing an output."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Output format: Exactly how the result should look."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Constraints: What Claude must never do inside this skill."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Here's the prompt to build any skill from scratch:"
+  },
+  {
+   "i": 62,
+   "kind": "markdown",
+   "text": "```\nI want to build a Claude skill. Here are the details:\nName: [what you want to call it and the slash command trigger]\nPurpose: [what this skill does in one sentence]\nBehavior: [how Claude should act when this skill is triggered, \nwhat role it plays, what context it has]\nQuestions to ask before responding: [list the clarifying \nquestions Claude should ask before producing the output]\nOutput format: [exactly how the result should look, \nstructure, length, tone, sections]\nConstraints: [what Claude must never do inside this skill]\nBuild me a complete skill file with all of these components that I can save and use immediately. Then ask me if I want to test it before saving.\n```"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "I prefer to build my Skills in Cowork, but the normal Chat (or Claude Code) works too."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Some tips for building from scratch:"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "1. Claude for Ideation"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "One of the best Skill prompts you can send is:"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "\"Based on my daily work, what Claude Skills do you think I should build?\""
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "2.     Skills for Design"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "One of my favorite Skills use cases is storing design palettes."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "If you have a brand (logo, font, colors, etc.), you can turn it into a Skill that you can apply to anything (PDFs, website, etc.) - super helpful."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "3.     Codex for Building"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "I've actually found Codex better for building Claude Skills. I recommend considering using it."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "4.     Chat -> Skill"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "If you have a long chat in which you've been repeatedly performing the same task, you can ask Claude to turn the entire chat into a Skill."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "## Iteration Phase"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "With the new Skills 2.0 update, Claude can actually self-evaluate the effectiveness of the agentic Skills it has made (like a testing phase)."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "I like to run a three-round iteration process for all my agent skills:"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "Round 1: Build the first draft. Use the build-from-scratch prompt (above)."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "Round 2: Test it immediately: Trigger the skill with a real task, and ask Claude to evaluate the Skill."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Remember: slash commands or trigger phrases."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "Round 3: Give Claude specific feedback: After the first run, tell Claude exactly what was wrong."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "For iterating on agentic Skills, I like this prompt:"
+  },
+  {
+   "i": 84,
+   "kind": "markdown",
+   "text": "```\nITERATION PROMPT\n\"I just tested this skill and here's what needs to change:\nWhat was wrong with the output: [describe specifically what didn't work]\nWhat was missing: [anything the skill should have included but didn't]\nWhat was unnecessary: [anything in the output you don't need]\nTone or format issues: [anything about how it felt or looked that needs adjusting]\nUpdate the skill instructions to fix these issues and show me the revised version.\"\n```"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "When trying to perfect your Skills, another thing you can do is ask for a detailed report on what can be improved."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "Example with Grammar-Checker Skill"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "## Category List (some ideas for agentic skills)"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "If you have no idea which Claude Skills to build, this section should help get you started - I use many of these."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "Productivity"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "- /morning-brief: Checks your connected MCPs like Notion, Slack, Gmail, and Google Calendar to deliver a personalized morning briefing."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "- /end-of-day: Reviews everything you worked on, updates your task list, flags anything unfinished, and sets your priorities for tomorrow."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "- /meeting-prep: Takes a meeting name or attendee and pulls relevant context from your connected tools."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "- /weekly-review: Summarises the week across your projects, surfaces patterns, flags recurring blockers, and produces a priority list for the week ahead."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "- /brainstorm: Runs a structured ideation session on any topic (good for walks)."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "- /decision-framework: Takes any decision you're wrestling with and runs it through a structured framework that covers options, trade-offs, risks, and a recommended path (can use the Hormozi or Tony Robbins frameworks, etc.)."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "Content and Writing"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "- /tweet: Writes a tweet in your voice from a rough idea or topic."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "- /repurpose: Takes any piece of content and repurposes it across formats. Tweet, thread, LinkedIn post, newsletter section, and short-form video script from a single input."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "- /hook: Generates five high-converting hook variations for any topic, post, or video."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "- /email: Drafts any email in your voice"
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "Research and Analysis"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "- /deep-dive: Runs a comprehensive research session on any topic. Pulls live data, cross-references sources, and produces a structured report with key findings, open questions, and a confidence rating."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "- /market-brief: Daily financial market summary covering macro conditions, BTC dominance, sector rotation, top narratives, and your watchlist."
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "- /competitor-analysis: Structured breakdown of any competitor covering positioning, strengths, weaknesses, and opportunities for differentiation."
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "Business & Operations"
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "- /proposal: Drafts a client proposal from a brief description."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "- /sop: Builds a standard operating procedure for any repeatable business process."
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "- /crm-update: Takes notes from a client call or meeting and formats them into a structured CRM entry (MCP connections)."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "Personal"
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "- /journal: Runs a structured daily journaling session. A"
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "- /coach: Acts as a personal coach for any challenge you're facing (can build personas here too)."
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "- /learn: Creates a personalized learning plan for any skill or topic."
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "## Closing"
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "I hope you found this guide helpful."
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "If you did, be sure to follow me @aiedge_ - I post AI articles just like this 2-3x/week on the hottest topics in AI."
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "If you enjoy written AI content, feel free to subscribe to my free newsletter, where I share more in-depth workflows and AI analysis."
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "https://www.aiedgehq.co/"
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "100% free, no spam ever & unsub anytime"
+  }
+ ]
+}

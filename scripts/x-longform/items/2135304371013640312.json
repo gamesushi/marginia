@@ -1,0 +1,506 @@
+{
+ "id": "2135304371013640312",
+ "title": "How To Set Up Claude Opus 5.6: Maximum Quality for Minimum Limits (Exact Config Inside)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Claude Opus 5.6 dropped yesterday."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "It can build a full game from one prompt, and it can also spend 15 minutes on a tiny request because nobody told it when to stop."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Inside: fixes for the 5 things people already complain about, my settings.json, and a setup for overnight runs."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Ten minutes of setup and it stops asking, wandering and eating your limits."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Here's the full setup 👇"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Before we dive in, I break down new models on release day and share the configs on my newsletter: https://notrepost.com/ 🧠"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "## Check you're really on 5.6"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Sounds dumb, but a lot of people are still on 5.5 and don't know it."
+  },
+  {
+   "i": 9,
+   "kind": "markdown",
+   "text": "```bash\nclaude update\nclaude --model opus\n```"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Now type /status. If it says Opus 5.5, it's one of these:"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- Fast mode is on. It doesn't work with 5.6 on normal Claude plans yet, so new sessions quietly open on 5.5 at the higher price. Type /fast off, then /model opus"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "- Your settings file has claude-opus-5-5 written in it. Change it to opus"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Your old effort level is gone too. The update put everyone back on medium, and you should leave it there for now."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "## The 5 complaints, and how to fix each one"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Matthew Berman wrote the most honest review I've seen so far."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "He called it \"the most incredible AND confusing model\" he has ever used, and he still prefers Astra 6.3 overall."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "1. It asks permission for everything"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "You leave, come back in an hour, and it's sitting there waiting for a yes."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "First look at the bottom of your terminal."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "New sessions should start in auto mode, but an old line in your settings can keep you in manual. Press Shift+Tab until it says auto."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "If it still asks too much, that's the model being careful. Add this to your CLAUDE.md:"
+  },
+  {
+   "i": 23,
+   "kind": "markdown",
+   "text": "```markdown\nIf I asked for it, you have my permission. Don't ask again.\nSmall side effects: do it and mention it at the end.\nStop and ask only if you could lose data, spend money or touch production.\n```"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "2. It takes forever"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "5.6 double-checks itself much more than 5.5 did. Set a limit in CLAUDE.md:"
+  },
+  {
+   "i": 26,
+   "kind": "markdown",
+   "text": "```markdown\nTest only what you changed, once. Full test suite once, at the very end.\nNo benchmarks or old vs new comparisons unless I ask.\nMigrations, payments and login code: check as much as you want.\n\n```"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "And give it a deadline. Berman told it to be done by 5pm, and it picked what it could finish in time."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Anthropic's team also got faster runs with \"aim for about 60 minutes\", though a few stopped before they were done. So ask for the important part first:"
+  },
+  {
+   "i": 29,
+   "kind": "markdown",
+   "text": "```\nYou have 30 minutes. Do the most important part first, so I have\nsomething that works even if you run out of time.\n```"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "3. It goes off on tangents"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "You ask for one fix and it comes back with six other bugs."
+  },
+  {
+   "i": 32,
+   "kind": "markdown",
+   "text": "```markdown\nDo only what I asked. If you find other problems, write them to TODO.md and move on.\n\n```"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Later you open a new chat, say \"do number 3 from TODO.md\", and the first chat stays clean."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "4. It's hard to understand"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "This one is often your own fault. If your CLAUDE.md has an old line like \"be extremely concise\" or \"skip grammar\", 5.6 writes in a way that's hard to follow. Run this and delete what it finds:"
+  },
+  {
+   "i": 36,
+   "kind": "markdown",
+   "text": "```\n/doctor prompt-audit\n```"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "If it's still hard to read:"
+  },
+  {
+   "i": 38,
+   "kind": "markdown",
+   "text": "```\nTalk to me like I just walked in. First what happened, then what I need to do. No nicknames for things you made up while working.\n```"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "5. It changes its answers"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "He caught it correcting itself once or twice per chat. Ask for proof up front:"
+  },
+  {
+   "i": 41,
+   "kind": "markdown",
+   "text": "```\nBefore you say something about my code, open the file. Give me the file and line.\nIf you didn't check it, write \"not checked\" next to it.\n```"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "## The settings.json"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Goes in ~/.claude/settings.json:"
+  },
+  {
+   "i": 45,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"model\": \"opus\",\n  \"modelSettings\": {\n    \"claude-opus-5-6\": { \"effortLevel\": \"medium\" },\n    \"claude-sonnet-5-6\": { \"effortLevel\": \"low\" }\n  },\n  \"fallbackModel\": [\"sonnet\"],\n  \"switchModelsOnFlag\": false,\n  \"permissions\": {\n    \"defaultMode\": \"auto\",\n    \"deny\": [\"Read(./.env)\", \"Read(./.env.*)\", \"Bash(git push --force *)\"]\n  }\n}\n```"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Three things in there you won't find in most guides:"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "- Effort goes inside modelSettings. Older guides put effortLevel at the top of this file. The new models ignore it there, so you think you're on high and you're on medium"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "- switchModelsOnFlag: false. Sometimes a safety filter misfires and moves you to an older model. With this line Claude asks you first"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "- deny works in every mode, auto included. CLAUDE.md is a request, and this is a lock. Put anything you'd hate to lose here"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "## Never switch models in the middle of a chat"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Claude remembers your chat in a cache, and reading from it is almost free. Each model has its own."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Switch from Opus to Sonnet to \"save money\", and Sonnet has to read the whole chat from zero."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "Changing effort doesn't reload the chat, because on 5.6 the cache stays. So do this:"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "- Shift+Up before a hard step, Shift+Down after it"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "- ultrathink in the message when one question needs more brain. If the word lights up in rainbow colors, it worked. \"Think harder\" does nothing"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "- /rewind when it goes the wrong way. Arguing makes the chat longer, and rewinding makes it shorter"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "- New chat for a new task, always"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "## Stop paying Opus to look for files"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "When Claude searches your project, it sends out a helper called Explore. By default that helper is also Opus. You can swap it for Haiku with one file."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Save this as ~/.claude/agents/explore.md:"
+  },
+  {
+   "i": 63,
+   "kind": "markdown",
+   "text": "```markdown\n---\nname: Explore\ndescription: Fast read-only search. Use it to find files, functions and where things are used.\ntools: Read, Grep, Glob\nmodel: haiku\n---\n\nFind what was asked. Return file paths with line numbers.\nQuote only the lines that matter. Don't suggest changes.\n```"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Same name, so yours replaces the built-in one. Type /tasks while it's searching and you'll see Haiku there."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "## Let it work while you sleep"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "This is where 5.6 is far ahead of 5.5. You need three things: a clean branch, a finish line it can prove, and no questions at 3am."
+  },
+  {
+   "i": 67,
+   "kind": "markdown",
+   "text": "```bash\ngit switch -c night-run\nclaude --permission-mode auto --settings '{\"permissions\":{\"denyInsteadOfPrompting\":true}}'\n```"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "That long setting means \"if you'd have to ask me, skip it and keep going\". Without it, one question can block the whole night."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "Then give it the goal:"
+  },
+  {
+   "i": 70,
+   "kind": "markdown",
+   "text": "```bash\n/goal Every item in TODO.md is done or marked \"blocked\" with a reason. `npm test` exits 0 and the output is in this chat. Commit after each item. No test files edited or skipped. Stop after 40 turns.\n\n```"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "A second model checks the goal after every turn, and it only sees the chat. That's why you ask for the output to be in the chat."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Plug in your laptop."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "## Prompts worth stealing"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "You give Claude the official 5.6 guide and let it interview you."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "I'd go one step further and make it fix your setup right away:"
+  },
+  {
+   "i": 77,
+   "kind": "markdown",
+   "text": "```bash\nRead this: https://claude.dev/blog/getting-the-most-out-of-opus-5-6/\nThen read my CLAUDE.md and look at this project.\nAsk me up to 5 questions about how I work.\nAfter that, show me the exact lines to add, change or delete in CLAUDE.md, and why.\nDon't edit anything until I say yes.\n```"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "Turn a sketch into an app. Draw it on paper, take a photo, send it. It reads messy handwriting, arrows and crossed-out parts:"
+  },
+  {
+   "i": 79,
+   "kind": "markdown",
+   "text": "```\nThis is my sketch. Build the working app from it, mobile first.\nCrossed out means I don't want it. Arrows are what happens on tap.\nBefore you start, list anything you can't read or that contradicts itself.\n```"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "Make it look good."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "By default 5.6 keeps design simple. Anthropic found that adding one line, \"Make visuals look better.\", improves most results. After the first version, tell it exactly what's missing:"
+  },
+  {
+   "i": 84,
+   "kind": "markdown",
+   "text": "```\nGood start. Now:\n1. The hero looks like every other AI site. Give it one idea people will remember.\n2. More contrast between sections, so I know where I am when I scroll.\n3. Every button needs hover, loading and error states.\nThen open it at phone width, take screenshots and fix whatever looks worst.\nTwo rounds max.\n\n```"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "This is the same garden, same prompts, 5.5 on top and 5.6 below:"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "If you want to see how far this went in one year, Alex Albert from Anthropic gave the same prompt to Opus 4.5 and 5.6:"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "Find why it's slow. Works on sites, scripts and databases:"
+  },
+  {
+   "i": 90,
+   "kind": "markdown",
+   "text": "```\n[This page] is slow. Measure it and show me the number.\nFix only the biggest cause. Keep the fix only if it's clearly faster and tests pass.\nShow me before and after.\n```"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "Get a second opinion. The chat that wrote the code will always like the code:"
+  },
+  {
+   "i": 92,
+   "kind": "markdown",
+   "text": "```\nStart a new subagent that hasn't seen this chat. Give it only the diff and the task.\nAsk it for the 3 most likely ways this breaks for a real user.\nCheck each one yourself, fix the real ones and tell me which were wrong.\n```"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "## Common mistakes"
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "- Starting on max. Berman found it basically unusable: slow, and it burns tokens. Medium first, higher only when something fails."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "- Copying your 5.5 setup. Old rules are behind half of the weird behavior. Run the audit first."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "- Explaining every step. Tell it what done looks like and how you'll check. It often finds a better way than yours."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "- One chat for everything. Long chats cost more and get confused. New task, new chat."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "- Trusting CLAUDE.md with secrets. Use deny for that."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "## The 10-minute setup"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "1. claude update, then /status"
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "1. Paste the settings.json"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "1. Run /doctor prompt-audit and clean up your CLAUDE.md"
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "1. Add the lines from the 5 fixes, only the ones you need"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "1. Save the Haiku version of Explore"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "1. Send the \"ask me 5 questions\" prompt"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "1. Tonight, leave it one real task on a separate branch"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "Paid plans have up to 2x limits until January 3, so this is the week to try the big stuff."
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "Thanks for reading!"
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "Full guides like this one land on my newsletter first: https://notrepost.com/ 🧠"
+  }
+ ]
+}

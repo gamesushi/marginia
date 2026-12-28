@@ -1,0 +1,391 @@
+{
+ "id": "2015201046469943660",
+ "title": "Build Claude a Tool for Thought",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "vibe note-taking has the same problem like vibe coding before ralph"
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "a few ideas works fine but dump hundreds and you're drowning in slop"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "what's the \"testing\" for knowledge work?"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "what catches drift before it compounds?"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "humans hit this wall too"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "they built tools for thought to create external systems to think in"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "claude code needs the same thing but native to how agents work"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "it should use what agents already have:"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "- markdown files and wiki links for structure"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "- yaml and embeddings for discovery"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- hooks and subagents for automation and separation"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- bash, grep, git, mcp servers for tooling"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "- code it writes itself to extend the system"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "- ..."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "but how do you actually build this?"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "## the meta layer"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "the first version IS about tools for thought"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "the system researches tools for thought to build itself a tool for thought"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "feed claude methodologies on how humans build knowledge systems"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "claude figures out what applies to agents and adjusts its own instructions"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "its important to note that this is evolving right now"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "every rule starts as a hypothesis and observations get logged to learning files that persist across sessions"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "so theres always something to reflect on"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "## the foundation"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "you can build a graph database out of markdown files"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "- the files are nodes"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "- wiki links are the edges that connect them"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "- yaml frontmatter is metadata you can query"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "its a knowledge graph that an llm can move through naturally"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "## example: curating the window"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "together we figured out how to be more selective about what enters context"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "at session start it gets a file tree injected"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "the filenames are claims you can use in-sentence"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "when you write \"since [[quality is the hard part]] the question becomes...\" the title IS the argument"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "so before opening anything theres already a sense of what each note argues"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "every note has a yaml header with a one sentence description"
+  },
+  {
+   "i": 37,
+   "kind": "markdown",
+   "text": "```yaml\n---\ndescription: cognitive science shows memory retrieval activates neighboring concepts with decaying strength which maps to how agents should load context via wiki links\n---\n```"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "before claude loads any file he grabs the description and decides if its worth the context"
+  },
+  {
+   "i": 39,
+   "kind": "markdown",
+   "text": "```plaintext\nfile tree → descriptions → headings → sections → full content\n```"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "most decisions can be made at the description level without loading full files"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "## the shoulders of giants"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "humans have been building tools for thought for centuries"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "llull built rotating wheels to generate truth through combination of fundamental principles"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "bruno created memory palaces with millions of image combinations"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "these werent storage systems, they were tools to think WITH"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "more recently zettelkasten gave you a network of connected ideas, evergreen notes force you to say complete thoughts and MOCs organize clusters of related thinking"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "but all of them had one thing in common"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "a human was the operator"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "a human used the structure to build on top of that"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "what we built is different"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "something else is using this architecture"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "(and it can build its own)"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "## the self-engineering loop"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "dump deep research articles about tools for thought into the inbox"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "claude reads them and extracts claims"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "\"this method argues that X\" becomes a note called \"X\" that can link to other notes"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "then it tries to apply those claims to how agents work"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "observations get logged to files that persist across sessions"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "and the system reflects its own learnings and thinks about what to change"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "(still exploring, but thats the idea)"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "## what this looks like in practice"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "claude found the cornell notes 5 Rs framework while researching and adapted it for agents"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "claude added a 6th phase for self-improvement"
+  },
+  {
+   "i": 65,
+   "kind": "markdown",
+   "text": "```\n/reduce\nextracts claims from raw content\n\n/reflect\nfinds connections, updates MOCs\n\n/reweave\nupdates old notes with new connections\n\n/recite\nverifies descriptions enable retrieval\n\n/review\nhealth checks: broken links, orphans, sparse notes\n\n/rethink\nchallenges system assumptions against evidence\n\n/orchestrate\nchains all phases into one pipeline\n\n/learn\nrequests further research to expand on topics\n\n```"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "when claude wants to know more about a specific topic, it can request deep research to go learn"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "hooks run automatically"
+  },
+  {
+   "i": 68,
+   "kind": "markdown",
+   "text": "```plaintext\n/session-start.sh\ninjects vault context like file tree\n\n/validate-note.sh\nchecks quality after every write\n\n/subagent-complete.sh\nreminds about MOC updates after agent work\n\n/session-stop.sh\nchecks for broken links, prompts logging\n```"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "subagents do parallel specialized work"
+  },
+  {
+   "i": 70,
+   "kind": "markdown",
+   "text": "```plaintext\nreduce\nhigh-volume claim extraction (sonnet)\n\nreflect\nconnection finding (sonnet)\n\nrecite\ndescription verification (haiku)\n\nreview\nhealth check swarm (haiku)\n```"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "## the rough edges"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "this is a living system"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "giving complete control to claude code and literally vibe note-take based on what it learns about tools for thought from humans"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "if you have ideas or want to explore this together, reach out"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "honestly not sure if any of this makes sense"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "im 36 hours into a claude code bender with two friends"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "nevermind forget about everything"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "heinrich"
+  }
+ ]
+}

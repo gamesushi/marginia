@@ -1,0 +1,1341 @@
+{
+ "id": "2093989227696623658",
+ "title": "Become AI Agentic Engineer in 6 Weeks (Full Course) - Part 1",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Most developers learn AI by copying tutorials."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "They install LangChain. They paste prompts. They build a chatbot."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Then they hit production and everything breaks."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "The agent hallucinates. The context blows up. It costs 10x what they expected."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "And they have no idea why."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Here is the truth."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "AI engineering is not about knowing the frameworks."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "It is about understanding what is actually happening inside the model — and building systems around that."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "This is Part 1 of a 6-week series."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "By the end of this part you will understand exactly how LLMs work under the hood: tokens, inference, temperature, hallucination, context, RAG, and tools."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Not the tutorial version. The version that makes you dangerous in interviews and production."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "If you are a backend engineer: your distributed systems experience transfers directly. The new layer is LLMs + agent architecture + context engineering + evaluation."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Let's start from zero and build this properly."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "## 6-week roadmap"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Here is where we are going across the full series:"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Week 1 — LLM Foundations (this article)"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Tokens, inference, temperature, hallucination, context windows, prefill, decode, TTFT, RAG, tools"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Week 2 — Prompt & Context Engineering"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "System/user/tool messages, instruction hierarchy, dynamic prompts, prompt injection, context rot, memory"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Week 3 — Tool Calling & Agent Architecture"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Schemas, validation, execution loops, retries, parallel tools, the core agent loop, ReAct, state machines"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Week 4 — RAG & Memory"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Chunking, embeddings, vector search, hybrid retrieval, reranking, working/episodic/semantic memory"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Week 5 — Multi-Agent Systems & Production"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Supervisor/worker patterns, async execution, checkpoints, rate limits, observability, token budgets, cost controls"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "Week 6 — Evals, Security & Interview Prep"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Golden datasets, LLM-as-judge, prompt injection, sandboxing, system design interviews, 3-4 real projects"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "The goal: be ready to interview for roles titled AI Engineer, Applied AI Engineer, Agent Engineer, and LLM Engineer."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Stronger than someone who just learned prompting. Agent systems involve distributed execution, APIs, concurrency, queues, and observability — all areas you already know deeply."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Now let's build the foundation."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "## One thing to understand first"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Everything in AI engineering flows from this."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "An LLM does not search a database of facts."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "It does not verify what it says."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "It does not \"know\" things the way you know your name."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Here is what it actually does, step by step:"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "1. You send text (the context)\n2. The model converts it to tokens\n3. For each token position, it calculates probabilities\n   over the entire vocabulary\n4. It samples the next token from that distribution\n5. Adds it to the context\n6. Repeats until done"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "That is the entire mechanism."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Everything — writing code, answering questions, hallucinating, reasoning — comes from doing this repeatedly and well."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Once you truly internalize this, everything else makes sense."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "## Tokens — what the model actually reads"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "The model never reads raw text."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "It reads tokens."
+  },
+  {
+   "i": 48,
+   "kind": "markdown",
+   "text": "```plaintext\n\"Building an AI agent\"\n\n→ [\"Build\", \"ing\", \"an\", \"AI\", \"agent\"]\n→ [4821, 513, 271, 37, 44]\n```"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Not always full words. Pieces of words. Each one gets a number ID."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Rule of thumb: 1 token ≈ 0.75 words"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "1,000 tokens ≈ 750 words 128,000 token context ≈ a full novel"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Why not just use full words?"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Language is messy. New words. Typos. Code. Mixed languages."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "Tokens are fixed reusable building blocks. Even a word the model has never seen, it can understand by breaking it into familiar pieces."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "The production implication:"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "You pay per token. Your latency scales with token count."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "A 100,000 token input and a 1,000 token input are not the same request."
+  },
+  {
+   "i": 58,
+   "kind": "markdown",
+   "text": "```plaintext\nInput tokens  → charged for processing\nOutput tokens → charged for generation (usually higher rate)\nTotal cost    → (input × input_rate) + (output × output_rate)\n```"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Always count your tokens. Always."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "What \"92% probability\" actually means"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "Suppose the model generates:"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "\"The capital of France is Paris\""
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Behind the scenes, when it generated \"Paris\":"
+  },
+  {
+   "i": 66,
+   "kind": "markdown",
+   "text": "```plaintext\nParis     → 92%\nLyon      → 4%\nMarseille → 2%\nLondon    → 1%\n...       → 1%\n```"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "The model assigned 92% probability to \"Paris\" as the next token."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "This does NOT mean:"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "P(\"Paris is factually correct\") = 92%"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Those are completely different statements."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Now imagine:"
+  },
+  {
+   "i": 72,
+   "kind": "markdown",
+   "text": "```plaintext\nUser: \"Dr. John Smith invented the HyperFlux battery in 2017.\n       What university was he working at?\"\n```"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "Dr. John Smith and HyperFlux battery are fictional. Made up."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "But the model might generate:"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "\"Stanford University\"    → 78%"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "Because given that context, \"Stanford\" is a plausible continuation."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "High token probability ≠ factually true."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "This is the beginning of understanding hallucinations."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "## Temperature — the creativity dial"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "Same prompt. Same model. Different answer every time."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "How?"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "Sampling."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "Suppose probabilities are:"
+  },
+  {
+   "i": 86,
+   "kind": "markdown",
+   "text": "```plaintext\n\"good\"        → 40%\n\"great\"       → 30%\n\"interesting\" → 15%\n\"useful\"      → 10%\nother         → 5%\n```"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "The model does not always pick \"good.\""
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "It samples from that distribution like a weighted dice."
+  },
+  {
+   "i": 89,
+   "kind": "markdown",
+   "text": "```plaintext\nRun 1 → \"great\"\nRun 2 → \"good\"\nRun 3 → \"great\"\nRun 4 → \"interesting\"\n```"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "Temperature controls how that sampling works."
+  },
+  {
+   "i": 91,
+   "kind": "markdown",
+   "text": "```plaintext\nTemperature = 0.0  → almost always picks the highest probability token\n                      safe, predictable, repetitive\n\nTemperature = 0.8  → natural variation, good default\n\nTemperature = 1.5  → more creative, sometimes incoherent\n```"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "The production rule that matters:"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "Low temperature does NOT prevent hallucinations."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "This trips up almost every beginner."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "Imagine the model's distribution is:"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "> WRONG ANSWER   → 99%\nCORRECT ANSWER → 1%"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "Set temperature to zero."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "The model now confidently generates the wrong answer."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "Every single time."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "You haven't made it more truthful. You've made the hallucination more repeatable."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "Write these three into your mental model right now:"
+  },
+  {
+   "i": 102,
+   "kind": "markdown",
+   "text": "```plaintext\nDETERMINISTIC  ≠  CORRECT\nCONFIDENT      ≠  CORRECT\nHIGH PROBABILITY  ≠  FACTUALLY TRUE\n```"
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "The production implication:"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "For financial agents, for refund systems, for anything with real consequences:"
+  },
+  {
+   "i": 105,
+   "kind": "markdown",
+   "text": "```plaintext\n// DANGEROUS\ntemperature = 0  // this does NOT make it safe\n\n// RIGHT\nLLM proposes → { action: \"refund\", amount: 100 }\nBackend validates:\n  - Is amount within permitted limits?\n  - Does user own this order?\n  - Has order already been refunded?\n  - Does policy permit refund?\nThen: Payment API\n```"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "> Never ask a probabilistic model to be the sole enforcer of a deterministic business rule."
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "Your backend validates. The LLM proposes."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "## Why LLMs hallucinate — the real reason"
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "Hallucination is not a bug they forgot to fix."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "It is a direct consequence of how LLMs work."
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "Imagine asking:"
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "\"What is the refund policy of RahulStore?\""
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "RahulStore doesn't exist."
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "The model still has to produce probabilities."
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "Maybe its training contained millions of patterns like:"
+  },
+  {
+   "i": 117,
+   "kind": "markdown",
+   "text": "```plaintext\n\"What is the refund policy?\"\n\"Returns accepted within 30 days.\"\n\"30-day money-back guarantee.\"\n\"Items returnable within 30 days.\"\n```"
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "So when it sees \"RahulStore's refund policy is\" — the continuation \"30 days\" looks extremely plausible."
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "The model has no step that says:"
+  },
+  {
+   "i": 120,
+   "kind": "markdown",
+   "text": "```plaintext\nStep 1: Does RahulStore exist?\nStep 2: Do I have verified information?\nStep 3: Check source.\nStep 4: Answer only if verified.\n```"
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "Its core process is still:"
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "Given this context → what token comes next?"
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "That is why hallucinations sound convincing."
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "The model is not lying. It is doing exactly what it was trained to do: produce plausible continuations."
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "Three categories of hallucination to know:"
+  },
+  {
+   "i": 126,
+   "kind": "markdown",
+   "text": "```plaintext\n1. No information exists at all\n   → RahulStore doesn't exist. Model invents.\n\n2. Information exists but is stale\n   → Policy changed yesterday. Model answers from training.\n\n3. Information is provided but misread\n   → Correct document in context. Model misunderstands it.\n```"
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "All three happen in production. Each one needs a different fix."
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "Now ask yourself: if temperature = 0 and you ask the same question 100 times and get \"30 days\" every single time — does that make it factually correct?"
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "No."
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "You have demonstrated consistency. Not correctness."
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "> Consistency ≠ correctness"
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "This matters enormously when you build evals."
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "## The system that surrounds the LLM"
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "Here is why RAG, tools, validators, and agent architectures exist."
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "The LLM's internal contract is:"
+  },
+  {
+   "i": 138,
+   "kind": "markdown",
+   "text": "```go\nfunc GenerateAnswer(context string) string\n// core objective: produce a likely continuation\n// NOT: return only verified facts\n```"
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "Those are different contracts."
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "So we build systems around the LLM:"
+  },
+  {
+   "i": 141,
+   "kind": "markdown",
+   "text": "```plaintext\n                    USER\n                      │\n                      ↓\n                 APPLICATION\n                      │\n          ┌───────────┼───────────┐\n          ↓           ↓           ↓\n        RAG         Tools       Memory\n          │           │           │\n          ↓           ↓           ↓\n      Documents   Live systems  Past state\n          │           │           │\n          └───────────┼───────────┘\n                      ↓\n               Build context\n                      ↓\n                     LLM\n                      ↓\n             Generate tokens\n                      ↓\n                   Answer\n```"
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "We are trying to harness a probabilistic generator while surrounding it with reliable software."
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "This is the core insight of AI engineering."
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "The LLM is one component. Not the whole system."
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "## RAG — why it exists and what it actually is"
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "You have a customer support agent."
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "User asks:"
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "\"What is RahulStore's refund policy?\""
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "Without grounding:"
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "Model weights → learned patterns → \"probably 30 days...\""
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "With grounding (RAG):"
+  },
+  {
+   "i": 153,
+   "kind": "markdown",
+   "text": "```plaintext\nApplication retrieves current policy document\n     ↓\nPolicy: \"Products may be returned within 14 days.\n         Opened electronics cannot be returned.\"\n     ↓\nPasses it to LLM in context\n     ↓\nLLM answers using the supplied document\n```"
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "RAG stands for Retrieval-Augmented Generation."
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "Break it apart:"
+  },
+  {
+   "i": 156,
+   "kind": "text",
+   "text": "> R = Retrieve relevant information\nA = Augment the LLM's context with it\nG = Generate an answer using that context"
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "That is it at the highest level."
+  },
+  {
+   "i": 158,
+   "kind": "text",
+   "text": "Common mistake:"
+  },
+  {
+   "i": 159,
+   "kind": "text",
+   "text": "People say \"we'll store it in RAG.\""
+  },
+  {
+   "i": 160,
+   "kind": "text",
+   "text": "RAG is not a database. RAG is a pattern."
+  },
+  {
+   "i": 161,
+   "kind": "text",
+   "text": "You might retrieve from: SQL, Elasticsearch, a vector database, a knowledge graph, an API — then provide that to the model."
+  },
+  {
+   "i": 162,
+   "kind": "text",
+   "text": "The most important thing RAG does NOT do:"
+  },
+  {
+   "i": 163,
+   "kind": "text",
+   "text": "It does not eliminate hallucination."
+  },
+  {
+   "i": 164,
+   "kind": "text",
+   "text": "Even when retrieval is perfect:"
+  },
+  {
+   "i": 165,
+   "kind": "markdown",
+   "text": "```plaintext\nQuestion\n   ↓\nRetriever\n   ↓\nCORRECT DOCUMENT ✓\n   ↓\nLLM\n   ↓\nAnswer could still be wrong\n```"
+  },
+  {
+   "i": 166,
+   "kind": "text",
+   "text": "Because the model can still:"
+  },
+  {
+   "i": 167,
+   "kind": "text",
+   "text": "- Overlook a condition in the document"
+  },
+  {
+   "i": 168,
+   "kind": "text",
+   "text": "- Combine two facts incorrectly"
+  },
+  {
+   "i": 169,
+   "kind": "text",
+   "text": "- Ignore an exception it missed"
+  },
+  {
+   "i": 170,
+   "kind": "text",
+   "text": "- Follow a prior learned pattern instead of the document"
+  },
+  {
+   "i": 171,
+   "kind": "text",
+   "text": "Suppose the policy says:"
+  },
+  {
+   "i": 172,
+   "kind": "text",
+   "text": "\"Opened electronics cannot be returned.\""
+  },
+  {
+   "i": 173,
+   "kind": "text",
+   "text": "User asks: \"Can I return my opened laptop?\""
+  },
+  {
+   "i": 174,
+   "kind": "text",
+   "text": "The model might still answer \"Yes\" because it is within the 14-day window."
+  },
+  {
+   "i": 175,
+   "kind": "text",
+   "text": "It overlooked the exception."
+  },
+  {
+   "i": 176,
+   "kind": "text",
+   "text": "This is a reasoning failure. Not a retrieval failure."
+  },
+  {
+   "i": 177,
+   "kind": "text",
+   "text": "You need to be able to tell the difference."
+  },
+  {
+   "i": 178,
+   "kind": "text",
+   "text": "Correct retrieval ≠ correct answer"
+  },
+  {
+   "i": 180,
+   "kind": "text",
+   "text": "## RAG vs Tools — when to use which"
+  },
+  {
+   "i": 182,
+   "kind": "text",
+   "text": "Two different questions. Two different architectures."
+  },
+  {
+   "i": 183,
+   "kind": "markdown",
+   "text": "```plaintext\nQuestion: \"What is the refund policy?\"\n     ↓\nRAG — retrieve knowledge\n     ↓\nStatic knowledge base, policy documents\n```"
+  },
+  {
+   "i": 184,
+   "kind": "markdown",
+   "text": "```plaintext\nQuestion: \"Where is order #12345 right now?\"\n     ↓\nTool call — get live data\n     ↓\nget_order(12345) → Order service → DB\n```"
+  },
+  {
+   "i": 185,
+   "kind": "text",
+   "text": "Very roughly:"
+  },
+  {
+   "i": 186,
+   "kind": "text",
+   "text": "> RAG    → retrieve knowledge/information\nTOOLS  → interact with systems, fetch live data, perform actions"
+  },
+  {
+   "i": 187,
+   "kind": "text",
+   "text": "Now what about: \"Can I return order #12345?\""
+  },
+  {
+   "i": 188,
+   "kind": "text",
+   "text": "That requires BOTH:"
+  },
+  {
+   "i": 189,
+   "kind": "markdown",
+   "text": "```plaintext\n            User question\n                  ↓\n       ┌──────────┴──────────┐\n       ↓                     ↓\nget_order(12345)    retrieve_policy()\n       │                     │\n       ↓                     ↓\nOrder: laptop,        Policy: 14 days,\nopened, 5 days ago    opened electronics: NO\n       │                     │\n       └──────────┬──────────┘\n                  ↓\n                 LLM\n                  ↓\n           \"No. Opened electronics\n            cannot be returned.\"\n```"
+  },
+  {
+   "i": 190,
+   "kind": "text",
+   "text": "Design rule you should remember:"
+  },
+  {
+   "i": 191,
+   "kind": "text",
+   "text": "If you have two predictable dependencies, backend orchestration can handle it deterministically."
+  },
+  {
+   "i": 192,
+   "kind": "text",
+   "text": "Only use an LLM planner when there are many possible tool combinations and the sequence is truly dynamic."
+  },
+  {
+   "i": 193,
+   "kind": "text",
+   "text": "Don't use AI where application logic is sufficient."
+  },
+  {
+   "i": 195,
+   "kind": "text",
+   "text": "## Context windows — the working memory"
+  },
+  {
+   "i": 196,
+   "kind": "text",
+   "text": "The context window is the maximum amount of text the model can process in one request."
+  },
+  {
+   "i": 197,
+   "kind": "markdown",
+   "text": "```plaintext\n128,000 token context window = model's working space\n\nSystem instructions     →  2,000 tokens\nTool definitions        →  5,000 tokens\nConversation history    → 30,000 tokens\nRetrieved documents     → 60,000 tokens\nUser question           →    200 tokens\n─────────────────────────────────────────\nTotal input             → 97,200 tokens\n```"
+  },
+  {
+   "i": 198,
+   "kind": "text",
+   "text": "The beginner mistake:"
+  },
+  {
+   "i": 199,
+   "kind": "text",
+   "text": "Huge context window = send everything"
+  },
+  {
+   "i": 200,
+   "kind": "text",
+   "text": "No."
+  },
+  {
+   "i": 201,
+   "kind": "text",
+   "text": "Imagine asking a developer: \"what's the race condition in this 20-line function?\""
+  },
+  {
+   "i": 202,
+   "kind": "text",
+   "text": "But instead of 20 lines you hand them: the entire Linux kernel + your company's monorepo + the 20-line function."
+  },
+  {
+   "i": 203,
+   "kind": "text",
+   "text": "The answer might technically be in there. But finding it is much harder."
+  },
+  {
+   "i": 204,
+   "kind": "text",
+   "text": "LLMs have the same problem."
+  },
+  {
+   "i": 205,
+   "kind": "text",
+   "text": "More context has three real costs:"
+  },
+  {
+   "i": 206,
+   "kind": "markdown",
+   "text": "```plaintext\n1. Cost\n   Providers charge per token.\n   100,000 input tokens ≠ 2,000 input tokens in price.\n\n2. Latency\n   The model processes all input before generating the first output token.\n   Bigger input → longer wait before first response.\n\n3. Quality\n   More irrelevant context → harder to find what matters\n   → worse answer quality\n```"
+  },
+  {
+   "i": 207,
+   "kind": "text",
+   "text": "Context engineering is not \"send more.\""
+  },
+  {
+   "i": 208,
+   "kind": "text",
+   "text": "It is \"send the right information.\""
+  },
+  {
+   "i": 210,
+   "kind": "text",
+   "text": "## Prefill, Decode, and TTFT"
+  },
+  {
+   "i": 212,
+   "kind": "text",
+   "text": "Suppose you send 57,200 input tokens and need 300 output tokens."
+  },
+  {
+   "i": 213,
+   "kind": "text",
+   "text": "There are two distinct phases."
+  },
+  {
+   "i": 214,
+   "kind": "text",
+   "text": "Phase 1 — Prefill:"
+  },
+  {
+   "i": 215,
+   "kind": "markdown",
+   "text": "```plaintext\n57,200 input tokens\n         ↓\n      MODEL processes input\n         ↓\n(model is NOT generating output yet)\n```"
+  },
+  {
+   "i": 216,
+   "kind": "text",
+   "text": "The model processes your entire input before it generates the first output token."
+  },
+  {
+   "i": 217,
+   "kind": "text",
+   "text": "This is called Prefill."
+  },
+  {
+   "i": 218,
+   "kind": "text",
+   "text": "Phase 2 — Decode:"
+  },
+  {
+   "i": 219,
+   "kind": "markdown",
+   "text": "```plaintext\nOutput token 1  → sent to user\nOutput token 2  → sent to user\nOutput token 3  → sent to user\n...\nOutput token 300 → sent to user\n```"
+  },
+  {
+   "i": 220,
+   "kind": "text",
+   "text": "Generating the output one token at a time. This is called Decode."
+  },
+  {
+   "i": 221,
+   "kind": "text",
+   "text": "TTFT = Time To First Token"
+  },
+  {
+   "i": 222,
+   "kind": "markdown",
+   "text": "```plaintext\nUser presses Send at:   12:00:00\nFirst token appears at: 12:00:04\n\nTTFT = 4 seconds\n```"
+  },
+  {
+   "i": 223,
+   "kind": "text",
+   "text": "This is the time the user sits waiting before anything appears."
+  },
+  {
+   "i": 224,
+   "kind": "text",
+   "text": "A huge input dramatically increases TTFT because of prefill."
+  },
+  {
+   "i": 225,
+   "kind": "text",
+   "text": "Streaming:"
+  },
+  {
+   "i": 226,
+   "kind": "text",
+   "text": "Without streaming:"
+  },
+  {
+   "i": 227,
+   "kind": "markdown",
+   "text": "```plaintext\nGenerate all 300 tokens → then send everything at once\nUser waits the whole time\n```"
+  },
+  {
+   "i": 228,
+   "kind": "text",
+   "text": "With streaming:"
+  },
+  {
+   "i": 229,
+   "kind": "markdown",
+   "text": "```plaintext\nToken 1 → user sees it\nToken 2 → user sees it\n...\n```"
+  },
+  {
+   "i": 230,
+   "kind": "text",
+   "text": "User sees output as it generates."
+  },
+  {
+   "i": 231,
+   "kind": "text",
+   "text": "Critical point:"
+  },
+  {
+   "i": 232,
+   "kind": "text",
+   "text": "Streaming does NOT reduce TTFT."
+  },
+  {
+   "i": 233,
+   "kind": "text",
+   "text": "If prefill takes 4 seconds, streaming does not change that."
+  },
+  {
+   "i": 234,
+   "kind": "markdown",
+   "text": "```plaintext\n4 sec prefill (streaming can't help here)\n     ↓\nfirst token (now streaming helps)\n     ↓\ntokens flow to user as they generate\n```"
+  },
+  {
+   "i": 235,
+   "kind": "text",
+   "text": "Streaming reduces perceived latency of the decode phase."
+  },
+  {
+   "i": 236,
+   "kind": "text",
+   "text": "It does not speed up prefill."
+  },
+  {
+   "i": 237,
+   "kind": "text",
+   "text": "If you need to reduce TTFT in production:"
+  },
+  {
+   "i": 238,
+   "kind": "markdown",
+   "text": "```plaintext\n1. Reduce input tokens (most impactful)\n   → Better retrieval: relevant section, not whole document\n   → Compress conversation history\n   → Trim tool definitions\n\n2. Prompt caching (prefix caching)\n   → Cache the static part of input\n   → Provider doesn't reprocess unchanged prefix\n\n3. Smaller/faster model for time-sensitive tasks\n\n4. Parallel prefill across providers\n```"
+  },
+  {
+   "i": 240,
+   "kind": "text",
+   "text": "## How to debug a broken AI pipeline"
+  },
+  {
+   "i": 242,
+   "kind": "text",
+   "text": "This is the production thinking that separates engineers from tutorial-followers."
+  },
+  {
+   "i": 243,
+   "kind": "text",
+   "text": "Suppose your customer support agent answers correctly only 85% of the time."
+  },
+  {
+   "i": 244,
+   "kind": "text",
+   "text": "The weak diagnosis:"
+  },
+  {
+   "i": 245,
+   "kind": "text",
+   "text": "\"Our AI accuracy is 85%.\""
+  },
+  {
+   "i": 246,
+   "kind": "text",
+   "text": "The strong engineering diagnosis:"
+  },
+  {
+   "i": 247,
+   "kind": "markdown",
+   "text": "```plaintext\nRetrieval recall                →  100% ✓\nCorrect doc ranked #1           →   98% ✓\nContext actually included       →   97% ✓\nLLM reasoning correctly         →   90%\nCorrect final output            →   85%\n\n→ Problem is in the reasoning stage, not retrieval\n→ Investigate: prompt construction, context ordering,\n  conflicting history, model misunderstanding\n```"
+  },
+  {
+   "i": 248,
+   "kind": "text",
+   "text": "Break every AI pipeline into measurable stages."
+  },
+  {
+   "i": 249,
+   "kind": "text",
+   "text": "Then you know exactly where to investigate."
+  },
+  {
+   "i": 250,
+   "kind": "markdown",
+   "text": "```plaintext\nQuestion\n   ↓\nQuery understanding    ← failure?\n   ↓\nRetrieval              ← failure?\n   ↓\nRanking                ← failure?\n   ↓\nContext selection      ← failure?\n   ↓\nLLM reasoning          ← failure?\n   ↓\nAnswer generation      ← failure?\n```"
+  },
+  {
+   "i": 251,
+   "kind": "text",
+   "text": "\"Our RAG is bad\" is not an engineering diagnosis."
+  },
+  {
+   "i": 252,
+   "kind": "text",
+   "text": "\"Our retrieval recall is 96% but answer accuracy is 68%, so the failure is in reasoning or context construction\" is an engineering diagnosis."
+  },
+  {
+   "i": 253,
+   "kind": "text",
+   "text": "We will build evals for every stage in Week 6."
+  },
+  {
+   "i": 255,
+   "kind": "text",
+   "text": "What you know now"
+  },
+  {
+   "i": 256,
+   "kind": "text",
+   "text": "You started this article without a mental model."
+  },
+  {
+   "i": 257,
+   "kind": "text",
+   "text": "You now have one:"
+  },
+  {
+   "i": 258,
+   "kind": "markdown",
+   "text": "```plaintext\nTOKENS\nText → pieces → numbers → model reads numbers\n\nINFERENCE\nContext → probability distribution → sample next token → repeat\n\nTEMPERATURE\nControls sampling → low = consistent, not correct → high = varied\nDeterministic ≠ Correct\n\nHALLUCINATION\nModel produces plausible continuations, not verified facts\nThree kinds: no info, stale info, present info misread\nHigh confidence ≠ High accuracy\n\nCONTEXT WINDOW\nModel's working memory for the request\nMore ≠ better → costs money, adds latency, hurts quality\n\nGROUNDING / RAG\nGive model current information instead of relying on training\nRetrieve → Augment context → Generate\nRAG reduces hallucination, does not eliminate it\n\nTOOLS\nInteract with live systems, not static documents\nget_order() ≠ search policy documents\n\nPREFILL + DECODE + TTFT\nPrefill = processing input\nDecode = generating output\nTTFT = time to first token\nStreaming helps decode, not prefill\n\nLLM IS ONE COMPONENT\nNot the whole system\nSurround it with retrieval, tools, validation, deterministic logic\n```"
+  },
+  {
+   "i": 259,
+   "kind": "text",
+   "text": "This is the foundation everything else is built on."
+  },
+  {
+   "i": 261,
+   "kind": "text",
+   "text": "Practice questions before Part 2"
+  },
+  {
+   "i": 262,
+   "kind": "text",
+   "text": "These are the kind of questions you will get in interviews."
+  },
+  {
+   "i": 263,
+   "kind": "text",
+   "text": "Work through them before the next part."
+  },
+  {
+   "i": 264,
+   "kind": "text",
+   "text": "Q1 — Production hallucination"
+  },
+  {
+   "i": 265,
+   "kind": "text",
+   "text": "Your agent has 100% retrieval accuracy but 85% answer accuracy."
+  },
+  {
+   "i": 266,
+   "kind": "text",
+   "text": "Walk through every stage of the pipeline and identify where the failure might be. What would you measure first?"
+  },
+  {
+   "i": 267,
+   "kind": "text",
+   "text": "Q2 — Context cost calculation"
+  },
+  {
+   "i": 268,
+   "kind": "text",
+   "text": "Your support agent sends: 2,000 token system prompt + 5,000 token tool definitions + 30,000 token conversation history + 60,000 token documents + 200 token question = 97,200 tokens per request."
+  },
+  {
+   "i": 269,
+   "kind": "text",
+   "text": "You are handling 10,000 requests per day. Input tokens cost $0.003/1K."
+  },
+  {
+   "i": 270,
+   "kind": "text",
+   "text": "What is your daily input cost? What are the top 3 things you would cut first?"
+  },
+  {
+   "i": 271,
+   "kind": "text",
+   "text": "Q3 — Architecture decision"
+  },
+  {
+   "i": 272,
+   "kind": "text",
+   "text": "User asks: \"Can I return order #12345?\""
+  },
+  {
+   "i": 273,
+   "kind": "text",
+   "text": "Design the full flow. What do you call, in what order, and why? What does the LLM receive? What does the backend validate?"
+  },
+  {
+   "i": 274,
+   "kind": "text",
+   "text": "Q4 — Temperature in production"
+  },
+  {
+   "i": 275,
+   "kind": "text",
+   "text": "Your teammate says: \"Let's set temperature to 0 for our financial agent so it never hallucinates.\""
+  },
+  {
+   "i": 276,
+   "kind": "text",
+   "text": "How would you respond? What is the right architecture?"
+  },
+  {
+   "i": 277,
+   "kind": "text",
+   "text": "Q5 — TTFT problem"
+  },
+  {
+   "i": 278,
+   "kind": "text",
+   "text": "Your agent has a TTFT of 8 seconds. Users are complaining. The required target is under 2 seconds."
+  },
+  {
+   "i": 279,
+   "kind": "text",
+   "text": "You have 57,200 input tokens. Walk through your investigation. What do you check first?"
+  },
+  {
+   "i": 281,
+   "kind": "text",
+   "text": "Part 2 is coming"
+  },
+  {
+   "i": 282,
+   "kind": "text",
+   "text": "Next: Prompt & Context Engineering."
+  },
+  {
+   "i": 283,
+   "kind": "text",
+   "text": "System messages, user messages, tool messages, instruction hierarchy, context construction, dynamic prompts, prompt injection, context rot, compaction, handoffs, memory."
+  },
+  {
+   "i": 284,
+   "kind": "text",
+   "text": "The stuff that determines whether your agent actually follows instructions in production or does whatever it wants."
+  },
+  {
+   "i": 286,
+   "kind": "text",
+   "text": "If this was useful:"
+  },
+  {
+   "i": 287,
+   "kind": "text",
+   "text": "→ Repost to share it with every developer learning AI engineering"
+  },
+  {
+   "i": 288,
+   "kind": "text",
+   "text": "→ Follow @sairahul1 for Part 2 and the rest of the series"
+  },
+  {
+   "i": 289,
+   "kind": "text",
+   "text": "→ Bookmark this — the mental model at the end is the reference you will come back to"
+  },
+  {
+   "i": 290,
+   "kind": "text",
+   "text": "I write about AI, building products, and systems that work while you sleep."
+  }
+ ]
+}

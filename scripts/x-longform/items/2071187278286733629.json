@@ -1,0 +1,151 @@
+{
+ "id": "2071187278286733629",
+ "title": "The Apple Admaxxing Method ($0 to $1k mrr in 25 days).",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "I've found an open door.\nA moneymaxxing glitch in the matrix.\n\nSince I released this guide a few months ago...\nI've seen many admaxxers find profit with this method.\n\nIt's slow growth, and there is a ceiling.\nBut done right, this can get you to your first $1k/m."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "> BTW: You get $100 free in ad credits from apple to try this.\nZero downside & unlimited upside."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "DISCLAIMER: This will not work for a high CPA niche like finance, where big companies can pay $5 per click. I don't think you can compete here."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Lock in. Retire your mumsy. This is the playbook."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "STEP 1: Fundamentals\n\nThis advice gets repeated a lot, so we'll keep it short:\n1. Sell to a core human desire (money, status, intimacy, etc).\n2. Tech Stack:\n• iOS only, native swift.\n• [@Superwall](https://x.com/@Superwalletc) or @RevenueCat for payments.\n• @posthog or another analytics tool to track onboarding.\n3. Hard paywall: pricing can vary: 7.99/w + 14.99/m + 49.99/y.\n4. Use proven onboarding patterns, aim for 80%+ completion.\n5. Use frontier models to make something beautiful & useful.\n6. Spend a week (not a weekend) to make something incredible.\n6. If you send notis, send them based on user activity.\n7. For this method: You need cracked app store screenshots (more later)."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "STEP 2: RevenueCat x Apple Ads Integration"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "I'm using RevenueCat. But it'll be the same for all providers.\nUnder \"Integrations\", set up Apple AdServices.\nIt takes a few clicks, and a few lines of code, then it's done forever.\nThis gives us data to see how our campaigns are doing."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Specifically, this gives us:\n• Customer data: by country, campaign & ad keyword.\n• This is everything we then need to analyse & optimise our ads later on."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "STEP 3: Apple Search Ad Setup (SAUCE).\n\n1. New Campaign\n• Choose your app\n• Type of Ad: Apple Search Ads\n• Country: US (we will add new campaigns later)\n\n2. Bid Strategy\n• Set to \"Manage Bids\"\n• We don't want \"Search Match\"\n• This uses broad keywords\n• We specifically want to target traffic from competitors.\n• Daily Budget: Higher = faster feedback. $30+ really.\n\n3. Ad Group\n• Default Max CPT:\n- Will vary on niche, start conservative\n- Apple's recommended is usually good.\n\n4. Search Match\n• Turn this off!!!\n• Apple will ruin your ads if you let them.\n\n5. Keywords\n• SET TO YOUR COMPETITOR'S NAME.\n• Or: Variations on the name.\n• Use specific keywords only, not broad.\n• This is defined by square brackets: [keyword].\n\n6. Audience\n• Keep this default: broad as possible.\n• Unless your app is age or gender specific.\n• However we do want to set:\n- iPhone only\n- Customer Type: New Users\n- Ad Scheduling: off\n- Locations: Keep broad.\n\n7. Ad\n- Keep default product page to start with.\n- After you're confident in spend, experiment with custom pages.\n- Here, we can change the images, closer resembling the competitor."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Notes:\nCreate 3 separate campaigns.\nThe only thing we're changing is the country, and the max bid.\n• Tier 1: US only.\n• Tier 2: UK, CA, CN, JP etc\n• Tier 3: ROW: TH, PH etc.\n\nThis lets us scale our spend and max bids by country.\nMax bids should scale alongside the tiers: i.e TH is cheaper than the US.\n• Don't worry if the ads don't spend in the first day or so.\n• I've noticed a lag from campaign setup to spend."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "> This relies on having a cracked app page, so your design needs to be on point. You can use GPT-Image-2 for this. I have another article about this. Apple Ads have higher CPA vs other platforms. But, keep in mind, these users are warm leads, they already have intent, and are more likely to convert."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "STEP 4: The Feedback Loop."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "1. Wait and see how the ads spend.\n• If they don't spend by start of day 3, increase max bid.\n• Don't jump to crazy bids right off the bat.\n• You're learning your niche & the ad spend range.\n• If your ads don't spend\n- Competitors spending more.\n- No search intent (unlikely).\n\n2. Monitor your reviews: Stop countries below 4.5 stars.\n• No one is going to click on an ad that has 1 star reviews.\n• Give Claude your app link: Ask him to break down reviews by country.\n• Remove any country from your campaigns below 4.5 stars.\n• You're burning money otherwise!"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "STEP 5: The Big Leagues: Data Analysis & Scheduled Data Exports\n\nRevenueCat (or superwall) analysis features are amazing.\nBut we can't split dashboards by two dimensions, at least in RC.\n\nFor us, we need to understand conversions by:\n1. Ad Keyword\n2. Ad Campaign\n3. User Country\nAka: Transaction level data.\n\nI'll share this example using RevenueCat\nIntegrations > Scheduled Data Exports."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "You can connect to any Cloud Platform, I used Google Cloud & GCS.\nSet up the integration and then collect your yummy data."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Save this file somewhere & then export your Apple Ad spend.\nThis is in the \"Insights\" tab."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "With these two files we now have:\n1. Apple Ad Spend, broken down by country, campaign, keyword, CTR, etc.\n2. Transaction data: actual conversions, we can tie to this ad spend data.\n\nGive these two files to Claude & implement the suggestions.\n• For me, I found a 3x ROAS keyword inside my US campaign that I scaled.\n• Others found similar: Claude will tell us what to kill and what to scale.\n• Scale the winners, print cash, go euromaxx summer."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "## TLDR:"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "1. Sell to core human need."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "1. Hard paywall at $7.99/week and $49.99/year (varies by niche)."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "1. Optimise & iterate onboarding > 80% and conversion > 4%."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "1. Make cracked App Store Page with GPT-Image-2."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "1. Set up payment provider's Apple Ad integrations."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "1. Run Apple Store Search Ads at $30/day."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "1. Get Apple Ad Spend & transaction data exports."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "1. Feed them to Claude."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "1. Find winning campaigns & keywords."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "1. Scale it to the moon: steadily grow your MRR everyday."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "1. Retire mumsy, go to the gym & enjoy your euromaxx summer."
+  }
+ ]
+}

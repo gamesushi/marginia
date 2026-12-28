@@ -1,0 +1,596 @@
+{
+ "id": "2067978505837850637",
+ "title": "GLM-5.2 Ultimate Guide",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "TLDR: How to set up, use, and optimize the world's most powerful open-sourced LLM."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "GLM-5.2 has taken 𝕏 by storm, and for good reason. It's insanely powerful."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "This new model achieves Opus 4.7/GPT-5.4-level intelligence at a fraction of the cost while being completely open-sourced."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "It truly marks a huge leap forward for the future of open-sourced intelligence."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "In this article, I'm going to cover everything you need to know about GLM-5.2 and guide you through exactly how you can start using it to be more productive with AI."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Contents"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "I: What Is GLM-5.2, & What Is It Good At?\nII: How to Set It Up \nIII: How to Prompt It Properly (+ tips)"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "## I: What Is GLM-5.2, & What Is It Good At?"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "GLM-5.2 is the latest flagship model from @Zai_org. It's an open-weight Mixture-of-Experts model with a usable 1-million-token context window, two reasoning modes, and an MIT open-source license."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "What Makes It Different"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Three things set GLM-5.2 apart from every other open-source model on the market:"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "1. One Million Token Context Window"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "A 5X increase in token context window size from GLM-5.1, and the same context window size of Opus 4.8/GPT-5.5."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "In practical terms, for 99% of your tasks, GLM-5.2 will handle all your context."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Example: You can now load an entire codebase into the model at once and make coordinated changes across dozens of files without losing context."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "2. Two Reasoning Modes"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "GLM-5.2 introduces two reasoning modes."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "- High Mode: Designed for everyday tasks that require quick responses and low latency."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "- Max Mode: Intended for harder problems requiring deeper reasoning,"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "3. MIT Open-Source License"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "In simple terms, this means you can download it, run it locally, fine-tune it, and deploy it commercially without restrictions."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "What It's Actually Good At"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "There are three things GLM-5.2 excels in:"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "1.     Coding"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "It's meant to be the model inside a coding agent, not a chatbot you converse with."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Its main strengths are in agentic, repo-scale, multi-file work that the 1M context and effort modes are designed to support."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "2.     Design"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "GLM-5.2 is extremely good at frontend design."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "It ranks above Opus 4.8, in the #2 spot for all design-related work (websites, UI, apps, etc.)"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "3.     Long-Horizon Tasks"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "With its powerful coding capabilities, GLM-5.2 is built to run long research tasks, coding sessions, and more."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Where GLM-5.2 Lacks"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "It's worth being honest about what GLM-5.2 wasn't built for:"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "- Hard, abstract reasoning problems (which Fable was obviously extremely good at - I'm using Opus Thinking for these tasks)."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "- Anything multimodal with vision/audio (Gemini is best)."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "- Creative tasks (Claude models are still generally best here)."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "GLM-5.2 can also be quite slow - in some tests, it had a 3x wall time with extremely verbose outputs."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Bottom line: GLM-5.2 is a generally slower *but great* coding model, and you shouldn't use it for general conversation tasks or any multimodal inputs."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "## II: How To Set It Up"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "There are three ways to access GLM-5.2, depending on how you want to run it."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Option 1: zAI GLM Coding Plan (Easiest)"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "The GLM Coding Plan has three main tiers: Lite, Pro, and Max."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "These plans measure usage in prompts per cycle, not tokens."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "- Lite: ~80 prompts per 5-hour cycle"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "- Pro: ~400 prompts per 5-hour cycle"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "- Max: ~1600 prompts per 5-hour cycle"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Depending on which coding platform you want to plug GLM-5.2 into, the next steps for getting it set up will vary."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "For Claude Code:"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Step 1: Install Claude Code"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "If you don't have Claude Code installed yet, run this in your terminal:"
+  },
+  {
+   "i": 57,
+   "kind": "markdown",
+   "text": "```\nnpm install -g @anthropic-ai/claude-code\n\n```"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Step 2: Get your zAI API Key"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Go to https://z.ai/model-api, create a new API key, and copy it."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Step 3: Configure environment"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Run this in your terminal:"
+  },
+  {
+   "i": 62,
+   "kind": "markdown",
+   "text": "```\nnpx @z_ai/coding-helper\n\n```"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "Step 4: Verify"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Type /status to check the current model status and confirm GLM-5.2 is running."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "If you want to use GLM-5.2 in a different coding tool aside from Claude Code, visit here:"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "[https://docs.z.ai/devpack/quick-start](https://docs.z.ai/devpack/quick-start)"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "Option 2: API (pay as you go)"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "The API is for anyone building on top of GLM-5.2, running it programmatically, or wanting metered billing instead of a monthly subscription ceiling."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "zAI prices GLM-5.2 at $1.40 per million input tokens, $0.26 per million cached input tokens, and $4.40 per million output tokens."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "For context, that's roughly 5x to 8x cheaper than Claude Opus 4.8 on output tokens."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Step 1: Create your Z.ai account"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Go to https://z.ai/model-api, and navigate to API Keys to generate a new key (add credits)."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "Step 2: Connect to your tool"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "Using a supported coding tool (Claude Code, Cline, OpenCode, etc.):"
+  },
+  {
+   "i": 75,
+   "kind": "markdown",
+   "text": "```\nBase URL: https://api.z.ai/api/coding/paas/v4\nModel: glm-5.2\nAPI Key: your Z.ai API key\n```"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "Building your own app or using it programmatically:"
+  },
+  {
+   "i": 77,
+   "kind": "markdown",
+   "text": "```\nBase URL: https://api.z.ai/api/paas/v4\nModel: glm-5.2\nAPI Key: your Z.ai API key\n```"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "That's it. You're now paying only for what you use with no monthly limits."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "Option 3: Ollama (Cloud Routed)"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "This is an easy option to get started with zero hardware requirements. It routes through Ollama's hosted inference rather than running on your machine."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Step 1: Install Ollama at https://ollama.com/download/mac."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "Step 2: Run this command:"
+  },
+  {
+   "i": 83,
+   "kind": "markdown",
+   "text": "```\nollama run glm-5.2:cloud\n\n```"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "To launch it inside Claude Code specifically:"
+  },
+  {
+   "i": 85,
+   "kind": "markdown",
+   "text": "```\nollama launch claude --model glm-5.2:cloud\n```"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "That's it. You're running GLM-5.2 through the Ollama interface with no local hardware requirements."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "Keep in mind, if you run into issues with any of these options, you can always send a prompt to your AI like:"
+  },
+  {
+   "i": 88,
+   "kind": "markdown",
+   "text": "```\n\"I want to connect to the new GLM-5.2 \nLLM via [API/Subscription], guide me through it.\"\n```"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "## How To Properly Prompt It (+ tips)"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "GLM-5.2 is not a chatbot. The way you prompt it needs to reflect that."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Most people will open it up and treat it like Claude or ChatGPT, asking conversational questions and expecting polished answers. That's not what this model is built for, and you'll get poor results when you prompt that way."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "GLM-5.2 is built for agentic, task-driven work."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "I've come up with 5 \"rules\" for effectively prompting this model:"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "Rule 1: Give It a Clear Goal, Not a Conversation"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "Don't ask GLM-5.2 questions. Give it tasks."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "Bad: \"Can you help me with my codebase?\""
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "Good: \"Refactor every function in src/utils/ to use async/await. Maintain all existing functionality and don't touch any files outside that folder.\""
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "Rule 2: Use Max Effort for Anything Important"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "For any serious coding task, switch to Max."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "Use High for quick tasks and simple iterations. Use Max for anything that matters."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "In Claude Code, type /effort to swap reasoning efforts."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "Rule 3: Load All the Context Upfront"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "This is the biggest unlock. The 1M context window exists for a reason; use it."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "Before asking GLM-5.2 to work on your codebase, load the entire relevant project into context."
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "Rule 4: Define Success Criteria"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "Tell GLM-5.2 what a good output looks like before it starts."
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "Bad: \"Fix the bugs in my code.\""
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "Good: \"Fix every failing test in the /auth directory. The task is complete when npm test exits with code 0 and no tests are skipped. Do not modify anything outside /auth.\""
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "Rule 5: Be Specific About Constraints"
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "Tell it what not to do as clearly as you tell it what to do."
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "Constraints keep GLM-5.2 from overthinking and going beyond the scope of what you actually wanted."
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "The Optimal Prompt Structure"
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "Put it all together, and your prompts should follow this structure:"
+  },
+  {
+   "i": 115,
+   "kind": "markdown",
+   "text": "```\nPROMPT STRUCTURE\n\"[Task in one clear sentence.]\nContext: [Everything the model needs to know. Relevant files, current state, why this needs doing.]\nSuccess criteria: [What done looks like. A test result, a file state\n```"
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "Other tips for this model:"
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "- Pair It With /goal for Autonomous Runs (inside Claude Code)"
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "- Don't Use It for Everything (GLM-5.2 is a specialist)"
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "- Expect Verbose Outputs (just beware, this model is known for verbose outputs)"
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "## Closing"
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "I hope you found this guide helpful."
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "If you did, be sure to follow me @aiedge_ - I post AI articles on the hottest topics in AI 2-3x/week."
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "If you enjoy written AI content, feel free to subscribe to my free weekly AI newsletter:"
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "https://www.aiedgehq.co/"
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "No spam ever, 100% free & unsub anytime"
+  }
+ ]
+}

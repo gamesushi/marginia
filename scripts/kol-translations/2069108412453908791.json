@@ -1,0 +1,29 @@
+{
+ "title_chs": "Interactions API：我们用于 Gemini 模型和智能体的主要接口",
+ "description": "Google 宣布 Interactions API 正式发布，成为调用 Gemini 模型和智能体的主要 API，介绍托管智能体、后台执行等新功能、与旧接口的关系及迁移方式。适合 Gemini 开发者阅读。",
+ "translations": {
+  "0": "今天我们宣布，[Interactions API](https://ai.google.dev/gemini-api/docs/interactions) 已正式发布（GA），成为我们与 Gemini 模型和智能体交互的主要 API。我们在 [2025 年 12 月](https://x.com/GoogleAIStudio/status/1999172445455155607)推出了它的公开测试版，它很快成为开发者使用 Gemini 构建应用的首选方式。",
+  "1": "随着此次 GA 发布，该 API 拥有了稳定的 schema，我们还加入了开发者所需的重要新能力，包括托管智能体（Managed Agents）、后台执行、Gemini Omni（即将推出）等。我们所有文档现在都默认使用 Interactions API，我们也正与生态合作伙伴一起，让它成为各第三方 SDK 和库的默认接口。",
+  "2": "## 用 Gemini 构建的最简方式",
+  "3": "无论你是调用模型还是运行智能体，Interactions API 都只需几行代码。传入模型 ID 进行推理，或传入智能体 ID 执行自主任务，对任何长时间运行的任务设置 background=True 即可。",
+  "4": "以下是示例代码原文。",
+  "5": "## 自 12 月以来的主要更新",
+  "6": "- [托管智能体](https://blog.google/innovation-and-ai/technology/developers-tools/managed-agents-gemini-api/)：一次 API 调用即可配置一个远程 Linux 沙箱，智能体可以在其中推理、执行代码、浏览网页和管理文件。[Antigravity 智能体](https://ai.google.dev/gemini-api/docs/antigravity-agent)作为默认智能体提供，你也可以用指令、技能和数据源来[定义自己的自定义智能体](https://ai.google.dev/gemini-api/docs/custom-agents)。",
+  "7": "- [后台执行](https://ai.google.dev/gemini-api/docs/interactions#long-running-and-background-tasks)：在任意调用上设置 background=True，服务器会异步运行该交互。",
+  "8": "- [工具改进](https://ai.google.dev/gemini-api/docs/tool-combination)：可在一次请求中把内置工具（如 [Google 搜索](https://ai.google.dev/gemini-api/docs/google-search)、[Google 地图](https://ai.google.dev/gemini-api/docs/maps-grounding)）与你自己的函数混合使用。工具结果现在可以[在文本之外返回图像](https://ai.google.dev/gemini-api/docs/function-calling)。",
+  "9": "- [Deep Research](https://ai.google.dev/gemini-api/docs/deep-research) 升级：两个新的智能体版本（偏重速度与偏重深度）、协作式规划、原生图表和信息图，以及基于图像、PDF 和音频的多模态落地（grounding）。",
+  "10": "- 媒体生成：使用 Nano Banana 2 和 Google 图片搜索落地的[图像生成](https://ai.google.dev/gemini-api/docs/image-generation)、使用 Lyria 3 的[音乐](https://ai.google.dev/gemini-api/docs/music-generation)，以及支持多说话人 TTS 的[富有表现力的语音](https://ai.google.dev/gemini-api/docs/speech-generation)。",
+  "11": "- [从角色到步骤](https://ai.google.dev/gemini-api/docs/interactions-breaking-changes-may-2026)：简化的 schema，每个动作（user_input、thought、function_call、model_output 等）都是各自带类型的步骤，取代了旧的角色结构。",
+  "12": "- 成本与开发者优化：[Flex 和 Priority 层级](https://ai.google.dev/gemini-api/docs/flex-inference)让你可以针对成本或延迟进行优化（Flex 可降低 50% 的成本）。错误信息现在能精确指出具体字段。过往的交互可以[检索](https://ai.google.dev/gemini-api/docs/interactions)，付费层级保留 55 天。",
+  "13": "## 开发的新标准",
+  "14": "Interactions API 现在是 Google AI Studio、Gemini API 和我们所有[文档](https://ai.google.dev/)的默认选项，文档中带有可将代码片段切换回旧格式的开关。我们建议所有新项目和新应用都使用 Interactions API。",
+  "15": "旧的 generateContent API 仍将得到全面支持，并在可预见的未来继续获得新的主线 Gemini 模型，但我们预计，长时间运行的模型和智能体的前沿能力将越来越多地只在 Interactions API 上推出。这是因为它从一开始就是为有状态的智能体工作流而设计的。我们发布了[迁移指南](https://ai.google.dev/gemini-api/docs/migrate-to-interactions)，帮助你按自己的节奏过渡。",
+  "16": "## 智能体优先的生态",
+  "17": "现在大多数开发者都在使用编程智能体（如 Antigravity）来构建应用。为了让智能体更容易跟上最新的 API 模式，我们构建了 [gemini-interactions-api Skill](https://ai.google.dev/gemini-api/docs/coding-agents#gemini-interactions-api)。它会把 Interactions API 开发的最佳实践模式（流式传输、函数调用、结构化输出、Deep Research 等）注入你的智能体上下文。",
+  "18": "以下是命令原文。",
+  "19": "## 开始使用",
+  "20": "Interactions API 可通过 [Python](https://pypi.org/project/google-genai/) 和 [JavaScript](https://www.npmjs.com/package/@google/genai) SDK 使用。如果你已经在使用我们支持的合作伙伴 [LiteLLM](https://docs.litellm.ai/docs/interactions)、[Eigent](https://www.eigent.ai/use-cases/eigent-gemini-managed-agents) 或 [Agno](https://docs.agno.com/models/providers/native/google/gemini-interactions) 进行构建，现在就可以开始使用它们的 Interactions API 集成。",
+  "21": "从 [Google AI Studio](https://aistudio.google.com/) 获取你的 API 密钥，并按照 [Interactions API 文档](https://ai.google.dev/gemini-api/docs/interactions)开始使用。如果你正从 generateContent 迁移，我们的[迁移指南](https://ai.google.dev/gemini-api/docs/migrate-to-interactions)会把每个字段映射到新的 schema。你也可以查看完整的 [OpenAPI 规范](https://ai.google.dev/api/interactions.openapi.json)。",
+  "22": "Interactions API 是根据开发者反馈构建的，这一点不会因为正式发布而改变。请在[开发者论坛](https://discuss.ai.google.dev/)告诉我们你的需求。"
+ }
+}

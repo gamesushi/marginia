@@ -1,0 +1,306 @@
+{
+ "id": "2021261552222158955",
+ "title": "The two patterns by which agents connect sandboxes",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "TL;DR:"
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "- More and more agents need a workspace: a computer where they can run code, install packages, and access files. Sandboxes provide this."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "- There are two architecture patterns for integrating agents with sandboxes:\n\n- Pattern 1 (Agent IN Sandbox): Agent runs inside the sandbox, you communicate with it over the network. Benefits: mirrors local development, tight coupling between agent and environment.\n\n- Pattern 2 (Sandbox as Tool): Agent runs locally/on your server, calls sandbox remotely for execution. Benefits: easy to update agent logic, API keys stay outside sandbox, cleaner separation of concerns."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "- [deepagents](https://docs.langchain.com/oss/python/deepagents/overview) supports both patterns with simple configuration"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Thank you to Nuno Campos from Witan Labs, Tomas Beran and Mikayel Harutyunyan from E2B, Jonathan Wall from Runloop, and Ben Guo from Zo Computer for their review and comments."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "An increasing number of agents need a workspace - a computer where they can run code, install packages, and access files. That workspace needs to be isolated so the agent can't access your credentials, files, or network. Sandboxes provide this isolation by creating a boundary between the agent's environment and your host system. The question teams building these agents face isn't whether to use sandboxes - it's how to integrate them with their agent architecture."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "There are two common patterns based on where the agent runs: inside the sandbox or outside of it. Each pattern has different benefits and trade-offs."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Note: this post focuses on sandboxes that give agents a full 'computer’ - complete execution environments like Docker containers or VMs. We won't cover process-level sandboxes (like [bubblewrap](https://github.com/containers/bubblewrap)) or language-level sandboxes (like [Pyodide](https://pyodide.org/en/stable/))."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "## Pattern 1: Agent Runs IN Sandbox"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "In this pattern, the agent runs inside the sandbox. You communicate with it over the network."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "What this looks like in practice:"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "You build a Docker or VM image with your agent framework pre-installed, run it inside the sandbox, and connect from outside to send messages. The agent exposes an API endpoint (typically HTTP or WebSocket), and your application communicates with it across the sandbox boundary."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Benefits:"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "This pattern mirrors local development closely—if you run deepagents in your terminal locally, you run the same command in the sandbox. The agent has direct filesystem access and can modify its environment. This is useful when the agent and execution environment are tightly coupled, such as when the agent needs to interact with specific libraries or maintain complex environment state."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Trade-offs:"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Communication across the sandbox boundary requires infrastructure. Some providers handle this in their SDK—for example, agents like OpenCode run a server inside the sandbox, and providers like E2B can expose this through a clean API. If your provider doesn't offer this, you'll need to build the WebSocket or HTTP layer yourself, including session management and error handling."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "API keys must live inside the sandbox to allow the agent to make inference calls. This creates a potential security risk if the sandbox is compromised, whether through a vulnerability in the isolation technology or through prompt injection attacks that exfiltrate credentials. Note: we see providers like E2B and Runloop working on secret vault capabilities, which addresses this."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Updates require rebuilding the container image and redeploying, which can slow iteration cycles during development."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Another downside is that the sandbox must be resumed before the agent becomes active, which often requires extra logic."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "For those worried about protecting the IP of their agents, if your agent is running in the sandbox it becomes much easier to exfiltrate the entire code and prompts of the agent."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Nuno Campos from Witan Labs also points out another security risk: “I’d say another downside of agent in sandbox is that effectively no part of your agent can have more privileges than the bash tool does. E.g. imagine you want an agent that has a bash tool and a tool that can do web search or web fetch, then all the LLM generated code can do unlimited web fetches (which is a big security risk). If it’s sandbox as tool then you can have tools with more permissions than you give to llm generated code (which sounds very useful for many agents) trivially, as the security boundary is around the bash tool, not the whole agent.”"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "## Pattern 2: Sandbox as Tool"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "In this pattern, the agent runs on your machine or server. When it needs to execute code, it calls a remote sandbox via API."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "What this looks like in practice:"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Your agent runs locally (or on your server), and when it generates code that needs to execute, it calls out to a sandbox provider's API (like [E2B](https://e2b.dev/), [Modal](https://modal.com/), [Daytona](https://www.daytona.io/), or [Runloop](https://runloop.ai/)). The provider's SDK handles all the communication details. From your agent's perspective, the sandbox is just another tool."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "Benefits:"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "You can update agent code instantly without rebuilding container images, which speeds up iteration during development. API keys stay outside the sandbox—only execution happens in isolation. This provides cleaner separation of concerns: agent state (conversation history, reasoning chains, memory) lives where your agent runs, separate from the sandbox. This means sandbox failures don't lose your agent's state, and you can switch sandbox backends without affecting your agent's core logic."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Two other benefits of this option, as pointed out by Tomas Beran of E2B:"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "1. Having the option to run tasks in multiple remote sandboxes in parallel"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "1. Paying for sandboxes only when executing code, rather than for the whole process runtime."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Ben Guo adds a final point about the benefits of separating agent runtime from sandbox runtime: “We chose Pattern 2 for the reasons you mention, but also in preparation for a future where it makes sense to run the agent harness in a GPU machine – generally feels like the environment requirements will diverge between the persistent sandbox and the inference harness”"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Trade-offs:"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Network latency is the main downside. Each execution call crosses the network boundary. For workloads with many small executions, this can add up."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Many sandbox providers offer stateful sessions where variables, files, and installed packages persist across invocations within the same session. This can mitigate some of the latency concerns by reducing the number of round trips needed."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "## Choosing Between Patterns"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Choose Pattern 1 when:"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "- The agent and execution environment are tightly coupled (for example, the agent needs persistent access to specific libraries or complex environment state)"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "- You want production to mirror local development closely"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "- Your provider's SDK handles the communication layer for you"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Choose Pattern 2 when:"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "- You need to iterate quickly on agent logic during development"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "- You want to keep API keys outside the sandbox"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "- You prefer cleaner separation between agent state and execution environment"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "## Implementation Example"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "To make these patterns concrete, we'll show examples using [deepagents](https://docs.langchain.com/oss/python/deepagents/overview), an open-source agent framework with built-in sandbox support. Similar patterns apply to other agent frameworks."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Pattern 1: Agent IN Sandbox"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "For Pattern 1, first you build an image with your agent pre-installed:"
+  },
+  {
+   "i": 49,
+   "kind": "markdown",
+   "text": "```\nFROM python:3.11\nRUN pip install deepagents-cli\n```"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Then run it inside the sandbox. A complete implementation requires additional infrastructure to handle communication between your application and the agent inside the sandbox (WebSocket or HTTP server, session management, error handling). This is beyond the scope of this post, but we will have some follow up posts diving into this in more detail."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "Pattern 2: Sandbox as Tool"
+  },
+  {
+   "i": 52,
+   "kind": "markdown",
+   "text": "```python\nfrom daytona import Daytona\nfrom langchain_anthropic import ChatAnthropic\n\nfrom deepagents import create_deep_agent\nfrom langchain_daytona import DaytonaSandbox\n\n# Can also do this with E2B, Runloop, Modal\nsandbox = Daytona().create()\nbackend = DaytonaSandbox(sandbox=sandbox)\n\nagent = create_deep_agent(\n    model=ChatAnthropic(model=\"claude-sonnet-4-20250514\"),\n    system_prompt=\"You are a Python coding assistant with sandbox access.\",\n    backend=backend,\n)\n\nresult = agent.invoke(\n    {\n        \"messages\": [\n            {\n                \"role\": \"user\",\n                \"content\": \"Run a small python script\",\n            }\n        ]\n    }\n)\n\nsandbox.stop()\n```"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Here's what happens when this code runs:"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "1. The agent plans locally on your machine"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "1. It generates Python code to solve the problem"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "1. It calls the Runloop API, which executes the code in a remote sandbox"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "1. The sandbox returns the result"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "1. The agent sees the output and continues reasoning locally"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "## Conclusion"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Agents need to execute code in isolated environments for security. There are two architecture patterns: running the agent inside the sandbox (mirrors local development, tight coupling) or running it outside with the sandbox as a tool (easy updates, API keys stay secure). Each has different benefits and trade-offs depending on your needs."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "deepagents supports both patterns with simple configuration. [Try it out](https://github.com/langchain-ai/deepagents) to see which pattern works best for your use case."
+  }
+ ]
+}

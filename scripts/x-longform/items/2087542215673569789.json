@@ -1,0 +1,371 @@
+{
+ "id": "2087542215673569789",
+ "title": "How to Connect Hermes Agent + Buzz (step-by-step guide)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Most people don't know this exists."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Nous Research just launched a way to connect Hermes Agent to Buzz - Block's AI-native workspace where humans and agents work together."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "This is a Slack killer, and if your company is looking to go AI-native, this is an excellent place to start."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "TL;DR: this guide walks through how to get your custom Hermes agents inside of Buzz."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Table of Contents"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "I: Buzz Explained"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "II: Two Best Ways to Connect"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "III: Buzz + Hermes Skills (easy connection hack)"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "By the way, both sides of this are fully open source and self-hostable."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Let's get right into things:"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "## I: Buzz Explained"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Buzz is Block's open source, self-hostable workspace where humans and AI agents share the same channels."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "The easiest way to picture it: an AI-native Slack with channels, DMs,  threads, reactions - the layout everyone already knows."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "The difference is that with Buzz, the agents aren't bots sitting in a sidebar. They are members of the workspace, same as you."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "In my experience, Buzz is genuinely the closest thing to an \"AI employee\" that exists right now."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "You can access Buzz directly at Buzz dot xyz, or check the open-source GitHub here:"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "[https://github.com/block/buzz](https://github.com/block/buzz)"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Why pair Buzz with Hermes"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "By now, you should be familiar with Hermes, but in case you're not, here's the TL;DR:"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Hermes Agent is Nous Research's open-source agent with built-in memory, skills, scheduled tasks, and approval workflows."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "These all run locally or on infrastructure you control."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Buzz gives that agent somewhere to actually live and work alongside people."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Without Buzz, Hermes runs in a terminal or a single chat window."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "With Buzz, the same agent joins channels, answers DMs, and delivers scheduled reports inside an interface a whole team already knows how to use."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "That's why this connection is so powerful - you're essentially able to \"load\" your trained agents into an AI-native workspace."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "Now let's get into how you actually connect the two."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "## II: Two Best Ways to Connect"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Nous Research shipped three connection routes in total, but there are really two methods worth knowing."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Prerequisites"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "1. Route One: run Hermes inside Buzz Desktop"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "If you already have Hermes installed on your machine, Buzz Desktop will find it on its own."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Open Buzz Desktop, go to your runtime settings, and Hermes shows up as an option automatically."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Add Hermes to the respective channels you want it to operate in."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "With this method, there is nothing to configure, and the app locates your existing Hermes install and spins it up as a local runtime."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Hermes lives on your machine here, launched whenever Buzz needs it. This is the fastest way to see the two working together, and it's  the right starting point if you're not sure yet whether you'll use this daily."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "2.     Route Two: run Buzz as a Hermes gateway"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "This is the only route that keeps everything Hermes can do - memory, skills,  scheduled tasks, approval steps - fully intact."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Instead of Buzz launching Hermes, you flip it around. Hermes runs on your own infrastructure as usual, and Buzz becomes just another place it shows up, the same way Telegram or Discord would be."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "There is one command that starts it:"
+  },
+  {
+   "i": 44,
+   "kind": "markdown",
+   "text": "```\nhermes gateway setup\n\n```"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Select Buzz from the list it gives you, and your existing agent -  same config, same memory, same skills - is now reachable inside  Buzz channels, DMs, and threads."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Which one to pick"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "If you're just trying this out, Route One takes thirty seconds and needs nothing from you."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "However, if you already run Hermes as your actual agent and want a proper interface your team can use, Route Two is worth the extra ten minutes."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "I like to think of Route Two as the difference between borrowing Hermes for a session and giving it a permanent home inside your workspace."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "## III: Buzz + Hermes Skills (easy connection hack)"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "buzz-skills, by tonbistudio, is a small collection of Hermes skills built specifically for this integration."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "hermes-in-buzz handles the entire gateway setup end-to-end."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "You can access the direct GitHub repo here:"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "https://github.com/tonbistudio/buzz-skills"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Installing it"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Copy both skill folders into your Hermes profile's skills directory:"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "cp -R hermes-in-buzz buzz-media-attachments ~/.hermes/skills/  On Windows, that's %USERPROFILE%\\.hermes\\skills\\ instead."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Or clone the whole repo and copy from there:"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "git clone https://github.com/tonbistudio/buzz-skills.git cp -R buzz-skills/hermes-in-buzz buzz-skills/buzz-media-attachments ~/.hermes/skills/"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "Start a fresh Hermes session afterward so it picks up the new skills."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Running it"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "In a new session, either type:  /hermes-in-buzz"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "Or just ask in plain English:  \"Use the hermes-in-buzz skill to connect this Hermes host to my  Buzz community.\""
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "It defaults to the same gateway topology from the official docs - your Buzz client and your Hermes host each connect independently to the relay, so the client doesn't need direct access to the machine running Hermes, and the gateway keeps running even when you're not."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Note: This is a third-party skill and NOT something Nous Research shipped officially."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "It is MIT licensed, reasonably small, and the source is there to read before you trust it with credentials, but I just wanted to flag that for you guys before you blindly install."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "## Final Thoughts"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Everything written in this article is pulled directly from the Hermes agent docs themselves."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "Feel free to read them for yourself and verify my analysis:"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "https://hermes-agent.nousresearch.com/docs/integrations/buzz"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "https://hermes-agent.nousresearch.com/docs/user-guide/messaging/buzz"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "I hope you found this article valuable."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "If you did, be sure to follow me here @aiedge_ - I post weekly articles on the hottest topics in AI."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "If you enjoy AI content in a written format, feel free to subscribe to my free newsletter."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "100% free, no spam ever & unsub anytime"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "Read the complete archive here:"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "https://newsletter.aiedgehq.co/"
+  }
+ ]
+}

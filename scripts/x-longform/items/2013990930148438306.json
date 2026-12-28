@@ -1,0 +1,576 @@
+{
+ "id": "2013990930148438306",
+ "title": "MiniMax M2.1: Post-Training Experience and Insights for Agent Models",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "## Model Overview"
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "M2.1 is the latest flagship open-source model released last month, built upon further post-training optimization over the previous M2 generation. It adopts a Mixture-of-Experts (MoE) architecture, with approximately 230B total parameters and ~10B activated parameters."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "In Agent scenarios, M2.1 demonstrates excellent usability. Even with a relatively small number of activated parameters, it maintains high inference efficiency and strong performance, offering stable and production-ready engineering capabilities for a wide range of real-world applications."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "## 1. Agentic Data Synthesis"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "We begin with data synthesis, which can be roughly divided into three categories:"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "- Real-data-driven synthesis: SWE Scaling"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "- Expert-driven synthesis: AppDev"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "- Virtual long-horizon task synthesis: WebExplorer"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "The first two primarily target coding scenarios, while the last focuses on more general-purpose search tasks."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "1.1 Real-Data-Driven Synthesis: SWE Scaling"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "At the core of SWE Scaling is data scaling for software engineering scenarios. We leverage GitHub, an enormous and well-structured data source, to synthesize a wide variety of verifiable tasks. With such tasks, we can effectively perform rejection sampling, construct SFT datasets, or conduct RL, all on a solid data foundation."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Data Pipeline Overview"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "The raw data source consists of GitHub Pull Requests (PRs) and Commits. We first apply quality filtering—simple rules include selecting PRs that were eventually merged, along with additional criteria such as the presence of relevant test cases."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "The next and most critical step is constructing a runnable Docker environment for each PR."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Environment construction is non-trivial. The common approach today is to let an Agent iteratively build the environment in a code sandbox, equipped with tools that allow it to repeatedly attempt builds and self-correct based on build results."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Ideally, this process would be fully automated, but in practice, it is not yet perfect. For certain languages or library versions, environments may fail to build reliably. In such cases, expert knowledge is required to optimize the Agent’s execution flow, this can be seen as injecting skills into the Agent."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Once completed, we obtain a runnable virtual Docker environment for each PR."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "PR Tagging and Task Diversification"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Next, we perform tagging and routing on PRs. PRs contain diverse data types—bug fixes, feature additions, performance optimizations, test construction or refactoring, and dozens of other categories."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Routing is necessary because different PR types require different downstream treatment."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Bug Fix Example"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "For standard bug-fix scenarios, we extract F2P (Fail-to-Pass) and P2P (Pass-to-Pass) test cases. If a golden patch passes these tests, the data is considered valid. We then let the model act as an Agent to fix the bug in a sandbox and verify correctness using both F2P and P2P tests."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "P2P tests are particularly important to ensure that no new bugs are introduced during the fix."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Feature Addition and Performance Optimization"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "For feature additions, traditional F2P/P2P logic may not apply, since tests often depend on newly introduced code (e.g., function signatures). Instead, we focus on extracting newly added test points and ensuring the golden patch passes them."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "For performance optimization, there is no bug-fixing process. In such cases, we extract P2P tests that can verify stable and significant performance differences before and after the optimization."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "Different PR types naturally require different handling strategies."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Model-Based Validation"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Even in basic bug-fix scenarios, raw GitHub PRs are not always well-structured, and test cases may not fully cover the described issue. This can lead to situations where a bug is impossible to fix purely based on the problem description."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "To address this, we use the model itself to validate consistency between test cases and problem descriptions. If key information is missing, the model augments the original description to make it a self-contained and solvable problem."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Task Transformations and Augmentation"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "For the same PR or issue, there are many ways to reuse the data:"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "- Inject additional bugs"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "- Merge adjacent commits or PRs to increase difficulty (similar to SWE-smith)"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "- Convert BugFix tasks into SWE-Test tasks"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "In the SWE-Test formulation, the task is inverted: the model must write a test case that fails before applying the patch and passes after, requiring strong test-writing capability while remaining verifiable and task-equivalent."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "We can also construct code review tasks, which do not necessarily require a runnable environment. The model performs static analysis, reviews code changes, and identifies issues. Consistency can be verified using another LLM, making such tasks approximately verifiable while offering greater diversity."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Final SWE Dataset"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Ultimately, we obtain SWE-style datasets that include:"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "- Original problem descriptions"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "- Fully verifiable rewards based on test cases"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "- Runnable Docker environments"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "These datasets are used for both SFT and RL. For SFT, we apply multi-scaffold rejection sampling to improve generalization. For RL, multi-scaffold training is essential because different scaffolds introduce different context management and execution logic. Training on a single scaffold (e.g., a simple ReAct loop) severely limits generalization."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "A summary of the core idea behind the SWE data: building agent-driven automated data pipelines based on raw GitHub data to produce diverse, verifiable SWE-style datasets and environments."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Scaling Results"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "As of M2.1, SWE scaling covers:"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "- 10+ major programming languages"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "- A wide variety of coding tasks and scenarios:"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "- 10,000+ runnable PRs"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "- 140,000+ variable tasks"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "On benchmarks such as Multi-SWE and SWE-bench, M2.1 significantly outperforms M2, especially in multilingual settings. Performance remains stable across different scaffolds, demonstrating strong adaptability."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "1.2 Expert-Driven Data Synthesis: AppDev"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "We divide coding into two categories:"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "- SWE: tasks within existing repositories with fixed verification"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "- AppDev: full-stack application development from scratch"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "AppDev differs fundamentally from SWE because test cases cannot be fully predefined. As a result, its reward structure is entirely different."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Expert-in-the-Loop"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "AppDev heavily relies on experts-in-the-loop. Internal specialists in frontend, backend, Android, and iOS development help design prompts, meta-queries, and rubric-based rewards, which cannot be fully automated."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Experts also inject best practices through system prompts. During training, the system prompts can be omitted in the training data, thereby distilling expert heuristics into the model's default behavior."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "Verification uses Agent-as-a-Verifier: the Agent deploys the app in a sandbox, interacts with it via tools such as Playwright, and scores performance against rubrics. Unlike LLM-as-a-judge, this requires multi-step tool-based interaction."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "M2.1 currently ranks #1 among open-source models on the Hot Arena leaderboard. We also built an internal benchmark called VIBE Arena, which will be introduced in more detail later."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "1.3 Synthetic Long-Horizon Task Generation: WebExplorer"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Beyond coding agents, we also focus on general-purpose agent scenarios, with search as a foundational capability."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "Our work “Explore and Evolve for Training Long-Horizon Web Agents” (available on arXiv) proposes a two-step approach:"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Exploration: Agents freely explore the web to construct information-rich seed questions."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Evolution: Queries are iteratively evolved to increase complexity."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Example"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "Starting from a seed like “Brazil national football team”, the Agent discovers the 1950 World Cup, the Maracanazo Blow, referee George Reader, his later role as an English club chairman, and the 1976 FA Cup final, which was won by Bobby Stoke's goal."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "In the final stage, the model synthesizes clues gathered along the search trajectory to generate an information-rich initial query. Although this query contains a large amount of information, it still has clear entry points for retrieval. The evolution strategies include removal, obfuscation, and substitution. For example:"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "- Converting specific match details into a vague description such as “a World Cup with a unique format and no knockout stage”；"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "- Replacing salient information like “defeating Manchester United in the FA Cup” with “leading a second-division club to victory over a top-tier powerhouse”, thereby increasing retrieval difficulty；"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "- Removing easily searchable facts, such as a player’s age at the time of death, which can be readily found on Wiki."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "The evolved query is ultimately far more complex than the original question and lacks obvious retrieval entry points, requiring the model to explore step by step based on the available clues."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "The evaluation criterion for this type of long-horizon task synthesis is the average number of reasoning turns required to solve a problem. The original questions require approximately 7.9 turns on average, while the evolved versions increase this to 9.9 turns. This strategy has been deployed in M2.1."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "On the BrowsComp leaderboard, M2.1 achieves performance close to GPT-4.5’s SOTA metrics, particularly when Context Management is enabled. Context Management is currently the dominant approach for Search Agents: during evaluation, the context is continuously cleared to keep it concise and uncluttered, enabling the model to sustain effective Test-time Scaling."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "## 2. Agentic RL Framework and Algorithms"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "Forge"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "We use an internally developed framework, Forge, which was designed for Agent-centric scenarios from the very beginning of M2 development. One of Forge’s key features is its support for running reinforcement learning over arbitrary Agent scaffolds."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "Integrating with Forge only requires implementing four interfaces:"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "- agent_reprocess: preprocessing (initialization)"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "- agent_run: execution"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "- agent_postprocess: postprocessing"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "- calculate_reward: reward computation"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "For example, even black-box Agents that are available only as binary executables can be integrated. During Agent execution, the Agent’s base URL is redirected to Forge’s internal inference engine service. This engine currently supports both the internal inference framework and SGLang. After redirection, all logs generated during the Agent’s execution loop are persisted on the inference server."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "A Data Coordinator then post-processes these logs to extract Sub-agent trajectories. To further improve training efficiency, the framework performs intelligent prefix merging over trajectories."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "CISPO"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "From an algorithmic perspective, up through the M2.1 stage, the core reinforcement learning (RL) algorithm has largely continued to rely on CISPO, which was originally proposed in the MiniMax M1 paper. In M1, two key aspects were emphasized: first, the importance sampling truncation design inherent to CISPO itself; and second, a fix targeting FP32 precision issues identified at the time."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "The first part concerns the objective function of CISPO. Conceptually, it can be understood as being very similar to the REINFORCE objective. In essence, it is a REINFORCE-style objective augmented with importance sampling corrections for the off-policy setting. The key modification introduced by CISPO is that it applies clipping to the importance sampling weights—that is, the scalar weighting factors. In practice, this clipping typically imposes an upper bound, ensuring that gradients do not become excessively large. Fundamentally, this mechanism serves to control the magnitude of gradient updates."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "CISPO was originally designed during a period when many teams were reproducing the R1-ZERO pipeline (including ByteDance’s DAPO). During our reproduction efforts, we made a critical observation: throughout RL training, certain tokens were consistently filtered out by PPO’s clipping mechanism. Once clipped, these tokens effectively lost their gradients permanently. Empirical analysis showed that such tokens were often discourse or transition words, such as “wait”. This implies that PPO-style clipping can prevent a large number of tokens from ever emerging through training."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "In this context, DAPO’s approach was to increase the upper bound of PPO clipping. By contrast, the CISPO approach aims to allow all tokens to receive gradients, while controlling the importance-sampling weighting coefficients instead. Although this introduces some bias, it significantly reduces the overall variance of the optimization process."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "When we completed early-stage experiments on smaller models and migrated RL training to the larger MiniMax M1 model, we observed that the overall reward barely increased. After logging and comparing the training-time and inference-time probabilities, we found clear piecewise horizontal segments, and the correlation between them was much lower than that observed in dense models. Further layer-by-layer debugging by the inference team revealed that the numerical precision of the prediction layer, namely the LLM _head, was critical. After restoring this layer to FP32 precision, training–inference consistency improved substantially, enabling stable and sustained training gains."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "Moving into the M2 generation, the primary change was the transition to an agentic RL setting involving multi-turn tool usage. These tool calls inherently introduce noise from the external environment, making execution trajectories more extreme, more off-policy, or prone to anomalous statistics."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "Under these conditions, we incorporated several major techniques proposed by the broader community, including multiple importance sampling (MIS) and PPO-based trajectory filtering. The core idea is to filter out trajectories with anomalous statistics that lie in the long-tail distribution, thereby preventing excessive gradient fluctuations and ensuring the overall stability of RL training."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "This figure is adapted from a figure in Meta’s paper “The Art of Scaling Reinforcement Learning Compute for LLMs.” In that work, the authors conducted a fairly systematic set of experimental comparisons, and their conclusions are largely consistent with ours."
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "The experiments show that the CISPO algorithm performs exceptionally well throughout the scaling process, both in terms of convergence speed and the final convergence ceiling. The left portion of the figure illustrates the effect of CISPO’s importance sampling trick, while the right portion highlights the gains brought by fixing FP32 precision issues."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "Overall, the experimental evaluation in this paper is very thorough. For those interested in reinforcement learning (RL), I strongly recommend taking a look at it."
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "## 3. Agent Evaluation"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "Next, I’d like to introduce three benchmarks that we released alongside M2.1:"
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "- VIBE: Visual & Interactive Benchmark for Execution in Application Development"
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "- SWE-Review"
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "- OctoCodingBench"
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "At present, the VIBE dataset has been open-sourced on Hugging Face. However, its infrastructure is not yet fully ready, and we are actively working to complete it."
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "VIBE"
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "Let’s start with VIBE, which targets the AppDev (application development) scenario. Due to the lack of existing leaderboards that effectively measure performance in this domain, we built this benchmark ourselves. It covers a wide range of settings, including frontend development, simulated Android, iOS, and backend tasks. Compared to M2, M2.1 shows substantial improvements on this benchmark."
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "For verification, we adopt an Agent-as-a-Verifier approach, in which an agent executes tasks directly in a real environment. The reward signal consists of three dimensions:"
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "Execution level: verifying whether the code compiles and runs successfully;"
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "Interaction level: interacting with tools and user interfaces to assess whether the business logic is correct;"
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "Visual level: scoring based on aesthetic criteria. Although this dimension is inherently subjective, we focus on standards with high inter-rater consistency."
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "Compared to traditional LLM-as-a-Judge methods that rely solely on static screenshots for evaluation, Agent-based verification enables dynamic interaction, providing a more comprehensive view of bugs and implementation flaws."
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "SWE-Revier & OctoBench"
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "The other two benchmarks are SWE-Review and OctoBench."
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "SWE-Review targets review scenarios within the development pipeline. It is designed as a benchmark suite covering multiple programming languages and diverse use cases, with metrics that jointly consider recall and hallucination rate."
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "OctoBench evaluates an agent’s instruction-following capability in agentic settings. Unlike traditional instruction-following (IF) leaderboards, where instructions typically originate only from the user or system prompts, instructions in agent-based scenarios may also come from system reminders, Claude.md files, or tool schemas. OctoBench is developed in-house and employs checklist-based, rubric-driven scoring to perform the evaluation."
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "Finally, regarding this metric: compared to M2, M2.1 shows a notable overall improvement as a result of several targeted optimizations, including gains on SWE-Review and OctoBench in terms of instruction-following performance."
+  }
+ ]
+}

@@ -1,0 +1,641 @@
+{
+ "id": "2038147123074482289",
+ "title": "How To Set Up Your Own AI Agent On Android",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "I turned my Android phone into a 24/7 AI agent server."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Zero new hardware. Zero setup cost."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Here's the full setup 👇"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "REQUIREMENTS\nCan YOUR android phone handle this?"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Minimum specs:"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "- Android 7.0+ (most phones from 2017+)"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "- 4GB RAM (6GB+ recommended)"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- 5GB free storage"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- ARM64 processor (nearly all modern phones)"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Works on old flagships or budget phones."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "That old phone collecting dust in your drawer? Perfect candidate."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "IDEAL SETUP\nIdeal setup for 24/7 uptime:"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "- Dedicated old phone (not your daily driver)"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "- Always plugged in"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "- Stable WiFi / interner"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "- USB-C to MacBook for initial setup only"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "But you CAN run it on your main phone too."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "The agent runs in background. You text, browse, use apps normally."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "CONTEXT\nWhy Android?"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Your phone is already a pocket Linux server:"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "- ARM processor"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "- 24/7 uptime on WiFi"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "- Battery backup built in"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "With Termux + OpenClaw, your agent can:"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "- Execute shell commands"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "- Read/write files"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "- Run custom scripts"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "- Learn new skills"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "No cloud. You own everything."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "CORE STEP 1 - TERMUX\nStep 1: Install Termux correctly"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "⚠️ Use F-Droid — NOT the Play Store version (it's abandoned and unmaintained)"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "f-droid.org → search Termux → install"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Then open Termux and run:"
+  },
+  {
+   "i": 40,
+   "kind": "markdown",
+   "text": "```shell\npkg update && pkg upgrade -y\npkg install nodejs python git\n\n```"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Optional (gives agent access to phone sensors, clipboard, notifications):"
+  },
+  {
+   "i": 43,
+   "kind": "markdown",
+   "text": "```shell\npkg install termux-api\n```"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "ADB BRIDGE\nStep 2: Connect Mac to phone using type-c cable"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "On Android:\nSettings → About Phone → tap Build Number 7x\n→ Developer Options → USB Debugging: ON"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "On Mac:"
+  },
+  {
+   "i": 49,
+   "kind": "markdown",
+   "text": "```shell\nbrew install android-platform-tools\nadb devices\nadb forward tcp:8022 tcp:8022\n\n```"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "In Termux:"
+  },
+  {
+   "i": 51,
+   "kind": "markdown",
+   "text": "```shell\npasswd\nsshd\n```"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "From Mac:"
+  },
+  {
+   "i": 53,
+   "kind": "markdown",
+   "text": "```shell\nssh localhost -p 8022\n```"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "You're in."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "ALTERNATIVELY"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "you can run this prompt on your claude code and connect your android to your macbook with USB"
+  },
+  {
+   "i": 58,
+   "kind": "markdown",
+   "text": "```\nI want to deploy OpenClaw on my Android phone connected via USB.\n\nMy phone: Android 15, 4GB RAM, Tecno device (build M8102b_tevau).\n\nTasks in order:\n\nVerify ADB can see my phone (run adb devices)\nCheck if Termux is installed, if not guide me to install it from f-droid.org/packages/com.termux/\nPush the battery optimization steps via ADB\nInstall Node.js 22+ and OpenClaw inside Termux via ADB shell\nRun openclaw onboard with my credentials (ask me for API key and bot token when needed)\nSet up wake lock and nohup background process\nTest that the Telegram bot responds\nAsk for my permission before each phase. Ask for credentials only when you actually need them, not upfront.\n```"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "PICKING MODELS\nStep 3: Pick your AI provider"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Instead of $20/month per service, use pay-per-token APIs:"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "- OpenRouter — one key for GPT-4, Claude, Gemini, Llama, 100+ models"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "- Or direct: Anthropic, Google, xAI — all supported"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "I spend ~$5/month running my agent daily."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "One API key. All the models. No subscriptions."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "CORE AGENT SETUP"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Step 4: Install the agent"
+  },
+  {
+   "i": 69,
+   "kind": "markdown",
+   "text": "```shell\nnpm install -g openclaw\n```"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Store your key securely:"
+  },
+  {
+   "i": 71,
+   "kind": "markdown",
+   "text": "```shell\nmkdir -p ~/.openclaw\necho 'OPENROUTER_API_KEY=sk-or-...' > ~/.openclaw/.env\nchmod 600 ~/.openclaw/.env\n```"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Start it:"
+  },
+  {
+   "i": 73,
+   "kind": "markdown",
+   "text": "```shell\nset -a && source ~/.openclaw/.env && set +a\nopenclaw gateway\n```"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "Agent is live. Check logs:"
+  },
+  {
+   "i": 75,
+   "kind": "markdown",
+   "text": "```shell\ntail -f ~/openclaw.log\n```"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "CORE SKILLS\nStep 5: Give it skills"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "Skills = specialized abilities your agent loads automatically"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Create: ~/.openclaw/skills/your-skill/"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "Each skill has:"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "- SKILL.md — when to trigger it + instructions"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "- scripts/ — automation code"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "Examples people build:"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "- Morning briefings"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "- Web search"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "- Tweet drafting"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "- Git auto-commits"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "The agent reads and uses them without being told."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "SECURITY\nStep 6: Lock it down (don't skip)"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "In your openclaw config:"
+  },
+  {
+   "i": 94,
+   "kind": "markdown",
+   "text": "```\nexec:\n  security: allowlist\n  allowlist:\n    - git\n    - python\n    - node\n```"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "Rules:"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "- API keys go in .env files only (chmod 600) — never hardcoded"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "- SSH keys instead of passwords"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "- Agent asks before external actions"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "- Isolate your workspace directory"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "One exposed key = game over."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "DAILY DRIVER\n\"Can I still use my phone while the agent runs?\""
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "Yes."
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "Termux runs fully in background. Text, call, browse, lock the screen — agent keeps running."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "Two things to set up first:"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "1. Tap Termux notification → \"Acquire Wakelock\""
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "1. Settings → Apps → Termux → Battery → Unrestricted"
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "Android won't kill it after that."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "TELEGRAM\n\"How do I talk to my agent remotely?\""
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "Connect it to Telegram."
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "OpenClaw has built-in Telegram support. Create a bot via @BotFather, add the token to your config, done."
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "Old Android sits in the corner.\nYou message it from your main phone, laptop, anywhere in the world."
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "No extra apps. Just Telegram."
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "TROUBLESHOOTING \nProblem: Agent dies when phone sleeps"
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "Fix (do all four):"
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "1. Tap Termux notification → \"Acquire Wakelock\""
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "1. Settings → Apps → Termux → Battery → Unrestricted"
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "1. Settings → Battery → Disable Adaptive Battery"
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "1. Developer Options → \"Stay awake while charging\""
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "Android's RAM management is aggressive. These four steps together stop it from killing your agent."
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "TROUBLESHOOTING 2\nProblem: SSH connection drops randomly"
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "to fix, do this in termux terminal to keep your sshd alive"
+  },
+  {
+   "i": 128,
+   "kind": "markdown",
+   "text": "```shell\necho \"sshd\" >> ~/.bashrc\n```"
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "on your Mac:"
+  },
+  {
+   "i": 130,
+   "kind": "markdown",
+   "text": "```\nHost android\n  HostName localhost\n  Port 8022\n  ServerAliveInterval 60\n  ServerAliveCountMax 3\n```"
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "This keeps connection alive every 60s."
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "ANOTHER TROUBLESHOOTING \nProblem: Android kills Termux when it's not in focus"
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "Three fixes:"
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "1. Lock it in recents — hold the app card → tap the lock icon"
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "1. Install Termux:Boot from F-Droid"
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "1. Create an auto-start script:"
+  },
+  {
+   "i": 138,
+   "kind": "markdown",
+   "text": "```shell\nmkdir -p ~/.termux/boot\necho 'source ~/.openclaw/.env && openclaw gateway' \\\n  > ~/.termux/boot/start.sh\nchmod +x ~/.termux/boot/start.sh\n```"
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "Now it survives reboots automatically."
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "TROUBLESHOOTING \nProblem: \"Command not found\" after restart"
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "Env vars don't persist across sessions by default."
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "Fix — your startup script should always load keys first:"
+  },
+  {
+   "i": 146,
+   "kind": "markdown",
+   "text": "```shell\nset -a\nsource ~/.openclaw/.env\nset +a\nopenclaw gateway\n```"
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "Never put API keys in ~/.bashrc directly — env file + chmod 600 only."
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "Slow responses? Switch model in config to claude-3-haiku or Kimi or gemini-flash. Cheaper and faster."
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "TL;DR"
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "📱 Any Android 7+ phone, 4GB RAM\n🔌 ADB bridge — one-time Mac setup\n🤖 OpenClaw + OpenRouter = full agent stack\n💬 Telegram = remote access from anywhere\n🔒 Allowlist + .env = nothing leaks\n🔧 Wakelock + boot script = true 24/7"
+  },
+  {
+   "i": 153,
+   "kind": "text",
+   "text": "Bookmark this thread to never lose it."
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "Your android phone is now a private AI server."
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "Repost to help someone escape $20/month AI subscriptions jail 🔁"
+  }
+ ]
+}

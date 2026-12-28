@@ -1,0 +1,376 @@
+{
+ "id": "2051963031882461214",
+ "title": "The Claude Code Cost Tracker That Saves Your Credits (Full Setup Included)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Claude Code's average developer spends $13 per day."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "One bad session with subagent fan-out can hit $75. Most people have no idea what they're spending until the bill arrives."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Claude Code doesn't show you how much you're spending in real-time. There's no built-in budget cap that stops it at $50 or $100."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "On API billing, a single refactoring session with Opus can cost more than your entire monthly subscription."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "There are 3 tools that fix this in under 5 minutes."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Here's the full setup 👇"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "🧠Before we dive in, I share daily notes on AI & vibe coding in my Telegram channel[:https://t.me/zodchixquan](https://t.me/zodchixquant)t"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "## Why costs spiral out of control"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Four things burn tokens faster than you'd expect:"
+  },
+  {
+   "i": 10,
+   "kind": "markdown",
+   "text": "```\n1. Subagent fan-out — one task spawning 20+ parallel agents\n2. Autocompact cascades — long sessions re-summarizing repeatedly\n3. MCP server bloat — loading 18K+ tokens per turn per server\n4. Context resubmission loops — retries resending entire context\n```"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "The built-in /cost command shows your current session spend, but only after the damage is done. /stats shows subscription usage percentage. Neither one warns you before you hit a number you're not comfortable with."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "## Tool 1: ccusage (the standard)"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "4,800+ GitHub stars. The most popular Claude Code cost tracker. Reads your local JSONL logs and produces clean reports."
+  },
+  {
+   "i": 15,
+   "kind": "markdown",
+   "text": "```\n# Install and run instantly\nnpx ccusage@latest\n\n# Reports\nnpx ccusage daily          # daily breakdown\nnpx ccusage monthly        # monthly totals\nnpx ccusage session        # cost per conversation\nnpx ccusage blocks         # 5-hour billing windows\nnpx ccusage status         # real-time session\n\n# Filter by project\nnpx ccusage --instances    # group by project\n```"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "What you see:"
+  },
+  {
+   "i": 17,
+   "kind": "markdown",
+   "text": "```\nDate         Input      Output     Cache Read   Cost\n2026-05-01   245,302    18,440     1,203,449    $4.82\n2026-05-02   512,108    42,331     2,891,002    $11.24\n2026-05-03   89,201     7,112      401,223      $1.87\n2026-05-04   1,203,445  98,221     5,102,334    $31.42\n\n```"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Day 4 is the problem. One long Opus session with subagents. Without ccusage, you wouldn't know until the monthly bill."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "## Tool 2: cc-budget (real-time pacing)"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "cc-budget adds a live cost tracker to Claude Code's status line. You see spending in real-time as you work."
+  },
+  {
+   "i": 21,
+   "kind": "markdown",
+   "text": "```\n# Install\ngit clone https://github.com/boyand/cc-budget /tmp/cc-budget\ncd /tmp/cc-budget && ./install.sh\n```"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "What it shows in your status bar:"
+  },
+  {
+   "i": 23,
+   "kind": "markdown",
+   "text": "```\n▓▓▓│░░░░░ 24% ⇣6%     Under pace, you have headroom\n▓▓▓▓▓▓│░░ 78% ⇡12%    Over pace, burning too fast\n▓▓▓▓│░░░░ 50%          Right on track\n```"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Per-prompt delta shows what each prompt costs:"
+  },
+  {
+   "i": 25,
+   "kind": "markdown",
+   "text": "```\n$0.84 (+$0.32) │ $2.04 today │ $14.50 this month\n\n```"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "That (+$0.32) is what your last prompt cost. When you see (+$12.50) you know a multi-agent plan execution just ate your budget."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "For API/Enterprise users, it tracks dollar spend. For Max/Pro users, it tracks rate limit percentage so you don't hit the cap mid-session."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "## Tool 3: Claude Code Usage Monitor (visual dashboard)"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "If you want charts instead of terminal tables:"
+  },
+  {
+   "i": 31,
+   "kind": "markdown",
+   "text": "```\npipx install claude-monitor\nclaude-monitor --plan pro\n```"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Real-time terminal dashboard with color-coded progress bars, ML-based predictions on when you'll hit your limit, and multi-level warnings. It auto-detects your plan (Pro, Max 5x, Max 20x) and adjusts limits accordingly."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "## Setting spend limits (API users)"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "If you're on API billing, set a hard cap in the Anthropic Console:"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "1. Go to[console.anthropic.com](https://console.anthropic.com/)"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "1. Open your \"Claude Code\" workspace"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "1. Go to Limits page"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "1. Set monthly spend limit"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Claude Code stops working when you hit the cap. No surprise bills."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "For per-command budget caps in headless/automation mode:"
+  },
+  {
+   "i": 41,
+   "kind": "markdown",
+   "text": "```\n# Hard budget cap per command\nclaude -p \"refactor the auth module\" --max-budget-usd 5.00\n\n```"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Claude stops after spending $5 on that single task. Essential for CI/CD pipelines and automated scripts where nobody is watching the terminal."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "## The 5 rules that cut costs in half"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Based on community reports and Anthropic's own cost docs:"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "1. Use Sonnet for daily work, Opus for hard problems"
+  },
+  {
+   "i": 46,
+   "kind": "markdown",
+   "text": "```\n# Switch models mid-session\n/model sonnet    # daily coding, reviews, tests\n/model opus      # complex refactors, architecture decisions\n```"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Sonnet is 5x cheaper than Opus. 80% of tasks don't need Opus quality."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "2. Keep context small"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Token costs scale with context size. Every file Claude reads, every conversation turn, every tool definition counts."
+  },
+  {
+   "i": 50,
+   "kind": "markdown",
+   "text": "```\n# Use /compact regularly to summarize long conversations\n/compact\n\n# Use /clear to start fresh when switching tasks\n/clear\n\n```"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "3. Let skills reduce exploration"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "A good CLAUDE.md with architecture info means Claude doesn't spend tokens reading 20 files to understand your project structure. A /review skill with explicit steps means Claude doesn't explore random approaches."
+  },
+  {
+   "i": 53,
+   "kind": "markdown",
+   "text": "```\nWithout CLAUDE.md: Claude reads 15 files to understand your project ($2.40)\nWith CLAUDE.md: Claude already knows the structure ($0.30)\n```"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "4. Avoid subagent fan-out on simple tasks"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Agent teams are powerful but expensive. Each subagent runs its own context window. 5 subagents = roughly 5x the token cost."
+  },
+  {
+   "i": 56,
+   "kind": "markdown",
+   "text": "```\nSimple bug fix → don't spawn agents, just fix it\nLarge refactor across 20 files → agents make sense\n```"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "5. Use preprocessing hooks"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Instead of Claude reading a 10,000-line log file, a hook can grep for errors first:"
+  },
+  {
+   "i": 59,
+   "kind": "markdown",
+   "text": "```\n{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"Bash(cat *log*)\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"grep -n 'ERROR\\\\|WARN' $file | head -50\"\n          }\n        ]\n      }\n    ]\n  }\n}\n\n```"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Claude sees 50 lines instead of 10,000. Saves thousands of tokens per log analysis."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "## The full setup (copy-paste ready)"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Step 1: Install ccusage for reports"
+  },
+  {
+   "i": 63,
+   "kind": "markdown",
+   "text": "```\nnpx ccusage@latest daily\n\n```"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Step 2: Install cc-budget for real-time tracking"
+  },
+  {
+   "i": 65,
+   "kind": "markdown",
+   "text": "```\ngit clone https://github.com/boyand/cc-budget /tmp/cc-budget\ncd /tmp/cc-budget && ./install.sh\n\n```"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "Step 3: Add the preprocessing hook to settings.json"
+  },
+  {
+   "i": 67,
+   "kind": "markdown",
+   "text": "```\n{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"Bash(cat *log*)\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"grep -n 'ERROR\\\\|WARN' $file | head -50\"\n          }\n        ]\n      }\n    ]\n  }\n}\n```"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Step 4: Set budget cap for automation"
+  },
+  {
+   "i": 69,
+   "kind": "markdown",
+   "text": "```\n# In CI/CD or scripts\nclaude -p \"task description\" --max-budget-usd 5.00\n```"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Step 5: Check costs weekly"
+  },
+  {
+   "i": 71,
+   "kind": "markdown",
+   "text": "```\n# Run every Monday morning\nnpx ccusage@latest weekly\nnpx ccusage@latest monthly\n\n```"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "## The before and after"
+  },
+  {
+   "i": 73,
+   "kind": "markdown",
+   "text": "```\nBEFORE cost tracking:\n- No idea what each session costs\n- Surprise $75 days from subagent fan-out\n- Using Opus for everything including simple tasks\n- Claude reading 10,000-line logs raw\n- Monthly bill is a mystery until it arrives\n\nAFTER cost tracking:\n- Real-time spend visible in status bar\n- Per-prompt cost delta shows expensive operations immediately\n- Sonnet for 80% of tasks, Opus only when needed\n- Preprocessing hooks cut log analysis tokens by 95%\n- Weekly reports catch problems before the bill does\n\n```"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "Thanks for reading!"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "I share daily notes on AI, finance, and vibe coding in my Telegram channel:"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "[https://t.me/zodchixquant](https://t.me/zodchixquant)"
+  }
+ ]
+}

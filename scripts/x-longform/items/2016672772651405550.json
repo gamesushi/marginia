@@ -1,0 +1,321 @@
+{
+ "id": "2016672772651405550",
+ "title": "I Installed Moltbot. Most Of What You're Seeing On X Is Overhyped.",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Moltbot is a cool piece of open source technology with a bright future. But most of the use cases people are hyping can be done natively through Claude in less time, with better security, and without spinning up a separate server."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Here’s exactly what you need to know about Moltbot."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "## What Moltbot Actually Does"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Moltbot (formerly Clawdbot, renamed after Anthropic sent a trademark request) is an open source AI assistant created by Peter Steinberger. You don’t need a mac mini to run it, but it does run on your own machine or a VPS, connects to messaging apps like Telegram, WhatsApp, and Discord, and uses Claude or GPT as the underlying model (based on your selection.)"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "The core value proposition: text your AI assistant like you'd text a friend, and it executes tasks on your computer. This can be for file management, email processing, calendar scheduling and other basic use cases."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Full respect to Steinberger for building this and open sourcing it, because the engineering is strong and the vision of a locally-run AI assistant that you fully control is genuinely compelling."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "But the use cases I keep seeing people hype don’t hold up to scrutiny."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "## The Use Cases That Made Me Skeptical"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Someone posted about using Moltbot to schedule a 4pm meeting with a client, and another person showed it making restaurant reservations. People are genuinely losing their minds over calendar management and email sorting."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "But scheduling a meeting takes about 30 seconds on your phone. The time spent setting up Moltbot, configuring the skills, connecting the messaging channel, and troubleshooting the inevitable issues far exceeds the time you'd spend just doing the task manually, even at scale."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "You're trading 20 minutes of setup for 30 seconds of execution on tasks you could have done yourself while waiting for your coffee."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "The impressive-sounding examples, rebuilding websites via Telegram, clearing 10,000 emails, complex multi-step automations, those came from developers who already knew what they were doing. Like Dave Kiss rebuilding his site via Telegram makes sense because Dave Kiss is a developer who understands web architecture, DNS, and deployment pipelines. He was issuing commands to an AI that executed what he already knew how to do. That's a different value proposition than \"install this and your life is automated.\""
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "## Claude Already Does Most Of This"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "While people are setting up VPS instances for Moltbot, Claude has been shipping aggressively."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "In the last week alone, Anthropic released Claude in Excel for Pro users, MCP Apps that let you interact with tools like Asana, Slack, Figma, and monday.com directly inside the Claude interface, and context window compaction for longer conversations. The desktop app supports MCP servers that connect to Gmail, Google Calendar, and other services, which is exactly what Moltbot is trying to target initially. I have a Gmail MCP server running on my Claude desktop setup with one inbox, and it works exactly like Moltbot would. I can read emails, search threads, and get summaries without leaving the Claude interface. For write access to Google Workspace, I have Zapier MCP handling it."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "The setup took me 5 minutes within Claude. That includes understanding how everything works, choosing the right providers, and configuring the skills properly. So switching to Moltbot for me doesn’t make any sense, since I can use Claude for any use case that currently exists within Moltbot."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "## The Security Problem Nobody Wants To Talk About"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "This is where I get genuinely concerned about the Moltbot hype, because I see people are giving this tool full access to their computers without a single guard rail. Literally full shell access."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Security researchers found exposed Moltbot control panels using Shodan. Complete credentials visible to anyone who looked, which included API keys, bot tokens, OAuth secrets, conversation histories. Another researcher demonstrated a prompt injection attack where a malicious email, just text with no malware, instructed Moltbot to forward the user's last five emails to an external address, and the AI compiled, because it was following instructions."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Your best chance would be to use Claude Opus 4.5 specifically for incorporating the right security measures, since Anthropic trained it to resist prompt injection, with internal testing showing 99% resistance. But 99% resistance on a tool with full system access still means 1% of the time, something gets through. And when it does, your entire machine is at stake."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "If you're going to use Moltbot, I’d recommend spending extra time on security configuration. Enable sandbox mode so risky operations run in containers and whitelist specific commands rather than allowing arbitrary execution. Also scope your API tokens to minimum necessary permissions and run the security audit command before deploying."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Or you could use Claude with MCP servers, where the security model is more constrained by default and you're not running an always-on agent with root-level access to your system."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "## You Don't Need A Mac Mini"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "You really don't. A free tier VPS on Amazon or a $5/month plan on Hostinger or Hetzner is more than enough. The software requirements are minimal. Node.js 22, an API key, and a messaging channel connection."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "## When Moltbot Actually Makes Sense"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "For reference, I don't want to completely dismiss the project. There are legitimate use cases where Moltbot offers something Claude native doesn't."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "If you want a persistent AI assistant that lives in WhatsApp or Telegram specifically, Moltbot is one of the few options that delivers this. Claude's mobile app exists, but it's a separate context from your messaging workflow, whereas Moltbot integrates into how you already communicate."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "If you need proactive notifications, where the AI reaches out to you rather than waiting for you to ask, Moltbot's architecture supports this in ways Claude currently doesn't, but I’m sure they might in the future."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "If you're building complex automation pipelines that chain multiple tools together, the Lobster workflow engine and skills ecosystem give you more flexibility than Claude's current MCP implementation. And if you specifically want to own and control all the infrastructure, Moltbot running on your own server means your data never touches Anthropic's systems beyond the API calls, which is a big consideration in understanding data privacy."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "These are real differentiators, even if they're niche. For most people, most of the time, the tasks they're trying to accomplish with Moltbot can be done faster and more securely through Claude directly."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "## My Prediction"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Moltbot is an early technology. The use cases today are basic and underwhelming, which is expected, but the impressive part is the architecture and the vision."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "I expect the project to mature significantly over the next year, probably towards summer. The skills ecosystem will expand, and the security model will tighten. Eventually, locally-run AI assistants that integrate with your messaging apps will be a standard category of software."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "But I also expect Claude to keep shipping at an aggressive pace. Anthropic has momentum with both technical and non-technical users, with their MCP Apps update, where third-party interfaces render inside the Claude window, that signals a future where you don't need external infrastructure to get agent-like behavior. You just use Claude."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "My guess: Claude wins in the long run. Not because Moltbot is bad, but because Anthropic has the resources, the user base, and the shipping velocity to build most of what Moltbot offers directly into their product."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "## If You Still Want To Try Moltbot"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Despite my skepticism about the hyped use cases, the technology is genuinely interesting, so if you want to install it and see for yourself, here's the fastest path."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Prerequisites: Node.js 22 or higher. macOS or Linux work natively. Windows requires WSL2 (run wsl --install -d Ubuntu in PowerShell as admin first)."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "One command install:"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "bash"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "npm install -g moltbot@latest && moltbot onboard --install-daemon"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "That's it. The onboard wizard walks you through model selection (pick Claude Opus 4.5 if you have an Anthropic API key), channel setup (Telegram is easiest, create a bot via @BotFather), and daemon installation so it runs persistently."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Alternative if you prefer curl:"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "bash"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "curl -fsSL https://molt.bot/install.sh | bash"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "After installation, verify everything works:"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "bash"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "moltbot doctor"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "moltbot status"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "moltbot health"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "If health shows \"no auth configured,\" run the wizard again and set up your API key properly."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "A security checklist you should run before starting:"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "1. Run moltbot security audit and fix whatever it flags"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "1. Enable sandbox mode for risky operations"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "1. Whitelist specific commands rather than allowing arbitrary shell access"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "1. Scope API tokens to minimum permissions"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "1. Keep the bot in private conversations only"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "The whole process takes 20 to 30 minutes if you're comfortable with command line. Faster if you've done this kind of setup before."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "## My recommendation to you:"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "If all you want to do is automate calendar management, email processing, or basic task execution, try Claude with basic MCP servers first. Gmail MCP, Google Calendar MCP, Zapier MCP are all available for write access to Google Workspace."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "If you're already using Claude Code, you have most of what you need, since the recent updates have closed a lot of the gap that Moltbot was filling. There’s no point in doing this extra leg work for a moonshot on “AGI”."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "The substance behind Moltbot is thinner than the screenshots suggest. Most of the people posting impressive results are technical users who could have accomplished the same things through other means. Moltbot is worth watching, but I don’t think it's worth reorganizing your workflow around just yet."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "If you're building and want more tactical breakdowns like this, subscribe to my weekly AI newsletter: https://varickagents.com/newsletter"
+  }
+ ]
+}

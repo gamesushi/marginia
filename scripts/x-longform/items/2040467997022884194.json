@@ -1,0 +1,226 @@
+{
+ "id": "2040467997022884194",
+ "title": "Continual learning for AI agents",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Most discussions of continual learning in AI focus on one thing: updating model weights. But for AI agents, learning can happen at three distinct layers: the model, the harness, and the context. Understanding the difference changes how you think about building systems that improve over time."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "The three main layers of agentic systems are:"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "- Model: the model weights themselves."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "- Harness: the harness around the model that powers all instances of the agent. This refers to the code that drives the agent, as well as any instructions or tools that are always part of the harness."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "- Context: additional context (instructions, skills) that lives outside the harness, and can be used to configure it."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Example #1: Mapping this a coding agent like Claude Code:"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "- Model: claude-sonnet, etc"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "- Harness: Claude Code"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "- User context: [CLAUDE.md](http://claude.md/), /skills, mcp.json"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Example #2: Mapping this to OpenClaw:"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- Model: many"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "- Harness: Pi + some other scaffolding"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "- Agent context: [SOUL.md](http://soul.md/), skills from clawhub"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "When we talk about continual learning, most people jump immediately to the model. But in reality - an AI system can learn at all three of these levels."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "## Continual learning at the model layer"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "When most people talk about continual learning, this is what they most commonly refer to: updating the model weights."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Techniques to update this include [SFT](https://cameronrwolfe.substack.com/p/understanding-and-using-supervised), RL (e.g. [GRPO](https://cameronrwolfe.substack.com/p/grpo)), etc."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "A central challenge here is catastrophic forgetting — when a model is updated on new data or tasks, it tends to degrade on things it previously knew. This is an open research problem."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "When people do train models for a specific agentic system (e.g. you could view the OpenAI codex models as being trained for their Codex agent) they largely do this for the agentic system as a whole. In theory, you could do this at a more granular level (e.g. you could have a [LORA](https://unsloth.ai/docs/get-started/fine-tuning-llms-guide/lora-hyperparameters-guide) per user) but in practice this is mostly done at the agent level."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "## Continual learning at the harness layer"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "As defined earlier, the harness refers to the code that drives the agent, as well as any instructions or tools that are always part of the harness."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "As [harnesses](https://blog.langchain.com/the-anatomy-of-an-agent-harness/) have become more popular, there have been several papers that talk about how to optimize harnesses."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "A recent one is [**Meta-Harness: End-to-End Optimization of Model Harnesses](https://yoonholee.com/meta-harness/).**"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "The core idea is that the agent is running in a loop. You first run it over a bunch of tasks, and then evaluate them. You then store all these logs into a filesystem. You then run a coding agent to look at these traces, and suggest changes to the harness code."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Similar to continual learning for models, this is usually done at the agent level. You could in theory do this at a more granular level (e.g. learn a different code harness per user)."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "## Continual learning at the context layer"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "“Context” sits outside the harness and can be used to configure it. Context consists of things like instructions, skills, even tools. This is also commonly referred to as memory."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "This same type of context exists inside the harness as well (e.g. the harness may have base system prompt, skills). The distinction is whether it is part of the harness or part of the configuration."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Learning context can be done at several different levels."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Learning context can be done at the agent level - the agent has a persistent “memory” and updates its own configuration over time. A great example is OpenClaw which has its own [SOUL.md](https://docs.openclaw.ai/concepts/soul) that gets updated over time."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Learning context is more commonly done at the tenant level (user, org, team, etc). In this case each tenant gets their own context that is updated over time. Examples include [Hex’s Context Studio](https://hex.tech/product/context-studio/), [Decagon’s Duet](https://decagon.ai/blog/introducing-duet), [Sierra’s Explorer](https://sierra.ai/blog/explorer)."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "You can also mix and match! So you could have an agent with agent level context updates, user level context updates, AND org level context updates."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "These updates can be done in two ways:"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "- After the fact in an offline job. Similar to harness updates - run over a bunch of recent traces to extract insights and update context. This is what OpenClaw calls [“dreaming”](https://docs.openclaw.ai/concepts/memory-dreaming)."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "- In the hot path as the agent is running. The agent can decided to (or the user can prompt it to) update its memory as it is working on the core task."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Another dimension to consider here is how explicit the memory update is. Is the user prompting the agent to remember, or is the agent remembering based on core instructions in the harness itself?"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "## Comparison"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "## Traces are the core"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "All of these flows are powered by [traces](https://docs.langchain.com/langsmith/observability-concepts#traces) - the full execution path of what an agent did. [LangSmith](https://docs.langchain.com/langsmith/home) is our platform that (among other things) helps collect traces."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "You can then use these traces in a variety of different ways."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "If you want to update the model, you can collect traces and then work with someone like [Prime Intellect](https://www.primeintellect.ai/) to train your own model."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "If you want to improve the harness, you can use [LangSmith CLI](https://docs.langchain.com/langsmith/langsmith-cli) and [LangSmith Skills](https://github.com/langchain-ai/langsmith-skills) to give a coding agent access to these traces. This pattern is [how we improved](https://blog.langchain.com/improving-deep-agents-with-harness-engineering/) [Deep Agents](https://github.com/langchain-ai/deepagents) (our open source, model agnostic, general purpose base harness) on terminal bench."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "If you want to learn context over time (either at the agent, user, or org level) - then your agent harness needs to support this. Deep Agents - our harness of choice - supports this in a production ready way. See the [documentation there](https://docs.langchain.com/oss/python/deepagents/memory) for examples of how to do [user-level memory](https://docs.langchain.com/oss/python/deepagents/memory#user-scoped-memory), [background learning](https://docs.langchain.com/oss/python/deepagents/memory#background-consolidation), and more."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Thank you to @sydneyrunkle @Vtrivedy10 @nfcampos for review and feedback on this article"
+  }
+ ]
+}

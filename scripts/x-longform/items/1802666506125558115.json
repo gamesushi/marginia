@@ -1,0 +1,321 @@
+{
+ "id": "1802666506125558115",
+ "title": "The Modern Spirit Of Statistical Arbitrage",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "# Introduction"
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "In this article, I would like to introduce statistical arbitrage (statarb) the way I understand it, as a practitioner at the forefront of the dark arts of statistical arbitrage."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "If you google \"statistical arbitrage\", you get the following from Wikipedia:"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "> In finance, statistical arbitrage is a class of short-term financial trading strategies that employ mean reversion models involving broadly diversified portfolios of securities held for short periods of time. These strategies are supported by substantial mathematical, computational, and trading platforms.  \n\nStatistical Arbitrage, Wikipedia"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "A little more googling and one shall find that the quintessential statistical arbitrage implementation is that of pairs-trading. However, neither the Wikipedia entry nor pairs trading is a complete representation of what statarb is. I would even argue that the Wikipedia entry represents a very dated view on what statarb can be.\n\nMy main gripe with these definitions of statarb is that they miss the crux of what statarb is about, and instead choose to focus on a very narrow definition of statarb - that of mean-reversion signals."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Hence, today my goal is to provide an updated look at the essence of statarb, from the vantage point of a practitioner. If implementation details are sparse or vague, know that it is on purpose, you may PM me for clarifications, and I will likely selectively reply."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "# Summary"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Statistical arbitrage is a class of strategy where we have"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "1. A portfolio of signals that"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "1. assign weights to instruments based on the relative out-performance(under-performance) of instruments in a basket (when we say relative, it is to some central point of all other instruments)"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "1. for a specific space (returns, price, volume, flow, dividends, etc)."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "1. The basket is also constructed such that net factor exposures of that basket tend towards 0, and majority of returns of that basket should come from the idiosyncratic returns space"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "This is the most updated definition of statistical arbitrage that encompasses all possibilities. I also believe that this is the definition of statistical arbitrage that is implied when interviewing for roles in podshops."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "A more explicit example is the following:"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Suppose there exists a dataset that provides predicted flow data for 3 stocks, NVDA, AMD, and AAPL. Let's say there is $100mm, $150mm and -$100mm of predicted flow for NVDA, AMD and AAPL respectively.\n\nAn index rebal PM will form a portfolio with weights equal to"
+  },
+  {
+   "i": 15,
+   "kind": "markdown",
+   "text": "```python\nindex_rebal_signal = [\n    100/(100+150+100),\n    150/(100+150+100),\n    -100/(100+150+100)\n]\nindex_rebal_signal = [\n   0.286, \n   0.429, \n   -0.286\n]\n```"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "And his rationale would be clear and intuitive, there is 100mm of flow for NVDA and AMD, so prices will be going up, and there's -100mm of flow for AAPL, so prices will be going down. We can then form a signal weighted by the magnitude of the flow. He will then purchase a hedging basket to dollar or factor neutralize his exposures to remove any unintended bets."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "A statarb PM will likely form a portfolio with weights equal to"
+  },
+  {
+   "i": 18,
+   "kind": "markdown",
+   "text": "```python\nstatarb_signal = [\n    100-((100+150-100)/3),\n    150-((100+150-100)/3),\n    -100-((100+150-100)/3)\n]\nstatarb_signal = [\n   w/np.sum(np.abs(statarb_signal )) for w in statarb_signal \n]\nstatarb_signal = [\n   0.167,\n   0.333,\n   -0.5\n]\n```"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "See, from the statarb PM's vantage point, it doesn't matter that there is 100mm magnitude of flow for both NVDA (100mm) and AAPL (-100mm). What matters is that relative to AMD (150mm), NVDA has less flow (100mm), so NVDA should have less weight than AMD."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "And although the magnitude of AAPL (-100mm) is smaller than AMD, relative to a central point (the mean in this case), AAPL is much further in displacement and hence should have more relative (in magnitude) underperformance, and therefore should be assigned a larger weight."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "If he believes this portfolio has no factor exposure, then the signal construction process ends here, otherwise, he will also construct a hedging basket such that the factor exposure of the signal has been nulled."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "I am not making a statement about whether or not this method of thinking is optimal. Only that this is the de facto approach for signals in the statarb space."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "# Pairs Trading"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "How does pairs-trading fit into the modern definition? Is it wrong? Does it still hold?\n\nWell, of course it does. It still represents a really good introduction to statarb, and one that we can use to build intuition onto more complex representations."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Mapping pairs-trading onto our updated definition, it is a specific form of a generalized cross-sectional returns reversion signal. It assigns weights based on the relative out-performance of an instrument's displacement from the pair's mean in the returns space."
+  },
+  {
+   "i": 26,
+   "kind": "markdown",
+   "text": "```python\ngeneralized_cross_sectional_signal = returns.mean(axis-1) - returns\ngeneralized_cross_sectional_signal = (\n   generalized_cross_sectional_signal.divide(\n      generalized_cross_sectional_signal.abs().sum(axis=1),\n      axis=0\n)\n```"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "There are possibly hundreds of guides to pairs trading, so I will not bore readers with more material on pairs trading. I will only use exactly what I need, and explain nothing more. If you find yourself wanting for more information on pairs trading, please consult the Hudson and Thames Pairs Trading guide - the most comprehensive guide on the most outdated form of statistical arbitrage."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "# Pairs Trading: Visa And Masters Basket - Returns Space Signal"
+  },
+  {
+   "i": 29,
+   "kind": "markdown",
+   "text": "```python\nvisa_masters_rets = visa_mastersclose.pct_change()\nvisa_masters_rets.plot(grid=True, figsize=(14, 6))\nplt.title('Visa vs Masters 1D Returns Space')\nplt.ylabel('1D Returns')\nplt.show()\n```"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "We can construct a signal following the principle described above. The raw signal is the displacement of the 2D returns of an instrument from the pair's mean. If we (boldly) assume that visa and masters have similar factor loadings, we do not need to modify the existing weights, since being dollar neutral implies factor neutrality if the assumption holds."
+  },
+  {
+   "i": 32,
+   "kind": "markdown",
+   "text": "```python\nvisa_masters_rets_signal = -(\n    visa_masters_rets.rolling(2).sum().subtract(\n        visa_masters_rets.rolling(2).sum().mean(axis=1),\n        axis=0\n    )\n)\nvisa_masters_rets_signal = (\n    visa_masters_rets_signal.divide(\n        visa_masters_rets_signal.abs().sum(axis=1), \n        axis=0\n    )\n)\n\nvisa_masters_rets_signal.plot(grid=True, figsize=(14, 6))\nplt.title('Visa vs Masters 2D Returns Space Signal')\nplt.ylabel('Signal')\nplt.show()\n```"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "We can check how this signal would have done in the past."
+  },
+  {
+   "i": 35,
+   "kind": "markdown",
+   "text": "```python\nvisa_masters_rets_signal.shift(2).multiply(visa_masters_rets).sum(axis=1).cumsum().plot(grid=True, figsize=(14, 6))\nplt.title('Visa vs Masters 1D Returns Space Signal Cumulative Returns')\nplt.ylabel('Cumulative Returns')\nplt.show()\n```"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Not too bad for a single pair. An annualized sharpe of 0.43, returns of 3.3%, and volatility of 7.5%; but this signal would not be tradeable on its own, as it has a high daily turnover of 36.8%."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "# Generalizing Pairs Trading:  Banks Basket - Returns Space Signal"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "There is nothing magical about a pair. There were probably computational limitations 20 years ago that made only pairs viable as a statarb basket, and even traversing the search space of viable pairs was considered to be computationally intensive then."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "We can easily extend the same idea of betting on the relative displacement of the 2D returns of an instrument from the basket's mean. We now turn to look at 5 banking stocks, JPM, BAC, C, MS, and GS."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "We can extend the same signal to the 5 banking stocks, with the same assumptions."
+  },
+  {
+   "i": 43,
+   "kind": "markdown",
+   "text": "```python\nbanks_rets_signal = -(\n    banks_rets.rolling(2).sum().subtract(\n        banks_rets.rolling(2).sum().mean(axis=1),\n        axis=0\n    )\n)\nbanks_rets_signal = (\n    banks_rets_signal.divide(\n        banks_rets_signal.abs().sum(axis=1), \n        axis=0\n    )\n)\n\nbanks_rets_signal.plot(grid=True, figsize=(14, 6))\nplt.title('Banks 2D Returns Space Signal')\nplt.ylabel('Signal')\nplt.show()\n```"
+  },
+  {
+   "i": 45,
+   "kind": "markdown",
+   "text": "```python\nbanks_rets_signal.shift(2).multiply(banks_rets).sum(axis=1).cumsum().plot(grid=True, figsize=(14, 6))\nplt.title('Banks 2D Returns Space Signal Cumulative Returns')\nplt.ylabel('Cumulative Returns')\nplt.show()\n```"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "The signal has an annualized sharpe of 0.74, returns of 5.6%, and volatility of 7.5%, with a daily turnover of 19.5%."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "# Generalizing Banks Basket Into A Different Signal Space"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Just like there is nothing special about the pair basket, there is nothing special about the returns space. We can easily generalize the signal into betting on the relative out-performance in another space."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Suppose we have a hypothesis that instruments with higher autocorr in dollar volume will underperform as these instruments are getting an over-reaction that will correct."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "We can then construct a signal in the dollar volume 20D auto-corr space."
+  },
+  {
+   "i": 52,
+   "kind": "markdown",
+   "text": "```python\nbanks_autocorr = banks.rolling(20).apply(lambda x: x.autocorr())\n\nbanks_autocorr.plot(grid=True, figsize=(14, 6))\nplt.title('Banks 20D AutoCorr Space')\nplt.ylabel('20D AutoCorr')\nplt.show()\n```"
+  },
+  {
+   "i": 54,
+   "kind": "markdown",
+   "text": "```python\nbanks_autocorr_signal = -(\n    banks_autocorr.subtract(\n        banks_autocorr.mean(axis=1),\n        axis=0\n    )\n)\nbanks_autocorr_signal = (\n    banks_autocorr_signal.divide(\n        banks_autocorr_signal.abs().sum(axis=1), \n        axis=0\n    )\n)\n\nbanks_autocorr_signal.plot(grid=True, figsize=(14, 6))\nplt.title('Banks 20D AutoCorr Space Signal')\nplt.ylabel('Signal')\nplt.show()\n```"
+  },
+  {
+   "i": 56,
+   "kind": "markdown",
+   "text": "```python\nbanks_autocorr_signal.shift(2).multiply(banks_rets).sum(axis=1).cumsum().plot(grid=True, figsize=(14, 6))\nplt.title('Banks 20D AutoCorr Space Signal Cumulative Returns')\nplt.ylabel('Cumulative Returns')\nplt.show()\n```"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "This signal is much more formidable than the other two, since it is in a space that is less contested than the 2D returns space, even for very large cap and well-known instruments."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "The signal has an annualized sharpe of 1, returns of 6.1%, and volatility of 6.1%, with a daily turnover of 6.9%. This is probably a signal that can be traded on its standalone."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "# The State Of The Art"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "From my vantage point, the state-of-the-art of statistical arbitrage is the traversal of the search space for sensible baskets where \"relative out-performance\" makes sense, and for sensible spaces where relative outperformance in that space translates to relative outperformance in the idiosyncratic returns space."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "The baskets are arbitrarily large, ranging from 2 instruments in the case of a pair, to 10000 instruments in the case of a global basket. Research is also being done on cross-asset baskets. The signal space is arbitrarily complex and can be constructed from multiple datasets."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "# Conclusion"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Statistical arbitrage is about relative outperformance in any arbitrary sensible basket, in any arbitrary space, where a portfolio can be constructed such that factor returns are nullified and returns are majority idiosyncratic."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "# Legal Disclaimer"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "The content of this article is provided for educational purposes only and should not be construed as investment advice, financial advice, or any other type of professional advice. The information presented herein is based on personal opinion and experience and should not be considered as a recommendation to buy, sell, or hold any securities or other financial instruments."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "The strategies discussed, including but not limited to short-selling and leverage, are highly speculative and involve significant risk. These strategies are not suitable for all investors and could result in losses exceeding 100% of the invested capital. Investors should be fully aware of the risks associated with such strategies and are encouraged to conduct their own due diligence and seek professional advice."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "The views expressed in this article are solely those of the author and do not represent the views of the author's employer or any affiliated organizations. The information provided is believed to be accurate at the time of writing, but no warranty is made as to its accuracy, completeness, or timeliness. The author assumes no liability for any losses or damages arising from the use of the information contained in this article."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "This article may contain forward-looking statements, which are subject to risks and uncertainties that could cause actual results to differ materially from those anticipated. The author does not undertake any obligation to update or revise any forward-looking statements."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Past performance is not indicative of future results. The financial markets are subject to various risks and uncertainties, and there is no guarantee that the strategies discussed will achieve the desired outcomes."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Readers are strongly advised to consult with their professional investment advisor or financial planner before making any investment decisions. It is essential to evaluate your financial situation, risk tolerance, and investment objectives with the help of a qualified professional."
+  }
+ ]
+}

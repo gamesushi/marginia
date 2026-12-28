@@ -1,0 +1,356 @@
+{
+ "id": "2076724255245373524",
+ "title": "How to Run GPT-5.6 Sol Inside Claude Code",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Keep your favorite coding agent. Bring in OpenAI's best model."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "I've built my entire workflow inside Claude Code. My agents, my skills, my slash commands, a year of muscle memory."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "So when GPT-5.6 Sol launched, I had a decision to make. Move my work into Codex, or bring Sol into Claude Code."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "I brought Sol in. It took 10 minutes. Same model I'd get in Codex but in my favorite harness."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "I've been writing about AI orchestration all week, Fable as the brain, cheaper models doing the execution. Sol slots into that structure perfectly. This guide covers exactly how to set it up, which effort levels to use, and what the cost math looks like when you run it this way."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "By the way, I publish daily guides like this at: simplifyingai.co, make sure to join, it's totally free."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "## First: What the 5.6 Family Actually Is"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Most people talk about GPT-5.6 as one model. It's three."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Sol, Terra, and Luna are distinct models within the 5.6 family, each built for a different layer of the work:"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Luna: everyday coding. Fast, capable, cheapest to run. The default for ground-level implementation tasks."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Terra: bigger features and repo-wide changes. A step up in capability when Luna hits its ceiling."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Sol: planning, architecture, and final review. The judgment layer. The model you bring in when the problem requires real reasoning about what to build before building it."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "This hierarchy matters because it creates a natural orchestration structure. Sol doesn't do the coding. Sol decides what gets built, reviews what came back, and signs off before it ships. Terra and Luna do the work."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "To run that hierarchy well, you need control over each layer. That's what the harness gives you."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "## The Orchestration Setup"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "This is the architecture that works."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Fable 5 at the top: The orchestrator. Reads the goal, writes the execution brief, decides which model handles which part of the task, reviews the final output. Fable emits judgment, not volume."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Sol in the middle: Planning, architecture decisions, technical review. Sol handles the parts of the task that require deep reasoning. Not the implementation, the thinking about what to implement. At high effort, not Ultra."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Terra and Luna at the bottom: Terra for bigger feature work. Luna for everyday coding and mechanical tasks. These are the models filling the page while Sol and Fable barely produce tokens."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Fable reviewing Sol's output catches what Sol might miss, because different model families have different blind spots. You save money and you build in a second perspective at every layer."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "## The Effort Level Guide"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "This is the practical section. The decisions you make here determine whether you get great output or a drained quota."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "One thing to know before the recommendations: Codex currently has an open bug where subagents inherit the parent's model and effort level. Run Sol at Ultra and every agent it spawns is also Sol at Ultra. OpenAI will fix it, but until then, this shapes every choice below."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Skip Ultra for now. Despite where it sits in the UI, Ultra is a parallel multi-agent mode that spins up several agents at once, and the inheritance bug makes it the fastest way to burn a full 5-hour window on one task. When a fix ships, it's worth revisiting. Until then, leave it alone."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "The effort recommendations that work:"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "→ Luna high: everyday coding, most tasks"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "→ Luna xhigh: when Luna high isn't quite enough"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "→ Terra medium: bigger feature builds"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "→ Terra high: repo-wide changes"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "→ Sol high: planning, architecture, final review"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "→ Sol low: if you're on a lower tier plan and need to conserve"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Skip fast mode too. A 2.5x multiplier on a model that can consume 15% of your window in a single message is a combination that gets expensive in ways that are genuinely hard to predict."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Add this to your AGENTS.md:"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "> Only spawn subagents when I explicitly ask you to.\nWhen spawning subagents, use a maximum of 1-3 agents.\nAsk before spawning additional agents beyond the initial set."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "This controls 5.6's eagerness to spin up agents without being asked. Sol in particular is very willing to spawn subagents. This instruction keeps it from making that decision on its own."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Use clear stop points in your prompts:"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "> Build this feature. Start by writing a plan. When the plan\nis complete, stop and ask for my feedback before proceeding."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "5.6 can run for a long time and complete complex tasks end to end. That's mostly good. It also means it can overshoot. Clear stop points let you check the work at each stage before committing tokens to the next one."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "## How to Set It Up"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Two paths. Pick based on how technical you're comfortable getting."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Option 1: The Official Codex Plugin"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "OpenAI shipped the official Codex plugin for Claude Code in March 2026. Two commands to install:"
+  },
+  {
+   "i": 46,
+   "kind": "markdown",
+   "text": "```bash\n/plugin marketplace add openai/codex-plugin-cc\n/plugin install codex@openai-codex\n```"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Once installed, three commands become available:"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "→ /codex:review - Sol reviews the current work"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "→ /codex:adversarial-review - Sol challenges its own output"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "→ /codex:rescue - Sol diagnoses a stuck or broken task"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "This is the non-technical path. Install the plugin, use the commands, Claude Code handles the rest."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Option 2: The Proxy Approach"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "For users who want Sol as the primary model behind their entire Claude Code session. This one comes straight from OpenAI: Tibo, their head of core products, posted the setup himself and said it takes 5 minutes."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "Three steps:"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "1. Install CLIProxyAPI."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "1. Connect it to your OpenAI account."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "1. Define this alias:"
+  },
+  {
+   "i": 58,
+   "kind": "markdown",
+   "text": "```bash\nalias claudex='CLAUDE_CODE_SUBAGENT_MODEL=gpt-5.6-sol \\\nCLAUDE_CODE_ALWAYS_ENABLE_EFFORT=1 \\\nCLAUDE_CODE_MAX_TOOL_USE_CONCURRENCY=3 \\\nENABLE_TOOL_SEARCH=false \\\nclaude --model gpt-5.6-sol'\n```"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "The proxy translates between Claude Code and OpenAI's API, so the harness stays intact, agents, tools, UX, with Sol running behind it. Type claudex instead of claude to start a Sol session."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "## The Cost Math"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Sol costs $5 per million input tokens and $30 per million output. Fable at $10/$50 is more expensive per token but emits far fewer tokens when used as a pure orchestrator."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "The combination that makes financial sense:"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "→ Fable: $10/$50 (judgment only, minimal token output)"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "→ Sol: $5/$30 (planning and review, moderate output)"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "→ Terra: lower (feature implementation, higher volume)"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "→ Luna: lowest (everyday coding, highest volume)"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "The expensive models barely talk. The cheap models fill the page. The overall cost per session drops significantly compared to running Sol at high effort for every layer of the work."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "One note: OpenAI recently lifted the 5-hour usage limit temporarily and is rolling out an efficiency update that will reduce Sol's token consumption across the board. The exact impact hasn't been published yet. When it is, the cost math gets even more favorable."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "## Where to Start"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "If you're already in Claude Code: install the plugin today. Two commands, done in two minutes. Run /codex:adversarial-review on your next piece of work and see what a second model family catches."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "If you want to go deeper: set up the proxy approach and add the AGENTS.md instruction. Run your first task with Sol high as the review layer and Luna handling the implementation. Watch the effort levels stay where you set them."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "If you've enjoyed this article, please do me a favor and share it."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "see you in the next one :)"
+  }
+ ]
+}

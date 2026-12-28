@@ -1,0 +1,416 @@
+{
+ "id": "2008769170310312443",
+ "title": "Vibing with Claude Code & Replit",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "I've spoken with many new vibe coders using Claude Code - concepts like dev / prod, virtual environments, and deployment can be intimidating\n\nSome new builders aren't even sure where files are being written by terminal-based apps - and I empathize deeply."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "When I first started writing code, environments & deployment were the scariest concepts for me and the biggest reason I was drawn to Replit. I can only imagine what it must be like to learn these concepts when you're not the one writing the code."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Luckily, Replit can expedite the building process in a secure way. Over the past few weeks, I've been using Replit with Claude Code."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Not only does it simplify building, it provides some advanced ways to rip parallel agents and build while completely on the go - thanks to cloud infrastructure and mobile apps for both Claude & Replit."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "This guide will walk thought how I use both tools, this falls into two main categories:"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "1. Running multiple, parallel Agents asynchronously & merging with Git"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "1. Running multiple agents at the same time within the Replit workspace"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "In both cases, I find myself using Replit for the base infrastructure + Replit Agent as a \"main\" agent, then using Claude Code for smaller or more precision tasks - integrating Claude Skills / Plugins is a nice way to supplement the Replit Agent with targeted context."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "The most powerful flow: start building in Replit, get to something that works, then use Claude Code on my phone to open PRs once it's connected to GitHub."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "I can think through next steps, do maintenance, handle small tasks - all while continuing to work on other things."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "For greenfield projects on your laptop, you need to know what a virtual environment is, what a dev environment is, how to connect to GitHub, how to add services, and how to deploy. \n\nReplit does all of this for you and scaffold projects in a structured way. A direct GitHub integration means you can fire up Claude Code remotely and open PRs on the go while Replit Agent continues to work."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "You can also run Claude Code directly inside Replit. Configure the environment variables, and it unlocks managing tasks, notes, skills, hooks."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "The result are parallel & background agents that give you the best of both worlds:"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "- The workspace-integrated Replit Agent with access to console logs, databases, and advanced debugging"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "- The Claude Code harness, which can spawn multiple agents in parallel and in the background"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Let's dive in to how it all works"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "There are five ways to run Claude Code - which can be confusing:"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "- The Claude app (mobile or desktop)"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "- Terminal - either locally or in Replit"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "- the Agent SDK for programmatic contro"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "and there are two main purposes I find myself drawn to:"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "1. Building - full stack apps & my own agents"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "1. General purpose agents - managing notes, tasks, & workflows remotely"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "For the former, my flow is:"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "1. Replit for remote hosting & first build"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "1. Claude Code for incremental updates via background agents"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "1. Claude Code to accent Replit with skills"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "1. Replit Agent for larger features and MCP integrations"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "1. Claude Agent SDK for building automations"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "1. Claude Code locally for developer workflows"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Using the Claude mobile app is a great way to fire off background agents - often I do this while traveling, using a combination of the Replit Mobile app and Claude to refactor various parts of my application - though you could just as easily use Claude Mobile & Replit Desktop"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "But not all environments are equal. The matrix below shows what's available in each Claude Code - the Replit Shell is a good option because of it's \"Sandboxed\" nature (it runs in an environment separate from your laptop)"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Each use case fits different workflows. Here's how I use them:"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "- Claude Desktop - parallel tasks while Agent is working on larger refactors. I connect the app through Git / GitHub to repos, then use Git to sync to Replit and integrate changes from Claude"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "- Claude Mobile - same as desktop, but on the go"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "- Shell in Replit - when I need database & deployments, when I need a safe environment, or when I want to run parallel agents and I'm sitting at my laptop. You can open multiple \"Shells\" in replit and run 5-10 Claude Codes in parallel with Replit Agent."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "- Terminal - full control, my local dotfiles. This is reserved for developer workflows and other local-specific workflows"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "- SDK - building automations with Claude Code"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "In either case, I'm relying heavily on replit.com and the Replit Mobile app to manage these processes and the GitHub mobile app for reviewing and merging PRs, which is surprisingly good."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "## Key features"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "- Plan mode: Agent & Claude both have it - use Plan for larger-scoped projects"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "- Secrets: Simple & secure when managed through Replit, don't worry about dotenv files"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "- Services: Replit Agent has access to your building environment, that means it can troubleshoot pesky frontend bugs and fix things like database configurations (and add databases in the first place). This is currently a big limitation of Claude Code background agents and the main reason I find myself relying on Replit Agent"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "- Hooks: hooks can be useful for forcing lints or other specific formats / configs in your Replit project via Claude Code"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "- Skills & MCP: Open standards that accent Claude's skillset. Along with Plugins, I found these to be very useful"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "## Run Claude Code in Replit"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Getting Claude Code running in Replit requires a bit of setup. There are two paths depending on your workflow:"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Terminal (within Replit)"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "- Head to the Secrets tab in your project and set `CLAUDE_CONFIG_DIR` to `/home/runner/workspace/.claude-user` - this ensures the config files persist in the Replit workspace"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "- IMPORTANT: you must add **/.claude-user to .gitignore to prevent sensitive data from being commited to git"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "- Run `npm i @anthropic-ai/claude-code`"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "- Open the Shell and type `claude` then follow the instructions - you'll need to click the link Claude provides for OAuth and paste in the token"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "For a pre-built template, you can Remix [this app](https://replit.com/@matt/Matts-Clawd-Setup?v=1?utm_source=Matt&utm_medium=x&utm_campaign=claude-code). You'll just need to modify the secrets values according to the README."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Voila - you're ready to vibe code with Claude Code and Replit Agent"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Mobile / desktop"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "- Connect Claude & Replit to GitHub (separately)"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "- Create a new app in Replit, head over to the Git tab and push"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "- Fire off background agents & merge"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "I've specifically found the \"within\" Replit use case to be mind-blowing - I've ran three background Claude Codes in parallel with Replit Agent to rapidly edit an app in a virtual env, then deploy it to a production url - this approach helped me make rapid progress on a fitness app I'm working on."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "This app in particular had a database and some complex AI integrations - it's the combination of rapid feedback loops, enhanced developer (builder) experience, and parallel AI edits that made me see just how powerful this flow is."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "The other cool part: by using skills, rules, and agents, I can apply open standards to agents in personal repos - that's how I use Claude Code and Replit Agent to draft personal writing and take action in my Obsidian ([@obsdmd](https://x.com/obsdmd)) Vault."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "So coding agents are more than that - they're general agents. I've written about [this as well](https://mattpalmer.io/posts/2025/12/claude-agent-changelog/)."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "## Shortcomings"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "As with any new technology - it's not without it's issues. Working on overlapping parts of an app with Claude and Replit is likely to cause either merge conflicts or conflicting edits."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "For that reason, I recommend taking the role of a manager and scoping work to disparate parts of your app - after all, the role of a vibe coder is that of a delegator!"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "OAuth MCP servers do not yet work with Claude Code in remote environments like Replit."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "They could if you did something crazy... like reverse proxy localhost through Replit for OAuth callbacks, but I haven't had the time to explore. Thus, I'd recommend using Replit Agent for MCP, which can be configured through the integrations pane."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "So, that's my main setup and flow. It is very complicated, so I'll have a video out shortly on exactly how to configure these steps."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Using this flow has helped me to build the most complex apps I've ever created - and more importantly learn through the building experience by observing agents and asking questions - and that is exactly my goal, to learn and grow as a builder."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "## Tips and tricks"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "If you haven't seen Boris' thread on general Claude Code tips - I highly recommend it:"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "I'll close with a few tips and tricks - these come from Boris' and my own experience."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "- Plan mode first: Both Agent & CC have plan mode - this is especially nice for larger features"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "- Agent as main builder: The access to the Replit workspace make it an excellent coding agent - Visual editor, database edits, and other features take it up a notch - CC is great for small edits and polish. Especially with the design plugin"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "- Get dangerous: normally I wouldn't advise this, but --dangerously-skip-permissions can expedite things. You have a sandboxed environment with checkpoints & Git. As always, exercise caution when using commands like this."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "- Rules: CLAUDE.md and REPLIT.md control the behavior of Claude Code and Replit Agent, respectively"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "- Verification: Give Claude a way to verify its work through hooks or lints - this results in 2-3x quality improvements"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "- Parallel agents: Run Replit Agent for big tasks with multiple Claudes in parallel, the sky is the limit"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "- Model choice: With Claude, Opus 4.5 with thinking requires less steering, often faster overall. Replit Agent automatically picks the best models for you"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "- MCP in Replit: Use Replit Agent integrations for the best and most secure MCP experience"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "- Claude Agent SDK: Fire up the claude-agent-sdk plugin for Claude Code to help build your SDK agents :)"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "That's all I've got for y'all. Video out soon. Until next time ✌️"
+  }
+ ]
+}

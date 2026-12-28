@@ -1,0 +1,736 @@
+{
+ "id": "2062502680841355713",
+ "title": "How to Turn Hermes Into an IB-Grade Finance Analyst",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Im gonna assume you can already get an LLM to say smart things about a stock. Every mf can. Thats not the job."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "The job is the harness, the layer around the model that decides whether your analyst is a desk you trust or a random number generator with good grammar. The model is the most swappable part of the whole thing."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Three parts:"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "1. How to run it properly"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "1. How to educate it into a finance machine (the real edge)"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "1. The repos and services that extend it."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Read the middle part twice."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Not Financial Advice. Do Your Own Research. My own project - @coldvisionXYZ"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "# PART 1 RUN IT, AND UNDERSTAND WHAT YOU'RE RUNNING"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "One line. It provisions python, node, git, everything, into ~/.hermes/:"
+  },
+  {
+   "i": 13,
+   "kind": "markdown",
+   "text": "```bash\ncurl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash\n```"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Linux, macOS, WSL2, Android via Termux (auto-detected), native Windows (early beta, no WSL needed). Python 3.11+. Then hermes setup for the wizard, or hermes model / hermes tools / hermes gateway setup piecemeal. Run it with hermes (classic CLI) or hermes --tui (recommended)."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "## The provider abstraction is the quiet superpower"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "The same runtime drives chat-completions APIs, Anthropic Messages, Codex Responses, an out-of-process Codex app-server path, and Bedrock."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Tool-call formats and provider quirks get normalized by transport adapters, so at the loop level the model surface looks identical no matter whats behind it."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "That means provider failover is real, and swapping models is genuinely zero-code."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Practical consequence for your wallet: you dont run one model."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Under auxiliary in config.yaml, every side task, curator runs, vision, embeddings, title generation, session search, the compression summarizer, can pin its own provider, model, base_url and reasoning effort."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "So your expensive reasoning model never burns tokens summarizing old chat or naming a session."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "There's also smart_model_routing for sending hard turns to the strong model and everything else to a cheap one."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Cheapest sane setup: Nous Portal (one sub, 300+ models + the Tool Gateway for web/browser/image/TTS) as primary, a cheap model pinned for all auxiliary work, local Ollama/vLLM as a free fallback. If you go local, Ollama defaults to a 4k context and silently truncates, set num_ctx to 64k+ or the agent goes stupid and you'll blame the model."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "## The thing you must understand before you touch config: the prompt is cache-shaped"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "This is the invariant the entire system is built to protect, and if you dont get it you'll quietly 10x your own bill."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Hermes composes the system prompt in three tiers:"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "1. stable"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "1. context"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "1. volatile"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Stable carries identity (SOUL.md), tool guidance for enabled tools only, the skills index, environment hints. Context is cwd-derived. Volatile changes turn by turn. The tiering is explicit in code for one reason, prompt-prefix cache validity. Providers cache the prefix of your prompt and bill cached tokens at a fraction. Every time the stable tier changes, you bust that cache and pay full freight on everything."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "So Hermes treats altering context as almost sacred. From the agent's own engineering rules: the only time it deliberately alters context is during compression. Slash commands that mutate system-prompt state (installing a skill, toggling a tool) default to deferred invalidation, the change takes effect next session, with an opt-in --now flag when you really need it live. /skills install --now is the canonical \"I accept the cache bust\" pattern."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Why you care as an analyst: every skill you enable and every tool you turn on lives in that stable tier and costs prefix tokens on every single call. A bloated agent with 60 enabled tools is paying for all 60 descriptions on every turn forever. Lean toolsets and on-demand skills arent tidiness, theyre the cost model."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "## Compression is lineage, not truncation"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "When context fills, naive agents drop old turns and get amnesia."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Hermes runs two independent compression layers:"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "1. a gateway \"session hygiene\" safety net that fires around 85% of context on a rough estimate before the agent even runs"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "1. the real one, the in-loop ContextCompressor that fires around 50% using accurate API-reported token counts."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "It summarizes middle turns into a new message rather than deleting them, and sessions track parent-child lineage for every compression split. The summary becomes part of the transcript; the original is preserved in lineage"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Lossy is fine, lossless would OOM."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Sessions are infrastructure, not just transcripts."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "They carry source tags and routing metadata, and there's a model-facing session_search tool plus an FTS5 SQLite index over every past turn. Your agent can recall \"what did I conclude about COIN three weeks ago\" mid-reasoning, not because you stuffed it in context, but because it can query its own history on demand."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "## Where it runs"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Six terminal backends:"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "1. local"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "1. Docker"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "1. SSH"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "1. Singularity"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "1. Modal"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "1. Daytona"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Modal and Daytona are serverless, the environment hibernates idle and wakes on demand, costing almost nothing between runs."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "A $5 VPS or a hibernating serverless box is the real \"$5\". Wire the gateway and the same agent runs across 20+ platforms (Telegram, Discord, Slack, Signal, …) on unified session routing, so you talk to it from your phone while it works on the cloud box."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "Sessions survive restarts via SQLite in WAL mode with a custom retry layer for multi-process write contention, so cron jobs and gateway work dont corrupt each other."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "# PART 2 - EDUCATE IT INTO A FINANCE MACHINE"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "A plain agent is a brilliant intern with no domain training and no judgment discipline. You literally educate it across four channels: identity, playbooks, memory, and standards. Then it self-educates, and your real job becomes curation."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "## 2a. Identity - SOUL.md is slot #1"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "SOUL.md is literally the first thing in the system prompt, before tools, before skills, before anything. Its the persona and values layer."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "For a finance analyst this is where you set epistemic temperament, not personality fluff."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Things like: \"You are a skeptical buy-side analyst. You distrust round numbers and narratives. You never state a figure you did not pull from a tool this session."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "You would rather say 'insufficient data' than guess. You treat your own prior conclusions as priors to be updated\""
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "That sits in the cache-stable tier and colors every single turn for free. Most people leave SOUL.md default. For an analyst its your most leveraged 1,500 characters."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "## 2b. Playbooks - skills, and why the description is the real engineering"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "A skill is a SKILL.md, name + description + procedure, stored in ~/.hermes/skills/."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Only the short descriptions sit in the always-loaded skills index."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "The full procedure loads on demand when a task matches. So your skill library can be huge without bloating the prefix."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "Which means the description is where the skill succeeds or fails."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Its a router. If the description is vague the agent never loads the skill when it should, or loads it when it shouldnt. Write descriptions like trigger conditions, not summaries."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "> \"Use when the user names a US-listed equity and wants a fundamental read\" beats \"analyzes stocks.\""
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "A real analyst skill, note the standards from 2d baked straight into the procedure:"
+  },
+  {
+   "i": 71,
+   "kind": "markdown",
+   "text": "```markdown\n---\nname: equity-snapshot\ndescription: Use when the user names a US-listed ticker and wants a fundamental + price read with risk flags.\n---\n\n# Equity Snapshot\n\n1. Resolve ticker -> CIK via the SEC company_tickers map. NEVER guess a ticker.\n2. Pull latest 10-K/10-Q (revenue, debt, FCF) via EDGAR. Record the accession number.\n3. NEVER compute ratios yourself. Call the calc tool for P/E, margins, YoY.\n4. Cross-check revenue across two sources. If they disagree, REPORT the gap, do not pick one.\n5. Output: thesis (2 lines), 3 catalysts, 3 risks, valuation read, confidence 0-1,\n   and \"what one data point would flip this.\" If data is thin, return \"pass.\"\n```"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Skills support per-platform enable/disable, conditional activation based on tool availability, and prerequisite validation, so a skill can declare \"only available if the EDGAR tool is present.\""
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "The format is the open agentskills.io standard, so what you write is portable to other compatible agents."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "## 2c. The self-improvement loop, and the maintenance"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "The agent writes its own skills."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "After solving something through trial and error (typically a task with several tool calls), it saves the working approach as a SKILL.md in agent_created/."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "The skill-management tool has six actions and the one to know is patch: a targeted fix, preferred over full edit rewrites because its token-efficient."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "The agent literally refines its own playbooks in place during use."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "> Without maintenance, auto-skills metastasize. You end up with dozens of narrow, overlapping playbooks burning prefix tokens and polluting the router."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "The Curator handles it, and its mechanics are worth knowing. It is not a cron daemon, it runs on an inactivity check: roughly when 7 days have passed since its last run and the agent's been idle 2+ hours, a background fork spins up with its own prompt cache, never touching the active conversation, and runs an LLM review loop that auto-archives stale skills (to .archive/, restorable, nothing's ever lost)."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "Config lives under curator in config.yaml: interval_hours, min_idle_hours, stale_after_days, archive_after_days."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "Treat auto-skills like intern drafts. hermes curator review to eyeball them, pin the genuinely good ones so they survive, let the rest get archived. Curating this loop is the education."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "An un-curated agent gets worse over time, not better."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "## 2d. Standards - the discipline, ranked by how much it saves you"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "These are the rules you bake into SOUL.md and every SKILL.md. In order of impact."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "1. Ban arithmetic. LLMs predict tokens. This is the number one source of confident wrong numbers. The clean implementation uses execute_code (covered in 2e) so a deterministic script does the math and the model only decides inputs and interprets outputs."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "A DCF the model \"estimated\" is fiction; one a script computed and the model stress-tested is product."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "2. Receipts on every figure. Every number returns with its source and as-of date attached, never bare. The renderer drops anything without a receipt."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "The payoff is adversarial: when two sources disagree, the disagreement is the signal."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "3. Point-in-time only. Look-ahead bias is the silent killer of every backtest and every \"it called it\" screenshot. APIs serve restated, current data by default."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Tag facts with as-of dates and gate the agent to only what was knowable on the decision date."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "4. Adversarial by construction. One subagent builds the long case, a second is ordered to kill it, a third reconciles at a stated confidence. The value is entirely in the objectives being genuinely opposed, not in agent count."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Neutral-aligned models matter here because they'll argue the bear case hard instead of hedging it into mush."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "5. Licensed to abstain. Force \"what one data point would flip this\" on every call."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "If thats data the agent doesnt have, the answer is no position."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "## 2e. The advanced move: programmatic tool calling collapses pipelines to zero context cost"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "This is the feature that, once you get it, changes how you build every analyst workflow."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "Normally a multi-step pipeline burns an LLM turn per step: \"I'll search… now I'll read… now I'll summarize… now I'll write.\""
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "Every mechanical step costs inference tokens and pollutes context with intermediate junk."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "> execute_code kills that"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "The agent writes one Python script that calls Hermes's own tools over a Unix-domain-socket RPC. The script runs in a child process; tool calls travel over the socket back to the parent and dispatch through the same handler as normal tool calls."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "Critically: only the script's print() output returns to the model. Intermediate tool results never enter the context window."
+  },
+  {
+   "i": 104,
+   "kind": "markdown",
+   "text": "```python\n# the agent writes this ONCE; the model is involved only at the decision point\nfrom hermes_tools import edgar_fetch, market_price, calc\n\ntickers = [\"TSLA\", \"NVDA\", \"COIN\"]\nrows = []\nfor t in tickers:\n    f = edgar_fetch(t, form=\"10-Q\")          # tool call over RPC\n    px = market_price(t)                      # tool call over RPC\n    pe = calc(\"pe\", price=px[\"last\"], eps=f[\"eps\"])  # deterministic math, not the LLM\n    rows.append({\"ticker\": t, \"pe\": pe, \"src\": f[\"accession\"], \"as_of\": f[\"period_end\"]})\n\nprint(rows)   # ONLY this hits the context window\n```"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "For a finance analyst this is enormous."
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "A morning sweep over 20 tickers with three tool calls each is 60 tool calls that, done conventionally, would blow your context and your token budget."
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "As a script its one turn, one clean printed table, math done deterministically inline. You fold whole pipelines into single inferences and the model only thinks at the points that actually need judgment. Build your recurring analyst workflows as execute_code scripts wrapped in skills. (Linux/macOS only, it needs Unix domain sockets.)"
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "## 2f. Memory - facts vs. user-model"
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "Hermes's memory is three orthogonal mechanisms (the \"3 layers\" framing is a teaching simplification, in code theyre independent):"
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "- MEMORY.md - durable facts. ~2,200 char cap."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "- USER.md - the model of you. ~1,375 char cap."
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "- SessionDB - SQLite, WAL, FTS5 over every past turn, queried via session_search."
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "A MemoryStore reads MEMORY.md and USER.md once at session start and embeds them as a single immutable block in the system prompt."
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "The agent can write to those files mid-session and the writes hit disk, but the in-prompt copy doesnt change until next session, because changing it would bust the prefix cache (same invariant as everywhere else)."
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "Plus 8 optional external providers (Honcho's dialectic user modeling, Mem0, Hindsight, Supermemory…), single-select, hermes memory setup."
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "The character caps are a feature. They force you to keep USER.md as high-signal infrastructure, not a dumping ground."
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "For an analyst, USER.md is your mandate: risk tolerance, horizon, the metrics you actually act on, output format."
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "MEMORY.md is for durable facts the agent earned (\"COIN revenue ties cleaner to the 10-K than to FMP\")."
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "SessionDB as your scorekeeper, store every call, score it against outcomes, and the agent updates priors while you learn its calibration, where its sharp and where its chronically too bullish. That calibration map is alpha no retail build bothers to collect."
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "## 2g. When prompts arent enough: GAPA, then RL"
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "Before you reach for fine-tuning: Hermes has GAPA, systematic prompt optimization for your SOUL.md, skill instructions, and system prompts, instead of manual trial-and-error tweaking."
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "Try it when performance plateaus."
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "Past that, Hermes does batch trajectory generation and exports ShareGPT-format traces for SFT, and there's an RL path (Atropos) to actually fine-tune tool-calling behavior on your own trajectories. This is the real ceiling of \"educate it\", it ends in training a model on how your analyst works."
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "# PART 3 - EXTEND IT: REPOS, MCP, SERVICES"
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "## MCP: separate registration from exposure"
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "Add servers via CLI or config.yaml; the agent lists their tools at startup and registers them alongside built-ins. Key discipline, mirroring the cache logic above: whitelist with tools.include so you only expose what you need, because every exposed tool costs prefix tokens and widens your attack surface."
+  },
+  {
+   "i": 127,
+   "kind": "markdown",
+   "text": "```bash\nhermes mcp add github --command npx --args \"-y,@modelcontextprotocol/server-github\"\nhermes mcp configure github   # toggle individual tools\n```"
+  },
+  {
+   "i": 128,
+   "kind": "markdown",
+   "text": "```yaml\nmcp_servers:\n  filesystem:\n    command: npx\n    args: [\"-y\", \"@modelcontextprotocol/server-filesystem\", \"/home/you/research\"]\n    tools: { include: [read_file, list_directory] }   # read-only, no writes\n```"
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "/reload-mcp to apply."
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "Composio MCP is the cheat code, one server, hundreds of SaaS connections; people build finance agents on Hermes pulling market data and writing reports to Google Docs entirely through it. And hermes mcp serve runs Hermes as an MCP server, exposing its session history so Claude Desktop or Cursor can query what your analyst found, the agent becomes a knowledge base your other tools read from."
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "## The data faucets (ranked: spine vs garnish)"
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "Crypto spine:"
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "> DefiLlama (free, no key, no real rate limit, TVL/fees/yields/prices, half the paid dashboards are reskins) + Helius (Solana king, enhanced tx parsing turns byte-soup into readable swaps)."
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "Garnish:"
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "> Birdeye (OHLCV+websocket), Jupiter (routing/quotes), Dune+Flipside (SQL on-chain), Bitquery (GraphQL multichain), Nansen/Arkham (labels, paid)."
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "TradFi spine:"
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "> FRED (St Louis Fed, highest-signal free macro, the data the desks actually watch) + edgartools (MIT, no key, typed financials out of 10-Ks with accession numbers)."
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "Garnish:"
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "> Finnhub (best free tier), FMP (pre-computed ratios), Polygon/Tiingo (clean historical), yfinance (duct tape, breaks silently), GDELT (global news events)."
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "Trap: free tiers are tight (Alpha Vantage ~2 dozen calls/day). You'll think your code broke. Cache everything, and use credential pools (config.yaml) to rotate across multiple keys automatically and survive rate limits."
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "## Repos worth your time"
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "- NousResearch/hermes-agent"
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "Read the developer-guide docs: architecture, agent-loop, context-compression-and-caching. The DeepWiki and mudrii/hermes-agent-docs mirrors are good for the internals."
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "- 0xNyk/awesome-hermes-agent"
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "Curated skills, tools, MCP servers, integrations. Start here. Skill hubs: the official Hub (680+ skills, 18 categories), skills.sh, ClawHub."
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "- OpenBB-finance/OpenBB"
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "Open-source Bloomberg that ships MCP servers, so it plugs straight into Hermes and hands the agent a huge market-data + analytics surface through one interface. The highest-leverage single bolt-on."
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "- polakowo/vectorbt"
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "Numba-fast backtesting, thousands of variations in seconds. Wrap in a skill so the agent tests every hypothesis before you trust it."
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "- TauricResearch/TradingAgents (+ auronsun/TradingAgents-crypto)"
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "Multi-agent trading-firm sim. Read it for the structure, then build the leaner bull/bear-subagent version you understand. microsoft/qlib and nautechsystems/nautilus_trader for real systematic strategies. wilsonfreitas/awesome-quant as the library map."
+  }
+ ]
+}

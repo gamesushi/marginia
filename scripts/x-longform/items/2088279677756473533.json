@@ -1,0 +1,256 @@
+{
+ "id": "2088279677756473533",
+ "title": "What's new in Gemini 3.7 Flash",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Gemini 3.7 Flash (gemini-3.7-flash) is generally available (GA) and ready for production use. It is our most intelligent workhorse model yet for software engineering, and agentic workflows."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "This guide explains what's new in Gemini 3.7 Flash, API changes, code examples, and migration guidance."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "## New model"
+  },
+  {
+   "i": 3,
+   "kind": "markdown",
+   "text": "| Model | Model ID | Default thinking level | Pricing | Description |\n| :--- | :--- | :--- | :--- | :--- |\n| Gemini 3.7 Flash | `gemini-3.7-flash` | medium | 3.7 Flash is available through the end of year at an introductory price of $0.75/1M input tokens and $3.75/1M output tokens; see pricing below for more details. | Our most capable Flash model, built for complex coding, agentic workflows, and reliable multi-step execution. |"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Gemini 3.7 Flash supports a 1M token context window, 64k max output tokens, tunable thinking levels (low, medium, high), and the same suite of built-in tools as 3.6 Flash."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "For complete specs, see the [Gemini 3.7 Flash model page](https://ai.google.dev/gemini-api/docs/models/gemini-3.7-flash). For detailed pricing, see the [pricing page](https://ai.google.dev/gemini-api/docs/pricing)."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "## Quickstart"
+  },
+  {
+   "i": 7,
+   "kind": "markdown",
+   "text": "```python\nfrom google import genai\n\nclient = genai.Client()\n\ninteraction = client.interactions.create(\n    model=\"gemini-3.7-flash\",\n    input=\"Write a three.js script that renders a realistic 3D black hole.\"\n)\n\nprint(interaction.output_text)\n```"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "## What's new in Gemini 3.7 Flash"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "- Coding and agentic tasks: Significantly higher quality on real-world software engineering and agentic benchmarks, improving issue resolution and reducing failed agent loops."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- Web development and stronger design parity: Generates higher-fidelity desktop and web application code directly from design mocks, with strong gains in design adherence and in auditing existing codebases against mocks to verify 1:1 design parity."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- Promotional pricing: Gemini 3.7 Flash will be available at an introductory price of $0.75/1M input tokens and $3.75/1M output tokens. We’re also applying this new rate to 3.6 Flash. Introductory pricing expires on December 31, 2026; after, $1.50/1M input tokens and $7.50/1M output tokens will apply."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "## Choosing the right model"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Reference the below table to review recommended migration targets for your workloads. To upgrade from Gemini 3.5 Flash, Gemini 3 Flash (Preview), or Gemini 3.1 Pro, ensure you remove deprecated sampling parameters (temperature, top_p, top_k) and prefilled model turns. Gemini 3.6 Flash already no longer supported these parameters."
+  },
+  {
+   "i": 14,
+   "kind": "markdown",
+   "text": "| Model | Primary use cases | Recommended migration target |\n| :--- | :--- | :--- |\n| **Gemini 3.7 Flash** (`gemini-3.7-flash`) | Code generation, spatial/multimodal reasoning, multi-step agentic workflows, design adherence | **Gemini 3.6 Flash, Gemini 3.5 Flash, Gemini 3 Flash (Preview)**, or **Gemini 3.1 Pro** |"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "## Understanding reasoning levels"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Gemini 3.7 Flash gives developers flexible control over latency and intelligence by adjusting the model's thinking level:"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "- Low thinking effort: Reduces time-to-answer for latency-critical tasks like incident response pipelines, real-time chat, writing drafts, and fast data analysis."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "- Medium (default): Best quality for most tasks. Recommended for complex code and agentic use cases, with higher first-pass accuracy."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "- High thinking effort: Maximizes the model's ability to think and use tools. Best for complex reasoning, hard math, and the most difficult coding and agent tasks. Allows extended thoughts and function calls, with higher token consumption and cost."
+  },
+  {
+   "i": 20,
+   "kind": "markdown",
+   "text": "```python\n    from google import genai\n\n    client = genai.Client()\n\n    interaction = client.interactions.create(\n        model=\"gemini-3.7-flash\",\n        input=\"Analyze this payment processing pipeline for race conditions during retry attempts and rewrite the transaction locks safely.\",\n        generation_config={\n            \"thinking_level\": \"medium\"  # Handles complex tasks while controlling token budget         \n }\n    )\n\n    print(interaction.output_text)\n\n```"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "## Updated Antigravity agent"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Due to its improved performance and reasoning, Gemini 3.7 Flash is now the new default model powering the [Antigravity agent](https://ai.google.dev/gemini-api/docs/antigravity-agent#python) in Gemini Managed Agents and [Google Antigravity SDK](https://antigravity.google/product/antigravity-sdk)."
+  },
+  {
+   "i": 23,
+   "kind": "markdown",
+   "text": "```python\nfrom google import genai\n\nclient = genai.Client()\n\ninteraction = client.interactions.create(\n    agent=\"antigravity-preview-05-2026\",\n    input=(\n        \"Audit https://web.dev for performance, Core Web Vitals, and SEO.\"\n        \"Query Google's PageSpeed Insights API for both Mobile and Desktop strategies.\"\n        \"Check search indexing with Google Search for site:web.dev. \"\n        \"Format the output as a side-by-side scorecard table with prioritized fixes.\"\n    ),\n    environment=\"remote\",\n    # agent_config={\"type\": \"antigravity\", \"model\": \"gemini-3.6-flash\"} # configure model\n)\n\nprint(interaction.output_text)\n\n```"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "The underlying Gemini model [can be configured](https://ai.google.dev/gemini-api/docs/antigravity-agent#model-selection) using agent_config."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "## Migration checklist"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Note: Automate this migration with a coding agent. If you use a coding agent that supports skills (like Antigravity), install the [Gemini Interactions API skill](https://ai.google.dev/gemini-api/docs/coding-agents#gemini-interactions-api) and run:"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "/gemini-interactions-api migrate my app to Gemini 3.7 Flash"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "## Migrate to gemini-3.7-flash"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Update Model ID:"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "- Change your target model string to gemini-3.7-flash."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Remove deprecated sampling parameters:"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "- Strip temperature, top_p, and top_k from generation configs."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "- Replace thinking_budget with the string enum thinking_level."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "- Remove candidate_count (unsupported in Gemini 3.x)."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Enforce turn validation rules:"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "- Standardize multi-turn conversations on server-side previous_interaction_id."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "- Remove prefilled model turns."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Audit function calling:"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "- Place multimodal assets inside the response payload."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "- Format inline instructions using \\n\\n."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "- If you see Malformed_Function_Call errors tied to pre-tool text, see [Workarounds for pre-tool text requirements](https://docs.google.com/document/d/1Efew1P3flGu934J6aZSPCxtbc0xHfK6Tfz3lHX0TAjE/edit?resourcekey=0-5Y02flLzjsYAGF8L13gcEA#workarounds-for-pre-tool-text-requirements)."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "- Only if using GenerateContent API: Ensure all FunctionResponse objects include call_id and name."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Baseline Gemini 3.x requirements: For SDK updates and thought signature preservation, see the [Gemini 3.5 Migration Checklist](https://ai.google.dev/gemini-api/docs/whats-new-gemini-3.5#migration)."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "## Pricing"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Promotional pricing applies across Google AI Studio and GE Agent Platform through December 31, 2026 for both Gemini 3.7 Flash and Gemini 3.6 Flash. From January 1, 2027, standard pricing will take effect. For details, please see [pricing page](https://ai.google.dev/gemini-api/docs/pricing)."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "## Next steps"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "- Review API specs on the [Models Overview](https://ai.google.dev/gemini-api/docs/models)."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "- Explore multi-agent orchestration in the [Interactions API Guide](https://ai.google.dev/gemini-api/docs/interactions)."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "- Test and refine prompts in [Google AI Studio](https://aistudio.google.com/)."
+  }
+ ]
+}

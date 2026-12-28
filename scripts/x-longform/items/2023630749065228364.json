@@ -1,0 +1,211 @@
+{
+ "id": "2023630749065228364",
+ "title": "Why everyone is complaining about OpenClaw's memory (it sucks) - and why supermemory fixes it.",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "TLDR: Today, we are releasing a new version of our openclaw plugin - https://github.com/supermemoryai/openclaw-supermemory. This post is going to be a bit technical, so bear with me (or bookmark for later!)"
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "In this post, I will talk about what we do about OpenClaw memory, and how we fix it."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "BENCHMARKS AT THE END!!! :)\n\nIt's been about two weeks since @OpenClaw absolutely took over the internet. Everyone's been talking about it - the things it can do, how it can connect to all our tools, and how we can chat with it on our preferred messaging platform. This always-running, always working assistant."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "It's biggest problem? Memory. It's not just me saying it."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "just do an x search about openclaw memory. no one has good things to say about it :("
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "We launched our plugin a [few weeks ago ](https://x.com/DhravyaShah/status/2016308406701981731?s=20)(it got 500k views!!), and it is much-loved! Today, we are publishing an even better version, with auto-routing containerTags and better configurability."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "https://x.com/pedrodias/status/2023013765911122065?s=20\nhttps://x.com/DhravyaShah/status/2023258958371119131?s=20"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Openclaw obviously saw this - and they even added the QMD memory plugin. This should fix it, right????"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "....Even this morning, I woke up to this post by @Levelsio - and I did my usual plug, talking about the @supermemory plug etc. etc."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "And, to my surprise, MANY recommended supermemory. But why? What do we do differently that the built-in version does not? How is it different from filesystem? or QMD? How does it compare on the benchmarks?"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "I kept getting these questions - so here's a practical, technical explanation of what supermemory does differently."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "## OpenClaw's memory problems"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "To understand this well, we first need to learn exactly how openclaw remembers things."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "It has a Two-layer storage:"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "1. memory/YYYY-MM-DD.md — daily append-only logs. The agent reads today + yesterday at session start. Think of it as a scratchpad for running context."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "1. MEMORY.md — curated long-term facts, preferences, decisions. Only loaded in private/DM sessions (never group chats, for privacy)."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Two tools (read-side):"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "- memory_search — semantic search over all memory files. Returns snippets with file path, line range, and score. Mandatory before answering anything about prior work, decisions, dates, people, preferences. **"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "- memory_get — read specific lines from a file after finding them via search."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "The problem?"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "1. It uses tools, not hooks.\n\nBecause it is highly reliant on tools, you are always expecting the main agent to UTILIZE the tools to do any memory operation.  \nYou tell OpenClaw your name? It has to spend tokens and time to save it, using a tool.\n\nYou ask it a basic question? you have to ask it to use the memory tool to actually collect the context to answer the question.\n\nThis approach is rather slow, but also context is only fetched when you need it. *The problem? Counterintuitively, this uses MORE, not LESS tokens - because the tool call etc are expensive too!"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "1. It does not handle knowledge updates, temporal reasoning, multi-session context well. \n\nWhen saving new things to memory, it has no idea of what's already in there (Unless you explicitly ask it to traverse through the whole memory again). This leads to it being a bit stupid when adding things, as it will add redundant information, not \"update\" existing knowledge, and generally not build on top of everything it knows about you."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "1. It does not forget.\nForgetfulness is more important than you think. This is the primary way to keep the context fresh and useful, even after time has passed."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "## How @supermemory fixes it."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "We have been building the context infrastructure for agent memory for years now. Throughout this time, we have learnt and built something that we think is ideal for the age of OpenClaw."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "What's different? Supermemory is built with a vector-graph layer, which automatically learns and updates it's knowledge about users."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "It comes with Knowledge updates, temporal reasoning, and other things. Every fact is built on top of other facts, and it's always contextual."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "For the plugin, we make use of HOOKS. The saves happen implicitly, in the background, with both the memories extracted out of it, as well as the raw chunks being saved."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "This is mainly because we don't know what to \"remember\" on ingestion time - so if something was not remembered, the chunk referencing it will show up to provide context. But it will always be there."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Importantly, this memory system also forgets! Irrelevant information over a long time horizon will automatically decay and be forgotten, unlike static markdown files."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "It is pretty important to note that despite this, the Supermemory Openclaw plugin STILL has some tools that it can optionally call, to either get things from other memory buckets, talk to other agents, or getting more information."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "## Ok so the architecture is better. but benchmarks?"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "To verify our claims, we ran supermemory against both - OpenClaw's memory system as well as Claude code's memory system, on our open source memory evaluation platform, Memory Bench. https://github.com/supermemoryai/memorybench"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Supermemory consistently scored 31.7 percentage better across the board."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "- Filesystem (Claude code's memory): 54.2%"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "- RAG (OpenClaw's memory): 58.3% *Note that this is expecting that the memory tool is actually called."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "- Supermemory: 85.9% *Automatic, implicit!"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "The supermemory plugin also saves on tokens used (by the LLM provider), so it ends up being better, faster AND cheaper."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Yeah. that's right."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "You can use it today."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Just go here or ask openclaw to set it up for you. Premium memory for all your services, for just $20 /month - https://github.com/supermemoryai/openclaw-supermemory"
+  }
+ ]
+}

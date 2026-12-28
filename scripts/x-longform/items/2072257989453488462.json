@@ -1,0 +1,331 @@
+{
+ "id": "2072257989453488462",
+ "title": "The Claude Sonnet 5 Setup Guide: How to Get Maximum Quality for Minimum Cost (Exact Config Inside)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Claude Sonnet 5 dropped yesterday at near-Opus quality for 60% less. Most people will just switch models and leave the real savings on the table."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "The wins are in the config: effort control, model routing, and the intro-price window before it closes on August 31."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Set it up right and you get Opus-level results on most tasks while spending a fraction of what you did last week."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Here's the full setup 👇"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Before we dive in, I share daily notes on AI & vibe coding in my Telegram channel: https://t.me/zodchixquant🧠"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "## Why this launch matters for your bill"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Sonnet 5 lands close to Opus 4.8 on agentic coding and actually edges it on knowledge work, while costing far less. Standard pricing is about 40% cheaper per token than Opus, and during the intro window it's roughly 60% cheaper."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "That changes the math. Tasks you used to send to Opus for quality can now go to Sonnet 5 and come back nearly as good for a fraction of the cost. The trick is setting it up so the savings are automatic, not something you think about each time."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Three pieces do that: effort control, smart routing, and locking in the intro price."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Here's each."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "## 1. Effort control: pay for thinking only when it helps"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "The biggest new lever is effort level. Sonnet 5 lets you dial how hard it thinks, and Anthropic raised the rate limits so you can push it when a task deserves it."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Low effort is cheap and fast for simple work. High effort costs more but rivals Opus on hard tasks."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "The mistake is running everything at one level. Set a sensible default and let hard tasks opt up. In your settings.json:"
+  },
+  {
+   "i": 16,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"model\": \"claude-sonnet-5\",\n  \"effort\": \"medium\"\n}\n\n```"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Then, in CLAUDE.md, tell Claude when to spend more:"
+  },
+  {
+   "i": 18,
+   "kind": "markdown",
+   "text": "```markdown\n## Effort policy\n- Default to medium effort for normal work.\n- Use high effort only for: tricky debugging, multi-file\n  refactors, architecture decisions.\n- Use low effort for: formatting, renames, simple edits,\n  boilerplate.\n\nMatch the effort to the task. Don't burn high effort on trivial work.\n```"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Now you pay for deep thinking on the 20% of tasks that need it, and stay cheap on the 80% that don't."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "That single split is where most of the savings live."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "## 2. Route the hard stuff to Opus, keep the rest on Sonnet 5"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Sonnet 5 handles most work at near-Opus quality, but Opus 4.8 still wins on the very hardest reasoning."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "The cost-optimal setup isn't \"Sonnet 5 for everything,\" it's Sonnet 5 as the default with a clear rule for when to reach for Opus."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Put the routing rule in CLAUDE.md so it's automatic:"
+  },
+  {
+   "i": 26,
+   "kind": "markdown",
+   "text": "```markdown\n## Model routing\nDefault: Claude Sonnet 5. Use it for coding, tool use,\nrefactors, and day-to-day work.\n\nEscalate to Opus 4.8 only when:\n- Sonnet 5 has failed the same task twice, or\n- the task needs the deepest reasoning (complex system\n  design, subtle correctness proofs).\n\nStart on Sonnet 5. Escalate on evidence, not by default.\n```"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "This keeps 90% of your work on the cheaper model and spends Opus money only where it actually changes the outcome. Most people overpay by defaulting to the biggest model out of habit."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "The rule fixes that without you thinking about it."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "## 3. Lock in the intro price before August 31"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Here's the time-sensitive part."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Sonnet 5 launched at $2 per million input tokens and $10 per million output, but that intro pricing ends August 31, 2026, after which it rises to $3 and $15. That's a 50% jump on both."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "A simple move: if you have large one-time jobs on the roadmap, like a big migration, a codebase-wide refactor, or bulk generation, pull them into the intro window instead of pushing them past it. Same work, up to a third less cost, purely on timing."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "## The full config, ready to copy"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Here's everything together. In settings.json:"
+  },
+  {
+   "i": 36,
+   "kind": "markdown",
+   "text": "```\n{\n  \"model\": \"claude-sonnet-5\",\n  \"effort\": \"medium\"\n}\n\n```"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "In CLAUDE.md:"
+  },
+  {
+   "i": 38,
+   "kind": "markdown",
+   "text": "```\n## Effort policy\n- Medium by default.\n- High only for: hard debugging, multi-file refactors,\n  architecture calls.\n- Low for: formatting, renames, boilerplate.\n\n## Model routing\n- Default to Sonnet 5 for everything.\n- Escalate to Opus 4.8 only after two failed Sonnet attempts,\n  or for the deepest reasoning tasks.\n\n## Cost note\n- Intro pricing ($2/$10) ends Aug 31, 2026. Run large batch\n  jobs before then where possible.\n```"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Drop that in and your setup defaults to cheap, spends on quality only when the task earns it, and uses the intro window on purpose."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "## Where Sonnet 5 beats Opus, and where it doesn't"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "This is the part the announcement glosses over, and it's what actually decides your routing. Sonnet 5 isn't uniformly \"almost Opus.\" It beats Opus on some work, trails it on others, and knowing which is which is the whole game."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Route by task type:"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "- Knowledge work → Sonnet 5, always. Research, analysis, summarizing messy sources, drafting docs. It actually edges out Opus here, at a fraction of the cost. No reason to pay Opus rates."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "- Everyday coding → Sonnet 5. It's strongest on brownfield code, the race conditions and hidden tests nobody wants to touch, tracing bugs to the root instead of patching symptoms."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "- Hardest multi-step coding → watch the gap. Sonnet 5 scores ~63% on agentic coding where Opus hits ~69%. Invisible on daily work, real on the toughest changes."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "- Deep reasoning + anything cyber → Opus. Anthropic deliberately held Sonnet 5's cyber capability down, so security-sensitive and proof-heavy work still belongs on Opus."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Route by task type, not by a vague sense of \"important,\" and you'll spend correctly almost every time."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "## Two lifehacks the launch posts won't tell you"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "The high-effort trap. It's tempting to crank Sonnet 5 to its highest effort for max quality. Don't, without checking the math first."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "At its maxed-out setting, Sonnet 5 can cost more to run than Opus 4.8 at a comparable level of reasoning. So \"just set it to high\" can quietly make you pay more than Opus, for slightly less quality."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "The rule: if you're reaching for max effort on a truly hard task, that's your signal to check whether Opus at medium is both cheaper and better. High effort is for the middle band, not the ceiling."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "The 10-minute self-test. Don't trust benchmarks for your own work. Test it."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Take five real tasks you'd normally give Opus. Run each on Sonnet 5 at medium, then on Opus, and compare side by side:"
+  },
+  {
+   "i": 54,
+   "kind": "markdown",
+   "text": "```markdown\n## My routing test\nFor each of 5 real tasks:\n1. Run on Sonnet 5, medium effort. Save the result.\n2. Run the same task on Opus 4.8.\n3. Score both: did Sonnet 5 match? If yes, that task\n   type routes to Sonnet 5 from now on.\n\nAfter 5 tasks you'll know exactly which of your work\ncan drop to the cheaper model. Usually it's most of it.\n```"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Ten minutes of testing tells you more about your real savings than any benchmark chart, because it's measured on the work you actually do."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "## Common mistakes"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "Running everything at high effort. High effort is where Sonnet 5 rivals Opus, but also where it costs most. Reserve it for hard tasks, or you've just rebuilt an expensive model out of a cheap one."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Defaulting to Opus out of habit. Sonnet 5 covers most work at near-Opus quality now. Sending everything to Opus \"to be safe\" is how bills stay high for no gain. Default down, escalate on evidence."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Ignoring the intro window. The price rises 50% on September 1. Token-heavy work costs the same to run, so timing large jobs before the deadline is free savings you only get once."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Treating effort and routing as manual choices. If you decide per task, you'll forget and overspend. Put both rules in CLAUDE.md so the cheap path is the default path."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "## The 10-minute setup"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "2 minutes: set claude-sonnet-5 and medium effort in settings.json."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "3 minutes: add the effort policy to CLAUDE.md so hard tasks opt up and easy ones stay cheap."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "3 minutes: add the routing rule so Opus is used only on evidence, not by default."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "2 minutes: check your roadmap for big batch jobs and pull them into the intro window."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "The model didn't just get cheaper. You built a setup that spends like the cheap model and performs like the expensive one, which is the whole point of Sonnet 5."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Thanks for reading!"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "I share daily notes on AI, finance, and vibe coding in my Telegram channel: https://t.me/zodchixquant"
+  }
+ ]
+}

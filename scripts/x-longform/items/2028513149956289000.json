@@ -1,0 +1,881 @@
+{
+ "id": "2028513149956289000",
+ "title": "The Complete Guide to Building Skills for Claude Cowork",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Every time you paste the same instructions into Claude, you’re wasting time."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Every time you explain your writing style, your formatting preferences, your workflow steps, your quality standards from scratch, in a new session you’re doing work that should have been done once."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "That’s exactly what skills fix."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "A skill is your expertise, packaged into a file that Claude loads automatically. Write it once. Save it. Claude reads it whenever the task matches. Your instructions persist across sessions, across projects, across months of use. No re-explaining. No copy-pasting. No drift."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Anthropic released skills in October 2025. Since then, they’ve become the backbone of everything Claude Cowork does. Every plugin is a bundle of skills. Every automated workflow runs on them. Every time Cowork produces a formatted document, a polished presentation, or a spreadsheet with working formulas it’s executing a skill underneath."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "I’ve built dozens of them. Tested every method. Broken every rule. This is the complete guide to building skills for Cowork from your first five-minute skill to production-grade systems that run entire business workflows."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "# What a skill actually is"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "## The one-sentence version"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "A skill is a folder containing a SKILL.md file a markdown document with instructions that Claude can access whenever it needs them."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "That’s it. No code. No API. No server. Just a file with instructions and optional supporting materials. If you can write documentation, you can build a skill."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "## Why skills exist"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Before skills, customizing Claude meant writing better prompts. Every session. Every time. The same instructions, over and over."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Skills solve this permanently. You encode your expertise once. Claude loads it automatically. Your preferences, your processes, your standards they’re always there without you lifting a finger."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Think of it like the difference between explaining a task to a new temp worker every Monday versus having a trained employee who already knows the playbook. Skills are the playbook."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "# How Claude decides when to use a skill"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "This is the part most guides skip, and it’s the most important thing to understand before you build anything."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Skills use a progressive disclosure system with three levels:"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Level 1: Frontmatter (always loaded). The name and description from your SKILL.md appear in Claude’s system prompt at all times. This is how Claude decides whether to invoke the skill. It costs roughly 50–100 tokens per skill."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Level 2: Markdown body (loaded on invoke). Claude reads the full instructions only after deciding the skill is relevant. This is where your actual process lives."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Level 3:  Supporting files (loaded on demand). Templates, examples, reference docs, scripts. Claude accesses these only when the specific task requires them."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "This matters because context is expensive. Every token Claude loads reduces the space available for your actual task. The progressive disclosure design means you can"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "have dozens of skills installed without overwhelming Claude’s context window. Only the relevant parts load at the right time."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "## Three ways to build a skill in Cowork"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Ranked from easiest to most powerful."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "## Method 1: Write skill instructions (5 minutes)"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Best for: Simple skills you can describe in a few sentences."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Go to Settings → Capabilities → Skills → Add. Select “Write skill instructions.” Fill in three fields:"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Skill name: What it’s called. Keep it descriptive. “Newsletter Drafting” or “Expense Report Generator.”"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Description: When Claude should use it. This is the trigger. Be specific: “Draft newsletter issues matching my brand voice and editorial guidelines for my B2B SaaS audience” works. “Helps with writing” does not."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Instructions: Your process, written in plain language. What Claude should do, step by step. What the output should look like. What to avoid."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Click save. The skill is live. Test it by describing a task the skill should address and checking whether Claude applies it correctly."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "## Method 2: Build through conversation (30 minutes)"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Best for: Complex workflows where you need Claude to help you articulate the process."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "This is the method most experienced skill builders recommend. Start a conversation with Claude. Describe your workflow. Walk Claude through a real example. Correct its output. Refine. When the output matches your standards, say: “Turn this into a skill.”"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Claude reads its built-in skill-creator skill and structures everything into a properly formatted SKILL.md file. It handles the YAML frontmatter, organizes your instructions, generates the right file structure, and packages everything."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "A fiction writer described spending two hours chatting with Claude about his novel outlining process not outlining in general, but how he specifically outlines, the decisions he makes, the structure he uses. At the end, Claude synthesized the entire conversation into a .Skill file. Now he says “Outline my next novel” and gets output that follows his exact process. Built once. Works forever."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "The meta-strategy here is powerful: use the AI to build the AI tool. Your conversation history becomes the skill’s content. Two hours of brainstorming becomes a permanent asset."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "When Claude finishes building your skill, you get two options: download the SKILL.md file and import it manually from Settings → Capabilities → Skills → Add → Upload a skill, or click the “Copy to skills” button if Claude shows it."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "## Method 3: The skill-creator pipeline (1–2 hours)"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Best for: Production-grade skills that need testing, iteration, and optimization."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Enable the skill-creator skill in Settings → Capabilities. Then say: “Help me create a skill for [your workflow].”"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "This doesn’t just generate a file. It walks you through a complete development pipeline:"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Step 1: Understanding intent. Claude asks what the skill should do, who it’s for, and what success looks like."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Step 2: Writing instructions. Claude drafts the SKILL.md with proper structure, frontmatter, and step-by-step process."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "Step 3: Generating test cases. Claude creates test prompts to evaluate whether the skill triggers correctly and produces the right output."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Step 4: Running evaluations. Claude runs the test prompts, grades the outputs using a specialized grader subagent, and shows you an evaluation viewer where you can review results."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Step 5: Iterating. Based on what failed, Claude revises the skill. It can do blind A/B comparisons between versions using a comparator subagent, and an analyzer subagent diagnoses why one version beat another."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "Step 6: Description optimization. Once the skill works, Claude can optimize the description field to improve triggering accuracy — splitting test cases into training and held-out sets, iterating up to five times, and selecting the best description by test score."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Step 7: Packaging. Claude bundles everything into a .skill file ready for download or installation."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "This entire pipeline works inside Cowork. No terminal. No command line. The skill-creator’s own documentation confirms: “Description optimization should work in Cowork just fine.”"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "# Anatomy of a SKILL.md file"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Every skill starts here. Understanding the structure is the key to building skills that actually work."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "## Part 1: YAML frontmatter"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "The frontmatter goes between --- markers at the top of your file. It’s the metadata Claude scans first."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "---"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "name: expense-report-generator"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "description: Create formatted expense reports from receipt images. Use when asked to process receipts, categorize expenses, or generate expense summaries."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "---"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "Two fields are required:"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "name (64 characters max): A human-readable name. This also becomes the /slash-command if you’re using Claude Code."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "description (200 characters max): The most critical 200 characters in your entire skill. Claude uses this to decide whether to load the skill. If it’s vague, Claude misses the trigger. If it’s specific, Claude loads it at exactly the right moment."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "Optional fields include dependencies (software packages the skill requires) and metadata (author, version, tags)."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Common mistake: putting author or version at the top level instead of inside a metadata field. This breaks the skill upload without telling you what went wrong. Use the skill-creator to avoid structural errors."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "## Part 2: The instruction body"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "Everything below the frontmatter is your actual instructions, written in plain markdown. This is what Claude reads when the skill is invoked."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "The best skills follow a consistent structure:"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "## Overview: One to two sentences explaining what this skill does and when to use it."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "## Process: Step-by-step instructions. Use the imperative form: “Extract the vendor name from each receipt,” not “You should try to extract the vendor name.” Be direct."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "## Output format: Define exactly what the deliverable looks like. Use a template if possible:"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "## Output template"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "ALWAYS use this exact structure:"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "# [Report Title]"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "## Summary"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "[Total amount, date range, number of items]"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "## Line Items"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "[Table: Date | Vendor | Category | Amount]"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "## Notes"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "[Any flagged items or uncertainties]"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "## Examples: Include at least one example input and expected output. Concrete examples beat abstract instructions every time. This is the single most effective way to improve skill quality."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "## Constraints: Rules and guardrails. What the skill should NOT do. What to do when uncertain. Edge case handling."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "## Part 3: Supporting files"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "For skills that need more than a single file, use a directory structure:"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "my-skill/"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "├── SKILL.md              # Core instructions (required)"
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "├── REFERENCE.md          # Detailed documentation"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "├── templates/"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "│   └── report-template.md  # Output template"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "├── examples/"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "│   └── sample-output.md    # Example of expected result"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "└── scripts/"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "└── process.py          # Executable code"
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "Reference files hold information too long for the main SKILL.md. Claude loads them only when needed keeping the context lean for simpler tasks."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "Templates give Claude a concrete structure to fill in. Instead of generating format from scratch every time, it follows your template. Consistency becomes automatic."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "Scripts let Claude run executable code. Anthropic’s built-in document skills use JavaScript and Python to generate professional .docx, .pptx, and .xlsx files. Your skills can do the same."
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "Key principle: keep SKILL.md focused on core instructions. Move detailed documentation to references/ and link to it. Smaller context means faster, more accurate execution."
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "# Writing descriptions that actually trigger"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "If your skill doesn’t trigger, nothing else matters. This section alone will save you hours of frustration."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "## How triggering works"
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "When you give Claude a task, it scans the descriptions of all installed skills. If a description matches the context, Claude loads the full skill. If not, it ignores it."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "Critical detail: Claude only consults skills for tasks it can’t easily handle on its own. Simple, one-step requests like “read this PDF” may not trigger a skill even if one exists for PDF processing. Skills shine on complex, multi-step tasks where specialized instructions add real value."
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "## The WHEN / WHEN NOT pattern"
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "The most effective description pattern I’ve found tells Claude both when to load the skill and when not to."
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "Bad: “Helps with documents.”"
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "Good: “Apply Acme Corp brand guidelines to presentations and documents, including official colors, fonts, and logo usage.”"
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "Best: “Stakeholder context for Project Alpha when discussing product features, UX research, or stakeholder interviews. Auto-invoke when user mentions Project Alpha, product lead, or UX research. Do NOT load for general stakeholder discussions unrelated to Project Alpha.”"
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "One developer tested this extensively and found that using possessive pronouns “HIS work preferences,” “HER communication style” scoped personal skills effectively. Multi-skill coordination also improved when descriptions had clear boundaries."
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "## Testing your description"
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "After building a skill, test it with three types of prompts:"
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "1. Direct match: A task that should obviously trigger the skill. Does it load?"
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "2. Edge case: A task that’s related but not a perfect match. Does it trigger appropriately?"
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "3. False positive: A task the skill should NOT apply to. Does it correctly stay inactive?"
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "If the skill triggers on false positives, tighten the boundaries in your description. If it misses direct matches, make the trigger conditions more explicit."
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "The skill-creator’s description optimization tool automates this entire process running test queries, measuring trigger rates, and iterating to find the optimal description."
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "# Seven skills every Cowork user should build first"
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "These are the highest-impact skills to build, ranked by how much time they save across every session."
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "## 1. Brand voice skill"
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "What it does: Captures your writing style tone, vocabulary, sentence structure, formatting preferences, words you never use, and two to three paragraphs of your actual writing as reference."
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "Why it matters: Eliminates “AI voice” from every output. Claude matches your style instead of defaulting to generic professional English. One creator said this was the moment she “stopped explaining herself to AI and started delegating to it.”"
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "## 2. Output standards skill"
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "What it does: Defines your default file format (.docx, .xlsx, .md), quality bar (“client-ready without editing”), uncertainty protocol (“flag instead of guess”), and formatting rules (paragraph length, header style, no bullet points unless asked)."
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "Why it matters: Every deliverable meets your standard automatically. No more correcting the same formatting issues session after session."
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "## 3. Meeting notes skill"
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "What it does: Takes raw meeting transcripts or notes and produces structured summaries with decisions made, action items (with owners), open questions, and next steps. Saves to a standardized format."
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "## 4. Weekly report skill"
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "What it does: Pulls data from your working folder (or connected tools like Slack and Asana), compiles accomplishments, flags blockers, and generates a formatted status update. Pair with /schedule for full automation."
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "## 5. Expense processing skill"
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "What it does: Reads receipt images, extracts vendor, date, amount, and category, builds an Excel spreadsheet with totals. Marks unclear items as VERIFY instead of guessing."
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "## 6. Research synthesis skill"
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "What it does: Takes multiple source files (PDFs, notes, bookmarks) and produces a structured report executive summary, key findings organized by theme, evidence quality assessment, and gaps to investigate further."
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "## 7. Client communication skill"
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "What it does: Drafts client emails, updates, and proposals in your voice, using your standard structure, with appropriate context pulled from project files. Knows which tone to use for which client based on your instructions."
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "# Advanced patterns: from single skills to systems"
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "## Skill composability"
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "Here’s what Anthropic’s documentation says most people miss: skills can’t explicitly reference other skills, but Claude uses multiple skills together automatically."
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "This composability is the hidden superpower. A brand-voice skill + a presentation-structure skill + a data-visualization skill = Claude automatically applying your brand colors to a well-structured presentation with properly formatted charts. Three skills composing on the fly. No prompt needed."
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "The principle: many small, focused skills compose better than one monolithic skill. Keep each skill to one capability. Let Claude handle the orchestration."
+  },
+  {
+   "i": 153,
+   "kind": "text",
+   "text": "## Skill stacking in workflows"
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "A non-technical user described building a quarterly review workflow by stacking five skills: data extraction reads the spreadsheet, executive summary writes the narrative, slide builder structures the content, brand guidelines applies formatting, and quality review checks everything before delivery."
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "One instruction triggers all five. Claude hands off from skill to skill. The process that used to take three hours takes minutes. And because each skill is independent, you can swap any one of them without rebuilding the whole workflow."
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "## Skills inside plugins"
+  },
+  {
+   "i": 158,
+   "kind": "text",
+   "text": "Plugins are the distribution layer. They bundle skills with slash commands, MCP connectors, and subagent configurations into one installable package."
+  },
+  {
+   "i": 159,
+   "kind": "text",
+   "text": "Building a plugin starts with building the skills inside it. The Plugin Management plugin lets you do this conversationally describe your workflow, Claude builds the skills, wraps them in a plugin, and packages them for sharing."
+  },
+  {
+   "i": 160,
+   "kind": "text",
+   "text": "Cowork ships with 11 starter plugins from Anthropic’s knowledge-work-plugins repository (productivity, product management, legal, finance, marketing, data analysis, and more). Each one is a bundle of skills you can study, modify, or use as templates for your own."
+  },
+  {
+   "i": 161,
+   "kind": "text",
+   "text": "For teams: the February 2026 plugin marketplace update lets admins create private plugin marketplaces, distribute custom skill-based plugins across the organization, and ensure consistent output standards company-wide."
+  },
+  {
+   "i": 163,
+   "kind": "text",
+   "text": "## Skills + connectors + scheduled tasks"
+  },
+  {
+   "i": 164,
+   "kind": "text",
+   "text": "This is the final level. When you combine custom skills with MCP connectors and /schedule, you create autonomous systems."
+  },
+  {
+   "i": 165,
+   "kind": "text",
+   "text": "A competitor intelligence skill connected to web search, scheduled for 9 AM daily. A client reporting skill connected to Gmail and Google Drive, scheduled for Friday at 4 PM. A weekly briefing skill connected to Slack and your calendar, scheduled for Monday mornings."
+  },
+  {
+   "i": 166,
+   "kind": "text",
+   "text": "Skills provide the workflow logic. Connectors provide the data access. Scheduled tasks provide the automation trigger. Together, they’re a system that runs without input from you."
+  },
+  {
+   "i": 168,
+   "kind": "text",
+   "text": "## The Agent Skills open standard"
+  },
+  {
+   "i": 169,
+   "kind": "text",
+   "text": "Skills built for Claude Cowork follow the Agent Skills open standard (agentskills.io). That means the same skill works in Claude Code, Claude.ai, the Claude API and increasingly in third-party tools like Cursor, Windsurf, Codex CLI, and Gemini CLI."
+  },
+  {
+   "i": 170,
+   "kind": "text",
+   "text": "WordPress announced a Claude Cowork plugin in February 2026 that builds entire WordPress sites from conversation. The underlying skills work in ChatGPT, Codex, and other tools too. Same files. Same format. Different platforms."
+  },
+  {
+   "i": 171,
+   "kind": "text",
+   "text": "Build once, run everywhere. That’s not a marketing slogan. It’s the actual architecture."
+  },
+  {
+   "i": 173,
+   "kind": "text",
+   "text": "# The 8 mistakes that break skills (and how to fix each one)"
+  },
+  {
+   "i": 174,
+   "kind": "text",
+   "text": "1. Vague descriptions. “Helps with writing” is useless. “Draft newsletter issues matching my editorial guidelines for B2B SaaS founders” is useful. Specificity is reliability."
+  },
+  {
+   "i": 175,
+   "kind": "text",
+   "text": "2. Giant monolithic skills. One massive skill performing worse than five focused skills that compose together. Split them. Claude orchestrates."
+  },
+  {
+   "i": 176,
+   "kind": "text",
+   "text": "3. No examples. Abstract instructions produce inconsistent output. Every production skill needs at least one example input and expected output."
+  },
+  {
+   "i": 177,
+   "kind": "text",
+   "text": "4. Wrong YAML structure. Metadata fields outside the --- markers. Author/version at the top level instead of inside a metadata block. Indentation errors. Use the skill-creator to avoid these silent failures."
+  },
+  {
+   "i": 178,
+   "kind": "text",
+   "text": "5. No edge case handling. Skills that only cover the happy path fail on ambiguous inputs. Add instructions for uncertainty: “If the data is incomplete, flag the gap and ask instead of guessing.”"
+  },
+  {
+   "i": 179,
+   "kind": "text",
+   "text": "6. Hardcoded secrets. Never put API keys, passwords, or credentials in a SKILL.md. Skills are shareable text files. Treat them like public documents."
+  },
+  {
+   "i": 180,
+   "kind": "text",
+   "text": "7. Building without testing. The skill-creator generates test cases, runs evaluations, and does blind A/B comparisons. Use it. Test after every significant change."
+  },
+  {
+   "i": 181,
+   "kind": "text",
+   "text": "8. Stuffing everything into SKILL.md. Move detailed documentation to REFERENCE.md. Move output structures to templates/. Move demonstrations to examples/. Keep SKILL.md lean. Claude loads faster, performs better."
+  },
+  {
+   "i": 183,
+   "kind": "text",
+   "text": "# Why skills are the real advantage"
+  },
+  {
+   "i": 184,
+   "kind": "text",
+   "text": "AI models are commoditizing. Claude, GPT, Gemini raw intelligence converges every quarter. You can’t build a lasting advantage on which model you use."
+  },
+  {
+   "i": 185,
+   "kind": "text",
+   "text": "Skills don’t commoditize. They compound."
+  },
+  {
+   "i": 186,
+   "kind": "text",
+   "text": "Every skill you build encodes your specific expertise, your specific processes, your specific standards. They’re institutional knowledge in machine-readable form. A consultant’s skill library reflects decades of domain expertise. A marketing team’s skill library encodes every brand guideline, every campaign framework, every audience insight."
+  },
+  {
+   "i": 187,
+   "kind": "text",
+   "text": "That library gets deeper every week. Each refinement improves every future session. Each new skill expands what Claude can do for you. The system doesn’t plateau it accelerates."
+  },
+  {
+   "i": 188,
+   "kind": "text",
+   "text": "The companies that will win the AI transition aren’t the ones with the cleverest prompts. They’re the ones that systematically convert institutional knowledge into skills that compose, stack, and run on schedules."
+  },
+  {
+   "i": 189,
+   "kind": "text",
+   "text": "That’s not a prediction. It’s already happening. And the gap between skill-builders and everyone else widens every day."
+  },
+  {
+   "i": 191,
+   "kind": "text",
+   "text": "## Start building today"
+  },
+  {
+   "i": 192,
+   "kind": "text",
+   "text": "Right now (15 minutes): Open Settings → Capabilities. Enable the skill-creator. Say: “Help me create a skill for [your most repeated task].” Describe what you do. Let Claude structure it. Save it. You just eliminated one prompt you’ll never write again."
+  },
+  {
+   "i": 193,
+   "kind": "text",
+   "text": "This week: Build three focused skills — brand voice, output standards, and your most common workflow. Test each one against real work. Refine based on what’s off."
+  },
+  {
+   "i": 194,
+   "kind": "text",
+   "text": "This month: Start composing skills into multi-step workflows. Connect them to MCP connectors. Set up your first scheduled skill-based task."
+  },
+  {
+   "i": 195,
+   "kind": "text",
+   "text": "Every skill you build now is an investment that pays dividends in every session for as long as you use Cowork."
+  },
+  {
+   "i": 196,
+   "kind": "text",
+   "text": "Prompts are conversations you have once and lose."
+  },
+  {
+   "i": 197,
+   "kind": "text",
+   "text": "Skills are infrastructure you build once and keep forever"
+  }
+ ]
+}

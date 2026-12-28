@@ -1,0 +1,356 @@
+{
+ "id": "2046854070166606284",
+ "title": "How to Build Your First AI Agent in 30 Minutes (No Code)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Everyone talks about AI agents. Nobody shows you how to actually build one. Here's the step-by-step, no code, no API key, no terminal."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "The word \"agent\" has been ruined by marketing. Every AI company calls everything an agent now. A chatbot that remembers your name? Agent."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "An actual agent does something specific: it takes a goal, breaks it into steps, uses tools to complete those steps, and delivers a result."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "I'll walk through 3 agents you can build in 30 minutes."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Pick one, follow the steps, and you'll have a working agent by the end of this article👇"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Before we dive in, I share daily notes on AI & vibe coding in my Telegram channel: https://t.me/zodchixquant🧠"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "## What makes it an \"agent\" and not just a chat"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "A regular Claude conversation is reactive. You ask, it answers, done."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "An agent setup has 3 things a regular chat doesn't:"
+  },
+  {
+   "i": 10,
+   "kind": "markdown",
+   "text": "```\n1. Persistent context    → it knows who you are, what you do,\n                           what you care about (Projects)\n2. Access to tools       → it can read your email, check your\n                           calendar, search your files (MCP)\n3. Standing instructions → it knows how to handle tasks without\n                           you explaining from scratch every time\n```"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "When all 3 are in place, you stop prompting and start delegating. That's the difference."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "## Agent 1: The Research Agent (10 minutes to set up)"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "This agent takes any topic and returns a structured research brief with sources. You give it a topic, it does the rest."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Step 1: Create a Project"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Go to claude.ai → Projects → Create New Project. Name it \"Research Agent.\""
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Step 2: Set the instructions"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Paste this into the Project instructions:"
+  },
+  {
+   "i": 19,
+   "kind": "markdown",
+   "text": "```\nYou are a research agent. \n\nWhen I give you a topic, follow this process:\n\n1. Search the web for the most recent information (prioritize \n   sources from the last 3 months)\n2. Find at least 5 different sources\n3. Structure your findings as:\n   - One-paragraph summary (what's the current state)\n   - Key facts (bullet points with dates and numbers)\n   - Different perspectives (who says what)\n   - Sources list with links\n4. Flag anything that's disputed or unverified\n5. At the end, suggest 3 follow-up questions I should ask\n\nKeep language simple. No jargon unless the topic requires it.\nWrite for someone smart who isn't an expert in this specific field.\n```"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Step 3: Use it"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Open a conversation inside the Research Agent project and type:"
+  },
+  {
+   "i": 22,
+   "kind": "markdown",
+   "text": "```\nResearch the current state of nuclear fusion energy.\nWhat happened in the last 6 months?\n\n```"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Claude will search the web, pull sources, and deliver a structured brief. Every conversation inside this project follows the same format without you repeating the instructions."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "What makes it an agent: Persistent instructions + web search tool + structured output. You delegate a task, it executes a multi-step process autonomously."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "## Agent 2: The Email Agent (15 minutes to set up)"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "This agent connects to your Gmail, triages your inbox, drafts replies, and summarizes what needs your attention. This one needs a Claude Pro plan for MCP connectors."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Step 1: Connect Gmail"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Go to claude.ai → Settings → Connectors → Gmail. Authorize access. Takes 30 seconds."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Step 2: Create a Project"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Create a new project called \"Email Agent.\""
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Step 3: Set the instructions"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "You are my email agent. When I say \"check my inbox\" or \n\"email update,\" do the following:"
+  },
+  {
+   "i": 34,
+   "kind": "markdown",
+   "text": "```\n1. Read my recent emails from the last 24 hours\n2. Sort them into categories:\n   - URGENT: needs reply today\n   - IMPORTANT: needs reply this week\n   - FYI: read when I have time\n   - SKIP: newsletters, promotions, automated notifications\n3. For each URGENT email:\n   - Summarize in 1 sentence what they need\n   - Draft a reply (match my tone: professional but casual)\n4. For IMPORTANT emails:\n   - Summarize in 1 sentence\n   - Tell me the deadline if there is one\n5. Skip everything in SKIP category, just give me the count\n\nMy context:\n- I work in [your field]\n- My name is [your name]\n- I usually reply briefly, 2-4 sentences max\n- If someone asks to schedule a meeting, suggest 2-3 time slots \n  this week\n```"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Step 4: Connect Google Calendar (optional)"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "If you also connect Google Calendar, the agent can check your actual availability before suggesting meeting times."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Step 5: Use it"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Open a conversation in the Email Agent project. Type:"
+  },
+  {
+   "i": 39,
+   "kind": "markdown",
+   "text": "```\nCheck my inbox\n```"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Claude reads your Gmail, categorizes everything, drafts replies for urgent items, and gives you a summary. You review, edit if needed, and send."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "What makes it an agent: Real tool access (Gmail + Calendar) + triage logic + draft generation. It's doing work that used to take you 30 minutes every morning."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "## Agent 3: The Content Agent (15 minutes to set up)"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "This agent helps you plan, research, and draft content for any platform. Give it a topic or a rough idea, it does the rest."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Step 1: Create a Project"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Create a project called \"Content Agent.\""
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Step 2: Upload your reference material"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Upload 3-5 examples of your best content (tweets, articles, posts). This is how the agent learns your voice."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Step 3: Set the instructions"
+  },
+  {
+   "i": 50,
+   "kind": "markdown",
+   "text": "```\nYou are my content agent. You help me create content for \n[Twitter/LinkedIn/blog/newsletter].\n\nMy style:\n- [describe your tone: casual, technical, sarcastic, etc.]\n- [short sentences vs long form]\n- [topics I usually cover]\n\nWhen I give you a topic or rough idea, do this:\n\n1. Research the topic using web search (get recent data, \n   examples, stats)\n2. Create 3 different angles I could take\n3. For the angle I pick, draft the content:\n   - Hook (first line that stops the scroll)\n   - Body (the actual insight or story)\n   - CTA or closing line\n4. Suggest 3 follow-up pieces I could create from the same topic\n\nReference my uploaded examples for tone and structure. \nMatch how I write, not how an AI writes.\n```"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "Step 4: Use it"
+  },
+  {
+   "i": 52,
+   "kind": "markdown",
+   "text": "```\nI want to write about why most people waste money on \nSaaS subscriptions. Give me 3 angles.\n```"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "The agent researches, proposes angles, and drafts content in your voice. Because your examples are in the project, it matches your style instead of producing generic AI copy."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "What makes it an agent: Your style context (uploaded files) + web research + multi-step content creation. Same workflow every time, improving as you add more examples."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "## The pattern behind all 3 agents"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Every no-code agent follows the same formula:"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "PROJECT + INSTRUCTIONS + TOOLS = AGENT"
+  },
+  {
+   "i": 58,
+   "kind": "markdown",
+   "text": "```\nProject         → gives it persistent memory and context\nInstructions    → tells it how to think and what steps to follow\nTools           → gives it access to the real world (search, \n                  email, calendar, files)\n```"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "You can build agents for anything with this pattern:"
+  },
+  {
+   "i": 60,
+   "kind": "markdown",
+   "text": "```\nMeeting prep agent:  \n  Calendar + instructions to research attendees and summarize \n  past conversations\n\nCompetitor tracking agent:  \n  Web search + instructions to monitor 5 competitors weekly \n  and flag changes\n\nLearning agent:  \n  Instructions to quiz you daily on a topic you're studying, \n  track what you get wrong, adjust difficulty\n\nFinance agent:  \n  Google Sheets connector + instructions to categorize expenses \n  and flag unusual spending\n\nJob search agent:  \n  Web search + instructions to find relevant openings, compare \n  requirements to your resume, draft cover letters\n```"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Every one of these takes 10-15 minutes to set up. Zero code."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "## Where most people get stuck"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "\"My agent isn't consistent.\"Your instructions are too vague. Write them like you're training a new hire on their first day. Step 1, Step 2, Step 3. Explicit output format."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "\"Claude doesn't use the right tool.\"Name the tool in your instructions. Instead of \"look up information,\" say \"search the web for.\" Instead of \"check my schedule,\" say \"read my Google Calendar for this week.\""
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "\"The output doesn't match my style.\"Upload more examples. 3-5 examples of your own writing in the project. Claude can't match a style it has never seen."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "\"Is this actually an agent or just a fancy prompt?\"If it uses tools, follows a multi-step process, and produces a deliverable without you guiding each step, it's an agent. The label matters less than the result."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "## Start here"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Pick one:"
+  },
+  {
+   "i": 69,
+   "kind": "markdown",
+   "text": "```\n10 minutes:  Research Agent (free tier, no connectors needed)\n15 minutes:  Content Agent (free tier, upload your examples)\n15 minutes:  Email Agent (needs Pro for Gmail connector)\n```"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Start with the Research Agent if you're on the free plan. Set it up. Use it for a week. You'll start seeing other workflows you can automate with the same pattern."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "The people building agents aren't smarter than you. They just set up a Project and wrote clear instructions. That's the whole secret."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "I share daily notes on AI, finance, and vibe coding in my Telegram channel: https://t.me/zodchixquant"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "Thanks for reading 🙏🏼"
+  }
+ ]
+}

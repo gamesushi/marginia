@@ -11,15 +11,25 @@ const env = Object.fromEntries(fs.readFileSync('scripts/.env.production', 'utf8'
 const U = env.NEXT_PUBLIC_SUPABASE_URL, K = env.SUPABASE_SERVICE_ROLE_KEY;
 async function all(path) {
   const out = [];
-  for (let from = 0; ; from += 1000) {
-    let j;
-    for (let a = 0; a < 4; a++) {
+  // keyset paging on id: deep OFFSET pages hit the statement timeout once the table is large
+  const PAGE = 1000;
+  const sel = path.replace(/select=([^&]*)/, (m, s) => (s.split(',').includes('id') ? m : `select=id,${s}`)).replace(/&order=id/, '');
+  let lastId = null;
+  for (;;) {
+    const url = `${U}/rest/v1/${sel}&order=id&limit=${PAGE}${lastId != null ? `&id=gt.${encodeURIComponent(lastId)}` : ''}`;
+    let j, last;
+    for (let a = 0; a < 6; a++) {
       try {
-        const r = await fetch(`${U}/rest/v1/${path}`, { headers: { apikey: K, Authorization: `Bearer ${K}`, Range: `${from}-${from + 999}`, 'Range-Unit': 'items' }, signal: AbortSignal.timeout(60000) });
+        const r = await fetch(url, { headers: { apikey: K, Authorization: `Bearer ${K}` }, signal: AbortSignal.timeout(60000) });
         j = await r.json(); if (Array.isArray(j)) break;
-      } catch {}
+        last = j?.message || JSON.stringify(j).slice(0, 200);
+      } catch (e) { last = e.message; }
+      await new Promise((s) => setTimeout(s, 2000 * (a + 1)));
     }
-    out.push(...j); if (j.length < 1000) break;
+    if (!Array.isArray(j)) throw new Error(`fetch failed after id ${lastId}: ${last}`);
+    out.push(...j);
+    if (j.length < PAGE) break;
+    lastId = j[j.length - 1].id;
   }
   return out;
 }

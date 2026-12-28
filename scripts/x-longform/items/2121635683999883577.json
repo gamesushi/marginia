@@ -1,0 +1,121 @@
+{
+ "id": "2121635683999883577",
+ "title": "Goal Engineering: How to Design Goals",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Written in conjunction with @mgarimella (Actively AI) and Anshul Gupta (Actively AI)"
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "The scope of tasks that agents can take on has increased drastically over the past few years. They have gone from simple text generation to tool calling and decision making to executing full tasks. The future of agents is them taking on open ended goals and driving towards completion of those goals. Launches like that of [Hone](https://x.com/hone/status/2108218574926176490?s=20) give us a glimpse into that future."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "In this world, designing the scope of agents is crucial. Point them in the wrong direction, and you’ll get a lot of wasted tokens. A key part of the Hone agent set up is defining metrics for them to optimize."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "## How to design goals"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "As we’ve worked on similar styles of agents, we’ve realized something about designing the scope for agents: you want to design the scope of an agent such that it makes it as easy as possible to give feedback as the agent operates within that scope."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Why is this?"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "When agents mess up, a big reason they mess up is lack of right context. In order to fix this, you need to give the agent the right context. There are different types of context. Some types of context are things like access to the right documents or APIs - that is relatively easy to fix. The trickiest context to give the agent is context that is not written down anywhere already. This context needs to be given to the agent as feedback from a human expert."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "This is especially important as agents expand beyond doing verifiable tasks and start taking on subjective work alongside humans within an organization. For example, if you want an agent to help optimize a business metric (like improving your ads to optimize marketing performance), there are so many nuances beyond just factual context that you want to govern how the agent behaves. You probably have a certain taste around what sounds and looks good. You have opinions about how provocative or out-there your brand can be. An agent that can’t effectively get feedback to learn these things quickly becomes useless."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "If the scope of your agent makes it really easy to give lots of high quality feedback on the agent’s work, that will help you immensely in building an agent that can reliably pursue a long-horizon goal."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "A related learning is that you want to invest a lot in an intuitive and delightful UX for reviewing agent work. The bottleneck for agents performing is often them learning from feedback. Therefore, you should seek to optimize ease and quality of feedback collection! Investing in a clear UX for that is a worthwhile investment."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "## Case Study: Actively AI"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Let’s look at an example from [Actively AI](https://www.actively.ai/), which builds agents for sales teams."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Actively’s first goal-oriented agent experience was designed in a way where they had an agent per account (a prospective customer a sales team wants to sell to). The agent was tasked with the goal of moving the account forward and produced actions for sales reps to approve. Intuitively, this made sense - this was a relatively constrained and directed goal with a solid outcome. Naively, it seemed like the context about the account was the most important context for the agent to have, so you should orient an agent around that."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "As the agents worked, they found that there was another source of important context the agent needed: how to do its job efficiently. Specifically, how to outbound, how to reply, how to strategize about deals, how aggressive to be, how to navigate a large org, etc. This type of context was spread across multiple agents - if you learn something about outbounding in one account, you very frequently want to transfer that learning to other accounts as well."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Actively found that when the agent was tackling a single account, it was tough for salespeople to efficiently use - and provide feedback to - the agent. There are many different jobs the agent has to do when progressing a single account, and those can often be spread out over time. They found that (a) there was a lot of context switching between agents (since there was only a few things that needed review at any point in time for a single agent) and (b) it was an awkward UX to share learnings across agents (which was needed, since they were learning the same thing)."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "The second version of Actively’s agent experience fixed this. Their new goal-oriented agents (built on [Deep Agents](https://github.com/langchain-ai/deepagents)!) are called “motions”. A motion is a particular job to be done - like outbounding or early-stage deal progression. How to do that job is not well defined and a lot of it even relates to an individual sales rep’s preferences. Lots of knowledge is in the seller's head that needs to be given as feedback to the agent in charge of that motion for it to learn. Since a motion is a bunch of similar tasks, it is pretty easy for a salesperson to review them all together. Any feedback learned from one task in a motion intuitively transfers to other tasks in the motion."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "This aligns feedback (both scope of feedback, and ease of giving feedback) with the agents themselves, which makes it far easier to create powerful agents."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "This isn’t to say that account context isn’t important - it obviously is! But that account context is often already written down and much more objective. So Actively has context-gathering agents that run in the background and assemble context on each account, but the actual work of progressing accounts down the funnel is now handled by motions that work across many accounts. They own the slice of a sales motion, learn much more quickly from feedback, and pull in each account’s context as needed."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "## In the future"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "In the future, agents will advance to the point where you just give them a goal, and they go out and work to optimize that goal."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Human review of work these agents are doing takes a lot of time - but it is so valuable. That is how you teach these agents what to do, and adapt them for your domain. This knowledge that is only in peoples heads is so important to extract in a form that is easy to pass to agents."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "In order to best do this, you will want to align an agent’s goals to what is easiest for humans to review. This allows you to create a delightful review UX, extract the most information possible, and enable your agents to continually learn so they can be increasingly useful and autonomous over time."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Prompt engineering and context engineering will disappear, but goal engineering will remain."
+  }
+ ]
+}

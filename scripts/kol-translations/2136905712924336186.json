@@ -1,0 +1,30 @@
+{
+ "title_chs": "我试遍了大家的家谱技能，你就不用再试了",
+ "description": "作者四天内把家谱从 80 人扩展到 253 人，梳理了 FamilySearch 与多种智能体技能的实际效果、踩过的坑和模型选择，并附自写技能，适合想用 AI 寻根的人。",
+ "translations": {
+  "0": "四天前，我的家谱里有 80 个人，现在有 253 个了。\n\n我从九月就开始做这件事，但一直没什么进展，直到用上循环（loops）并换上更强的模型。我的整个时间线都被大家分享的发现刷屏了，所以我决定把所有内容汇总到一处。\n\n很多人分享了很多好用的技能（skill），我想说说哪些对我真正管用，还有一个我自己写的技能，如果你还没开始，可以直接发给你的智能体。\n\n一切始于九月\n\n当时我看到 [@GuliMoreno](https://x.com/GuliMoreno) 发了相关的帖子，就用我自己的 Hermes 智能体和 Insticnt 做了很多工作，问了外婆一些问题，注册了 FamilySearch 账号，很快就找到了 80 个人。我的智能体还发了一批邮件，继续追查那些没有数字化的文件线索。\n\n12 月 22 日，我看到 [@TylerJBeauchamp](https://x.com/TylerJBeauchamp) 的帖子，我想正是它让这股狂热再次开始。受那条帖子启发，第二天早上我就把家谱从 80 人翻倍到了 160 人，截至现在，我已经找到 253 个人。\n\n从 FamilySearch 开始\n\n它数据很多，而且免费。\n\n大多数人忽略的是全文搜索：机器会识别手写页面，所以即使一本书没有人名索引，你也能在里面找到人。我就这样找到了两条找了好几天都没找到的出生记录，也由此打开了一整条新的分支。\n\n只是别让你的智能体放开手脚乱来。如果不停地开新标签页，FamilySearch 会封你，所以让智能体一次只开一个标签页。\n\n我借鉴过的人\n\n[@steveruizok](https://x.com/steveruizok) 的 gist 是我运行的第一个技能。它给每位祖先一张工单，并循环处理尚未解决的那些。我在上面加了一份共享日志，下文再说。",
+  "1": "[@staskulesh](https://x.com/staskulesh) 的 genealogy-research 是通用型技能：怎么读旧手写体，你可以有多大把握下结论。我原样使用。",
+  "2": "[@MattPrusak](https://x.com/MattPrusak) 的 autoresearch-genealogy 有各类档案馆的指南。我把它和我们已经搜索过的内容对比，得到了一份我们从没试过的地方清单。",
+  "3": "[@grod220](https://x.com/grod220) 的 genealogy-harness 会让第二个智能体在不知道答案的情况下核查父母关系。我用另一家公司的模型来做这件事，而且只在某个关联依赖单一文件时才用。",
+  "4": "Tracery 的 genealogy-toolkit 里有我最喜欢的一条规则：在你说“这个名字不在这里”之前，先搜一个你确定在那里的名字。如果连那个也搜不到，说明你的搜索本身有问题。",
+  "5": "[@denyse__allen](https://x.com/denyse__allen) 的文章讲的是不要轻信你的智能体生成的家谱。读完之后我们把所有内容审计了一遍，过程有点痛。",
+  "6": "[@ItsCuthulhu](https://x.com/ItsCuthulhu) 的 6 个技能，如果你的家族是意大利人就太好用了：从两个姓氏猜出所在城镇、阅读旧的法律公报，都是我之前不知道存在的东西。",
+  "7": "[@heshie](https://x.com/heshie) 的技能面向犹太家族。我们也做了我未婚妻那一边的家谱，那在世界上完全不同的地方，档案也完全不同，所以用的是这个。\n\n网站",
+  "9": "找到人只是一半。另一半是做出我的家人真正愿意打开的东西。",
+  "10": "它最初只是一个 HTML 文件。把所有扫描件放进去后涨到了 84 MB，所以现在是一个放在私密链接后面的 Next.js 网站，有西班牙语和英语两个版本。",
+  "11": "- 家谱是扇形的，就像封面一样。家族每一支有自己的颜色，条纹表示我们不确定，如果你知道空格里该填谁，可以点一下空格（这个想法来自 [@dan_munz](https://x.com/dan_munz)）。",
+  "12": "- 原始页面都在里面，到目前为止我们已经读完并翻译了其中 205 页。",
+  "13": "- 有一张地图，按下播放键，就能看到所有人随年代迁移。",
+  "14": "- 我从 [@bread_](https://x.com/bread_) 那里借来了表示我们对每个人有多确定的进度条，还有一个放着未解之谜的页面。",
+  "15": "我不得不补上的东西\n\n我问我的智能体，它们有没有记录自己查过什么，好让后面的智能体不必重复劳动。结果没有。我们打开过的 305 本记录册里，有 76 本没出现在任何笔记中。\n\n所以现在每个智能体先读日志，最后写日志。里面已经有 1,531 次搜索和近 10,000 页记录。",
+  "17": "智能体现在也轮流工作。不同网站可以同时进行，但同一个网站一次只能有一个智能体。如果某个网站拒绝访问，所有智能体都停下。",
+  "18": "然后我们发现大约有 30 份婚姻记录清单下载了、看起来处理完了，但其实没人读过。现在规定必须写下每一页的内容，哪怕是空白。",
+  "19": "还有一件事：有个智能体因为网上的某棵家谱树上生日不同，就把正确的人排除了。而在他的洗礼记录页边上，有人写下了他多年后娶的是谁，正是他。所以现在不会再仅凭日期就否决任何人。",
+  "20": "最让人难受的一条。做审计时，树上 262 个人里有 247 个，都位于四条没有出生、婚姻或死亡记录支撑的连接之后。而且这些人不在 18 世纪，而是我曾祖父母那一代。他们身后的一切都可以完美无缺，但仍然取决于我家人告诉我的话。\n\n用哪个模型\n\n到目前为止，neon 是我最喜欢的。它更好聊，而且不会被屏蔽。",
+  "21": "opus 完成了大部分早期工作，包括最初那个晚上，但后来它在半小时内无缘无故被屏蔽了四次。我问的明明是我自己的家人。astra 则是用在这件事上非常慢。",
+  "22": "我仍然会同时用不止一个模型。有一次 neon 在跑搜索，我们在 1754 年的一本税册里找到了看起来像我们某个姓氏的名字。opus 在不知道我们希望它读出什么的情况下读了同一页，结果最后几个字母对不上，那是另一个家族。\n\nAI 做不到的事",
+  "23": "我外婆记得她几位叔伯的名字，和镇上的出生记录对上了。没有哪个档案馆会告诉我该去查哪个家族。",
+  "24": "而接下来的那些记录册是纸质的，存放在意大利南部一座教会档案馆里，要到一月底才开放。所以如果想继续查下去，我总得去一趟。\n\n现在你自己来做\n\n我把这些全放进了一个小技能里。如果你从零开始，它会先采访你，一次问几个问题，并给你一些可以发给亲戚的问题。\n\n把这个发给你的智能体：",
+  "25": "阅读 [https://github.com/nachoiacovino/skills/tree/main/skills/paper-trail](https://github.com/nachoiacovino/skills/tree/main/skills/paper-trail)，并采访我，帮我开始我的家谱。\n\n以下是我用过的那些：\n\n- @staskulesh：[https://github.com/sliday/genealogy-research](https://github.com/sliday/genealogy-research)\n- @ItsCuthulhu：[https://github.com/ItIsCuthNotCup/genealogy-agent-skills](https://github.com/ItIsCuthNotCup/genealogy-agent-skills)\n- @heshie：[https://github.com/anihakutin/genealogy-research-skill](https://github.com/anihakutin/genealogy-research-skill)\n- @grod220：[https://github.com/grod220/genealogy-harness](https://github.com/grod220/genealogy-harness)\n- @bread_：[https://github.com/0xBreadguy/found](https://github.com/0xBreadguy/found)\n- @mattprusak：[https://github.com/mattprusak/autoresearch-genealogy](https://github.com/mattprusak/autoresearch-genealogy)\n- Tracery：[https://github.com/Tracery-Genealogy/genealogy-toolkit](https://github.com/Tracery-Genealogy/genealogy-toolkit)\n- @DanielKravtsov：[https://github.com/kravtsovd/agentic-genealogy](https://github.com/kravtsovd/agentic-genealogy)\n- steveruizok：[https://gist.github.com/steveruizok/9741dbc3726334adbc037f7316aa1914](https://gist.github.com/steveruizok/9741dbc3726334adbc037f7316aa1914)\n- @denyse__allen：[https://x.com/denyse__allen/status/2136108133411860979](https://x.com/denyse__allen/status/2136108133411860979)\n\n如果我漏掉了什么好东西，请发给我，我还有 7 个空格等着填。\n\n最后的想法\n\n到目前为止，做这件事对我来说极其有趣：找到我们不知道存在的亲戚，查出我妈妈的曾祖父母来自哪个小镇，这一切非常有成就感，也成了饭桌上的绝佳话题。多用你的 token 吧，OpenAI 接下来几天每天都会重置额度，Claude 的额度是两倍，就让它一直跑，告诉它用子智能体去追查不同的思路。\n\n我觉得这件事对我特别有趣，是因为它让我能向家人展示 AI 有多厉害，也让我们有了一个很棒的话题，聊聊我们来自哪里。现在轮到你了，假期还没结束，你还来得及在新年期间把这一切分享给家人。"
+ }
+}

@@ -1,0 +1,651 @@
+{
+ "id": "2090734654173458475",
+ "title": "Never Hit Your Claude Usage Limits Ever Again",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "I was spending $37 a day running Claude Code."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "That is over $1,000 per month."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "I thought I was paying for intelligence."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "I was paying for noise."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Here are the 7 reasons most coding agents burn 2–3x more tokens than they should and what I changed to drop my spend from $37 to $13 a day (or somedays even more) without touching output quality."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Save this. Every one of these is costing you money right now."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "## 1. The agent reads the whole codebase to find one file"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "You say: \"fix the auth bug.\""
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "The agent doesn't know where the auth module lives."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "So it reads everything."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "→ Opens the full payments module"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "→ Reads adjacent files to understand patterns"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "→ Re-reads the same files when context drifts"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "→ Finally finds the right file"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "→ Makes the edit"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "By then it has consumed 40,000 tokens for a 300-token change."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "The fix: give the agent structured context instead of making it search through the codebase blindly."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Local tools like semble can reduce waste with vector-based semantic search. But for deeper code understanding, [Sonar Vortex](https://www.sonarsource.com/products/sonar-vortex/) goes further: it uses AST-based static analysis and graph navigation to map actual code relationships like call stacks and class hierarchies."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Instead of just finding text that looks relevant, the agent gets architectural context about how the code actually connects."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "## 2. Opus fires on tasks Haiku handles in 200ms"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Most coding agents default to the most capable model for everything."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "That means your best and most expensive model is answering questions like \"what does this function do.\""
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Model cost tiers are real and large:"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "→ Haiku: locate code, grep, understand a function, diff review"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "→ Sonnet: default for everything iterative and conversational"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "→ Opus: architecture decisions and multi-module refactor strategy only"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Running Opus on a \"what does this variable do\" question is like paying a senior architect $500/hour to tell you where the bathroom is."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "The fix: hard routing rules in your [CLAUDE.md](http://claude.md/) that force model selection before the agent decides on its own."
+  },
+  {
+   "i": 31,
+   "kind": "markdown",
+   "text": "```plaintext\n# 3-Tier Model Routing\n\nHaiku 4.5   → locate code, grep, understand, diff review\nSonnet 4.6  → default for everything iterative\nOpus 4.7    → architecture decisions only\n\nNEVER use Opus for:\n- Code lookup or file reading\n- Single-function questions\n- Diff review\n```"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "This change alone accounts for 40%+ of cost reduction when you implement it."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "## 3. CLI output floods context with noise nobody asked for"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Run `npm install` and the agent reads every line."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Run `git status` and it processes the full diff."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Run `kubectl describe pod` and 3,000 lines of YAML enter your context window."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "None of that is what you needed."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "The agent processes it all anyway because it arrives in context before the agent can decide to ignore it."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "The fix: a pre-tool hook that blocks known verbose commands before they flood context."
+  },
+  {
+   "i": 42,
+   "kind": "markdown",
+   "text": "```bash\n# Block verbose output before it enters context\nif echo \"$command\" | grep -qE '(pytest|EXPLAIN ANALYZE)'; then\n  echo \"Use ctx_batch_execute instead.\" >&2\n  exit 2\nfi\n\nif echo \"$command\" | grep -qE '(kubectl logs|kubectl describe|gcloud|gh api)'; then\n  echo \"Blocked: verbose output. Redirect to sandbox.\" >&2\n  exit 2\nfi\n```"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Saves 60–90% on bash output. Zero behavior change. The agent just stops reading walls of text it never needed."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "## 4. Every new session starts from zero"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "You finished a feature last Tuesday."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Today you open a new Claude Code session to continue it."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "The agent has no idea what happened last Tuesday."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "You spend the first 5–10 minutes re-explaining:"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "→ What you were building"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "→ What you already tried"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "→ What failed and why"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "→ What the current state is"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "That re-explanation is not free."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "It is thousands of tokens of context that should already exist."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "The fix: cross-session semantic memory that mines your past conversations and project history."
+  },
+  {
+   "i": 57,
+   "kind": "markdown",
+   "text": "```bash\n# Index your past sessions\nmempalace mine ~/.claude/projects/ --mode convos\n\n# Future sessions automatically surface relevant context\n# \"last week's auth work\" appears without re-explaining\n```"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "No more re-explaining what you built last week."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "The agent picks up with actual continuity instead of amnesia."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "## 5. Fetching a URL dumps raw HTML into your context"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "You ask the agent to check a GitHub issue."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "It fetches the URL."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "60KB of raw HTML enters your context window."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Navigation. Headers. Footers. Sidebar. Cookie banners. The actual issue content is buried somewhere inside."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "The agent processes all of it."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "Your bill reflects all of it."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "The fix: compress external content before it enters context."
+  },
+  {
+   "i": 69,
+   "kind": "markdown",
+   "text": "```plaintext\n# In CLAUDE.md — add this rule:\n\nPublic URLs → ctx_fetch_and_index(url), then ctx_search\nNever WebFetch inline.\n\nNotion pages → fetch ONCE per session, never re-fetch after write.\n```"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Context-mode compresses URLs and docs by 94–100% before they enter your window."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "A 60KB GitHub issue becomes the 400 tokens that actually matter."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "## 6. The agent re-reads the same file three times per session"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "You ask about file A."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Agent reads file A."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "Later you ask something related."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Agent reads file A again."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "Then again."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "Each read is full tokens. No caching. No \"I already read this.\""
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "The fix: a hard rule in [CLAUDE.md](http://claude.md/)."
+  },
+  {
+   "i": 81,
+   "kind": "markdown",
+   "text": "```plaintext\n# Anti-re-read rule — add this and enforce it:\n\nNEVER re-read a file you already read this session.\nIf you need to reference it again, use what is already in context.\n```"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "One line. Eliminates a silent tax you are paying on every multi-step session."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "## 7. The agent's own output is longer than it needs to be"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "This one surprised me most."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "The agent generates long, verbose responses by default."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "Detailed explanations of every step."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "Full code with extensive inline comments."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "Long preambles before getting to the answer."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "Output tokens cost money too."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Caveman Mode compresses Claude's own output — shorter, denser, same information — cutting output token spend by around 65%."
+  },
+  {
+   "i": 93,
+   "kind": "markdown",
+   "text": "```bash\n# Install and set intensity\nmkdir -p ~/.config/caveman\ncat > ~/.config/caveman/config.json << 'JSON'\n{\n  \"defaultMode\": \"full\"\n}\nJSON\n```"
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Valid modes: `off`, `lite`, `full`, `ultra`"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "You get the same answer. Significantly fewer output tokens."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "## Numbers after fixing all 7"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "Before: $37/day — 92% Opus, no routing, no compression, no memory"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "After: $13/day — 5% Opus, 95% Sonnet, all 7 layers running"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "65% cost reduction. Zero drop in output quality."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "The three biggest individual wins in order:"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "→ Model routing rules — 40%+ of total reduction alone"
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "→ Structured code navigation — less blind searching and fewer unnecessary file reads"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "→ CLI noise filtering — zero behavior change, immediate savings"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "You do not need all 7 at once."
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "If you only do one thing: add model routing rules to your [CLAUDE.md](http://claude.md/) and give your agent structured code context before it starts searching."
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "That alone cuts a significant chunk of your spend with no other changes."
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "The pattern behind all 7"
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "Every one of these is the same problem in a different disguise."
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "The agent doesn't know what it needs."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "So it reads everything, processes everything, generates everything at full length — and bills you for all of it."
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "The fix is always the same: give it better context before it writes, not after."
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "Better context before → fewer tokens finding what it needs."
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "Verification in the loop → fewer mistakes to fix."
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "Less rework → agent runs more efficiently every session."
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "This is what I've been thinking about since I started running agents at scale how the gap between \"what the agent knows before it starts\" and \"what it has to figure out mid-session\" is where almost all the waste lives."
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "[Sonar](https://www.sonarsource.com/) has been working on exactly this problem with Sonar Vortex, injecting precise architectural context before the agent writes, then verifying output in real time inside the coding loop. Worth reading if you're serious about making agentic development economical at scale: [https://fandf.co/4hKO1Fe](https://fandf.co/4hKO1Fe)"
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "## Want to cut even further? 10 GitHub repos that go even deeper:"
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "→ RTK — CLI proxy that filters terminal output before it hits context. 60–90% reduction on common dev commands. github.com/rtk-ai/rtk"
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "→ Context Mode — sandboxes raw tool output into SQLite instead of dumping it in context. 98% reduction on Playwright, GitHub, logs. github.com/mksglu/context-mode"
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "→ code-review-graph — local knowledge graph of your codebase using Tree-sitter. 49x reduction on large monorepos. github.com/tirth8205/code-review-graph"
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "→ Token Savior — MCP server that navigates code by symbols, not full files. 97% reduction on code navigation. github.com/Mibayy/token-savior"
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "→ Caveman Claude — makes Claude talk like a caveman to cut output tokens. 65–75% output reduction, full accuracy. github.com/JuliusBrussee/caveman"
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "→ claude-token-efficient — one [CLAUDE.md](http://claude.md/) file that keeps responses terse. Drop-in, no code changes. github.com/drona23/claude-token-efficient"
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "→ token-optimizer-mcp — MCP server with caching, compression, and smart tool intelligence. 95%+ reduction through intelligent caching. github.com/ooples/token-optimizer-mcp"
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "→ claude-token-optimizer — reusable setup prompts for any project. Reduces doc token usage from 11K to 1.3K. github.com/nadimtuhin/claude-token-optimizer"
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "→ token-optimizer — finds ghost tokens silently eating your context. Survives compaction without quality loss. github.com/alexgreensh/token-optimizer"
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "→ claude-context (Zilliz) — code search MCP using hybrid BM25 + dense vector search. ~40% reduction with equivalent retrieval quality. github.com/zilliztech/claude-context"
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "How to pick:"
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "→ Heavy terminal output? RTK"
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "→ Big codebase? code-review-graph + Token Savior"
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "→ Lots of MCP servers? Context Mode"
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "→ Quick win? Caveman + claude-token-efficient"
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "Run `/context` in a fresh session and see how much is gone before you even type a word."
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "If this was useful:"
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "→ Repost to share it with every developer running Claude Code"
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "→ Follow @sairahul1 for more systems like this"
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "→ Bookmark this — the 7 fixes all work independently, start with #1 and #2"
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "Sponsored by [Sonar](https://www.sonarsource.com/)."
+  }
+ ]
+}

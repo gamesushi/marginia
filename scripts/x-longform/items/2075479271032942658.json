@@ -1,0 +1,1256 @@
+{
+ "id": "2075479271032942658",
+ "title": "How To Build Your First AI Loop in 2026",
+ "items": [
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Two of the most senior AI engineers alive said the same thing last month."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Peter Steinberger, creator of OpenClaw, now at OpenAI:"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "\"You shouldn't be prompting coding agents anymore. You should be designing loops that prompt your agents.\""
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Boris Cherny, head of Claude Code at Anthropic:"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "\"I don't prompt Claude anymore. I have loops running that prompt Claude and figure out what to do. My job is to write loops.\""
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Most people read that and thought: what does that actually mean?"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "And more importantly: how do I build one?"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "This article tells you exactly how."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "No theory without code. No code without context. Real steps. Real commands. Copy and run."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "## The way most people use AI is already outdated"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Write prompt. Wait. Read output. Fix it manually. Write another prompt."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "You are the loop."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Every step runs through you. The AI waits. You decide. The AI waits again."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "The moment you stop, everything stops."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "The builders moving fastest in 2026 are not writing better prompts."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "They are building systems that do the prompting for them."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "The leverage point has moved."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "From typing prompts → to designing loops."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "## What changed with GPT-5.6?"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "GPT-5.6 doesn't change the need for loops."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "It increases the value of them."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "The better the model gets, the more expensive it becomes to leave it idle between prompts."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "In terminal workflows, GPT-5.6 is noticeably better at:"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "→ understanding large codebases"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "→ maintaining implementation consistency"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "→ following multi-step plans"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "→ recovering from failed attempts"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "→ acting as a strict verifier"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "The result isn't \"better prompting.\""
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "It's fewer human interventions per task."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "## What a loop actually is"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Simple definition:"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "A prompt answers once and stops."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "A loop keeps working until the job is actually done."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Not until it generates an answer."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Until it reaches a verified outcome."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Every serious AI agent runs the same underlying cycle:"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "→ Discover — what needs doing? \n→ Execute — do the work \n→ Verify — did it actually work? \n→ Iterate — not done? fix and repeat \n→ Stop — condition met, or hard limit hit"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Claude Code. Cursor. Codex."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Underneath, they all run this loop."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "The difference between a prompt and a loop is not the model."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "It is whether something checks the work and keeps going until it passes."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "## The 4-condition test — run this before building anything"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Most loops fail here."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "A loop earns its setup cost only when all 4 conditions are true."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Miss one and the loop costs more than it returns."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "1. The task repeats. At least weekly. A one-off task is still better served by one good prompt."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "2. Verification is automated. Something must fail the work without you in the room. Tests. Linters. Builds. Type checks. No gate = the agent is grading its own homework."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "3. Your token budget can absorb the waste. Loops re-read the full context on every iteration. They retry, explore, burn tokens whether or not the run ships anything. This is the cost nobody mentions."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "4. \"Done\" is objective. A test that passes or fails. A build that compiles or doesn't. Not \"when it looks good.\" If done requires a human opinion, keep it manual."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Pass all 4 → build the loop."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Fail any 1 → use a prompt instead."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "The honest version: most developers don't need heavy loops yet. What everyone can use is a simple loop. We'll build one shortly."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "## Install Slate"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Slate is an AI coding agent built for exactly this — running long, parallel, multi-step tasks in your terminal."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "Built by RandomLabs. The first agent built specifically for swarm orchestration."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "What makes it different from Claude Code or Cursor:"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "→ Automatically selects the right model for each step. Plan with Claude, search with another, execute with Codex — Slate decides. \n→ Runs parallel subagents simultaneously across your codebase \n→ Manages its own context across long multi-hour sessions \n→ Works alongside you — not just for you"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "Install it in one line:"
+  },
+  {
+   "i": 70,
+   "kind": "markdown",
+   "text": "```bash\nnpm i -g @randomlabs/slate\n```"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Navigate to your project and start it:"
+  },
+  {
+   "i": 72,
+   "kind": "markdown",
+   "text": "```bash\ncd /path/to/your/project\nslate\n```"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "That opens the Slate TUI — a terminal interface where you give it tasks and watch it work."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "## Step 1 — Set up your workspace"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Before Slate can run loops on your project, it needs to understand your codebase."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "Create an AGENTS.md file in your project root. This is the context Slate reads at the start of every session."
+  },
+  {
+   "i": 79,
+   "kind": "markdown",
+   "text": "```markdown\n# AGENTS.md\n\n## What this codebase does\n[One paragraph description of the project]\n\n## Architecture\n- src/api/ — Express API routes\n- src/services/ — Business logic\n- src/db/ — Database models (PostgreSQL via Prisma)\n- tests/ — Jest test suite\n\n## Key commands\n- npm test — run the full test suite\n- npm run build — TypeScript compile\n- npm run lint — ESLint check\n- npm run typecheck — tsc --noEmit\n\n## Rules\n- Never modify src/billing/ or src/auth/ without human approval\n- Always run tests before marking any task complete\n- Use the existing error handling pattern in src/utils/errors.ts\n\n## Environment\n- .env.slate contains all env vars Slate needs\n```"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "Slate reads this file automatically at startup — no need to paste it every session."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Add your workspace directories inside Slate:"
+  },
+  {
+   "i": 82,
+   "kind": "markdown",
+   "text": "```bash\n/workspace add ./src\n/workspace add ./tests\n/workspace list\n```"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "Or reference specific files inline using @ mentions:"
+  },
+  {
+   "i": 84,
+   "kind": "markdown",
+   "text": "```plaintext\nPlease review @src/api/routes.ts and suggest improvements\n```"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "## Step 2 — Configure Slate"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "Create slate.json in your project root to control how Slate behaves."
+  },
+  {
+   "i": 89,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"$schema\": \"https://randomlabs.ai/config.json\",\n  \"permission\": {\n    \"*\": \"allow\",\n    \"bash\": \"ask\"\n  },\n  \"models\": {\n    \"main\": { \"default\": \"anthropic/claude-opus-4.6\" },\n    \"subagent\": { \"default\": \"anthropic/claude-sonnet-4.6\" },\n    \"search\": { \"default\": \"anthropic/claude-haiku-4.5\" },\n    \"reasoning\": { \"default\": \"openai/gpt-5.6\" }\n  }\n}\n\n```"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "What this does:\n→ \"*\": \"allow\" — Slate can read and write files without asking each time \n→ \"bash\": \"ask\" — Slate asks before running shell commands (keep this on until you trust it) \n→ Models config — cheap fast model for search, expensive model for main reasoning"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "For CI or automation runs where you want zero prompts:"
+  },
+  {
+   "i": 92,
+   "kind": "markdown",
+   "text": "```bash\nslate run \"Run the test suite and fix any failures\" --dangerously-skip-permissions --output-format stream-json\n```"
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "## Step 3 — Your first task (not a loop yet)"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "Before building a loop, get a single manual run reliable."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "This is the most skipped step. And the reason most loops fail in production."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "Give Slate a real task:"
+  },
+  {
+   "i": 98,
+   "kind": "markdown",
+   "text": "```plaintext\nPlease review the architecture of my entire codebase.\nCreate an ARCH.md with:\n- current structure\n- dependencies between modules\n- 3 things to improve\nLook at @src/ first, then @tests/\n```"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "Watch Slate work. It will:"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "1. Search through your files"
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "1. Build understanding of the architecture"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "1. Draft the ARCH.md"
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "1. Review it against your request before stopping"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "This is already a mini-loop — it checks its own output before finishing."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "For a longer task:"
+  },
+  {
+   "i": 106,
+   "kind": "markdown",
+   "text": "```plaintext\nHey Slate, research my codebase for the authentication flow,\nthen make a plan for adding OAuth2 support.\nMake sure you look at @src/auth/ and @src/api/routes.ts\n```"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "Slate returns a plan. You iterate on it:"
+  },
+  {
+   "i": 108,
+   "kind": "markdown",
+   "text": "```plaintext\nNo, don't add a new auth provider class.\nMake it follow the same pattern as the existing ApiKeyAuth in src/auth/api-key.ts\n```"
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "Approve the plan. Slate executes autonomously."
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "## Step 4 — Create a Skill (make the loop reusable)"
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "A Skill is how you stop re-explaining your project every session."
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "Write it once. Slate reads it on every relevant run."
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "Create the folder structure:"
+  },
+  {
+   "i": 116,
+   "kind": "markdown",
+   "text": "```bash\nmkdir -p .slate/skills/ci-triage\ntouch .slate/skills/ci-triage/SKILL.md\n```"
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "Write the skill:"
+  },
+  {
+   "i": 118,
+   "kind": "markdown",
+   "text": "```markdown\n---\nname: \"ci-triage\"\ndescription: \"Classify CI failures by root cause and draft fixes for the easy ones.\"\n---\n\n# CI Triage Skill\n\n## What I do\nWhen a CI run fails, I:\n1. Read the test output\n2. Classify the failure: env issue / flaky test / real bug / dependency bump / infra\n3. Draft fixes for bugs and dependency issues\n4. Escalate env and infra issues to humans\n\n## Classification rules\n- env: missing secret, wrong env var → flag for human\n- flake: passes on retry without code change → retry once, then file issue\n- bug: deterministic failure tied to recent commit → draft fix\n- dependency: failure tied to version bump → draft rollback PR\n- infra: timeout, OOM, runner issue → escalate immediately\n\n## Fix patterns\n- Auth test failures → check src/auth/middleware.ts first\n- Database test failures → verify migration ran in CI env\n- E2E failures → check UI selectors against latest snapshot\n\n## Never do\n- Disable failing tests\n- Modify CI config without asking\n- Touch src/billing/ or src/payments/\n\n## State\nUpdate STATE.md after every run:\n- Files checked\n- Classifications made\n- PRs opened\n- Items escalated\n```"
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "List available skills inside Slate:"
+  },
+  {
+   "i": 120,
+   "kind": "markdown",
+   "text": "```plaintext\n/skills\n```"
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "Activate one manually:"
+  },
+  {
+   "i": 122,
+   "kind": "markdown",
+   "text": "```plaintext\n@ci-triage please triage today's failing tests\n```"
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "Or Slate activates skills automatically when it decides they are relevant to the current task."
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "## Step 5 — Add state (the loop's memory)"
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "The agent forgets."
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "The file does not."
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "Create STATE.md in your project root:"
+  },
+  {
+   "i": 129,
+   "kind": "markdown",
+   "text": "```markdown\n# Loop State — CI Triage\n\n## Last run\n2026-06-28 03:30 UTC — 7 failures classified, 3 fixes drafted, 4 escalated\n\n## In progress\n- claude/fix-auth-token-refresh — tests passing locally, awaiting CI\n- claude/fix-flaky-payment-webhook — retry pattern applied, monitoring\n\n## Completed\n- claude/bump-axios-1.7.4 → merged (CI green)\n- claude/lint-fix-pass-june-28 → merged\n\n## Escalated to humans\n- src/billing/refund.ts — tests failing in 3 ways, root cause unclear\n- ci/staging-runner — infra timeouts, not a code issue\n\n## Lessons learned\n- 2026-06-27: PowerShell hits TLS 1.2 issue on this Windows runner. Use bash.\n- 2026-06-26: tests/e2e/checkout requires Stripe webhook secret in env. Skip if missing.\n```"
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "Tell Slate to use it at the start of every session by adding to AGENTS.md:"
+  },
+  {
+   "i": 131,
+   "kind": "markdown",
+   "text": "```markdown\n## Session start\nAlways read STATE.md first. Pick up where the last run stopped.\nUpdate STATE.md at the end of every run with what was done and what is next.\n```"
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "Without state: every run starts from zero."
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "With state: every run resumes and compounds on the last."
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "## Step 6 — Build the actual loop"
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "Now you have:"
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "→ Workspace set up (AGENTS.md) \n→ Config set (slate.json) \n→ One reliable manual run proven \n→ A skill written (ci-triage) \n→ State file created (STATE.md)"
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "Time to wrap it into a real loop."
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "Option A: Queue file loop (simplest)"
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "Create loop.md:"
+  },
+  {
+   "i": 141,
+   "kind": "markdown",
+   "text": "```markdown\nRead STATE.md to understand what was already tried.\n\nRun the CI triage skill across all failing tests in the last build.\n\nFor each failure:\n- Classify it using the ci-triage skill rules\n- Draft a fix for bugs and dependency issues\n- Escalate env and infra issues\n\nRun the fixes. Check if tests pass.\nIf tests pass → open PR.\nIf tests still fail → record in STATE.md and stop.\n\nUpdate STATE.md with everything done this run.\n\nHard stop: 8 attempts maximum. On limit, report current state.\n```"
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "Run it:"
+  },
+  {
+   "i": 143,
+   "kind": "markdown",
+   "text": "```bash\nslate --queue loop.md\n```"
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "Slate reads the queue file and runs each block as a queued message."
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "Option B: Headless/CI loop (automated)"
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "Run non-interactively in a GitHub Action or cron job:"
+  },
+  {
+   "i": 147,
+   "kind": "markdown",
+   "text": "```bash\nslate run \"$(cat loop.md)\" --output-format stream-json --dangerously-skip-permissions\n```"
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "In a GitHub Actions workflow:"
+  },
+  {
+   "i": 149,
+   "kind": "markdown",
+   "text": "```yaml\nname: CI Triage Loop\non:\n  workflow_run:\n    workflows: [\"CI\"]\n    types: [completed]\n\njobs:\n  triage:\n    if: ${{ github.event.workflow_run.conclusion == 'failure' }}\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n\n      - name: Install Slate\n        run: npm i -g @randomlabs/slate\n\n      - name: Run triage loop\n        env:\n          SLATE_API_KEY: ${{ secrets.SLATE_API_KEY }}\n        run: |\n          slate run \"$(cat loop.md)\" \\\n            --output-format stream-json \\\n            --dangerously-skip-permissions \\\n            --workspace ./src \\\n            --workspace ./tests\n```"
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "Now every CI failure automatically triggers the triage loop."
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "No human needed until escalation."
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "## Step 7 — Add sub-agents (the maker-checker split)"
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "The single most important structural improvement to any loop."
+  },
+  {
+   "i": 156,
+   "kind": "text",
+   "text": "Never let the same agent grade its own homework."
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "The model that wrote the fix is too generous a grader."
+  },
+  {
+   "i": 158,
+   "kind": "text",
+   "text": "In Slate, you can set different models for different roles:"
+  },
+  {
+   "i": 159,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"models\": {\n    \"main\": { \"default\": \"anthropic/claude-opus-4.6\" },\n    \"subagent\": { \"default\": \"anthropic/claude-sonnet-4.6\" },\n    \"search\": { \"default\": \"anthropic/claude-haiku-4.5\" }\n  }\n}\n```"
+  },
+  {
+   "i": 160,
+   "kind": "text",
+   "text": "Then write your task so Slate uses this split naturally:"
+  },
+  {
+   "i": 161,
+   "kind": "markdown",
+   "text": "```plaintext\nPlease fix the failing auth tests.\n\nStep 1: Have a search agent explore src/auth/ to understand the current implementation.\nStep 2: Have a separate agent implement the fix based on what was found.\nStep 3: Have a third agent verify the fix against the original test requirements — \n        this agent should NOT have seen the implementation.\nStep 4: Only open the PR if the verifier approves.\n```"
+  },
+  {
+   "i": 162,
+   "kind": "text",
+   "text": "Slate orchestrates the subagents automatically."
+  },
+  {
+   "i": 163,
+   "kind": "text",
+   "text": "The search agent uses a fast cheap model. The implementation agent uses a stronger model. The verifier uses a strict model with no access to the maker's reasoning."
+  },
+  {
+   "i": 164,
+   "kind": "text",
+   "text": "This split is why Slate can run 5 parallel subagents on a single task — each specialized, each isolated."
+  },
+  {
+   "i": 167,
+   "kind": "text",
+   "text": "## Step 8 — The state loop pattern (for long-running tasks)"
+  },
+  {
+   "i": 168,
+   "kind": "text",
+   "text": "For tasks that run over hours or days, use this pattern in your task prompt:"
+  },
+  {
+   "i": 169,
+   "kind": "markdown",
+   "text": "```plaintext\nYou are running a multi-session loop.\n\nGOAL: Migrate all Express routes to the new ApiError pattern.\nTrack progress in STATE.md.\n\nSTART OF EVERY SESSION:\n1. Read STATE.md\n2. Find the first incomplete item in \"Remaining routes\"\n3. Do that item only\n\nEND OF EVERY SESSION:\n1. Move completed items to \"Done routes\" in STATE.md\n2. Record any blockers in \"Blockers\"\n3. Update \"Last run\" timestamp\n4. Stop cleanly\n\nSTATE.md format:\n---\n## Done routes\n- [x] /api/users (2026-06-27)\n- [x] /api/auth/login (2026-06-28)\n\n## Remaining routes\n- [ ] /api/payments/checkout\n- [ ] /api/payments/refund\n- [ ] /api/admin/users\n\n## Blockers\n- /api/payments/refund — requires human review (touches billing logic)\n\n## Last run\n2026-06-28 14:30 UTC\n---\n\nHARD RULES:\n- Never touch src/billing/ without human approval\n- Always run tests after each route migration\n- Stop after completing ONE route per session\n```"
+  },
+  {
+   "i": 170,
+   "kind": "text",
+   "text": "Run this every morning:"
+  },
+  {
+   "i": 171,
+   "kind": "markdown",
+   "text": "```bash\nslate --continue \"$(cat loop.md)\"\n```"
+  },
+  {
+   "i": 172,
+   "kind": "text",
+   "text": "--continue picks up the most recent session instead of starting fresh."
+  },
+  {
+   "i": 173,
+   "kind": "text",
+   "text": "Each day, one more route. STATE.md tracks everything."
+  },
+  {
+   "i": 174,
+   "kind": "text",
+   "text": "The loop resumes exactly where it stopped."
+  },
+  {
+   "i": 176,
+   "kind": "text",
+   "text": "## Step 9 — Custom commands for your most-used loops"
+  },
+  {
+   "i": 177,
+   "kind": "text",
+   "text": "Add custom slash commands to slate.json so your loops are always one keystroke away:"
+  },
+  {
+   "i": 178,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"command\": {\n    \"triage\": {\n      \"description\": \"Run CI triage loop\",\n      \"template\": \"Read STATE.md. Run the ci-triage skill on all failing tests. Update STATE.md when done.\",\n      \"agent\": \"build\"\n    },\n    \"review\": {\n      \"description\": \"Review a file for correctness\",\n      \"template\": \"Review @$ARGUMENTS for correctness, edge cases, and consistency with surrounding code.\"\n    },\n    \"migrate\": {\n      \"description\": \"Migrate one route to ApiError pattern\",\n      \"template\": \"Read STATE.md. Migrate the next incomplete route to ApiError pattern. Run tests. Update STATE.md.\"\n    }\n  }\n}\n```"
+  },
+  {
+   "i": 179,
+   "kind": "text",
+   "text": "Now inside Slate:"
+  },
+  {
+   "i": 180,
+   "kind": "markdown",
+   "text": "```plaintext\n/triage\n/review src/api/payments.ts\n/migrate\n```"
+  },
+  {
+   "i": 181,
+   "kind": "text",
+   "text": "Each runs your pre-written loop prompt instantly."
+  },
+  {
+   "i": 183,
+   "kind": "text",
+   "text": "## 3 complete loops you can run today"
+  },
+  {
+   "i": 184,
+   "kind": "text",
+   "text": "Loop 1: CI failure triage (the one we built)"
+  },
+  {
+   "i": 185,
+   "kind": "text",
+   "text": "When: every CI failure What: classify → fix easy ones → escalate hard ones → open PRs State: STATE.md Gate: tests pass Time to set up: 30 minutes"
+  },
+  {
+   "i": 186,
+   "kind": "markdown",
+   "text": "```bash\n# trigger\nslate run \"$(cat loop.md)\" --dangerously-skip-permissions --output-format stream-json\n\n# or in GitHub Actions — see Step 6 above\n```"
+  },
+  {
+   "i": 187,
+   "kind": "text",
+   "text": "Loop 2: Morning brief"
+  },
+  {
+   "i": 188,
+   "kind": "text",
+   "text": "When: 7am every weekday (cron job) What: scan last 24h of commits, PRs, and open issues → write a 5-bullet brief → post to Slack"
+  },
+  {
+   "i": 189,
+   "kind": "markdown",
+   "text": "```bash\n# loop.md for morning brief\ncat > morning-brief-loop.md << 'EOF'\nRead the last 24 hours of:\n- git log --since=\"24 hours ago\" --oneline\n- Open PRs in draft or review\n- GitHub Issues opened or updated in the last 24h\n\nWrite a morning brief:\n- 3 most important things that happened\n- 2 things that need attention today\n- 1 thing at risk of blocking someone\n\nKeep it under 120 words. Post to the #engineering Slack channel.\nEOF\n\n# run on a schedule with cron\n0 7 * * 1-5 slate run \"$(cat morning-brief-loop.md)\" --dangerously-skip-permissions\n```"
+  },
+  {
+   "i": 190,
+   "kind": "text",
+   "text": "Loop 3: Dependency bump loop"
+  },
+  {
+   "i": 191,
+   "kind": "text",
+   "text": "When: every Monday What: scan for outdated packages → test compatibility → open PRs for safe bumps"
+  },
+  {
+   "i": 192,
+   "kind": "markdown",
+   "text": "```bash\ncat > deps-loop.md << 'EOF'\nRead STATE.md.\n\nRun: npm outdated\n\nFor each outdated package:\n1. Check if the version bump is major (breaking) or minor/patch (safe)\n2. For minor/patch: update the package, run npm test\n3. If tests pass: open a PR\n4. If tests fail: record in STATE.md as \"needs human review\"\n5. For major bumps: always escalate to humans\n\nHard rules:\n- Never bump more than 5 packages in a single loop\n- Never bump packages in the \"peer dependencies\" section\n- Always run the full test suite after each bump, not just related tests\n\nUpdate STATE.md with what was bumped and what was escalated.\nEOF\n\n# run every Monday\n0 9 * * 1 slate run \"$(cat deps-loop.md)\" --dangerously-skip-permissions\n```"
+  },
+  {
+   "i": 197,
+   "kind": "text",
+   "text": "# The failure modes that cost money"
+  },
+  {
+   "i": 198,
+   "kind": "text",
+   "text": "Know these before you schedule anything."
+  },
+  {
+   "i": 199,
+   "kind": "text",
+   "text": "The Ralph Wiggum Loop"
+  },
+  {
+   "i": 200,
+   "kind": "text",
+   "text": "The agent declares done on a half-finished job."
+  },
+  {
+   "i": 201,
+   "kind": "text",
+   "text": "Exits early. Loop keeps spending. Silently."
+  },
+  {
+   "i": 202,
+   "kind": "text",
+   "text": "Fix: hard stop condition checked by a fresh model."
+  },
+  {
+   "i": 203,
+   "kind": "markdown",
+   "text": "```plaintext\nSTOP CONDITION: All tests in tests/auth/ pass AND lint returns 0.\nVerify using a separate check run, not the agent's own judgment.\nHard limit: 8 iterations. On limit: report state and stop.\n```"
+  },
+  {
+   "i": 204,
+   "kind": "text",
+   "text": "Goal drift"
+  },
+  {
+   "i": 205,
+   "kind": "text",
+   "text": "On long sessions, early constraints disappear."
+  },
+  {
+   "i": 206,
+   "kind": "text",
+   "text": "\"Never touch src/billing/\" from message 3 is gone by message 47."
+  },
+  {
+   "i": 207,
+   "kind": "text",
+   "text": "Fix: add a VISION.md that Slate rereads at the start of every session."
+  },
+  {
+   "i": 208,
+   "kind": "markdown",
+   "text": "```markdown\n# VISION.md — Read at start of every session\n\n## Core goal\nMigrate all Express routes to ApiError pattern.\n\n## Hard constraints (never violate)\n- Never touch src/billing/ without human approval\n- Never disable failing tests\n- Always run full test suite before opening any PR\n\n## Current priority\nRoutes in src/api/payments/ — handle with extra care\n```"
+  },
+  {
+   "i": 209,
+   "kind": "text",
+   "text": "Self-preferential bias"
+  },
+  {
+   "i": 210,
+   "kind": "text",
+   "text": "The maker grades its own homework. Always gives itself a pass."
+  },
+  {
+   "i": 211,
+   "kind": "text",
+   "text": "Fix: verifier subagent with zero access to the maker's reasoning."
+  },
+  {
+   "i": 212,
+   "kind": "text",
+   "text": "Tell Slate explicitly:"
+  },
+  {
+   "i": 213,
+   "kind": "markdown",
+   "text": "```plaintext\nThe verifier agent should NOT see the implementation agent's work.\nIt should only see: the original test requirements and the test output.\nIf tests pass → approve. If tests fail → reject. No opinion otherwise.\n```"
+  },
+  {
+   "i": 214,
+   "kind": "text",
+   "text": "Agentic laziness"
+  },
+  {
+   "i": 215,
+   "kind": "text",
+   "text": "Loop calls a task \"done enough\" at partial completion."
+  },
+  {
+   "i": 216,
+   "kind": "text",
+   "text": "Especially on vague success criteria."
+  },
+  {
+   "i": 217,
+   "kind": "text",
+   "text": "Fix: objective stop condition only."
+  },
+  {
+   "i": 218,
+   "kind": "markdown",
+   "text": "```plaintext\nDONE WHEN: npm test returns exit code 0 AND npm run lint returns exit code 0.\nNot when \"tests look good.\" Not when \"most tests pass.\"\nExit code 0 on both commands. That is the only done.\n```"
+  },
+  {
+   "i": 220,
+   "kind": "text",
+   "text": "## The Slate-specific tricks that matter"
+  },
+  {
+   "i": 221,
+   "kind": "text",
+   "text": "A few things that make Slate different from other agents in practice."
+  },
+  {
+   "i": 222,
+   "kind": "text",
+   "text": "Queuing messages while it works"
+  },
+  {
+   "i": 223,
+   "kind": "text",
+   "text": "Slate is running a long task. You think of something important."
+  },
+  {
+   "i": 224,
+   "kind": "text",
+   "text": "Press Tab to queue the message — it runs after the current task finishes, not interrupting it."
+  },
+  {
+   "i": 225,
+   "kind": "markdown",
+   "text": "```plaintext\n[Slate is working on migration task...]\n\nYou: Actually, make sure the new pattern also handles the case where userId is null\n[Tab — queued]\n\n[Slate finishes current step, then reads your queued message]\n```"
+  },
+  {
+   "i": 226,
+   "kind": "text",
+   "text": "Steering mid-run"
+  },
+  {
+   "i": 227,
+   "kind": "text",
+   "text": "If Slate is going in the wrong direction, you don't have to stop it:"
+  },
+  {
+   "i": 228,
+   "kind": "markdown",
+   "text": "```plaintext\n[Slate is halfway through implementing the fix...]\n\nYou: Wait — don't add a new class for this. Use the existing BaseError in src/utils/errors.ts\n[Enter — steers immediately]\n\nSlate: Understood, switching approach to use BaseError...\n\n```"
+  },
+  {
+   "i": 229,
+   "kind": "text",
+   "text": "Use /enter-mode-next to cycle between steer / queue / interrupt modes.\n\nShell commands directly"
+  },
+  {
+   "i": 230,
+   "kind": "text",
+   "text": "Run commands inside the Slate session without switching to another terminal:"
+  },
+  {
+   "i": 231,
+   "kind": "markdown",
+   "text": "```bash\n!npm test          # run tests and send output to Slate\n!git diff HEAD     # check what changed\n!git status        # see current state\n```"
+  },
+  {
+   "i": 232,
+   "kind": "text",
+   "text": "Slate reads the output and uses it in its next action."
+  },
+  {
+   "i": 233,
+   "kind": "text",
+   "text": "Server mode for team setups"
+  },
+  {
+   "i": 234,
+   "kind": "text",
+   "text": "Run Slate as a server and attach to it from multiple terminals:"
+  },
+  {
+   "i": 235,
+   "kind": "markdown",
+   "text": "```bash\n# Terminal 1 — start server\nslate serve --port 7777\n\n# Terminal 2 — attach TUI\nslate attach http://localhost:7777 --dir /path/to/project\n```"
+  },
+  {
+   "i": 236,
+   "kind": "text",
+   "text": "Useful for pair-programming with Slate or running it on a remote machine."
+  },
+  {
+   "i": 238,
+   "kind": "text",
+   "text": "## The full setup checklist"
+  },
+  {
+   "i": 239,
+   "kind": "text",
+   "text": "Before running your first real loop:"
+  },
+  {
+   "i": 240,
+   "kind": "markdown",
+   "text": "```plaintext\n□ npm i -g @randomlabs/slate installed\n□ AGENTS.md created with project overview, commands, rules\n□ slate.json created with permissions and model config\n□ One manual run completed and verified reliable\n□ SKILL.md written for your first repeated task\n□ STATE.md created and referenced in AGENTS.md\n□ loop.md written with explicit stop condition\n□ Hard limit on iterations (8 max to start)\n□ Verifier is NOT the same agent as the maker\n□ Human review gate on any irreversible action (PRs, deploys)\n```"
+  },
+  {
+   "i": 241,
+   "kind": "text",
+   "text": "Check every box before scheduling anything."
+  },
+  {
+   "i": 242,
+   "kind": "text",
+   "text": "Skip one and the loop either fails silently or bills you for nothing."
+  },
+  {
+   "i": 244,
+   "kind": "text",
+   "text": "## For more loop inspiration"
+  },
+  {
+   "i": 245,
+   "kind": "text",
+   "text": "Once you understand the pattern, the bottleneck shifts from \"how do I build a loop\" to \"what loop should I build next.\""
+  },
+  {
+   "i": 246,
+   "kind": "text",
+   "text": "The Forward Future Loop Library at signals.forwardfuture.com/loop-library is a good place to browse real running loops across categories — content, engineering, operations, research."
+  },
+  {
+   "i": 247,
+   "kind": "text",
+   "text": "When you see 20 working loops in one place, you stop thinking in one-off prompts."
+  },
+  {
+   "i": 249,
+   "kind": "text",
+   "text": "## The uncomfortable truth"
+  },
+  {
+   "i": 250,
+   "kind": "text",
+   "text": "Two builders can run the exact same loop and get opposite results."
+  },
+  {
+   "i": 251,
+   "kind": "text",
+   "text": "One uses it to move faster on work they already understand deeply."
+  },
+  {
+   "i": 252,
+   "kind": "text",
+   "text": "The other uses it to avoid understanding the work at all."
+  },
+  {
+   "i": 253,
+   "kind": "text",
+   "text": "The loop does not know the difference."
+  },
+  {
+   "i": 254,
+   "kind": "text",
+   "text": "You do."
+  },
+  {
+   "i": 255,
+   "kind": "text",
+   "text": "Loop design is harder than prompt engineering — not easier."
+  },
+  {
+   "i": 256,
+   "kind": "text",
+   "text": "The point is not that the work got easier."
+  },
+  {
+   "i": 257,
+   "kind": "text",
+   "text": "The leverage point moved."
+  },
+  {
+   "i": 258,
+   "kind": "text",
+   "text": "Build the loop."
+  },
+  {
+   "i": 259,
+   "kind": "text",
+   "text": "But build it like someone who intends to stay the engineer."
+  },
+  {
+   "i": 260,
+   "kind": "text",
+   "text": "Not just the person who presses go."
+  },
+  {
+   "i": 261,
+   "kind": "text",
+   "text": "And the new GPT-5.6 doesn't replace this principle. If anything, it reinforces it."
+  },
+  {
+   "i": 262,
+   "kind": "text",
+   "text": "The frontier is no longer who writes the cleverest prompt."
+  },
+  {
+   "i": 263,
+   "kind": "text",
+   "text": "It's who designs the best systems around increasingly capable models."
+  },
+  {
+   "i": 265,
+   "kind": "text",
+   "text": "## The 60-second recap"
+  },
+  {
+   "i": 266,
+   "kind": "text",
+   "text": "What a loop is:"
+  },
+  {
+   "i": 267,
+   "kind": "text",
+   "text": "→ Prompt = question. Loop = job."
+  },
+  {
+   "i": 268,
+   "kind": "text",
+   "text": "→ Discover → Execute → Verify → Iterate → Stop"
+  },
+  {
+   "i": 269,
+   "kind": "text",
+   "text": "The 4-condition test:"
+  },
+  {
+   "i": 270,
+   "kind": "text",
+   "text": "→ Task repeats / Verification automated / Budget absorbs waste / Done is objective"
+  },
+  {
+   "i": 271,
+   "kind": "text",
+   "text": "The 5 setup steps:"
+  },
+  {
+   "i": 272,
+   "kind": "text",
+   "text": "→ AGENTS.md → slate.json → one manual run → SKILL.md → STATE.md"
+  },
+  {
+   "i": 273,
+   "kind": "text",
+   "text": "Then wrap it:"
+  },
+  {
+   "i": 274,
+   "kind": "text",
+   "text": "→ loop.md queue file OR headless slate run in CI"
+  },
+  {
+   "i": 275,
+   "kind": "text",
+   "text": "The failure modes:"
+  },
+  {
+   "i": 276,
+   "kind": "text",
+   "text": "→ Ralph Wiggum (exits early) / Goal drift (forgets constraints) / Self-preferential bias (maker = checker) / Agentic laziness (done enough)"
+  },
+  {
+   "i": 277,
+   "kind": "text",
+   "text": "The Slate advantage:"
+  },
+  {
+   "i": 278,
+   "kind": "text",
+   "text": "→ Auto model selection per step → Parallel subagents with isolation → Long session management → Your loop, your design"
+  },
+  {
+   "i": 280,
+   "kind": "text",
+   "text": "## If this was useful:"
+  },
+  {
+   "i": 281,
+   "kind": "text",
+   "text": "→ Repost to share it with every builder you know \n→ Follow @sairahul1 for more systems like this \n→ Bookmark this — the setup checklist alone is worth saving"
+  },
+  {
+   "i": 282,
+   "kind": "text",
+   "text": "Subscribe to [theaibuilders.co](https://theaibuilders.co/) for more such interesting articles"
+  },
+  {
+   "i": 283,
+   "kind": "text",
+   "text": "I write about AI, building products, and systems that run while you sleep."
+  },
+  {
+   "i": 285,
+   "kind": "text",
+   "text": "## Tools mentioned:"
+  },
+  {
+   "i": 286,
+   "kind": "text",
+   "text": "→ Programs by Slate: randomlabs.ai/s | @wearerandomlabs \n→ Slate docs: docs.randomlabs.ai \n→ Forward Future Loop Library: signals.forwardfuture.com/loop-library"
+  }
+ ]
+}

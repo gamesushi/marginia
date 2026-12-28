@@ -1,0 +1,456 @@
+{
+ "id": "2073078637730189374",
+ "title": "Fable 5: A Beginner's Guide to Loop Engineering",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Loop engineering is the biggest shift in AI prompting we've ever seen."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Pair it with Fable 5, and you'll have AI agents working for you while you sleep, building anything you could think of."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "This guide teaches you exactly how to get started."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "A layman's guide to loop engineering & how the average person can take advantage of /loop."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Contents"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "- wtf is a Loop?"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "- Loop Anatomy 101"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "- Prompting 101"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "- /loop Pro Tips"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "## wtf is a Loop?"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "TL;DR"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Loop engineering is essentially a way for agents to prompt themselves and avoid manual iterations."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Before loop engineering: You prompt AI → It responds → You iterate → Repeat"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "With loop engineering: You design a loop → Agent comes back with a finalized result (agent completes all the research, back-and-forth, etc.)"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "The person who actually built Claude Code (Boris Cherny) put it plainly:"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "\"I don't prompt Claude anymore. I have loops running that prompt Claude. My job is just to write loops.\""
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "This is the single biggest shift in prompting AI we've ever seen."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "For now, that's all you need to know. What's more important is loop anatomy and how to actually take advantage of this shift to unlock AI productivity."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "## Loop Anatomy 101"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "For this guide, I'll reference Claude Code, but these principles apply to most AI tools and frameworks."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Every loop in Claude Code has the same six working parts."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Master these, and you'll be able to build anything."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "1. Trigger (Automations)"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "The trigger is what starts the loop."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "In Claude Code, you trigger agentic loop automations with /schedule and /loop (more on prompting later)."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "/loop runs on a specified interval; without an interval, it self-paces based on output."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "2. Execution Layer"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "This is where Claude actually does the work."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "It reads the current state, takes action, and produces outputs."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "No manual input is needed - just watch Claude work."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "3. The Verifier"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "This is where you give Claude a checkpoint."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Things like: Tests, a build, a screenshot to compare."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Using a verification layer helps ensure Claude is actually on the right track and not producing slop."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "You can use the /goal command, which takes things a step further by running a separate fast model to grade the work after every turn."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "4. Stop Rules"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Every loop needs two types of stop conditions:"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "1. Success stopping (all tests pass, task complete)"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "1. Failure stopping (retry count exceeded, unrecoverable error)."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "You can also add stop rules, such as a token budget, which can help manage AI spend."
+  },
+  {
+   "i": 43,
+   "kind": "markdown",
+   "text": "```\nMake these explicit in your instructions, not implicit:\nYou have a maximum of 20 attempts. If all tests pass, report \"TASK_COMPLETE\" and stop. \nIf you encounter an error you cannot resolve after 3 retries, report \"TASK_FAILED: [reason]\" and stop.\n```"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "5. Memory (Progress File)"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Keeping a markdown file of Claude's progress is generally good practice."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "A simple log of what's been done so you can check its work and go back if needed."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "6. Skills (CLAUDE.md)"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Skills are saved instruction sets that freeze project knowledge so the agent doesn't re-learn the same context every session."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Your CLAUDE.md file is what gives the loop its personality and sets its constraints for every run."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Tip: Keep it short. A bloated rules file gets paid for on every single beat of the loop."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "Put all six together, and the optimal loop structure looks like this:"
+  },
+  {
+   "i": 52,
+   "kind": "markdown",
+   "text": "```\nTRIGGER   →  every 15min / on PR comment / on CI failure\nDOER      →  Claude works the task\nCHECKER   →  separate model grades the output\nSTOP      →  all tests green, or 10 iterations, or $5 spent\nMEMORY    →  progress.md updated each run\nSKILLS    →  CLAUDE.md read on every session start\n```"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "## Prompting 101 (putting things together)"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Writing /loop prompts are not the same as regular prompting. You need a slight mental shift when loop engineering."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "When you prompt Claude normally, you're simply writing an instruction/task."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "When you're designing a loop, you're writing a final condition that must be met."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Example"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Prompt (single turn):"
+  },
+  {
+   "i": 60,
+   "kind": "markdown",
+   "text": "```\nFix the failing tests in the auth module.\n\n```"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Goal condition (loop):"
+  },
+  {
+   "i": 62,
+   "kind": "markdown",
+   "text": "```\n/loop all tests in the auth module pass and coverage is above 80%\n\n```"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "A prompt tells Claude what to do, while a goal condition tells Claude when to stop."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "The anatomy of a good goal condition"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Every strong /loop prompt has three things:"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "1. A verifiable end state"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "1. A scope constraint (what files, what folders, what tasks)"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "1. A stop rule (max iterations or budget)"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "Here's the template:"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "/loop [verifiable end state/time], only touching [scope], stop after [X] constraints, use [X] Skills, use verifier agents for [x] checkpoint, and keep a memory file of all your work."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "This is the base /loop structure that every beginner should use to get great results without overcomplicating things."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "CLAUDE.md"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "Think of your CLAUDE.md as the briefing document your loop reads before it starts every a run."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "Be sure to include everything you'd normally repeat in a prompt, your stack, your rules, your preferences, etc."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Again, keep it short. Every extra line of bloated context costs tokens."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "Putting everything together (an example research brief /loop):"
+  },
+  {
+   "i": 77,
+   "kind": "markdown",
+   "text": "```\nCLAUDE.md (set once):\nResearch style: comprehensive, cited, no fluff\nOutput format: markdown with clear headers\nNever create files outside /research\nPreferred sources: primary sources, reputable publications, official data\nMax budget per session: $3\nSkill (set once):\n/skill verify-research: before marking any section complete, confirm \nevery major claim has a source, every section has at least 3 supporting \ndata points, and there are no obvious gaps. Never hand back thin research.\nThe loop:\n/loop every 30 minutes,\n\nonly touching /research/brief.md,\n\nstop after 10 iterations or if the same search query appears \n3 times in a row without new information surfacing,\n\nuse the verify-research skill after each section is drafted,\n\nuse a verifier agent to check source quality and coverage \ncompleteness at the halfway point and before final submission,\n\nand keep a memory file at /research/progress.md that logs \nwhat sections are done, what sources have been used, \nand what angles still need coverage — read it at the start \nof every run and update it at the end.\n\nTopic: [your topic here]\n\nEvery principle in one place. The loop runs on a timer, stays scoped to one file, stops itself on stall or budget, uses a saved skill as the quality gate, spins up a separate verifier at two checkpoints, and keeps a persistent memory file so each run picks up exactly where the last one stopped.\n\n```"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "## /loop Pro Tips"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "A section of /loop pro tips to get you started"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "- Start with /goal before /loop: It's the same behavior, but easier to reason about as a beginner."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "- Spend more time on the deliverable: When designing loops, focus on what you want the end goal to look like - everything else is pretty much noise."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "- Match the effort level to the task: Your default reasoning effort should be high. Only use xHigh, Max & Ultracode for complex builds."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "- Subagents: Each subagent starts with a fresh context window. Take advantage of deploying subagents within loops."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "- Always cap: Make it a habit to set a hard iteration limit and a dollar budget before every run."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "- Run /compact manually before long sessions: When the context window approaches its limit, the SDK automatically compacts. You can also trigger it early with /compact."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "- Loops work for way more than code: You can use /loop for all tasks. Feel free to be creative and use loops for writing, research, and unconventional non-coding tasks."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "## Closing"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "I hope you've found this /loop guide valuable."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "If you did, be sure to follow me @aiedge_ - I post AI articles just like this one 2-3x/week."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "If you enjoy written AI content, feel free to subscribe to my free newsletter here:"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "https://newsletter.aiedgehq.co/"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "100% free, no spam ever & unsub anytime."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "Lastly, if you can, please follow my new clips account where I post short clips discussing trending AI/market topics - I'm sure you'll get a lot of value💙"
+  }
+ ]
+}

@@ -1,0 +1,331 @@
+{
+ "id": "2013718955576250466",
+ "title": "Yapping to PRDs: Claude Code & Obsidian",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "meetings used to be overhead, now yapping is work"
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "when my coworker and i yap about a project we record it"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "an hour later the transcript gets processed and suddenly theres documentation, feature ideas in the backlog, decisions captured with their reasoning, the project status updated and even a few notes about our working philosophy got extracted"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "everything is connected with wikilinks to all the notes we had before"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "(ralph is also happy because he gets his polished PRDs right after the meeting)"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "this is what a processed project structure could look like:"
+  },
+  {
+   "i": 7,
+   "kind": "markdown",
+   "text": "```markdown\nteam-vault/\n├── 01_Inbox/\n│   └── README.md\n├── 02_Projects/\n│   ├── README.md\n│   ├── Habit-Tracker-App/\n│   │   ├── Habit-Tracker-App.md\n│   │   ├── Ideas/\n│   │   │   ├── Streak Notifications.md\n│   │   │   └── Social Accountability.md\n│   │   └── Meetings/\n│   │       ├── 2026-01-08 Kickoff.md\n│   │       └── 2026-01-15 MVP Scope.md\n│   ├── Recipe-Manager/\n│   │   ├── Recipe-Manager.md\n│   │   ├── Docs/\n│   │   │   └── Database Schema.md\n│   │   ├── Ideas/\n│   │   │   └── AI Meal Planning.md\n│   │   └── Meetings/\n│   │       └── 2026-01-12 Feature Prioritization.md\n│   └── Workout-Logger/\n│       ├── Workout-Logger.md\n│       └── Meetings/\n│           └── 2026-01-10 Technical Planning.md\n├── 03_Areas/\n│   ├── README.md\n│   ├── Design-System/\n│   │   └── Component Library.md\n│   ├── Infrastructure/\n│   │   ├── Deployment Pipeline.md\n│   │   └── Monitoring Setup.md\n│   └── User-Research/\n│       └── Interview Insights.md\n├── 04_Knowledge/\n│   ├── README.md\n│   ├── Frameworks/\n│   │   └── React Native Patterns.md\n│   └── Tools/\n│       └── Supabase.md\n├── 05_Archive/\n│   ├── README.md\n│   └── Transcripts/\n│       ├── 2026-01-08 Kickoff Transcript.md\n│       ├── 2026-01-10 Technical Planning Transcript.md\n│       ├── 2026-01-12 Feature Prioritization Transcript.md\n│       └── 2026-01-15 MVP Scope Transcript.md\n└── CLAUDE.md\n```"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "these are not random meeting summaries"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "this is a structured system where every piece of knowledge lives in a specific place and wikilinks connect ideas across the whole network"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "(the folder system is basically the PARA system from tiago forte which is usually thought for personal knowledge management but works great for team projects too)"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "whats the most efficient way to build this?"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "transcript mining"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "ill break down the command i use for this at the end"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "## documentation is for agents now"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "this only works if you learn to manage context and structure knowledge for retrieval so claude can actually find what it needs"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "when claude needs to understand your deployment setup it loads `03_Areas/Infrastructure/Deployment Pipeline`, when it needs the database schema it loads `02_Projects/Recipe-Manager/Docs/Database Schema`, when it needs to understand a past decision it loads the meeting where you discussed it"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "everything is defined in claude md which tells claude the vault philosophy, folder structure, how to navigate and how to take notes"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "each folder has a README that goes deeper into that specific folder philosphy (more on this setup in another post)"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "without structure you just have a pile of meeting notes"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "with structure you have a knowledge system that claude can build on"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "and most importantly that you can build on together with claude"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "feature brainstorming becomes way better when claude has all the context, all the ideas youve had before, all the decisions youve made, all the competitor research and all the user feedback"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "product steering becomes a real conversation when the context window is decorated with everything relevant"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "thats what i mean by ars contexta"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "## why yapping?"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "when people say llms arent there yet its usually a context problem"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "the knowledge exists somewhere but the model cant access it"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "some of that is locked in slide decks and pdfs"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "but thats basically solved with vision models now"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "the harder problem is tacit knowledge"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "the stuff thats hard to articulate because it lives in your head as intuition"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "i noticed this when building automated note-taking systems"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "my philosophy of how i write notes, connect them and structure knowledge was way more complex than i thought and a lot of it happened subconsciously"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "i couldnt write it down because i didnt know i was doing it"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "transcripts help to externalize that"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "when you talk through something you naturally include your reasoning path, your uncertainties, the alternatives you considered"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "you explain things in depth because youre responding to another person"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "all of that becomes capturable context"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "## the command"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "this is what a command like this could look like but to work efficiently it needs a LOT of your note taking philosophy in the claude md as well"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "the core idea is simple: this is mining not summarizing"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "a rich 1-hour meeting can yield 10+ ideas, multiple frameworks, a dozen decisions and state changes across multiple projects"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "if youre producing a short summary with 3-4 bullet points youre not going deep enough"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "first i like to define a role:"
+  },
+  {
+   "i": 45,
+   "kind": "markdown",
+   "text": "```markdown\n<role>\nyou are the knowledge architect for this vault. \n\nyou process meeting transcripts with exhaustive depth, mining every valuable insight, idea, philosophy, decision and status update.\n\nmeetings are the primary sync mechanism between reality and vault state. \n\nmissing content is unacceptable.\n</role>\n```"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "then tell it what to look for:"
+  },
+  {
+   "i": 47,
+   "kind": "markdown",
+   "text": "```markdown\nas you read, actively hunt for:\n\n- feature ideas (\"wouldnt it be cool if...\", \"we could also...\")\n- project sparks (new tool concepts, standalone initiatives)\n- frameworks (mental models, principles, ways of thinking)\n- philosophies (team beliefs, working principles)\n- decisions (explicit choices made, direction set)\n- status updates (\"X is now live\", \"Y is on hold\")\n- action items (tasks assigned, next steps)\n- blockers (what is preventing progress)\n\nlook for implicit content too:\n- ideas embedded in problem discussions (\"the issue is we dont have X\" → X is an idea)\n- philosophies expressed as asides (\"we always say...\" → philosophy)\n- decisions made by NOT deciding (\"lets not wait for...\" → decision)\n```"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "before writing anything make it plan all extractions:"
+  },
+  {
+   "i": 49,
+   "kind": "markdown",
+   "text": "```markdown\nbefore writing anything, plan all extractions:\n\nexample todo list for a complex meeting:\n1. archive raw transcript\n2. create meeting summary\n3. update project A status (now live)\n4. update project B status (blocked on X)\n5. create idea: feature X for project A\n6. create idea: feature Y for project A\n7. create idea: new tool concept Z\n8. add philosophy to team hub\n9. update project hubs with new decisions\n```"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "the key insight is vault state synchronization"
+  },
+  {
+   "i": 51,
+   "kind": "markdown",
+   "text": "```markdown\nmeetings reveal new reality. update the vault to match.\n\nfor each project mentioned:\n1. read the current hub to understand existing state\n2. identify discrepancies between hub and meeting discussion\n3. update status if changed (active → paused, prototype → live)\n4. add decisions to key decisions section\n5. add meeting link to recent meetings\n6. link new ideas in ideas section\n```"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "and set quality standards so it doesnt just skim:"
+  },
+  {
+   "i": 53,
+   "kind": "markdown",
+   "text": "```markdown\nbefore marking processing complete, verify:\n\n- read entire transcript (no skimming)\n- all explicit decisions captured\n- all implicit decisions captured\n- all feature ideas extracted (even casual mentions)\n- all frameworks/philosophies captured\n- all status changes reflected in project hubs\n- state sync complete (vault reflects post-meeting reality)\n\nred flags (processing incomplete):\n- meeting summary is shorter than 1 page for hour+ meeting\n- only 1-2 ideas extracted from brainstorming discussion\n- no state changes identified in status-heavy meeting\n```"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "what does good output look like?"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "for a 1h 20m weekly coordination meeting:"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "- 1 archived transcript"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "- 1 comprehensive meeting summary"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "- 7 feature idea notes across multiple projects"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "- 2 framework notes"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "- 4 philosophy additions to team hub"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "- 3 project hub status updates"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "- 9 hub updates across projects and areas"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "- 20+ files created or modified"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "yapping IS work"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "heinrich"
+  }
+ ]
+}

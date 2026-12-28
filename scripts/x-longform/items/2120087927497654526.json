@@ -1,0 +1,566 @@
+{
+ "id": "2120087927497654526",
+ "title": "How To Set Up Claude Fable 5.2: Maximum Quality for Minimum Cost (Exact Config Inside)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Fable 5.2 dropped yesterday. At the right effort it does hard tasks for about half the cost of Opus 5.5, yet most people never change it."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Inside: the effort router, the $70.40 → $9.96 cache trick and the Claude Code config."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Set it once and stop overpaying."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Here's the full setup 👇"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Before we dive in, I break down new models on release day, test the configs and share what works on my Substack: https://zodchiii.substack.com/ 🧠"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "## What changed in 5.2 (verified facts)"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Per Anthropic's announcement and the Claude Platform docs:"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "- Model ID: claude-fable-5-2 (Bedrock: anthropic.claude-fable-5-2), released November 9, 2026"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- Price: $8 input / $40 output per MTok, down from $10 / $50 on Fable 5.1"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- Cache: 5-min write $10, 1-hour write $16, cache read $0.20 per MTok (2.5% of input)"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "- Batch API: $4 / $20 per MTok"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "- Fast mode: $16 / $80 per MTok, up to 2.5x faster generation (per Anthropic)"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "- Context: 1M tokens at flat pricing, 128K max output, knowledge cutoff June 2026"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "- Thinking: adaptive, always on. Effort is your only dial: low, medium, high, xhigh, max. API default is high"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "- Speed: outputs up to 30% faster than Fable 5.1, per Anthropic"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "- Safeguards: Anthropic reports about 55% fewer unnecessary blocks than 5.1"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "## The thesis: Fable at lower effort beats Opus at max on cost"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Fable 5.2 costs 2x Opus 5.5 per token, yet per task it can come out cheaper because it needs less thinking. Anthropic's numbers:"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "- FrontierCode 2.0: Fable 5.2 at high scores 45.3%, about level with Opus 5.5's best (45.5%), for roughly half the cost per task"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "- Humanity's Last Exam: Fable 5.2 at low matches Opus 5.5's top score for under one-tenth of the cost"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "- WANDR (agentic search): Fable 5.2 at medium matches Opus 5.5's top score for about 40% of the cost"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "One reality check before you celebrate the price cut. Addy Osmani posted that in their testing 5.2 burns enough extra tokens that per task it costs about the same as 5.1:"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "So the real savings come from the settings below."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "If you run Opus 5.5 at max for hard tasks, test Fable 5.2 at medium or high first. Anthropic still calls Opus 5.5 the daily driver. The lineup by job (input / output per MTok):"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "- Haiku 5.5 ($0.10 / $0.50, up to 100K prompt): routing, classification, search subagents"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "- Sonnet 5.5 ($2 / $10): cheap everyday coding"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "- Opus 5.5 ($4 / $20): your default daily driver"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "- Fable 5.2 ($8 / $40): long unattended runs, ambiguous bugs, research, anything Opus fails twice"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "## Config 1: the base call"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Thinking counts toward max_tokens, so set it large. Stream so the SDK doesn't time out."
+  },
+  {
+   "i": 35,
+   "kind": "markdown",
+   "text": "```python\nimport anthropic\n\nclient = anthropic.Anthropic()\n\nSYSTEM = open(\"system_prompt.md\").read()  # keep this identical for the whole session\n\nwith client.messages.stream(\n    model=\"claude-fable-5-2\",\n    max_tokens=64000,\n    output_config={\"effort\": \"high\"},\n    system=[{\n        \"type\": \"text\",\n        \"text\": SYSTEM,\n        \"cache_control\": {\"type\": \"ephemeral\", \"ttl\": \"1h\"},\n    }],\n    messages=[{\"role\": \"user\", \"content\": \"Refactor the billing module and add tests.\"}],\n) as stream:\n    msg = stream.get_final_message()\n\nfor block in msg.content:\n    if block.type == \"text\":\n        print(block.text)\n\n```"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Strip these from old code, each returns a 400: temperature/top_p/top_k, assistant prefill, thinking: {\"type\": \"disabled\"}."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "## Config 2: an effort router"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Effort sets how much the model thinks. Use your prompt for reply length. Route by task type:"
+  },
+  {
+   "i": 39,
+   "kind": "markdown",
+   "text": "```python\nEFFORT = {\n    \"chat\": \"low\",          # quick back-and-forth, subagent work\n    \"edit\": \"medium\",       # interactive coding, everyday docs\n    \"build\": \"high\",        # hard bugs, research, long unattended runs\n    \"migration\": \"xhigh\",   # only where your evals show a gain\n}\n\ndef ask(task_type, prompt):\n    return client.messages.create(\n        model=\"claude-fable-5-2\",\n        max_tokens=32000 if task_type == \"chat\" else 64000,\n        output_config={\"effort\": EFFORT[task_type]},\n        messages=[{\"role\": \"user\", \"content\": prompt}],\n    )\n```"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Skip max unless you're measuring the ceiling. Per Anthropic, it often buys a small gain for many more tokens."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Alex Albert gives the same advice: start at medium or high and keep xhigh for the hardest problems."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "It gets worse at the top. Several early evals show max and xhigh scoring below high on Fable 5.2, and @nrehiew_ reports this dip only on Fable models:"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "## Config 3: change effort mid-session without losing the cache"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Changing top-level effort restarts the cache. The per-message version (beta) keeps it. Send the earlier turn back exactly as returned, thinking blocks included:"
+  },
+  {
+   "i": 47,
+   "kind": "markdown",
+   "text": "```python\nfirst = client.messages.create(\n    model=\"claude-fable-5-2\",\n    max_tokens=64000,\n    output_config={\"effort\": \"high\"},\n    messages=[{\"role\": \"user\", \"content\": \"Plan the Postgres migration.\"}],\n)\n\nfollowup = client.beta.messages.create(\n    model=\"claude-fable-5-2\",\n    max_tokens=64000,\n    output_config={\"effort\": \"high\"},\n    betas=[\"mid-conversation-output-config-2026-07-01\"],\n    messages=[\n        {\"role\": \"user\", \"content\": \"Plan the Postgres migration.\"},\n        {\"role\": \"assistant\", \"content\": first.content},\n        {\"role\": \"system\", \"content\": [], \"output_config\": {\"effort\": \"low\"}},\n        {\"role\": \"user\", \"content\": \"Now write the commit message.\"},\n    ],\n)\n```"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Plan at high, then drop to low for the cheap follow-ups."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "## Config 4: the cache math"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Cache reads cost 2.5% of input. Formula for a session:"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "cost = prefix × write + (turns − 1) × prefix × read + turns × new_input × input + turns × output × output_price"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Example: 40 turns, a 200K-token repo prefix, 5K new tokens per turn, 3K output per turn (thinking included)."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "- No cache: 40 × 205K × $8/M + 40 × 3K × $40/M = $70.40"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "- With 1-hour cache: $2.00 write + $1.56 reads + $1.60 new input + $4.80 output = $9.96"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "- Same cached session on Fable 5.1: $12.45"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "- Same cached session in fast mode: about $19.92"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "Output is $4.80 of the $9.96, so once caching is on, effort is your biggest lever. The math assumes the same tokens per turn on every model."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Real 5.2 runs often write more, so treat the 5.1 line as a best case."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "The cache only survives if the prefix stays byte-identical (see Mistakes)."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "## Config 5: JSON without forced tool use"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "tool_choice with any or tool returns a 400. Keep auto, name the tool in the prompt and set strict:"
+  },
+  {
+   "i": 63,
+   "kind": "markdown",
+   "text": "```python\ntools = [{\n    \"name\": \"save_lead\",\n    \"description\": \"Save one qualified lead. Call this once per lead.\",\n    \"strict\": True,\n    \"input_schema\": {\n        \"type\": \"object\",\n        \"properties\": {\n            \"company\": {\"type\": \"string\"},\n            \"score\": {\"type\": \"integer\"},\n        },\n        \"required\": [\"company\", \"score\"],\n        \"additionalProperties\": False,\n    },\n}]\n\nresp = client.messages.create(\n    model=\"claude-fable-5-2\",\n    max_tokens=16000,\n    output_config={\"effort\": \"low\"},\n    tools=tools,\n    tool_choice={\"type\": \"auto\"},\n    messages=[{\"role\": \"user\", \"content\": \"Score these leads and call save_lead for each: ...\"}],\n)\n\n```"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "## Config 6: refusal fallback"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Fable runs cyber and bio classifiers. A block returns HTTP 200 with stop_reason: \"refusal\". Server-side fallback (beta) retries on Opus 4.8 or Opus 5:"
+  },
+  {
+   "i": 66,
+   "kind": "markdown",
+   "text": "```python\nmessages = [{\"role\": \"user\", \"content\": \"Review this auth middleware for bugs: ...\"}]\n\nresp = client.beta.messages.create(\n    model=\"claude-fable-5-2\",\n    max_tokens=32000,\n    betas=[\"server-side-fallback-2026-07-01\"],\n    extra_body={\"fallbacks\": \"default\"},\n    messages=messages,\n)\n\nif resp.stop_reason == \"refusal\":\n    print(\"Blocked:\", resp.stop_details.category)\n```"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "The fallback model can't read Fable 5.2's thinking blocks, so it works without that reasoning."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "## Config 7: fast mode and live progress"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "Fast mode is a flag on the same model. Use it for live debugging:"
+  },
+  {
+   "i": 70,
+   "kind": "markdown",
+   "text": "```python\nresp = client.beta.messages.create(\n    model=\"claude-fable-5-2\",\n    max_tokens=32000,\n    output_config={\"effort\": \"medium\"},\n    thinking={\"type\": \"adaptive\", \"display\": \"updates\"},\n    betas=[\"thinking-display-updates-2026-08-18\"],\n    extra_body={\"speed\": \"fast\"},\n    messages=[{\"role\": \"user\", \"content\": \"Find why the checkout test is flaky.\"}],\n)\n\nfor block in resp.content:\n    if block.type == \"thinking\" and block.thinking:\n        print(\"…\", block.thinking)   # short progress notes between tool calls\n    elif block.type == \"text\":\n        print(block.text)\n```"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "display: \"updates\" fixes the silent agent. On 5.2 the notes between tool calls arrive as thinking blocks, empty by default, so your UI looks frozen."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "## Config 8: a system prompt tuned for 5.2"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "Per Anthropic's prompting guide, 5.2 can stop long tasks early at low/medium and treats code it doesn't \"own\" carefully. My short block built on that guidance:"
+  },
+  {
+   "i": 74,
+   "kind": "markdown",
+   "text": "```markdown\n# Working style\n- Finish the task you were given. If you hit a normal obstacle (timeout, failing test,\n  empty result), diagnose it and keep going. Stop only for a real blocker or a decision\n  that needs me.\n- This codebase is yours. Merge duplicate code and fix related bugs you find,\n  and list every change in your final summary.\n- Every few tool calls, give me a one-line status update.\n- Ask before anything destructive: deleting data, force pushes, prod deploys.\n```"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Delete the ownership line for minimal diffs. Per Anthropic, it raised output tokens about 1.5x."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "## Claude Code setup"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "Select it by full ID:"
+  },
+  {
+   "i": 79,
+   "kind": "markdown",
+   "text": "```bash\nclaude update\nclaude --model claude-fable-5-2\n```"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "Or in a session: /model claude-fable-5-2, then /effort medium."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Per Anthropic, medium is the Claude Code default while the API defaults to high."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "Project config, .claude/settings.json:"
+  },
+  {
+   "i": 83,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"model\": \"claude-fable-5-2\",\n  \"effortLevel\": \"medium\",\n  \"env\": {\n    \"ANTHROPIC_DEFAULT_FABLE_MODEL\": \"claude-fable-5-2\"\n  }\n}\n```"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "Per the docs, a user-level `effortLevel` skips models newer than Opus 5.5, so set it per project. The env line points `fable` at 5.2."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "Subagents without a `model:` line inherit Fable. SemiAnalysis saw cost per task jump 31% ($67.16 → $88.15) from huge test suites and self-checking subagents:"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "Give cheap work its own file, .claude/agents/scout.md:"
+  },
+  {
+   "i": 88,
+   "kind": "markdown",
+   "text": "```markdown\n---\nname: scout\ndescription: Fast file search, grep and reading. Use for exploration only.\nmodel: haiku\neffort: low\n---\nFind the files and lines relevant to the task. Return paths and short excerpts only.\n\n```"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "Two cheaper patterns. Lydia Hallie runs Fable 5.2 as the orchestrator with Opus 5.5 doing the work, and says it checks results far more carefully than 5.1:"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "The other is the reverse: Sonnet as the main model, Fable as the advisor at decision points:"
+  },
+  {
+   "i": 92,
+   "kind": "markdown",
+   "text": "```bash\nclaude --model sonnet --advisor claude-fable-5-2\n\n```"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "A Fable 5.2 executor accepts only Fable 5.2 or Mythos 5.2 as its advisor."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "## On a Pro or Max plan"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "On a subscription, Fable bills differently:"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "- Usage credits: on some plans Fable bills to usage credits. The /model picker shows \"Requires usage credits\", and Claude Code asks once first."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "- Scripts skip the prompt: claude -p runs bill credits without asking. Check before a cron job."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "- Fast mode: always draws usage credits. Turn it on at session start, since the first switch pays uncached input for the whole conversation."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "- Launch bonus: per [@ClaudeDevs](https://x.com/ClaudeDevs/status/2119868704544711108), Pro gets a week of Fable 5.2 at up to half your weekly limit plus one reset. Ultra gets one to three resets by subscription length, usable until March 8."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "Check where your spend goes:"
+  },
+  {
+   "i": 101,
+   "kind": "markdown",
+   "text": "```\n/status   # login method: subscription or API key\n/usage    # session totals and usage-credit spend\n```"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "## Overnight jobs: Batch API"
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "Anything that can wait goes to batch at $4/$20 (no fast mode there)."
+  },
+  {
+   "i": 104,
+   "kind": "markdown",
+   "text": "```python\ndocs = [open(p).read() for p in [\"q3_report.md\", \"q4_report.md\"]]\n\nbatch = client.messages.batches.create(requests=[\n    {\n        \"custom_id\": f\"doc-{i}\",\n        \"params\": {\n            \"model\": \"claude-fable-5-2\",\n            \"max_tokens\": 32000,\n            \"output_config\": {\"effort\": \"medium\"},\n            \"messages\": [{\"role\": \"user\", \"content\": f\"Summarize the risks:\\n\\n{doc}\"}],\n        },\n    }\n    for i, doc in enumerate(docs)\n])\nprint(batch.id)\n```"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "## Common mistakes"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "- Keeping \"answer directly\" lines. Per Anthropic, 5.2 still thinks at medium and above. Delete them and lower effort."
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "- Editing history mid-session. Change system, tools or an old message and 5.2 returns a 400. Keep history append-only and put new instructions in the newest turn."
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "- Small max_tokens. Thinking counts toward it. 4K can return a thinking block and no answer."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "- Carrying old prompt rules over. Per Anthropic, token-budget text raised cost, and \"treat that answer as done\" lines made 5.2 far less likely to flag its own mistakes."
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "- Running everything on Fable. Subagents and chat belong on Haiku or Sonnet. Fable 5.2 also has lower rate limits than Opus 5.5."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "## The 10-minute setup"
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "1. Run claude update, then /model claude-fable-5-2"
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "1. Paste the project settings.json above"
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "1. Add the scout.md subagent"
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "1. Add the working-style block to your CLAUDE.md or system prompt"
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "1. Delete old lines that ask for less thinking, token budgets or forced tools"
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "1. In API code: swap the ID, drop temperature and prefill, set max_tokens to 64000"
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "1. Put the big static prefix behind a 1-hour cache"
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "1. Run /usage after your first Fable session to see what it cost"
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "1. Run your evals at medium, high and xhigh, then keep the cheapest level that holds quality"
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "## Thanks for reading!"
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "Full guides like this one land on Substack first: https://zodchiii.substack.com/ 🧠"
+  }
+ ]
+}

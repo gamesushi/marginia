@@ -1,0 +1,251 @@
+{
+ "id": "2072973531768328626",
+ "title": "The Claude Fable 5 Setup Guide: How to Get Maximum Quality for Minimum Cost (Exact Config Inside)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Fable 5 is back, and until July 7 you get up to 50% of your weekly limit on Anthropic's most powerful model, free."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Inside: which heavy tasks actually deserve Fable 5, the new safeguards that reroute you to Opus, and how to plan the window."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Use it right and you'll clear weeks of work before it flips to paid credits."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Here's the exact config you need 👇"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Before we dive in, I share daily notes on AI & vibe coding in my Telegram channel: https://t.me/zodchixquant🧠"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "## What actually happened, in plain terms"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Fable 5 is Anthropic's most powerful publicly released model. The quick timeline:"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "- June 9 — launched."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "- June 12 — pulled under a US export-control order tied to a jailbreak report."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- July 1 — back online after the controls were lifted."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "That whole saga isn't what matters for your week. This is what matters:"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "For Pro, Max, Team, and select Enterprise plans, Fable 5 is included for up to 50% of your weekly usage limit through July 7. After that, it moves to usage credits, which means it starts costing you."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "So you have a short window where the most capable Claude is effectively free, up to half your weekly cap."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "The move is to spend that half on the work that's too big or too slow for a normal model, not on quick questions you could hand to Sonnet 5."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "## Why Fable 5 is worth planning around"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "This isn't a cheaper, faster model. It's the heavy one."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "The clearest example is Stripe: they used Fable 5 to compress a codebase-wide migration across 50 million lines of Ruby into a single day, work they estimated would take a team more than two months by hand."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "That's the kind of task the window is for. When a model can turn two months into one day, the question stops being \"is it worth the tokens\" and becomes \"what's the biggest thing I can throw at it before July 7.\""
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "## The new safeguards, and what they mean for you"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Fable 5 came back with tighter cybersecurity safeguards. Know how they behave so you're not surprised mid-task:"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "- A new classifier targets one specific jailbreak technique and blocks it in 99%+ of tries."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "- Blocked requests reroute to Opus 4.8, the less capable model, and you're told it happened."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "- The trade-off is more false positives on normal coding and debugging. Legitimate security-adjacent work may get rerouted even when your intent is fine."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Anthropic says it's still refining the filter to cut false positives. For now, just expect the occasional reroute on security-flavored tasks."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "One more thing: Fable 5 carries a 30-day data retention policy, used to research and mitigate jailbreaks. Factor that into anything sensitive."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "## The routing formula (copy this)"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "One line to decide, every time:"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "> Weeks by hand → Fable 5. Minutes by hand → Sonnet 5."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "If a task would take you two weeks or more by hand, it earns Fable 5 and the free window. If it's a quick edit, it stays on Sonnet 5 so you protect your 50% cap for the big stuff."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Drop this straight into your CLAUDE.md so the choice is automatic:"
+  },
+  {
+   "i": 33,
+   "kind": "markdown",
+   "text": "```markdown\n## Model routing (through July 7)\nDefault: Sonnet 5 for everyday work.\n\nUse Fable 5 only for heavy, high-payoff tasks:\n- large migrations (framework, language, dependency)\n- codebase-wide refactors across many files\n- complex multi-step builds\n- hard bugs in tangled code (race conditions, subtle state)\n\nRule of thumb: weeks-by-hand → Fable 5, minutes-by-hand → Sonnet 5.\nProtect the Fable 5 window. Don't spend it on small edits.\n\nNote: some security-adjacent requests get rerouted to Opus 4.8\nby the new safeguards. If quality drops on one call, check for a reroute.\n```"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "## The big-job kickoff template (copy this)"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "When you point Fable 5 at a large migration or refactor, don't just say \"refactor this.\""
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Give it the whole job up front so it can hold the plan end to end."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Copy and fill in:"
+  },
+  {
+   "i": 38,
+   "kind": "markdown",
+   "text": "```markdown\n# Task: [migration / refactor name]\n\n## Goal\n[One sentence: the end state you want.]\n\n## Scope\n- Files/dirs in scope: [paths]\n- Out of scope: [paths to leave alone]\n\n## Constraints\n- Keep all tests passing.\n- Preserve public APIs unless listed below.\n- Match existing code style.\n\n## Plan first\nBefore changing anything, map the full plan and list the files\nyou'll touch. Wait for my go-ahead, then execute in one pass.\n\n## Definition of done\n- [ ] [check 1]\n- [ ] [check 2]\n- [ ] all tests green\n```"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "The \"plan first, then execute in one pass\" line is what turns Fable 5 from a fast typist into the thing that cleared Stripe's 50-million-line migration in a day."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "## Common mistakes"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Treating Fable 5 like a chat model. It's the heavy machinery. Asking it quick questions all day burns your included capacity on work Sonnet 5 handles fine."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Missing the July 7 date. After the window, Fable 5 moves to usage credits. The same big job costs real money in a week. Timing is the whole advantage."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Assuming every request goes through. The new safeguards reroute some coding and security tasks to Opus 4.8. If output quality suddenly drops on one request, check whether you got rerouted."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Spreading the 50% too thin. Half your weekly limit sounds like a lot until you fritter it on small stuff. Concentrate it on a few high-payoff jobs."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "## The 15-minute plan"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "3 minutes: confirm Fable 5 is live on your plan (Claude.ai, Claude Code, or Cowork)."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "5 minutes: pull your 3 biggest pending jobs, migrations, refactors, or complex builds."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "5 minutes: start the top one on Fable 5 now, while it's included."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "2 minutes: set a reminder for July 7, when it flips to paid credits."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "The window is short and the model is the most capable one Anthropic ships. Point it at the work that used to take weeks, and you'll get more done in these few days than most people will all month."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "Thanks for reading!"
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "id": "2085780032031760694",
+ "title": "Why managed agents are the next big thing in agent building",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "[Today we’re launching Managed Deep Agents](https://www.langchain.com/blog/managed-deep-agents-is-now-in-public-beta) - the easiest way to build, run and deploy production agents. We have a [full release blog](https://www.langchain.com/blog/managed-deep-agents-is-now-in-public-beta) and [docs](https://docs.langchain.com/langsmith/python/managed-deep-agents-overview) if you want to read more. In this article I want to talk about the journey to get here and why I’m so excited about what I think is the next step of agent building."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "I think there are a few distinct periods of agent building."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Briefly covering two of the earlier ones:"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "- Early AI Frameworks/Apps (Late 2022/Early 2023): [LangChain was launched October 2022](https://www.langchain.com/blog/announcing-our-10m-seed-round-led-by-benchmark), [ChatGPT in November 2022](https://openai.com/index/chatgpt/), [AutoGPT early 2023](https://github.com/Significant-Gravitas/AutoGPT). All of these were early AI frameworks or apps that first started to leverage LLMs."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "- More mature AI frameworks like [LangGraph](https://www.langchain.com/blog/langgraph), [Google ADK](https://developers.googleblog.com/en/agent-development-kit-easy-to-build-multi-agent-applications/), [Vercel’s AI SDK](https://vercel.com/blog/ai-sdk-6) emerged in 2024 and first half of 2025. These gave developers more control over LLMs. People weren't really building agents we think of them today, but they were able to build more complex AI apps."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Sometime in early to mid 2025 the models started to get good enough to power what we think of agents today: [LLMs running in a loop calling tools](https://www.langchain.com/blog/langgraph). This is the core primitive, the core algorithm, that underpins agents today. Really early agent apps like [Manus](https://www.technologyreview.com/2025/03/11/1113133/manus-ai-review/), [Deep Research](https://openai.com/index/introducing-deep-research/), and [Claude Code](https://www.anthropic.com/news/claude-3-7-sonnet) followed this same pattern."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "When the models became good enough to just run in a loop and call tools, this became a more solid foundation we could build upon. The concept of Agent Harnesses like [Claude Code](https://github.com/anthropics/claude-code), [Pi](https://agentskills.io/home), and [Deep Agents](https://www.langchain.com/deep-agents) emerged as we figured out the rights tools and environments to add into this loop. We launched [Deep Agents nearly a year ago](https://www.langchain.com/blog/doubling-down-on-deepagents) - one of the first attempts to take some of the patterns we saw in the application layer and bring them to a general use harness."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Over the past year, there have been two set of learnings that have shaped the next direction."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "First, we started to learn some of the common primitives for running these agent harnesses at scale. Things like [durable execution](https://docs.langchain.com/langsmith/deployment) to back the running of the agent loop, and [sandboxes](https://docs.langchain.com/langsmith/sandboxes) for running untrusted code. “[Separating the brain and hands](https://www.anthropic.com/engineering/managed-agents)” became a common design choice. The infrastructure required for running these agents started to become more known."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Second, standards for how users should drive these agent harnesses emerged. Things like [AGENTS.md](https://agents.md/) for base set of instructions, [MCP](https://www.anthropic.com/news/model-context-protocol) for plugging into other systems, [skills](https://agentskills.io/home) for progressive disclosure of context. These became standards to control and drive parts of harnesses."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Both of these contributed to the rise of “[managed agent](https://claude.com/blog/claude-managed-agents)” experiences. Where the agent harness is run on managed infrastructure, and builders use these standards to drive agent behavior."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "I think these managed agent experiences will unlock a new wave of building production agents. When building agents, there are three parts:"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "1. The business logic (context, tools, and instructions) you provide"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "1. The harness"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "1. The infrastructure to run the harness in production"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "You always need to bring your own business logic. Off-the-shelf harnesses like [Deep Agents](https://docs.langchain.com/oss/python/deepagents/overview) have made it easier to get started. But there’s lot of challenges you face when trying to run an agent in production!"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "- [Runtime](https://docs.langchain.com/langsmith/deployment): How do I run it in a reliable way? How do I resume a run if it fails halfway through?"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "- [UX](https://docs.langchain.com/langsmith/event-streaming): How do I stream events back to a UI? How do I bring my agent to where users already are?"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "- [Sandboxes](https://docs.langchain.com/langsmith/sandboxes): Where does untrusted code execute?"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "- [Context Management](https://docs.langchain.com/langsmith/context-hub): Where do instructions, skills, and other context live? Can I have business users (or subject matter experts) edit them directly?"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "- [Evaluation](https://docs.langchain.com/langsmith/harbor-integrations): How do I evaluate changes to prompts, tools, or models?"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "- [Memory](https://docs.langchain.com/langsmith/managed-deep-agents-memory): What does the agent remember?"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "- [Auth](https://docs.langchain.com/langsmith/auth): Who is allowed to call it, and what are they allowed to do? When the agent calls external systems, who does it act as?"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "These are a lot of different considerations! Managed agent services make a lot of this easier, by bundling the harness with the infrastructure. This makes it much easier for builders - rather than Having to pick a harness and then assemble all these pieces individually, they just pick a bundle of the harness and infrastructure. Much easier!"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "One early version of this that we worked on was [Fleet](https://www.langchain.com/blog/introducing-langsmith-fleet) - our [no-code agent building platform](https://docs.langchain.com/langsmith/fleet). This pushed the “managed” aspect to the extreme - Fleet is built for non-developers and is purely UI based. We used standards like [AGENTS.md](https://agents.md/), [skills](https://www.langchain.com/blog/skills-in-langsmith-fleet), and [MCP](https://docs.langchain.com/langsmith/fleet/remote-mcp-servers) to make it easy to port agents back to code if needed."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "One thing we purposefully did here - we represented and defined Fleet agents just as files in a filesystem. All the standards above - those just became files that our harness would load. We even had a toggle to show Fleet agents in a file explorer."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "This targeted a bit of a different audience for us - non developers. Because it was so “managed”, and because our target audience is largely developers, we kept on getting more and more technical feature requests: custom middleware, custom tools as code, programmatic creation of agents from the API."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "[Claude Managed Agents](https://claude.com/blog/claude-managed-agents) was launched a little after this. It also had a UI based experience, but more so was API first, which targeted developers much more. It made it super easy to create agents via an API, and used a lot of the same standards. It relied less on treating the agent definition as just files in a filesystem. It introduced some cool concepts like “[dreaming](https://claude.com/blog/new-in-claude-managed-agents)”."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "[Vercel launched Eve](https://vercel.com/docs/eve/concepts) a month or so as another entry here. It very much leans into [representing agents as files](https://vercel.com/docs/eve/concepts), uses a lot of the same standards, and bundles up infrastructure to make it easy to deploy."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Today we’re launching our version of managed agents meant for developers: [Managed Deep Agents](https://docs.langchain.com/langsmith/python/managed-deep-agents-overview). It builds upon the [Deep Agents harness](https://docs.langchain.com/oss/python/deepagents/overview), represents agents as files, but allows for a lot more configurability than Fleet: you can bring [custom middleware](https://docs.langchain.com/langsmith/managed-deep-agents-middleware) and [custom tools as code](https://docs.langchain.com/langsmith/managed-deep-agents-tools). It bundles in infrastructure to make it easy to run agents in production:"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "- Runtime: [LangSmith Deployments](https://docs.langchain.com/langsmith/deployment)"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "- UX: [Streaming from LangSmith Agent Server](https://docs.langchain.com/langsmith/event-streaming), [Channels](https://docs.langchain.com/langsmith/managed-deep-agents-channels)"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "- Sandboxes: [LangSmith Sandboxes](https://docs.langchain.com/langsmith/sandboxes)"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "- Context Management: [LangSmith Context Hub](https://docs.langchain.com/langsmith/context-hub)"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "- Evaluation: [Harbor](https://docs.langchain.com/langsmith/harbor-integrations)"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "- Memory: [Opinionated on top of Deep Agents](https://docs.langchain.com/langsmith/managed-deep-agents-memory)"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "- Auth: [AuthN built in](https://docs.langchain.com/langsmith/python/managed-deep-agents-identity)"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "This is one of the launches I’m most excited about in a while. I think it will make it so much easier for developers to build and deploy agents in production, not just run them locally."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "If you want to get started, I filmed a \"[Managed Deep Agents explained in 20 minutes](https://youtu.be/yi-XZnAVFJg)\" video that I think is the best place to get started."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "I also think it is still early when it comes to building agents. More infrastructure requirements will emerge. More standards will be needed. We want to learn those and build those with you, so please reach out with feedback."
+  }
+ ]
+}

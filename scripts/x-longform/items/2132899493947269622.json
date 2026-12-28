@@ -1,0 +1,536 @@
+{
+ "id": "2132899493947269622",
+ "title": "Layout & Composition in Design",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "My last two articles were about typography and color. Someone in the comments asked for layout next, so here it is.\n\nLayout advice is usually quite vague like \"give it room to breathe\" or \"balance the composition\". So, I tried to keep this article to a list of practical rules, with numbers you can use in your next design."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "That said, I want to emphasize that none of the numbers here are set in stone. They're simply the values I use most of the time, not literally every single time. After all, a big part of design is breaking rules the right way."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "All values are in px. On iOS, you'll work with pt, and on Android, dp. The principles and proportions are the same."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "# 01. Spacing"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "A lot of what makes a layout feel clean comes down to how you space."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "## Use a 4-point spacing scale"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Make every value a multiple of 4, but don't use every multiple. Pick a short list and stick to it: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "The bigger the numbers get, the bigger the jumps should be. A difference between 4px and 8px is more noticeable than the difference between 64 and 68. If 24 feels too tight, try 32px instead of 20px."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Tip: In Figma, save the scale as number variables (space-4, space-8, space-16 and so on) and use them for auto layout gaps and padding. You can also set your big nudge to 8 in Preferences, so Shift + arrow keys move things in steps of 8."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "## Know where each values goes"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "A scale only helps if you know where to use what. This is roughly how I use mine:"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "- 4–8: inside a component (an icon next to a label, or a label above an input)"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "- 12–24: between related items (form fields, list items, cards)"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "- 32–48: between groups (sections of a form, blocks of content)"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "- 64–128: between sections of a page, usually around half of that on mobile"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "## Keep related things closer"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Things that belong together should be closer to each other than to anything else. For example, a label should sit closer to its input (8px) than to the input above it (24px). If both gaps are the same, it's harder to tell which label belongs to which field."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "A simple rule: the space between groups should be at least double the space inside them."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "## Give your content enough padding"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "The padding around a component should generally be at least as large as the gaps between the items inside it. For example, if the items inside a card are 16px apart, give the card at least 16px of padding. For cards, I usually use 16–24px on mobile and 24–32px on desktop."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "## Separate with space first"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "When you need to separate two things, try adding space first. If that's not enough, introduce a subtle background difference. Use a border when you actually need one. Space alone is often enough. Avoid using two at once, like a divider line on the edge of a grey section, or a border around a card that already has its own background."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "# 02. Widths and grids"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Not everything should stretch to fill the screen. Most things look and work better with a limit."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "## Give everything a max width"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "These are the widths I'd start with:"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "- Body text: 600–700px for 16–18px text. This keeps lines at a comfortable reading length (around 60–75 characters)."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "- Forms: 400–560px"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "- Dialogs: up to 560px"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "- Page content: 1200–1280px, centered"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "- Sidebars: a fixed 240–280px"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "## Use a 12-column grid"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Twelve columns are incredibly flexible. You can split them into halves, thirds, quarters or sixths without having to deal with awkward leftover space."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "A good starting point:"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "- Desktop: 12 columns."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "- Tablet: 8 columns."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "- Mobile: 4 columns."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "For margins, I usually go with 16px on phones and 24–32px on tablets. Gutters can be 16px on mobile and 24px on desktop."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "## Don't just shrink it for mobile"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Mobile isn't simply a smaller version of desktop. Below about 600px wide, switch to one column, keep 16px side margins, make the main button full width and cut section spacing roughly in half. I check every screen at three widths: 390 (phone), 768 (tablet) and 1440 (desktop)."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "# 03. Alignment"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "A few small alignment issues can make an otherwise good layout feel messy. Getting things to line up properly makes a bigger difference than most people realize."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "## Left-align by default"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "Left-aligned text is generally the easiest to read because every line starts in the same place. Center alignment works well for short pieces of text that stand on their own, like a hero headline, an empty state or a short message. But once your text runs longer than two or three lines, I'd switch to left alignment."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "## Count your edges"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "Draw a vertical line along every left edge on your screen. Every extra line is another edge the eye has to follow. The fewer lines you need, the calmer the screen looks."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "## Right-align numbers in tables"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Keep text columns left-aligned and number columns right-aligned. This makes numbers much easier to compare because the ones, tens and hundreds all line up."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Headers should follow the alignment of their respective columns. Keep the same number of decimal places throughout a column, use tabular figures if your font supports them, and avoid centering numbers."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "## Align by eye"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Mathematical alignment doesn't always look visually correct."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "A play icon inside a circle, for example, usually looks slightly off when it's perfectly centered. Moving it a little to the right makes it feel more balanced. The same applies to buttons with icons. Instead of using equal padding on both sides, you might want 16px on the icon side and 24px on the text side."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "If it looks off, it is off, even when the numbers say otherwise."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "# 04. Components"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "A few default sizes for the components you'll find yourself using on almost every screen."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "## Make tap targets at least 44px"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Anything people tap should be at least 44×44px, even when the icon inside is only 20px. The extra area can be invisible padding around it."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "Apple recommends 44pt and Google 48dp, so 44 is a good minimum. Keep at least 8px between targets so people don't hit the wrong one."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "## Double the side padding on buttons"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "Buttons generally look better with more padding on the sides than on the top and bottom. A good starting point is 12px vertically and 24px horizontally."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Pick a few heights and use them everywhere, like 32px for small, 40px for default and 48px for large."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "On touch screens, the tap area still needs to reach 44px. Buttons and inputs that sit side by side should be the same height."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "## Keep forms in one column"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "A single-column form is easier to follow because people can work their way down instead of jumping between columns."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "A few things I follow:"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "- Put labels above their fields, with 4–8px between them."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "- Leave 16–24px between fields."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "- Leave 32–48px between groups of fields, like contact details and payment information."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "- Make fields roughly as wide as the information they need. A postcode doesn't need as much space as a full address."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "- Short fields, like expiry date and CVC, can share a row."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "Put the main button directly below the last field, aligned with its left edge. On mobile, making it full width usually works better."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "## Keep nested corner radius consistent"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "When placing one rounded element inside another, the inner radius should be the outer radius minus the space between them. For example, if a card has a 24px radius and 8px of padding, the image inside should have a 16px radius."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Using the same radius for both can make the corners look a little awkward because the gap appears wider around them."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "# 05. Hierarchy"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "A good layout should make it obvious what matters most and where people should look next."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "## One primary action per screen"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "Give each screen one main action, usually a filled button. Everything else should feel secondary, whether that's an outlined button, a lighter background or a simple text."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "When two buttons have the same visual weight, people have to stop and figure out which one to choose."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "## Don't next too many boxes"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "A page and a card is usually enough. Don't put a card inside a card inside a card. If you need structure inside a card, use space, a divider or a small heading instead of another box."
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "## Do the blur test"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "Blur your design until you can't read the text, or just squint at it. The first thing you notice should be the most important thing on the screen. If three things are fighting for attention, pick one to stand out and tone the others down."
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "## Test with real content"
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "Placeholder text is always the perfect length. Real content isn't."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "Test the extremes: a very long name, a one-word title, a missing photo, zero items and a thousand. Decide what happens in each case, like cutting titles off after two lines, and keep images in fixed ratios (1:1, 4:3 or 16:9) so different photos still line up."
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "# Cheatsheet"
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "- 4-point spacing scale: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128"
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "- Inside a component 4–8, related items 12–24, groups 32–48, page sections 64–128 (half on mobile)"
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "- Space between groups at least double the space inside them"
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "- Padding at least as big as the gaps inside; cards 16–24 on mobile, 24–32 on desktop"
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "- Separate with space first, then a background, then a border, never two at once"
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "- Max widths: text 600–700 (65ch), forms 400–560, dialogs 560, page 1200–1280, sidebars 240–280"
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "- Grid: 12 columns on desktop, 8 on tablet, 4 on mobile; margins 16 on phones, 24–32 on tablets; gutters 16–24"
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "- Below 600px: one column, full-width main button, half the section spacing"
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "- Left-align anything longer than two or three lines"
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "- Tables: text left, numbers right, headers match their column"
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "- Buttons with an icon: 16 on the icon side, 24 on the text side"
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "- Tap targets at least 44×44, with 8px between them"
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "- Buttons: side padding double the top and bottom; heights 32, 40, 48; same height as inputs beside them"
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "- Forms: one column, labels 4–8 above fields, 16–24 between fields, 32–48 between groups"
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "- Nested radius = outer radius − padding"
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "- One primary action per screen"
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "- Avoid more than two levels of nested containers"
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "- Test with the longest and shortest real content"
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "One last thing to mention: You can also scale the values in this article either up or down depending on the project. For example, a button with 12px vertical and 24px horizontal padding could use 6px and 12px in a denser interface, or 24px and 48px in a roomier one. The important thing is to keep things proportional and consistent rather than treating every number as a fixed rule."
+  }
+ ]
+}

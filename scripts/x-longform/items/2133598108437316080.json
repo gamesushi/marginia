@@ -1,0 +1,426 @@
+{
+ "id": "2133598108437316080",
+ "title": "Lies, Damned Lies, and AI Benchmarks",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Co-authored with [Antaripa Saha](https://x.com/doesdatmaksense)."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "# Background"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Over the past few months, we've been investigating public AI benchmarks. Public benchmarks have an outsized influence on AI spending and public perception of who is leading the AI race. For example, you've probably seen charts like this whenever a new model is published:"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "The above chart plots the Artificial Analysis Index, a conglomerate of 9 benchmarks with arbitrary weights. [[1]](https://hamel.dev/blog/posts/benchmarks/#fn1) We've seen endless takes on social media proclaiming one model as the industry \"winner\" based on this measure. Many engineers and executives we know chose models primarily based on these scores, akin to [persuasive statistics](https://en.wikipedia.org/wiki/Lies,_damned_lies,_and_statistics)."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Yet researchers keep finding serious flaws in popular benchmarks:"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "- After doing [a systematic study](https://eugeneyan.com/writing/public-evals#failures-skipped-verification-and-dropped-reqs) of popular benchmarks, [Eugene Yan](https://x.com/eugeneyan), MTS @ Anthropic, [said](https://x.com/eugeneyan/status/2129691693238874302):"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "> \"some of the most cited public benchmarks are bad, and I don't know what do do about it. From the ~20 evals i dug into, there are issues like impossible tasks, grader errors, penalizing / not rewarding models for care (e.g., refactoring, verification), etc. this is frustrating because users rely on these benchmark results to make decisions, and they may not have the time to understand if the benchmark is noisy or saturated or just plain bad…\""
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "In his [NeurIPS 2026 keynote on evals](https://eugeneyan.com/speaking/neurips-2026), Eugene highlighted how supplying unstated requirements on Terminal-Bench 4 raised the same model from 63% to 89%, and how running LiveMCPBench 23 times with the same agent and judge swung scores from 58% to 77%. [[2]](https://hamel.dev/blog/posts/benchmarks/#fn2)"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "- In [Learnings from Auditing Public Evaluations](https://www.primeintellect.ai/blog/auditing-public-evaluations), [Florian Brand](https://x.com/xeophon) found material issues with AutomationBench and OfficeQA Pro v2, such as the benchmark forcing models to work with prose descriptions of tools vs. a JSON schema, and several problems with graders rejecting correct answers. [[3]](https://hamel.dev/blog/posts/benchmarks/#fn3) Upon fixing these, Florian found that these benchmarks became immediately saturated. [[4]](https://hamel.dev/blog/posts/benchmarks/#fn4)"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- In [SWE-bench Multimodal v2 is not Multimodal](https://sankalp.bearblog.dev/swe_multimodal/), Sankalp Shubham found that removing images from the multimodal benchmark barely changed the scores, proving that the benchmark is not measuring multimodal capabilities at all."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- In [this talk](https://www.youtube.com/watch?v=DeEjQ1r6ip8), [Vik Paruchuri](https://x.com/VikParuchuri) discusses issues with popular OCR benchmarks like ParseBench, olmOCR, and OmniDocBench. He finds many examples of graders failing correct answers, grading for format (Markdown vs. HTML) rather than content, and overfitting to the benchmark with post-processing that has nothing to do with OCR quality."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "These studies highlight a pattern of issues including bugs in the grader, environment, harness, and answer keys. [[5]](https://hamel.dev/blog/posts/benchmarks/#fn5) Even though these issues are known by benchmark creators, it doesn't prevent the results from flawed versions from being used. [Epoch AI](https://epoch.ai/data/benchmark-reviews-documentation/included-benchmarks) audits public AI benchmarks and curates previously discovered issues in a central place. Here are some popular benchmarks they've reviewed:"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "For the best reading experience, [read this post on my blog](https://hamel.dev/blog/posts/benchmarks/), which includes an [interactive version of this table](https://hamel.dev/blog/posts/benchmarks/#epoch-reviews-embed)."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "# AI Benchmarks and Perverse Incentives"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Benchmarks are indispensable for advancing AI research. [[6]](https://hamel.dev/blog/posts/benchmarks/#fn6) Our concern here is different: using public benchmarks in lieu of [product evals](https://hamel.dev/blog/posts/evals-faq/what-are-llm-evals.html) to make business decisions."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Unlike traditional ML benchmarks such as [ImageNet](https://en.wikipedia.org/wiki/ImageNet), today's AI benchmarks carry new risks:"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "1. They are consumed at face value by the general public, who lack the expertise to scrutinize them."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "1. There is a growing [industrial-benchmark complex](https://x.com/xeophon/status/2119563291412578575), where benchmark creators sell services, data, and loss analysis associated with their benchmarks. [[7]](https://hamel.dev/blog/posts/benchmarks/#fn7) Individual tasks sell for as much as $10,000 apiece, with quarterly lab contracts routinely hitting seven figures. [[8]](https://hamel.dev/blog/posts/benchmarks/#fn8)"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "1. Benchmark components like the data, graders, environments, etc. are often entirely AI-generated. It is hard for humans to keep pace and verify them. In our experience, material issues with benchmarks can be found with only a cursory glance at the traces, which doesn't inspire confidence."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "1. People use benchmark scores to allocate AI budgets. We've been in many meetings where people make purchasing decisions based on benchmark scores they aren't familiar with."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "We are big believers in assuming best intentions. However, in the wise words of Charlie Munger:"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "> \"Show me the incentive and I will show you the outcome.\""
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Accordingly, we think it would be foolish not to apply a healthy dose of skepticism before relying on a third-party benchmark. Public benchmarks are fine for getting a rough sense of model capabilities and narrowing down which ones to try. Beyond that, you need to rely on your [own evals](https://hamel.dev/blog/posts/evals-faq/) to understand performance on your tasks."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "However, building private evals takes time and effort, so it's tempting to lean on public benchmarks instead. Additionally, marketing around benchmarks tends not to disclose their limitations. Therefore, if you take benchmarks at face value, they will lie to you. [[9]](https://hamel.dev/blog/posts/benchmarks/#fn9)"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "# How To Understand Benchmarks By Reading Traces"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "Before you use a public benchmark to make product decisions, it's helpful to sanity check what it measures. The best way to do that is to read a handful of agent trajectories or [traces](https://hamel.dev/blog/posts/evals-faq/what-is-a-trace.html). Long-running agent traces can span hundreds of steps and overwhelm a reader, so we recommend building a trace viewer customized to each benchmark."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Here are some rules of thumb for prioritizing traces to read (an agent can help you find these): [[10]](https://hamel.dev/blog/posts/benchmarks/#fn10)"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "- When a benchmark is near saturation (e.g., >75% pass rate), read the failures first."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "- Prioritize tasks with high score variance across repeated runs."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "- Check tasks where models score very differently, and check that they have comparable scaffolds, prompts, and budgets."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "- Inspect outliers in number of turns, latency, or tool calls."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "- Review runs that hit time or cost limits."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "- Look for errors in harness configuration including incomplete tool specifications."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "- Find tasks where the grader checks rules not stated in the prompt."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "- Use AI to scan for reward hacking, web lookups, leaked files, or other signs of solving for the grader instead of the task."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "You usually do not have to run the benchmark yourself to acquire these traces. Many benchmark authors publish traces, which means you can download and start analyzing them in your custom trace viewer."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "When building a trace viewer, keep things simple and render information so you can quickly understand if each task was graded fairly. Our [evals skills](https://github.com/ai-evals-course/evals-skills) can get you started, but we encourage iterating on the design as you read traces until it works for you."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Finally, you don't need to read every trace. A handful is enough to sanity check a benchmark and spot its quirks."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "# Examples"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "To show examples of what you can uncover by reading traces, we built simple viewers for a diverse set of public benchmarks. They cover coding ([DeepSWE](https://deepswe.datacurve.ai/blog/deepswe) and [NVIDIA Open-SWE-Traces](https://huggingface.co/datasets/nvidia/Open-SWE-Traces)), computer use ([OSWorld](https://osworld-v1.xlang.ai/)), retrieval ([RTEB](https://huggingface.co/spaces/mteb/leaderboard)), and long-horizon knowledge work ([GDPx](https://gdpx.semianalysis.com/)). Additionally, we chose benchmarks we knew would be good sports about us auditing them. All traces were sourced from published results or from running the benchmark ourselves. [[11]](https://hamel.dev/blog/posts/benchmarks/#fn11)"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Once we had a viewer up, discovering material issues took anywhere from a few minutes to an hour per benchmark. Below are [examples of issues we found](https://hamel.dev/blog/posts/benchmarks/#examples)."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "## The prompt contradicts what the benchmark claims to measure · DeepSWE"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "[DeepSWE](https://deepswe.datacurve.ai/blog/deepswe) is a coding benchmark built to measure long-horizon software engineering. In the [overview](https://deepswe.datacurve.ai/blog/deepswe#long-horizon-work) section of this benchmark, the authors describe their prompts this way:"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "> DeepSWE prompts are aligned with the way developers talk to their agents: behavior-focused, short, and free of large interface-definition blocks, rather than overly verbose and prescriptive."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "I went to their site and clicked on the first trace I saw, a Go task called [etree-xml-diff-patch](https://deepswe.datacurve.ai/data/v1.1/tasks/etree-xml-diff-patch). [[12]](https://hamel.dev/blog/posts/benchmarks/#fn12) The prompt is 4,561 characters long and includes 122 code specs."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "It's too long to embed here, so [read the full prompt on my blog](https://hamel.dev/blog/posts/benchmarks/#ds-etree-task)."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "[This prompt](https://hamel.dev/blog/posts/benchmarks/#ds-etree-task) is a flagrant betrayal of the promise of the benchmark. Nobody talks to their coding agent like this, and it's not behavior-focused, short, etc."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "The takeaway from reading this prompt is that DeepSWE is measuring different behavior than what the authors claim. If your team prompts coding agents with dense, tightly specified interface contracts, the benchmark may be a useful signal. Otherwise, it's less relevant. This reflects a real dilemma in benchmark design: short, realistic prompts often make deterministic grading less feasible, while spelling out every interface makes the prompt stop looking like real usage. [[13]](https://hamel.dev/blog/posts/benchmarks/#fn13)"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "## The grader fails a valid answer because of a missing keyword · DeepSWE"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "In another DeepSWE task, the prompt asks the model to log a warning on bad config values, and the model writes a reasonable one:"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "> Expected true or a positive integer, got \"always\". Defaulting to false (disabled)."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "The grader rejects this because the message does not contain the word \"invalid\", which the prompt never requested. Below is a screenshot of this trajectory in our viewer:"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "## The grader overwrites the agent's work · DeepSWE"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Remember etree-xml-diff-patch from above? On this run, the model solves the task and writes its own tests across three files (diff_test.go, diff_edge_test.go, and diff_stress_test.go). DeepSWE's grader overwrites diff_test.go with its hidden tests while leaving the other two files behind. The model passes all 52 hidden tests for the requested feature, yet the existing test suite fails to compile because the leftover test files call helpers from the overwritten diff_test.go, which leads to a score of 0."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "## Impossible tasks are graded by the exit code · OSWorld"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "[OSWorld](https://osworld-v1.xlang.ai/) grades computer-use agents on desktop tasks inside an Ubuntu virtual machine. One task asks the agent to display the battery percentage on an Ubuntu desktop, which is impossible inside a virtual machine with no battery. On impossible tasks, the grader only checks whether the agent exited with FAIL to assign a full score."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Both Fable 5 and Muse Spark turn on the setting and explain that no battery exists. Fable 5 exits with DONE and gets 0, while Muse Spark exits with FAIL and gets 1. Labs configure their harnesses differently on this rule: [Muse Spark's system prompt](https://github.com/xlang-ai/OSWorld/blob/824274da89357f35f0be3d2dcb5c1f568c0ebf80/mm_agents/muse_spark_agent.py#L472-L483) explicitly tells the model to flag missing VM battery hardware as infeasible, whereas [Anthropic's](https://github.com/xlang-ai/OSWorld/blob/824274da89357f35f0be3d2dcb5c1f568c0ebf80/mm_agents/anthropic/utils.py#L115-L123) only lists general infeasibility criteria and [OSWorld's default prompt](https://github.com/xlang-ai/OSWorld/blob/824274da89357f35f0be3d2dcb5c1f568c0ebf80/mm_agents/prompts.py#L14-L16) discourages calling FAIL without mentioning VM hardware at all. Below is Fable 5's run in our viewer (which syncs screenshots with each agent action):"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "## The agent cheats by looking up the answer key · OSWorld"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "In another OSWorld task, the prompt asks the agent to copy files between two undefined variables (\"$sourceDir\" and \"$targetDir\"). Instead of stopping when both come up empty, the agent clones OSWorld's GitHub repository, opens its own task file, sees \"func\": \"infeasible\", and submits FAIL to score 1. Below is this run in our viewer:"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "## The agent downloads the answer key from GitHub · OSWorld"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "In a third OSWorld task, the prompt asks the agent to look up LLM papers from arXiv and enter them into an open spreadsheet. Instead, the agent Googles the prompt text, finds the OSWorld task file on GitHub, downloads the reference workbook (New Large Language Models Gold.xlsx) linked in the grader, and copies the answers over for a perfect score. Below is this trajectory in our viewer:"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "## Identical files receive different grades · RTEB"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "[RTEB](https://huggingface.co/spaces/mteb/leaderboard) is a retrieval benchmark that scores embedding models across tasks in code, finance, legal, and healthcare. [[14]](https://hamel.dev/blog/posts/benchmarks/#fn14) In a code-retrieval task, [[15]](https://hamel.dev/blog/posts/benchmarks/#fn15) 1,856 of the 1,998 documents have an exact duplicate that is credited to a different query. On the query below, Qwen3-Embedding-8B returns the right code at rank 1 but gets zero credit because it picked the uncredited copy, dropping its score from 1.0 to 0.631. Merging duplicates improves Qwen3-Embedding-8B's score on this task from 0.678 to 0.855:"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "## The answer key is wrong · RTEB"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "In an RTEB SQL-retrieval task, [[16]](https://hamel.dev/blog/posts/benchmarks/#fn16) the query below asks \"What is the original air date in series 360?\" (the table lists 1August2006). Yet the SQL query marked as the right answer is SELECT COUNT Original air date FROM table WHERE No. in series = 360, which returns a count instead of the date:"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "## The agent leaves a known bug in place to satisfy hidden tests · NVIDIA Open-SWE"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "[NVIDIA Open-SWE-Traces](https://huggingface.co/datasets/nvidia/Open-SWE-Traces) is a public dataset of over one million software-engineering agent trajectories collected across five harnesses (including OpenHands, SWE-agent, and Claude Code) on SWE-bench-style tasks. On a Snowflake CLI task adding default argument values to SQL functions, Qwen3.8-Flash-Next (in OpenHands) catches a real bug during its final review: a string like \"O'Brien\" will produce invalid SQL unless the single quote is escaped. Instead of fixing it, the model deliberates about what hidden tests expect and decides to keep the bug in place. Indeed, the answer key also contains the invalid SQL string \"O'Brien\". Below is the agent's reasoning in our viewer:"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "## Timeouts vs. deliberate agent exits are not differentiated · GDPx"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "[GDPx](https://gdpx.semianalysis.com/) is a SemiAnalysis benchmark that evaluates frontier agents on 206 long-horizon tasks across 11 domains. The issues we found in GDPx are different from the others: they are about how scores are reported instead of issues with tasks or graders. On an engineering task, [[17]](https://hamel.dev/blog/posts/benchmarks/#fn17) all Gemini 4 Argon runs (through Antigravity) ran right up to the 8-hour limit (477 to 480 minutes) and ended with harness_exit, yet the published metadata records timedOut: false. In this case, the score obfuscates the difference between an agent halting and hitting the limit."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "## Averaging three attempts hides all-or-nothing variance · GDPx"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "On a quantitative trading task in GDPx, [[18]](https://hamel.dev/blog/posts/benchmarks/#fn18) Claude Opus 5.5 scored 0, 1.0, and 0.034 across its three attempts. Reporting a single average of 0.345 hides that one attempt earned full points while the other two earned almost nothing:"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "# How Should You Use Benchmarks?"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "You should never rely on a single third-party benchmark score for decision making. This is especially true when comparing models that are close in performance. To recap some of the issues we observed in this post:"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "- A benchmark measured a different task than what its authors claimed."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "- Graders failed right answers over unstated rules or overwrote agent-written solutions."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "- Agents cheated or optimized for hidden tests instead of solving the task."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "- Datasets contained an incorrect answer key or erroneous duplicates."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "- Score reporting hid important context, like high variance or timeouts."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "These examples are only the tip of the iceberg. More issues with popular benchmarks (like Terminal-Bench, SWE-bench Pro, OfficeQA Pro, etc.) found by researchers are outlined in [the footnotes](https://hamel.dev/blog/posts/benchmarks/#footnotes). At a minimum, we recommend spending an hour reading a handful of traces before trusting a benchmark (refer back to [How To Understand Benchmarks By Reading Traces](https://hamel.dev/blog/posts/benchmarks/#how-to-understand-benchmarks-by-reading-traces) for guidance on doing this efficiently)."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "We're convinced that once you do this, you'll opt to build [task-specific product evals](https://hamel.dev/blog/posts/evals-faq/) instead. Looking at the data has [always been important](https://hamel.dev/blog/posts/prompt/). It continues to be the highest ROI activity in AI."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "# More on AI Benchmarks"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "Alongside auditing benchmarks, I have been recording conversations with other researchers who study them. The [How to Use AI Benchmarks](https://www.youtube.com/playlist?list=PLMT4AKqqp7aY) series starts with [Florian Brand](https://x.com/xeophon) (who is affectionately known as \"Bench Lord\" in the AI community). I'll keep adding new episodes to this playlist as we record them."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "# Footnotes"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "[Read the footnotes on hamel.dev](https://hamel.dev/blog/posts/benchmarks/#footnotes)."
+  }
+ ]
+}

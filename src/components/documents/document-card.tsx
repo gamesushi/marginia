@@ -8,6 +8,7 @@ import { MessageSquare, Users, Quote, Calendar } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { BookmarkButton } from '@/components/social/bookmark-button';
 import { OfflineButton } from '@/components/offline/offline-button';
+import { XStatsRow } from './x-stats-row';
 import type { Annotation, Document } from '@/lib/types';
 
 interface DocumentCardProps {
@@ -81,6 +82,9 @@ export function DocumentCard({
           </p>
         </div>
       )}
+
+      {/* Original X post stats (X longform imports only) */}
+      <XStatsRow documentId={document.id} fileUrl={document.file_url} className="mb-2" />
 
       {/* Stats */}
       <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">

@@ -1,0 +1,256 @@
+{
+ "id": "2015132693835714909",
+ "title": "AI's next big thing: personalization and (super)memory.",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "You are probably thinking of AI memory in the wrong way.\n\nOver the last few years, we've all seen a lot of absolutely world-changing trends in AI. Things that totally changed the way we interact with computers today. The first one was data (models start getting smarter), then it was inference (everyone is able to run them), and vector databases/RAG. Now there are agents everywhere (with claude code).  So,,, what's next?"
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "I believe that the next big inflection point is memory. And by memory, I mean truly magical personalization. A feeling that the user gets, when their assistant will proactively bring up things that they would never have expected. When context lengths are no longer a concern, and people can just have long running, thoughtful conversations with their assistant."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "I believe that this true personalization can be brought in some beautifully simple ways."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "But first, let's talk about what the industry is getting wrong."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "## Vector databases/ RAG is NOT memory."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "RAG is just taking some raw info, embedding it, and making it searchable. \n\nThe top match comes back, and LLM uses it to answer a question. \nIt's a single step. It's stateless, unversioned, doesn't \"evolve\" with the user. Doesn't preserve temporality (understanding of time).\n\nMemory evolves, updates, and derives/learns new information. \n\nLet's take a scenario."
+  },
+  {
+   "i": 6,
+   "kind": "markdown",
+   "text": "```\nDay 1: \"I love Adidas sneakers\"\nDay 30: \"My Adidas broke after a month, terrible quality\"\nDay 31: \"I'm switching to Puma\"\nDay 45: \"What sneakers should I buy?\"\n```"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "RAG will give the wrong results."
+  },
+  {
+   "i": 8,
+   "kind": "markdown",
+   "text": "```\n# RAG sees these as isolated embeddings\nquery = \"What sneakers should I buy?\"\n\n# Semantic search finds closest match\nresult = vector_search(query)\n# Returns: \"I love Adidas sneakers\" (highest similarity)\n\n# Agent recommends Adidas 🤦\n```"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Memory fixes this."
+  },
+  {
+   "i": 10,
+   "kind": "markdown",
+   "text": "```\n# Supermemory understands temporal context\nquery = \"What sneakers should I buy?\"\n\n# Memory retrieval considers:\n# 1. Temporal validity (Adidas preference is outdated)\n# 2. Causal relationships (broke → disappointment → switch)\n# 3. Current state (now prefers Puma)\n\n# Agent correctly recommends Puma ✅\n```"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Apart from this, RAG doesn't 'forget' irrelevant information.  If i had an exam when I was in 10th grade that I was really scared about, that is no longer even relevant to my day-to-day life. Why would I want the AI to remember that?"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "The real way to do this well would be to get the \"best of all worlds\" - that is, hybrid search. we have a great [documentation page](https://supermemory.ai/docs/concepts/memory-vs-rag#memory-approach-right) that explains this in much higher detail."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "## Agentic discovery / Filesystem search is stupid way of doing memory"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "A knee-jerk reaction to this would be \"Oh, let the agent look through all the information and let it find out what to do!\""
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "This will work. But is this what the world expects? Agentic discovery would take an agent atleast 10 seconds - let's say, even 1 full second to look through all the info it needs. Unfortunately, this is too slow with most of the real world use cases."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "That's too slow, because memory is in the hot path of an 'agent lifetime'. This is even before the agent even starts saying anything useful. Users don't want their agents slow. they want them fast."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "AT BEST memory should take about 200-400 MILLISECONDS."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "The added cost here is that this would be expensive to do at scale. Memory is something you want to reference on every single conversation turn. Running an agentic search would almost certainly be unaffordable, eventually."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "This remains a concern with context dumping, because you are"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "1. paying a lot for little work done, and \n2. almost always hallucinating the model. \n3. The time to first byte is still, really slow."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "And what about compaction, you ask?\nCompaction is great for coding agents because all the information is in a structured, single session that you are compacting. You cannot really personalize just with compaction, because personalization is all about the little details."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "# The beautifully simple architecture - supermemory."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "So, memory is important. It should be fast. it should scale, and not be expensive. We understand the constraints now."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "But how do we build it? At supermemory, we have been thinking a lot about the best way to approach this memory problem, and build it like the human brain. https://supermemory.ai/blog/memory-engine/"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "1. A vector-graph architecture to track knowledge change."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "We don't approach graphs the \"traditional\" way - No (entity, relation, entity) triplets, no long traversal times."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "The supermemory graph is a simple way to track how facts and knowledge about a single entity changes, over time."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "It automatically updates, derives, and extends on top of the information it has. It's all facts, since there's only one \"real\" entity - the main user we are trying to understand.\n\nUpdates: Information Changes"
+  },
+  {
+   "i": 31,
+   "kind": "markdown",
+   "text": "```\nMemory 1: \"Alex works at Google as a software engineer\"\nMemory 2: \"Alex just started at Stripe as a PM\"\n         ↓\nMemory 2 UPDATES Memory 1\n```"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Derives: Sleep-time compute for an agent"
+  },
+  {
+   "i": 33,
+   "kind": "markdown",
+   "text": "```\nMemory 1: \"Alex is a PM at Stripe\"\nMemory 2: \"Alex frequently discusses payment APIs and fraud detection\"\n         ↓\nDerived: \"Alex likely works on Stripe's core payments product\"\n```"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "This, paired with automatic forgetting, makes this approach a really, really good primitive for AI systems."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "2. Memory is not only retrieval!!! The magic of User Profiles"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Traditionally, memory systems have relied on retrieving relevant information BEFORE responding."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "However, this doesn't really work for \"non-literal\" questions. Many times, the user would say something really generic, like a \"Hello!\", or ask about something that not implicitly mentioned, ever, but the agent knows just enough to answer the question."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "So, even saying a \"Hello! I am really sad\" should bring up \"Hey, how's it going with that new customer now?\". Not some generic-ahh response."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "We built something called [user profiles](https://supermemory.ai/docs/concepts/user-profiles), which gives the agent a \"default context\" it should ALWAYS know about a user."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Think of it as a RAM layer, with both \"static\" (things the agent should know by DEFAULT)  - like the name of the user, their age, etc, and \"dynamic\" - the episodic / currently-ongoing-endeavours of the user."
+  },
+  {
+   "i": 43,
+   "kind": "markdown",
+   "text": "```\nSTATIC CONTEXT (always true unless explicitly updated)\n- Name: Dhravya\n- Location: San Francisco\n- Role: Founder & CEO of Supermemory (AI memory + context platform)\n- Age range: 18–25\n- Interests: AI infrastructure, developer tools, vector search, PostgreSQL\n\nDYNAMIC CONTEXT (things Dhravya has been talking about recently)\n- Currently working on: a \"Customer Context Graph\" for consolidating customer data.\n- Actively optimizing: inference cost for Claude and other LLMs.\n- Exploring: migrating speech-to-speech from OpenAI to Gemini Live.\n- Recent preference change: Adidas sneakers broke → switched preference to Puma.\n- Mood: occasionally stressed about infra costs and scale.\n\n```"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "This brings out a new way of personalization. Pair this with a retrieval step, and you always have a really personal assistant."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "3. Getting the best of both worlds:  Hybrid retrieval"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Just retrieval is great, and getting the right 'density' of memories extracted will never really happen. So, we also give LLM chunks, if there's no memories associated with them but still may be relevant."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Memories are always fresh, so they are given a higher priority. But to get just the right detail in the memory generation is crucial for us, hence, we only extract what's absolutely needed, and return the chunks anyways on query time."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Paired with user profiles, this makes sure that the agent has all the context it needs (without giving too much!!!!) to answer a question."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "# Putting it together: Supermemory."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "So, that's it. That's how I think LLMs can get the perfect memory that they deserve. A way to create beautiful user experiences, and make your agents feel unforgettable."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "We are building this memory engine at supermemory.ai - and would love for you to try it out, and add it to your own agent!"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "It's not just about retrieval. It's about true personalization. And it's coming to every single AI agent out there."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "It's the next inflection point of AI."
+  }
+ ]
+}

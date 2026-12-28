@@ -1,0 +1,256 @@
+{
+ "id": "2034978686537961946",
+ "title": "How Concrete Enforces Programmable Security in Cross-Chain Workflows",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "## In collaboration with @HypernativeLabs and @zeroshadow_io"
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "MPC wallets like Fireblocks and Fordefi have become the default for institutional custody. They’ve solved key problems around key management and transaction authorization."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "But as capital moves across chains, a more subtle issue emerges."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Most MPC policies can control who initiates a transaction and how much is sent. What they often cannot enforce is where those funds ultimately land."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "At Concrete, that gap wasn’t acceptable."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "To secure cross-chain vault operations, we worked with zeroShadow and Hypernative to introduce real-time, pre-execution enforcement directly into the transaction flow. The result is simple: transactions are no longer approved based on intent, but on outcome."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "## The Problem: Security Still Relied on Trust"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Concrete operates across multiple chains, routing capital through bridges, strategies, and vault systems. Like most institutional setups, this relies on MPC-based custody."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "On the surface, these systems are robust. Policies define who can sign, what assets can move, and which contracts can be interacted with."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "But there is a structural limitation."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "In many bridge transactions, the final destination address is embedded inside contract calldata. From the perspective of the MPC policy, the transaction is simply interacting with an approved bridge contract. The actual recipient on the destination chain is not enforced."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "This creates what we call the Destination Gap.(1)"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "A transaction can pass every policy check and still send funds to the wrong place."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "In practice, this means risk may shift from approval authority to destination integrity. Without additional destination validation, an authorized user could submit a transaction that routes funds to an unintended address, and operational mistakes or front-end compromise may not be independently caught by standard policy checks."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "The system is functioning exactly as designed, but the design still assumes something critical: That the user will get it right."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Concrete is built on the opposite assumption."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "## The Solution: Enforcing Outcomes, Not Intent"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "To remove this dependency on user behavior, we integrated Hypernative Guardian directly into the approval flow, architected by zeroShadow."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Now, every bridge transaction is evaluated before it can ever be signed."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "When a transaction is initiated, it is first simulated in real time. Hypernative then decodes the bridge call to determine the actual destination address on the target chain. That destination is checked against a dynamic whitelist managed at the infrastructure level."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "If the destination is approved, the transaction proceeds."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "If not, it never reaches the signing threshold."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "If the decoded destination does not match an approved destination, the transaction is rejected before signature completion."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "This is a fundamental shift. Traditional systems monitor and react. This system prevents."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "## The Result: Security as System Design"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "This approach changes how security functions inside Concrete."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "No individual user in the covered workflow can unilaterally route funds to a non-approved destination through that workflow. The system enforces constraints at the outcome level, not the action level."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "For allocators and counterparties, this moves security out of the realm of process and into architecture. It’s no longer about trusting operators or reviewing procedures. It’s about embedding destination constraints directly into the approval workflow for the transactions in scope."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "That distinction matters."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "As DeFi matures, infrastructure needs to meet the same standards as institutional finance: deterministic behavior, enforceable constraints, and transparent guarantees. Concrete’s vault architecture is built around that principle, where risk management is encoded directly into how capital moves."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Operationally, this also unlocks scale. As new chains and strategies are added, security does not become more fragile. Whitelists can be updated dynamically, and capital can move freely within predefined constraints without increasing risk."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "## A New Standard for MPC Workflows"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "The limitation of traditional MPC setups isn’t that they’re insecure. It’s that they stop one step short."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "They verify who is allowed to act, but not what the final state of that action will be."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Concrete addresses that gap by combining approval controls with destination-level validation for the integrated workflow."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "This is part of a broader shift in DeFi infrastructure. The industry is moving away from permission-based systems toward outcome-based guarantees. Instead of asking whether a user is allowed to perform an action, the system defines what results are possible."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Everything else is rejected by default."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "## Conclusion"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "The Destination Gap has existed quietly in institutional workflows for years. It wasn’t a bug, it was a blind spot."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "By integrating real-time simulation and destination enforcement into the transaction flow, Concrete reduces that blind spot by introducing destination-level validation before execution."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "This control is designed to reduce reliance on manual vigilance by embedding destination validation into the transaction flow."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "It is enforced by design."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Disclaimer"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "This article is for informational purposes only and does not constitute an offer to sell or solicitation of an offer to buy any security, investment product, or service. Digital asset operations involve risk of loss, including through smart contract vulnerabilities, bridge exploits, and operational failures. The security measures described reflect the current implementation and do not guarantee against all forms of loss. The controls described here apply to specific configured workflows and may not apply to all transactions, chains, assets, or operational scenarios."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "About zeroShadow"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "zeroShadow is the leading Web3 Security Risk Management firm. We act as an extension of our clients' security teams, implementing active defense layers and 24/7 monitoring to protect the world's most sophisticated DeFi protocols."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "About Hypernative"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Hypernative is a real-time Web3 security and threat prevention platform that protects over $100B in assets across 70+ chains. Its core product, Hypernative Guardian, uses battle-tested machine learning models and real-time transaction simulation to identify and stop hacks, bridge exploits, and phishing attacks before they execute."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "About Concrete"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Concrete is an Ethereum-based protocol that provides institutional-grade vault infrastructure for on-chain asset management. With a proven track record of executing billions in structured flow volume, Concrete offers sophisticated vault architecture and strategy layering to enable secure and transparent yield strategies in the DeFi ecosystem. Concrete is part of the Blueprint ecosystem. For more information, visit[ https://concrete.xyz](https://concrete.xyz/).\n\n---------------------------\n\n1. Destination Gap’ is used in this article to describe bridge workflows in which approval logic may validate the initiating call to a known bridge contract without separately enforcing the ultimate recipient address on the destination chain."
+  }
+ ]
+}

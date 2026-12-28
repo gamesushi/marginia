@@ -1,0 +1,33 @@
+{
+ "title_chs": "交错思维解锁 MiniMax-M2 可靠的智能体能力",
+ "description": "MiniMax 解释为何在多轮工具调用中保留并回传推理内容对 M2 至关重要，给出基准数据，并说明在两种 API 接口上正确启用交错思维的方法，适合智能体开发者。",
+ "translations": {
+  "0": "自 MiniMax-M2 上周发布以来，社区的采用和使用量激增。昨天，M2 成为 OpenRouter 上使用量前三的模型之一。不过我们也发现，社区中存在对 M2 的错误实现，尤其是在交错思维（interleaved thinking）方面，这会显著降低模型的表现。",
+  "1": "在 M2 开发的非常早期，我们就发现交错思维对智能体和编程应用都很重要。除 Anthropic Claude 之外，目前大多数模型并不完整支持交错思维，所以我们认为它还没有成为通用惯例。从用户反馈中我们也注意到，实践中交错思维有时没有被正确使用。为此，我们想分享自己的理解：如何在不同的 API 接口上有效使用它，以获得更好的效果。",
+  "3": "# 为什么交错思维对 M2 很重要？",
+  "4": "交错思维对 LLM 智能体至关重要：它指在显式推理与工具调用之间交替进行，并把推理内容在各步骤之间延续下去。这一过程能显著提升长工作流中的规划、自我纠错和可靠性。（背景可参阅 [Anthropic 关于交错思维的指南](https://docs.claude.com/en/docs/build-with-claude/extended-thinking#interleaved-thinking)。）实践中，它把冗长、工具密集的任务变成稳定的“规划 → 行动 → 反思”循环，减少状态漂移和重复犯错，同时让行动始终以最新的证据为依据。交错思维还提升了可调试性：推理快照让失败可以解释、可以恢复；它还通过复用假设、约束和阶段性结论，而不是每一步重新推导，来提高样本效率。要获得最佳效果，应让思考与工具反馈交错进行，而不是把思考全部前置，并且要保留思维链，使其在多轮之间不断累积。",
+  "5": "从社区反馈来看，我们经常发现 M2 在多轮交互中没能保留前几轮的思考状态。根本原因是广泛使用的 OpenAI Chat Completion API 不支持在后续请求中回传推理内容。Anthropic API 虽然原生支持这一能力，但社区对 Claude 之外的模型支持较少，许多应用在其 Anthropic API 实现中仍然没有回传前几轮的思考。这使得新模型对交错思维的支持很差。要充分释放 M2 的能力，在多轮交互中保留推理过程是必不可少的。",
+  "6": "在 MiniMax-M2 中，当前几轮的推理被保留并在各轮之间回传时，交错 CoT 的效果最好。模型在工具调用之间进行推理，并延续计划、假设、约束和中间结论，这些累积的状态是可靠性的支柱。一旦丢弃先前的状态，累积的理解就会瓦解，状态漂移加剧，自我纠错变弱，规划能力下降，在长链条的工具使用和“运行—修复”循环中尤其如此。",
+  "7": "与丢弃相比，保留前几轮的思考状态能显著提升性能，各项基准测试都能看出：SWE‑Bench Verified 69.4 对 67.2（Δ=+2.2；+3.3%），Tau^2 87 对 64（Δ=+23；+35.9%），BrowseComp 44.0 对 31.4（Δ=+12.6；+40.1%），GAIA 75.7 对 67.9（Δ=+7.8；+11.5%），xBench 72.0 对 66.0（Δ=+6.0；+9.1%）。",
+  "9": "保持交错思维状态完整很重要。可靠性不只取决于 LLM 现在在想什么，还取决于它能否回头审视并修正之前的想法。交错思维把这一点落到实处：规划 → 行动 → 反思，并保留状态，使反思不断累积，修正在多轮之间传递。",
+  "11": "# 正确实现的交错思维",
+  "14": "# 在 MiniMax-M2 中启用交错思维",
+  "15": "我们在开放 API 平台 https://platform.minimax.io 上为 MiniMax-M2 提供一流的交错思维支持。为了获得最佳性能和兼容性，我们强烈建议使用官方 API。总体上，MiniMax 提供两种 API 接口：",
+  "16": "## OpenAI 兼容 API：",
+  "17": "现在，通过 MiniMax 的 OpenAI 兼容 API 调用 M2 模型时，你可以体验到：",
+  "18": "- 独立的 reasoning_details 字段：模型的推理过程在单独的 reasoning_details 字段中返回，不再与 content 混在一起。这让 API 结构更清晰，也更容易解析。",
+  "19": "- 完整的思维链：在后续请求中回传 reasoning_details 字段，可确保模型在多次工具调用之间保持完整的思维链，从而做出更准确的判断和规划。",
+  "20": "代码示例见[官方指南](https://platform.minimax.io/docs/guides/text-m2-function-call#openai-sdk)。",
+  "21": "## Anthropic 兼容 API",
+  "22": "Anthropic API 原生支持交错思维。只需把模型每一轮的完整输出（包括 thinking_blocks）追加到 messages 历史中，并在后续请求中一并发送给 API 即可。",
+  "23": "更多细节请参阅[官方指南](https://platform.minimax.io/docs/guides/text-m2-function-call#anthropic-sdk)。",
+  "25": "# 推动面向智能体未来的行业标准",
+  "26": "除了在官方 API 平台上支持交错思维，我们还在帮助 OpenRouter、Ollama、Droid、Vercel、Cline 等合作伙伴测试并正确实现交错思维。通过帮助生态伙伴，我们希望在应用、OpenAI 兼容 API 和 Anthropic 兼容 API 之间建立统一的协议范式，广泛支持交错思维，为行业奠定可以共同构建的基础。我们相信，开放统一的标准将让全球开发者更容易构建能力更强、更可靠的 AI 智能体，并促进繁荣的 AI 生态。",
+  "27": "如需合作洽谈，欢迎随时联系 API@minimax.io。",
+  "29": "链接",
+  "30": "1. Anthropic 关于交错思维的指南：https://docs.claude.com/en/docs/build-with-claude/extended-thinking#interleaved-thinking",
+  "31": "1. OpenAI 兼容 API：https://platform.minimax.io/docs/guides/text-m2-function-call#openai-sdk",
+  "32": "1. Anthropic 兼容 API：https://platform.minimax.io/docs/guides/text-m2-function-call#anthropic-sdk",
+  "33": "1. MiniMax 开放平台：[http://platform.minimax.io](https://t.co/fHRdSV73Hr)"
+ }
+}

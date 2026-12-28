@@ -1,0 +1,141 @@
+{
+ "id": "1970545734736023564",
+ "title": "Build more powerful voice agents with the Gemini Live API",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "We've significantly improved function calling and enhanced proactive audio capabilities in the Live API to handle interruptions, pauses and side conversations gracefully."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "> Ivan Solovyev, Product Manager, Google DeepMind\nValeria Wu, Product Manager, Google DeepMind\nMingqiu Wang, Engineer, Google DeepMind"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Today, we’re excited to announce a significant update to the [Live API in the Gemini API](https://ai.google.dev/gemini-api/docs/live), featuring a new native audio model, now available in preview. This update is designed to help you build more reliable, responsive, and natural-sounding voice agents."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "For this model release, we've focused on two key areas:"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "- More robust function calling: Making it more reliable for your agent to connect to external data and services."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "- More natural conversations: Ensuring interactions feel more intuitive with a better understanding of the context and natural resumption of the conversation in case of interruptions or pauses."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "## A Major Boost for Reliability"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "The most powerful and interesting voice agent experiences are unlocked when they can reliably connect to external data and services—allowing users to access real-time information, book appointments, or complete transactions. This is where function calling comes in. Given the real-time nature of voice interactions, there’s no time to retry a failed request, making the reliability of function calling absolutely critical."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "To see what this improved reliability looks like in practice, here’s a quick demo of it in action:"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "The new model is significantly better at identifying the correct function to call, knowing when not to call a function, and adhering consistently  to the provided tool schema. Our internal benchmarks show a dramatic improvement in function calling accuracy (e.g. the model correctly identifying and calling a function, including in complex scenarios with 10 or more active functions). Compared to the previous version, function calling success increased by 2x in single-call tests and 1.5x in tests involving 5 to 10 calls. This boost in reliability is a big step forward for voice applications and we are continuing to improve reliability, especially for multi-turn scenarios, based on developer feedback."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Test the model’s function calling improvements with [this app](https://aistudio.google.com/apps/bundled/native_audio_function_call_sandbox) in Google AI Studio."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "## Even More Natural Conversations"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "We've also added more proactive audio capabilities to make interactions feel more natural. The model now ignores chatter not relevant to the active conversation and is also significantly better at understanding natural pauses and interruptions by the user."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Imagine you're talking to a voice agent and someone walks into the room to ask you a quick question. The model can now gracefully pause the conversation, while ignoring the side chatter, and seamlessly resume when you're ready to continue."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Similarly, the model is now better at understanding conversational rhythms, recognizing the context of your speech and adapting to your pauses—whether you're taking a moment to articulate a complex thought or just speaking casually. In our internal evaluations, the number of times the model incorrectly interrupts the user when they are not talking dropped significantly compared to the last model. These improvements happen automatically, with no extra setup required, making the conversation much more fluid."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "This update also brings significant improvements in interruptions detection accuracy, noticeably reducing the number of times the model fails to recognize when a user interrupts."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "## Smarter Responses with \"Thinking\" Capabilities"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "As a followup to this launch, next week we are rolling out support for \"thinking\" capabilities, similar to those in Gemini 2.5 Flash and Pro. We recognize that not all questions can or should be answered instantly. For complex queries that require deeper reasoning, you will be able  set a \"thinking budget,\" allowing the model to take a few moments to process the request more thoroughly. As part of the thinking process, the model will send back a text summary of its thinking."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "## Live API in the real world"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "We’ve been working closely with our early access partners to test and improve the API capabilities and almost all have reported positive results from testing the latest model."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "For example, [Ava](https://hiava.app/?utm_source=google&utm_medium=blog&utm_campaign=spotlight), an AI-powered family operating system, uses the Live API to act as a \"household COO.\" Ava processes messy, real-world inputs like school emails, PDFs, and voice notes, turning them into actions like calendar events."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "\"The ability to have natural, bi-directional voice chat was a hard requirement,\" says Joe Alicata, Cofounder and CTO of Ava. \"The latest model's improvements to function calling accuracy were a game-changer. We're seeing higher first-pass accuracy on noisy inputs and fewer brittle prompt hacks, which allowed our small team to ship a reliable, agentic, multimodal product much faster.\""
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "## Get Started Today"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "You can start building with Live API right now:"
+  },
+  {
+   "i": 34,
+   "kind": "markdown",
+   "text": "```python\nimport asyncio\nfrom google import genai\nfrom google.genai import types\n\nclient = genai.Client()\n\nmodel = \"gemini-2.5-flash-native-audio-preview-09-2025\"\n\nsystem_instruction = \"\"\"You are a helpful and friendly AI assistant.\nYour default tone is helpful, engaging, and clear, with a touch of optimistic wit.\nAnticipate user needs by clarifying ambiguous questions and always conclude your responses with an engaging follow-up question to keep the conversation flowing.\"\"\"\n\nconfig = {\n    \"response_modalities\": [\"AUDIO\"],\n    \"system_instruction\": system_instruction,\n}\n\nasync def main():\n    async with client.aio.live.connect(model=model, config=config) as session:\n\n        # Get audio data, e.g., from microphone\n        audio_bytes = record_audio()\n        \n        # Send audio\n        await session.send_realtime_input(\n            audio=types.Blob(data=audio_bytes, mime_type=\"audio/pcm;rate=16000\")\n        )\n        \n        # Receive responses\n        async for response in session.receive():\n            if response.data is not None:\n                # Play audio...\n\n\nif __name__ == \"__main__\":\n    asyncio.run(main())\n```"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Head over to the [Live API documentation](https://ai.google.dev/gemini-api/docs/live) to learn more and find end-to-end code samples in the [cookbooks](https://github.com/google-gemini/cookbook/blob/main/quickstarts/Get_started_LiveAPI_NativeAudio.py)."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "We believe these updates will unlock new possibilities for creating powerful and intuitive voice experiences, and we will have even more to share about the Live API soon. Happy building!"
+  }
+ ]
+}

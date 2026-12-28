@@ -1,0 +1,901 @@
+{
+ "id": "2103430801866240278",
+ "title": "Claude Opus 5.5 Prompting Masterclass",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Opus 5.5 is the most powerful model Anthropic has ever shipped."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Most people are using it exactly like they used Opus 5 (or even 4.8)"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "That is the mistake."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "The prompts that worked before now slow it down."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "The habits that felt smart now waste tokens."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "And the new capabilities like effort levels, time budgets, agent runs that last hours, almost nobody is using them yet."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "This is the complete guide."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "12 tips from [Anthropic's official prompting guid](https://claude.dev/blog/getting-the-most-out-of-opus-5-5/) and Claude Code updates."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Every prompt is copy-paste ready."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Save and run this before your next session."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "## The biggest change nobody mentions"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Opus 5.5 already thinks before every reply."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "You do not need to ask it to."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Delete every \"think carefully,\" \"think step by step,\" and \"reason through this\" line from your prompts."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Not because they hurt."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Because they are wasted words."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Opus 5.5 is also built for long, multi-step work. Its biggest gains over Opus 5 are on tasks that run for hours, carrying a change through a large codebase until the tests pass, coordinating parallel subagents, holding context across an entire migration."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Early testers ran long coding tasks for hours with almost no oversight."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "If you are still babysitting it turn by turn, you are working harder than you need to."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "## Tip 1 : Start at medium effort"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Effort is the dial that controls how hard Opus 5.5 thinks before it answers."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Five levels: low → medium → high → xhigh → max"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "On Opus 5, the default was high."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "On Opus 5.5, the default is medium."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "And in Anthropic's own testing, Opus 5.5 at medium matches or beats Opus 5 at high on coding and knowledge-work benchmarks."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "That means you are probably overpaying for thinking you do not need."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Set it explicitly. Do not inherit your Opus 5 setting."
+  },
+  {
+   "i": 31,
+   "kind": "markdown",
+   "text": "```bash\n# Claude Code\nclaude --effort medium\n\n# Or in settings.json\n\"effortLevel\": \"medium\"\n\n# API\n\"output_config\": {\n  \"effort\": \"medium\"\n}\n```"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Anthropic's advice: start at medium, run your real work for a while, move up one level only when a result falls short."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Reserve xhigh and max for work where you have actually measured a quality gain."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "## Tip 2 : Test your effort levels on YOUR work"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Medium is the recommended start."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "The right level for you depends on what you actually do."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "The most reliable way to find it: run one real task at every level and compare the results side by side."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "This prompt does it for you:"
+  },
+  {
+   "i": 40,
+   "kind": "markdown",
+   "text": "```plaintext\nI want to find the right effort level for my agent.\n\n- Look at what I actually use you for most, then pick one real \n  task that makes a fair test: something I do often, with a \n  result I can judge by eye. Tell me the task and why you \n  picked it in two lines.\n\n- Run that exact same task at every effort level, lowest to \n  highest. Same instructions, same files, a fresh start each \n  time so no run sees another.\n\n- For each run, note how long it took and roughly how much \n  usage it cost.\n\n- Build one HTML page showing every result side by side in \n  columns, lowest effort on the left, with time and usage at \n  the top of each column.\n\n- At the bottom, give me your pick: the lowest level where \n  quality stops getting better.\n\nNo toy tasks. I want to see the difference on work I really do.\n```"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Run this once. Set the level it picks as your default."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Then forget about effort until you hit a task that comes back short."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "## Tip 3 : Use AGENTS.md in Claude Code"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "If you use Claude Code alongside any other coding agent (Codex, Cursor, Gemini CLI) you have probably kept two instructions files in sync by hand."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "CLAUDE.md and AGENTS.md."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "You no longer have to."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "As of Claude Code version 2.1.277, if there is no CLAUDE.md in a folder, Claude automatically reads AGENTS.md instead."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "One file. Every agent follows it."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "Update first:"
+  },
+  {
+   "i": 52,
+   "kind": "markdown",
+   "text": "```bash\nclaude update\nclaude --version\n# Make sure you have 2.1.277 or later\n```"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Merge your two files into one with this prompt:"
+  },
+  {
+   "i": 54,
+   "kind": "markdown",
+   "text": "```plaintext\nI use Claude Code and Codex in this project.\n\nCompare my CLAUDE.md and AGENTS.md and merge them into one \nAGENTS.md that keeps every rule from both, with no duplicates.\n\nShow me what changed.\n\nDon't delete or rename CLAUDE.md until I say yes, because \nClaude Code only reads AGENTS.md in a folder that has no \nCLAUDE.md.\n```"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Toggle the behavior on or off anytime with /config."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "## Tip 4 : Switch effort mid-session without losing your cache"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "The cache is Claude's short-term memory of your conversation."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Reading from cache costs a fraction of re-reading the full conversation."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "On Opus 5 and earlier models: changing effort between messages wiped the cache."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Every switch meant paying full price to re-read everything."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "On Opus 5.5: you can change effort mid-conversation and keep the cache."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "Drop to low effort for a quick follow-up. Step up to xhigh for one hard turn. Drop back down."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "No cache reset. No full re-read. No extra cost."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "In Claude Code: just change the effort level mid-session as you normally would. The cache survives."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "Via API (beta):"
+  },
+  {
+   "i": 67,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"role\": \"system\",\n  \"content\": [],\n  \"output_config\": { \"effort\": \"low\" }\n}\n```"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Add the header mid-conversation-output-config-2026-07-01."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "In one test: switching from xhigh to high mid-session read 384,114 tokens from cache and wrote only 620 new ones."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "That is the difference between seconds and minutes."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "## Tip 5 : Use your banked usage resets"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "Claude now banks usage resets for you."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "A reset gives you your full usage allowance back immediately."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "With the Opus 5.5 launch, you likely got a free one."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "Most people do not know it is there."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "How to use it:"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "→ Open Settings"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "→ Go to Usage"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "→ Find the Resets box"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "→ When you run out, click \"Reset for free\""
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "Do not spend it while you still have usage left."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "Save it for when you actually hit the wall."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "Important: resets expire. Check the date on yours."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "## Tip 6 : Opus 5.5 will decline reasoning extraction requests"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "This one will break prompts you have been using for months."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "Opus 5.5 runs new safety checks. One is called reasoning extraction."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "If your prompt asks Claude to write out its internal thinking in the reply \"show your reasoning,\" \"think out loud,\" \"display your chain of thought\", the request can be declined."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "On the API you get stop_reason: \"refusal\" with category reasoning_extraction."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "In Claude Code you see an error with reasoning_extraction in the details."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "Find and remove the affected lines:"
+  },
+  {
+   "i": 94,
+   "kind": "markdown",
+   "text": "```plaintext\nSearch my CLAUDE.md, skills, agents, and system prompts for \nany instruction that asks you to write out your reasoning or \nshow your thinking in your reply.\n\nList each one with its file and line, and suggest a rewrite \nthat asks for the result only.\n\nDon't change anything until I say yes.\n```"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "If you want to understand its approach, ask instead:"
+  },
+  {
+   "i": 96,
+   "kind": "markdown",
+   "text": "```plaintext\nExplain why you chose this approach in three sentences.\n```"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "That works. \"Show your chain of thought\" does not."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "## Tip 7 : Tell it earlier answers are settled"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "In long chats, Opus 5.5 sometimes goes back over an earlier answer while it thinks about a short follow-up."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "Even a simple \"what about X?\" can trigger a full re-examination of something you already agreed on."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "That adds thinking time and slows your later replies."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "Two sentences fix it."
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "Add this to your CLAUDE.md or system prompt:"
+  },
+  {
+   "i": 105,
+   "kind": "markdown",
+   "text": "```plaintext\nOnce you have answered something, treat that answer as done. \nOn later turns, focus your thinking on what I'm asking now, \nand don't go back over an earlier answer unless I ask about \nit or point out a problem with it.\n```"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "In Anthropic's testing, this cut thinking on follow-up turns and made replies start sooner with no quality drop."
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "Or make it an on-demand skill for quick chats:"
+  },
+  {
+   "i": 108,
+   "kind": "markdown",
+   "text": "```plaintext\nMake me a skill called \"settled\". When I run it, treat every \nearlier answer in this chat as done: focus your thinking on \nwhat I'm asking now, and only go back over an earlier answer \nif I ask about it or point out a problem with it.\n```"
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "One caution: leave this out of long analysis sessions where a later step might reveal a mistake in an earlier one. In those cases, you want Claude going back."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "## Tip 8 : Keep a task checklist"
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "On long tasks with several parts, Opus 5.5 posts progress updates as it works."
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "Sometimes one of those updates ends its turn."
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "An agent running on its own can stop there (with work still open), mistaking a progress report for a finish line."
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "A checklist fixes this. It gives Claude, and you, a clear record of what is done and what is not."
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "Add this to any long task prompt:"
+  },
+  {
+   "i": 117,
+   "kind": "markdown",
+   "text": "```plaintext\nBefore you start, write a checklist of every part of this task.\nTick each item off as you finish it.\nBefore you end your turn, check the list: if anything is \nstill open, keep going, or tell me what is blocking it.\n```"
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "If it still stops early, send this nudge:"
+  },
+  {
+   "i": 119,
+   "kind": "markdown",
+   "text": "```plaintext\nYour task list still has open items: [the open items].\nContinue with them. If one is blocked, say what is blocking it.\n```"
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "Anthropic's guide recommends stopping after two or three automatic nudges on the same task. If it is still stuck at that point, something real is blocking it, review it rather than pushing further."
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "## Tip 9 : Set a time budget"
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "Opus 5.5 pays close attention to elapsed time."
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "Give it a time budget and it paces its work to finish inside it."
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "In Anthropic's tests, small agent teams given a time budget kept answer quality close to a single agent's while finishing considerably sooner."
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "The simplest version:"
+  },
+  {
+   "i": 128,
+   "kind": "markdown",
+   "text": "```plaintext\nFinish this task in 3 minutes.\n```"
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "That is the whole prompt addition. It works."
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "If you run your own agent harness, add the elapsed time at the end of each message you send back:"
+  },
+  {
+   "i": 131,
+   "kind": "markdown",
+   "text": "```plaintext\nelapsed 340s / 1200s\n```"
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "Claude reads this and adjusts its pace."
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "Honest note: the budget is advisory. Nothing hard-stops the model at the limit. If you need a guaranteed cutoff, keep your own timeout in the harness."
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "Under time pressure, Claude might search and verify slightly less. Set the budget a little above the time you actually want."
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "## Tip 10 : No time budget? Send two words"
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "Cannot guess a sensible time budget?"
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "You can still tell Opus 5.5 that speed counts."
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "Add this exact sentence from Anthropic's guide to your prompt:"
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "Time matters here: do not spend time that can be avoided, \nand the earlier a correct result is obtained, the better."
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "In Anthropic's tests of small agent teams on research tasks, this made teams finish sooner than a single agent working without it."
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "That is it."
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "Two words' worth of signal - \"time matters\" and the model shifts its behavior."
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "## Tip 11 : Opus 5.5 has design defaults. Name what you don't want."
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "Ask Opus 5.5 for a website with no design direction and it falls back on the same handful of defaults every time:"
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "→ Cream or off-white background"
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "→ Italic accent words in headlines"
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "→ Numbered \"01 / 02 / 03\" section labels → Monospace labels"
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "→ Pill-shaped buttons"
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "Telling it to \"avoid a generic AI look\" mostly swaps one default for another."
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "What actually works: name the exact styles you do not want."
+  },
+  {
+   "i": 153,
+   "kind": "markdown",
+   "text": "```plaintext\nBuild a personal website with placeholder content.\n\nDo not use a cream or off-white background, italic accent \nwords in headlines, numbered \"01/02/03\" section labels, \nmonospace labels, or pill-shaped buttons.\n```"
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "Then look at what it chose instead."
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "If you do not like that either, add those styles to the list and run it again."
+  },
+  {
+   "i": 156,
+   "kind": "text",
+   "text": "Work in rounds. Each round you know more about what to avoid."
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "The better long-term fix: give it your actual design system."
+  },
+  {
+   "i": 158,
+   "kind": "markdown",
+   "text": "```plaintext\nBuild this page with the design system in [your design file].\nUse only its colors, fonts, spacing and components, and \ndon't add any style it doesn't define.\n```"
+  },
+  {
+   "i": 159,
+   "kind": "text",
+   "text": "One design file. Every build looks like your brand."
+  },
+  {
+   "i": 161,
+   "kind": "text",
+   "text": "## Tip 12 : Give it crop and zoom tools for dense images"
+  },
+  {
+   "i": 162,
+   "kind": "text",
+   "text": "Opus 5.5 reads charts, diagrams, and screenshots better than any previous Opus model."
+  },
+  {
+   "i": 163,
+   "kind": "text",
+   "text": "For most images: just attach them and ask a specific question."
+  },
+  {
+   "i": 164,
+   "kind": "text",
+   "text": "\"Which of these services call the billing API directly?\""
+  },
+  {
+   "i": 165,
+   "kind": "text",
+   "text": "No extra steps needed."
+  },
+  {
+   "i": 166,
+   "kind": "text",
+   "text": "But for very dense images like technical drawings, packed dashboards, architectural diagrams, accuracy gets even better when Claude can crop and zoom into the part that matters."
+  },
+  {
+   "i": 167,
+   "kind": "text",
+   "text": "Give your agent these two Python libraries:"
+  },
+  {
+   "i": 168,
+   "kind": "markdown",
+   "text": "```plaintext\nInstall Pillow (PIL) and opencv-python in this project's \nPython environment.\n\nWhen I send you a dense image like a chart, diagram, or \ntechnical drawing, use them to crop and zoom into the parts \nyou need, measure what matters, and check your reading \nbefore you answer.\n```"
+  },
+  {
+   "i": 169,
+   "kind": "text",
+   "text": "Why it matters:"
+  },
+  {
+   "i": 170,
+   "kind": "text",
+   "text": "Without tools, raising effort helps Claude read technical drawings but does little for charts."
+  },
+  {
+   "i": 171,
+   "kind": "text",
+   "text": "With PIL and OpenCV, it can crop, zoom, measure, and verify its work before answering."
+  },
+  {
+   "i": 172,
+   "kind": "text",
+   "text": "The guide says the model uses these tools better at higher effort levels. If you are paying for xhigh or max on visual work, this is the multiplier."
+  },
+  {
+   "i": 174,
+   "kind": "text",
+   "text": "## Complete Opus 5.5 checklist"
+  },
+  {
+   "i": 176,
+   "kind": "text",
+   "text": "Before every long task, run through this."
+  },
+  {
+   "i": 177,
+   "kind": "text",
+   "text": "Before you start:"
+  },
+  {
+   "i": 178,
+   "kind": "text",
+   "text": "☐ Effort set to medium (not inherited from Opus 5)\n☐ \"Think carefully\" lines deleted from prompts\n☐ Design requests list specific styles to avoid\n☐ Images attached directly - not retyped"
+  },
+  {
+   "i": 179,
+   "kind": "text",
+   "text": "For long runs in Claude Code:"
+  },
+  {
+   "i": 180,
+   "kind": "text",
+   "text": "☐ CLAUDE.md says when to stop and when to keep going\n☐ CLAUDE.md says to stop before anything destructive\n☐ Permission prompts still on for destructive commands\n☐ Big audits split across subagents\n☐ Task list kept in a file (TASKS.md)"
+  },
+  {
+   "i": 181,
+   "kind": "text",
+   "text": "For checking results:"
+  },
+  {
+   "i": 182,
+   "kind": "text",
+   "text": "☐ Read \"what it needs from you\" before the rest of the summary\n☐ Run a review pass before a human reviews\n☐ Research answers mark what could not be confirmed"
+  },
+  {
+   "i": 183,
+   "kind": "text",
+   "text": "If a message gets flagged:"
+  },
+  {
+   "i": 184,
+   "kind": "text",
+   "text": "☐ Know how to switch back: model picker or /model in Claude Code\n☐ \"Show your reasoning\" lines removed from prompts\n☐ Model-switch setting configured the way you want"
+  },
+  {
+   "i": 186,
+   "kind": "text",
+   "text": "## 3 things to do right now"
+  },
+  {
+   "i": 187,
+   "kind": "text",
+   "text": "You do not need all 12 tips today."
+  },
+  {
+   "i": 188,
+   "kind": "text",
+   "text": "Three moves give you 80% of the value in the next 30 minutes."
+  },
+  {
+   "i": 189,
+   "kind": "text",
+   "text": "Move 1: Delete every \"think carefully\" and \"think step by step\" line from your saved prompts and CLAUDE.md. Opus 5.5 already thinks. You are just adding latency."
+  },
+  {
+   "i": 190,
+   "kind": "text",
+   "text": "Move 2: Open Settings → Usage → check for your free reset. It expires. Use it when you actually hit the wall."
+  },
+  {
+   "i": 191,
+   "kind": "text",
+   "text": "Move 3: Add the settled-answers instruction to your most-used project. Two sentences. Faster follow-ups immediately."
+  },
+  {
+   "i": 192,
+   "kind": "text",
+   "text": "Everything else like effort testing, time budgets, subagent fan-outs, design system prompts, stack on top once these three are running."
+  },
+  {
+   "i": 193,
+   "kind": "text",
+   "text": "The gap between people who read guides and people who actually implement them is two hours."
+  },
+  {
+   "i": 194,
+   "kind": "text",
+   "text": "That is the only moat that matters."
+  },
+  {
+   "i": 196,
+   "kind": "text",
+   "text": "If this was useful:"
+  },
+  {
+   "i": 197,
+   "kind": "text",
+   "text": "→ Repost to share it with every developer using Claude"
+  },
+  {
+   "i": 198,
+   "kind": "text",
+   "text": "→ Follow @sairahul1 for more guides like this"
+  },
+  {
+   "i": 199,
+   "kind": "text",
+   "text": "→ Bookmark this - the checklist alone saves hours"
+  },
+  {
+   "i": 200,
+   "kind": "text",
+   "text": "I write about AI, building products, and systems that work while you sleep."
+  }
+ ]
+}

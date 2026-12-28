@@ -139,3 +139,9 @@
 - check-bilingual-layout：980 篇双语，0 篇分开。
 - retag-boards 更新 35 篇。
 - X 长文累计约 1064 篇（含隐藏 22 篇）。
+
+## batch12–15（英文 814 篇）+ X 原帖数据
+- 剩余 1053 篇英文候选，经 `filter-rest.py` 二次标题筛查和作者/手工剔除后留 814 篇，分 4 批翻译导入，全部 ✓。
+- 被限流中断的任务已补译；check-bilingual-layout 改为按 id 翻页（深分页会超时）：1794 篇双语，0 篇分开。
+- retag-boards 更新 144 篇。
+- 新增 `export-x-stats.mjs` → `public/x-stats.json`（1878 篇），文库卡片与阅读页顶栏显示 X 原帖阅读/点赞/转发/收藏（记录值）。

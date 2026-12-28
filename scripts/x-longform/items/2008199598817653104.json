@@ -1,0 +1,266 @@
+{
+ "id": "2008199598817653104",
+ "title": "Why We Built VIBE Bench: Rethinking Evaluation for Real Workloads",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "# VIBE Bench: A Full-Stack Application Evaluation Benchmark for Real User Experience"
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "To measure a model’s full-stack capability to build complete, runnable applications from zero to one, MiniMax introduces a new benchmark: VIBE (Visual & Interactive Benchmark for Execution). Unlike traditional benchmarks, VIBE automatically evaluates the interaction logic and visual presentation of generated applications in a real execution environment, providing a more faithful assessment of real user experience"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "# Background & Motivation"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "When we evaluate large language models today, most widely used benchmarks, such as SWE-bench and Terminal-bench, focus on static code correctness or command-line–level task completion."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "These benchmarks have been extremely valuable for measuring coding ability. But they also rely on an implicit assumption:"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "If the generated code is logically correct and passes tests, the task is considered complete."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "In real-world usage, that assumption often falls short. What users actually care about is whether:"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "- the application can be successfully built and launched;"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- core features work through real user interaction;"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- interactions behave as expected;"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "- the interface looks modern, polished, and professional."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "In other words, code that runs is not the same as a product that users can actually use."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Despite this gap, there has been no benchmark that systematically evaluates whether model-generated applications truly deliver a usable end-to-end experience. This is the motivation behind VIBE (Visual & Interactive Benchmark), a full-stack evaluation benchmark designed around real user experience."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "# VIBE Bench Overview"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "VIBE is built to evaluate the entire lifecycle of an application, focusing on how model-generated apps perform in real execution environments."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Unlike existing benchmarks that mainly target Web or backend development, VIBE deliberately includes several critical but often overlooked technical domains, such as:"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "- Native Android development (Kotlin / Java)"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "- Native iOS development (Swift / Objective-C)"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "- High-fidelity Scientific Simulations, where both precise computation and realistic rendering matter"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "To reflect the diversity of real-world development, the VIBE dataset is organized into the following subsets by technology stack:"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "- Web: Frontend applications that demand strong visual design and complex DOM interactions"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "- Simulation: Scientific simulation tasks requiring high-fidelity rendering and accurate numerical computation"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "- Android: Native Android application development (Kotlin / Java)"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "- iOS: Native iOS application development (Swift / Objective-C)"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "- Backend: Server-side systems that emphasize API completeness and overall system architecture"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "## Core Approach: Agent-as-a-Verifier (AaaV)"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "At the core of VIBE is a new verification paradigm we call Agent-as-a-Verifier (AaaV)."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "VIBE uses a vision-enabled agent to act as an automated QA tester, rather than relying on hand-written rules or static tests. This agent interacts with model-generated applications directly, observing both their behavior and visual output."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Running inside a sandboxed environment, the agent performs end-to-end evaluation of each application (coming soon), from launch and functional interaction to layout, rendering, and overall visual presentation."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "By shifting verification from predefined rules to agent-driven interaction, AaaV allows VIBE to evaluate applications in a way that more closely mirrors how real users experience software."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "# The Three Evaluation Layers of VIBE Bench"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "## Execution Layer"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "The first question VIBE asks is a very basic one: Can the application actually survive?"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "At the execution layer, we check whether the generated app can make it through the most fundamental hurdles:"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "- Does the project compile successfully"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "- Can the application be built without errors"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "- Does it launch and run without crashing"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "## Interaction Layer"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Validates whether core functions are \"usable\""
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "- Whether interactions are responsive"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "- Whether business workflows can be completed end-to-end"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "- Whether key functions align with user intent"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "## Visual & Aesthetics Layer"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "Validates whether the interface has \"production-grade presentation\""
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "- Whether the layout is reasonable and professional"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "- Whether the visual hierarchy is clear"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "- Whether the color scheme is harmonious"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "- Whether the overall style complies with modern UI design standards"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "# From \"Is the code correct?\" to \"Is the application usable and deliverable?\""
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "VIBE Bench reflects a critical phase transition in the evolution of model capabilities:"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "VIBE Bench provides a unified, scalable standard for evaluating and training full-stack generative models oriented toward real-world scenarios, committed to advancing model capabilities from \"technical correctness\" to \"practical deployment value.\""
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Hugging Face: [https://huggingface.co/datasets/MiniMaxAI/VIBE/blob/main/README.md?code=true](https://huggingface.co/datasets/MiniMaxAI/VIBE/blob/main/README.md?code=true)"
+  }
+ ]
+}

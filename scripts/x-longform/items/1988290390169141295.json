@@ -1,0 +1,231 @@
+{
+ "id": "1988290390169141295",
+ "title": "Tutorial: Building a Podcast Knowledge Base with the Gemini File Search Tool",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Last week we launched a new [File Search Tool](https://ai.google.dev/gemini-api/docs/file-search), a fully managed RAG system built directly into the Gemini API that abstracts away the retrieval pipeline so you can focus on building. For all of the details, check out the [blog post](https://blog.google/technology/developers/file-search-gemini-api/), or read on for a tutorial from @m4rkmc."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Imagine effortlessly recalling specific details from your favorite podcasts or getting a quick recap when returning to a long series' storyline. An AI conversation, equipped with the full context of your podcasts, makes these easy."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "In this tutorial, we'll build a tool for this exact case. We'll create a Python app that ingests a podcast RSS feed, transcribes the episodes, and indexes them using the [File Search Tool](https://ai.google.dev/gemini-api/docs/file-search). This allows us to ask natural language questions and get answers based on the actual content of the podcasts, complete with citations pointing back to the specific episodes."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "## Overview of the Solution"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "The application consists of two main parts:"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "1. Ingestion (ingest.py): Downloads episodes, transcribes them, and uploads the transcripts to a File Search Store."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "1. Querying (query.py): Takes a user question, searches the File Search Store, and generates an answer using Gemini."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "## Step 1: Create a file search store"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "A File Search Store is the container for scoping your documents. In this example, we are using a single store for all of our podcasts so we can search across them all at once."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "First, get set up with the [Python SDK](https://ai.google.dev/gemini-api/docs/libraries#python)."
+  },
+  {
+   "i": 10,
+   "kind": "markdown",
+   "text": "```python\nfrom google import genai\nfrom google.genai import types\nclient = genai.Client()\n```"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "To create a new store, we use [client.file_search_stores.create](https://github.com/markmcd/podcast-search/blob/100c4208c99779a0fcfc83f8e08c65d6d3dccb25/ingest.py#L70-L74). We’ll use the optional display name to identify our podcast index."
+  },
+  {
+   "i": 12,
+   "kind": "markdown",
+   "text": "```python\nstore = client.file_search_stores.create(\nconfig={'display_name': 'My Podcast Store'}\n)\n\n```"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "## Step 2: Transcribe episodes"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "To index the content, we need to turn the audio into text. We download the audio file and then use the Gemini 2.5 Flash-Lite model to transcribe it. We use Flash-Lite as it's extremely fast and cost-effective for this task."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "In ingest.py, the [transcribe_audio](https://github.com/markmcd/podcast-search/blob/100c4208c99779a0fcfc83f8e08c65d6d3dccb25/ingest.py#L40) function handles this, and you can add any prompt direction to Gemini to help manage the quality of your transcripts, e.g. to skip the intro or label the speakers."
+  },
+  {
+   "i": 17,
+   "kind": "markdown",
+   "text": "```python\nresponse = client.models.generate_content(\nmodel='gemini-2.5-flash-lite',\ncontents=[\ntypes.Part.from_uri(\nfile_uri=audio_file.uri,\nmime_type=audio_file.mime_type\n),\n\"Transcribe this audio. Output only the transcription. Label the speakers. Do not include any obvious ad-reads or promotional segments in the transcription (if unsure, leave them in).\"\n]\n)\n```"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "## Step 3: Upload transcripts with metadata"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Once we have the transcript, we can upload it to our store. A powerful feature of the File Search tool is that you can provide custom metadata that can be used to filter at generation-time, allowing us to restrict the source data to a specific podcast or date range."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "To upload a file, we use [client.file_search_stores.upload_to_file_search_store](https://github.com/markmcd/podcast-search/blob/100c4208c99779a0fcfc83f8e08c65d6d3dccb25/ingest.py#L146-L153). This handles uploading the file content and attaches the custom metadata in the same call."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Here's a sample of how we prepare the metadata and upload the file in ingest.py. The full code adds a number of other fields."
+  },
+  {
+   "i": 23,
+   "kind": "markdown",
+   "text": "```python\nmetadata = [\n{'key': 'title', 'string_value': ep.title},\n{'key': 'podcast', 'string_value': feed_info.title},\n]\n# Bring any tags from the feed itself\nif 'tags' in ep:\nfor tag in ep.tags:\nmetadata.append({'key': 'tag', 'string_value': tag.term})\nop = client.file_search_stores.upload_to_file_search_store(\nfile_search_store_name=store_name,\nfile=transcript_filename,\nconfig={\n'custom_metadata': metadata,\n'display_name': ep.title\n}\n)\n```"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "## Step 4: Query the store"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Now for the fun part: asking questions!"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "To enable file search in a generation request, we pass the FileSearch tool that defines the file store to search, along with any filtering we need."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "From [query.py](https://github.com/markmcd/podcast-search/blob/100c4208c99779a0fcfc83f8e08c65d6d3dccb25/query.py#L44-L57):"
+  },
+  {
+   "i": 29,
+   "kind": "markdown",
+   "text": "```python\nif args.podcast:\nmetadata_filter = f\"podcast = {args.podcast}\"\nfile_search = types.FileSearch(\nfile_search_store_names=[store.name],\nmetadata_filter=metadata_filter # Optional filter\n)\ntool = types.Tool(file_search=file_search)\nresponse = client.models.generate_content(\nmodel='gemini-2.5-flash',\ncontents=question,\nconfig=types.GenerateContentConfig(\ntools=[tool]\n)\n)\n```"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "When we call client.models.generate_content with this tool, Gemini will automatically search our store for relevant information to answer the user's question."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "## Step 5: Display results and citations"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "The response from Gemini includes not just the answer, but also citations showing exactly which parts of the uploaded files were used."
+  },
+  {
+   "i": 34,
+   "kind": "markdown",
+   "text": "```python\nprint(\"\\nAnswer:\")\nprint(response.text)\nprint(\"\\nCitations:\")\nfor i, chunk in enumerate(response.candidates[0].grounding_metadata.grounding_chunks):\nif chunk.retrieved_context:\ntitle = chunk.retrieved_context.title or \"Unknown Episode\"\nprint(f\"\\nCitation {i+1}:\")\nprint(f\"Episode: {title}\")\nprint(f\"Text: {chunk.retrieved_context.text}\")\n```"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "This allows users to verify the answer and explore the source material further."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "## Run the application"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "1. Ingest a podcast:"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "This will download the last 5 episodes, transcribe them, and upload them to the \"Podcasts\" store."
+  },
+  {
+   "i": 40,
+   "kind": "markdown",
+   "text": "```python\npython ingest.py \"https://feeds.example.com/podcast.rss\" --limit 5\n```"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "2. Ask a question:"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Gemini will retrieve relevant chunks from the indexed transcripts, pass them in the input context with the query, and provide an answer with citations."
+  },
+  {
+   "i": 43,
+   "kind": "markdown",
+   "text": "```python\npython query.py \"Why are red delicious apples so bad?\" --podcast=\"...\"\n```"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "## What next?"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "By using the Gemini File Search API, we've turned a collection of audio files into a rich, searchable knowledge base. We didn't have to worry about chunking, embedding, or setting up a vector database - the API handled it all. With the addition of metadata, we built a powerful search tool with minimal code."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "For more content, check out:"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "- [Official Documentation](https://ai.google.dev/gemini-api/docs/file-search): Dive deeper into the File Search API capabilities."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "- [Demo Applet](https://aistudio.google.com/apps/bundled/ask_the_manual): Try out a live demo of a similar application in Google AI Studio (or vibe-code your own!)."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "This article was brought to you by [@m4rkmc](https://twitter.com/m4rkmc). [Grab the code here](https://github.com/markmcd/podcast-search)"
+  }
+ ]
+}

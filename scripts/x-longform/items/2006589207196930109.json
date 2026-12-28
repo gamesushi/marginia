@@ -1,0 +1,376 @@
+{
+ "id": "2006589207196930109",
+ "title": "Evaluating Deep Agents: Our Learnings",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Over the past month at LangChain, we shipped four applications on top of the Deep Agents harness:"
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "- [DeepAgents CLI](https://blog.langchain.com/introducing-deepagents-cli/): a coding agent"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "- LangSmith Assist: an in-app agent to help with various things in LangSmith"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "- Personal Email Assistant: an email assistant that learns from interactions with each user"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "- [Agent Builder](https://blog.langchain.com/langsmith-agent-builder-now-in-public-beta/): a no-code agent building platform powered by meta deep agents"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Building and shipping these agents meant adding evals for each of them, and we learned a lot along the way! In this post, we’ll be diving deep into the following patterns for evaluating deep agents."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "1. Deep agents require bespoke test logic for each datapoint — each test case has its own success criteria."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "1. Running a deep agent for a single-step is great for validating decision-making in specific scenarios (and saves tokens too!)"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "1. Full agent turns are great for testing assertions about the agent’s “end state”."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "1. Multiple agent turns simulate realistic user interactions but need to be kept on rails."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "1. Environment setup matters — Deep Agents need clean, reproducible test environments"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Glossary"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Before diving in, we’ll define a few terms we use throughout this post."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Ways to run an agent:"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "- Single step: Constrain the core agent loop to run for only one turn, determining the next action the agent will take."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "- Full turn: Run the agent in its entirety on a single input, which can consist of multiple tool-calling iterations."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "- Multiple turns: Run the agent multiple times in its entirety. Often used to simulate a “multi-turn” conversation between an agent and a user with several back-and-forth interactions."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Things we can test:"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "- Trajectory: The sequence of tools that are called by the agent, and the specific tool arguments the agent generates."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "- Final response: The final returned response from the agent to the user."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "- Other state: Other values that the agent generated while running (e.g. files, other artifacts)"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "## #1: Deep Agents require more bespoke test logic (code) for each datapoint"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Traditional LLM evaluation is straightforward:"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "1) Build a dataset of examples"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "2) Write an evaluator"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "3) Run your application over the dataset to produce outputs, and score those outputs with your evaluator"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Every data point is treated identically — run through the same application logic, scored by the same evaluator."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Deep Agents breaks this assumption. You’ll want to test more than just the final message. The “success criteria” may be also more specific to each datapoint, and may involve specific assertions against the agent’s trajectory and state."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Consider this example:"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "We have a calendar scheduling deep agent that has the ability to remember user preferences. A user asks their agent to \"remember to never schedule meetings before 9am\". We want to assert that the calendar scheduling agent updates its own memories in its filesystem to remember this information."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "In order to test this, we might want to write assertions to verify that:"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "1) The agent called edit_file on the [memories.md](http://memories.md/?ref=blog.langchain.com) file path"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "2) The agent communicated the memory update to the user in its final message"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "3) The [memories.md](http://memories.md/?ref=blog.langchain.com) file actually contains information about not scheduling early meetings. You could:"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "- Use regex to look for a mention of “9am”"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "- Or use an LLM-as-judge with specific success criteria for a more holistic analysis of the file update"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "LangSmith’s Pytest and Vitest integrations support this type of bespoke testing. You can make different assertions about the agent’s trajectory, final message, and state for each test case."
+  },
+  {
+   "i": 41,
+   "kind": "markdown",
+   "text": "```python\n# Mark as a LangSmith test case\n@pytest.mark.langsmith\ndef test_remember_no_early_meetings() -> None:\n    user_input = \"I don't want any meetings scheduled before 9 AM ET\"\n    # We can log the input to the agent to LangSmith\n    t.log_inputs({\"question\": user_input})\n    \n    response = run_agent(user_input)\n    # We can log the output of the agent to LangSmith\n    t.log_outputs({\"outputs\": response})\n    \n    agent_tool_calls = get_agent_tool_calls(response)\n    \n    # We assert that the agent called the edit_file tool to update its memories\n    assert any([tc[\"name\"] == \"edit_file\" and tc[\"args\"][\"path\"] == \"memories.md\" for tc in agent_tool_calls])\n    \n\t\t# We log feedback from an llm-as-judge that the final message confirmed the memory update\n\t\tcommunicated_to_user = llm_as_judge_A(response)\n    t.log_feedback(key=\"communicated_to_user\", score=communicated_to_user)\n    \n    # We log feedback from an llm-as-judge that the memories file now contains the right info\n    memory_updated = llm_as_judge_B(response)\n    t.log_feedback(key=\"memory_updated\", score=memory_updated)\n```"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "For a general code snippet of how to use Pytest, check out [these docs](https://docs.langchain.com/langsmith/pytest?ref=blog.langchain.com&ajs_aid=9b757f3a-8cab-47f2-b8f5-67efd14b7577&ajs_uid=ee125993-91df-4563-86e5-d03703accebd#how-to-run-evaluations-with-pytest-beta):"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "This LangSmith integration automatically logs all test cases to an experiment, so you can view traces for a failed test case (to debug what went wrong) and track results over time."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "## #2: Single step evals are valuable and efficient"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "When running our evals for Deep Agents, about half of our test cases looked like single step evals, i.e. what did the LLM decide to do immediately after a specific series of input messages?"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "This is especially useful for validating that the agent called the correct tool with the correct arguments in a specific scenario. Common test cases include:"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "- Did it call the right tool to search for meeting times?"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "- Did it inspect the right directory contents?"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "- Did it update its memories?"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "Regressions often occur at individual decision points rather than across full execution sequences. If using LangGraph, its streaming capabilities allow you to interrupt the agent after a single tool call to inspect the output — so you can catch issues early without the overhead of a complete agent sequence."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "In the code snippet below, we manually introduce a break point before the tools node, allowing us to easily run the agent for a single step. We can then inspect and make assertions about the state after that single step."
+  },
+  {
+   "i": 53,
+   "kind": "markdown",
+   "text": "```python\n@pytest.mark.langsmith\ndef test_single_step() -> None:\n\tstate_before_tool_execution = await agent.ainvoke(\n\t    inputs,\n\t    # interrupt_before specifies nodes to stop before\n\t    # interrupting before the tool node allows us to inspect the tool call args\n\t    interrupt_before=[\"tools\"]\n\t)\n\t# We can see the message history of the agent, including the latest tool call\n\tprint(state_before_tool_execution[\"messages\"])\n```"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "## #3: Full agent turns give you a complete picture"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Think of single-step evals as your “unit tests” that ensure the agent takes the expected action in a specific scenario. Meanwhile, full agent turns are also valuable — they show you a complete picture of the end-to-end actions that your agent takes."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "Full agent turns let you test agent behavior in multiple ways:"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "1) Trajectory: A very common way to evaluate a full trajectory is to ensure that a particular tool was called at some point during action, but it doesn’t matter exactly when. In our calendar scheduler example, the scheduler might need multiple tool calls to find a suitable time slot that works for all parties."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "2) Final Response: In some cases, the quality of the final output matters more than the specific path taken by the agent. We found this to be true for more open-ended tasks like coding and research."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "3) Other State: Evaluating other state is very similar to evaluating an agent’s final response. Some agents will create artifacts instead of responding to the user in a chat format. Examining and testing these artifacts is easy by examining an agent’s state in LangGraph."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "1. For a coding agent → read and then test the files that the agent wrote."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "1. For a research agent → assert the agent found the right links or sources."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Full agent turns give you a complete picture of your agent execution. LangSmith makes it really easy to view your full agent turns as traces, where you can see high level metrics like latency and token use, while also analyzing specific steps down to each model call or tool invocation."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "## #4: Running an agent across multiple turns simulates full user interactions"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Some scenarios require testing agents across multi-turn conversations that have multiple sequential user inputs. The challenge is that if you naively hardcode a sequence of inputs and the agent deviates from the expected path, the subsequent hardcoded user input may not make sense."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "We addressed this by adding conditional logic in our Pytest and Vitest tests. For example, we would:"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "- Run the first turn, and then check the agent output.If the output was expected, run the next turn."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "- If it was not expected, fail the test early. (This was possible because we had the flexibility to add checks after each step.)"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "This approach let us run multi-turn evals without having to model every possible agent branch. If we wanted to test the second or third turn in isolation, we simply set up a test starting from that point with appropriate initial state."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "## #5: Setting up the right eval environment is important"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "Deep Agents are stateful and designed to tackle complex, long-running tasks — often requiring more complex environments to evaluate in."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Unlike simpler LLM evals where the environment is limited to a few usually stateless tools, Deep Agents need a fresh, clean environment for each eval run in order to ensure reproducible results."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "Coding agents illustrate this clearly. [Harbor](https://harborframework.com/?ref=blog.langchain.com) provides an evaluation environment for TerminalBench that runs inside a dedicated Docker container or sandbox. For DeepAgents CLI, we use a more lightweight approach: we create a temporary directory and run the agent inside it for each test case."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "The broader point: Deep Agent evals require environments that resets per test -- otherwise your evals become flaky and difficult to reproduce."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "Tip: Mock out your API requests"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "LangSmith Assist requires connecting to real LangSmith APIs. Running evals against live services can be slow and expensive. Instead, record HTTP requests into a filesystem and replay them during test execution. For Python, [vcr](https://github.com/vcr/vcr?ref=blog.langchain.com) works well; for JS, we proxy fetch requests through a Hono app works."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "Mocking or replaying API requests makes Deep Agent evals faster and easier to debug, especially when the agent depends heavily on external system state."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "## Evaluate Deep Agents with LangSmith"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "The above techniques are common patterns we saw when writing our own test suites for deep agents powered applications. You likely only need a subset of the above patterns for your specific application — and as such, it’s important for your evaluation framework to be flexible. If you’re building a deep agent and getting started with evals, check out [LangSmith’s testing integrations](https://docs.langchain.com/langsmith/pytest?ref=blog.langchain.com&ajs_aid=9b757f3a-8cab-47f2-b8f5-67efd14b7577&ajs_uid=ee125993-91df-4563-86e5-d03703accebd)!"
+  }
+ ]
+}

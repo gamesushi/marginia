@@ -1,0 +1,251 @@
+{
+ "id": "2035375632553836732",
+ "title": "Your Agents Produce Slop Because You're Poor",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "# Introduction"
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "You've got to admit that was a pretty good title - but no, really."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "In 2023, when we were shipping production code using LLMs, it was absolutely mind-blowing to everyone around us, because it was still widely believed that LLMs produced unusable slop. But we knew something that eluded everyone else: the goodness of your agents goes up as a function of how many tokens you throw at it. It's really that simple."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "You can see it in action just from running a few experiments yourself. Get your agent to code something difficult and mildly esoteric — let's say, implementing a convex optimisation algorithm with constraints from scratch. Put it in low thinking and implement; then set it to max thinking and ask it to review its work, see how many bugs it spots. Do the same with med thinking, high thinking, etc. It is trivial to see that bugs decrease monotonically with the amount of tokens you throw at the problem."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "It's intuitive to you, right?"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "More tokens = less errors. You can take this one step further, and essentially that's the entire (simplified) idea behind code review product. With a fresh context, and a shit-ton of tokens (e.g. getting it to parse through every line and reason about whether or not there's a bug on that line) - you can essentially catch a super-majority, if not all bugs. You could repeat this process ten, a hundred times, each time looking at the codebase from a \"different angle\", and you would be able to capture all bugs."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "This idea of simply spending more tokens to improve agent quality is also empirically evidenced by the fact that the places claiming they are able to push features into production with code entirely written by agents also happen to either be the foundation model providers themselves, or extremely well-capitalised firms."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "So, if you are one of those that find themselves unable to ship production quality code with agents - let me put it plainly, at this point, you are the problem. Or rather, your wallet maybe."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "# How Do I Know If I'm Spending Enough Tokens"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "[I wrote an entire article saying that the problem is definitely not your harness, and that you can \"keep it simple\" and still produce extraordinary work](https://x.com/systematicls/status/2028814227004395561), and I stand by it. You've read it, followed it, and are still largely disappointed by what your agent produces. You sent me a DM and saw that I had read but not responded."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "This is the response!"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Your agent sucks and can't solve your problems because you're just not spending enough tokens, for the most part."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "The amount of tokens you need to throw at a problem to solve it depends entirely on the scale, complexity and novelty of the problem."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "What's 2+2? Don't need many tokens at all."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "\"Write me a bot that can scan all the different markets between Polymarket and Kalshi, find semantically similar markets that should resolve around the same event with some no arbitrage limits and trade on those markets whenever an arbitrage opportunity presents itself in a latency sensitive manner\" will require a fuckton of tokens."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Here's something interesting we've discovered along the way."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "If you throw enough tokens at problems that arise from scale and complexity, agents can solve them no matter what. That is to say, if you want to build something extremely complex, that has many moving parts and LOCs, if you throw enough tokens at the problems, they will eventually be completely, fully resolved."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "There is a small caveat here."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Your problem cannot be too novel. No amount of tokens can solve \"novel\" problems at this point in time. Sufficient tokens will bring down all errors that arise from complexity to 0, but will not allow an agent to invent something it does not know."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "That was actually a relief for us."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "We tried very hard, and spent — a lot, a lot, A LOT — of tokens to see if we could get our agents to recover institutional investment processes with minimal guidance. Part of the effort here was to understand how many years we were away (as quants) from being completely replaced by AI. It turns out that they could not even come close to putting together an institutional investment process. We think that this is in part because they have never seen one before, i.e. no training data exists for institutional investment processes."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "So, if your problem is novel, don't throw more tokens at it for a solution. You need to guide the discovery process. You can however, once you are certain of implementation, simply throw more tokens to solve it - no matter the size of the codebase, or the number of moving parts."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Here's a simple heuristic: token budget should scale proportionally with lines of code."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "# What Does Extra Tokens Actually Do?"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "In practice, extra tokens typically improve your agentic engineering in one of the following ways:"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "1. They spend more time reasoning through the same attempt and might catch erroneous logic by itself. More reasoning = better planning = higher chance of one-shotting something."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "1. They are allowed multiple independent attempts for different solution paths. Some solution paths are better than others. Being allowed more than one means they can pick the best."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "1. Similarly to 2, having more independent planning attempts allows them to abandon weak ones, and keep the most promising."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "1. Having more tokens allows them to critique their previous work with a fresh context, which gives them a chance to improve it without being stuck in a \"line of reasoning\"."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "1. And of course, my favorite: having more tokens simply means they can verify with tests and tools. Actually running code to see if it works confirms the correct answer."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "It works because agentic engineering failures are not random. They are almost always a result of choosing the wrong path too early, not checking if the path actually worked (early on), or not having enough budget to recover and undo a mistake once they've noticed one."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "That's the entire story. Tokens literally buy you decision quality. Think of it like research: if you asked a human to answer a difficult question on the spot, the quality of their answer would diminish with urgency."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Research, after all, is what produces the bedrock of knowing the answer. Humans spend biological time to produce better answers, and agents simply spend more compute time to produce better answers."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "# How To Improve Your Agents"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "You may still be skeptical, but there are many papers that support this, and honestly, the very existence of \"reasoning\" knobs should be all the proof you need."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "One of my favorite papers is one where researchers trained on a small curated set of reasoning examples, then used a method that effectively forced the model to keep thinking by appending \"Wait\" when it tried to stop too early. That alone pushed one benchmark from 50% to 57%."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "What I'm actually trying to say as plainly as possible is that single-pass max thinking is likely insufficient for you if you are constantly complaining that your agent's code leaves much to be desired."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Instead, I offer you two very simple solutions."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "## Simple Thing 1: WAIT"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "The really simple thing that you can start doing today is to simply set up an automated loop where you build something, and then get your agents to review it N times with a fresh context (each time) and to fix its findings each time it discovers anything new."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "If you find that this simple trick improves the results of your agentic engineering, then you are at least cognizant that your problem is simply a matter of token count — then you can come over and join the token burning club."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "## Simple Thing 2: VERIFY"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Get your agents to verify their work early and often. Write tests that demonstrate that the chosen path actually works. This is really helpful for highly complex, deeply nested projects where a function might be used downstream by many other functions. Being able to catch upstream errors saves you a ton of computational time (tokens) later on. So if you can, create \"verification\" checkpoints everywhere along your build out."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Wrote something and your primary agent says it's done? Get a secondary agent to verify it. Uncorrelated thinking streams cover systematic sources of bias."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "# Conclusion"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "That's really it. I could write significantly more on the topic but I feel like just being aware of these 2 simple things and implementing them well will get you 95% there. I'm a huge proponent of doing simple things extraordinarily well and then layering complexity as you need it."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "I've mentioned novelty as an unsolvable problem with tokens, and I want to stress this again, because you will inevitably run into this and then come crying that throwing more tokens at the problem did not work."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "When what you want solved is not in the training set, then YOU really need to be the one with solutions. Hence, domain expertise is still incredibly important."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "I know, I know, this whole article sounds like it was sponsored by Big Tokens, but I swear it isn't — I wrote this to help you be a better agentic engineer. Although, if Big Tokens reads this and decides to retroactively sponsor me - I'd love to sell out."
+  }
+ ]
+}

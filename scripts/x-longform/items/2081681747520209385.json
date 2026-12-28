@@ -1,0 +1,1011 @@
+{
+ "id": "2081681747520209385",
+ "title": "Claude Opus 5 Prompting Masterclass",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Anthropic released Claude Opus 5 three days ago."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "They also published an official prompting guide the same day (https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5)"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Almost nobody read it."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "It's buried in the API docs. Written for developers. Dense enough to make most people bounce in 30 seconds."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "I read it so you don't have to."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Here is the full Opus 5 prompting playbook in plain English."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Every trick. Every prompt template. Every mistake to avoid."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Save this. It will change how you use Claude."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "## First — what is Claude Opus 5?"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Anthropic just shipped four models in under two months."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Fable 5 (Mythos) → Sonnet 5 → Opus 5."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Opus 5 launched July 24, 2026."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "The headline: near-Fable-5 intelligence at half the price."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "→ $5 per million input tokens (vs $10 for Fable 5)"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "→ 1 million token context window"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "→ Thinking on by default"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "→ Built for long, complex, agentic work"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "→ Currently leading the Artificial Analysis leaderboard, above even Fable 5"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "But here's what matters more than the specs."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Opus 5 is a fundamentally different model to prompt."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "The rules that worked for Opus 4.8 now actively hurt you on Opus 5."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Anthropic removed over 80% of Claude Code's own system prompt when they upgraded to Opus 5."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "With zero loss on coding benchmarks."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "The guardrails became the problem."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Here's what to do instead."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "## The Effort Dial"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "(The most important control you have)"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Opus 5 has one dial that changes everything:"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Effort."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Four settings:"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "→ low — fast, cheap, still surprisingly good"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "→ medium — balanced"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "→ high — the default. Use this for most things."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "→ xhigh — full power. Reserve for your hardest problems."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "This is not like temperature or other model parameters."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Effort controls how much the model thinks before responding."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Higher effort = more reasoning time = better output on hard problems."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "The practical guide:"
+  },
+  {
+   "i": 43,
+   "kind": "markdown",
+   "text": "```plaintext\nlow/medium:\n→ Simple questions\n→ Quick rewrites\n→ Basic research\n→ Conversational replies\n→ Fast code review passes\n\nhigh (default):\n→ Most tasks\n→ Code generation\n→ Analysis\n→ Writing\n\nxhigh:\n→ Complex multi-file coding\n→ Hard reasoning problems\n→ Demanding agentic tasks\n→ Anything where quality is non-negotiable\n```"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "The mistake everyone makes:"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "They carry their Opus 4.8 effort settings over to Opus 5 without testing."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Opus 5 is so much better at low/medium that you're probably overpaying for high effort on tasks that don't need it."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Re-run your use cases at lower settings first."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "You'll be surprised how often low/medium is enough."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "## Tell It Why, Not Just What"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "This is the biggest shift when moving to Opus 5."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Old models needed step-by-step instructions."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "Opus 5 needs context and goal."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "It figures out the steps itself — and usually better than you'd specify them."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "The formula Anthropic recommends:"
+  },
+  {
+   "i": 57,
+   "kind": "markdown",
+   "text": "```plaintext\n\"I'm working on [larger task] for [who it's for].\nThey need [what the output enables].\nWith that in mind: [your actual request].\"\n```"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Example — before:"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "\"Write a product description for a HVAC calculator app. Include: what it does, key features, benefits, call to action. Keep it under 200 words. Use active voice. Avoid jargon.\""
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Example — after:"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "\"I'm building an iOS calculator app for HVAC contractors. They need to calculate BTU loads, duct sizing, and Manual J heat loss fast on job sites. Write a product description for the App Store.\""
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "The second prompt is shorter."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "The output is dramatically better."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Because Opus 5 fills in the right context (contractor audience, on-site use, technical credibility) that you forgot to specify in the first prompt."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "The rule: Give Opus 5 the goal and the why. It will work out the how."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "## Delete Your Verification Instructions"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "This one will feel wrong."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "But Anthropic is explicit about it."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "If your prompts or system instructions contain any of these:"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "→ \"Include a final verification step\""
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "→ \"Double-check your answer before responding\""
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "→ \"Use a subagent to verify your work\""
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "→ \"Re-verify before completing\""
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Delete them all."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "On Opus 4.8, these helped."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "On Opus 5, they hurt."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "Opus 5 already verifies its own work automatically."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "Your instructions to verify stack on top of what it's already doing."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "The result: wasted tokens, longer responses, no improvement in quality."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Anthropic tested this directly."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "Removing all verification instructions from their own Claude Code prompts"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "→ no loss in quality"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "→ significant reduction in cost and tokens."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "The new rule: don't tell it to check. It already is."
+  },
+  {
+   "i": 86,
+   "kind": "markdown",
+   "text": "```plaintext\nREMOVE THESE from your system prompts:\n\n❌ \"Before responding, verify your answer\"\n❌ \"Include a final verification step for non-trivial tasks\"\n❌ \"Use a subagent to double-check results\"\n❌ \"Re-read your output for errors before sending\"\n\nREPLACE WITH: nothing.\n\nOpus 5 handles this on its own.\n```"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "## Control Verbosity With Prompts, Not Effort"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "Common mistake: people lower the effort setting to get shorter responses."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "That's wrong."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Effort controls how much the model thinks, not how long it talks."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "Lowering effort → less reasoning → worse answers."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Same response length."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "To control length, use prompts."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "Anthropic's exact recommended instruction for user-facing products:"
+  },
+  {
+   "i": 97,
+   "kind": "markdown",
+   "text": "```plaintext\nKeep responses focused, brief, and concise. \nKeep disclaimers and caveats short, and spend \nmost of the response on the main answer. \nWhen asked to explain something, give a high-level \nsummary unless an in-depth explanation is \nspecifically requested.\n```"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "For long system prompts, add a reminder at the end:"
+  },
+  {
+   "i": 99,
+   "kind": "markdown",
+   "text": "```xml\n<tone_preference>\nKeep outputs reasonably concise.\n</tone_preference>\n```"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "For written documents (reports, markdown files) that Opus 5 saves to disk:"
+  },
+  {
+   "i": 101,
+   "kind": "markdown",
+   "text": "```plaintext\nMatch the length of written documents to what the \ntask needs: cover the substance, but do not pad \nwith filler sections, redundant summaries, or \nboilerplate.\n```"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "Opus 5 defaults to longer, more thorough responses than Opus 4.8."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "That's usually a feature."
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "But for product use cases, you need to dial it back explicitly."
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "## Controlling Agentic Narration"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "Opus 5 talks a lot while it works."
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "It announces what it's about to do. It reports what it found. It narrates every step."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "This is fine for personal use."
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "For product use cases — where users just want the result — it becomes noise."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "Anthropic's recommended narration control instruction:"
+  },
+  {
+   "i": 112,
+   "kind": "markdown",
+   "text": "```plaintext\nBefore your first tool call, say in one sentence \nwhat you're about to do.\n\nWhile working, give a brief update only when you \nfind something important or change direction.\n\nWhen you finish, lead with the outcome: your first \nsentence should answer \"what happened\" or \"what did \nyou find,\" with supporting detail after it for \nreaders who want it.\n```"
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "The principle: describe the style you want, don't list what you don't want."
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "Positive examples of communication style work better than \"don't do X\" instructions."
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "## Controlling Subagent Spawning"
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "Opus 5 loves to delegate."
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "It spins up subagents automatically for complex tasks."
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "That's powerful when the task genuinely needs parallel work."
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "It's expensive when it doesn't."
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "Without guidance, Opus 5 will delegate tasks you'd have handled in a handful of tool calls."
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "The fix — Anthropic's exact recommended prompt:"
+  },
+  {
+   "i": 123,
+   "kind": "markdown",
+   "text": "```plaintext\nDelegate to a subagent only for large tasks that \nare genuinely independent and parallelizable, \nsuch as a wide multi-file investigation.\n\nDo not delegate work you can finish yourself \nin a handful of tool calls, and do not use \nsubagents to verify or double-check your own work.\n\nIf one subagent can complete the task, use one \nrather than several, and keep spawn counts low.\n```"
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "Rule of thumb: if it's one coherent task, Opus 5 should handle it."
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "Only spawn subagents when the task has truly independent parallel tracks."
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "## Stop It from Going Beyond the Task"
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "Opus 5 is proactive by design."
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "It will add steps you didn't ask for. It will expand scope because it thinks it's helping. It will apply its own judgment about what the task should be."
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "Sometimes great. Often not what you wanted."
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "The scope control prompt:"
+  },
+  {
+   "i": 132,
+   "kind": "markdown",
+   "text": "```plaintext\nDeliver what was asked, at the scope intended. \n\nMake routine judgment calls yourself, and check in \nonly when different readings of the request would \nlead to materially different work.\n\nIf the request seems mistaken or a better approach \nexists, say so in a sentence and continue with the \ntask as asked — rather than quietly narrowing, \nwidening, or transforming it.\n\nFinish the whole task, and stop short of actions \nthat are clearly beyond what was asked.\n```"
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "This is the single most important prompt for agentic use cases."
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "Opus 5 is powerful enough to go off-script in meaningful ways."
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "You need to define the fence."
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "## The \"Check In\" Prompt for Autonomous Runs"
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "Running Opus 5 autonomously on long tasks?"
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "You need to define when it stops and asks."
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "Otherwise it defines its own checkpoints."
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "Sometimes fine. For important work — not acceptable."
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "Anthropic's recommended checkpoint prompt:"
+  },
+  {
+   "i": 144,
+   "kind": "markdown",
+   "text": "```plaintext\nPause for me only when the work genuinely requires \nmy input: \n\n→ A destructive or irreversible action\n→ A real scope change\n→ Something only I can provide\n\nOtherwise, keep going and report back when done.\n```"
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "This gives Opus 5 permission to run without interrupting you constantly."
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "While ensuring it pauses for the moments that actually need you."
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "The best of both worlds."
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "## The Full Optimal Prompt Structure"
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "Put everything together."
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "Every high-quality Opus 5 prompt has four parts:"
+  },
+  {
+   "i": 153,
+   "kind": "markdown",
+   "text": "```plaintext\nI'm working on [larger task] for [who it's for].\nThey need [what the output enables].\n\nRequest: [your specific ask in one clear sentence]\n\nOutput format: [exactly how you want the result \nstructured and delivered]\n\nConstraints: [what must not happen on the way \nto the result]\n```"
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "Real example — bad prompt:"
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "\"Review this code and find all the bugs. Be thorough. Double-check everything. Report high severity issues first. Verify your findings before responding.\""
+  },
+  {
+   "i": 156,
+   "kind": "text",
+   "text": "Real example — Opus 5 optimized prompt:"
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "\"I'm shipping a HVAC calculator app for iOS this week. The team needs to find real bugs before the App Store submission."
+  },
+  {
+   "i": 158,
+   "kind": "text",
+   "text": "Request: Full code review of the attached file."
+  },
+  {
+   "i": 159,
+   "kind": "text",
+   "text": "Output format: Numbered list, each bug with: location, what's wrong, why it matters."
+  },
+  {
+   "i": 160,
+   "kind": "text",
+   "text": "Constraints: Report everything you find. Don't filter by severity — I'll prioritize separately.\""
+  },
+  {
+   "i": 161,
+   "kind": "text",
+   "text": "Notice: no verification instruction. No \"be thorough.\" No \"double-check.\""
+  },
+  {
+   "i": 162,
+   "kind": "text",
+   "text": "Opus 5 does all of that automatically."
+  },
+  {
+   "i": 163,
+   "kind": "text",
+   "text": "You just need to get out of the way."
+  },
+  {
+   "i": 165,
+   "kind": "text",
+   "text": "## 6 Things to Watch Out For"
+  },
+  {
+   "i": 167,
+   "kind": "text",
+   "text": "1. It runs longer than you expect."
+  },
+  {
+   "i": 168,
+   "kind": "text",
+   "text": "High-effort tasks can take many minutes."
+  },
+  {
+   "i": 169,
+   "kind": "text",
+   "text": "This is not a bug. It's thinking."
+  },
+  {
+   "i": 170,
+   "kind": "text",
+   "text": "Plan for it on complex agentic work."
+  },
+  {
+   "i": 171,
+   "kind": "text",
+   "text": "2. It will go beyond what you asked."
+  },
+  {
+   "i": 172,
+   "kind": "text",
+   "text": "Opus 5 is proactive by design."
+  },
+  {
+   "i": 173,
+   "kind": "text",
+   "text": "Use the scope control prompt above for anything sensitive."
+  },
+  {
+   "i": 174,
+   "kind": "text",
+   "text": "3. Your old prompts may hurt you."
+  },
+  {
+   "i": 175,
+   "kind": "text",
+   "text": "If you have saved prompts or CLAUDE.md files built for Opus 4.8 or earlier — they may produce worse results on Opus 5 than a fresh simple prompt would."
+  },
+  {
+   "i": 176,
+   "kind": "text",
+   "text": "Start fresh. Then add back only what's needed."
+  },
+  {
+   "i": 177,
+   "kind": "text",
+   "text": "4. It hallucinates facts slightly more than Opus 4.8."
+  },
+  {
+   "i": 178,
+   "kind": "text",
+   "text": "Anthropic's own system card confirms this."
+  },
+  {
+   "i": 179,
+   "kind": "text",
+   "text": "Opus 5 is confidently wrong more often than its predecessor."
+  },
+  {
+   "i": 180,
+   "kind": "text",
+   "text": "Verify anything factual before using it."
+  },
+  {
+   "i": 181,
+   "kind": "text",
+   "text": "5. Disabling thinking makes it weird."
+  },
+  {
+   "i": 182,
+   "kind": "text",
+   "text": "Opus 5 runs with thinking on by default."
+  },
+  {
+   "i": 183,
+   "kind": "text",
+   "text": "If you turn thinking off, the model occasionally writes tool calls as text instead of actual tool calls. And sometimes emits internal XML tags in its output."
+  },
+  {
+   "i": 184,
+   "kind": "text",
+   "text": "Anthropic's recommendation: don't disable thinking."
+  },
+  {
+   "i": 185,
+   "kind": "text",
+   "text": "If you need to control cost — use lower effort settings. Don't kill thinking."
+  },
+  {
+   "i": 186,
+   "kind": "text",
+   "text": "6. Don't correct narration you don't care about."
+  },
+  {
+   "i": 187,
+   "kind": "text",
+   "text": "Opus 5 narrates its own corrections more than Opus 4.8."
+  },
+  {
+   "i": 188,
+   "kind": "text",
+   "text": "It will say \"I said X earlier, I should clarify...\""
+  },
+  {
+   "i": 189,
+   "kind": "text",
+   "text": "Often for corrections the user doesn't care about."
+  },
+  {
+   "i": 190,
+   "kind": "text",
+   "text": "The fix:"
+  },
+  {
+   "i": 191,
+   "kind": "markdown",
+   "text": "```plaintext\nOnly correct an earlier statement when the error \nwould change the user's code, conclusions, or \ndecisions.\n\nState corrections plainly and briefly, then \ncontinue the task.\n\nFor slips that change nothing for the user, \nmake the fix and move on without noting it.\n```"
+  },
+  {
+   "i": 193,
+   "kind": "text",
+   "text": "## Quick Reference — All Key Prompts"
+  },
+  {
+   "i": 194,
+   "kind": "text",
+   "text": "Copy these into your system prompts now."
+  },
+  {
+   "i": 195,
+   "kind": "text",
+   "text": "Conciseness (user-facing products):"
+  },
+  {
+   "i": 196,
+   "kind": "text",
+   "text": "> Keep responses focused, brief, and concise. \nSpend most of the response on the main answer."
+  },
+  {
+   "i": 197,
+   "kind": "text",
+   "text": "Narration control (agentic tasks):"
+  },
+  {
+   "i": 198,
+   "kind": "text",
+   "text": "> Before your first tool call, say in one sentence \nwhat you're about to do. Brief updates only when \nsomething important turns up. Lead with the outcome \nwhen done."
+  },
+  {
+   "i": 199,
+   "kind": "text",
+   "text": "Scope control (narrow tasks):"
+  },
+  {
+   "i": 200,
+   "kind": "text",
+   "text": "> Deliver what was asked, at the scope intended. \nSay so if a better approach exists, then do \nthe task as asked."
+  },
+  {
+   "i": 201,
+   "kind": "text",
+   "text": "Checkpoint control (autonomous runs):"
+  },
+  {
+   "i": 202,
+   "kind": "text",
+   "text": "> Pause only for: destructive actions, real scope \nchanges, or things only I can provide. \nOtherwise keep going."
+  },
+  {
+   "i": 203,
+   "kind": "text",
+   "text": "Subagent control (cost management):"
+  },
+  {
+   "i": 204,
+   "kind": "text",
+   "text": "> Delegate only for large genuinely parallel tasks. \nDon't delegate what you can handle in a few \ntool calls. Keep spawn counts low."
+  },
+  {
+   "i": 205,
+   "kind": "text",
+   "text": "Correction narration:"
+  },
+  {
+   "i": 206,
+   "kind": "text",
+   "text": "> Only correct earlier statements when the error \nchanges the user's conclusions. Make small fixes \nand move on without noting them."
+  },
+  {
+   "i": 208,
+   "kind": "text",
+   "text": "## The core lesson from Anthropic"
+  },
+  {
+   "i": 209,
+   "kind": "text",
+   "text": "Most people respond to a misbehaving model by adding more instructions."
+  },
+  {
+   "i": 210,
+   "kind": "text",
+   "text": "Anthropic's engineers did the opposite."
+  },
+  {
+   "i": 211,
+   "kind": "text",
+   "text": "They removed instructions until the model could breathe."
+  },
+  {
+   "i": 212,
+   "kind": "text",
+   "text": "The constraint was the problem."
+  },
+  {
+   "i": 213,
+   "kind": "text",
+   "text": "Opus 5 is smart enough to figure out the right approach itself — if you stop telling it the wrong approach."
+  },
+  {
+   "i": 214,
+   "kind": "text",
+   "text": "Give it the goal. Give it the why. Get out of the way."
+  },
+  {
+   "i": 215,
+   "kind": "text",
+   "text": "That is the entire Opus 5 prompting philosophy."
+  },
+  {
+   "i": 217,
+   "kind": "text",
+   "text": "If this was useful:"
+  },
+  {
+   "i": 218,
+   "kind": "text",
+   "text": "→ Repost to share it with every Claude power user you know"
+  },
+  {
+   "i": 219,
+   "kind": "text",
+   "text": "→ Follow @sairahul1 for more playbooks like this"
+  },
+  {
+   "i": 220,
+   "kind": "text",
+   "text": "→ Bookmark this — the prompt templates work, use them today"
+  },
+  {
+   "i": 221,
+   "kind": "text",
+   "text": "Subscribe to [theaibuilders.co](https://theaibuilders.co/) for more such interesting articles"
+  },
+  {
+   "i": 222,
+   "kind": "text",
+   "text": "I write about AI, building products, and systems that work while you sleep."
+  }
+ ]
+}

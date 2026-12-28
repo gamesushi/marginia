@@ -1,0 +1,301 @@
+{
+ "id": "2094822310146433448",
+ "title": "The model is the easy part of an AI agent",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "A demo agent and a useful one look the same for about five minutes."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "The difference shows up later, when you have talked to it for a couple of days, and get access to your systems."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Then, you realize most agents suck."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "So I took an open-source project Google put out, called Long Horizon, handed the whole thing to my coding agent, and ran it."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "It's built on Google's Agent Development Kit (ADK), and there's a small command-line tool, Agents CLI, that does the scaffolding and deploying. So my coding agent did the entire thing."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Let me tell you…everyone obsesses over which model sits at the center, but that's the least interesting part."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "## What a long-running agent needs"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Google's own team just wrote this project up, five patterns for building agents that keep going over the long haul (https://x.com/GoogleCloudTech/status/2090248297214525569). Read it, it’s really good."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "But I wanted to go one level simpler, into what it felt like to run."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Think about the difference between a chatbot and a coworker."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- A chatbot remembers the conversation you're having right now."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- A coworker remembers you. They know the projects you're on, the calls you've made, your preferences, and so on."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "That's the bar a long-running agent has to clear, and it needs three kinds of memory to get there:"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "1. what it's doing this minute (short-term memory)"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "1. the handful of things it should hold onto, like your preferences so it isn't relearning them every time (long-term memory)"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "1. And a place to keep its work"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "That last one is really interesting. If the agent spends twenty minutes setting things up, writing files, or installing dependencies, you don't want all of it thrown away because you answered its question the day after instead of that same day."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "So a worker needs more than a memory, it needs a “desk” it can come back to."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "## Memory is not the same as context"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "This is where a lot of agent projects fail miserably."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "People treat memory as \"store the entire convo and shove more of it back into the model later.\" That’s okay, but not for long conversations."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Prompts get bigger, costs increase, a lot of the context is irrelevant, and you end up with a model that can't tell what’s important."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "The better way is to split it. Keep the current task in front of the agent, and store the lasting stuff (your preferences, past failures, decisions) somewhere separate."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Long Horizon uses Google's managed memory service, called Memory Bank, for the lasting part. It pulls in the few important things at the start of each turn, and saves new ones in the background so nothing slows down the reply."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "The “desk” works the same way."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Each user gets their own private workspace that stays put between conversations, so long jobs like research, a data migration, or an audit, can pause and pick back up instead of starting from zero. A persistent agent has to remember what it did, know where the work stands, and be able to walk back to its “desk” and keep going."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "## The \"dreaming\" part"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "The most interesting thing happens after you stop writing. Overnight, it goes back over your recent conversations and tries to connect them."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Say you mention on Monday that sales dropped. On Wednesday, that the website has been glitchy. On Friday, that most of the failed payments came from one browser. A normal chatbot sees three unrelated chats. This one gets a chance to notice they might share the same problem."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "This is a scheduled overnight job, and you can open it up and read exactly what it worked out."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "## Where agents fall apart"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Getting an agent to work is easy. The hard part is when you hand it access to your files, your databases, your passwords, and someone has to decide whether that's safe."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Before I trusted any of it, I ran its guardrail tests on my own machine, 247 of them, and they all came back green in about twelve seconds (no cloud account needed for that part). That's kind of how I stumbled onto the next thing."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "The core idea is simple, and it's the first thing I'd copy. For every action the agent might take, you decide up front whether it can just do it, has to ask a person, or is never allowed."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Btw, the agent can suggest anything it likes, but suggesting isn't the same as being allowed."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Now, what happens when it's working overnight with nobody around? If it hits something that would normally need a person to say yes, it doesn't guess and it doesn't freeze. It stops and refuses, and leaves a note saying the task should be redesigned so it never had to ask."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Meaning, it fails safely."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "That's what you’d want from something touching your systems at 3 AM. One more piece: every agent gets its own ID. So when something goes wrong, you can see exactly which agent did what, instead of everything hiding behind one shared login. Google's Agent Platform handles that part. The sample just points at it."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "## What I'd steal"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "You don't need the whole thing. Point your coding agent at the project and lift the few pieces you need. For most people that's four:"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "- memory that stays between chats"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "- a workspace that survives between chats"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "- the permission rules"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "- the per-agent ID"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "The fancier stuff, like the overnight connect-the-dots pass or splitting work across helper agents, you can add later."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "This is why fixating on the model is a mistake. A newer, better model shows up every few months. The way you handle memory doesn't change. The way you handle permissions doesn't change."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "And the first time your agent does something dumb with access to your systems, nobody's going to ask how it scored on a benchmark."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "## How to start this week"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "You don't write any of this from scratch. You talk to your coding agent:"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "1. Give your coding agent the project link and your goal. One line: “build me an agent that does X, using this as a reference”"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "1. Take one piece, not all of it. Start with the workspace, the desk. It's the most useful and the easiest to follow."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "1. Have it copy that one piece into your own project and stop there. Don't drag in everything else yet."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "1. Set the permission rules before you connect anything live. Decide what the agent can do on its own, what needs your okay, and what's off-limits."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "1. Ship it with [Google's toolkit](https://fandf.co/4zbZ4xm). Long Horizon is built on Google's kit for making agents, the Agent Development Kit (ADK), and its command-line tool, Agents CLI, handles the setup and the deploy."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "Special thanks to the Google team for the collaboration. It was great to get a chance to play with this."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "## If you only steal one thing"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Make it the “desk”, in other words, the workspace that stays between chats. Memory gets all the attention, but the workspace is what needs attention first, the moment an agent's job outlives a single conversation and twenty minutes of setup disappears because someone replied a day later."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Start with the one file that defines it: [https://fandf.co/4x0qKTG](https://fandf.co/4x0qKTG)"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Hope you enjoyed it :)"
+  }
+ ]
+}

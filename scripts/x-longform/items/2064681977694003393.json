@@ -1,0 +1,1416 @@
+{
+ "id": "2064681977694003393",
+ "title": "How To Build AI Agents That Work While You Sleep (Using Claude Fable)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Your agent ran for 20 minutes."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Then it forgot the goal."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Repeated the same mistake three times."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Confidently told you it was done."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Nothing worked."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Most AI agents are impressive for the first 10 minutes."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Then they collapse."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Claude Fable 5 is the first model I've used that feels genuinely built for the long game."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Not better answers."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Better loops."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Agents that plan, test, self-correct, use memory, and keep going until the outcome is actually done."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "In this article:"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "→ Why long-running agents fail"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "→ What makes Fable 5 different"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "→ The loop architecture that works"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "→ Real Python code you can run"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "→ 5 agents you can build to make money or save time"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "No hype. Just the mechanics."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Save this. You will build with it."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "## PART 1: WHY AGENTS FAIL (The 5 reasons most agents never finish the job)"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "The 5 Agent Killers"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Most people blame the model when an agent fails."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "The real problem is the loop design."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Here are the 5 ways agents die:"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "1. Context Collapse"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "The agent starts strong."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "By step 12, it has forgotten what step 1 was trying to do."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Long tasks eat context. The model loses the thread. It keeps running but stops making progress."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "2. No Self-Correction"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "The agent hits an error."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Instead of diagnosing it, it tries the same approach again."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "And again."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "And again."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Without a feedback mechanism, it is just a very expensive loop that spins in place."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "3. No Verifier"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "The agent finishes something."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "But finished does not mean correct."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Without a separate system to check the output, the agent has no way to know if it actually succeeded."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Self-critique does not count."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Models are bad at grading their own work."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "4. No Memory Across Sessions"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "The agent fails."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "You restart it."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "It makes the same mistake."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Every session starts from zero."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "No learning. No leverage from past runs."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "5. No Stop Condition"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "The agent has no clear definition of done."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "So it either stops too early (\"looks good enough\") or runs forever burning tokens."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "A good agent knows exactly when to stop."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Most agents don't."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Strong line:"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "A good agent is not one that starts well."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "It is one that still knows what it is doing 3 hours later."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "## PART 2: WHAT MAKES FABLE 5 DIFFERENT (The model built for the long game)"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Fable 5 — Built For Hard, Long Tasks"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Most model launches are about better answers."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Fable 5 is about better staying power."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Anthropic's own benchmark data says it plainly:"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "The longer and more complex the task, the larger Fable 5's lead over other models."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Three numbers that matter:"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "→ SWE-Bench Pro (agentic coding on real issues): 80.3% vs Opus 4.8's 69.2%"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "→ Terminal-Bench 2.1 (real terminal agent tasks): 78.0% vs Opus 4.8's 40.0%"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "→ FrontierCode Diamond (hardest coding problems): 29.3% vs Opus 4.8's 13.4%"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "That Terminal-Bench gap is the one to watch."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "40% → 78% on long terminal agent tasks."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "That is not a model improvement."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "That is a category shift."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "What Fable 5 is specifically strong at:"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "→ Agentic coding"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "→ Knowledge work across long documents"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "→ Tool use across many steps"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "→ Computer use"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "→ Long terminal tasks"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "→ Self-correction under feedback"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "What this means for builders:"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "Fable 5 is your judgment layer."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Not the worker. The decision-maker."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "You design the loop. Fable 5 runs the hard parts."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "## PART 3: THE LOOP (The architecture that actually works)"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "The Loop Is the Product"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "You do not prompt Fable 5 once and hope for the best."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "You design the loop it runs inside."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "This is the shift."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "From prompt engineering to loop engineering."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "Here is the loop that works:"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "> Goal\n↓\nAttempt\n↓\nFeedback\n↓\nSelf-correct\n↓\nVerify (separate context)\n↓\nPass? → Done\nFail? → Back to Attempt"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "Every part of this loop has a job:"
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Goal — A clear, testable statement of done. Not \"fix the bug.\" \"All 47 tests pass and the feature matches the spec.\""
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "Attempt — The agent takes action. Reads the repo. Writes code. Calls an API. Searches the web."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "Feedback — The environment responds. Tests fail. API returns an error. Output doesn't match the rubric."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "Self-correct — Agent reads the feedback and adjusts. Not just tries again. Diagnoses. Changes approach."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "Verify — A separate context grades the output. Not self-critique. A different model instance with a rubric."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "Stop condition — The loop ends only when the verifier passes. Not when the agent thinks it's done."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "This is loop engineering."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "The model is the brain."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "The loop is the body."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "Without the loop, even Fable 5 fails."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "## PART 4: REAL CODE (A long-running coding agent in Python)"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "Build It: Long-Running Coding Agent"
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "Here is a real Python implementation."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "An agent that:"
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "→ Reads a repo and a failing issue"
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "→ Plans a fix"
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "→ Writes code"
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "→ Runs tests"
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "→ Reads the error"
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "→ Self-corrects"
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "→ Stops only when tests pass"
+  },
+  {
+   "i": 117,
+   "kind": "markdown",
+   "text": "```python\nimport anthropic\nimport subprocess\nimport json\n\nclient = anthropic.Anthropic()\n\n# ─── TOOLS ────────────────────────────────────────────────\ntools = [\n    {\n        \"name\": \"read_file\",\n        \"description\": \"Read a file from the repository\",\n        \"input_schema\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"path\": {\"type\": \"string\", \"description\": \"File path to read\"}\n            },\n            \"required\": [\"path\"]\n        }\n    },\n    {\n        \"name\": \"write_file\",\n        \"description\": \"Write or edit a file in the repository\",\n        \"input_schema\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"path\": {\"type\": \"string\"},\n                \"content\": {\"type\": \"string\"}\n            },\n            \"required\": [\"path\", \"content\"]\n        }\n    },\n    {\n        \"name\": \"run_tests\",\n        \"description\": \"Run the test suite and return results\",\n        \"input_schema\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"test_path\": {\"type\": \"string\", \"description\": \"Test file or directory\"}\n            },\n            \"required\": [\"test_path\"]\n        }\n    },\n    {\n        \"name\": \"run_command\",\n        \"description\": \"Run a shell command and return output\",\n        \"input_schema\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"command\": {\"type\": \"string\"}\n            },\n            \"required\": [\"command\"]\n        }\n    }\n]\n\n# ─── TOOL EXECUTOR ────────────────────────────────────────\ndef execute_tool(tool_name, tool_input):\n    if tool_name == \"read_file\":\n        try:\n            with open(tool_input[\"path\"], \"r\") as f:\n                return f.read()\n        except Exception as e:\n            return f\"Error reading file: {e}\"\n\n    elif tool_name == \"write_file\":\n        try:\n            with open(tool_input[\"path\"], \"w\") as f:\n                f.write(tool_input[\"content\"])\n            return f\"Written successfully: {tool_input['path']}\"\n        except Exception as e:\n            return f\"Error writing file: {e}\"\n\n    elif tool_name == \"run_tests\":\n        result = subprocess.run(\n            [\"python\", \"-m\", \"pytest\", tool_input[\"test_path\"], \"-v\", \"--tb=short\"],\n            capture_output=True, text=True, timeout=60\n        )\n        return result.stdout + result.stderr\n\n    elif tool_name == \"run_command\":\n        result = subprocess.run(\n            tool_input[\"command\"], shell=True,\n            capture_output=True, text=True, timeout=30\n        )\n        return result.stdout + result.stderr\n\n    return \"Unknown tool\"\n\n# ─── WORKER AGENT ─────────────────────────────────────────\ndef run_worker_agent(issue, repo_context, memory_notes, max_steps=20):\n    \"\"\"\n    The worker agent that attempts to fix the issue.\n    Runs until it believes the fix is done or hits max_steps.\n    \"\"\"\n    system_prompt = f\"\"\"You are a senior software engineer fixing a real issue.\n\nMEMORY FROM PREVIOUS RUNS:\n{memory_notes if memory_notes else \"No previous runs yet.\"}\n\nREPO CONTEXT:\n{repo_context}\n\nYOUR GOAL:\nFix the issue described. All tests must pass. Do not stop until tests pass.\n\nRULES:\n- Read the relevant files first before making changes\n- Run tests after every change\n- If tests fail, read the error carefully and fix the root cause\n- Do not repeat the same fix twice — diagnose before trying again\n- When all tests pass, say: DONE: [brief summary of what you fixed]\n\"\"\"\n\n    messages = [{\"role\": \"user\", \"content\": f\"Fix this issue:\\n\\n{issue}\"}]\n    step = 0\n\n    while step < max_steps:\n        step += 1\n        print(f\"\\n[Worker Step {step}]\")\n\n        response = client.messages.create(\n            model=\"claude-fable-5-20260609\",\n            max_tokens=4096,\n            system=system_prompt,\n            tools=tools,\n            messages=messages\n        )\n\n        # Check if done\n        for block in response.content:\n            if hasattr(block, \"text\") and \"DONE:\" in block.text:\n                print(f\"Worker declared done: {block.text}\")\n                return messages, block.text\n\n        # Execute tool calls\n        tool_results = []\n        for block in response.content:\n            if block.type == \"tool_use\":\n                print(f\"  Tool: {block.name}({json.dumps(block.input)[:80]}...)\")\n                result = execute_tool(block.name, block.input)\n                tool_results.append({\n                    \"type\": \"tool_result\",\n                    \"tool_use_id\": block.id,\n                    \"content\": result[:2000]  # trim long outputs\n                })\n\n        messages.append({\"role\": \"assistant\", \"content\": response.content})\n\n        if tool_results:\n            messages.append({\"role\": \"user\", \"content\": tool_results})\n        elif response.stop_reason == \"end_turn\":\n            # Agent stopped without calling tools and without DONE\n            messages.append({\n                \"role\": \"user\",\n                \"content\": \"You stopped without finishing. Run the tests and continue fixing until all pass.\"\n            })\n\n    return messages, \"MAX_STEPS_REACHED\"\n\n# ─── VERIFIER AGENT ───────────────────────────────────────\ndef run_verifier_agent(issue, worker_summary, test_results):\n    \"\"\"\n    A completely separate context.\n    Grades the worker's output against a rubric.\n    Returns: PASS or FAIL with reason.\n    \"\"\"\n    rubric = \"\"\"\nRUBRIC — grade the fix on these criteria:\n1. All tests pass (required)\n2. Fix addresses the root cause, not just symptoms\n3. No new errors introduced\n4. Code is clean and follows existing patterns\n5. Summary matches what was actually done\n\nRespond with:\nVERDICT: PASS or FAIL\nREASON: one sentence\nGAPS: what is still missing (if FAIL)\n\"\"\"\n\n    response = client.messages.create(\n        model=\"claude-fable-5-20260609\",\n        max_tokens=512,\n        messages=[{\n            \"role\": \"user\",\n            \"content\": f\"\"\"\nORIGINAL ISSUE:\n{issue}\n\nWORKER SUMMARY:\n{worker_summary}\n\nLATEST TEST RESULTS:\n{test_results}\n\n{rubric}\n\"\"\"\n        }]\n    )\n\n    verdict_text = response.content[0].text\n    passed = \"VERDICT: PASS\" in verdict_text\n    return passed, verdict_text\n\n# ─── MEMORY MANAGER ───────────────────────────────────────\ndef update_memory(memory_file, issue, verdict, gaps):\n    \"\"\"\n    After each run, distill learnings into memory.\n    Next run starts smarter.\n    \"\"\"\n    try:\n        with open(memory_file, \"r\") as f:\n            notes = f.read()\n    except FileNotFoundError:\n        notes = \"\"\n\n    new_note = f\"\"\"\n--- Run on: {issue[:60]}... ---\nResult: {\"PASS\" if verdict else \"FAIL\"}\nGaps: {gaps}\n---\n\"\"\"\n    with open(memory_file, \"w\") as f:\n        f.write(notes + new_note)\n\n    return notes + new_note\n\n# ─── MAIN LOOP ────────────────────────────────────────────\ndef run_long_agent(issue, repo_path, test_path, max_attempts=5):\n    \"\"\"\n    The outer loop.\n    Worker tries → Verifier grades → Loop until PASS or max attempts.\n    \"\"\"\n    memory_file = f\"{repo_path}/.agent_memory.txt\"\n\n    try:\n        with open(memory_file, \"r\") as f:\n            memory_notes = f.read()\n    except FileNotFoundError:\n        memory_notes = \"\"\n\n    # Basic repo context\n    repo_context = f\"Repository: {repo_path}\\nTest path: {test_path}\"\n\n    for attempt in range(1, max_attempts + 1):\n        print(f\"\\n{'='*50}\")\n        print(f\"ATTEMPT {attempt}/{max_attempts}\")\n        print(f\"{'='*50}\")\n\n        # Run worker\n        messages, worker_summary = run_worker_agent(\n            issue=issue,\n            repo_context=repo_context,\n            memory_notes=memory_notes\n        )\n\n        # Get latest test results\n        test_result = execute_tool(\"run_tests\", {\"test_path\": test_path})\n        print(f\"\\nTest results:\\n{test_result[:500]}\")\n\n        # Run verifier in separate context\n        passed, verdict_text = run_verifier_agent(\n            issue=issue,\n            worker_summary=worker_summary,\n            test_results=test_result\n        )\n\n        print(f\"\\nVerifier verdict:\\n{verdict_text}\")\n\n        # Update memory regardless of pass/fail\n        gaps = verdict_text if not passed else \"None\"\n        memory_notes = update_memory(memory_file, issue, passed, gaps)\n\n        if passed:\n            print(f\"\\n✅ DONE after {attempt} attempt(s)\")\n            return True\n\n        print(f\"\\n❌ Attempt {attempt} failed. Retrying with memory...\")\n\n    print(f\"\\n🚨 Failed after {max_attempts} attempts\")\n    return False\n\n\n# ─── RUN IT ───────────────────────────────────────────────\nif __name__ == \"__main__\":\n    issue = \"\"\"\n    Bug: The /api/users endpoint returns 500 when email contains special characters.\n    Expected: Should return 400 with validation error message.\n    Acceptance: All tests in tests/test_users.py pass.\n    \"\"\"\n\n    run_long_agent(\n        issue=issue,\n        repo_path=\"./my_project\",\n        test_path=\"tests/test_users.py\",\n        max_attempts=5\n    )\n```"
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "What this code does:"
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "→ Worker agent reads the repo, writes fixes, runs tests in a real loop"
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "→ Verifier runs in a completely separate context — no self-grading"
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "→ Memory file saves learnings between runs"
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "→ Outer loop retries up to 5 times with growing context"
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "→ Stops only when the verifier passes"
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "This is not a chatbot."
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "This is an agent that finishes the job."
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "## PART 5: THE VERIFIER PATTERN (Why self-critique is not enough)"
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "Separate Verifier > Self-Critique"
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "This is the most important pattern in the article."
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "Anthropic's own research is clear on this:"
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "Models have problems with self-critique on their own outputs."
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "When you ask the same model to grade its own work, it is biased toward passing."
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "It remembers the reasoning it used."
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "It gives itself the benefit of the doubt."
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "The fix is simple:"
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "Spawn a separate context to grade the output."
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "Fresh context window. No memory of how the work was done. Only the rubric and the output."
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "This is what Outcomes in Claude Managed Agents does automatically."
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "You can build it manually in two lines:"
+  },
+  {
+   "i": 141,
+   "kind": "markdown",
+   "text": "```python\n# Worker builds in context A\nworker_response = client.messages.create(model=\"claude-fable-5-20260609\", ...)\n\n# Verifier grades in context B — completely independent\nverifier_response = client.messages.create(\n    model=\"claude-fable-5-20260609\",\n    messages=[{\n        \"role\": \"user\",\n        \"content\": f\"Grade this output against this rubric:\\n\\nOUTPUT: {worker_output}\\n\\nRUBRIC: {rubric}\"\n    }]\n)\n# No shared history. No bias. Clean judgment.\n```"
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "The rubric is the key."
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "A rubric is just a checklist of what done looks like."
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "Example rubric for a coding agent:"
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "> RUBRIC:\n1. All tests pass — required, non-negotiable\n2. Root cause fixed, not just symptoms — required\n3. No regressions introduced — required\n4. Code follows existing patterns — preferred\n5. Summary matches actual changes — required\n\nVERDICT must be PASS or FAIL.\nFAIL requires specific gaps listed."
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "The agent does not stop until it gets a PASS verdict from the verifier."
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "Not until it thinks it is done."
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "Until the verifier confirms it is done."
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "That single change removes the biggest failure mode in agent systems."
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "## PART 6: MEMORY (How agents learn across sessions)"
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "The Outer Loop: Memory Across Sessions"
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "Most agents start from zero every time."
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "They make the same mistake on run 3 that they made on run 1."
+  },
+  {
+   "i": 156,
+   "kind": "text",
+   "text": "No learning. No leverage."
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "The fix is an outer loop that spans sessions."
+  },
+  {
+   "i": 158,
+   "kind": "text",
+   "text": "The progression:"
+  },
+  {
+   "i": 159,
+   "kind": "text",
+   "text": "> Fail → Investigate → Verify → Distill → Consult"
+  },
+  {
+   "i": 160,
+   "kind": "text",
+   "text": "Fail — something goes wrong Investigate — before moving on, figure out exactly why"
+  },
+  {
+   "i": 161,
+   "kind": "text",
+   "text": "Verify — turn the diagnosis into a confirmed fact, not a guess"
+  },
+  {
+   "i": 162,
+   "kind": "text",
+   "text": "Distill — compress the learning into a general rule"
+  },
+  {
+   "i": 163,
+   "kind": "text",
+   "text": "Consult — read that rule at the start of the next session"
+  },
+  {
+   "i": 164,
+   "kind": "text",
+   "text": "This is how Fable 5 handled Anthropic's Continual Learning Benchmark."
+  },
+  {
+   "i": 165,
+   "kind": "text",
+   "text": "Weaker models stored vague notes like \"maybe try X?\""
+  },
+  {
+   "i": 166,
+   "kind": "text",
+   "text": "Fable 5 built a verified knowledge base that grew with every run."
+  },
+  {
+   "i": 167,
+   "kind": "text",
+   "text": "Here is the memory pattern in code:"
+  },
+  {
+   "i": 168,
+   "kind": "markdown",
+   "text": "```python\ndef distill_memory(client, failed_attempt, error_output):\n    \"\"\"\n    After a failed run, ask the model to extract\n    a general rule — not just log the failure.\n    \"\"\"\n    response = client.messages.create(\n        model=\"claude-fable-5-20260609\",\n        max_tokens=256,\n        messages=[{\n            \"role\": \"user\",\n            \"content\": f\"\"\"\nA task just failed. Extract ONE general rule to remember for next time.\n\nWHAT FAILED:\n{failed_attempt}\n\nERROR:\n{error_output}\n\nWrite a single clear rule that would prevent this failure in the future.\nFormat: \"RULE: [concise general principle]\"\nDo not write a note about this specific case.\nWrite a rule that applies broadly.\n\"\"\"\n        }]\n    )\n    return response.content[0].text\n\n\ndef load_memory(memory_file):\n    try:\n        with open(memory_file, \"r\") as f:\n            return f.read()\n    except FileNotFoundError:\n        return \"No memory yet.\"\n\n\ndef save_to_memory(memory_file, new_rule):\n    existing = load_memory(memory_file)\n    with open(memory_file, \"w\") as f:\n        f.write(existing + \"\\n\" + new_rule)\n```"
+  },
+  {
+   "i": 169,
+   "kind": "text",
+   "text": "The result after 5 failed runs:"
+  },
+  {
+   "i": 170,
+   "kind": "text",
+   "text": "> RULE: Always check if the database migration ran before testing endpoints.\nRULE: The test suite requires a .env.test file — copy from .env.example first.\nRULE: Special characters in email fields need explicit escaping in the ORM layer.\nRULE: Running pytest without -v hides the actual assertion error — always use -v.\nRULE: The /api/users endpoint caches responses — clear cache before testing."
+  },
+  {
+   "i": 171,
+   "kind": "text",
+   "text": "Five rules."
+  },
+  {
+   "i": 172,
+   "kind": "text",
+   "text": "The next agent starts with all five."
+  },
+  {
+   "i": 173,
+   "kind": "text",
+   "text": "It skips every mistake its predecessors made."
+  },
+  {
+   "i": 174,
+   "kind": "text",
+   "text": "Memory turns every failed run into future leverage."
+  },
+  {
+   "i": 176,
+   "kind": "text",
+   "text": "## PART 7: COST-EFFECTIVE LOOP (Pay for judgment. Not for typing.)"
+  },
+  {
+   "i": 177,
+   "kind": "text",
+   "text": "Route Smart. Spend Smart."
+  },
+  {
+   "i": 179,
+   "kind": "text",
+   "text": "Fable 5 is expensive."
+  },
+  {
+   "i": 180,
+   "kind": "text",
+   "text": "Using it for everything is like hiring a senior architect to copy-paste JSON."
+  },
+  {
+   "i": 181,
+   "kind": "text",
+   "text": "Route by what actually requires judgment."
+  },
+  {
+   "i": 182,
+   "kind": "text",
+   "text": "Use Fable 5 for:"
+  },
+  {
+   "i": 183,
+   "kind": "text",
+   "text": "→ Writing the plan and architecture decisions"
+  },
+  {
+   "i": 184,
+   "kind": "text",
+   "text": "→ Diagnosing hard bugs the cheaper model got stuck on"
+  },
+  {
+   "i": 185,
+   "kind": "text",
+   "text": "→ Complex reasoning across many files or documents"
+  },
+  {
+   "i": 186,
+   "kind": "text",
+   "text": "→ Final verifier judgment on important tasks"
+  },
+  {
+   "i": 187,
+   "kind": "text",
+   "text": "→ Any step where a wrong decision is expensive to recover from"
+  },
+  {
+   "i": 188,
+   "kind": "text",
+   "text": "Use cheaper models or plain tools for:"
+  },
+  {
+   "i": 189,
+   "kind": "text",
+   "text": "→ Extracting data from structured files"
+  },
+  {
+   "i": 190,
+   "kind": "text",
+   "text": "→ Reformatting and converting outputs"
+  },
+  {
+   "i": 191,
+   "kind": "text",
+   "text": "→ First-draft boilerplate from a template"
+  },
+  {
+   "i": 192,
+   "kind": "text",
+   "text": "→ Running tests and collecting output"
+  },
+  {
+   "i": 193,
+   "kind": "text",
+   "text": "→ Routine retries after simple failures"
+  },
+  {
+   "i": 194,
+   "kind": "text",
+   "text": "The routing rule:"
+  },
+  {
+   "i": 195,
+   "kind": "text",
+   "text": "> If a cheaper model can do it correctly 80% of the time, do not use Fable 5 for it."
+  },
+  {
+   "i": 196,
+   "kind": "text",
+   "text": "Here is what a cost-routed loop looks like in code:"
+  },
+  {
+   "i": 197,
+   "kind": "markdown",
+   "text": "```python\ndef route_task(task_type, complexity):\n    \"\"\"\n    Route tasks to the cheapest model that can handle them.\n    Only escalate to Fable 5 when judgment matters.\n    \"\"\"\n    # Tasks that always need Fable 5\n    fable5_tasks = [\n        \"architecture_decision\",\n        \"hard_bug_diagnosis\",\n        \"multi_file_reasoning\",\n        \"final_verification\",\n        \"ambiguity_resolution\"\n    ]\n\n    # Tasks that go to cheaper model\n    cheap_tasks = [\n        \"data_extraction\",\n        \"reformatting\",\n        \"boilerplate_generation\",\n        \"simple_edit\",\n        \"routine_retry\"\n    ]\n\n    if task_type in fable5_tasks or complexity == \"high\":\n        return \"claude-fable-5-20260609\"\n    elif task_type in cheap_tasks and complexity == \"low\":\n        return \"claude-haiku-4-5-20251001\"\n    else:\n        return \"claude-sonnet-4-6\"  # middle tier for medium tasks\n\n\ndef smart_agent_call(task_type, complexity, prompt):\n    model = route_task(task_type, complexity)\n    print(f\"Routing to: {model}\")\n\n    response = client.messages.create(\n        model=model,\n        max_tokens=2048,\n        messages=[{\"role\": \"user\", \"content\": prompt}]\n    )\n    return response.content[0].text\n```"
+  },
+  {
+   "i": 198,
+   "kind": "text",
+   "text": "Real cost difference on a 5-step agent run:"
+  },
+  {
+   "i": 199,
+   "kind": "text",
+   "text": "> All Fable 5:    ~$2.40 per run\nRouted smartly: ~$0.31 per run\nSavings:         87%\n\nSame outcome. 87% cheaper."
+  },
+  {
+   "i": 200,
+   "kind": "text",
+   "text": "A 500-run agent system:"
+  },
+  {
+   "i": 201,
+   "kind": "text",
+   "text": "→ All Fable 5: $1,200 → Routed: $155"
+  },
+  {
+   "i": 202,
+   "kind": "text",
+   "text": "Pay Fable 5 for judgment, not typing."
+  },
+  {
+   "i": 204,
+   "kind": "text",
+   "text": "## PART 8: 5 AGENTS YOU CAN BUILD RIGHT NOW (Including ones that make money)"
+  },
+  {
+   "i": 205,
+   "kind": "text",
+   "text": "5 Real Agents. Real Outcomes."
+  },
+  {
+   "i": 206,
+   "kind": "text",
+   "text": "Here are 5 agents you can build with this loop architecture."
+  },
+  {
+   "i": 207,
+   "kind": "text",
+   "text": "Three save time. Two make money directly."
+  },
+  {
+   "i": 208,
+   "kind": "text",
+   "text": "━━━"
+  },
+  {
+   "i": 209,
+   "kind": "text",
+   "text": "Agent 1: Overnight Coding Agent"
+  },
+  {
+   "i": 210,
+   "kind": "text",
+   "text": "The job: give it a GitHub issue, let it work while you sleep."
+  },
+  {
+   "i": 211,
+   "kind": "text",
+   "text": "Loop:"
+  },
+  {
+   "i": 212,
+   "kind": "text",
+   "text": "→ Reads the issue and codebase"
+  },
+  {
+   "i": 213,
+   "kind": "text",
+   "text": "→ Plans the fix"
+  },
+  {
+   "i": 214,
+   "kind": "text",
+   "text": "→ Writes code"
+  },
+  {
+   "i": 215,
+   "kind": "text",
+   "text": "→ Runs tests"
+  },
+  {
+   "i": 216,
+   "kind": "text",
+   "text": "→ Self-corrects until verifier passes"
+  },
+  {
+   "i": 217,
+   "kind": "text",
+   "text": "Wake up to a working PR."
+  },
+  {
+   "i": 218,
+   "kind": "text",
+   "text": "Use the Python code from Part 4 directly."
+  },
+  {
+   "i": 219,
+   "kind": "text",
+   "text": "Give it: repo path, issue description, test file, acceptance criteria."
+  },
+  {
+   "i": 220,
+   "kind": "text",
+   "text": "━━━"
+  },
+  {
+   "i": 221,
+   "kind": "text",
+   "text": "Agent 2: 100-Article SEO Content Engine 💰"
+  },
+  {
+   "i": 222,
+   "kind": "text",
+   "text": "The job: build a content business while you sleep."
+  },
+  {
+   "i": 223,
+   "kind": "text",
+   "text": "This is how you build a content moat in 2026."
+  },
+  {
+   "i": 224,
+   "kind": "text",
+   "text": "Give the agent:"
+  },
+  {
+   "i": 225,
+   "kind": "text",
+   "text": "→ A list of 100 keyword targets"
+  },
+  {
+   "i": 226,
+   "kind": "text",
+   "text": "→ A content brief template"
+  },
+  {
+   "i": 227,
+   "kind": "text",
+   "text": "→ Your site's writing style guide"
+  },
+  {
+   "i": 228,
+   "kind": "text",
+   "text": "→ An SEO rubric (target keyword density, word count, headings structure)"
+  },
+  {
+   "i": 229,
+   "kind": "text",
+   "text": "The loop:"
+  },
+  {
+   "i": 230,
+   "kind": "text",
+   "text": "For each keyword:\n  → Research top 5 ranking pages\n  → Generate article outline\n  → Write full draft\n  → Verifier grades against SEO rubric\n  → Fix gaps until rubric passes\n  → Save to /articles/[slug].md\n  → Move to next keyword"
+  },
+  {
+   "i": 231,
+   "kind": "text",
+   "text": "Result: 100 SEO-optimized articles."
+  },
+  {
+   "i": 232,
+   "kind": "text",
+   "text": "Realistic timeline: 6-8 hours running overnight."
+  },
+  {
+   "i": 233,
+   "kind": "text",
+   "text": "Cost estimate (routed): $15-25 for the full batch."
+  },
+  {
+   "i": 234,
+   "kind": "text",
+   "text": "A content agency charges $150-500 per article."
+  },
+  {
+   "i": 235,
+   "kind": "text",
+   "text": "This agent replaces $15,000-50,000 in content spend."
+  },
+  {
+   "i": 236,
+   "kind": "text",
+   "text": "━━━"
+  },
+  {
+   "i": 237,
+   "kind": "text",
+   "text": "Agent 3: Free Tool Builder for SEO Traffic 💰"
+  },
+  {
+   "i": 238,
+   "kind": "text",
+   "text": "The job: build 50 free utility tools that rank on Google."
+  },
+  {
+   "i": 239,
+   "kind": "text",
+   "text": "Free calculators and tools get insane organic traffic."
+  },
+  {
+   "i": 240,
+   "kind": "text",
+   "text": "Mortgage calculator. BMI calculator. Readability scorer. Invoice generator."
+  },
+  {
+   "i": 241,
+   "kind": "text",
+   "text": "Give the agent:"
+  },
+  {
+   "i": 242,
+   "kind": "text",
+   "text": "→ A list of tool ideas (mortgage calculator, tax estimator, etc.)"
+  },
+  {
+   "i": 243,
+   "kind": "text",
+   "text": "→ A Next.js component template"
+  },
+  {
+   "i": 244,
+   "kind": "text",
+   "text": "→ SEO requirements (meta tags, schema markup, page structure)"
+  },
+  {
+   "i": 245,
+   "kind": "text",
+   "text": "→ A working rubric (renders correctly, calculation is accurate, mobile responsive)"
+  },
+  {
+   "i": 246,
+   "kind": "text",
+   "text": "The loop:"
+  },
+  {
+   "i": 247,
+   "kind": "text",
+   "text": "For each tool idea:\n  → Generate React component with calculation logic\n  → Write SEO-optimized page copy\n  → Verifier tests: does calculation work? Is mobile responsive?\n  → Fix until passes\n  → Save to /tools/[slug]/page.tsx\n  → Move to next tool"
+  },
+  {
+   "i": 248,
+   "kind": "text",
+   "text": "Result: 50 working, SEO-optimized free tools."
+  },
+  {
+   "i": 249,
+   "kind": "text",
+   "text": "Each tool can rank for long-tail keywords."
+  },
+  {
+   "i": 250,
+   "kind": "text",
+   "text": "\"Free mortgage calculator\" → thousands of monthly searches."
+  },
+  {
+   "i": 251,
+   "kind": "text",
+   "text": "One good tool page = passive traffic forever."
+  },
+  {
+   "i": 252,
+   "kind": "text",
+   "text": "━━━"
+  },
+  {
+   "i": 253,
+   "kind": "text",
+   "text": "Agent 4: Bug-Fixing Agent (Runs Overnight)"
+  },
+  {
+   "i": 254,
+   "kind": "text",
+   "text": "The job: clear your entire backlog of known bugs."
+  },
+  {
+   "i": 255,
+   "kind": "text",
+   "text": "Give it:"
+  },
+  {
+   "i": 256,
+   "kind": "text",
+   "text": "→ A list of GitHub issues labeled \"bug\""
+  },
+  {
+   "i": 257,
+   "kind": "text",
+   "text": "→ Access to the codebase"
+  },
+  {
+   "i": 258,
+   "kind": "text",
+   "text": "→ The test suite"
+  },
+  {
+   "i": 259,
+   "kind": "text",
+   "text": "It works through them one by one."
+  },
+  {
+   "i": 260,
+   "kind": "text",
+   "text": "Each bug follows the full loop:"
+  },
+  {
+   "i": 261,
+   "kind": "text",
+   "text": "Read issue\n→ Explore relevant code\n→ Diagnose root cause\n→ Write fix\n→ Run tests\n→ Verifier grades\n→ Commit if pass, retry if fail\n→ Next bug"
+  },
+  {
+   "i": 262,
+   "kind": "text",
+   "text": "The memory system means it learns as it goes."
+  },
+  {
+   "i": 263,
+   "kind": "text",
+   "text": "Bug 15 benefits from everything learned fixing bugs 1-14."
+  },
+  {
+   "i": 264,
+   "kind": "text",
+   "text": "━━━"
+  },
+  {
+   "i": 265,
+   "kind": "text",
+   "text": "Agent 5: Lead Research Agent"
+  },
+  {
+   "i": 266,
+   "kind": "text",
+   "text": "The job: find, qualify, and profile 500 potential clients."
+  },
+  {
+   "i": 267,
+   "kind": "text",
+   "text": "Give it:"
+  },
+  {
+   "i": 268,
+   "kind": "text",
+   "text": "→ Your ideal customer profile"
+  },
+  {
+   "i": 269,
+   "kind": "text",
+   "text": "→ A list of cities or industries to target"
+  },
+  {
+   "i": 270,
+   "kind": "text",
+   "text": "→ A qualification rubric (revenue range, team size, web presence score)"
+  },
+  {
+   "i": 271,
+   "kind": "text",
+   "text": "The loop:"
+  },
+  {
+   "i": 272,
+   "kind": "text",
+   "text": "Search Google Maps / LinkedIn for businesses\n→ Pull basic info\n→ Visit their website\n→ Score against qualification rubric\n→ If qualified: research contact info, write personalized outreach angle\n→ Save to leads.csv\n→ Continue to next"
+  },
+  {
+   "i": 273,
+   "kind": "text",
+   "text": "Result: 500 qualified leads with personalized context."
+  },
+  {
+   "i": 274,
+   "kind": "text",
+   "text": "A sales team does this manually in 2 weeks."
+  },
+  {
+   "i": 275,
+   "kind": "text",
+   "text": "The agent does it in 4 hours."
+  },
+  {
+   "i": 277,
+   "kind": "text",
+   "text": "## CLOSING"
+  },
+  {
+   "i": 278,
+   "kind": "text",
+   "text": "The Shift: From Prompt Engineering to Loop Engineering"
+  },
+  {
+   "i": 279,
+   "kind": "text",
+   "text": "Most people are still asking AI better questions."
+  },
+  {
+   "i": 280,
+   "kind": "text",
+   "text": "The people building real leverage are designing better loops."
+  },
+  {
+   "i": 281,
+   "kind": "text",
+   "text": "The difference:"
+  },
+  {
+   "i": 282,
+   "kind": "text",
+   "text": "→ Prompt engineering: get a better answer"
+  },
+  {
+   "i": 283,
+   "kind": "text",
+   "text": "→ Loop engineering: get a finished outcome"
+  },
+  {
+   "i": 284,
+   "kind": "text",
+   "text": "Fable 5 is interesting not because it answers better."
+  },
+  {
+   "i": 285,
+   "kind": "text",
+   "text": "It is interesting because it stays inside the loop long enough to finish."
+  },
+  {
+   "i": 286,
+   "kind": "text",
+   "text": "Here is what the full architecture looks like:"
+  },
+  {
+   "i": 287,
+   "kind": "text",
+   "text": "> GOAL (clear. testable. specific.)\n↓\nWORKER AGENT (Fable 5 for judgment, cheap models for labor)\n↓\nFEEDBACK (tests, API errors, verifier gaps)\n↓\nSELF-CORRECT (diagnose before retrying)\n↓\nVERIFIER AGENT (separate context, rubric-based)\n↓\nMEMORY (distill every run into rules)\n↓\nSTOP only when verified done"
+  },
+  {
+   "i": 288,
+   "kind": "text",
+   "text": "This is the system."
+  },
+  {
+   "i": 289,
+   "kind": "text",
+   "text": "Not a prompt."
+  },
+  {
+   "i": 290,
+   "kind": "text",
+   "text": "A system."
+  },
+  {
+   "i": 291,
+   "kind": "text",
+   "text": "Build it once."
+  },
+  {
+   "i": 292,
+   "kind": "text",
+   "text": "It runs while you sleep."
+  },
+  {
+   "i": 294,
+   "kind": "text",
+   "text": "If this was useful:"
+  },
+  {
+   "i": 295,
+   "kind": "text",
+   "text": "→ Repost to share it with your network"
+  },
+  {
+   "i": 296,
+   "kind": "text",
+   "text": "→ Follow @sairahul1 for more breakdowns like this"
+  },
+  {
+   "i": 297,
+   "kind": "text",
+   "text": "→ The 100-article content agent and 100 free tools agent is worth building this weekend"
+  },
+  {
+   "i": 298,
+   "kind": "text",
+   "text": "I write about AI, building products, and systems that work while you sleep."
+  }
+ ]
+}

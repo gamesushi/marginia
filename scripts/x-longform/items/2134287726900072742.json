@@ -1,0 +1,346 @@
+{
+ "id": "2134287726900072742",
+ "title": "I Open-Sourced an Isometric Pixel Scene Skill: Build a Playable Pixel Worlds with Nano Banana 3",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "If you are anything like me, you grew up falling in love with cozy, hand-crafted 2D isometric pixel worlds—sunlight pouring into a wooden atrium library, ocean breeze drifting past a seaside vinyl café, a glowing lantern-lit magic tavern tucked in the forest, a woodland waterfall bridge, or a bustling coastal high street—yet you are not a professional pixel artist who can hand-pixel an entire game world from scratch."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Today, I am open-sourcing the complete AI Agent Skill we have been battle-testing to make this possible for anyone with Nano Banana 3:"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "- Isometric Pixel Scene Skill (nb3-pixel-scene-craft): [https://github.com/cayden970207/nb3-pixel-scene-craft](https://github.com/cayden970207/nb3-pixel-scene-craft)"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "- ☕ Pixel Barista Hub (All our open-source pixel skills organized by use case): [https://github.com/cayden970207/pixel-barista](https://github.com/cayden970207/pixel-barista)"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "- License: Samples & starter assets CC0-1.0 (Public Domain, free for commercial use) + all scripts & docs MIT"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "- Works Everywhere: Antigravity / Claude Code / Cursor / Codex — supports both Auto API and Zero-API Web Relay (drag-and-drop with Gemini / Google Flow web)"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "## Before We Dive In: Two Things I Want to Say Clearly"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "1. This skill is definitely not perfect—but it fulfills a dream for pixel-art lovers who can’t draw.\nThis is not a magic one-click AAA game button. You will still hit occasional generation quirks, fine-tuning passes, and edge cases on complex structures. But for players and indie builders like me who deeply love pixel art without the drawing skills to craft a whole isometric scene by hand, pairing AI and Nano Banana 3 with a disciplined engineering pipeline finally lets us bring the pixel worlds in our heads to life—and actually walk inside them."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "2. This is NOT about AI replacing human artists—human artists remain the soul of games.\nI want to be 100% clear on this: we did not build this skill to claim \"AI is so powerful that human artists are obsolete.\" Quite the opposite. The deeper we went into pixel craftsmanship, the clearer it became that human pixel artists are, and will always remain, the soul of games. The warmth, restraint, readability, and storytelling that make a world unforgettable come from human artistry. All we can do is follow in their footsteps and learn. In fact, building this workflow involved closely studying and taking inspiration from outstanding pixel-art works—carefully reverse-engineering 1px structural outlines, 3–4 tone color clusters, low-contrast ground paving, and layered depth—to craft a repeatable process."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "## 1. Why Naive AI Prompts Always Fail on Pixel Scenes"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "If you have ever pasted a 300-word prompt into an image generator asking for \"a cozy 2:1 isometric pixel art café or town,\" you have almost certainly hit these 4 walls:"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "1. Blurry \"Pixel Soup\": Cramming an entire 640×360 or 960×540 map into one 1344×756 generation leaves only 1.4×–2.1× real pixels per logical pixel, causing AI to fall back to smudgy airbrush mist and volumetric fog."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "1. Broken Perspective & Scale: Crooked walls, warped stairs, and furniture that looks either giant or tiny next to your 64×64 character sprite."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "1. Unplayable Flat Images: No walkability grid, no 2.5D depth occlusion (characters can’t walk behind tables, bookshelves, or trees), and no seat anchors."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "1. Blurry Re-Feeds: Asking AI to swap one table or counter blurs the whole floor after just two edits."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "To solve all 4 problems cleanly, we broke scene production into 5 visual, verifiable engineering stages. Let’s walk through the entire concept using our real test worlds: the Atrium Library, Zero-Blender 3D Greybox, Morning Cascade, Maple Magic Tavern, Coastal Vinyl Café, and our ongoing Pixel Valley High Street."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "## 2. The Full Pipeline: From 3D Greybox to a Playable 2.5D Pixel World"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Stage 0 · Lock Structure with a 3D Greybox (From Atrium Library to Zero-Blender Three.js)"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "The core philosophy is simple: let a 3D orthographic greybox lock 100% of perspective, proportions, and scale; let Nano Banana 3 focus purely on pixel craft, material texture, and warm lighting."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Look at our early Atrium Library test—on the left is a clean 2:1 orthographic 3D blockout locking the split-level stairs, curved bookshelves, and central courtyard tree; on the right is the final warm-oak pixel art rendered directly over it:"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Locking the greybox first eliminates crooked walls and broken stairs immediately. But we immediately asked: what if a player or solo dev doesn’t know how to use Blender?"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "So we eliminated the Blender barrier completely. The skill ships a Zero-Blender Parametric Three.js 7-Pass Exporter (scripts/threejs_7pass_template.html). You describe the layout to your Agent, and code builds an exact 30.0° 2:1 isometric 3D scene that exports 6 production layers in one click—before spending a single AI generation:"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "1. Clean Plate Greybox: Pure empty architecture and floors with zero replaceable furniture."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "1. Storybook Color Blockout: Warm sunlit highlights and cool plum/indigo shadows (killing muddy AI brown up front)."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "1. Zero-AA Prop IDs: Crisp flat RGB masks for every swappable furniture group."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "1. Foreground Top-Overlay RGBA: Beams, archways, and railings exported separately so characters never clip."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "1. 16-Bit Depth Map (Depth16) + Auto Raycast Walk Nav Grid: Ready for Godot 4, Unity, Phaser 3, or HTML5 Canvas2D."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "1. 1:1 Character Scale Check: Verifying your 57–58px character against doorways and counters before painting pixel #1."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Here is that exact Zero-Blender Three.js multi-pass export in action on our Maple Magic Tavern:"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Notice how the scene already has walkable navigation, 17 seat anchors, and pixel-accurate 2.5D depth occlusion before we generate a single pixel of art."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Stage 1 · Lock Your Style DNA with a C0 Pilot Tile (Zero Wasted Credits)"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Before painting an entire map, the skill enforces a Pilot Gate: your Agent crops ONE material-rich 256×144 center tile (C0), upscales it to 5.25× (1344×756 / 2K), paints it with Nano Banana 3, downsamples cleanly back to 256×144, and previews it at 300% alongside a 1:1 character sprite. Only after you approve the brushwork, palette, and 1px outline weight does the pipeline expand to the rest of the map."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Stage 2 · 5.25× Overlapping Domino Expansion + DP Restitch + V5.2 Seam-Bridge"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Whether you are building a fast 640×360 starter scene (9 tiles), a 960×540 hub (24–25 tiles), or a multi-screen 1280×720+ street, scripts/domino_v52.py radiates outward from C0 like dominoes—always painting at true 5.25× block scale and always using your own locked C0 as the Craft Twin so the entire world looks drawn by one studio."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "During blind testing, we caught a sneaky issue: even when adjacent tiles align to (0, 0) with low color error, slight border compression in the outer 12px can leave subtle straight horizon lines. So we built a 3-part fix right into domino_v52.py: 12px eroded-margin protection, Dynamic Programming minimum-energy seam restitching, and a 32px straight-line seam scanner + surgical Seam-Bridge that erases any tile edge without touching the rest of the canvas."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Here is a completely different art style—our Zero-Blender Morning Cascade painterly-woodland exterior—plus a 400% microscopy Before vs. After proof of V5.2 Seam-Bridge erasing a horizontal grass/rock seam (gradient ratio 2.893 → 1.063):"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Stage 3 · Frozen Read-Only Clean Plate + 5.25× Lossless Prop Layers (Tavern & Vinyl Café)"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Once we solved sharpness and seamless stitching, one big problem remained: how do you upgrade or swap furniture without blurring the floor?"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Our answer is a Zero-Re-Feed Read-Only Clean Plate. On our Maple Magic Tavern, we first stitched 25 overlapping 5.25× tiles into a completely empty room (Clean Plate) and locked it Read-Only with SHA-256. Every furniture zone—alchemy cauldron, potion bar, dining tables, giant mushrooms—was forged separately at pure 5.25× Point scale and extracted as tight binary-alpha layers (alpha ∈ {0, 255}, MAE = 0.000000). Floors, rugs, and magic circles suffer zero pixel damage:"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "We also pushed this exact lossless 5.25× layer architecture to a multi-screen 1920×1280 Coastal Vinyl Café—complete with a weeping sakura atrium, vinyl record listening lounge, curved pastry vitrine, sunken seating pit, and 2F brass porthole mezzanine—running live in HTML5 Canvas2D where characters walk, sit, chat, and listen to lo-fi vinyl:"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Stage 4 · Character-to-Scene Brushwork Harmony & Living 2.5D Exports"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "A scene only feels truly alive when your characters share the exact same brushwork and scale. By passing a 5.25× crop of your finished scene as a Craft Twin, your sprites blend naturally into BOTH crisp 1px Storybook-Ink interiors and soft Painterly-Pixel woodland exteriors—then pair cleanly with stepped 7/9 FPS pixel water and Godot 4 / Unity / Phaser 3 / Canvas2D exports:"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "## 3. Pushing Scale Further: Building an Entire Connected Pixel Street (\"Pixel Valley\")"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "To stress-test this skill beyond single interiors, we are currently building an entire 2,368×720 double-camera coastal high street (Pixel Valley) using the exact same Zero-Blender pipeline."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "In Stage 0, our Three.js exporter locks two connected 1280×720 cameras (Promenade + Canal Lane) in one shared coordinate system with 0.000px cross-camera drift—featuring 5 original shopfronts (a copper-domed boutique, striped patisserie, violin luthier, waterfront tackle pier, and wisteria conservatory):"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "After running 5.25× Domino reforging, DP restitching, cool-grey limestone plaza calibration (ready for real-time morning/sunset/night lighting), and dropping 5 crisp 1:1 hand-pixeled 2.5D street trees onto empty tree pits, here is our latest Street 1 Promenade (1280×720) build—complete with a red vintage food truck, cobblestone square, and harbor pier:"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "## 4. 30-Second Quickstart & The ☕ Pixel Barista Hub"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "The full isometric scene skill is open-source in nb3-pixel-scene-craft and installs in one line for Antigravity, Claude Code, Cursor, or Codex:"
+  },
+  {
+   "i": 59,
+   "kind": "markdown",
+   "text": "```\n# Universal one-line install (Antigravity / Claude Code / Cursor / Codex)\nnpx skills add cayden970207/nb3-pixel-scene-craft\n\n# Or Antigravity global skill\ngit clone https://github.com/cayden970207/nb3-pixel-scene-craft.git ~/.gemini/config/skills/nb3-pixel-scene-craft\n\n# Or project-local (.agents/skills/)\ngit clone https://github.com/cayden970207/nb3-pixel-scene-craft.git ./.agents/skills/nb3-pixel-scene-craft\n```"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Inside, you get 3 clean modes—all supporting both Auto API and Zero-API Web Relay (your Agent prepares exact 1344×756 guides and prompts for Gemini / Google Flow web, then automatically extracts, aligns, restitches, and audits your downloads):"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "- Mode A (3D Greybox → 5.25× Pixel Scene, Recommended): Start small with a fast 640×360 (9-tile) scene from Three.js / Blender / SketchUp, lock C0, then scale up to full interiors or multi-zone streets."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "- Mode B (Pure-2D Worldview Reskin): Zero 3D modeling—transform a 640×360 isometric layout into a brand-new worldview via 3×3 overlapping 5.25× Domino tiles."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "- Mode C (Zero-Re-Feed Lossless Prop Patching): Keep your master map Read-Only and upgrade furniture or fix micro-details via binary-alpha 5.25× patches (MAE = 0.000000)."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "☕ Meet \"Pixel Barista\" — Our Curated Pixel-Art Skill Hub:\nBecause building a real pixel game takes more than just maps, we created a central hub repo called [Pixel Barista](https://github.com/cayden970207/pixel-barista) where every pixel-craft skill is neatly categorized by what you need—whenever you need a specific pixel scene, character, or water layer, head straight there to browse and install:"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "- 🏛️[ nb3-pixel-scene-craf](https://github.com/cayden970207/nb3-pixel-scene-craft)t: This 5.25× isometric scene pipeline (3D Greybox → Pixel Art, Pure-2D Reskin, Lossless Prop Patching)."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "- 🎨[ nb3-pixel-character-craf](https://github.com/cayden970207/nb3-pixel-character-craft)t: Character & quadruped pet spritesheets (iso8 / topdown4 / side2 / quad_iso8 + CC0 IK mannequins & 14 NPC actions)."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "- 🌊[ pixel-water-and-25d-layer](https://github.com/cayden970207/pixel-water-and-25d-layers)s: Stepped 7/9 FPS pixel water shaders (ocean, waterfall, creek, pond) + SDF walk/elevation & 2.5D depth for Godot 4 & Web."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "## 5. Honest About Imperfections — And What We Are Building Next"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "To be completely transparent: this skill still has rough edges and imperfections."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "- Large multi-screen maps (like 1920×1280 cafés or full city streets) require many 5.25× tiles, which takes patience if you are using Zero-API web relay mode."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "- Complex overlapping micro-details (like glass railings behind dense plants or tiny props) can occasionally need a local re-roll or surgical patch."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "- We are still actively stress-testing blind runs across different AI agents and tightening automation."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "We will keep iterating and improving this open-source pipeline—and under the Pixel Barista umbrella, we plan to expand beyond isometric scenes to cover more beloved pixel perspectives and styles:"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "- Continuing to refine 2:1 Isometric scenes & multi-zone streets for even faster, cleaner builds;"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "- Adding Top-Down (3/4 RPG) pixel scene skills next, reusing our seamless stitching, lossless layers, and pixel water foundations;"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "- Adding more original art styles, companions/mounts, and multi-frame pixel FX—all organized cleanly inside Pixel Barista."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Once again, huge respect to every human pixel artist out there—you are the soul of pixel-art games, and we are simply learning from your craft out of pure love for the medium. If you love pixel worlds too, feel free to drop a Star on GitHub, try it out, and share your creations, edge cases, or the next pixel style you’d love to see us support!"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "👉 Isometric Pixel Scene Skill (nb3-pixel-scene-craft):[ https://github.com/cayden970207/nb3-pixel-scene-craf](https://github.com/cayden970207/nb3-pixel-scene-craft)t\n☕ All Pixel Skills Hub (Pixel Barista):[ https://github.com/cayden970207/pixel-barist](https://github.com/cayden970207/pixel-barista)a"
+  }
+ ]
+}

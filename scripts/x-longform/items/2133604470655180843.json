@@ -1,0 +1,201 @@
+{
+ "id": "2133604470655180843",
+ "title": "7 practical ways to review massive agent-generated PRs",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Agent loops can generate thousands of lines of code in minutes, turning a routine coding session into a 10,000-line or 200,000-line pull request. Reading every line sequentially from top to bottom does not scale when the volume of generated code outpaces human attention."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Small PRs are still the best engineering practice. Before you review a massive PR, verify that it actually needs to be that large. Ask whether it can be split into smaller PRs or rewritten with less code to solve the same problem."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "When a large PR is unavoidable, you can slice your review across seven targeted layers using interactive and multimodal workflows with Gemini."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "To make this concrete, this guide walks through a workflow used on a real 11,000-line, 24-file pull request for the [open-source repo-walkthrough tool.](https://github.com/GoogleCloudPlatform/devrel-demos/pull/1567)"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "By: @ykdojo, Senior Developer Relations Engineer, Google Cloud"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "## 1. Run automatic one-shot AI code review with severity voting"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Start with automated triage before you open a single file. If your repository has an automated AI reviewer, let it post initial comments tagged with risk or severity levels."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "For high-volume codebases, a single reviewer often produces too much noise. A stronger pattern is running multiple AI reviewers in parallel and having them vote on severity, so only issues that multiple reviewers agree on get flagged in your PR thread."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "## 2. Interrogate the diff with interactive code review"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "One-shot comments catch surface bugs, but they don’t build your mental model of how a change works. Instead of passively scrolling through 24 files, open the PR in with your coding agent (like Antigravity) and review it interactively."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Ask targeted questions directly against the diff and follow up when an answer feels incomplete:"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Example prompts:"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "> \"Summarize how this PR changes the data flow across the modified modules.\"\n\n\"Why is this state transition guaranteed to be true here?\"\n\n\"Can this function be simplified without changing behavior?\"\n\nPairing direct questions with a traditional side-by-side diff lets you jump straight into the riskiest modules while skipping boilerplate."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "## 3. Audit test coverage through TESTING.md"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Reading dozens of generated test files line by line slows down reviews. Instead, have your AI assistant generate a TESTING.md file that summarizes every test suite run in the PR, what behaviors each suite verifies, and how the tests were executed."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Review TESTING.md first to check for missing edge cases or mocked-out assertions. Once you spot a questionable test scenario, open that specific test file directly to inspect the implementation. You can view an example in [TESTING.md](https://github.com/GoogleCloudPlatform/devrel-demos/blob/main/agents/repo-walkthrough/TESTING.md)."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "## 4. Inspect system structure with repo-walkthrough"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Passing unit tests does not guarantee clean architecture. To check whether a large PR introduces awkwardness in the architecture, inspect the codebase structure visually."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "The open-source [repo-walkthrough](https://github.com/GoogleCloudPlatform/devrel-demos/tree/main/agents/repo-walkthrough) tool turns a repository or PR diff into an interactive graph and video walkthrough. You can click through nodes to trace how files connect or watch the generated walkthrough to get a fast architectural overview before signing off."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "## 5. Catch UI regressions with automated visual QA checks"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "For web applications, code diffs rarely reveal layout bugs like overlapping buttons, clipped containers, or low-contrast text. Manual click-testing across multiple viewports is slow and easy to skip."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Automate this layer by running your web app simultaneously across three viewports like your phone, tablet, and laptop."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Have Gemini sub-agents inspect all three viewports in parallel using both screenshots and video recordings. A coordinator agent can then collect the findings, filter out false positives, and report only actionable UI defects back to you."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "## 6. Reduce reading fatigue with audio review"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "After staring at diffs and PR notes for hours, everything starts to blur and you end up skimming. Instead, use audio instead by converting long text into an audio-review webpage that pairs each paragraph with audio playback and a completion checkbox."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "If you’re more of a podcast or audio person, this format might help you catch logical gaps that you could miss when reviewing just pure text."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "## 7. Run a final reliability, simplicity, and security pass"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Once the architecture, tests, and UI look solid, do one last pass to make sure the code is as clean and reliable as it needs to be."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "You can do this by prompting your AI assistant to:"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "- Simplify over-engineered code"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "- Remove dead code and unused imports"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "- Generate tests with varied data types for data-intensive pipelines"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "I think of code review like eating a watermelon. It used to be that you could eat the whole watermelon because PRs used to be small. But with a large PR, the best you can do is slice it in different ways"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "## Don't give up on reviewing large PRs. Try it for yourself:"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Try this approach to slice massive PRs in different ways, rather than reading them from a single angle. Instead of looking at a PR as one giant black box, think of it as a set of smaller components. Start by checking how those components connect, then use your AI assistant to dig into any part you're unsure about."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "This way, even with a 10,000-line PR, you can get a solid understanding before you merge it into production."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "You can inspect the real PR used in this workflow and run the open-source walkthrough tool on your own repositories:"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "- [Explore the open-source skill](https://github.com/GoogleCloudPlatform/devrel-demos/tree/main/agents/repo-walkthrough)"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "- [Inspect the example 11,000-line PR](https://github.com/GoogleCloudPlatform/devrel-demos/pull/1567)"
+  }
+ ]
+}

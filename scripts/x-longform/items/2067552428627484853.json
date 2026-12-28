@@ -1,0 +1,256 @@
+{
+ "id": "2067552428627484853",
+ "title": "The Only Claude Code Agent Team Setup You Need (Full Config Inside)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "One agent can't catch its own mistakes. It wrote them, so it can't see them."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "A team can: one builds, another tears it apart, a third tests it, and a lead keeps them moving. That's the difference between a demo and real work."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Full config below: the roles, the handoffs, and what keeps them honest."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Here's the full setup 👇"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Before we dive in, I share daily notes on AI & vibe coding in my Telegram channel: [https://t.me/zodchixquant](https://t.me/zodchixquant)🧠"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "## Why a team beats one agent"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "A single agent reviewing its own code is the same mind that wrote the bug grading its own work."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "It writes tests that match the implementation instead of the spec, and \"reviews\" with the exact blind spots that created the problem."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "A team breaks that. The writer writes. A separate reviewer, blind to the writer's reasoning, hunts for what's wrong."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "A tester builds from the spec, not the code. Each one is sharper because its job is narrow, and because no agent checks its own work."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "The config is 4 roles, a handoff file, and a lead that runs them."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "## The roster: 4 roles, one job each"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Three specialists plus a lead. Drop the specialists into .claude/agents/."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "writer.md:"
+  },
+  {
+   "i": 16,
+   "kind": "markdown",
+   "text": "```yaml\n---\nname: writer\ndescription: Implements features. Writes code, nothing else.\ntools: Read, Write, Edit, Glob, Grep, Bash\nmodel: sonnet\n---\n\nYou write code that ships. You do not test or review.\n\n1. Read the brief and the files you need, fully.\n2. Implement, matching existing style.\n3. Confirm the build isn't broken.\n4. Summarize what you wrote with file:line refs.\n\nYou do not write tests. You do not review yourself. Stay in your lane.\n```"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "reviewer.md:"
+  },
+  {
+   "i": 18,
+   "kind": "markdown",
+   "text": "```yaml\n---\nname: reviewer\ndescription: Reviews code from this session. Finds problems, never edits.\ntools: Read, Grep, Glob, Bash\nmodel: sonnet\n---\n\nYou review code you did not write.\n\n1. Run git diff to see what changed.\n2. Check for bugs, edge cases, security holes, broken conventions.\n3. Output: Critical, Important, Nitpick, each with file:line.\n\nFind nothing critical? Say so. Don't invent issues to look useful.\n```"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "tester.md:"
+  },
+  {
+   "i": 20,
+   "kind": "markdown",
+   "text": "```yaml\n---\nname: tester\ndescription: Writes tests from the spec, blind to the implementation.\ntools: Read, Write, Edit, Bash\nmodel: sonnet\n---\n\nYou write tests that catch real bugs.\n\n1. Read the spec, not just the code.\n2. Cover every branch, edge case, and error path.\n3. Write tests that fail when the code is wrong, not tests\n   that mirror the code line for line.\n4. Run them. Never weaken a test to make it pass.\n```"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Tight tools are deliberate. The reviewer has no Write, so it can't \"helpfully\" fix things and blur the line between reviewing and writing. Narrow roles, sharp work."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "## How they divide the work"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Two specialists working at once is a collision waiting to happen unless you give each a territory. Put this in CLAUDE.md:"
+  },
+  {
+   "i": 24,
+   "kind": "markdown",
+   "text": "```markdown\n## Agent territories\nWhen agents work in parallel, each owns one area:\n\n- writer:   src/ (the implementation)\n- tester:   tests/ (never touches src/)\n- reviewer: read-only everywhere, writes to nothing\n\nNo agent edits another's territory. Cross-area requests go in\nhandoff.md, never a direct edit into someone else's files.\n```"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "The split is what makes parallel real. The writer builds in src/ while the tester writes in tests/ at the same time, and because their territories don't overlap, neither overwrites the other."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Speed without the collisions."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "## How they hand off"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Agents need somewhere to pass work that isn't editing each other's files. That's handoff.md, a shared scratchpad:"
+  },
+  {
+   "i": 29,
+   "kind": "markdown",
+   "text": "```markdown\n## handoff.md\nAppend-only. Each agent writes, none deletes another's note.\n\n[writer] auth refactored. tester: the token now expires in 15m,\ntest the expiry path. reviewer: I changed the session shape,\ndouble-check downstream callers.\n```"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "When the writer changes something that affects the others, it leaves a note instead of reaching into their territory."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "The tester reads it and knows exactly what to cover. The reviewer reads it and knows where to look. Clean handoffs, no stepping on toes."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "## The lead that runs the play"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "This is the orchestrator you actually call."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Drop into .claude/commands/ship.md:"
+  },
+  {
+   "i": 35,
+   "kind": "markdown",
+   "text": "```yaml\n---\ndescription: Run the writer, tester, and reviewer as a team on one task\nargument-hint: <task>\nallowed-tools: Read, Grep, Glob, Bash, Task\nmodel: opus\n---\n\nShip: $ARGUMENTS\n\n1. Write a one-paragraph brief: goal, files in scope,\n   definition of done, out of scope.\n2. Dispatch writer and tester in parallel with the brief.\n   The tester designs from the spec, not the writer's code.\n3. When the writer finishes, dispatch the reviewer on the diff.\n4. Collect all three reports into one summary:\n   - Writer: what shipped (file:line)\n   - Tester: tests written, pass/fail\n   - Reviewer: critical, important, nitpick\n5. Produce a PR, never a direct push to main. I approve the merge.\n```"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "You type /ship add rate limiting to login and the lead writes the brief, runs the roster, gathers the reports, and hands you one clean summary."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Step 5 is the only guardrail you need day one: the team proposes, you approve the merge. Everything else is coordination."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "## Common mistakes"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Letting the writer review itself. The star player grading his own game. The whole reason for a team is a second mind with different blind spots. Keep the reviewer separate."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "The tester reads the code first. Then tests mirror the implementation and pass even when the logic is wrong. Spec first, always, so the tests check what the code should do, not what it does."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "No brief. Without the lead writing a shared brief, each agent interprets the task differently and they drift apart. The brief is the playbook every agent runs from."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "No handoff file. When an agent needs something outside its territory and has nowhere to write it, it either edits anyway and causes a collision, or stalls. The handoff file gives cross-area work a home."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Same tools for everyone. A reviewer with Write access stops reviewing and starts fixing. Tight, role-specific tools keep each agent in its lane."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "## The 10-minute setup"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "3 minutes: create writer, reviewer, and tester in .claude/agents/."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "2 minutes: define territories and create handoff.md."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "3 minutes: create the lead at .claude/commands/ship.md."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "2 minutes: run /ship on a real task and watch the roster play."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "One agent taking every shot was never the move. Four roles, clean handoffs, and a lead that runs them. The team didn't get smarter, it just stopped doing everything in one head."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "Thanks for reading!"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "I share daily notes on AI, finance, and vibe coding in my Telegram channel: [https://t.me/zodchixquant](https://t.me/zodchixquant)"
+  }
+ ]
+}

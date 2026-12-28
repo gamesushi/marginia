@@ -1,0 +1,451 @@
+{
+ "id": "2053042131111927976",
+ "title": "15 Claude Code Settings Most Developers Never Touch (And Why They Should)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Anthropic silently lowered Claude Code's thinking effort from high to medium in March 2026."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Most people noticed Claude \"getting worse\" but blamed the model. It wasn't the model. It was two default settings that changed without announcement."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "These are just 2 of 15 settings most developers have never touched. \n\nSave the full list to be ahead of everyone 👇"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Before we dive in, I share daily notes on AI & vibe coding in my Telegram channel: https://t.me/zodchixquant🧠"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "## 1. Effort level (the biggest one)"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Problem: Default effort was lowered from high to medium in March 2026. Claude thinks less, writes worse code, makes fewer tool calls, adds fewer comments."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Fix:"
+  },
+  {
+   "i": 8,
+   "kind": "markdown",
+   "text": "```\n/effort high\n\n```"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Or permanently in your shell config:"
+  },
+  {
+   "i": 10,
+   "kind": "markdown",
+   "text": "```\nexport CLAUDE_CODE_DEFAULT_EFFORT=high\n\n```"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Boris Cherny confirmed this on Hacker News. For serious coding work, high or max restores the pre-February quality."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "## 2. Adaptive thinking"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Problem: Since February 2026, Claude autonomously decides how much to reason per turn. On \"easy\" tasks it barely thinks, even when thinking would catch bugs."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Fix:"
+  },
+  {
+   "i": 15,
+   "kind": "markdown",
+   "text": "```\nexport CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING=1\n\n```"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Forces a fixed reasoning budget every turn instead of letting Claude skip thinking on tasks it considers simple."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "## 3. Default permission mode"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Problem: default mode asks permission for nearly every tool call. One developer counted 47 confirmation prompts in a single morning."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Fix: In settings.json:"
+  },
+  {
+   "i": 20,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"permissions\": {\n    \"defaultMode\": \"acceptEdits\"\n  }\n}\n```"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Six modes exist: default, acceptEdits, plan, auto, dontAsk, bypassPermissions. Use acceptEdits for projects you know. Use plan for unfamiliar repos. Switch mid-session with Shift+Tab."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "## 4. Allow/deny rules"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Problem: Without allow rules, Claude asks permission for npm install, git commit, running tests. Without deny rules, Claude can read .env and .ssh."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Fix:"
+  },
+  {
+   "i": 25,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"permissions\": {\n    \"allow\": [\n      \"Read\", \"Glob\", \"Grep\", \"LS\", \"Edit\",\n      \"Bash(npm run *)\", \"Bash(git status)\", \"Bash(git diff *)\",\n      \"Bash(git add *)\", \"Bash(git commit *)\"\n    ],\n    \"deny\": [\n      \"Read(**/.env*)\", \"Read(**/.ssh/**)\", \"Read(**/.aws/**)\",\n      \"Bash(rm -rf *)\", \"Bash(sudo *)\", \"Bash(git push *)\"\n    ]\n  }\n}\n```"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "## 5. Model switching"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "Problem: Most people use one model for everything. Opus for simple questions costs 5x more than Sonnet."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Fix:"
+  },
+  {
+   "i": 29,
+   "kind": "markdown",
+   "text": "```\n/model sonnet     → daily coding, reviews, tests\n/model opus       → complex refactors, architecture\n/model haiku      → quick questions, formatting\n```"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Switch mid-session. No need to restart. Use Sonnet for 80% of tasks."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "## 6. Compact with custom instructions"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Problem: Default /compact summarizes your conversation generically. Important context gets lost."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Fix:"
+  },
+  {
+   "i": 34,
+   "kind": "markdown",
+   "text": "```\n/compact preserve all architecture decisions, file paths mentioned, and error messages\n```"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Custom instructions tell Claude what to keep when summarizing. Your project-specific context survives compaction."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "## 7. Memory"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Problem: Claude forgets learned patterns between sessions. You re-explain the same project conventions every time."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Fix:"
+  },
+  {
+   "i": 39,
+   "kind": "markdown",
+   "text": "```\n/memory\n\n```"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Check what Claude has auto-learned. Add entries manually:"
+  },
+  {
+   "i": 41,
+   "kind": "markdown",
+   "text": "```\n/memory add \"this project uses pnpm, not npm\"\n/memory add \"auth logic is in src/lib/auth/, never put it in components\"\n```"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Persists at ~/.claude/projects/<project>/memory/."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "## 8. Hooks for auto-formatting"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Problem: Claude writes code, you manually run prettier, then continue. Every edit cycle includes a manual formatting step."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Fix: In settings.json:"
+  },
+  {
+   "i": 46,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"hooks\": {\n    \"PostToolUse\": [\n      {\n        \"matcher\": \"Write(*.ts)\",\n        \"hooks\": [{ \"type\": \"command\", \"command\": \"npx prettier --write $file\" }]\n      }\n    ]\n  }\n}\n```"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Every .ts file auto-formats after Claude writes it."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "## 9. Preprocessing hooks for logs"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Problem: Claude reads a 10,000-line log file. Costs thousands of tokens. Most of it is noise."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Fix:"
+  },
+  {
+   "i": 51,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\n        \"matcher\": \"Bash(cat *log*)\",\n        \"hooks\": [{ \"type\": \"command\", \"command\": \"grep -n 'ERROR\\\\|WARN' $file | head -50\" }]\n      }\n    ]\n  }\n}\n\n```"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Claude sees 50 relevant lines instead of 10,000."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "## 10. Git worktree isolation"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "Problem: Claude edits files in your working branch. One bad refactor and your uncommitted work is mixed with Claude's changes."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Fix:"
+  },
+  {
+   "i": 56,
+   "kind": "markdown",
+   "text": "```\nclaude -w\n\n```"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "Or check the worktree box in settings. Claude works in a separate git worktree. Your main branch stays untouched."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "## 11. Bare mode for speed"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Problem: Claude Code loads all configs, reads CLAUDE.md, scans project on every startup. Takes seconds you don't need for quick questions."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Fix:"
+  },
+  {
+   "i": 61,
+   "kind": "markdown",
+   "text": "```\nclaude --bare\n\n```"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Skips config search, loads minimally. Saves startup time when you start Claude Code dozens of times a day."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "## 12. Budget cap for automation"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Problem: Headless Claude Code in CI/CD can loop indefinitely, burning tokens with nobody watching."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Fix:"
+  },
+  {
+   "i": 66,
+   "kind": "markdown",
+   "text": "```\nclaude -p \"refactor auth module\" --max-budget-usd 5.00\n\n```"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "Stops after $5 spent on that single task."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "## 13. Thinking summaries"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "Problem: The UI shows summarized thinking by default. You think Claude is reasoning less, but it might just be hidden."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Fix:"
+  },
+  {
+   "i": 71,
+   "kind": "markdown",
+   "text": "```\n{\n  \"showThinkingSummaries\": true\n}\n\n```"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Shows full thinking, not summaries. The UI redaction is cosmetic, but seeing the full chain helps you debug when Claude makes wrong decisions."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "## 14. Parallel subagent limits"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "Problem: Agent fan-out spawns too many subagents. 20+ parallel instances burning tokens on a simple task."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Fix: Specify agent count explicitly in your prompt:"
+  },
+  {
+   "i": 76,
+   "kind": "markdown",
+   "text": "```\n\"Spawn exactly 3 subagents: one for style review, one for bug detection, one for security scan. No more.\"\n```"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Or use --max-budget-usd to cap total spend across all agents."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "## 15. MCP server tool counts"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "Problem: MCP servers load 18K+ tokens per turn per server. Most projects connect 5+ servers. That's 90K tokens of overhead before your first prompt."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "Fix:"
+  },
+  {
+   "i": 81,
+   "kind": "markdown",
+   "text": "```\n/mcp\n```"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "Check which servers are connected and how many tools each loads. Remove servers you're not actively using. Each removed server saves thousands of tokens per session."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "## The one-minute setup"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "Copy these 4 lines into your shell config (.zshrc or .bashrc) and reload:"
+  },
+  {
+   "i": 85,
+   "kind": "markdown",
+   "text": "```\nexport CLAUDE_CODE_DEFAULT_EFFORT=high\nexport CLAUDE_CODE_DISABLE_ADAPTIVE_THINKING=1\n```"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "Then update settings.json with permission rules and hooks from this article."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "Two environment variables + one config file. That's the difference between Claude Code working against you and working for you."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "Thanks for reading!"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "I share daily notes on AI, finance, and vibe coding in my Telegram channel: https://t.me/zodchixquant"
+  }
+ ]
+}

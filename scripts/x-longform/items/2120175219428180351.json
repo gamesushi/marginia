@@ -1,0 +1,396 @@
+{
+ "id": "2120175219428180351",
+ "title": "Fable 5.2: The Ultimate Guide (by Anthropic)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "## The ultimate Fable 5.2 masterclass."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "TL;DR: Anthropic just dropped Fable 5.2, along with the official playbook for getting the most out of it. It’s faster, cheaper, and smarter than 5.1. I translated the most important concepts you need to know."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Table of Contents"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "I: Complete Overview\nII: How to Prompt Fable 5.2\nIII: Migrating Your Setup\nIV: Things Worth Knowing"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "## I: High-Level Overview"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "The most important things you need to know about Fable 5.2."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Anthropic is positioning Fable 5.2 for “the most ambitious, open-ended technical work.”"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Think: long-running coding projects, deep research, science, and running teams of agents."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Benchmark overview (biggest increases vs Fable 5.1)"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- Remote Labor Index (real freelance work): 17.9% → 41.3%. More than doubled"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- Robotics (RoboDojo Sim): 27.6% → 64.9%. More than doubled"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "- Business workflows (AutomationBench): 31.4% → 51.4%"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "- Agentic coding (FrontierCode 2.0): 32.4% → 49.1%. Highest of any released model tested"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "- Chart reading (Chartography): 44.8% → 73.4%"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "- Agentic scientific research (Terminal-Bench-Science): 52.6% → 74.6%"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "- Humanity’s Last Exam (with tools): 65.6% → 74.2%"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Pricing"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "TL;DR: Fable 5.2 is 20% cheaper than Fable 5.1, and faster."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "- Input: $10 → $8 per million tokens"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "- Output: $50 → $40 per million tokens"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "- Cache reads: $0.20 per million tokens"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "- Batch processing: half price ($4 / $20)"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "- Fast mode (new): up to 2.5x faster output, at $16 / $80 per million tokens"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Capabilities"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "- Context window: 1M tokens"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "- Max output: 128K tokens"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "- Knowledge cutoff: June 2026"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Main differences from Fable 5.1 (summary)"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "- It’s faster."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "- It’s more efficient."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "- Far fewer false alarms."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "- It communicates more clearly."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "- It’s a big step up outside of code."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "## Prompting Fable 5.2"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Your Fable 5.1 prompts will mostly work, but Fable 5.2 behaves differently in a few important ways. Here’s how to adjust."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "1. Managing effort levels"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "Anthropic’s key insight: most of Fable 5.2’s capability is already present at High. Above that, gains are uneven."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Effort selection matrix"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "- Low: quick back-and-forth."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "- Medium: interactive coding, chat, and everyday knowledge work."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "- High: the default. Hard coding, research, agentic work."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "- xHigh: your hardest long-running coding and agent work."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "- Max: open-ended problems like science and maths."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "2. Finish the Whole Task Prompt"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "On long tasks, Fable 5.2 sometimes stops early: it lists what’s left, offers to continue, or stops at a normal obstacle like a timeout."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "This happens more at Low and Medium effort."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Update your system prompt with this \"finisher\" prompt:"
+  },
+  {
+   "i": 51,
+   "kind": "markdown",
+   "text": "```\nFINISH THE TASK PROMPT\n\nDon't stop while there's still work I asked for. Keep going on\nanything that doesn't depend on my answer.\n\nIf you hit ordinary obstacles (errors, timeouts, empty results,\nfailing tools), diagnose them and work through them: retry, fix\nthe request, or try another tool. Don't stop just to offer to\ncontinue.\n\nIf something is a deliberate blocker (a file marked off-limits,\naccess I've withheld, or a safety guardrail), leave it alone,\ntell me what you found, and look for another safe way to finish.\n\nStill ask before any risky or irreversible action.\n```"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "3. Progress Update Prompt"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Fable 5.2 can go quiet during long runs of tool calls, sometimes starting without saying what it’s doing."
+  },
+  {
+   "i": 54,
+   "kind": "markdown",
+   "text": "```\nPROGRESS UPDATE PROMPT\n\nBefore you start, tell me in one line what you're about to do.\nGive brief updates as you work. Finish with a short recap that\nmakes sense on its own: what you found, what you did, and what's\nnext.\n```"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "4. Clear Reports Prompt"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "After long tasks, the person reading Fable 5.2’s final report usually hasn’t seen any of the work behind it."
+  },
+  {
+   "i": 57,
+   "kind": "markdown",
+   "text": "```\nCLEAR REPORTS PROMPT\n\nWrite for a smart reader who hasn't seen your work. Put the key\npoints first. Use plain words and full sentences, and don't use\nterms you made up during the task. Use bullets only for lists of\nseparate items. Keep it concise, but include the context needed\nto understand it.\n```"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "## Migrating Your Setup"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Four breaking changes to watch:"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "1. Don’t edit conversation history."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "1. Model switching loses reasoning."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "1. Old computer use tool is gone."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "1. Advisor tool needs a matching model."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Migration Prompt"
+  },
+  {
+   "i": 66,
+   "kind": "markdown",
+   "text": "```\nMIGRATION PROMPT\n\nI want to migrate this project from [Fable 5.1 / Opus 5.5 / other]\nto Claude Fable 5.2.\n\nScan the codebase, find every place the model is called, and walk\nme through what needs to change:\n\n- Swap the model ID to claude-fable-5-2\n- Flag anywhere my code edits conversation history (changing the\n  system prompt or tools mid-conversation, trimming or rewriting\n  earlier messages), since Fable 5.2 rejects this on every account\n- Flag any router or fallback that moves conversations between\n  models, since only Fable 5.2 and Mythos 5.2 can read Fable 5.2's\n  thinking\n- Flag any use of the computer_20251124 tool so I can move to the\n  new computer use toolset\n- Flag any advisor tool setup so the advisor model can be set to\n  claude-fable-5-2\n- Flag any forced tool use (tool_choice set to \"any\" or a specific\n  tool) so I can switch to \"auto\"\n\nShow me the full list of changes before editing anything, and tell\nme which ones you can apply automatically versus which need my\nreview.\n```"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "To upgrade your Claude Skills for 5.2, run this:"
+  },
+  {
+   "i": 68,
+   "kind": "markdown",
+   "text": "```\nSKILL UPGRADE PROMPT\n\nI have a Claude skill built for an earlier model. Check whether it\nneeds updating for Fable 5.2.\n\nRead the skill file and flag anything that might now be wrong or\ncostly, specifically:\n\n- Instructions telling the model to think less or answer without\n  deliberating. These no longer work at Medium effort and above.\n  I should lower effort instead\n- Standing instructions to delegate to subagents, which can drive\n  up cost\n- Token budgets written into the prompt, which can make it spend\n  more\n- Hard style rules (like strict sentence-length limits), which it\n  now follows so closely that writing can get choppy\n- Absolute \"never\" rules or cautious notes that could make it hold\n  back routine work\n- Vague approval rules that should name exact actions\n\nFor each issue, tell me what it does now, why it's likely wrong for\nFable 5.2, and suggest replacement text. Don't change anything yet.\nShow me the list first.\n```"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "## Final Things Worth Knowing"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "1. Fable vs Mythos"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "- Fable has cybersecurity and biology safeguards so it can be released to everyone."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "- Mythos 5.2 is only available to verified orgs"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "2.     When to use Fable"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Anthropic still recommends starting with Opus 5.5 for most coding and knowledge work, then moving up to Fable when tasks get bigger and harder."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "Fable 5.2 can also act as an Advisor (smaller models consult it on hard problems) or an Orchestrator (it delegates simpler tasks to smaller models)."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "3.     Safety fallbacks"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "If Fable 5.2 blocks a request, you’ll get a response from a different model instead (like Opus 5.5)."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "## Final Thoughts"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Thank you for making it this far."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "Every week, I break down the latest AI tools and workflows. For more AI content like this and practical guides, be sure to follow me here:[@aiedge_](https://x.com/@aiedge_)"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "And if you want more guides like this straight to your inbox, join the AI Edge newsletter. Each issue covers the tools, prompts, and workflows that are actually worth your time."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "\ud83d[\udc49https://newsletter.aiedgehq.co](https://newsletter.aiedgehq.co/)/"
+  }
+ ]
+}

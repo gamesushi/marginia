@@ -1,0 +1,476 @@
+{
+ "id": "2104864647111233951",
+ "title": "How to Get Maximum Quality From Claude Sonnet 5.5 for Minimum Cost (Exact Config Inside)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Sonnet 5.5 costs $2 and $10, the same as Sonnet 5, and one setting decides your bill."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Inside: which setting to pick, a script that prices your own tasks, and prompts to paste."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Set it right and a task can cost a tenth as much."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Here's the full setup 👇"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Before we dive in, I break down new models on release day, test the configs and share what works on my Substack:  https://zodchiii.substack.com/  🧠"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "## Effort sets your bill"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Sonnet 5.5 costs $2 in and $10 out, the same as Sonnet 5. One setting decides your bill: effort, how long the model thinks before it answers. Levels: low, medium, high, xhigh, max."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "- Two defaults. The API runs high, Claude Code runs medium."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "- Cheap levels win. Anthropic says low or medium beats Sonnet 5's best score on several evals for about a tenth of the cost."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- Max scores below xhigh. FrontierCode: 52.1% at xhigh, 46.2% at max. At max the model ran more review subagents, and in two cases Cognition checked, that caused a timeout or extra edits."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "## Which level to pick"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Levels changed since Sonnet 5. The same level gives a different amount of thinking, so test again on your own tasks."
+  },
+  {
+   "i": 14,
+   "kind": "markdown",
+   "text": "```\nchat, support, quick edits          low or medium\nwell-specified agentic coding       medium\nharder or longer agentic work       high     (API default)\nlong-horizon work, gain measured    xhigh\nmax                                 only after a measured gain\n```"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Anthropic's Claude Code team studied what extra effort buys. They ran Opus 5.5 and Fable 5.1, so read this as a hypothesis for Sonnet 5.5. Higher effort adds verification and edge-case testing. It helps most on security, hardware and code review. It does not fix a wrong approach."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Their loop for feature work fits Sonnet 5.5 well:"
+  },
+  {
+   "i": 17,
+   "kind": "markdown",
+   "text": "```\n1. Give a spec. Ask the model to interview you about what is missing.\n2. Implement at low effort.\n3. Review the result. Iterate at low.\n4. Verify and test at high.\n```"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "In Claude Code, switch mid-task with /effort low or /effort high. /effort status shows the current level."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Two rules before you spend more:"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "- Add a check before you raise effort. A test the model can run costs one turn. More effort adds thinking to every turn."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "- Raise effort before you change models. 20K extra thinking tokens cost $0.20 on Sonnet 5.5. A ten-turn retry loop at 100K of cached context costs about $0.30. High pays for itself on any task where it saves one retry."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "## Price your own tasks"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Every number above comes from list prices and Anthropic's tests. Your tasks will differ. These two files give you your own numbers in one afternoon."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "The first reads the usage object of any response and returns dollars:"
+  },
+  {
+   "i": 26,
+   "kind": "markdown",
+   "text": "```python\n# sonnet_cost.py\n# USD per million tokens, list prices from the model pages\nPRICES = {\n    \"claude-sonnet-5-5\": {\"in\": 2.00, \"out\": 10.00, \"write5m\": 2.50, \"write1h\": 4.00, \"read\": 0.20},\n    \"claude-opus-5-5\":   {\"in\": 4.00, \"out\": 20.00, \"write5m\": 5.00, \"write1h\": 8.00, \"read\": 0.20},\n}\n\ndef task_cost(usage, model, write_ttl=\"5m\"):\n    p = PRICES[model]\n    fresh = usage.input_tokens                 # tokens after the last cache breakpoint\n    write = getattr(usage, \"cache_creation_input_tokens\", 0) or 0\n    read  = getattr(usage, \"cache_read_input_tokens\", 0) or 0\n    out   = usage.output_tokens                # thinking is billed as output\n    return (fresh * p[\"in\"] + write * p[\"write\" + write_ttl]\n            + read * p[\"read\"] + out * p[\"out\"]) / 1e6\n```"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "The second runs your tasks at each level and prints one line per level:"
+  },
+  {
+   "i": 28,
+   "kind": "markdown",
+   "text": "```python\n# sweep.py\nimport statistics, time\nimport anthropic\nfrom sonnet_cost import task_cost\n\nclient = anthropic.Anthropic()\n\ndef run_once(task, effort, model=\"claude-sonnet-5-5\"):\n    t0 = time.time()\n    with client.messages.stream(\n        model=model,\n        max_tokens=64_000,\n        output_config={\"effort\": effort},\n        messages=[{\"role\": \"user\", \"content\": task[\"prompt\"]}],\n    ) as stream:\n        msg = stream.get_final_message()\n    text = \"\".join(b.text for b in msg.content if b.type == \"text\")\n    return {\"ok\": task[\"check\"](text),         # your own test, True or False\n            \"usd\": task_cost(msg.usage, model),\n            \"out\": msg.usage.output_tokens,\n            \"sec\": time.time() - t0}\n\ndef sweep(tasks, efforts=(\"low\", \"medium\", \"high\"), runs=3, model=\"claude-sonnet-5-5\"):\n    for effort in efforts:\n        rows = [run_once(t, effort, model) for t in tasks for _ in range(runs)]\n        ok = sum(r[\"ok\"] for r in rows) / len(rows)\n        usd = statistics.mean(r[\"usd\"] for r in rows)\n        per_pass = usd / ok if ok else float(\"inf\")     # the number that matters\n        print(f\"{effort:7} pass {ok:4.0%}  $/run {usd:6.3f}  $/pass {per_pass:6.3f}  \"\n              f\"out {statistics.mean(r['out'] for r in rows):7.0f}  \"\n              f\"sec {statistics.mean(r['sec'] for r in rows):5.1f}\")\n\n```"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Watch the $/pass column. It divides cost per run by pass rate, so retries count. A cheap level that fails often can cost more per finished task than an expensive one that passes."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Run both files on three or four of your own tasks, with your own check. In Claude Code, /usage after a task gives a quick read of the same thing."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "## Where the money goes on a long session"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "A cache read costs $0.20 per million, a tenth of the input price. Sonnet 5.5 and Opus 5.5 charge the same $0.20. The minimum cacheable prompt is 512 tokens, half of Sonnet 5's 1,024."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Same session, same tokens, both models: 2.0M cache reads, 200K fresh input, 60K output."
+  },
+  {
+   "i": 34,
+   "kind": "markdown",
+   "text": "```\nSonnet 5.5     Opus 5.5\ncache reads 2.0M       $0.40         $0.40\nfresh input 200K       $0.40         $0.80\noutput 60K             $0.60         $1.20\ntotal                  $1.40         $2.40\n```"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "The read line is identical, so the gap sits in fresh input and output. Sonnet 5.5 saves most on tasks that write a lot."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "A cache write costs 12.5 times a read: $0.30 against $0.024 at 120K of context. A six-minute break on an API key turns the next read into a write. What triggers one:"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "- A pause past the cache lifetime. Five minutes on an API key, one hour on a subscription."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "- A model switch."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "- An MCP server change or new tool definitions."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "- Compaction. Run /compact before a break, not after."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Keep CLAUDE.md under 200 lines and switch off unused servers in /mcp."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "## Move up after a failed check"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Run the cheap level first and move up only when a check fails:"
+  },
+  {
+   "i": 45,
+   "kind": "markdown",
+   "text": "```python\n# router.py\nSTEPS = [\n    (\"claude-sonnet-5-5\", \"medium\"),\n    (\"claude-sonnet-5-5\", \"high\"),\n    (\"claude-opus-5-5\",   \"medium\"),\n]\n\ndef solve(task, run, verify):\n    \"\"\"run(task, model, effort) -> (result, usd).  verify(result) -> bool.\"\"\"\n    spent = 0.0\n    for model, effort in STEPS:\n        result, usd = run(task, model, effort)\n        spent += usd\n        if verify(result):\n            return result, spent\n    return None, spent        # give it to a human, do not loop again\n```"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "The advisor tool takes another route. Sonnet 5.5 keeps the work and asks Opus 5.5 for help at the hard parts:"
+  },
+  {
+   "i": 47,
+   "kind": "markdown",
+   "text": "```python\nresponse = client.beta.messages.create(\n    model=\"claude-sonnet-5-5\",\n    max_tokens=16_000,\n    betas=[\"advisor-tool-2026-03-01\"],\n    tools=[{\n        \"type\": \"advisor_20260301\",\n        \"name\": \"advisor\",\n        \"model\": \"claude-opus-5-5\",   # accepted: Opus 5.5, Opus 5, Fable, Mythos\n        \"max_uses\": 3,                # cap the consultations\n    }],\n    messages=messages,\n)\n# append the full response.content, including the advisor result blocks\nmessages.append({\"role\": \"assistant\", \"content\": response.content})\n```"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Anthropic's docs say an Opus advisor keeps total cost similar or lower, and that Fable 5.1 as advisor gives the biggest quality lift."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Their advice is to test Sonnet alone, Sonnet with an Opus advisor and Opus alone on your own evals. Add the tools line to the sweep and you have all three."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "The advice comes back encrypted, so your code cannot read it."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "## Prompts to paste"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Delete Sonnet 5 workarounds first: refusal steering, tool-call retry shims and \"do not be lazy\" lines. Then re-run your evals before you add anything. These four lines are adapted from Anthropic's Sonnet 5.5 prompting guide, so read the original for the full wording."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "The model stops to check in (low and medium). Sessions then run longer and cost more, and your own rules for risky actions stay in place."
+  },
+  {
+   "i": 54,
+   "kind": "markdown",
+   "text": "```\nKeep working until everything the user asked for is done. Stop to ask only\nwhen you cannot continue without the user, or before a risky step.\nWhen the work is done and checked, stop and report. Do not add features,\ntests, files, docs or refactors nobody asked for. Mention them at the end.\n```"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Extra review rounds (xhigh and max). In Anthropic's tests this cut session cost by about a third at max with no quality change. It lowers the number of rounds and leaves some."
+  },
+  {
+   "i": 56,
+   "kind": "markdown",
+   "text": "```\nWhen the work is done and its checks pass, stop and report. Do not start\nextra review or hardening rounds, and do not launch reviewer sub-agents\nunless the user asked for a review. If a deeper review looks worth doing,\nsay so at the end.\n```"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "Changes reported as done with no test run (low)."
+  },
+  {
+   "i": 58,
+   "kind": "markdown",
+   "text": "```\nAfter changing code that can be run, built or type-checked, run a real check\nthat exercises the change before saying it is done: tests, type-checker,\nbuild, or the changed command. A syntax-only check does not count. If only\ndependencies are missing, install them with the project's own package\nmanager and lockfile, never with sudo. If no real check can run, say which\none you skipped and why.\n```"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Building when you asked for ideas."
+  },
+  {
+   "i": 60,
+   "kind": "markdown",
+   "text": "```\nWhen the user asks for ideas, options or a plan, give that and stop. Do not\nbuild or change anything until they say go.\n```"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "## Claude Code in five lines"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "- Switch models. From Claude Code v2.1.284 the sonnet alias resolves to Sonnet 5.5 on the Claude API. The default model stays Opus 5.5, so run /model sonnet for well-scoped tasks."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "- Two limits. Sonnet 5.5 has no fast mode, and you cannot turn thinking off in Claude Code."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "- Migrate and audit. /claude-api migrate this project to claude-sonnet-5-5 applies the model ID swap and the breaking parameter changes. /claude-api prompt-audit checks your skills and CLAUDE.md for habits that make newer models write more and repeat tool calls."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "- Cheaper subagents. Put search and log-reading subagents on a smaller model and keep code edits on the main one. Agent teams use about seven times the tokens of a normal session."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "- A CLAUDE.md block with the first two prompts above, merged:"
+  },
+  {
+   "i": 67,
+   "kind": "markdown",
+   "text": "```\nKeep going until everything asked is done. Stop only when blocked on me\nor before a risky step. When the work is done and its checks pass, stop\nand report. No extra features, tests, docs or review rounds. Mention\nideas at the end.\n```"
+  },
+  {
+   "i": 68,
+   "kind": "markdown",
+   "text": "```bash\nexport CLAUDE_CODE_SUBAGENT_MODEL=sonnet     # every subagent runs on Sonnet\n# or one subagent, in .claude/agents/log-reader.md:\n# ---\n# name: log-reader\n# description: Reads logs and test output, returns the failing lines\n# model: sonnet\n# ---\n```"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "## Three cheap wins"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "- Downscale images. Sonnet 5.5 uses the high-resolution tier, up to 2576 pixels on the long edge. A 2000x1500 image costs about 2.5 times the tokens it did on Sonnet 4.6. Shrink it to the smallest size where you can still read the text."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "- Send batch work through the Batch API. Half price on input and output, and up to 300K output tokens with the output-300k-2026-03-24 header. Use it for anything no human waits on."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "- Skip US-only inference unless you need it. inference_geo: \"us\" costs 1.1 times the standard price."
+  },
+  {
+   "i": 73,
+   "kind": "markdown",
+   "text": "```python\nfrom PIL import Image\n\ndef shrink(path, out, max_side=1280):\n    img = Image.open(path)\n    img.thumbnail((max_side, max_side))\n    img.save(out)\n```"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "## Catch the 400s"
+  },
+  {
+   "i": 75,
+   "kind": "markdown",
+   "text": "```python\nmodel = \"claude-sonnet-5-5\"   # was claude-sonnet-5\n\n# remove: thinking={\"type\": \"disabled\"}\n# remove: tool_choice of type \"any\" or \"tool\"\n# remove: non-default temperature, top_p, top_k\n# replace: computer_20251124 with computer_toolset_20260801\n\nthinking = {\"type\": \"between_tools\"}    # high effort or below\ntool_choice = {\"type\": \"auto\"}          # plus strict: true on your tools\n\n```"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "between_tools replaces disabled. It works at low, medium and high, and takes no other field. Use adaptive thinking at xhigh and max, for per-message effort changes, and for requests without tools that need a few steps of working out."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "- Forced tool use returns a 400. Keep auto, name the tool in the prompt, and add strict: true for schema-valid input."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "- Keep history append-only. Thinking blocks are tied to the model and the conversation. On accounts created after August 31, 2026 an edit before a thinking block returns a 400."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "- Computer use. Move to computer_toolset_20260801 and remove the fine-grained-tool-streaming-2025-05-14 header, which returns a 400 next to the toolset. Bedrock still accepts the old tool."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "- Advisor pairing. Opus 4.8, Opus 4.7 and Sonnet 5 advisors return a 400 with a Sonnet 5.5 executor."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "- Your agent may go quiet. Notes between tool calls now arrive in thinking blocks with empty text. Send thinking={\"type\": \"adaptive\", \"display\": \"updates\"} with the thinking-display-updates-2026-08-18 beta header, or use between_tools."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "- Refusals arrive as HTTP 200 with stop_reason: \"refusal\". Handle them, and delete any line that asks the model to write out its reasoning."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "## Common mistakes"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "- Leaving effort unset on the API. You run high while Claude Code runs medium, and every task pays for the extra thinking."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "- Running max because it sounds safest. It scores below xhigh on FrontierCode and can start review rounds that time out."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "- Raising effort before adding a check. The model then spends more on every turn and still cannot see its own mistake."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "- Comparing levels by cost per run. A level that fails often looks cheap and costs more per finished task once you count the retries."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "- Pausing past the cache lifetime. The next turn pays a write on the whole conversation."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "## The 10-minute setup"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "1. Change the model ID, then run /claude-api migrate this project to claude-sonnet-5-5 or fix the 400s by hand (2 min)"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "1. Set output_config.effort in code: medium for agents, low for chat (1 min)"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "1. Save the three files, write a check for three real tasks, run the sweep at low, medium and high (5 min)"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "1. Paste the CLAUDE.md block into your project (1 min)"
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "1. Read the $/pass column and keep the cheapest level that passes (1 min)"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "Effort is the one setting that moves cost, speed and score together, and on the API it starts a level higher than in Claude Code. Your own $/pass numbers decide the level."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "Thanks for reading!"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "Full guides and more configs land on Substack first: https://zodchiii.substack.com/ 🧠"
+  }
+ ]
+}

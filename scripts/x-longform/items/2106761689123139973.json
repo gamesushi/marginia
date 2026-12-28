@@ -1,0 +1,746 @@
+{
+ "id": "2106761689123139973",
+ "title": "How to set up your first Local LLM in 10 Steps ( Full-course )",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Most people who try to run a model at home end up with a $3,000 graphics card that sits idle twenty hours a day and a chatbot that forgets the conversation after four pages."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "They don't know how much memory the model needs. They don't know which of the 1,303 versions of the same model to download. They don't know why it runs at a third of the speed someone posted on X."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "This is the 10-step roadmap that turns that mess into a local stack you use every day."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "> Follow my Substack to get fresh AI alpha: [movez.substack.com](https://movez.substack.com/)"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "An open model is an AI model whose file anyone can download and run on their own computer. Qwen, DeepSeek, GLM, Gemma, Mistral, Kimi, Nemotron and OpenAI's own gpt-oss are all open."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "For years they were a hobby. In 2026 that changed: Epoch AI now measures the best of them at about four months behind the closed frontier, and several run on an ordinary laptop."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "In the same months, both big AI labs trimmed what their subscriptions give you. Open models getting better while rented ones get tighter is the whole reason this guide exists."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "This is the map. Pick the square that matches what you want to do, then look for the smallest tile in it: that is the model you can run today on what you already own."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "You do not need to buy anything or understand everything first. Start with Step 0 and get a model answering you. The rest of the guide explains what you just did and where to take it."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Capacity is what fits. Bandwidth is how fast it runs. Utilization is whether it pays."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "# 00. First run one install, one command, one answer"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "A local LLM is a file you download and a small program that runs it. That is all. The file is the model. The program here is Ollama, which is free."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "You type a question, the model answers, and nothing leaves your computer."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "- 1. Check how much memory you have. \n\nMemory decides which model you can run, so look it up first."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "- 2. Pick your first model from this table. \n\nThe rule behind it: the download should be no bigger than about two thirds of your memory."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "- On a Mac with an M-series chip, the whole memory is available to the model."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "- On a Windows or Linux PC, the model wants the graphics card's own memory (VRAM), and regular RAM is a slow fallback."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "- No graphics card means small models only."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "- 3. Install Ollama and run the model. \n\nOpen Terminal on a Mac (Cmd + Space, type Terminal) or PowerShell on Windows (Start menu, type PowerShell). Paste one line, press Enter."
+  },
+  {
+   "i": 27,
+   "kind": "markdown",
+   "text": "```python\n# Mac or Linux\n$ curl -fsSL https://ollama.com/install.sh | sh\n\n# Windows (PowerShell)\n> irm https://ollama.com/install.ps1 | iex\n\n# then, on any system: download and start your model from the table\n$ ollama run qwen3:4b\n```"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "- 4. What you should see. \n\nA progress bar while the file downloads, once. Then a prompt that waits for you. Type a question and press Enter."
+  },
+  {
+   "i": 30,
+   "kind": "markdown",
+   "text": "```python\npulling manifest\npulling 3e4cb1417446... 100% ▕████████████████▏ 2.6 GB\nsuccess\n>>> Explain what a context window is in two sentences.\n\nA context window is the amount of text the model can look at\nat one time, including your question and its own answer...\n\n>>> /bye                 # leaves the chat. run the same command to come back\n```"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "That is a local LLM, installed and working. Turn off your Wi-Fi and ask again: it still answers."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "The ten words you will keep meeting. Read them once now."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "# 01. Why - know what you are buying before you buy it"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "A local model gives you four things an API can't: your data never leaves the machine, nobody can change your limits, the cost per extra request is zero, and the model stays the same until you decide to replace it."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "It does not give you the smartest model on the market."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Be precise about that last part."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "On the current Artificial Analysis Intelligence Index, Qwen 3.8 27B scores 34. DeepSeek V4 Pro, a model with sixty times more parameters that needs a server, scores 36."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "The best open model scores 46, and the best closed one scores 58. A 17 GB file on your desk keeps pace with open models far larger than itself, and it is a real coding and agent model. The closed frontier is still clearly ahead."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "When it launched in August 2026, on the previous version of the same index, it scored 52: level with OpenAI's GPT-5.6 Luna and one point behind DeepSeek V4 Pro and GLM-5.2. The index was made harder in September, so every score dropped. The ranking around it barely moved."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "The gap is also shrinking. Epoch AI measured it in May 2026: since January, the best open-weight models have trailed the closed frontier by about four months."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "What you can download today is roughly what you were paying for last spring."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "# 02. Subsidy - see who pays for your tokens today"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Flat-rate plans are sold below cost to heavy users."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "Reporting from June 2026 put the compute behind a fully used $200 ChatGPT Pro seat at roughly $14,000 a month, and a fully used Claude Max seat at roughly $8,000."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "The same reporting, citing SemiAnalysis, says an OpenAI Pro seat stops being profitable once the user consumes more than about 5.7% of what the plan allows."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "A gap like that closes from the provider's side. On 14 September 2026 Anthropic's Claude Code weekly limits dropped 17% from their summer peak."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "OpenAI lowered the allowance on its $200 tier at the same price and added a $500 tier above it. Nothing dramatic, and that is the point: your budget for agent work is set by someone else's margin."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "Local is not cheaper per token than a cheap API. One September 2026 analysis priced an M5 Ultra Mac Studio at €1.71 to €2.22 per million output tokens (hardware written off over three years, running around the clock) against $0.47 for the same open model through a cloud API."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "You go local for control and for unmetered volume. You do not go local to beat the price list."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "# 03. Goals - pick the jobs before the hardware"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "The job decides the model, and the model decides the machine. Write the job list first. This is the split that holds up in practice:"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "Start with what people really do with these models. One analysis classified 10,133 use cases from a year of messages in a local-LLM Discord. Chat is a footnote. Agents and coding are 40% of everything."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Local models work as an agent platform more than as a ChatGPT replacement. Plan your setup around jobs that run without you."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "Use this prompt with any chat model to turn your own week into a job list. It forces the numbers you need for the next step."
+  },
+  {
+   "i": 68,
+   "kind": "markdown",
+   "text": "```python\nYou are sizing a local LLM setup for me. Ask me nothing. Work from the list below.\n\nMY AI TASKS LAST WEEK\n[paste 10 to 20 real tasks: what it was, how long the input was, how often]\n\nFor each task output one table row:\ntask | private data? (yes/no) | input size (tokens, rough) | runs per day |\nneeds frontier reasoning? (yes/no, one-line reason) | smallest model class\nthat would do it (4B / 12B / 27B / 100B+ / frontier API)\n\nThen give me three totals:\n1. hours per day a local model would be busy\n2. the largest context any single task needs\n3. the share of tasks that must stay on a frontier API\n\nDo not recommend hardware. Do not round up. If a task is unclear, mark it\n\"unclear\" instead of guessing.\n```"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "# 04. Hardware - buy memory and bandwidth, in that order"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "* Skip to Step 5. This step is for the day you decide your current computer is not enough."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "Generating one token means reading every active weight of the model out of memory once. So two specs set your experience."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "Memory size decides which models load at all. Memory bandwidth, the speed at which the chip can read that memory, sets the ceiling on tokens per second. Raw compute comes third."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "Two patterns fall out of that table. NVIDIA sells very fast memory in small, expensive amounts."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Apple sells a large pool of fast-enough memory with a computer attached. If your model fits in 24 to 32 GB, an NVIDIA card wins on speed and on software."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "Once the model weighs 100 GB or more, a Mac Studio stops looking like a design object and starts looking like a cheap inference box."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "A cloud RTX 3090 costs about $0.22 an hour on RunPod's community tier, and a 4090 about $0.34. Spend $10 running your real workload on rented cards for a weekend."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "You will know which model you need and how fast it feels before any hardware ships. Vast.ai is the marketplace alternative with floating prices."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "> A home AI server pays off when the GPU works all day. Owned for four hours of daily use, it is a silicon space heater."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "So the economic case for buying is an always-on workload: agents, batch jobs, a small team sharing one box."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "The non-economic case is privacy and never seeing a limit banner. Both are valid. Know which one you are paying for."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "# 05.Models - learn the map, then pick one"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "Hugging Face hosts the weights for every open model. You only need to know a handful of families, sorted by how much memory they want."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Now the numbers. Three charts tell you most of what you need to choose."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "On coding, the open pack sits in a tight band around 60%, level with last year's closed flagships and well below the current top. That is the honest position: good enough for most repo work, not for the hardest tickets."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "One concept saves you from a common mistake. A dense model uses all of its weights for every token. A mixture-of-experts (MoE) model stores many weights and activates a fraction per token."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "Total parameters decide how much memory you need. Active parameters decide how fast it runs. That is why a 125B MoE model can generate faster than a dense 27B on the same machine."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "# 06. Quantization - choose the file that fits your memory"
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "Model weights ship as 16-bit numbers. Quantization stores them with fewer bits, so the file shrinks."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "The full Qwen 3.8 27B is 55 GB. At 4 bits it is 17 GB. An independent benchmark from late August measured what that costs."
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "Q4_K_M is the default for a reason: a third of the size, no measurable loss on these tests. Go lower only when the model will not fit, and expect agentic tasks to degrade before trivia does."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "The file is half the memory bill. The other half is context. Qwen 3.8 uses a hybrid attention design that stores about 64 KB of cache per token, a quarter of what a classic 64-layer model needs."
+  },
+  {
+   "i": 106,
+   "kind": "markdown",
+   "text": "```python\n# total = model file + context cache + 1 to 2 GB runtime headroom\n\ncontext     cache     + Q4_K_M 17.4 GB    fits in 24 GB?\n  8K        0.5 GB      17.9 GB            yes\n 32K        2.0 GB      19.4 GB            yes\n 64K        4.0 GB      21.4 GB            yes, tight\n128K        8.0 GB      25.4 GB            no  -> drop to IQ4_XS (15.5 GB) or a 32 GB card\n262K       16.4 GB      33.8 GB            no  -> 48 GB+ or unified memory\n```"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "PrismML's Ternary Bonsai 2 27B (17 Sep 2026) is a different technique, trained at 1.76 bits per weight, and lands at 5.9 GB under Apache 2.0. PrismML reports 98.2% of the original's aggregate score across its own 20-benchmark suite."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "Read that number with care: on long-horizon tests the same vendor data shows Terminal-Bench 2.1 at 52.8 against 69.7, and it needs PrismML's own runtime fork, because stock llama.cpp rejects the file. Great for a 16 GB Mac. Not a free replacement for Q4."
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "# 07. Runtime - install one engine and run the model"
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "You installed Ollama in Step 0. Now set it up properly: move to your main model if your memory allows, and fix the short default memory of the conversation."
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "Three engines cover almost everyone. Ollama is the one-command path. LM Studio is the same idea with a desktop app. llama.cpp is the engine underneath both, and gives you every setting."
+  },
+  {
+   "i": 116,
+   "kind": "markdown",
+   "text": "```python\n# 1. already installed in Step 0. check it\n$ ollama --version\n\n# 2. pull and chat. 18 GB download, vision included. needs 24 GB VRAM or a 32 GB Mac\n$ ollama run qwen3.8:27b\n\n# Apple Silicon: use the MLX build of the same model\n$ ollama run qwen3.8:27b-mlx\n\n# 3. raise the context. the default window is only a few thousand tokens\n$ OLLAMA_CONTEXT_LENGTH=65536 ollama serve\n```"
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "That third command is the fix for the most common complaint in local AI. Out of the box the model \"forgets\" after a few pages, because the server was started with a tiny window."
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "The model supports 262K. You have to ask for it, and pay for it in memory (see the budget above)."
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "> Keep the model from Step 0 and apply the same context setting with a smaller number: OLLAMA_CONTEXT_LENGTH=16384 is a safe start on 16 GB."
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "Everything in Steps 8 to 10 works with any model name. Replace qwen3.8:27b with yours."
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "When you want full control, run llama.cpp directly. This part is optional. It downloads the quant you name straight from Hugging Face."
+  },
+  {
+   "i": 122,
+   "kind": "markdown",
+   "text": "```python\n# --jinja  use the model's own chat template. not optional\n# -ngl 99  put every layer on the GPU\n# -c 65536 64K context, about 4 GB of cache\n$ llama-server \\\n    -hf bartowski/Qwen3.8-27B-GGUF:Q4_K_M \\\n    --jinja \\\n    -ngl 99 \\\n    -c 65536 \\\n    --temp 0.7 --top-p 0.8 --top-k 20 \\\n    --port 8080\n```"
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "Without --jinja the model rambles past its stop token or cuts answers short, and people conclude the quant is broken. It is the single biggest source of \"this model is bad\" reports."
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "Ollama and LM Studio apply the template automatically."
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "- Does the engine change speed ?"
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "For one user, no. For many requests at once, enormously."
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "# 08.Serve - turn the model into an API your tools can call"
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "A model in a chat window is a toy. A model behind an API is infrastructure."
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "Ollama already serves an OpenAI-compatible endpoint on port 11434, and an Anthropic-compatible one too, so most tools connect by changing a URL."
+  },
+  {
+   "i": 133,
+   "kind": "markdown",
+   "text": "```json\n$ curl http://localhost:11434/v1/chat/completions \\\n    -H \"Content-Type: application/json\" \\\n    -d '{\n      \"model\": \"qwen3.8:27b\",\n      \"messages\": [\n        {\"role\": \"system\", \"content\": \"Answer in one sentence.\"},\n        {\"role\": \"user\", \"content\": \"What is memory bandwidth?\"}\n      ]\n    }'\n```"
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "To point Claude Code at the local model, set two environment variables. Put them in the settings file so every session picks them up."
+  },
+  {
+   "i": 135,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"env\": {\n    \"ANTHROPIC_BASE_URL\": \"http://localhost:11434\",\n    \"ANTHROPIC_AUTH_TOKEN\": \"ollama\"\n  },\n  \"model\": \"qwen3.8:27b\"\n}\n```"
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "> What does not carry over:"
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "Ollama's Anthropic-compatible API supports messages, streaming, tool calls, vision and thinking. It does not support prompt caching, token counting, forced tool choice, PDFs or batches. Expect a working coding agent with rougher edges, and give it at least 64K of context."
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "> Pro nuance:"
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "Coding agents rewrite the start of the prompt between turns, which can throw away the server's cache and make every turn reprocess the whole context. Unsloth documented the cause and the fix for local models. Check it before you blame your GPU for slow turns."
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "# 09. Small LLMs - give the boring agent steps to a tiny model"
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "Most calls inside an agent are not hard. Decide which tool to use. Pull three fields out of a page. Say whether this message needs a human."
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "NVIDIA Research argued in 2025 that these repetitive, scoped calls belong to small models, and estimated that serving a 7B model is 10 to 30 times cheaper than a 70B to 175B one. In their case studies, 40% to 70% of an agent's LLM calls could move to a small model."
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "A February 2026 benchmark ran 21 small open models on tool-calling judgment, on a laptop CPU with no GPU. The score rewards calling the right tool and, just as much, not calling one when it should stay quiet."
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "Newer small models push this further. Liquid AI's LFM2.5-2.6B (August 2026) runs in under 2.5 GB with a 131K context, at a reported 220 tokens per second on an M5 Max and 30 on a phone."
+  },
+  {
+   "i": 152,
+   "kind": "markdown",
+   "text": "```python\nfrom openai import OpenAI\nimport json\n\nlocal = OpenAI(base_url=\"http://localhost:11434/v1\", api_key=\"ollama\")\n\nROUTER_PROMPT = \"\"\"You are a router. Read the task and reply with JSON only:\n{\"lane\": \"small\" | \"big\" | \"cloud\", \"reason\": \"<max 12 words>\"}\n\nsmall = classify, extract, tag, rewrite, yes/no decisions, one tool call\nbig   = write or edit code, multi-step tasks, anything with private files\ncloud = novel architecture decisions, tasks that failed twice locally\n\nIf unsure between two lanes, pick the cheaper one.\"\"\"\n\nMODELS = {\"small\": \"qwen3:4b\", \"big\": \"qwen3.8:27b\"}\n\ndef route(task: str) -> str:\n    verdict = local.chat.completions.create(\n        model=MODELS[\"small\"],\n        messages=[{\"role\": \"system\", \"content\": ROUTER_PROMPT},\n                  {\"role\": \"user\", \"content\": task}],\n        response_format={\"type\": \"json_object\"},\n        temperature=0,\n    )\n    lane = json.loads(verdict.choices[0].message.content)[\"lane\"]\n    if lane == \"cloud\":\n        return call_frontier_api(task)        # your paid model, used rarely\n    reply = local.chat.completions.create(\n        model=MODELS[lane],\n        messages=[{\"role\": \"user\", \"content\": task}],\n    )\n    return reply.choices[0].message.content\n```"
+  },
+  {
+   "i": 156,
+   "kind": "text",
+   "text": "# 10. Measure -  benchmarkyour own setup, then go hybrid"
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "Speed numbers from X are measured on someone else's machine, quant, context length and engine. Yours will differ. Two commands give you the truth."
+  },
+  {
+   "i": 158,
+   "kind": "markdown",
+   "text": "```python\n# Ollama: prints prompt eval rate (prefill) and eval rate (decode)\n$ ollama run qwen3.8:27b --verbose \"Explain KV cache in 200 words.\"\n\n# llama.cpp: repeatable benchmark for a GGUF file\n$ llama-bench -m Qwen3.8-27B-Q4_K_M.gguf -ngl 99\n\n# is the model fully on the GPU? look for \"100% GPU\"\n$ ollama ps\n```"
+  },
+  {
+   "i": 159,
+   "kind": "text",
+   "text": "Read the result against this scale: 20 tokens per second is usable, 50 is comfortable, and 100 or more is faster than most cloud APIs feel. Track two numbers, because they fail differently."
+  },
+  {
+   "i": 161,
+   "kind": "text",
+   "text": "Decode speed is how fast the answer streams. Prefill speed is how fast it reads your prompt, and it is what makes long documents and big codebases feel slow, especially on Apple Silicon."
+  },
+  {
+   "i": 163,
+   "kind": "text",
+   "text": "The second trap is the number your app shows you. It reports generation speed only. The time spent reading your prompt is invisible, and with long inputs it is most of the wait."
+  },
+  {
+   "i": 164,
+   "kind": "markdown",
+   "text": "```python\nRun each task below. For every task print: the answer, then a line\n\"SELF-CHECK:\" stating one way the answer could be wrong.\n\n1. [real bug from my repo + the failing test output]\n2. [a contract clause] -> extract parties, dates, amounts as JSON\n3. [20 support messages] -> label each: billing / bug / feature / other\n4. [a screenshot of a dashboard] -> list every number you can read\n5. [a 30-page doc] -> answer three questions whose answers are on page 24\n...\n10. A task where the right answer is \"I can't tell from this input.\"\n```"
+  },
+  {
+   "i": 165,
+   "kind": "text",
+   "text": "Then test quality on your own work. Keep a file of ten tasks you already know the right answer to, and run it against every model and quant you consider."
+  },
+  {
+   "i": 168,
+   "kind": "text",
+   "text": "# 6 workloads for this week"
+  },
+  {
+   "i": 169,
+   "kind": "text",
+   "text": "Setup is done. These are six jobs to hand the stack right away, ordered from five minutes to one evening. Each one is a complete file you can paste."
+  },
+  {
+   "i": 170,
+   "kind": "text",
+   "text": "Jobs B, C and D are short Python scripts. Run this once before you start. It creates a private folder for the Python packages so nothing else on your computer is touched."
+  },
+  {
+   "i": 172,
+   "kind": "text",
+   "text": "> A. Commit messages written by a 3 GB model"
+  },
+  {
+   "i": 173,
+   "kind": "text",
+   "text": "The smallest useful job. A git hook reads your staged diff and drafts the message before the editor opens. It runs in a second or two and never leaves the laptop."
+  },
+  {
+   "i": 174,
+   "kind": "markdown",
+   "text": "```python\n#!/bin/sh\n# keep messages you typed yourself (-m, merge, amend)\n[ -n \"$2\" ] && exit 0\nDIFF=$(git diff --staged | head -c 12000)\n[ -z \"$DIFF\" ] && exit 0\n\nprintf 'Write a git commit message for this diff.\nLine 1: imperative summary, max 60 characters.\nThen a blank line, then up to 3 bullets: what changed and why.\nNo preamble. No code fences.\n\n%s' \"$DIFF\" | ollama run qwen3:4b --think=false > \"$1\"\n\n```"
+  },
+  {
+   "i": 175,
+   "kind": "text",
+   "text": "qwen3:4b, about 3 GB. Thinking is switched off because a commit message does not need it and the hook should feel instant."
+  },
+  {
+   "i": 177,
+   "kind": "text",
+   "text": "> B. Batch triage label a thousand tickets overnight"
+  },
+  {
+   "i": 178,
+   "kind": "text",
+   "text": "Classification is where local models pay off fastest: thousands of small calls, no per-token bill, data that should not leave the building."
+  },
+  {
+   "i": 180,
+   "kind": "text",
+   "text": "Run requests in parallel and total throughput multiplies."
+  },
+  {
+   "i": 181,
+   "kind": "markdown",
+   "text": "```python\nimport asyncio, csv, json\nfrom openai import AsyncOpenAI\n\nclient = AsyncOpenAI(base_url=\"http://localhost:11434/v1\", api_key=\"ollama\")\nlimit = asyncio.Semaphore(8)\n\nPROMPT = \"\"\"Label this support ticket. Reply with JSON only:\n{\"category\": \"billing\" | \"bug\" | \"feature\" | \"account\" | \"other\",\n \"urgency\": 1 | 2 | 3,\n \"needs_human\": true | false,\n \"summary\": \"<max 15 words>\"}\nurgency 3 = money lost, data lost, or cannot log in.\nIf the ticket is unclear, category is \"other\" and needs_human is true.\"\"\"\n\nasync def label(row):\n    async with limit:\n        r = await client.chat.completions.create(\n            model=\"qwen3:4b\", temperature=0,\n            response_format={\"type\": \"json_object\"},\n            messages=[{\"role\": \"system\", \"content\": PROMPT},\n                      {\"role\": \"user\", \"content\": row[\"text\"]}])\n        return {**row, **json.loads(r.choices[0].message.content)}\n\nasync def main():\n    rows = list(csv.DictReader(open(\"tickets.csv\")))\n    done = await asyncio.gather(*(label(r) for r in rows))\n    with open(\"labeled.csv\", \"w\", newline=\"\") as f:\n        w = csv.DictWriter(f, fieldnames=done[0].keys())\n        w.writeheader(); w.writerows(done)\n\nasyncio.run(main())\n```"
+  },
+  {
+   "i": 182,
+   "kind": "text",
+   "text": "Spot-check 50 labels by hand before you trust the other 950. If the small model disagrees with you on more than 5, rerun only the \"needs_human\" rows through the 27B model."
+  },
+  {
+   "i": 184,
+   "kind": "text",
+   "text": "> C. Private documents ask questions across your own files"
+  },
+  {
+   "i": 185,
+   "kind": "text",
+   "text": "Contracts, client notes, research. The files are embedded once, then every question pulls the five most relevant chunks into the prompt. Forty lines, no vector database."
+  },
+  {
+   "i": 186,
+   "kind": "markdown",
+   "text": "```python\nimport pathlib, numpy as np, ollama\n\ndocs   = [p.read_text() for p in pathlib.Path(\"notes\").glob(\"**/*.md\")]\nchunks = [d[i:i + 1200] for d in docs for i in range(0, len(d), 1000)]\n\ndef embed(texts):\n    v = np.array(ollama.embed(model=\"nomic-embed-text\", input=texts)[\"embeddings\"])\n    return v / np.linalg.norm(v, axis=1, keepdims=True)\n\nindex = embed(chunks)                        # run once, cache to disk if large\n\nSYSTEM = \"\"\"Answer only from the CONTEXT. After the answer, quote the exact\nsentence you relied on. If the context does not contain the answer, reply\n\"Not in these documents.\" Do not use outside knowledge.\"\"\"\n\ndef ask(question, k=5):\n    top = np.argsort(index @ embed([question])[0])[-k:][::-1]\n    context = \"\\n---\\n\".join(chunks[i] for i in top)\n    r = ollama.chat(model=\"qwen3.8:27b\", messages=[\n        {\"role\": \"system\", \"content\": SYSTEM},\n        {\"role\": \"user\", \"content\": f\"CONTEXT:\\n{context}\\n\\nQUESTION: {question}\"}])\n    return r[\"message\"][\"content\"]\n\nprint(ask(\"What notice period did we agree with the landlord?\"))\n```"
+  },
+  {
+   "i": 187,
+   "kind": "text",
+   "text": "People who run this daily say the same thing: retrieval is less magical than it looks, and most of the work is tuning chunk size and what you show the model."
+  },
+  {
+   "i": 188,
+   "kind": "text",
+   "text": "Start with the 1,200-character chunks above, then test with ten questions you know the answers to."
+  },
+  {
+   "i": 190,
+   "kind": "text",
+   "text": "> D. Vision turn a photo of an invoice into JSON"
+  },
+  {
+   "i": 191,
+   "kind": "text",
+   "text": "Qwen 3.8 27B reads images natively. Give it a schema and it returns structured data, which makes receipts, screenshots and scanned forms a local job."
+  },
+  {
+   "i": 192,
+   "kind": "markdown",
+   "text": "```python\nimport json, ollama\n\nSCHEMA = {\n  \"type\": \"object\",\n  \"properties\": {\n    \"vendor\":   {\"type\": \"string\"},\n    \"date\":     {\"type\": \"string\", \"description\": \"YYYY-MM-DD\"},\n    \"currency\": {\"type\": \"string\"},\n    \"total\":    {\"type\": \"number\"},\n    \"line_items\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\n        \"name\": {\"type\": \"string\"}, \"amount\": {\"type\": \"number\"}}}},\n    \"unreadable\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}\n  },\n  \"required\": [\"vendor\", \"date\", \"currency\", \"total\", \"unreadable\"]\n}\n\nr = ollama.chat(\n    model=\"qwen3.8:27b\",\n    format=SCHEMA,\n    options={\"temperature\": 0},\n    messages=[{\"role\": \"user\",\n               \"content\": \"Extract the invoice fields. List any field you \"\n                          \"could not read clearly under 'unreadable'. Never guess a number.\",\n               \"images\": [\"invoice.jpg\"]}])\n\nprint(json.loads(r[\"message\"][\"content\"]))\n```"
+  },
+  {
+   "i": 193,
+   "kind": "text",
+   "text": "The \"unreadable\" field is the important one. Without an explicit place to say \"I could not read this\", a vision model fills the gap with a plausible number. Check that totals equal the sum of line items in code, not in the prompt."
+  },
+  {
+   "i": 195,
+   "kind": "text",
+   "text": "> E. Coding agent give it one skill and one MCP server"
+  },
+  {
+   "i": 196,
+   "kind": "text",
+   "text": "With Claude Code pointed at the local model (Step 8), add two small files. A skill teaches the agent one procedure it should follow exactly."
+  },
+  {
+   "i": 197,
+   "kind": "text",
+   "text": "An MCP server gives it one tool. Local models do best with narrow, explicit instructions, so keep both short."
+  },
+  {
+   "i": 198,
+   "kind": "markdown",
+   "text": "```python\n---\nname: local-review\ndescription: Review the staged diff before a commit. Use when the user says\n  \"review\", \"check my changes\", or asks whether something is safe to commit.\n---\n# Local review\n\n1. Run `git diff --staged`. If it is empty, say so and stop.\n2. Read every changed file in full, not only the diff hunks.\n3. Report in this order: bugs, missing tests, risky changes. Max 10 lines.\n4. For each bug give file:line and a one-line fix. Do not edit any file.\n5. If you are not sure something is a bug, label it \"unsure\".\n6. End with one word on its own line: COMMIT or HOLD.\n```"
+  },
+  {
+   "i": 199,
+   "kind": "markdown",
+   "text": "```python\n{\n  \"mcpServers\": {\n    \"docs\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-filesystem\", \"./docs\"]\n    }\n  }\n}\n```"
+  },
+  {
+   "i": 200,
+   "kind": "text",
+   "text": "Every tool definition is tokens the model reads on every turn. On a local model that is prefill time you feel. One or two MCP servers is the right number. Ten is why your agent takes 40 seconds to say hello."
+  },
+  {
+   "i": 202,
+   "kind": "text",
+   "text": "> F. Night shift a digest that is waiting when you wake up"
+  },
+  {
+   "i": 203,
+   "kind": "text",
+   "text": "This is the workload that justifies owning hardware: a job that runs while you sleep, every day, at zero marginal cost."
+  },
+  {
+   "i": 204,
+   "kind": "text",
+   "text": "Here it reads yesterday's commits and open TODOs and writes a morning brief."
+  },
+  {
+   "i": 205,
+   "kind": "markdown",
+   "text": "```python\n#!/bin/sh\ncd ~/code/myrepo || exit 1\n{\n  echo \"COMMITS SINCE YESTERDAY:\"\n  git log --since=yesterday --pretty='%h %an %s'\n  echo\n  echo \"OPEN TODOS:\"\n  grep -rn \"TODO\" src | head -50\n} | ollama run qwen3.8:27b --think=false \"Write a morning digest in markdown.\nSections: Shipped yesterday / Looks unfinished / Do first today (3 items).\nUse only facts from the input. If the input is empty, write 'Nothing new.'\" \\\n  > ~/digests/$(date +%F).md\n\n# schedule it: crontab -e\n# 30 6 * * * ~/bin/nightly-digest.sh\n```"
+  },
+  {
+   "i": 206,
+   "kind": "text",
+   "text": "Swap the input and the same twenty lines become an inbox summary, a competitor-changelog watcher, or a transcript cleaner."
+  },
+  {
+   "i": 207,
+   "kind": "text",
+   "text": "The pattern is always: collect text with shell tools, pipe it to the model with a strict output format, write a file."
+  },
+  {
+   "i": 210,
+   "kind": "text",
+   "text": "# Сonclusion:"
+  },
+  {
+   "i": 211,
+   "kind": "text",
+   "text": "Rent for a weekend. Buy for a workload. Route everything."
+  },
+  {
+   "i": 212,
+   "kind": "text",
+   "text": "The first local model you run will be slower and a little less smart than the one you rent. It will also be yours: no cap, no meter, no data leaving the room."
+  },
+  {
+   "i": 213,
+   "kind": "text",
+   "text": "Start with one command on the machine you already own, measure it, and let the numbers tell you what to buy."
+  }
+ ]
+}

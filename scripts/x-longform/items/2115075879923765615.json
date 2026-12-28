@@ -1,0 +1,191 @@
+{
+ "id": "2115075879923765615",
+ "title": "How I Design with AI. (pt 2)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "I hate slop. You hate slop. Agents love sneaking slop into our designs."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "In [Part 1](https://x.com/reactiverobot/status/2092638003789439075), I explained my AI design process for individual surfaces. The reality is that today we build complex features touching many surfaces in a single prompt, which gives agents a lot of opportunity to wreak havoc."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Here's how I approach designing complex features with lots of agents and minimal slop."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "## 1. Understand how it works."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "\"Good design makes a product understandable.\"  —Dieter Rams"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Corollary: You cannot create good design without first understanding the product."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "I spend a lot of time at the research and planning stage. I do not want to be surprised by technical or product decisions agents make while implementing a complex feature."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Does that mean I read every line of code? Absolutely not."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "At this stage I'm building a mental map of the landscape I'm asking agents to navigate. I want to understand the product surfaces they'll touch and the technical constraints they'll face so I can equip them to make good choices."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "For example, we recently added support for ACP so Ref users can control remote agents on laptops and cloud machines from the browser. I needed an understanding of ACP, the states we expect users to navigate, and the constraints on our design space. I wrote (by hand!) the flows I want to enable, then asked a lot of questions about how it will work. Building a real understanding is time consuming and requires curiosity."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "## 2. Trace the agent's trajectory."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Give the agent the plan and go play with the kids in the yard. I want to come back to a roughed-in, functional, probably poorly designed version of the feature. This is our clay to sculpt."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "The trace is our first opportunity to catch any slop surprises. When the agent finishes, I'll skim all the artifacts it produced to look for any anomalies in the route the agent took through implementation. If there are any major divergences from my expectation, I'm still on Step 1 and need to better understand the feature."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "## 3. Zoom out and look at everything."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Once it's built, my personal rule is to look at every single state a user might encounter. It can be stub data, the design can be bad, but I must have at least put eyes on each state before shipping."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "This used to be super annoying to do as a human, but agents are happy to oblige. I ask the agent to click through every single state on every single surface and output two things:"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "1. A set of screenshots of all states of the feature grouped by surface."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "1. A set of bugs it encountered on the way. (This is a pretty nice bonus that's basically free!)"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "🧹 Here's the skill I use:[ /ui-swee](https://github.com/ref-tools/marketplace/tree/main/plugins/ref-skills)p"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "I start with a quick skim for surprises. I'm not looking at details, just confirming the screens I'm seeing are the ones I expect and that there's nothing new. This is another opportunity to find out I don't yet understand the feature and need to return to Step 1."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "If we're still surprise-free at this point, I start scrolling through and marking up small and obvious fixes. We don't yet have a perfect design system or DESIGN.md, so there are always a lot of small tweaks to triage."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "This is the part of the process where I say \"remove this\" a lot. Agents love adding every extraneous piece of metadata into the UI if you let them. Don't let them! Removing stuff is [Rule #2 from Part 1](https://x.com/reactiverobot/status/2092638003789439075)."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "## 4. Zoom in on the crux surfaces."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Some surfaces or interactions need more attention. These are the crux of the design process: I need to get them right for the feature to work. The art in building complex features is choosing those surfaces well."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Crux surfaces are situational. The most important surface for one feature might not matter for another. It could be the most time-consuming step, or the onboarding, or the hotkeys, or the focus state, or really anything. If I've done Step 1 properly and truly understand the feature, I'll know."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Once I've identified the crux surfaces, I pull them out to Figma or an HTML prototype. Then it gets fun."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "I give myself permission to relax and focus on the details. In AI-world, I'm doing ten things at once and constantly asking the tokenmaxxing question: \"Why am I doing this when an agent could do it for me?\" And sometimes that kind of sucks. Zooming in on a key feature is when I get to shut the world out and make something good."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "And one more because this is the fun part."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "## 5. Get out of the silo and refine with the team."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "There is no replacement for human feedback. And, unfortunately, today it's harder than ever to get."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "These days I build massive features by myself. Feature implementation that once would have been shared by a team of engineers is now done by one person. The problem with that efficiency gain is that we've lost a team's worth of opinions that would have refined the feature."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "As much as I would love to think I have impeccable taste, that's simply wrong. I love dense, text-heavy UI. It turns out that thing I love makes people's eyes bleed, so I rely on my team to save our users' retinas."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Our process is to ship to staging, dogfood the product, and share the work of cleaning up imperfections. We use a Slack channel called #design-adjustments, where anyone can jump in with a design tweak to fix an issue they've found. The only rule is that they post an explainer with before-and-after screenshots."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "## 6. Ship, learn, and expect surprises."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "This is always true and always bears repeating. At the end of the day, nothing will ever be perfect. But if you're building something genuinely valuable, and you've zoomed in and refined the critical interactions, your users will still thank you...and surprise you."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "For complex features, there is always an interaction you didn't expect, and you can be damn sure your users will find it. You just have to put it in their hands and find out."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "GLHF!"
+  }
+ ]
+}

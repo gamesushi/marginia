@@ -1,0 +1,28 @@
+{
+ "title_chs": "Gemini API 推出 Tool Retrieval 工具检索",
+ "description": "介绍 Gemini Interactions API 的 Tool Retrieval 预览功能:按需加载工具参数 schema 以节省输入 token,涵盖用法、客户端检索、定价,面向开发智能体的开发者。",
+ "translations": {
+  "0": "> Tool Retrieval 现已在 Gemini Interactions API 中以预览版发布。按需加载工具参数 schema,而不是在每次提示中发送完整的工具库,旨在减少输入 token,并在智能体规模扩大时保持工具选择的准确性。",
+  "1": "今天,我们在 Gemini API 中推出 Tool Retrieval,在 [Interactions API](https://aistudio.google.com/docs/interactions-overview) 中以预览版提供。",
+  "2": "当智能体连接几十个甚至上百个工具时,每次请求都发送全部完整的参数 schema,开销会迅速累积。它会推高输入 token 数、增加延迟,并且随着候选列表变长而降低工具选择的准确性。Tool Retrieval 让你的智能体把完整工具库放在待命状态,只在当前任务需要时才加载参数 schema。",
+  "3": "## 工作原理",
+  "4": "要开启 Tool Retrieval,在请求中添加一个 tool_search 工具,并在你想暂缓加载的工具上设置 defer_loading: true。模型仍然能看到每个延迟加载工具的名称和描述,因此知道有哪些可用,但参数 schema 不会进入上下文。当模型需要某个工具时,它按名称请求,API 加载完整 schema,模型随后调用该函数,这一切都在同一个请求内完成。",
+  "5": "以下是原文中的 Python 示例代码:声明 tool_search 工具和一个设置了 defer_loading 的 issue_refund 函数,然后创建一次 interaction。",
+  "6": "在这一次 API 调用内部,模型搜索 issue_refund,API 加载其 schema,模型发出 function_call。这三步都会出现在 interaction.steps 中,便于在调试工具名称或描述时检查模型考虑过哪些工具:",
+  "7": "以下是原文中的 JSON 示例:steps 依次包含 tool_search_call、tool_search_result 和 function_call。",
+  "8": "从这里开始就是正常的函数调用:你的代码执行退款,并回传 function_result。",
+  "9": "无需构建或托管索引。Gemini 在服务器端运行搜索,所以你的代码只需改动新增的工具,以及在想延迟加载的工具上加一个标志。你可以把最常用的工具预先加载,把长尾工具延迟加载。",
+  "10": "Tool Retrieval 也能与前缀缓存配合良好。延迟加载的 schema 不在提示的开头,模型加载的 schema 会在对话后面追加,因此缓存的前缀在各轮之间保持不变。",
+  "11": "Tool Retrieval 同样适用于 [Gemini API 中的远程 MCP 服务器](https://ai.google.dev/gemini-api/docs/function-calling#mcp)。在 mcp_server 工具上设置 defer_loading: true,该服务器暴露的所有工具都会按需加载,这样你无需逐个列出工具就能连接大型服务器。",
+  "12": "## 客户端检索如何工作",
+  "13": "如果你维护自己的检索机制、嵌入索引或按用户的权限过滤,请声明 \"execution\": \"client\" 的 tool_search 并定义你的搜索参数。客户端检索每次搜索会多一次往返,因为查找由你的应用执行。工具无需预先声明,所以当用户连接某个集成时,你也可以在对话中途暴露新工具:",
+  "14": "以下是原文中的 Python 示例:声明客户端 search_tools,在模型发出对应的 function_call 时,把匹配的函数 schema 通过 function_result 返回。",
+  "15": "## 定价和支持的模型",
+  "16": "Tool Retrieval 不单独收费。输入和输出 token 按你所调用模型的标准费率计费。开启 tool_search 会增加一小块固定的输入 token,模型加载的每个 schema 在对话余下部分都按输入计费,与预先声明的工具相同。当你从未加载的 schema 多于加载的 schema 时就能省 token,这在大型工具声明中很常见。请用你自己的流量测试,找到适合你的预先加载与延迟加载工具的平衡点。",
+  "17": "Tool Retrieval 适用于 Gemini 3.6 及更新的模型,包括 Interactions API 中的[所有 Gemini 4 模型](https://aistudio.google.com/docs/latest-model)。",
+  "18": "## 如何开始",
+  "19": "- [阅读文档](https://aistudio.google.com/docs/tool-retrieval) — 带示例的完整配置指南",
+  "20": "- [比较 Gemini 模型](https://aistudio.google.com/docs/choosing-a-model?e=0) — 找到最适合你用例的模型",
+  "21": "- [在 Discord 加入讨论](https://discuss.ai.google.dev/) — 向团队分享反馈"
+ }
+}

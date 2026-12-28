@@ -1,0 +1,961 @@
+{
+ "id": "2080697380379427275",
+ "title": "Why Software Factories Fail",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "or: the harness is not enough"
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Update - the talk version of this post is live on youtube: [https://www.youtube.com/watch?v=Ib5GBkD555M](https://www.youtube.com/watch?v=Ib5GBkD555M)"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Part 1 in a series."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Part 2 is here: https://x.com/dexhorthy/status/2081058573556306030"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Part 3 is here: https://x.com/dexhorthy/status/2081797628552270027"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "## i guess we doin loops now"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "We're all racing to put AI coding into production. A lot has been said about loop engineering, and the prevailing wisdom is that we should probably write more loops."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "[StrongDM wrote about their lights-off software factory](https://factory.strongdm.ai/) where no human reads code and no human writes code."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "The narrative goes something like this:"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "1. You are the bottleneck."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "1. The models are good enough."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "1. Code is free."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "1. Just ship more stuff."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "[Ryan Lopopolo](https://x.com/_lopopolo) of OpenAI [wrote about this in February](https://openai.com/index/harness-engineering/) and [gave a talk in April](https://www.youtube.com/watch?v=am_oeAoUhew) about OpenAI's software factory, Symphony."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "These people are all really dang smart and I have a ton of respect for them. But the most cynical take here would be to call this yet another excuse to pump more VC money into the slop cannon."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "## it's uh...it's going"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Our friend [Mario](https://x.com/badlogicgames) got up at AI Engineer Europe and [begged us to slow down](https://www.youtube.com/watch?v=RjfbvDXpFls) -- because companies that have no business having outages due to coding-agent mishaps, are, well... [having outages due to coding-agent mishaps](https://www.ft.com/content/00c282de-ed14-4acd-a948-bc8d6bdb339d)."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "As [Matt Pocock](https://x.com/mattpocockuk) put it, [codebases are falling apart faster than they ever have before](https://www.youtube.com/watch?v=3MP8D-mdheA)."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "I haven't been able to dig up any definitive data/findings from StrongDM on how that whole dark factory went. The [weather-report](https://factory.strongdm.ai/weather-report) has a few sparse updates between February and June of this year. edit - [there is some conversation with the team on hacker news on July 23](https://news.ycombinator.com/item?id=49026625) - sounds like we might get a more formal update soon!"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "[The folks at Faros AI](https://www.faros.ai/research/ai-acceleration-whiplash) put out a report: since we[2](https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/wsff.md#user-content-fn-1b-f56fe9a973fe7c6ebb6a9673c1bc64cb) all picked up these AI coding tools back in January and February, pull-request review quality is way down."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "- More comments, longer comments, and tons of PRs getting merged with no review at all."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "- Incidents are way up."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "- Bugs per developer are way up."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "This report is more of a correlation signal than a verifiable smoking gun (yes i chose that word on purpose, don't get me started on claude prose), and the whole point of this post is to be wary of slop data, but it feels directionally valid based on what I've seen."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "## \"You're holding it wrong\" (you're not)"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "A lot of people will tell you that this is a skill issue -- that if you're not getting good results, that's your fault."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "But however you're choosing to...erhm...hold it, I guarantee you're being told that if token-maxxing isn't working for you, it's a skill issue. You just need to spend more tokens. Let go of reading the code. And if you're just getting there, I promise it's part of the progression. [I thought this way last summer too](https://hlyr.dev/ace)."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Unfortunately for my ego, some dumb stuff I decided to say about \"how to hold it better\" got recorded and now has about a million cumulative views on YouTube. I am not trying to brag here, I share this only to establish that I've been going deep on the best ways to use coding agents for a long time now, and have discovered some things that many others have found genuinely useful."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "- [Advanced Context Engineering for Coding Agents](https://hlyr.dev/ace)"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "- [No Vibes Allowed -- Solving Hard Problems in Complex Codebases](https://hlyr.dev/nva)"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "- [Everything We Got Wrong About RPI](https://hlyr.dev/qrspi-mlops)"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Anyhow, The promise of all this online \"just token harder\" yapping we've been forced to endure is, succinctly: with enough harness engineering, we can get the best of both worlds:"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "- 10 to 100x faster,"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "- high quality, and"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "- nobody ever has to do that thing we all hate called code review"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "All we have to do is configure more linters and sprinkle some magic words like \"adversarial review\" onto enough PR review bots, and our software will happily build itself without incident."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "## This is not a skill issue"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "What I'm gonna try to convince you is that no amount of harness engineering or loopsmaxxing can solve what is fundamentally a model-training issue."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "To grapple with this, I had to dig into how coding models are actually trained and evaluated - with respect to both the [RLVR](https://github.com/opendilab/awesome-RLVR) and the benchmark side of things."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "In this post I'm gonna run through:"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "1. Software factories date back to 1968, how have they evolved, and how has AI changed them"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "1. Why models can generate mountains of slop despite ace-ing benchmarks (even the brand new \"frontier\" benchmarks)"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "1. In spite of this, you can move pretty fast without setting your codebase on fire"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "I'm gonna try to cut through the hype of every daily-emerging skills plugin and the ai-psychosis-tokenmaxxing advice pandemic, and talk in general terms about the types of things that work without referencing any particular skill or framework."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Video Version: this post is based on (and expands upon) [my keynote at AI Engineer World's Fair 2026](https://www.youtube.com/watch?v=Ib5GBkD555M)."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Thanks to [@addyosmani](https://x.com/addyosmani), [@CyrusNewDay](https://x.com/CyrusNewDay), [@HamelHusain](https://x.com/HamelHusain), [@zeeg](https://x.com/zeeg), [@dillon_mulroy](https://x.com/dillon_mulroy), [@nayshins](https://x.com/nayshins), and [@jeffreyhuber](https://x.com/jeffreyhuber) for feedback on this post."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "## An aside: this has nothing to do with vibe coding"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "[Addy Osmani](https://x.com/addyosmani/status/2066595308629594363) detangled this thing that is worth highlighting:"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "> A developer vibe-coding a side project a dozen people will ever run, and a team keeping a ten-year-old enterprise system alive for another quarter, share almost no constraints worth naming, and most of the advice in circulation is really one of those two people telling the other how to live."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "If you love vibe coding, please, go on vibing. I still vibe code lots of things, I just also maintain lots of production software (and through HumanLayer, help 1000s of other engineers do the same), so the rest of this is aimed at folks solving hard problems in complex codebases."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "I hear the word brownfield a lot to talk about this split. Historically that meant some ten-year-old Java thing, but at the pace we can ship now, it feels like an agent-built codebase starts to struggle after maybe three to six months -- you start to slow down, and the way you approach adding new things has to change."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "## A brief history of the software factory"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "I've been building and studying software factories my whole career, but I only learned this recently: the term traces all the way back to a [NATO conference in 1968](http://homepages.cs.ncl.ac.uk/brian.randell/NATO/nato1968.PDF) -- the same one that gave us \"software engineering.\""
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "The only other bit I find super interesting since then is that the [US Department of Defense wrote a 31-page pdf about how the DoD needs to start using jenkins better or something](https://dodcio.defense.gov/Portals/0/Documents/Library/DevSecOpsReferenceDesign.pdf)."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "## The 2022 software factory"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "Let's ground our \"software factory\" definition around 2022, right before AI. In a typical software factory:"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "- People decide what to build -- engineers, PMs, leadership driving the vision"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "- It goes in a tracker -- Linear, Jira, whatever: a state machine of what needs to happen"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "- Someone grabs a ticket and builds it -- probably does some manual/automated testing while they're at it"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "- Pull request -- automated checks, a human reviews the code, maybe someone pulls it down to test"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "- Anything wrong? Loop back to \"someone builds the thing\""
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "- Ship to prod -- and it makes contact with users"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "- Add monitoring -- there's an entire industry built around paging an engineer at 3am when something breaks"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "- Users complain -- ask for things, find bugs, file feature requests → back to the team to add to the tracker"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "And on and on. We haven't even hit AI yet, and there are already several loops in this picture."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "## front-loading alignment"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "There's a thing teams figured out decades ago: building takes hours or days, and so does review."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "So we front-load the work -- planning, architecture proposals, sprint planning -- together, as a team. That means:"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "- less rework, because we aligned before anyone wrote code"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "- less time reviewing every line, if you've ever read a long-but-well-done PR, you know how fast the review goes when it's close-to-perfect"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "We'll come back to this later - let's look at what happens when you bring agentic coding into the picture."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "## The agentic software factory"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Now every company and their mother --"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "- [Ramp](https://infoq.com/news/2026/01/ramp-coding-agent-platform/)"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "- [Stripe](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents)"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "- [WorkOS](https://workos.com/blog/project-horizon)"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "- [Brex](https://www.latent.space/p/brex)"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "has spent the better part of this year explaining how they built an agent factory that ships on the order of 75% of their code."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "The agentic factory looks mostly like swapping \"someone builds the thing\" → \"an agent builds the thing\" -- there's some stuff here like orchestration, a harness, a sandbox, a model, computer use, etc. I won't go in depth on those details because quite frankly I'm sick of reading about it and I'm sure you are too."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "When the agent builds the thing:"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "- Building drops from hours or days to minutes or hours."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "- Review still takes hours or days. A human still has to read the code and test the change. So review is now the bottleneck."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "So you speed review up too:"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "- Agentic code review, to catch style, bugs, security."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "- Agentic regression testing, to poke it from the outside with browsers and computer use and maybe send you a cute little video when it's done"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "Review is faster now, but it's also probably still the bottleneck. But we can do more loops."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Next you might route incidents into the factory. Instead of paging someone at 3am, they wake up to a PR that maybe already fixes it."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "We can also route user feedback into the factory. People ask for stuff, it gets built."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "At which point the job is two questions: how much can you stuff into the queue, and how fast can you review and test what comes out?"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "Which brings us to the lights-off software factory."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "## The lights-off software factory"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "[Dan Shapiro coined this term](https://www.danshapiro.com/blog/2026/01/the-five-levels-from-spicy-autocomplete-to-the-software-factory/) and [Simon Willison wrote about StrongDM's implementation of it](https://simonwillison.net/2026/Feb/7/software-factory/) -- where we no longer read the code."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "You look at your beautiful software factory. It's ruined by that annoying little code review step and you say: you know what, that thing where a human reads every change? No thanks."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "So you drop it, and you put the effort somewhere else:"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "- Invest in testing and letting the agent test its own work"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "- Invest in sandboxes and orchestration"
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "- Invest in automated review"
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "- Invest in monitoring"
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "- Invest in rollout"
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "- Invest in collecting feedback signals from users"
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "And now the job really is just one question: how much stuff can we ask the agent to build? How much of the [ocean do we want to boil](https://garryslist.org/posts/boil-the-ocean)?"
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "## This is going to go great (its not)"
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "I'm going to posit something potentially controversial: the lights off factory does not work."
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "Let's get into why software factories fail."
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "## We tried this"
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "In July 2025 we went full lights-off. Just read the specs and the tickets, background agents for all the small/medium stuff, the whole thing."
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "If you've tried this seriously for a few months, you already know how it ends. You find at least one issue gnarly enough that the agent can't solve it -- even with your most advanced prompting and workflows."
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "- You do deep context-aware research, collating all the right parts into the smart zone for the model to analyze"
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "- You have the agent try to reproduce in 10 different ways"
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "Eventually you have to suck it up and go dig into the codebase you stopped reading three months ago, trying to figure out what's broken."
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "And in the meantime:"
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "- Your site was down."
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "- Your users were pissed."
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "- And you, if you're anything like me, were miserable -- reading all the slop code you let slip into your system."
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "The first time this happened to us, I shook it off. Even though I'd just spent the better part of two weeks digging through claude spaghetti, \"the downside risk was worth the velocity\". By the ~third time in november, we decided it would be easier to rewrite from scratch, and my cofounder spent two whole weeks in VS Code (not even cursor) plumbing out all the patterns by hand."
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "## models degrade codebase quality over time"
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "What I want to get to is this: models have a shortcoming. They can't maintain and improve codebase quality over time -- not without a decent amount of human steering.[4](https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/wsff.md#user-content-fn-3-f56fe9a973fe7c6ebb6a9673c1bc64cb)"
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "When I say maintainability, I mean the specific thing where it becomes really, really hard to change one part of the codebase without breaking another part. This is [Martin Fowler's shotgun surgery](https://refactoring.guru/smells/shotgun-surgery)."
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "I'm not going to say much more about maintainability. There are a bunch of books you can go read about it"
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "- [John Ousterhout's A Philosophy of Software Design](https://web.stanford.edu/~ouster/cgi-bin/aposd.php)"
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "- [Robert C. Martin's Clean Code](https://www.oreilly.com/library/view/clean-code-a/9780136083238/)"
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "- [Martin Fowler's Refactoring](https://martinfowler.com/books/refactoring.html)"
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "So, why can't models do software maintainability?"
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "## \"But surely the models have gotten better since then\""
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "At this point you might be dying to say: but Dex, surely the models have gotten much better since July"
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "They have -- in some ways. In others they're about the same."
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "- Solving one-off problems, or vibe-coding a new marketing site? Yes. Way better."
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "- Improving codebase quality over time? Not much better, as far as I can tell."
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "I can't prove this. You can't prove it either. There are no good benchmarks for a model's ability to maintain codebase quality. (More on where that's going later.)"
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "> THERE ARE NO GOOD BENCHMARKS for a model's ability to maintain codebase quality"
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "But if you've worked with coding agents for a while -- and a lot of people are posting about exactly this -- you probably have the vibe already: they tend to make things worse over time, and make the codebase harder to work in."
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "So to figure out why this happens, I want to zoom out to the first great coding agent."
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "## Claude Code won because of Reinforcement Learning inside the harness"
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "Claude Code went from nothing to ~$4B -- now something like ~$9B -- in revenue in under a year."
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "Which is a little wild, because there were already great CLI agents. [aider](https://aider.chat/), [cline](https://cline.bot/), [codebuff](https://codebuff.com/) -- all predated Claude Code, all with genuinely great context engineering built in, all with the same tool set you might attribute to claude code: read, write, edit, grep, bash. I used them. They were good. But also, tool use would just... fail sometimes -- you'd watch it flail at the same edit three times and open your editor back up to do it yourself."
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "[The SWE-Agent paper from 2024](https://arxiv.org/abs/2405.15793) outlines how small changes in tool shape make noticeable differences, e.g. including line numbers in ReadFile results, or changing an Edit tool from find/replace to line-range edits."
+  },
+  {
+   "i": 153,
+   "kind": "text",
+   "text": "Then Claude Code launched and went vertical pretty quickly. You can hand-wave this as distribution, but the canonically-accepted explanation is that claude code won because it was better, and that it was better because Anthropic RL'd the model inside the harness -- the first time a lab trained a model against the exact tools they were going to ship it with. And it got really, really good at calling those tools in an agentic loop."
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "It's one thing to fiddle with tool definitions and evals until you find the shape the model likes best -- I've burned weeks doing this for various use cases. It's a different game when you own the weights and can modify the model itself to be better at a particular set of tools."
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "The OpenAI team [gave a talk in November](https://www.youtube.com/watch?v=wVl6ZjELpBk) that put this pretty well: if you build a harness but you don't own the weights and can't RL the model inside it, you'll always be at a disadvantage to a team that owns both."
+  },
+  {
+   "i": 156,
+   "kind": "text",
+   "text": "## Coding Agent RL in 60 seconds"
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "I did a bunch of research on this topic and cooked up a bunch of visualizations to try to explain the parts that matter, but I found that [Calvin French-Owen](https://x.com/calvinfo) (MTS on the codex team, founder of Segment) did a talk at [AI Council](https://www.youtube.com/watch?v=q-ntX4DLW_c) that did a much better and cleaner job, so I'm just gonna drop this animation here inspired by his slides:"
+  },
+  {
+   "i": 159,
+   "kind": "text",
+   "text": "To make a model better at coding, you're gonna:"
+  },
+  {
+   "i": 160,
+   "kind": "text",
+   "text": "1. generate some coding agent traces to solve a problem (e.g. fix my tests)"
+  },
+  {
+   "i": 161,
+   "kind": "text",
+   "text": "1. score the traces based on some criteria (verifier)"
+  },
+  {
+   "i": 162,
+   "kind": "text",
+   "text": "1. update the model weights to make the good traces more likely, and the bad traces less likely"
+  },
+  {
+   "i": 163,
+   "kind": "text",
+   "text": "And then you do this millions of times over the course of weeks or months."
+  },
+  {
+   "i": 164,
+   "kind": "text",
+   "text": "The \"scoring\" part of these things can tend to be whimsically one-dimensional though."
+  },
+  {
+   "i": 165,
+   "kind": "text",
+   "text": "## There's no penalty for bad design"
+  },
+  {
+   "i": 166,
+   "kind": "text",
+   "text": "Take [SWE-bench Multilingual](https://huggingface.co/datasets/SWE-bench/SWE-bench_Multilingual). The tasks are small -- about fifteen minutes of work apiece -- scraped out of open-source repos like Redis, jq, and Django. The reward is one or zero based on:"
+  },
+  {
+   "i": 167,
+   "kind": "text",
+   "text": "- FAIL_TO_PASS - did you fix the thing you were asked to fix?"
+  },
+  {
+   "i": 168,
+   "kind": "text",
+   "text": "- PASS_TO_PASS - did you do it without breaking anything else?"
+  },
+  {
+   "i": 169,
+   "kind": "text",
+   "text": "Here's a real one, fastlane__fastlane-19304, from [fastlane](https://github.com/fastlane/fastlane) -- a Ruby project. Its zip action grabs two optional params and calls .empty? on them straight away, so the moment you leave include and exclude off, it falls over:"
+  },
+  {
+   "i": 171,
+   "kind": "text",
+   "text": "The human fix that closed this particular issue is two lines (default nils to empty arrays):"
+  },
+  {
+   "i": 173,
+   "kind": "text",
+   "text": "During the evaluation, the model"
+  },
+  {
+   "i": 174,
+   "kind": "text",
+   "text": "1. starts from a base commit -- the repo checked out to the moment right before that fix landed"
+  },
+  {
+   "i": 175,
+   "kind": "text",
+   "text": "1. the bug report - in this case 'zip_command': undefined method 'empty?' for nil:NilClass"
+  },
+  {
+   "i": 176,
+   "kind": "text",
+   "text": "The agent goes off and writes some code based on the issue. It doesn't see the golden patch or the test patch that serves as the grader:"
+  },
+  {
+   "i": 178,
+   "kind": "text",
+   "text": "Then:"
+  },
+  {
+   "i": 179,
+   "kind": "text",
+   "text": "1. We keep whatever patch it produced, then"
+  },
+  {
+   "i": 180,
+   "kind": "text",
+   "text": "1. Throw away any edits it made to the test files (we've caught a model quietly commenting out the failing test or splicing in a mock that makes the test useless)"
+  },
+  {
+   "i": 181,
+   "kind": "text",
+   "text": "1. Apply the benchmark's test patch on top, and"
+  },
+  {
+   "i": 182,
+   "kind": "text",
+   "text": "1. Run the whole suite: the existing zip tests (PASS_TO_PASS) plus the new one (FAIL_TO_PASS) to see if they both pass"
+  },
+  {
+   "i": 184,
+   "kind": "text",
+   "text": "Aside - Benchmarks are not verifiers - in fact they have to be held out from each other (don't train on test, yada yada) - I primarily mean this to convey the shape of \"judging the quality of a coding agent trace\" and its limitations."
+  },
+  {
+   "i": 185,
+   "kind": "text",
+   "text": "How the model got to a correct answer doesn't matter. If the tests pass, we win, but there is no penalty for eroding codebase maintainability."
+  },
+  {
+   "i": 186,
+   "kind": "text",
+   "text": "there is no penalty for eroding codebase maintainability"
+  },
+  {
+   "i": 187,
+   "kind": "text",
+   "text": "That's how you get try catches around everything:"
+  },
+  {
+   "i": 189,
+   "kind": "text",
+   "text": "## Verifying quality is orders of magnitude harder than \"did the tests pass\""
+  },
+  {
+   "i": 190,
+   "kind": "text",
+   "text": "Running the tests gets you a clean pass or fail in ~seconds. That's why RL can run millions of loops to optimize each model generation."
+  },
+  {
+   "i": 191,
+   "kind": "text",
+   "text": "But the cost function of bad architecture is measured in weeks, months, maybe even years. It happens the first time someone opens that file for a one-line change and realizes they can't make it in one line -- that someone vibed this a little too hard, and now we have to make the same edit in eleven places and hope nothing quietly breaks three files over."
+  },
+  {
+   "i": 193,
+   "kind": "text",
+   "text": "Tests give you feedback in seconds, but the cost function of bad architecture is measured in weeks, months, maybe even years"
+  },
+  {
+   "i": 194,
+   "kind": "text",
+   "text": "Bad design is the one thing today's benchmarks can't evaluate. And I know, I know, RL != Benchmarks, but if this was solved in RL, I'm pretty sure it would start to show up in how our benchmarks are designed too."
+  },
+  {
+   "i": 195,
+   "kind": "text",
+   "text": "In any case, I personally don't trust any improvements on today's benchmarks as an indicator that the models are suddenly good at not slopping up your codebase."
+  },
+  {
+   "i": 196,
+   "kind": "text",
+   "text": "## The frontier is getting better, slowly"
+  },
+  {
+   "i": 197,
+   "kind": "text",
+   "text": "Of course lots of smart folks are working on this. My point is not that it can't be done, it's that [the hype is outrunning the discipline](https://www.youtube.com/watch?v=c35YoMdnI78)."
+  },
+  {
+   "i": 198,
+   "kind": "text",
+   "text": "A few efforts I think are pointed the right way:"
+  },
+  {
+   "i": 199,
+   "kind": "text",
+   "text": "- [SWE-Marathon](https://www.swe-marathon.org/) (Abundant AI): ~400-hour tasks like \"clone all of Excel, every feature\" -- with a compound reward channel instead of a single pass/fail bit"
+  },
+  {
+   "i": 200,
+   "kind": "text",
+   "text": "- [DeepSWE](https://deepswe.datacurve.ai/blog/deepswe) (Datacurve): big tasks on OSS repos that were never actually built in the real world, so by construction they can't already be sitting in the training set (solves contamination, but not quality)"
+  },
+  {
+   "i": 201,
+   "kind": "text",
+   "text": "- [Frontier Code](https://cognition.com/blog/frontier-code) (Cognition): multi-PR tasks, and a clever move that evaluates quality deterministically -- it penalizes the model for writing tests that don't fail on the pre-patch code (if you've never heard about [mutation testing](https://en.wikipedia.org/wiki/Mutation_testing) you are in for a fun ride[5](https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/wsff.md#user-content-fn-5-f56fe9a973fe7c6ebb6a9673c1bc64cb)). It also runs a judge model over the diff checking code-quality rules."
+  },
+  {
+   "i": 203,
+   "kind": "text",
+   "text": "But a model judging quality can only go so far."
+  },
+  {
+   "i": 204,
+   "kind": "text",
+   "text": "In fact, it's not hard to imagine that if a model could reliably tell good code from bad, it might have written the good version to begin with. RL needs a fast+reliable oracle, and we don't yet have one for maintainability"
+  },
+  {
+   "i": 205,
+   "kind": "text",
+   "text": "if a model could reliably tell good code from bad, it might have written the good version to begin with, but maintainability has no fast oracle, so we can't reward for it during RL"
+  },
+  {
+   "i": 206,
+   "kind": "text",
+   "text": "Of course, more review agents and more tokens do help -- they raise the floor, catching the dumb stuff."
+  },
+  {
+   "i": 207,
+   "kind": "text",
+   "text": "But they don't move the ceiling, because the ceiling is whatever we managed to teach the model in RL, and good design is the thing we still don't know how to teach it."
+  },
+  {
+   "i": 208,
+   "kind": "text",
+   "text": "So I still wouldn't bet my codebase on any of these. But they're the first evals I've seen even trying to score maintainability instead of stopping at pass/fail."
+  },
+  {
+   "i": 209,
+   "kind": "text",
+   "text": "Aside Maybe a future model just gets this and we can stop. If you want to yolo prompts until GPT-7 ships and find out, be my guest -- but bitter lesson be damned, we've got problems to solve now, and I'm gonna walk through how we do that."
+  },
+  {
+   "i": 210,
+   "kind": "text",
+   "text": "## Turning the lights back on"
+  },
+  {
+   "i": 211,
+   "kind": "text",
+   "text": "Today I learned that Twitter Articles have a \"media limit\" which means the rest of this is going into a part II post."
+  },
+  {
+   "i": 212,
+   "kind": "text",
+   "text": "Part 2 is here:"
+  },
+  {
+   "i": 213,
+   "kind": "text",
+   "text": "[https://x.com/dexhorthy/status/2081058573556306030](https://x.com/dexhorthy/status/2081058573556306030)"
+  },
+  {
+   "i": 214,
+   "kind": "text",
+   "text": "Part 3 is here:"
+  },
+  {
+   "i": 215,
+   "kind": "text",
+   "text": "[https://x.com/dexhorthy/status/2081797628552270027](https://x.com/dexhorthy/status/2081797628552270027)"
+  }
+ ]
+}

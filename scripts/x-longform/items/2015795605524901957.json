@@ -1,0 +1,401 @@
+{
+ "id": "2015795605524901957",
+ "title": "LLMs Eat Scaffolding for Breakfast",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "It's Monday morning, 6:30 AM in San Francisco. I already know what's gonna happen this week. We're gonna delete our code. A lot of it. Because models are eating our code."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "I will show up to our Mission office and delete thousands of lines of code. Again."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Each time a new LLM model comes out, that’s the same story."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "LLMs have limitations so we build scaffolding around to make them work. Each models introduce new capabilities so that old scaffoldings must be deleted and new ones be added."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "But as we move closer to super intelligence, less scaffoldings are needed. This post is about what it takes to build successfully in AI today."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "## Why We Build Scaffolding?"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Every line of scaffolding is a confession: the model wasn’t good enough."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "- LLMs can’t read PDF? Let’s build a complex system to convert PDF to markdown"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "- LLMs can’t do math? Let’s build compute engine to return accurate numbers"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "- LLMs can’t handle structured output? Let’s build complex JSON validators and regex parsers"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- LLMs can’t read images? Let’s use a specialized image to text model to describe the image to the LLM"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- LLMs can’t read more than 3 pages? Let’s build a complex retrieval pipeline with a search engine to feed the best content to the LLM."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "- LLMs can’t reason? Let’s build chain-of-thought logic with forced step-by-step breakdowns, verification loops, and self-consistency checks."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "etc, etc... millions of lines of code to add external capabilities to the model."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "But look at models today: GPT-5.2 is solving frontier mathematics, Grok-4 Fast can read 3000+ pages with its 2M context window, Claude 4.5 can ingest images or PDFs, all models have native reasoning capabilities and support structured outputs."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "> The once essential scaffolding are now obsolete. Those tools are backed in the model capabilities."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "## Why it’s so hard to build in AI?"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "It’s nearly impossible to predict what scaffolding will become obsolete and when. What appears to be essential infrastructure and industry best practice today can transform into legacy technical debt within months."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "The best way to grasp how fast LLMs are eating scaffolding is to look at their system prompt (the top-level instruction that tells the AI how to behave)."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Looking at the prompt used in Codex, OpenAI coding agent from GPT-o3 model to GPT-5 is mind-blowing."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "> GPT-o3 prompt: 310 linesGPT-5 prompt: 104 lines"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "The new prompt removed 206 lines. A 66% reduction."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "GPT-5 needs way less handholding. The old prompt had complex instructions on how to behave as a coding agent (personality, preambles, when to plan, how to validate). The new prompt assumes GPT-5 already knows this and only specifies the Codex-specific technical requirements (sandboxing, tool usage, output formatting)."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "The new prompt removed all the detailed guidance about autonomously resolving queries, coding guidelines, git usage. It’s also less prescriptive. Instead of “do this and this” it says “here are the tools at your disposal.”"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "> As we move closer to super intelligence, the models require more freedom and leeway (scary, lol!)."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Advanced models require simple instructions and tooling. Claude Code, the most sophisticated agent today, relies on a simple filesystem instead of a complex index and use bash commands (find, read, grep, glob) instead of complex tools."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "It moves so fast. Each model introduces a new paradigm shift. If you miss a paradigm shift, you’re dead."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "Having an edge in building AI applications require deep technical understanding, insatiable curiosity, and low ego."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "But because everything changes, it’s good to focus on what won’t change"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "## The Four LLM Constants"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "1. Context Windows: The Great Expansion"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Context window is how much text you can feed the model in a single conversation. Early model could only handle a couple of pages. Now it’s thousands of pages and it’s growing fast."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Dario Amodei the founder of Anthropic expects[ 100M+ context windows](https://connect.cfauk.org/discussion/latest-interview-with-dario-amodei-ceo-of-anthropic-by-john-collison-co-founder-and-president-of-stripe?utm_source=chatgpt.com) while Sam Altman hinted at [billions of context tokens](https://techcrunch.com/2025/05/15/sam-altmans-goal-for-chatgpt-to-remember-your-whole-life-is-both-exciting-and-disturbing/?utm_source=chatgpt.com). It means the LLMs can see more context so you need less scaffolding like retrieval augmented generation."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "November 2022: GPT-3.5 could handle 4K context"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "November 2023: GPT-4 Turbo with 128K context"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "June 2024: Claude 3.5 Sonnet with 200K context"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "June 2025: Gemini 2.5 Pro with 1M context"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "September 2025: Grok-4 Fast with 2M context"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "2.     Generation Speed: From Seconds to Instant"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Models used to stream at 30-40 tokens per second. Today’s fastest models like Gemini 2.5 Flash and Grok-4 Fast hit 300+ tokens per second. A 5x improvement."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "On specialized AI chips (LPUs), providers like Cerebras push open-source models to 2,000 tokens per second. It is rumored that GPT Codex will use Cerebras' inference speed."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "We’re approaching real-time LLM: full responses on complex task in under a second."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "3.       Intelligence: There is no Wall"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "LLMs are becoming exponentially smarter. With every new model, benchmarks get saturated. On the path to AGI, every benchmark will get saturated. Every job can be done and will be done by AI."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "As with humans, a key factor in intelligence is the ability to use tools to accomplish an objective. That is the current frontier: how well a model can use tools such as reading, writing, and searching to accomplish a task over a long period of time."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "This is important to grasp. Models will not improve their language translation skills (they are already at 100%), but they will improve how they chain translation tasks over time to accomplish a goal. For example, you can say, “Translate this blog post into every language on Earth,” and the model will work for a an hour or more on its own to make it happen."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "> Tool use and long-horizon tasks are the new frontier."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "4.      Cost: The Cost of Intelligence is Going to Zero"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "The cost of intelligence is going to zero. As Sam Altman noted:"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "> “The cost to use a given level of AI falls about 10× every 12 months, and lower prices lead to much more use.”"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Today’s smartest model costs what the smartest model cost 3 years ago. This exponential decline in pricing means AI capabilities that were once prohibitively expensive are becoming accessible to everyone."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "## What Nobody Tells You About Scaffolding"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "The uncomfortable truth: most engineers are maintaining infrastructure that shouldn’t exist but they don't know it yet."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Models will make it obsolete and the survival of AI apps depends on how fast you can adapt to the new paradigm. That’s what startups have an edge over big companies. Bigcorp are late by at least two paradigms."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "Some examples of scaffolding that are on the decline:"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "- Vector databases: Companies paying thousands/month for when they could now just put docs in the prompt or use agentic-search instead of RAG ([my article on the topic](https://www.nicolasbustamante.com/p/the-rag-obituary-killed-by-agents))"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "- LLM frameworks: These frameworks solved real problems in 2023. In 2025? They’re abstraction layers that slow you down. The best practice is now to use the model API directly."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "- Prompt engineering teams: Companies hiring “prompt engineers” to craft perfect prompts when now current models just need clear instructions with open tools"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "- Model fine-tuning: Teams spending months fine-tuning models only for the next generation of out of the box models to outperform their fine-tune (cf [my 2024 article on that](https://www.nicolasbustamante.com/p/burning-billions-the-gamble-behind))"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "- Custom caching layers: Building Redis-backed semantic caches that add latency and complexity when prompt caching is built into the API."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "This cycle accelerates with every model release. The best AI teams master have critical skills:"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "- Deep model awareness: They understand exactly what today’s models can and cannot do, building only the minimal scaffolding needed to bridge capability gaps."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "- Strategic foresight: They distinguish between infrastructure that solves today’s problems versus infrastructure that will survive the next model generation."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "- Frontier vigilance: They treat model releases like breaking news. Missing a single capability announcement from OpenAI, Anthropic, or Google can render months of work obsolete."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "- Ruthless iteration: They celebrate deleting code. When a new model makes their infrastructure redundant, they pivot in days, not months."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "It’s not easy. Teams are fighting powerful forces:"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "- Lack of awareness: Teams don’t realize models have improved enough to eliminate scaffolding (this is massive btw)"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "- Sunk cost fallacy: “We spent 3 years building this RAG pipeline!” (lol)"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "- Fear of regression: “What if the new approach is simple but doesn’t work as well on certain edge cases?”"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "- Organizational inertia: Getting approval to delete infrastructure is harder than building it"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "- Resume-driven development: “RAG pipeline with vector DB and reranking” looks better on a resume than “put files in prompt” right?"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "In AI the best team builds for fast obsolescence and stay at the edge."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "## The counter intuitive truth"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "Software engineering sits on top of a complex stack. More layers, more abstractions, more frameworks. Complexity was a sophistication.  A simple web form in 2024? React for UI, Redux for state, TypeScript for types, Webpack for bundling, Jest for testing, ESLint for linting, Prettier for formatting, Docker for deployment…."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "AI is inverting this. The best AI code is simple and close to the model."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "> Experienced engineers look at modern AI codebases and think: “This can’t be right. Where’s the architecture? Where’s the abstraction? Where’s the framework?”"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "The answer: The model ate it bro, get over it. The worst AI codebases are the ones that were best practices 12 months ago."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "As models improve, the scaffolding becomes technical debt. The sophisticated architecture becomes the liability. The framework becomes the bottleneck."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "LLMs eat scaffolding for breakfast and the trend is accelerating."
+  }
+ ]
+}

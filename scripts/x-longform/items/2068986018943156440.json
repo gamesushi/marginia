@@ -1,0 +1,596 @@
+{
+ "id": "2068986018943156440",
+ "title": "15 AI Agent Design Patterns Every Engineer Must Know",
+ "items": [
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Every team building AI agents hits the same wall."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "You start with one prompt and a few tools."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "It works."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Then requirements grow. More edge cases. More teams. More risk."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Suddenly your \"agent\" is a 3,000-word system prompt trying to do five jobs at once."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "The fix isn't more prompt engineering."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "It's picking the right pattern."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Here are the 15 patterns every production agentic system is built from — and exactly when to use each one."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "## Before you pick a pattern"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Not every task needs an agent."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "A task justifies an agent when:"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "→ A single model call can't produce a reliable result \n\n→ The model must choose between tools or data sources at runtime \n\n→ The task needs planning, validation, or iterative refinement \n\n→ The workflow has real uncertainty that can't be hardcoded"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "A task usually does NOT need an agent when the input-to-output path is predictable."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Summarization. Classification. Simple extraction. Templated generation."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "These are faster, cheaper, and more reliable as direct model calls."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Wrapping them in an agent just adds latency and failure points for zero benefit."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "## PATTERN 1 — Single Agent"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "The simplest and most common starting point."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "One model. One system prompt. A bounded set of tools."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "The model decides which tool to call, observes the result, and keeps going until it has enough to answer."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Real example: A customer support agent that looks up order status, checks shipping, and creates a ticket if it can't resolve the issue — all with 2-3 tools and one clear job."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Use it when: the task is well-defined, the tool set is small, and one agent can hold the full context without getting confused."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "It breaks when: you keep adding tools and the system prompt grows past a page. That's the signal you need a different pattern — not a longer prompt."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "## PATTERN 2 — Multi-Agent Sequential"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Specialized agents run in a fixed order. Each one's output feeds the next one's input."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Real example: A contract review pipeline — one agent extracts obligations, the next identifies risks, a third drafts the summary for procurement. The sequence never changes."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Use it when: the workflow has clear, repeatable stages and each stage produces exactly what the next one needs."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "It breaks when: the order actually needs to vary based on what's found mid-process. Sequential pipelines assume the path is fixed — if it isn't, you need something more dynamic."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "## PATTERN 3 — Multi-Agent Parallel"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Independent subtasks run simultaneously, then get combined into one view."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Real example: A 2am production incident. Three agents investigate logs, metrics, and recent deployments at the same time — not one after another — because every minute matters during an outage."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Use it when: the subtasks are genuinely independent and speed matters."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "It breaks when: tasks actually depend on each other's results. Forcing dependent work into parallel execution just creates race conditions and incomplete context."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "## PATTERN 4 — Loop"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Repeat a sequence of steps until an exit condition is met."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Real example: A data cleaning agent that profiles messy CSV data, proposes a cleaning plan, checks if it passes quality standards, and retries if it doesn't — up to a capped number of rounds."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Use it when: the task needs multiple attempts and you can define a clear, checkable stopping condition."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "It breaks when: there's no reliable exit condition. Without one, you get runaway costs and a system that might never terminate."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "## PATTERN 5 — Review and Critique"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "A judge agent reviews another agent's output, critiques it, and gives specific actionable feedback."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Real example: A generated report gets reviewed by a separate \"critic\" agent that flags weak claims, missing evidence, or unclear sections before it ever reaches a human."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Use it when: quality matters more than speed and you want a second opinion baked into the system, not bolted on after."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "It breaks when: the critic agent uses the same blind spots as the generator. A reviewer trained on similar assumptions won't catch the same mistakes."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "## PATTERN 6 — Iterative Refinement"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "A feedback loop with a quality score threshold. The generator keeps refining until it crosses the bar."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Real example: A marketing copy generator that scores its own draft against brand guidelines, and keeps rewriting until it hits a minimum quality score — not just one pass-fail check, but graded improvement."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Use it when: output quality is genuinely variable and \"good enough\" has a measurable threshold."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "It breaks when: the scoring function is vague or gameable. If the model can inflate its own score without real improvement, the loop just burns tokens."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "## PATTERN 7 — Coordinator"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "A central routing agent directs requests to specialized agents based on what's actually being asked."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "Real example: Support tickets get routed to billing, technical, account, shipping, or fraud specialists — each with narrow context instead of one agent trying to know everything."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "Use it when: you have genuinely different request types that need different context, tools, or decision logic."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "It breaks when: the routing itself becomes ambiguous. If requests don't cleanly fall into one category, the coordinator becomes a new bottleneck and source of misrouting."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "PATTERN 8 — Hierarchical Task Decomposition"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "A root agent breaks a complex goal into smaller subgoals, delegates them to specialist workers, then synthesizes everything into one answer."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "Real example: \"Which 3 countries should we expand into next year?\" gets broken into competitive analysis, regulatory research, logistics feasibility, and market sizing — each handled by a different specialist, then combined."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "Use it when: the problem is too broad for one reasoning pass but breaks cleanly into independent areas of expertise."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "It breaks when: the subgoals aren't actually independent. If workstreams need to inform each other in real time, decomposing them upfront loses that interaction."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "## PATTERN 9 — Swarm"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "Multiple specialist agents contribute to a shared discussion, challenge each other's assumptions, and a facilitator synthesizes a final recommendation."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "Real example: Should the company launch a subscription tier? Research, engineering, finance, and support agents each argue their perspective across multiple rounds before a facilitator weighs the trade-offs."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Use it when: there's no single \"correct\" answer — you need a well-reasoned decision shaped by genuinely competing viewpoints."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "It breaks when: you need a fast, deterministic answer. Swarms are deliberately slow and exploratory — wrong tool if you need speed."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "## PATTERN 10 — ReAct (Reason and Act)"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "The agent alternates between reasoning and action: decide what to investigate, call a tool, observe the result, decide if there's enough evidence yet."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "Real example: \"The queue processor seems stuck\" — the agent searches docs, checks service health, correlates findings, and only then suggests a fix. The investigation path isn't predefined; it depends on what it finds along the way."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "Use it when: the path to the answer genuinely can't be planned upfront — it depends on what each step reveals."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "It breaks when: investigations run long without converging. Always cap the number of reasoning-action cycles, or you risk infinite exploration."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "## PATTERN 11 — Human-in-the-Loop"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "The agent investigates and recommends, but a human makes the final call on anything risky or ambiguous."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Real example: Refund approvals — low-risk, clear-cut cases get automated. High amounts, fraud signals, or policy exceptions pause for human review before anything is finalized."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "Use it when: the decision carries real financial, legal, or reputational risk and full automation isn't acceptable yet."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "It breaks when: you treat this as just a UI feature instead of an architectural one. You need durable state, reviewer assignment, timeout handling, and escalation paths — not just a \"pause\" button."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "## PATTERN 12 — Plan-and-Execute"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "A planner agent creates a full structured plan upfront — reviewable and modifiable — before any action is taken. An executor then runs through the steps."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "Real example: \"Resize the worker fleet from 10 to 20 instances, verify the queue drains, update the runbook.\" The full plan is visible before execution starts, unlike ReAct where the path emerges step by step."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "Use it when: you want the plan to be reviewable or approvable before any action happens — important for operations with real consequences."
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "It breaks when: the environment changes faster than the plan can execute. A stale plan executed blindly is worse than no plan at all."
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "## PATTERN 13 — Reflexion"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "The agent evaluates its own failures, reflects on what went wrong, and carries that memory into the next attempt."
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "Real example: A code generation agent writes a script, it fails at runtime, the agent analyzes the actual error, records what to fix, and retries — getting smarter with each attempt instead of repeating the same mistake."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "Use it when: failures are informative and self-correction genuinely improves the next attempt."
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "It breaks when: the failure modes are random or unrelated to each other. Reflexion only helps when there's a real pattern to learn from."
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "## PATTERN 14 — Custom Logic"
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "A hybrid: deterministic code handles the rules that must never be wrong, while the model handles judgment, drafting, and exception handling."
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "Real example: A refund workflow where purchase verification and fraud checks run as hard deterministic rules — never delegated to the model — while drafting the customer response and routing recommendations stay agentic."
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "Use it when: the workflow has real branching logic with legal or financial consequences, and you need to be precise about what's deterministic versus what's flexible."
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "It breaks when: teams blur the line and let the model make decisions that should be hardcoded rules. Eligibility, permissions, and money movement should never be the model's call alone."
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "## PATTERN 15 — Event-Driven Agent"
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "The agent doesn't wait to be asked. It subscribes to an event stream and acts the moment a condition is triggered."
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "Real example: A fraud detection agent that reacts the instant a suspicious transaction event fires — not when a support ticket eventually surfaces it, by which point the damage is done."
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "Use it when: timing matters more than anything else, and waiting for a human request means missing the window to act."
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "It breaks when: the triggering conditions are poorly defined. A noisy event stream with vague triggers turns into a system constantly crying wolf — or worse, missing the real signal."
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "## Pattern selection — match the uncertainty, not the hype"
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "The right pattern matches the shape of the uncertainty in your work:"
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "→ Uncertain which tool to use → Single Agent or ReAct \n→ Uncertain where to route → Coordinator \n→ Uncertain about quality → Review & Critique or Iterative Refinement \n→ Uncertain execution path → Plan-and-Execute or ReAct \n→ Uncertain how to self-correct → Reflexion or Loop \n→ Uncertain about business risk → Human-in-the-Loop or Custom Logic \n→ Uncertain problem structure → Hierarchical Decomposition or Swarm \n→ Can't wait for a request → Event-Driven Agent"
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "A swarm is not more advanced than a single agent if the task only needs one reliable tool call."
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "Plan-and-Execute is not an upgrade from ReAct if your plan goes stale by step three."
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "The most reliable production systems are not the most autonomous ones."
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "They put autonomy exactly where it creates value — and constrain it everywhere else."
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "## 10 rules for production agentic systems"
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "1. Start with the smallest pattern that works. A single agent with clean tool contracts beats a multi-agent system with weak ones."
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "1. Write tool descriptions like contracts. The model only knows what the tool does from the description — not from your intent."
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "1. Cap iterations, tool calls, and spend per request. An agent without budget limits is a liability waiting to show up in a bill."
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "1. Log the full action trace. Tool calls, arguments, outputs, final decision. Without this, incident investigation is guesswork."
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "1. Keep irreversible actions behind deterministic checks or human approval. Never let a model be the only gate before a money movement or production change."
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "1. Evaluate with real failure cases, not just happy paths. Happy-path correctness is a prototype. Edge-case correctness is a product."
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "1. Separate prompts by responsibility before the system prompt becomes unreadable. \"But don't do X when Y\" creeping into your prompt means the agent is doing two jobs."
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "1. Treat multi-agent systems as distributed systems. Partial failure, timeouts, retries, and observability are not optional."
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "1. Model review is not a substitute for deterministic validation. Use judges to improve quality. Use tests and permission checks to enforce correctness."
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "1. Prefer the simpler pattern — not because simple is always better, but because the complexity budget you save can be spent on better tools, better prompts, better evaluation."
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "## That's all 15."
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "Most teams don't fail because they picked the wrong pattern."
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "They fail because they never asked which uncertainty they were actually solving for."
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "Pick the pattern. Match the shape of the problem. Don't add autonomy where it doesn't earn its place."
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "## If this was useful:"
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "→ Repost to share it with every engineer building agents on your team \n→ Follow @sairahul1 for more breakdowns like this \n→ Bookmark this — you'll come back to it every time you start a new agent project"
+  },
+  {
+   "i": 156,
+   "kind": "text",
+   "text": "I write about AI, building products, and systems that work without you."
+  }
+ ]
+}

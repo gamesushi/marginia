@@ -1,0 +1,541 @@
+{
+ "id": "2043694049769455877",
+ "title": "Caveman Claude saves $5,800",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Every time Claude says \"Great question!\" you pay for it. At 10,000 API calls a day, that politeness costs $5,800 a year. One Reddit post changed that. 10,000 upvotes and 24,000 GitHub stars later - the fix is one line of code."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "## The Problem: Politeness Is a Line Item"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Claude is one of the best models available. But it has a structural flaw that costs you money at scale: it was trained to be pleasant, and pleasantness compiles into tokens."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Ask Claude to find a bug. Here's what you get:"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Normal Claude (~180 tokens):"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "> \"Of course, I'd be happy to help you with that! Let me take a careful look at your code. The issue you're experiencing is most likely caused by your authentication middleware not properly validating token expiry. Let me take a look and suggest a fix...\""
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Caveman Claude (~45 tokens):"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "> \"Bug auth middleware. Token expiry not checked. Line 43.\""
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Same answer. Four times fewer tokens."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Here's why this matters financially. As of April 2026, Anthropic's pricing is:"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Model Input (per 1M tokens) Output (per 1M tokens)"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "1. Haiku 4.5 $1 $5"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "1. Sonnet 4.6 $3 $15"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "1. Opus 4.6 $5 $25"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "1. Output tokens cost 5× more than input tokens across every model. Every \"Of course, I'd be happy to help!\" is a metered expense. On a small hobby project that's invisible. In an agentic pipeline running thousands of turns per day, it's a real budget line."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "> Quick math: Running Sonnet 4.6 at 10,000 API calls/day with an average 180-token response costs ~$27/day just on output. Cut that by 61% and you save ~$16/day - $5,800/year - from a single system prompt change."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "## Origin: The Reddit Post That Kicked It Off"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Last week, a developer named flatty posted on r/ClaudeAI:"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "> \"Taught Claude to talk like a caveman to use 75% less tokens\""
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "10,000 upvotes. 400 comments. Half the thread was laughing. The other half was already shipping it."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "The community's best summary came from a commenter who understood the assignment perfectly:"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "> \"Why waste time say lot word when few word do trick\""
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Within 48 hours, two separate GitHub repos appeared with production-ready implementations. Decrypt, Yahoo Tech, and Hackaday all covered it. The concept had escaped the meme zone and entered engineering discourse."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "## How It Works: The Actual Mechanism"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "The mechanic is one system prompt that overrides Claude's default communication persona. Instead of letting the model warm up with pleasantries, narrate every tool call, and close with an encore - you establish a different baseline at the context level."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "The minimal Caveman prompt:"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Respond like caveman. No articles, no filler, no pleasantries.\nShort. Direct. Grunt-level brevity.\nCode speaks for itself.\nIf me ask for code - give code. No explain unless me ask.\nErrors = fix, not narrate."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Technically, this works because LLMs predict the next token based on the full context window. When your system prompt establishes a \"terse, direct\" register - with no articles, short constructions, imperative verbs - it shifts the probability distribution over the entire response. The model isn't \"deciding\" to be brief. It's pattern-matching the style you've set."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "There's also a compounding effect in multi-turn sessions that the headline numbers don't capture. Every verbose response becomes part of the input context on the next turn. Over 50 turns, that's 1,000–2,000 tokens of chatty padding baked permanently into your context window - which you pay for again on every subsequent call."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "> Context bloat example: A normal 50-turn coding session might accumulate ~180 tokens/response × 50 turns = 9,000 tokens of output context that re-enters as input. Caveman trims that to ~2,250 tokens. That's nearly 7,000 tokens of input cost you're no longer paying on every call after turn 1."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "## The 10 Rules"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Developer Shawnchee formalized the approach into a production-ready skill with 10 explicit, operational rules. These aren't vibes - they're targeted at specific token-wasting behaviors:"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "1. No filler openers - \"Sure!\", \"Great question!\", \"I'd be happy to help\" generate before the answer. Kill them first."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "1. Execute, then explain - Don't describe what you're about to do. Do it."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "1. No meta-commentary - \"I'll now search for...\", \"Let me check...\" These narrate tool use without adding value."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "1. No preamble - Don't restate the user's question back to them."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "1. No postamble - Cut \"Let me know if you need anything else\" entirely."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "1. No tool announcements - Use the tool. Don't announce that you're using it."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "1. Explain only when asked - Not as a default with every code block."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "1. Code is self-documenting - Don't narrate what the code does line by line."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "1. Errors = patches, not prose - Return the fix, not a description of the failure."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "1. No sign-off - The answer ends when the answer ends."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "These ten rules target different layers of verbosity. Rules 1, 4, and 5 alone account for a significant share of savings - they're the pure ceremony tokens that appear regardless of task complexity."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "## The Real Numbers (Honest Version)"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Here's where most coverage gets misleading. There are two different numbers floating around and both are technically correct - they're just measuring different things."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Output token savings (what the headline measures):"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Across 11 real dev tasks, caveman mode averaged 294 tokens/response versus 1,214 in normal mode - a 65-75% reduction in response tokens specifically."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Total session savings (the honest number):"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "In a typical Claude Code session, prose responses make up about 6% of total token usage. Everything else - file contents, conversation history, tool results, system prompts - is input. Caveman compresses that 6% by ~65%, saving roughly 4% of total session tokens. Real-world session savings land at 12–24%."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "> 12–24% total is still meaningful at scale - and it's free. It costs one minute to install. But go in with accurate expectations, not the 75% headline."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "All benchmark data was verified with tiktoken (OpenAI's BPE tokenizer, which approximates Claude's tokenizer - ratios are reliable, absolute counts are approximate)."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "## GitHub: Install It in One Command"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Two repos, two approaches, both worth knowing:"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "[github.com/JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) - ~24,000 ⭐ (as of early April 2026) Full Claude Code plugin + Codex plugin + Gemini CLI extension. Multiple intensity modes, auto-loads every session, supports 40+ agents."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "Claude Code - plugin install (auto-activates every session):"
+  },
+  {
+   "i": 64,
+   "kind": "markdown",
+   "text": "```bash\nclaude plugin install caveman@caveman\n```"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Then in any session:"
+  },
+  {
+   "i": 66,
+   "kind": "markdown",
+   "text": "```bash\n/caveman        # standard mode\n/caveman ultra  # maximum compression, no mercy\n/caveman lite   # softer version, keeps some explanation\n```"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "Cursor / Windsurf / Copilot / Cline via npx:"
+  },
+  {
+   "i": 69,
+   "kind": "markdown",
+   "text": "```bash\n# Cursor\nnpx skills add JuliusBrussee/caveman -a cursor\n\n# Windsurf  \nnpx skills add JuliusBrussee/caveman -a windsurf\n\n# GitHub Copilot\nnpx skills add JuliusBrussee/caveman -a github-copilot\n\n# Cline\nnpx skills add JuliusBrussee/caveman -a cline\n```"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Or directly in the API - no install, works immediately:"
+  },
+  {
+   "i": 72,
+   "kind": "markdown",
+   "text": "```python\nimport anthropic\n\nclient = anthropic.Anthropic()\n\nCAVEMAN_PROMPT = \"\"\"\nRespond like caveman. Hard rules:\n- No filler phrases (\"Sure!\", \"Great question!\", \"I'd be happy to\")\n- No preamble. Start with the answer.\n- No postamble. End with the answer.\n- No meta-commentary (\"I'll now search...\", \"Let me check...\")\n- Execute first, explain only if explicitly asked\n- Errors: return the fix, not a description of what went wrong\n- Code speaks for itself — don't narrate it\nShort. Direct. Essential only.\n\"\"\"\n\nresponse = client.messages.create(\n    model=\"claude-sonnet-4-6\",\n    max_tokens=1024,\n    system=CAVEMAN_PROMPT,\n    messages=[\n        {\"role\": \"user\", \"content\": \"Find the bug in this auth middleware\"}\n    ]\n)\n\nprint(response.content[0].text)\n# Output: \"Token expiry not validated. Line 43. Add: if (decoded.exp < Date.now()/1000) throw new AuthError()\"\n# vs normal: \"Of course! Let me take a look at your authentication middleware...\"\n```"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "Measuring your actual savings:"
+  },
+  {
+   "i": 74,
+   "kind": "markdown",
+   "text": "```python\nimport anthropic\nimport tiktoken\n\nenc = tiktoken.get_encoding(\"cl100k_base\")\n\ndef compare_verbosity(prompt: str):\n    client = anthropic.Anthropic()\n    \n    # Normal mode\n    normal = client.messages.create(\n        model=\"claude-sonnet-4-6\",\n        max_tokens=1024,\n        messages=[{\"role\": \"user\", \"content\": prompt}]\n    )\n    \n    # Caveman mode\n    caveman = client.messages.create(\n        model=\"claude-sonnet-4-6\",\n        max_tokens=1024,\n        system=CAVEMAN_PROMPT,\n        messages=[{\"role\": \"user\", \"content\": prompt}]\n    )\n    \n    normal_tokens = len(enc.encode(normal.content[0].text))\n    caveman_tokens = len(enc.encode(caveman.content[0].text))\n    savings = (1 - caveman_tokens / normal_tokens) * 100\n    \n    print(f\"Normal:  {normal_tokens} tokens\")\n    print(f\"Caveman: {caveman_tokens} tokens\")\n    print(f\"Savings: {savings:.1f}%\")\n\ncompare_verbosity(\"Explain what this Python decorator does\")\n```"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "## Advanced: Caveman Compress"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "There's a second savings layer most people miss entirely."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Your CLAUDE.md - the memory file Claude loads at the start of every session - burns tokens before you type a single word. On a project with detailed instructions, this can be 200–500 tokens per session start. Multiply by dozens of daily sessions and it adds up."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "Caveman Compress rewrites your CLAUDE.md in caveman-speak, cutting input tokens on every session load by ~46%:"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "Before:"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "> The project is a Node.js application that connects to a PostgreSQL \ndatabase. The architecture follows a microservices pattern. The \nauthentication system uses JWT tokens with a refresh rotation \nstrategy. Always follow the existing code style and patterns. \nRun tests before committing any changes."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "~58 tokens, every session"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "After:"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "> Node.js + PostgreSQL. Microservices. JWT + refresh rotation. \nMatch code style. Run tests before commit."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "~18 tokens, every session"
+  },
+  {
+   "i": 86,
+   "kind": "markdown",
+   "text": "```bash\nnpx caveman-compress CLAUDE.md\n\n# Creates:\n# CLAUDE.md          ← compressed (Claude reads this on every session start)\n# CLAUDE.original.md ← human-readable (you edit this, it stays yours)\n```"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "What gets compressed vs what passes through untouched:"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "## The Research Nobody Expected: It Might Make Claude Smarter"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "Here's where this stops being just a cost story."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "In March 2026, a paper hit arXiv that nobody in the Caveman Claude discussion had anticipated: \"Brevity Constraints Reverse Performance Hierarchies in Language Models\" (arXiv:2604.00025)."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Researchers evaluated 31 open-weight models ranging from 0.5B to 405B parameters across 1,485 problems spanning five benchmark datasets. Their finding:"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "> On certain benchmarks, larger models underperformed smaller ones by up to 28.4 percentage points - because they over-elaborated. A 2B parameter model beating a 405B model. On standard math and science reasoning tasks."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Constraining large models to brief answers improved accuracy by 26 percentage points on the problems where verbosity caused errors. The mechanism they named: \"scale-dependent verbosity\" - bigger models ramble more, and rambling introduces errors."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "The proposed origin? RLHF:"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "> \"Human annotators reward thoroughness disproportionately in larger models with greater capacity to act on length-reward signals.\""
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "In other words: Claude was literally trained to be verbose because verbose answers scored higher in human evaluations. The chatty preamble isn't a bug - it was the reward signal. Caveman mode is manual RLHF reversal."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "## When to Use It, When Not To"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "Use Caveman:"
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "- High-volume production API pipelines"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "- Agentic workflows with many turns per session"
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "- Senior devs who don't need things explained"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "- Automated tasks: CI/CD, scripts, background agents"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "- Coding tasks: bug finding, refactoring, code review, one-liners"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "Don't use Caveman:"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "- Teaching, onboarding, or learning new codebases"
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "- User-facing products where humans read the output"
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "- Complex analytical or strategic reasoning (reasoning aloud can help accuracy)"
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "- Legal, medical, compliance content - ambiguity compounds dangerously here"
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "- Cases where the explanation is the deliverable"
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "## TL;DR"
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "- Claude spends ~65–75% of output tokens on ceremony, not substance"
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "- One system prompt eliminates it: output token savings of 61% on average"
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "- Real total session savings: 12–24% (honest number, still free money)"
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "- A March 2026 arXiv paper suggests brevity constraints improve accuracy by up to 26 percentage points on certain tasks"
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "- Install in one command: claude plugin install caveman@caveman"
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "- Works with Cursor, Windsurf, Copilot, Cline, and 40+ agents"
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "- GitHub: [github.com/JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) (~24k )"
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "Benchmark data from JuliusBrussee/caveman and Shawnchee/caveman-skill, verified with tiktoken. API pricing from Anthropic official docs, April 2026. arXiv paper: Hakim, 2026, arXiv:2604.00025."
+  }
+ ]
+}

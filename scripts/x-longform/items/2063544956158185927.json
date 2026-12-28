@@ -1,0 +1,1516 @@
+{
+ "id": "2063544956158185927",
+ "title": "Harness Engineering: What Every AI Engineer Needs to Know in 2026",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "In February 2026, a small OpenAI team shipped 1 million lines of production code."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "They didn't write a single line by hand."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "The AI agents wrote it."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "The humans designed the system that made the agents reliable."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "That system has a name now."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Harness Engineering."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Within weeks, Anthropic published 3 papers on it."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "ThoughtWorks formalized a framework."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Philipp Schmid at Hugging Face called it \"the most important discipline of 2026.\""
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "A new engineering discipline materialized in 90 days."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "And almost nobody outside AI infrastructure teams understands it yet."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "This article explains everything."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "No fluff. No academic jargon. Just the mental models you need to actually use this."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Save this. You will read it twice."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "## PART 1: WHAT A HARNESS ACTUALLY IS (The concept that changes how you think about AI)"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "1. The Harness Definition"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "The simplest definition comes from ThoughtWorks:"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "→ Agent = Model + Harness"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "The harness is everything that isn't the model."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "The constraints that keep the agent on track. The feedback loops that catch mistakes. The documentation that tells the agent where it is. The tools it has permission to use."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Strip away the harness → raw language model guessing its way through your codebase."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Add the right harness → system that ships production code."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "The name comes from horse tack."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "A harness is the reins, saddle, and bit that channel a powerful but unpredictable animal in a useful direction."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "You don't make the horse smarter. You design the equipment that makes its strength useful."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "2. The OS Analogy"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Philipp Schmid gave the best technical framing:"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Think of it like a computer."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "→ Model = CPU (raw processing power)"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "→ Context window = RAM (limited, volatile working memory)"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "→ Harness = Operating System (manages what the CPU sees and when)"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "→ Agent = The Application running on top"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Your model is powerful."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "But without an OS managing memory, scheduling tasks, and enforcing rules — it's just silicon."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Most people are running apps with no operating system."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "That's why their agents fail in production."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "3. What Changed in 2026"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "LangChain ran the same model on Terminal Bench 2.0 twice."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Same model. Different harness."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "→ Old harness: 52.8% score"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "→ New harness: 66.5% score"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Vercel went the opposite direction."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "They removed 80% of their agent's tools."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Result? Better performance."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Not worse."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "The uncomfortable truth of 2026:"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "→ The agent was never the hard part."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "→ The harness is."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "If 2025 was the year AI agents proved they could write code…"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "2026 is the year we discovered the environment matters more than the model."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "## PART 2: THE 5 HARNESS ARTIFACTS (What a harness actually looks like in practice)"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "4. AGENT.md / CLAUDE.md Files"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "The most universal harness artifact."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Markdown files distributed throughout your codebase."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "The agent reads them at the start of every session — like onboarding docs for a new engineer joining the team."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "What goes in them:"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "→ Project context"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "→ Coding conventions"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "→ Architecture decisions"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "→ \"How we do things here\" guidance"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "→ What's currently in progress"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "OpenAI calls them AGENT.md."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Anthropic calls them CLAUDE.md."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Cursor uses .cursorrules."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Different names. Same principle."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "One file per major module. Updated as the project evolves."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "Without them: the agent starts every session blind. With them: the agent starts every session informed."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "5. JSON Feature Lists (The Progress Tracker)"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "When an agent builds a whole app over multiple sessions, it starts each session with a blank context window."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "How does it know what's already done?"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "A JSON file."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Each entry defines:"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "→ A feature"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "→ How to verify it works"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "→ Pass / Fail status"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "The agent reads this at session start. Picks the highest-priority failing feature. Implements it. Marks it passing. Commits. Repeats."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "Why JSON and not Markdown?"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "Anthropic found agents are less likely to accidentally overwrite JSON than Markdown."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "Small detail. Matters a lot in 6-hour autonomous runs."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "6. Session Initialization Routines"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Every session starts the same way."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "Every. Single. Time."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Anthropic's 7-step boot sequence:"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "1. Confirm working directory"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "1. Read git logs and progress files"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "1. Check feature list for highest-priority incomplete item"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "1. Start the dev server"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "1. Run basic end-to-end verification"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "1. Implement one feature"
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "1. Commit with descriptive message + update progress"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "Without this:"
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "The agent wastes its first 20 minutes figuring out what already exists."
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "Every session is reinventing the wheel."
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "With it:"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "The agent starts instantly informed and moves directly to work."
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "7. Sprint Contracts"
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "Before the agent writes a single line of code:"
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "Two agents negotiate."
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "Generator agent proposes:"
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "→ What it will build"
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "→ How success will be verified"
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "Evaluator agent reviews:"
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "→ Is the proposal complete?"
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "→ Are the success criteria clear?"
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "Only after both agree does implementation begin."
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "It's a design review."
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "Except both participants are AI."
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "Why does this matter?"
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "Agents that plan and execute in the same pass produce unreliable output."
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "The planning step — even when done by AI — dramatically improves output quality."
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "8. Structured Task Templates"
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "Before any coding:"
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "The harness analyzes the real codebase."
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "It produces a grounded impact map:"
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "→ Real file paths (not hallucinated ones)"
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "→ Real symbol names that actually exist"
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "→ Existing patterns to follow"
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "→ Concrete acceptance criteria"
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "Then implementation begins."
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "This sounds obvious."
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "But most teams skip it."
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "The agent guesses at file structures. Invents API endpoints that don't exist. Builds something that doesn't fit the codebase."
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "Grounded context before execution → massively better output."
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "## PART 3: THE THREE CAMPS (Three teams hit the same wall — and built three different ladders)"
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "9. OpenAI: Environment-First"
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "OpenAI's Codex team had an absurd problem."
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "1 million lines of production code. Zero written by hand."
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "At that scale, you can't code-review every line."
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "So they didn't."
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "Instead:"
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "They designed the environment so thoroughly that the agents produced reviewable output in the first place."
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "Their approach:"
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "→ Strict dependency flows (Types → Config → Repo → Service → Runtime → UI)"
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "→ AGENT.md files throughout the codebase"
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "→ Agents wired directly into CI/CD pipelines"
+  },
+  {
+   "i": 153,
+   "kind": "text",
+   "text": "The philosophy: Design the environment. Then let the agent loose."
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "The proof: Sora Android app. 4 engineers. 28 days. #1 on Play Store. 99.9% crash-free."
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "Codex handled 70% of internal pull requests weekly."
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "10. Anthropic: Separate the Doer from the Judge"
+  },
+  {
+   "i": 159,
+   "kind": "text",
+   "text": "Anthropic had a different problem."
+  },
+  {
+   "i": 160,
+   "kind": "text",
+   "text": "When they asked the agent to evaluate its own output:"
+  },
+  {
+   "i": 161,
+   "kind": "text",
+   "text": "It would confidently praise the work."
+  },
+  {
+   "i": 162,
+   "kind": "text",
+   "text": "Even when, to a human observer, the quality was obviously mediocre."
+  },
+  {
+   "i": 163,
+   "kind": "text",
+   "text": "Self-evaluation doesn't work."
+  },
+  {
+   "i": 164,
+   "kind": "text",
+   "text": "The agent was both the student and the teacher."
+  },
+  {
+   "i": 165,
+   "kind": "text",
+   "text": "And it was giving itself straight A's."
+  },
+  {
+   "i": 166,
+   "kind": "text",
+   "text": "Their fix: Three specialized agents."
+  },
+  {
+   "i": 167,
+   "kind": "text",
+   "text": "→ Planner — turns a 2-sentence prompt into a full product spec"
+  },
+  {
+   "i": 168,
+   "kind": "text",
+   "text": "→ Generator — implements features one sprint at a time"
+  },
+  {
+   "i": 169,
+   "kind": "text",
+   "text": "→ Evaluator — uses browser automation to test the running app like a real user"
+  },
+  {
+   "i": 170,
+   "kind": "text",
+   "text": "The insight: making a standalone evaluator skeptical is far easier than making a generator critical of its own work."
+  },
+  {
+   "i": 171,
+   "kind": "text",
+   "text": "Result: Solo agent (no harness): $9, 20 min"
+  },
+  {
+   "i": 172,
+   "kind": "text",
+   "text": "→ broken app Full harness: $200, 6 hours"
+  },
+  {
+   "i": 173,
+   "kind": "text",
+   "text": "→ working software with polished UI"
+  },
+  {
+   "i": 175,
+   "kind": "text",
+   "text": "11. ThoughtWorks: The 2×2 Framework"
+  },
+  {
+   "i": 177,
+   "kind": "text",
+   "text": "ThoughtWorks arrived from a different angle."
+  },
+  {
+   "i": 178,
+   "kind": "text",
+   "text": "They weren't building a product."
+  },
+  {
+   "i": 179,
+   "kind": "text",
+   "text": "They were watching 50+ engineering teams fail at the same things."
+  },
+  {
+   "i": 180,
+   "kind": "text",
+   "text": "Their insight: classify every harness control along two axes."
+  },
+  {
+   "i": 181,
+   "kind": "text",
+   "text": "Axis 1: When does it run?"
+  },
+  {
+   "i": 182,
+   "kind": "text",
+   "text": "→ Feedforward = before the agent acts (guides)"
+  },
+  {
+   "i": 183,
+   "kind": "text",
+   "text": "→ Feedback = after the agent acts (sensors)"
+  },
+  {
+   "i": 184,
+   "kind": "text",
+   "text": "Axis 2: How does it work?"
+  },
+  {
+   "i": 185,
+   "kind": "text",
+   "text": "→ Computational = deterministic, milliseconds (linters, type checkers, test suites)"
+  },
+  {
+   "i": 186,
+   "kind": "text",
+   "text": "→ Inferential = uses an LLM, seconds (code review agent, semantic analysis)"
+  },
+  {
+   "i": 187,
+   "kind": "text",
+   "text": "The 2×2:"
+  },
+  {
+   "i": 188,
+   "kind": "text",
+   "text": "→ Computational Feedforward: type systems, linters, architectural rules"
+  },
+  {
+   "i": 189,
+   "kind": "text",
+   "text": "→ Computational Feedback: test suites, coverage analysis, mutation testing"
+  },
+  {
+   "i": 190,
+   "kind": "text",
+   "text": "→ Inferential Feedforward: spec documents, constraint descriptions"
+  },
+  {
+   "i": 191,
+   "kind": "text",
+   "text": "→ Inferential Feedback: LLM code reviewers, behavior validators"
+  },
+  {
+   "i": 192,
+   "kind": "text",
+   "text": "Neither feedforward nor feedback alone works."
+  },
+  {
+   "i": 193,
+   "kind": "text",
+   "text": "You need both."
+  },
+  {
+   "i": 195,
+   "kind": "text",
+   "text": "## PART 4: THE 5 PRINCIPLES EVERY CAMP AGREES ON (Three teams never coordinated. They arrived here independently.)"
+  },
+  {
+   "i": 196,
+   "kind": "text",
+   "text": "12. Principle 1: Context Beats Instructions"
+  },
+  {
+   "i": 198,
+   "kind": "text",
+   "text": "OpenAI: \"Give a map, not a 1,000-page manual.\""
+  },
+  {
+   "i": 199,
+   "kind": "text",
+   "text": "Anthropic: JSON feature lists and progress files so agents always know where they are."
+  },
+  {
+   "i": 200,
+   "kind": "text",
+   "text": "Red Hat: Analyze the real codebase before generating any tasks."
+  },
+  {
+   "i": 201,
+   "kind": "text",
+   "text": "ThoughtWorks: \"Feedforward.\""
+  },
+  {
+   "i": 202,
+   "kind": "text",
+   "text": "Different words. Same discovery."
+  },
+  {
+   "i": 203,
+   "kind": "text",
+   "text": "Showing the agent the current state of the world consistently outperforms telling it what to do abstractly."
+  },
+  {
+   "i": 204,
+   "kind": "text",
+   "text": "→ Grounded in real file paths"
+  },
+  {
+   "i": 205,
+   "kind": "text",
+   "text": "→ code that fits the codebase"
+  },
+  {
+   "i": 206,
+   "kind": "text",
+   "text": "→ Working from a vague description"
+  },
+  {
+   "i": 207,
+   "kind": "text",
+   "text": "→ hallucinated file paths and invented APIs"
+  },
+  {
+   "i": 208,
+   "kind": "text",
+   "text": "The lesson: Before the agent types anything, make sure it knows exactly where it is."
+  },
+  {
+   "i": 210,
+   "kind": "text",
+   "text": "13. Principle 2: Planning and Execution Must Be Separated"
+  },
+  {
+   "i": 212,
+   "kind": "text",
+   "text": "OpenAI: humans design environment, agents execute."
+  },
+  {
+   "i": 213,
+   "kind": "text",
+   "text": "Anthropic: dedicated Planner agent runs before Generator touches any code."
+  },
+  {
+   "i": 214,
+   "kind": "text",
+   "text": "ThoughtWorks: mandatory human review checkpoint between planning and implementation."
+  },
+  {
+   "i": 215,
+   "kind": "text",
+   "text": "Red Hat: Phase 1 (impact map) and Phase 2 (implementation) with a hard gate between."
+  },
+  {
+   "i": 216,
+   "kind": "text",
+   "text": "Every camp discovered this independently:"
+  },
+  {
+   "i": 217,
+   "kind": "text",
+   "text": "Letting an agent plan and execute in the same pass produces unreliable output."
+  },
+  {
+   "i": 218,
+   "kind": "text",
+   "text": "The planning step doesn't have to be done by a human."
+  },
+  {
+   "i": 219,
+   "kind": "text",
+   "text": "But it has to be a separate step, with its output reviewed before implementation begins."
+  },
+  {
+   "i": 221,
+   "kind": "text",
+   "text": "14. Principle 3: Feedback Loops Are Non-Negotiable"
+  },
+  {
+   "i": 223,
+   "kind": "text",
+   "text": "OpenAI: agents wired into CI/CD and observability systems."
+  },
+  {
+   "i": 224,
+   "kind": "text",
+   "text": "Anthropic: dedicated Evaluator agent using browser automation."
+  },
+  {
+   "i": 225,
+   "kind": "text",
+   "text": "ThoughtWorks: formalized as \"sensors.\" Warned that feedforward-only approaches never confirm whether guides actually work."
+  },
+  {
+   "i": 226,
+   "kind": "text",
+   "text": "Three approaches to the same principle:"
+  },
+  {
+   "i": 227,
+   "kind": "text",
+   "text": "→ OpenAI uses automated tests and CI"
+  },
+  {
+   "i": 228,
+   "kind": "text",
+   "text": "→ Anthropic uses another LLM"
+  },
+  {
+   "i": 229,
+   "kind": "text",
+   "text": "→ ThoughtWorks says use both, layered"
+  },
+  {
+   "i": 230,
+   "kind": "text",
+   "text": "They disagree on who provides the feedback."
+  },
+  {
+   "i": 231,
+   "kind": "text",
+   "text": "They don't disagree on whether you need it."
+  },
+  {
+   "i": 232,
+   "kind": "text",
+   "text": "A harness without feedback is just a prompt with extra steps."
+  },
+  {
+   "i": 234,
+   "kind": "text",
+   "text": "15. Principle 4: One Thing at a Time"
+  },
+  {
+   "i": 236,
+   "kind": "text",
+   "text": "OpenAI: breaks goals into smaller building blocks, works depth-first."
+  },
+  {
+   "i": 237,
+   "kind": "text",
+   "text": "Anthropic: enforces one-feature-per-sprint with a commit after each."
+  },
+  {
+   "i": 238,
+   "kind": "text",
+   "text": "ThoughtWorks: phased lifecycle (pre-integration → post-integration → continuous monitoring)."
+  },
+  {
+   "i": 239,
+   "kind": "text",
+   "text": "Agents that try to do too much at once:"
+  },
+  {
+   "i": 240,
+   "kind": "text",
+   "text": "→ Run out of context"
+  },
+  {
+   "i": 241,
+   "kind": "text",
+   "text": "→ Lose coherence"
+  },
+  {
+   "i": 242,
+   "kind": "text",
+   "text": "→ Silently drop requirements"
+  },
+  {
+   "i": 243,
+   "kind": "text",
+   "text": "The Anthropic routine:"
+  },
+  {
+   "i": 244,
+   "kind": "text",
+   "text": "Read progress → Pick ONE feature → Implement → Commit → Repeat"
+  },
+  {
+   "i": 245,
+   "kind": "text",
+   "text": "Forced incrementalism is universal across every successful harness."
+  },
+  {
+   "i": 247,
+   "kind": "text",
+   "text": "16. Principle 5: The Codebase IS the Documentation"
+  },
+  {
+   "i": 249,
+   "kind": "text",
+   "text": "OpenAI: embeds AGENT.md files in the repo."
+  },
+  {
+   "i": 250,
+   "kind": "text",
+   "text": "Anthropic: stores feature lists, progress files, and git history as the agent's continuity mechanism."
+  },
+  {
+   "i": 251,
+   "kind": "text",
+   "text": "ThoughtWorks: measures \"harnessability\" — how legible the codebase is to agents."
+  },
+  {
+   "i": 252,
+   "kind": "text",
+   "text": "Nobody maintains a separate knowledge base for the agent."
+  },
+  {
+   "i": 253,
+   "kind": "text",
+   "text": "The repo is the single source of truth."
+  },
+  {
+   "i": 254,
+   "kind": "text",
+   "text": "If a convention, constraint, or architectural decision isn't in the codebase — the agent won't know about it."
+  },
+  {
+   "i": 255,
+   "kind": "text",
+   "text": "Practical implication:"
+  },
+  {
+   "i": 256,
+   "kind": "text",
+   "text": "→ Teams that invest in code organization get better agent performance for free."
+  },
+  {
+   "i": 257,
+   "kind": "text",
+   "text": "→ Messy repos + AI agents = chaos, but at scale."
+  },
+  {
+   "i": 259,
+   "kind": "text",
+   "text": "## PART 5: THE PARADOX — BUILD TO DELETE (The most counterintuitive truth in harness engineering)"
+  },
+  {
+   "i": 260,
+   "kind": "text",
+   "text": "17. Harness Decay Is Real"
+  },
+  {
+   "i": 262,
+   "kind": "text",
+   "text": "When Anthropic upgraded from Opus 4.5 to Opus 4.6:"
+  },
+  {
+   "i": 263,
+   "kind": "text",
+   "text": "Sprint decomposition — which had been essential — became dead weight."
+  },
+  {
+   "i": 264,
+   "kind": "text",
+   "text": "The model's improved planning made it redundant."
+  },
+  {
+   "i": 265,
+   "kind": "text",
+   "text": "A harness component that was load-bearing in March was overhead by April."
+  },
+  {
+   "i": 266,
+   "kind": "text",
+   "text": "Then Opus 4.7 landed."
+  },
+  {
+   "i": 267,
+   "kind": "text",
+   "text": "The model started verifying its own outputs."
+  },
+  {
+   "i": 268,
+   "kind": "text",
+   "text": "The Evaluator agent's job description started shrinking."
+  },
+  {
+   "i": 269,
+   "kind": "text",
+   "text": "This is harness decay."
+  },
+  {
+   "i": 270,
+   "kind": "text",
+   "text": "Every component in a harness encodes an assumption about what the model can't do."
+  },
+  {
+   "i": 271,
+   "kind": "text",
+   "text": "As models improve → those assumptions expire → the component becomes overhead."
+  },
+  {
+   "i": 272,
+   "kind": "text",
+   "text": "Opus 4.5: sprint decomposition + per-sprint evaluation"
+  },
+  {
+   "i": 273,
+   "kind": "text",
+   "text": "Opus 4.6: no sprint decomposition + single-pass evaluation (saves 38% cost)"
+  },
+  {
+   "i": 274,
+   "kind": "text",
+   "text": "Opus 4.7: model starts self-verifying → evaluator role shrinks further"
+  },
+  {
+   "i": 276,
+   "kind": "text",
+   "text": "18. Build to Delete"
+  },
+  {
+   "i": 278,
+   "kind": "text",
+   "text": "Philipp Schmid's advice:"
+  },
+  {
+   "i": 279,
+   "kind": "text",
+   "text": "\"Build to delete.\""
+  },
+  {
+   "i": 280,
+   "kind": "text",
+   "text": "Design every harness component to be removable."
+  },
+  {
+   "i": 281,
+   "kind": "text",
+   "text": "Test each component periodically by turning it off and measuring whether output quality changes."
+  },
+  {
+   "i": 282,
+   "kind": "text",
+   "text": "If it doesn't change: delete it."
+  },
+  {
+   "i": 283,
+   "kind": "text",
+   "text": "Manus refactored their harness 5 times in 6 months. LangChain restructured 3 times in 1 year. Vercel removed 80% of tools → got better performance."
+  },
+  {
+   "i": 284,
+   "kind": "text",
+   "text": "These aren't signs of bad engineering."
+  },
+  {
+   "i": 285,
+   "kind": "text",
+   "text": "They're the natural consequence of building on top of rapidly improving models."
+  },
+  {
+   "i": 286,
+   "kind": "text",
+   "text": "Carrying dead harness components costs tokens on every single run. Zero extra quality. Pure waste."
+  },
+  {
+   "i": 288,
+   "kind": "text",
+   "text": "19. The Cost Reality"
+  },
+  {
+   "i": 290,
+   "kind": "text",
+   "text": "The honest numbers from Anthropic's A/B test:"
+  },
+  {
+   "i": 291,
+   "kind": "text",
+   "text": "→ Solo agent (no harness): $9, 20 minutes"
+  },
+  {
+   "i": 292,
+   "kind": "text",
+   "text": "→ working UI, broken core functionality"
+  },
+  {
+   "i": 293,
+   "kind": "text",
+   "text": "→ Full harness (Opus 4.5): $200, 6 hours"
+  },
+  {
+   "i": 294,
+   "kind": "text",
+   "text": "→ working software, polished UI, correct physics"
+  },
+  {
+   "i": 295,
+   "kind": "text",
+   "text": "That's a 22x cost increase."
+  },
+  {
+   "i": 296,
+   "kind": "text",
+   "text": "For a functioning product vs a demo that only looks right in screenshots."
+  },
+  {
+   "i": 297,
+   "kind": "text",
+   "text": "Whether that's expensive or cheap depends entirely on what a broken release costs your team."
+  },
+  {
+   "i": 298,
+   "kind": "text",
+   "text": "But here's what nobody talks about:"
+  },
+  {
+   "i": 299,
+   "kind": "text",
+   "text": "The harness + model combination evolves."
+  },
+  {
+   "i": 300,
+   "kind": "text",
+   "text": "The $200 harness became $124 with one model upgrade."
+  },
+  {
+   "i": 301,
+   "kind": "text",
+   "text": "The trend line:"
+  },
+  {
+   "i": 302,
+   "kind": "text",
+   "text": "→ Better model = simpler harness = cheaper run = faster output"
+  },
+  {
+   "i": 303,
+   "kind": "text",
+   "text": "The engineers winning in 2026 aren't writing the best code."
+  },
+  {
+   "i": 304,
+   "kind": "text",
+   "text": "They're designing the best constraints."
+  },
+  {
+   "i": 305,
+   "kind": "text",
+   "text": "And then being willing to throw those constraints away the moment they stop earning their keep."
+  },
+  {
+   "i": 307,
+   "kind": "text",
+   "text": "## CLOSING"
+  },
+  {
+   "i": 309,
+   "kind": "text",
+   "text": "Everything you just learned:"
+  },
+  {
+   "i": 310,
+   "kind": "text",
+   "text": "What a harness is:"
+  },
+  {
+   "i": 311,
+   "kind": "text",
+   "text": "→ 1. Agent = Model + Harness"
+  },
+  {
+   "i": 312,
+   "kind": "text",
+   "text": "→ 2. Model = CPU. Harness = Operating System."
+  },
+  {
+   "i": 313,
+   "kind": "text",
+   "text": "→ 3. Same model, better harness = +13% performance"
+  },
+  {
+   "i": 314,
+   "kind": "text",
+   "text": "The 5 harness artifacts:"
+  },
+  {
+   "i": 315,
+   "kind": "text",
+   "text": "→ 4. CLAUDE.md / AGENT.md — onboarding docs for agents"
+  },
+  {
+   "i": 316,
+   "kind": "text",
+   "text": "→ 5. JSON feature lists — progress tracker + test suite in one"
+  },
+  {
+   "i": 317,
+   "kind": "text",
+   "text": "→ 6. Session initialization routines — same 7-step boot every time"
+  },
+  {
+   "i": 318,
+   "kind": "text",
+   "text": "→ 7. Sprint contracts — agents negotiate before coding"
+  },
+  {
+   "i": 319,
+   "kind": "text",
+   "text": "→ 8. Structured task templates — real file paths, real patterns"
+  },
+  {
+   "i": 320,
+   "kind": "text",
+   "text": "The three camps:"
+  },
+  {
+   "i": 321,
+   "kind": "text",
+   "text": "→ 9. OpenAI: design the environment, let agent loose"
+  },
+  {
+   "i": 322,
+   "kind": "text",
+   "text": "→ 10. Anthropic: separate the doer from the judge"
+  },
+  {
+   "i": 323,
+   "kind": "text",
+   "text": "→ 11. ThoughtWorks: 2×2 feedforward/feedback framework"
+  },
+  {
+   "i": 324,
+   "kind": "text",
+   "text": "The 5 universal principles:"
+  },
+  {
+   "i": 325,
+   "kind": "text",
+   "text": "→ 12. Context beats instructions"
+  },
+  {
+   "i": 326,
+   "kind": "text",
+   "text": "→ 13. Planning and execution must be separated"
+  },
+  {
+   "i": 327,
+   "kind": "text",
+   "text": "→ 14. Feedback loops are non-negotiable"
+  },
+  {
+   "i": 328,
+   "kind": "text",
+   "text": "→ 15. One thing at a time"
+  },
+  {
+   "i": 329,
+   "kind": "text",
+   "text": "→ 16. The codebase is the documentation"
+  },
+  {
+   "i": 330,
+   "kind": "text",
+   "text": "The paradox:"
+  },
+  {
+   "i": 331,
+   "kind": "text",
+   "text": "→ 17. Harness decay — what worked last month hurts this month"
+  },
+  {
+   "i": 332,
+   "kind": "text",
+   "text": "→ 18. Build to delete — test and remove dead components"
+  },
+  {
+   "i": 333,
+   "kind": "text",
+   "text": "→ 19. The cost reality — better model = simpler harness = cheaper run"
+  },
+  {
+   "i": 335,
+   "kind": "text",
+   "text": "The engineers winning in 2026 aren't writing the best code."
+  },
+  {
+   "i": 336,
+   "kind": "text",
+   "text": "They're designing the best constraints."
+  },
+  {
+   "i": 337,
+   "kind": "text",
+   "text": "And being willing to throw those constraints away the moment they stop earning their keep."
+  },
+  {
+   "i": 339,
+   "kind": "text",
+   "text": "If this was useful:"
+  },
+  {
+   "i": 340,
+   "kind": "text",
+   "text": "→ Repost to reach builders in your network"
+  },
+  {
+   "i": 341,
+   "kind": "text",
+   "text": "→ Follow @sairahul1 for more like this every week"
+  },
+  {
+   "i": 342,
+   "kind": "text",
+   "text": "→ Bookmark this — you'll reference it when your agents start misbehaving"
+  },
+  {
+   "i": 343,
+   "kind": "text",
+   "text": "I write about AI, building products, and what's actually working in 2026."
+  }
+ ]
+}

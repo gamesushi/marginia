@@ -1,0 +1,221 @@
+{
+ "id": "2067182242422550880",
+ "title": "How to Build a Claude Code Agent That Fixes Its Own Bugs in a Loop (Exact Setup Inside)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Claude writes code, a test breaks, and it hands the error back to you to deal with."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "A self-fixing agent doesn't: it reads its own failure, patches the cause, and runs again until green."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Set it up once and you stop being your agent's unpaid debugger."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Here's the full setup you need 👇"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Before we dive in, I share daily notes on AI & vibe coding in my Telegram channel: https://t.me/zodchixquant🧠"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "## Why one pass isn't enough"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "By default Claude runs a task once. A test fails, it reports the error and waits. You read it, paste it back, tell it to try again. You're doing the debugging, it's just typing."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "A self-fixing agent flips that. It reads its own failure, works out what kind of bug it is, fixes that cause, and runs again, the way a debugger thinks. You step in only when it passes or gets genuinely stuck."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "## File 1: the fix command"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "This is the loop you actually run. Drop into .claude/commands/fix.md:"
+  },
+  {
+   "i": 11,
+   "kind": "markdown",
+   "text": "```yaml\n---\ndescription: Run a task and self-fix until all tests pass\nargument-hint: <task>\nallowed-tools: Read, Write, Edit, Glob, Grep, Bash\nmodel: sonnet\n---\n\nTask: $ARGUMENTS\n\nLoop:\n1. Implement the task.\n2. Run the test suite: `npm test` (or pytest, cargo test).\n3. If all tests pass: stop and show me the result.\n4. If a test fails: classify the error type, name the root cause,\n   fix that cause, then go back to step 2.\n5. Cap at 5 attempts. Announce the attempt number each round.\n\nThe classify-then-fix order is the whole point. Diagnosis before\nedit, every round. Never weaken a test to pass, fix the code.\n```"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "You type /fix add pagination to the users endpoint and the agent writes, tests, and repairs itself until the suite is green."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "## File 2: the auto-check hook"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "The command works on demand. The hook makes self-checking automatic on every edit."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Add to .claude/settings.json:"
+  },
+  {
+   "i": 16,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"hooks\": {\n    \"PostToolUse\": [\n      {\n        \"matcher\": \"Write|Edit\",\n        \"hooks\": [\n          { \"type\": \"command\", \"command\": \"npm test --silent 2>&1 | tail -5 || echo 'TESTS FAILING, fix before continuing'\" }\n        ]\n      }\n    ]\n  }\n}\n```"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Now every time Claude edits a file, the tests run and the result lands back in its view."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "A failure shows up immediately, so the agent fixes it in the same flow instead of moving on and stacking more changes on top of broken code."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "## File 3: teach it to read the error"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "This is the file that separates a real debugger from a guesser. Most agents see \"test failed\" and start randomly editing."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "A good one reads the error type first, because each type points to a different cause. Put this in CLAUDE.md:"
+  },
+  {
+   "i": 22,
+   "kind": "markdown",
+   "text": "```markdown\n## How to read a failure before fixing it\n\nAlways name the error type first. Each one means something different:\n\n- Assertion failure (expected X, got Y): the logic is wrong.\n  Trace back from the assertion to where the value was built.\n  Fix the calculation, not the test's expectation.\n\n- Type error / undefined is not a function: a shape mismatch.\n  Something is null, or the wrong type reached this line.\n  Find where that value originates, guard or correct it there.\n\n- Timeout / hang: an await is missing, or a promise never resolves.\n  Look for async calls without await, or a condition that never flips.\n\n- Import / module not found: a path or dependency problem, not logic.\n  Fix the path or install, do not touch the code that uses it.\n\n- Flaky (passes sometimes): shared state or timing, never random.\n  Look for order-dependent tests or unmocked time/network.\n\nRule: state the type and the one-sentence root cause out loud\nbefore editing. If you can't name the cause, you're guessing. Stop.\n```"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "A type error and an assertion failure need opposite moves: one is a data-shape problem upstream, the other is wrong logic at the spot. Classify first and the agent fixes the right thing."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Skip it and it edits at random until red disappears, which is how you get a green suite that's quietly broken."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "## What you actually see"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "You type one line:"
+  },
+  {
+   "i": 27,
+   "kind": "markdown",
+   "text": "```\n/fix the date formatter returns wrong timezones\n\n```"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Then it works on its own:"
+  },
+  {
+   "i": 29,
+   "kind": "markdown",
+   "text": "```\nAttempt 1\n  ran tests → FAILED\n  type: assertion (expected 5, got 11)\n  cause: page size not applied to the query\n  fixed the LIMIT clause\n\nAttempt 2\n  ran tests → FAILED\n  type: type error (offset is undefined)\n  cause: page 1 sends no offset, defaulted wrong\n  added offset = (page-1)*size\n\nAttempt 3\n  ran tests → ALL GREEN (7/7)\n\nFixed in 3 attempts. Review the diff?\n```"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "You never pasted an error back. It read its own failures, named each cause, and fixed until the suite passed."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "## Common mistakes"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Fixing before diagnosing. The biggest one. An agent that edits before naming the error type is guessing, and guessing turns red green by luck, not by fixing. The classify-first rule is the whole defense."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Treating every error the same. A timeout and an assertion failure have nothing in common, but an agent without the error-type guide treats both as \"something's wrong\" and edits the nearest line. Half your fixes land in the wrong file."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Patching the symptom. Wrapping a throwing call in try/catch makes the test pass and leaves the bug. The protocol forbids silencing errors for this exact reason."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Letting it weaken tests. An agent allowed to edit tests will eventually delete the failing one to reach green. A passing suite that proves nothing is the worst outcome, so this rule is non-negotiable."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "## The 5-minute setup"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "2 minutes: create .claude/commands/fix.md."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "1 minute: add the PostToolUse hook to settings.json."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "1 minute: add the self-debug protocol to CLAUDE.md."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "1 minute: run /fix on a known bug and watch it work the cause, attempt by attempt."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "You stop being the human who relays errors. The agent reads its own red and fixes until it's green. It didn't get smarter, it just stopped handing the problem back to you."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Thanks for reading!"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "I share daily notes on AI, finance, and vibe coding in my Telegram channel: https://t.me/zodchixquant"
+  }
+ ]
+}

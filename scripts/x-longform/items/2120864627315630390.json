@@ -1,0 +1,591 @@
+{
+ "id": "2120864627315630390",
+ "title": "How to turn Grok Bot into your app's social media manager (Full Setup)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "X just put out a full guide telling creators to let Grok Bot handle all their busywork."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "But I think founders are about to use it wrong and miss out on 90% of what it’s capable of doing for you and your business."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "(FYI I'm giving away all 7 prompts in this article AND the full setup doc I'd paste into my bot on day one, all you need to do is comment \"BOT\" and follow me so I can send it to you)."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Here's what I mean:"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Making content for marketing is basically free now."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "AI UGC, slideshows, animated reels, all of it costs pennies and takes minutes."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "The tricky part is now everything that happens after you hit post."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "- A post goes viral and there's no link anywhere near it"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- A winner gets posted once on one platform and never again"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "- Your content keeps flopping because nobody looked at the numbers"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Every post that pops without a way to find your app is giving those downloads away."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "So this setup does two things:"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Grok Bot finds what's going viral on X, TikTok, and Instagram today and turns it into posts about your app."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Postiz gets those posts onto every platform, then runs the automations that keep a viral post earning long after you've moved on."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Here's everything I'm going to walk you through:"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "- Why Grok Bot, and why right now"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "- Building a bot that actually knows your app"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "- Connecting Postiz (about 2 minutes)"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "- The daily trend loop"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "- Scheduling a week in one message"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "- The 5 automations that plug the leaks"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "- The Monday read"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "- Where you still need a human"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "All you need is a Grok Bot, a Postiz account and a free Apify account."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Let's get into it."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "## 1. Why Grok Bot, and why right now"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Three reasons:"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "First, it lives on X and has direct access to the X API."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Every other agent has to go looking for what's trending."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Grok Bot is sitting inside the place where trends start, so the trend scan is the easiest part of this whole system."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Second, it has its own cloud computer and runs routines on a schedule, even when your laptop is closed."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "You set a job once (scan trends every morning, check analytics every hour, write the Monday report) and it keeps running while you sleep."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Third, X is pushing it hard."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Their creator guide did 481K views in four days."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "When a platform is promoting a new feature, the people who build on it early get the attention."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Grok Bot can post for you out of the box."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "What Postiz adds is the system around the posting: a real calendar, drafts you approve, 30+ platforms from one place, analytics your bots can read, and automations that fire after the post goes live."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "## 2. Build a bot that actually knows your app"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Your bot is only as good as the context you give it."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "X's own guide says the same thing, and they're right."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "So use voice dictation and just brain dump everything about your app and build an app brain."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "What your app does, who it's for, the one moment where a user goes \"oh, that's cool,\" what your users complain about, and your 10 best-performing posts ever."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "PROMPT 1: Build the app brain"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "‼️ If you want the full Grok Bot setup doc, just comment “BOT” and I’ll send it right over ‼️"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "In Grok Bot, open the Connected apps section and search for [Postiz.](https://postiz.com/)"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Click add, then sign in to your [Postiz](https://postiz.com/) account when it asks."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Then ask it to list your connected accounts."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "If it comes back with your channels, you're live."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Before you let it touch anything, give it house rules."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "This is the most important prompt in the article."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "PROMPT 2: House rules"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "## 4. The daily trend loop"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Every morning, the bot looks at what's moving on X, TikTok, and Instagram and asks one question: is there an honest way to connect this to my app?"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Most trends won't pass, and that's fine."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "A forced trend tie-in is worse than no post at all."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "X is the easy part, because Grok Bot can search it on its own."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "TikTok and Instagram are where most consumer apps actually grow, and the bot can't see either one without help."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "That's what the Apify plugin is for."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "In Grok Bot, open Settings, then Plugins, and search for Apify."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "Click add and [sign in to your Apify account](https://apify.com/) (the free plan is enough to test this)."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Then type @apify in any chat, and the bot can run TikTok and Instagram scrapers for you."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Have it rank what it finds by save rate."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "People save the posts they want to come back to, so a save tells you more than a like."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "[Apify](https://apify.com/) charges per result, so start with 5 hashtags or search terms and add more once you see the bill."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Once you pick the trends worth riding, the bot writes the set."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "One idea, adapted to every platform you're on."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "PROMPT 4: Write the set"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "## 5. Schedule the week in one message"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "Once you've approved the drafts, you don't need to drag anything around a calendar."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Tell the bot when your audience is most active and let it fill the slots."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "PROMPT 5: Fill the week"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "## 6. The 5 automations that plug the leaks"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "These are the most common leaks in your marketing strategy that this setup can address:"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "Leak 1: Nobody can find your app."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "Every post gets an automatic first comment with your link."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "I do this on every LinkedIn post I publish."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "Postiz drops a comment pointing to my newsletter 15 minutes after the post goes live, and I never type it by hand."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "For your app, the comment is one line and the App Store link."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "Leak 2: Your winner only lives on one platform."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "A post that pops on X has already passed the hardest test there is."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Within 24 hours, it should be on every other platform you're on, adapted for each one and Postiz helps you make that happen in less time with the AI agent you have at your disposal."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "Leak 3: You only post your winners once."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "Your followers saw it."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "The other 99% of the platform didn't."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "Set your best evergreen posts to repeat every 30 days and let them keep working."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "Leak 4: Your other accounts are sitting idle."
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "If you have a founder account and a brand account (you should), one should repost the other's best work automatically."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "Leak 5: Nobody's watching when something takes off."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "This is the one I'd set up first…"
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "PROMPT 6: Viral alert (set as an hourly routine)"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "When a post takes off, the first few hours decide how much you get out of it."
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "This routine makes sure you're there for them."
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "## 7. The Monday read"
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "The true scoreboard is downloads, views are nice but only if they drive conversions."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "A post that does 400K views and sends you 40 downloads is worse than one that does 60K and sends you 60."
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "Every Monday, the bot sorts last week's posts into four buckets."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "PROMPT 7: Monday report (set as a weekly routine)"
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "The failure log is the most valuable file in the whole system."
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "Every flop becomes more data to iterate off of, and the bot takes that info into consideration before your next batch of content."
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "If you're getting downloads but nobody's paying, stop posting."
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "That's an onboarding or paywall problem, and no amount of content will fix it."
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "## 8. Where you still need a human"
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "You can hand most of this to the bot"
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "These parts stay yours:"
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "- The app brief. Nobody knows your magic moment better than you."
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "- Approving trends. The bot will happily tie your app to something it shouldn't. You're the brand safety check."
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "- Approving every batch. Nothing goes live without a yes from you."
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "- Replying to comments. Real replies to real people."
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "- The kill and scale calls. The bot sorts the buckets, you make the decision."
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "Grok Bot makes the content machine easy to start, and it’s still up to you to do the unsexy simple things longer and faster than everyone else."
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "Thanks to Postiz for sponsoring this post, you can check them out at [https://postiz.com/](https://postiz.com/)"
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "(I actually use it for all my content and it’s great)"
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "- Jake"
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "P.S. If you enjoyed this breakdown, you'll love my free newsletter."
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "Join 2,600+ weekly readers of the Operator's Notebook where I go deep on building and scaling consumer apps."
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "[https://operatorsnotebook.beehiiv.com/](https://operatorsnotebook.beehiiv.com/)"
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "P.P.S. Want the full Grok Bot setup doc? Comment \"BOT\" and follow me so I can send it over."
+  }
+ ]
+}

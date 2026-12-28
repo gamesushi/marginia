@@ -1,0 +1,271 @@
+{
+ "id": "2050505359584788850",
+ "title": "The .gitignore That Saves Your Career (Full File Included)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Anthropic leaked 512,000 lines of their own source code because someone forgot to add one line to an ignore file. If it happens to them, it's happening to you."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Within hours the code was mirrored on GitHub and got 50,000 stars in two hours, likely the fastest-growing repository in GitHub history."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Your .gitignore is probably a template you copied on day one and never touched."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Here's what actually needs to be in it 👇"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Before we dive in, I share daily notes on AI & vibe coding in my Telegram channel: https://t.me/zodchixquant🧠"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "## Why default .gitignore templates aren't enough"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "GitHub's default templates cover the basics: node_modules, pycache, .DS_Store. They were written before AI coding tools existed."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "In 2026 your project has new files that didn't exist two years ago:"
+  },
+  {
+   "i": 9,
+   "kind": "markdown",
+   "text": "```\n.claude/           → Claude Code settings with API tokens in shell commands\n.cursor/           → Cursor AI rules and configs\n.aider*            → Aider chat history and configs\n.env               → everyone knows this one, but...\n.env.local         → ...most people forget this one\n.env.development   → ...and this one\n.env.production    → ...especially this one\n```"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "The .claude/ directory is the newest threat. Claude Code stores your settings.json there, and if you've pre-approved bash commands with API tokens in them, those tokens are now sitting in a file that gets packaged into npm, PyPI, and RubyGems by default."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Lakera security researchers confirmed this in April 2026: build tools for Python, Ruby, and JavaScript all package files from your project directory."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "If .claude/ isn't in your ignore file, your approved shell commands with embedded secrets ship to the public registry."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "## The files that actually leak"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Based on real incidents from the past 12 months:"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Tier 1 - secrets that cost money immediately:"
+  },
+  {
+   "i": 16,
+   "kind": "markdown",
+   "text": "```\n.env, .env.local, .env.production, .env.development\n.claude/settings.json (contains pre-approved commands with tokens)\n*.pem, *.key (SSL certificates and private keys)\ncredentials.json, service-account.json (cloud provider keys)\n.npmrc, .pypirc (package registry tokens)\n```"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Tier 2 - secrets that enable account takeover:"
+  },
+  {
+   "i": 18,
+   "kind": "markdown",
+   "text": "```\n.aws/credentials\n.ssh/id_rsa, .ssh/config\n.docker/config.json (registry auth)\n.kube/config (cluster access)\n.terraform/terraform.tfstate (contains passwords in plaintext)\n```"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Tier 3 - information that shouldn't be public:"
+  },
+  {
+   "i": 20,
+   "kind": "markdown",
+   "text": "```\n.vscode/settings.json (sometimes contains tokens)\n.idea/ (JetBrains configs with database passwords)\n*.sqlite, *.db (local databases with user data)\ncoverage/ (can reveal internal file paths)\n.claude/memory/ (Claude's notes about your project)\n```"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "GitGuardian's 2026 report: 29 million secrets leaked on GitHub last year. 64% of credentials leaked in 2022 were still valid in 2026. Nobody revoked them."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "## The .gitignore rules nobody adds"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "These are the lines missing from almost every project:"
+  },
+  {
+   "i": 24,
+   "kind": "markdown",
+   "text": "```\n# AI tool configs (NEW in 2025-2026)\n.claude/\n.cursor/\n.aider*\n.continue/\n.cody/\n.codex/\n```"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Before AI coding tools, you didn't need these. Now every project has at least one AI config directory with potential secrets. Most developers add the tool, use it for weeks, and never think to update .gitignore."
+  },
+  {
+   "i": 26,
+   "kind": "markdown",
+   "text": "```\n# Environment files (all variants)\n.env\n.env.*\n!.env.example\n```"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "The !.env.example exception is important. You want to commit the template (with dummy values) so new team members know which variables to set. You don't want to commit the actual values."
+  },
+  {
+   "i": 28,
+   "kind": "markdown",
+   "text": "```\n# Cloud credentials\n.aws/\n.azure/\n.gcloud/\n.terraform/terraform.tfstate\n.terraform/terraform.tfstate.backup\n\n```"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Terraform state files deserve special attention. They store your infrastructure state in plaintext, including database passwords and API keys. I've seen production database credentials sitting in public GitHub repos inside .tfstate files."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "## The trap: .gitignore doesn't fix files already committed"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "This is the mistake that kills people. You add .env to .gitignore after you've already committed it. The file is still in your git history. Anyone who clones your repo can run git log --all -- .env and see every version."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Adding to .gitignore only prevents future commits. To actually remove a file from history:"
+  },
+  {
+   "i": 33,
+   "kind": "markdown",
+   "text": "```bash\n# Remove from tracking but keep the local file\ngit rm --cached .env\ngit commit -m \"chore: remove .env from tracking\"\n\n# To remove from entire git history (nuclear option)\n# Install BFG Repo-Cleaner first\nbfg --delete-files .env\ngit reflog expire --expire=now --all\ngit gc --prune=now --aggressive\ngit push --force\n```"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "After cleaning history, rotate every credential that was ever in that file. If your Stripe key was in git history for 3 months, assume it's been scraped. GitGuardian found that bots scan public repos within minutes of a push."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "## The Anthropic lesson: .npmignore matters too"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": ".gitignore protects your git repository. But when you publish a package, npm/PyPI/RubyGems use different ignore files:"
+  },
+  {
+   "i": 37,
+   "kind": "markdown",
+   "text": "```\nnpm  → .npmignore (or \"files\" field in package.json)\nPyPI → MANIFEST.in or pyproject.toml excludes\nRuby → .gemspec files list\n```"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Anthropic's leak happened because they had no .npmignore entry for source maps. Their .gitignore was probably fine. The npm package included everything."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "If you publish packages, always run a dry run before publishing:"
+  },
+  {
+   "i": 40,
+   "kind": "markdown",
+   "text": "```\n# npm - see what gets packaged\nnpm pack --dry-run\n\n# Python - check your sdist\npython -m build --sdist\ntar -tzf dist/*.tar.gz | grep -E '\\.env|\\.claude|secret'\n```"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "## The full .gitignore (copy-paste ready)"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "## Node.js / TypeScript"
+  },
+  {
+   "i": 43,
+   "kind": "markdown",
+   "text": "```\n# Dependencies\nnode_modules/\n.pnp.*\n\n# Build\ndist/\nbuild/\n.next/\nout/\n\n# Environment\n.env\n.env.*\n!.env.example\n\n# AI tools\n.claude/\n.cursor/\n.aider*\n.continue/\n.cody/\n.codex/\n\n# Secrets & credentials\n*.pem\n*.key\n*.p12\n*.pfx\ncredentials.json\nservice-account*.json\n.npmrc\n.aws/\n.ssh/\n.docker/config.json\n\n# IDE\n.vscode/settings.json\n.idea/\n\n# OS\n.DS_Store\nThumbs.db\n\n# Logs & coverage\n*.log\ncoverage/\n.nyc_output/\n\n# Terraform\n.terraform/\n*.tfstate\n*.tfstate.backup\n\n```"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "## Python"
+  },
+  {
+   "i": 45,
+   "kind": "markdown",
+   "text": "```\nPython\n# Virtual environments\nvenv/\n.venv/\nenv/\n\n# Build\n__pycache__/\n*.py[cod]\n*.egg-info/\ndist/\nbuild/\n\n# Environment\n.env\n.env.*\n!.env.example\n\n# AI tools\n.claude/\n.cursor/\n.aider*\n.continue/\n.cody/\n\n# Secrets & credentials\n*.pem\n*.key\ncredentials.json\nservice-account*.json\n.pypirc\n.aws/\n.ssh/\n\n# IDE\n.vscode/settings.json\n.idea/\n\n# OS\n.DS_Store\n\n# Jupyter\n.ipynb_checkpoints/\n\n# Logs & coverage\n*.log\nhtmlcov/\n.coverage\n\n# Terraform\n.terraform/\n*.tfstate\n*.tfstate.backup\n\n```"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "## GO"
+  },
+  {
+   "i": 47,
+   "kind": "markdown",
+   "text": "```\nGo\n# Binary\nbin/\n*.exe\n\n# Environment\n.env\n.env.*\n!.env.example\n\n# AI tools\n.claude/\n.cursor/\n.aider*\n.continue/\n\n# Secrets\n*.pem\n*.key\ncredentials.json\nservice-account*.json\n.aws/\n.ssh/\n\n# IDE\n.vscode/settings.json\n.idea/\n\n# OS\n.DS_Store\n\n# Vendor (optional)\n# vendor/\n\n# Coverage\ncoverage.out\n*.prof\n```"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "## The checklist"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Before your next push:"
+  },
+  {
+   "i": 50,
+   "kind": "markdown",
+   "text": "```\n1. Is .claude/ in your .gitignore?\n2. Are ALL .env variants covered (.env, .env.*, !.env.example)?\n3. Have you checked git history for previously committed secrets?\n4. If you publish packages: do you have .npmignore / MANIFEST.in?\n5. Have you run npm pack --dry-run to see what actually ships?\n6. Are cloud credential directories (.aws/, .ssh/) excluded?\n7. Is .terraform/terraform.tfstate excluded?\n```"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "Anthropic forgot one line and leaked 512,000 lines of source code. Your .gitignore is the cheapest security investment you'll ever make. Update it today."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "I share daily notes on AI, finance, and vibe coding in my Telegram channel: https://t.me/zodchixquant"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Thanks for reading🙏🏼"
+  }
+ ]
+}

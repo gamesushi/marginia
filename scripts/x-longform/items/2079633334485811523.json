@@ -1,0 +1,441 @@
+{
+ "id": "2079633334485811523",
+ "title": "What's new in Gemini 3.6 Flash and 3.5 Flash-Lite",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Gemini 3.6 Flash (gemini-3.6-flash) and Gemini 3.5 Flash-Lite (gemini-3.5-flash-lite) are generally available (GA) and ready for production use."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "- Gemini 3.6 Flash: Stronger performance on complex agentic and multimodal tasks while reducing token usage, at a lower price point than 3.5 Flash."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "- Gemini 3.5 Flash-Lite: The fastest, lowest-cost model in the 3.5 family. Outperforms prior Flash-Lite generations for high-throughput execution."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "This guide explains what's new in each model, what API changes affect your code, and how to migrate."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Tip: You can automate this migration with a coding agent that supports [skills](https://ai.google.dev/gemini-api/docs/coding-agents#gemini-interactions-api) (like Antigravity)."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Install Gemini Interaction API skill"
+  },
+  {
+   "i": 7,
+   "kind": "markdown",
+   "text": "```bash\nnpx skills add google-gemini/gemini-skills --skill gemini-interactions-api --global\n```"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "For Gemini 3.6 Flash"
+  },
+  {
+   "i": 9,
+   "kind": "markdown",
+   "text": "```bash\n/gemini-interactions-api migrate my app to Gemini 3.6 Flash\n```"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "For Gemini 3.5 Flash-Lite"
+  },
+  {
+   "i": 11,
+   "kind": "markdown",
+   "text": "```bash\n/gemini-interactions-api migrate my app to Gemini 3.5 Flash-Lite\n```"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "## New models:"
+  },
+  {
+   "i": 13,
+   "kind": "markdown",
+   "text": "| Model | Model ID | Default thinking level | Pricing | Description |\n| :---- | :---- | :---: | ----- | :---- |\n| Gemini 3.6 Flash | `gemini-3.6-flash` | `medium` | $1.50/1M input tokens and $7.50/1M output tokens | Balances speed with intelligence for agentic and multimodal tasks. |\n| Gemini 3.5 Flash-Lite | `gemini-3.5-flash-lite` | `minimal` |  $0.30/1M input tokens and $2.50/1M output tokens | The fastest, lowest-cost 3.5 model for high-throughput execution. |"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Both models support the 1M token context window, 64k max output tokens, thinking, and the full suite of built-in tools including [Computer Use](https://ai.google.dev/gemini-api/docs/computer-use). For complete specs, see the model pages:"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "- [Gemini 3.6 Flash model page](https://ai.google.dev/gemini-api/docs/models/gemini-3.6-flash)"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "- [Gemini 3.5 Flash-Lite model page](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite)"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "For detailed pricing, see the [pricing page](https://ai.google.dev/gemini-api/docs/pricing)."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "## Quickstart"
+  },
+  {
+   "i": 19,
+   "kind": "markdown",
+   "text": "```python\nfrom google import genai\nclient = genai.Client()\ninteraction = client.interactions.create(\n    model=\"gemini-3.6-flash\",\n    input=\"Write a three.js script that renders an interactive 3D robot.\"\n)\nprint(interaction.output_text)\n```"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "## What's new in Gemini 3.6 Flash"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "- Token and turn reduction: Completes multi-step workflows with fewer reasoning steps, conversational turns, and tool calls than Gemini 3.5. It also reduces execution loop spiraling."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "- Improved code generation: Produces higher quality production-ready code with fewer unwanted edits and fewer debugging loops."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "- Better instruction following: Reduces unwanted file changes during diagnostic tasks."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "- Strong multimodal and spatial reasoning: Improved performance on chart interpretation, visual blueprint conversion, and multi-element web layout generation."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "- Upfront programmatic inspection: Prefers running diagnostic code scripts before making changes more frequently than Gemini 3.5 Flash. This improves accuracy on complex tasks, but can add extra exploratory steps on simple frontend work."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "- Computer Use support: Supported as native tool for agentic UI automation."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "- UI styling preference: Better at creating functional code, though human evaluators preferred earlier models for visual layout and styling. You can mitigate this by providing explicit design guidelines."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "- Default thinking effort (medium): Uses the same medium default thinking level as Gemini 3.5 Flash."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "- Reduced pricing: Lower output token costs ($7.50/1M vs. $9.00/1M for 3.5 Flash). Input tokens remain at $1.50/1M."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "## What's new in Gemini 3.5 Flash-Lite"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "- Reduced task execution latency: Highest throughput in the 3.5 family for high-volume data parsing and document extraction."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "- Enhanced reasoning and multimodal performance: Strong migration path from Gemini 2.5 Flash, with higher scores on reasoning tasks like HLE (18.0% vs. 11.0%) and multimodal benchmarks like CharXIV (74.5% vs. 63.7%)."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "- Subagent orchestration and tool reliability: Improves tool execution reliability for code execution, search, and MCP workflows. Increase the thinking level for autonomous planning and complex subagent tasks."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "- Improved document understanding: Improves accuracy on document parsing and structured data extraction. Experiment with both minimal and high thinking levels depending on document complexity."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "- Interactive web coding and tabular data processing: Performs strongly on frontend JavaScript and tabular data processing by planning via lightweight code execution."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "- Chatbot and persona persistence: Stronger multi-turn instruction following and persona consistency over Gemini 3.1 Flash-Lite."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "- Computer Use support: Supported as native tool for agentic UI automation."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "## Choosing the right Flash or Flash-Lite model"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Use this table to select the right model and migration path for your workloads. Both models require removing deprecated sampling parameters (temperature, top_p, top_k) and prefilled model turns. See API changes section below for details."
+  },
+  {
+   "i": 40,
+   "kind": "markdown",
+   "text": "| Model | Primary use cases | Recommended migration target |\n|---|---|---|\n| **Gemini 3.6 Flash** `gemini-3.6-flash` | Code generation, spatial/multimodal reasoning, multi-step agentic workflows | **Gemini 3.5 Flash** , **Gemini 3 Flash (Preview)** , or **Gemini 3.1 Pro** |\n| **Gemini 3.5 Flash-Lite** `gemini-3.5-flash-lite` | Autonomous subagent execution, high-volume data analysis and document extraction, structured JSON parsing | **Gemini 3.1 Flash-Lite** or **Gemini 2.5 Flash** |"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "## Updated Antigravity agent"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Due to its improved performance, Gemini 3.6 Flash is now the new default model powering the [Antigravity agent](https://ai.google.dev/gemini-api/docs/antigravity-agent) in Gemini Managed Agents. This can be changed by setting a new field on the API."
+  },
+  {
+   "i": 43,
+   "kind": "markdown",
+   "text": "```python\nfrom google import genai\nclient = genai.Client()\ninteraction = client.interactions.create(\n    agent=\"antigravity-preview-05-2026\",\n    input=\"Read Hacker News, summarize the top 10 stories, and save the results as a PDF.\",\n    environment=\"remote\",\n)\nprint(interaction.output_text)\n```"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "# API changes and parameter updates"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Starting with Gemini 3.6 Flash and Gemini 3.5 Flash-Lite, the following API changes apply to these models and all future Gemini model releases."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "- Sampling parameter deprecation: temperature, top_p, and top_k are deprecated. The API ignores these parameters and returns an error in future model generations."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "- Prefilled model turn validation: Prefilling model turns is no longer supported. If the last non-empty turn in the request is a model turn, the API returns a 400 error."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Below are detailed explanations and code samples for each API change."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "## 1. Sampling parameter deprecation (temperature, top_p, top_k)"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "temperature, top_p, and top_k are deprecated and ignored. In future model generations, supplying these parameters returns an HTTP 400 error. Remove these parameters from all requests."
+  },
+  {
+   "i": 51,
+   "kind": "markdown",
+   "text": "```python\n# ⚠️ Remove these parameters (deprecated)\ngeneration_config = {\n    \"temperature\": 0.7,\n    \"top_p\": 0.9,\n    \"top_k\": 40,\n}\n```"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "To improve determinism, define a system instruction with explicit rules for your specific use case."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "## 2. Prefilled model turn validation"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "API requests ending with a non-empty model role turn are disallowed and return an HTTP 400 Error."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "⚠️ Avoid"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "In legacy generateContent or raw REST payloads, ending with a model role turn is now disallowed:"
+  },
+  {
+   "i": 57,
+   "kind": "markdown",
+   "text": "```json\n/* ❌ DO NOT: End payload contents with a 'model' role turn */\n{\n  \"contents\": [\n    {\"role\": \"user\", \"parts\": [{\"text\": \"Translate 'Hello world' to Spanish.\"}]Format: \n    {\"role\": \"model\", \"parts\": [{\"text\": \"Translation:\"}]} /* ❌ Returns error */\n  ]\n}\n```"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "✅ Recommended Migration (Interactions API)"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "In the Interactions API, model turns are not manually prefilled. If your application previously prefilled a model turn to suppress preambles or force JSON formatting, use system_instruction or [Structured outputs](https://ai.google.dev/gemini-api/docs/structured-output) instead."
+  },
+  {
+   "i": 60,
+   "kind": "markdown",
+   "text": "```python\n# ✅ RECOMMENDED: Use system_instruction in the Interactions API to specify output format\ninteraction = client.interactions.create(\n    model=\"gemini-3.6-flash\",\n    input=\"Translate 'Hello world' to Spanish.\",\n    system_instruction=\"Output only the translation without introductory text.\",\n)\n```"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "## Migrate to gemini-3.6-flash"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Update Model ID: Change your target model string to gemini-3.6-flash."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "Remove deprecated sampling parameters:"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "- Strip temperature, top_p, and top_k from generation configs."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "- Replace thinking_budget with the string enum thinking_level set to \"medium\" or \"high\"."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "- Remove candidate_count (unsupported in Gemini 3.x)."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "Enforce turn validation rules:"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "- Standardize multi-turn conversations on server-side previous_interaction_id."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "- Remove prefilled model turns."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Audit function calling:"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "- Place multimodal assets inside the response payload."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "- Format inline instructions using \\n\\n."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "- If you see Malformed_Function_Call errors tied to pre-tool text, see [Workarounds for pre-tool text requirements](https://ai.google.dev/gemini-api/docs/function-calling#workarounds-for-pre-tool-text-requirements)."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "- Only if using generateContent API: Ensure all FunctionResponse objects include call_id and name."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Baseline Gemini 3.x requirements: For SDK updates and thought signature preservation, see the [Gemini 3.5 Migration Checklist](https://ai.google.dev/gemini-api/docs/whats-new-gemini-3.5#migration)."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "## Migrate to gemini-3.5-flash-lite"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Update Model ID: Change your target model string to gemini-3.5-flash-lite."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "Configure thinking effort level:"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "- For high-volume extraction, routing, or classification: leave thinking_level at \"minimal\" (default) for maximum throughput."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "- For autonomous subagents with tool calls, code execution, or multi-step reasoning: set thinking_level to \"medium\" or \"high\" to prevent premature tool termination."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "- Remove deprecated parameters and validate function calling: Apply the same rules as for 3.6 Flash above."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "- Baseline Gemini 3.x requirements: Refer to the [Gemini 3.5 Migration Checklist](https://ai.google.dev/gemini-api/docs/whats-new-gemini-3.5#migration)."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "## Next steps"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "- Review API specs on the [Models Overview](https://ai.google.dev/gemini-api/docs/models)."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "- Explore multi-agent orchestration in the [Interactions API Guide](https://ai.google.dev/gemini-api/docs/interactions)."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "- and prompt refining in [Google AI Studio](https://aistudio.google.com/)."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "- Read the [blog post](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/), including info on the new Gemini 3.5 Flash Cyber model"
+  }
+ ]
+}

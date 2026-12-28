@@ -1,0 +1,216 @@
+{
+ "id": "2058918238046613507",
+ "title": "How to set up the TikTok Ads SDK.",
+ "items": [
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "> Are you a brokie? Do you want to escape the permanent underclass?"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "Running TikTok ads will increase your surface area for luck. You may burn $500, you may create generational wealth, you're guaranteed to learn.\n\nThis is everything I wish I had known to get started.\nIt'll save you days of work, if not a week.\n\nRunning ads without tracking is throwing away money; we need to tell TikTok who is most likely to pay for our app!!"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "> DISCLAIMER: THIS IS THE BORING TECHNICAL SETUP."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "## 1: Ads Account Setup (FREE MONEY 💰)"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "This led me to days of non-trivial debugging & headache."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Your country changes where you're allowed to target.\nUK accounts are not allowed to target the US. You can see the full list [here](https://ads.tiktok.com/help/article/placements-available-locations?aadvid=7637239115083497489).\n\nThere's some understanding that US may just appear randomly at some point. It's not super clear what the guidelines here are."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Do you like free money? Great 💸\n\nOn new accounts, TikTok matches your ad spend up to 6k. This is auto-applied on new accounts but if it doesn't appear, reach out to customer support. Worse case, just create a new account."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "## 2: Technical Setup (For any framework 💻)"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "> Frameworks matter & need to be uniquely handled. Your events won't fire otherwise! This is where most people get stuck."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "1. Go to \"Events Manager\" within TikTok Business Center.\n2. Connect a new data source.\n3. Choose \"App\".\n4. Paste link to your ios app store listing.\n5. For connection method, choose \"TikTok SDK\"."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "> You can also use an MMP (Mobile Measurement Partner). These are good if you're running ads across multiple channels or spending a looot on ads. They act like an aggregator: your app sends them events, and the MMP forwards them to TikTok. For our purposes, it's quicker to just use the TikTok SDK. But they're effectively identical for the functionality of ad tracking."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "6. You'll be given some ids, note them down for the next step.\n- App ID\n- TikTok App ID\n- App Secret\n7. Ignore the installation steps (we're not wasting time hand writing code).\n8. Give this prompt to your agent (rare lore: yaml prompts are 3x effective):"
+  },
+  {
+   "i": 19,
+   "kind": "markdown",
+   "text": "```yaml\ntask: \"Set up TikTok App Events SDK for iOS app install tracking\"\n\ncontext:\n  app_uses: \"RevenueCat for subscriptions\"\n  attribution_setup: \"TikTok App Events SDK, not an MMP\"\n  source_of_truth: \"RevenueCat remains the source of truth for subscription status\"\n  assumption: \"TikTok app setup is already complete in TikTok Events Manager\"\n  docs_to_read:\n    - \"https://business-api.tiktok.com/portal/docs/tiktok-app-events-sdk-overview/v1.3\"\n    - \"https://business-api.tiktok.com/portal/docs/supported-app-events/v1.3\"\n\ntiktok_credentials:\n  app_id: \"<TIKTOK_APP_ID>\"\n  tiktok_app_id: \"<TIKTOK_IOS_APP_ID>\"\n  app_secret: \"<TIKTOK_APP_SECRET>\"\n  note: \"Use secure config/env/native secrets where possible. Do not expose real credentials in public code.\"\n\ninstructions:\n  - \"Read the TikTok App Events SDK overview and supported events docs linked in context before implementing.\"\n  - \"Inspect the app structure first and identify whether this is a native iOS app, bare React Native app, Expo app with native iOS folders/prebuild, or managed Expo app without native folders.\"\n  - \"If this is a native iOS app, install the TikTok Business SDK using CocoaPods or the project’s existing native dependency system.\"\n  - \"If this is a native iOS app, initialize the TikTok SDK in the iOS app launch path, usually AppDelegate.swift.\"\n  - \"If this is a bare React Native app, install the TikTok Business SDK in the iOS project using CocoaPods.\"\n  - \"If this is a bare React Native app, create or use a native module that exposes TikTok event tracking to JavaScript.\"\n  - \"If this is a bare React Native app, initialize the TikTok SDK in AppDelegate.swift or AppDelegate.mm.\"\n  - \"If this is an Expo app with native iOS folders or Expo prebuild, do not assume a normal npm package is enough.\"\n  - \"If this is an Expo app with native iOS folders or Expo prebuild, add the TikTok Business SDK to the native iOS project.\"\n  - \"If this is an Expo app with native iOS folders or Expo prebuild, create an Expo native module wrapper, for example TikTokBridge.\"\n  - \"The Expo native wrapper should expose trackEvent(eventName, properties), identify(...), logout(), and isInitialized().\"\n  - \"In the native iOS wrapper, trackEvent should create a TikTok event, attach properties, and send it through the TikTok Business SDK.\"\n  - \"In JS/TS, create an analytics wrapper around the native module so app screens do not call native SDK code directly.\"\n  - \"If this is a managed Expo app without native iOS folders, explain that TikTok’s native SDK requires native code.\"\n  - \"If this is a managed Expo app without native iOS folders, recommend Expo prebuild, an EAS development build, or a config plugin/native module approach.\"\n  - \"Do not claim the TikTok native SDK can be fully verified inside Expo Go.\"\n  - \"Initialize TikTok using the provided placeholders: <TIKTOK_APP_ID>, <TIKTOK_IOS_APP_ID>, and <TIKTOK_APP_SECRET>.\"\n  - \"Add tracking for onboarding completion as CompleteTutorial.\"\n  - \"Add tracking for successful RevenueCat subscriptions as Subscribe.\"\n  - \"When tracking Subscribe, include properties where available: value, currency, product ID, product name, and quantity.\"\n  - \"Do not use TikTok to determine subscription access. Keep RevenueCat as the subscription authority for paywalls.\"\n  - \"Add a simple debug/test buttons to fire the Subscription event so the setup can be verified in TikTok Events Manager.\"\n  - \"Warn if another SDK or MMP is already managing SKAN, because only one tool should update SKAN conversion values.\"\n  - \"Keep the implementation minimal and avoid unrelated refactors.\"\n\nmanual_tiktok_steps_to_report_back:\n  - \"Confirm the TikTok app event source is connected to the app.\"\n  - \"Confirm the SDK credentials used match the app event source.\"\n  - \"Confirm test events appear in TikTok Events Manager.\"\n  - \"Confirm SKAdNetwork is configured if this is an iOS acquisition campaign.\"\n  - \"Confirm TikTok Ads Manager targets installs first, then optimizes for in-app purchase events.\"\n  - \"Depending on setup, advise the user to remove the debug buttons when submitting app to app store if debug modes are not possible. Don't let the user ship the app with a debug button visible to real production users.\"\n\nexpected_events:\n  onboarding_complete:\n    event_name: \"CompleteTutorial\"\n    purpose: \"Early quality signal after the user completes onboarding and reaches the paywall\"\n\n  subscribe:\n    event_name: \"Subscribe\"\n    purpose: \"Subscription signal after RevenueCat confirms a successful subscription\"\n    properties:\n      value: \"Subscription price\"\n      currency: \"Currency code, for example USD or GBP\"\n      product_id: \"RevenueCat/App Store product identifier\"\n      product_name: \"Subscription product name\"\n      quantity: 1\n\nfinal_response_requirements:\n  - \"Summarize files changed.\"\n  - \"List events added.\"\n  - \"List manual TikTok dashboard steps still required: check the app verification and subscribe event is visible in overview\"\n  - \"Explain how to test the setup: press button once!\"\n```"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "9. Once your agent has finished the setup, our next task is verification & getting your first \"subscribe\" event. We need this so that we can optimise for this event in our ad config later."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "> TikTok's SDK & docs are famously ass. This is why many people end up using an MMP instead. The sauce here: we're skipping a verification step by manually firing events (essentially faking revenuecat purchases / subscribes).\n\nWithout this, you'd need to get the app approved and make a real purchase. If you did something wrong, you might need to do a new submission (looong asf)."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "10. Within your app, you should now have a \"Test Subscription\" button.\n\nDepending on your framework, this will only visible to debug users. Press it once, and you should see the app become verified and the subscribe event appear in your overview. There may be a slight delay, wait ~20 mins."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "> TikTok sees these as real events, so they may potentially impact the ad targeting (I've not seen anything to confirm this, but worth a disclaimer). This test button only shows on debug mode. I've tested this in Expo and native iOS (Swift). Once the app is verified and you see the subscription event, it's best to remove these buttons from the app entirely. This is in the prompt above."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Once you're set up, your TikTok Events Manager will look like this:"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "Congratulations! Hard part is done. You can submit your app for review."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "> NOTE: you'll need to disclose data collection. This is simple but crucial, otherwise your app will be rejected. We'll go over this now."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "# 3. App Store Data Privacy🤓"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Tim Apple loves his regulation. We need to disclose exactly what data we collect. Your app will be rejected if you don't do this, 1000% guaranteed.\n\nApp Store Connect -> App Privacy.\nEdit Data Types collected."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "You'll see a long list of Data Types and check boxes. Below is a guide for the data types we collect with TikTok ads & RevenueCat (note this may change depending on your exact setup and payment provider)."
+  },
+  {
+   "i": 34,
+   "kind": "markdown",
+   "text": "| Category | Data Type | Purpose | Linked To User? | Used For Tracking? |\n| --- | --- | --- | --- | --- |\n| `Identifiers` | `User ID` | `App Functionality` | No | No |\n| `Identifiers` | `Device ID` | `Analytics`, `Developer's Advertising or Marketing` | Yes | Yes |\n| `Purchases` | `Purchases` | `Analytics`, `App Functionality`, `Developer's Advertising or Marketing` | Yes | Yes |\n| `Usage Data` | `Product Interaction` | `Analytics`, `Developer's Advertising or Marketing`, `App Functionality` | Yes | Yes |\n| `Usage Data` | `Advertising Data` | `Developer's Advertising or Marketing` | Yes | Yes |\n| `Diagnostics` | `Crash Data` | `Analytics` | No | No |\n"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "For each of these data types, you need to go through a flow like below.\nInput the values from the table above."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "> These are the basics for TikTok tracking, your app may vary if you collect images, messages, or use a different payment processor."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "# 4. Ad Setup 💅"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "> There's a bunch of niche settings here, that if you mess up, will tank your ad and waste your money! So pay close attention."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "1. Advertising objective\n- Choose \"app install\""
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "1. iOS 14 dedicated campaign\n- Toggle iOS 14 campaign.\n- Choose your app from the select box. If it doesn't appear it's not verified properly, go back to step 3.\n- Disable the \"Use app profile page\"."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "> This is really important. It takes user to a custom app page, they need to click AGAIN to go to the actual app store. This adds friction. I've not AB tested yet, but likely to add drop off."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "3. Campaign settings\n- Select Campaign Budget.\n- This way TikTok will optimise across your chosen ads.\n- Set daily budgets. General advice is upwards of $30 a day.\n- Ideally $50 for three days to test a creative."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "4. Optimisation & Bidding\n- Our goal is in app events: targeting users who actually pay for our app!\n- Our event is subscribe as we made earlier.\n- If you don't see this, go back to setup above in step 3.\n- Bid Strategy: Highest Volume."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "5. Schedule\n- Set a start and end date if you want to spend a very specific amount.\n- Otherwise the ad will keep running (and you'll keep spending)."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "6. Audience Targeting\n- Set location to US only (spends the most in app store). Unless your targeting a very specific country.\n- If you don't see this, your account is wrong & you need to create a new one.\n- Target age, lowest possible for widest reach: 18.\n- Languages: English speaking only (don't want to target spanish in the US).\n- Generally: audience broad as possible, let TikTok algorithm work its magic.\n- Unless your app specifically aimed at women, or age group!"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "7. Placements\n- Set to TikTok only! We don't want our ads in Pangle.\n- Allow users to comment and share, is good for engagement."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "8. Creative Assets\n- TikTok will try and auto choose your creatives for you. This is a very new feature so jury is still out I think! It'll choose a few posts for you. If you want, you can choose your own posts to run as before.\n- Click the pencil icon, and then Switch to Custom Selection."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "9. Text and add-ons\n- Choose your TikTok account\n- Add some text applicable to your app. This is the main text on your ad & describes what you're promoting.\n- Edit the Call to action text: Only keep ones that are applicable to your ad: don't use \"Order Now\" for a subscription based app.\nGet rid of selling points: makes your ad look too much of an ad."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "10. Automatic Enhancements\n- Turn all of these off. They do weird things to your ads like dumb music, messing with image quality etc. Generally not recommended."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "11. Destination\n- Keep it set to app store as we had before. We want as little friction as possible. Some advice online says this makes no difference, I'm going to A/B test this myself in the next few days and will report back."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "## Congrats. That's it! 🎉"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "> You can now buy a lambo, and move to Bali. Or do literally anything else. \n\nIf you run into trouble or have any advice / suggestion, leave a comment, or send me a dm."
+  }
+ ]
+}

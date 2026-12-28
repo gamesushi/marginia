@@ -1,0 +1,491 @@
+{
+ "id": "2056797490553540756",
+ "title": "Gemini 3.5 Flash Developer Guide",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "[Gemini 3.5 Flash](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/#gemini-3-5-flash) is generally available (GA), stable, and ready for scaled production use. As our most intelligent Flash model, it delivers sustained frontier performance in agentic execution, coding, and long-horizon tasks at scale."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "This guide contains an overview of improvements, API changes, and migration guidance for Gemini 3.5 Flash."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "## New model"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Gemini 3.5 Flash: Our most intelligent model for sustained frontier performance in agentic and coding tasks."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "Model ID: gemini-3.5-flash"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Gemini 3.5 Flash supports the 1M token context window, 65k max output tokens, thinking, and the same set of tools and platform features as Gemini 3 Flash. [Computer Use](https://ai.google.dev/gemini-api/docs/computer-use) is not supported at this moment."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "For complete specs, see the [models overview](https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash). For pricing, see the [pricing page](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.5-flash)."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "## Quickstart"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "Install the latest Google Gen AI SDK:"
+  },
+  {
+   "i": 9,
+   "kind": "markdown",
+   "text": "```bash\npip install -U google-genai\n```"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "All code examples in this guide use the [Interactions API](https://ai.google.dev/gemini-api/docs/interactions). The Interactions API is the new standard primitive for building with Gemini, recommended for all new projects. It is optimized for agentic workflows, server-side state management, and complex multi-modal, multi-turn conversations. The [GenerateContent API](https://ai.google.dev/gemini-api/docs/whats-new-gemini-3.5) is also supported; the same configuration options and recommendations apply."
+  },
+  {
+   "i": 11,
+   "kind": "markdown",
+   "text": "```python\n# Interactions API\nfrom google import genai\n\nclient = genai.Client()\n\ninteraction = client.interactions.create(\n    model=\"gemini-3.5-flash\",\n    input=\"Explain how parallel agentic execution works in three sentences.\"\n)\nprint(interaction.output_text)\n```"
+  },
+  {
+   "i": 12,
+   "kind": "markdown",
+   "text": "```python\n# Generate Content API\nfrom google import genai\n\nclient = genai.Client()\n\nresponse = client.models.generate_content(\n   model=\"gemini-3.5-flash\",\n   contents=\"How does AI work?\",\n)\nprint(response.text)\n```"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "## What's new"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "- Sustained frontier performance: Our most intelligent Flash model, optimized for agentic and coding tasks at scale."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "- Agentic execution: Sub-agent deployment, problem solving, and rapid agentic loops at scale."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "- Coding: Iterative coding cycles, rapid exploration, and prototyping to test alternate paths and dynamically explore solutions."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "- Long horizon: Multi-step workflows and tool use at scale."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "- Thought preservation: The model maintains intermediate reasoning across multi-turn conversations automatically. No API changes needed."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "- New default effort level: Default thinking effort changed from high to medium. See New default effort level for details."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "- Improved low thinking: low is now significantly improved for code and agentic tasks that require fewer steps, offering strong quality at lower latency and cost."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "- GA release: Stable model for scaled production use."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "## Behavioral changes"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "New default effort level: medium"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "The default thinking effort is now medium, changed from high in Gemini 3 Flash Preview. medium yields very good results across a wide range of tasks while being faster and more cost-efficient. For complex problems, high encourages the model to think more deeply."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "To override the default, set thinking_level in your config:"
+  },
+  {
+   "i": 27,
+   "kind": "markdown",
+   "text": "```python\nfrom google import genai\n\nclient = genai.Client()\n\ninteraction = client.interactions.create(\n    model=\"gemini-3.5-flash\",\n    input=\"Prove that the square root of 2 is irrational.\",\n    generation_config={\"thinking_level\": \"high\"},\n)\nprint(interaction.output_text)\n```"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Tip: Start with medium, it provides the best quality for the vast majority of tasks. Try low for a faster, cheaper experience with strong quality. Switch to high for complex reasoning, hard math, or difficult coding challenges. Use minimal to optimize for speed in simple queries."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Thought preservation"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "The model maintains intermediate reasoning across multi-turn conversations automatically. When present in the conversation history, reasoning context carries forward, which improves performance on complex multi-step tasks\nlike iterative debugging and code refactoring. No API changes needed:"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "- Interactions API: Thoughts are already preserved automatically. No change in behavior."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "- GenerateContent API: Beginning with Gemini 3.5 Flash, the model uses reasoning context from all previous turns when thought signatures are present in the conversation history. To enable this, pass the full, unmodified conversation history (including [thought signatures](https://ai.google.dev/gemini-api/docs/thought-signatures)) in contents. The SDKs handle this automatically."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "## Parameter updates and best practices in Gemini 3.x"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "The following apply to all Gemini 3.x models, including Gemini 3.5 Flash."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "- temperature, top_p, top_k: we strongly recommend not changing the default values. Gemini 3's reasoning capabilities are optimized for the default settings."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "- Use thinking_level instead of thinking_budget."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "- Function calling response matching: id, name, and response count must match the preceding calls."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "- Multimodal function responses: include multimodal content inside the function response, not outside it."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "- Inline instructions in function responses: append to the function response text, not as separate parts."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "- Reduce unnecessary tool calls: Use lower thinking levels or experiment with system instructions to reduce tool calls in agentic workflows."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "See the sections below for how to update your code."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Sampling parameters (no longer recommended)"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "temperature, top_p, and top_k are no longer recommended for all Gemini 3.x models. Gemini 3's reasoning capabilities are optimized for the default settings. Remove these parameters from all requests."
+  },
+  {
+   "i": 44,
+   "kind": "markdown",
+   "text": "```python\n# ⚠️ Remove these parameters (not recommended)\ngeneration_config = {\n    \"temperature\": 0.7,\n    \"top_p\": 0.9,\n    \"top_k\": 40,\n}\n```"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "To ensure determinism, we recommend defining a system instruction with explicit rules for your specific use case."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "thinking_budget (no longer recommended)"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "The raw numeric thinking_budget parameter is no longer recommended across all Gemini 3.x models. Use the thinking_level string enum instead."
+  },
+  {
+   "i": 48,
+   "kind": "markdown",
+   "text": "```python\n# ⚠️ Before (not recommended)\ngeneration_config = {\n    \"thinking\": {\"thinking_budget\": 7500},\n}\n\n# ✅ After\ngeneration_config = {\n    \"thinking\": {\"thinking_level\": \"medium\"},\n}\n```"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Available values: minimal, low, medium (default), and high."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Function calling: strict response matching"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "The Interactions API already errors on mismatched function responses. The GenerateContent API does not yet error, but mismatched responses cause the model to return empty responses with finish_reason: STOP in most cases. Always follow these conventions:"
+  },
+  {
+   "i": 53,
+   "kind": "markdown",
+   "text": "```python\n# ✅ Include matching call_id and name in the function_result\nfinal_interaction = client.interactions.create(\n    model=\"gemini-3.5-flash\",\n    previous_interaction_id=interaction.id,\n    tools=[my_tool],\n    input=[{\n        \"type\": \"function_result\",\n        \"name\": fc_step.name,\n        \"call_id\": fc_step.id,\n        \"result\": [{\"type\": \"text\", \"text\": json.dumps(result)}],\n    }],\n)\n```"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "Multimodal function responses"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "We often see clients provide images outside function response. This can lead to unexpected model behavior (e.g. thought leakage) and result in lower quality outputs. Follow the recommendation in [Multimodal Function Responses API docs](https://ai.google.dev/gemini-api/docs/interactions/function-calling?example=meeting#multimodal) instead and include multimodal content in the function response parts that you send to the model. The model can process this multimodal content in its next turn to produce a more informed response."
+  },
+  {
+   "i": 56,
+   "kind": "markdown",
+   "text": "```python\n# ✅ Include multimodal content in the function response\nfinal_interaction = client.interactions.create(\n    model=\"gemini-3.5-flash\",\n    previous_interaction_id=interaction.id,\n    input=[\n        {\n            \"type\": \"function_result\",\n            \"name\": tool_call.name,\n            \"call_id\": tool_call.id,\n            \"result\": [\n                {\"type\": \"text\", \"text\": \"instrument.jpg\"},\n                {\n                    \"type\": \"image\",\n                    \"mime_type\": \"image/jpeg\",\n                    \"data\": base64_image_data,\n                },\n            ],\n        }\n    ],\n)\n```"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "Inline instructions in function responses"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "We often see clients provide additional instructions along with function responses as subsequent Parts. This can lead to unexpected model behavior (e.g. thought leakage) and result in lower quality outputs. Instead, append any extra instructions to the end of the function response text separated by two newlines."
+  },
+  {
+   "i": 59,
+   "kind": "markdown",
+   "text": "```python\n# ✅ Append inline instructions to the end of the function response separated by two newlines\nresult_text = f\"{json.dumps(result)}\\n\\n<your inline instructions>\"\n\nfinal_interaction = client.interactions.create(\n    model=\"gemini-3.5-flash\",\n    previous_interaction_id=interaction.id,\n    tools=[my_tool],\n    input=[\n        {\n            \"type\": \"function_result\",\n            \"name\": fc_step.name,\n            \"call_id\": fc_step.id,\n            \"result\": [{\"type\": \"text\", \"text\": result_text}],\n        }\n    ],\n)\n```"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "Reducing unnecessary tool calls"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "If you experience an overuse of tool calls, two techniques help minimize them:"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "1. Start by reducing the thinking level (medium, low, or minimal): Higher thinking levels encourage the model to use more tools to explore and verify, so lowering the level can reduce tool calls."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "1. Add a system instruction: If overuse persists after adjusting the thinking level, consider a prompt that restricts tool usage. For example:"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "You have a limited action budget of <n> tool calls. Use them efficiently."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "## Migration checklist"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "Note: Automate this migration with a coding agent. If you use a coding agent that supports skills (like Antigravity), install the [Gemini Interactions API skill](https://ai.google.dev/gemini-api/docs/coding-agents#gemini-interactions-api) and run:"
+  },
+  {
+   "i": 67,
+   "kind": "markdown",
+   "text": "```bash\n/gemini-interactions-api migrate my app to Gemini 3.5 Flash\n```"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "We strongly recommend updating to google-genai SDK v2.0.0 or later. This version introduces breaking changes to the Interactions API. See the [breaking changes migration guide](https://ai.google.dev/gemini-api/docs/interactions-breaking-changes-may-2026) for details."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "## Migrate from Gemini 3 Flash Preview"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "- Update model name: gemini-3-flash-preview → gemini-3.5-flash"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "- Review pricing. Gemini 3.5 Flash is more expensive than Gemini 3 Flash Preview. See the [pricing page](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.5-flash) for details."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "- Remove temperature, top_p, top_k from your config (no longer recommended)."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "- Replace thinking_budget with thinking_level."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "- Add id and matching name to all FunctionResponse parts."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "- Test your prompts. Default effort changed from high → medium; verify quality, speed, and cost."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "- Thought preservation is now on by default. Reasoning context carries forward across turns, which improves performance but may increase token usage."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "- Reduce unnecessary tool calls: start by reducing the thinking level (medium, low, or minimal); add a system instruction to constrain tool usage if overuse persists."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "- [Computer Use](https://ai.google.dev/gemini-api/docs/computer-use) is not supported in Gemini 3.5 Flash at this moment. For Computer Use workloads, continue using Gemini 3 Flash Preview."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "## Migrate from Gemini 2.5"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "All of the above, plus:"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "- Simplify prompts. If you used chain-of-thought prompt engineering to force reasoning, try thinking_level: \"medium\" or \"high\" with simpler prompts instead."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "- Test PDF and media workloads. If you relied on specific behavior for dense document parsing, test the media_resolution_high setting to ensure continued accuracy. Migrating to Gemini 3 defaults may also increase token usage for PDFs but decrease it for video; if requests exceed the context window, explicitly reduce the media_resolution. See the [media resolution](https://ai.google.dev/gemini-api/docs/interactions/media-resolution) docs for details."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "- Leverage [combined tool use](https://ai.google.dev/gemini-api/docs/interactions/tool-combination). Google Search, URL context, code execution, and custom functions can be used in the same request."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "- If using multimodal function responses, move multimodal content inside function response parts, not alongside them."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "- If using inline instructions with function responses, append them to the function response text separated by two newlines, not as separate parts."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "- Image segmentation is not supported in Gemini 3.x. For segmentation workloads, continue using Gemini 2.5 Flash with thinking off, or [Gemini Robotics-ER 1.6](https://ai.google.dev/gemini-api/docs/robotics-overview)."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "## Gemini 3 family features"
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "Gemini 3.5 Flash inherits all Gemini 3 family capabilities except Computer Use. Features introduced in Gemini 3 that carry forward:"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "- [Thinking](https://ai.google.dev/gemini-api/docs/interactions/thinking): Encrypted reasoning context preserved across API calls. Automatic in the Interactions API; implicit in GenerateContent."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "- [Structured outputs with tools](https://ai.google.dev/gemini-api/docs/interactions/structured-output): Combine JSON mode with built-in tools (Search, URL context, code execution, function calling)."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "- [Multimodal function responses](https://ai.google.dev/gemini-api/docs/interactions/function-calling#multimodal): Return images, audio, and other media in function call results."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "- [Code execution with images](https://ai.google.dev/gemini-api/docs/interactions/code-execution#images): Execute code that processes and generates images."
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "- [Combined tool use](https://ai.google.dev/gemini-api/docs/interactions/tool-combination): Use built-in tools and custom function calling in the same request."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "## Next steps"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "- Read more about the Gemini 3 family in the [Gemini 3 developer guide](https://ai.google.dev/gemini-api/docs/gemini-3)"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "- Learn more about prompt design strategies in the [prompt engineering guide](https://ai.google.dev/gemini-api/docs/prompting-strategies)."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "- Get started with the [Gemini 3 Cookbook](https://github.com/google-gemini/cookbook)"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "- Learn about [Gemini API optimization and inference](https://ai.google.dev/gemini-api/docs/optimization)"
+  }
+ ]
+}

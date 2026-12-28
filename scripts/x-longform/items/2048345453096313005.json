@@ -1,0 +1,421 @@
+{
+ "id": "2048345453096313005",
+ "title": "The Anatomy of a Perfect Skill: Reverse-Engineered from 100 Best Examples",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Most skills don't work. The ones that do follow the same 6 patterns."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "I'll walk through each one with real examples from skills people actually use daily."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "By the end you'll know exactly why your custom skills don't fire and how to fix them👇"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Before we dive in, I share daily notes on AI & vibe coding in my Telegram channel: https://t.me/zodchixquant🧠"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "## The 30-second refresher"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "A skill is a markdown file with YAML frontmatter at the top and instructions below."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "You put it in ~/.claude/skills/skill-name/SKILL.md. C"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "laude loads it automatically when context matches the description, or you invoke it manually with /skill-name."
+  },
+  {
+   "i": 9,
+   "kind": "markdown",
+   "text": "```\n~/.claude/skills/\n├── commit/SKILL.md          → /commit\n├── code-review/SKILL.md     → /code-review\n└── deploy/\n    ├── SKILL.md             → /deploy\n    └── scripts/helper.sh\n\n```"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "That's the whole architecture. The hard part is what goes inside SKILL.md."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "## Pattern 1: Description tells Claude WHEN, not just WHAT"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "This is the single most important field. Claude scans descriptions of all available skills before deciding which to load. If your description only says what the skill does, Claude won't know when to use it."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Bad description:"
+  },
+  {
+   "i": 14,
+   "kind": "markdown",
+   "text": "```\ndescription: Code review tool\n```"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "Good description:"
+  },
+  {
+   "i": 16,
+   "kind": "markdown",
+   "text": "```\ndescription: Review code for bugs, security issues, and maintainability. \nUse when reviewing pull requests, checking code quality, analyzing diffs, \nor when user mentions \"review\", \"PR\", \"code quality\", or \"best practices\".\n```"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "The good one tells Claude: what the skill does + when to trigger it + which keywords to listen for."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Skills with descriptions under 50 characters get invoked 3-5x less often than skills with proper trigger context. Front-load the use case in the first 250 characters because that's all that gets included in Claude's context budget."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "## Pattern 2: Be directive, not conversational"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Skills are instructions, not chat. Use imperative verbs."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Conversational (weak):"
+  },
+  {
+   "i": 22,
+   "kind": "markdown",
+   "text": "```\nCould you please review the code? Maybe check if there are any bugs?\n\n```"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Directive (strong):"
+  },
+  {
+   "i": 24,
+   "kind": "markdown",
+   "text": "```\nReview the current diff. Check for:\n1. Security vulnerabilities (OWASP Top 10)\n2. Performance issues (N+1 queries, blocking calls)\n3. Code style violations\n\nOutput as a checklist with severity ratings.\n```"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Claude follows imperative instructions much more reliably than questions or polite requests."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Look at any skill from the official Anthropic repository, and you'll see the same pattern: direct verbs, numbered steps, explicit output formats."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "## Pattern 3: Specify the output format"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "This is where most custom skills fail. They tell Claude what to do but not what the output should look like. Claude makes up a format every time and the results are inconsistent."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Without output format:"
+  },
+  {
+   "i": 30,
+   "kind": "markdown",
+   "text": "```\nGenerate a commit message for these changes.\n\n```"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "You get: sometimes one line, sometimes paragraphs, sometimes with prefixes, sometimes without."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "With output format:"
+  },
+  {
+   "i": 33,
+   "kind": "markdown",
+   "text": "```\nGenerate a commit message in this exact format:\n\ntype(scope): short description\n\n- Bullet point of what changed\n- Bullet point of why it changed\n\nType must be one of: feat, fix, refactor, docs, test, chore.\nScope is the affected module name.\nShort description is under 50 characters, present tense, lowercase.\n```"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Now you get the same output structure every time. The skill is reusable."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "## Pattern 4: Include the \"read first\" step"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "The best skills don't assume Claude knows your project. They tell Claude to look first."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Take the /test skill from the awesome-claude-skills repo. Instead of \"write tests,\" it does this:"
+  },
+  {
+   "i": 38,
+   "kind": "markdown",
+   "text": "```\nBefore writing tests:\n1. Read the target file to understand function signatures and types\n2. Find the existing test directory and read 1-2 existing tests\n3. Identify the testing framework (Jest, Vitest, Pytest, etc.)\n4. Note the import style and assertion patterns\n\nThen generate tests covering:\n- Happy path\n- Edge cases (empty, null, zero, max values)\n- Error cases\n- Async behavior (if applicable)\n\nMatch exact import style and patterns from existing tests.\nRun tests after writing them. Fix failures before finishing.\n```"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "The \"read first\" step is what separates skills that produce code matching your project from skills that produce generic code that breaks your linter."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "## Pattern 5: Define what the skill does NOT do"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Counterintuitive but powerful. The best skills explicitly list what's out of scope."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "From Anthropic's official PDF skill:"
+  },
+  {
+   "i": 43,
+   "kind": "markdown",
+   "text": "```\n## Out of Scope\n\nThis skill does NOT:\n- Handle scanned PDFs (use OCR skill instead)\n- Create PDFs from scratch (use document-generation skill)\n- Process password-protected files\n```"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Why this matters: when a user asks for something the skill can't do, Claude doesn't try and fail."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "It either picks a different skill or asks for clarification. You get fewer broken outputs and more correct routing."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "This pattern shows up in 70% of high-quality skills and almost never in low-quality ones."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "## Pattern 6: Keep it under 500 lines"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Every skill loads into Claude's context when invoked. A 2000-line skill eats 5000+ tokens before doing anything."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "The longer the skill, the more chance Claude loses focus halfway through and starts ignoring instructions at the bottom."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "The official Anthropic skills (frontend-design, code-review, security-guidance) are all under 300 lines. The community skills with the most installs (Superpowers, Context7, mcp-builder) are similarly tight."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "If your skill is getting long, split it. Use the progressive disclosure pattern:"
+  },
+  {
+   "i": 52,
+   "kind": "markdown",
+   "text": "```\nSKILL.md (under 200 lines, always loaded)\n├── ADVANCED_PATTERNS.md (loaded only when needed)\n├── REFERENCE.md (loaded only when referenced)\n└── EXAMPLES.md (loaded only when Claude needs examples)\n```"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "In SKILL.md you reference the other files:"
+  },
+  {
+   "i": 54,
+   "kind": "markdown",
+   "text": "```\nFor complex form filling, see [FORMS.md](FORMS.md)\nFor full API reference, see [REFERENCE.md](REFERENCE.md)\nFor more examples, see [EXAMPLES.md](EXAMPLES.md)\n\n```"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Claude loads the supporting files only when the task actually needs them."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "## A real example: The /commit skill, broken down"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "Here's a /commit skill that follows all 6 patterns. This is what good looks like:"
+  },
+  {
+   "i": 58,
+   "kind": "markdown",
+   "text": "```\n---\nname: commit\ndescription: Create structured git commits from current changes. \nUse when user says \"commit\", \"save changes\", \"commit this\", or after \nfinishing a feature. Breaks changes into logical units with clear messages.\n---\n\nCreate commits from current git state.\n\n## Process\n\n1. Run `git status` and `git diff` to see all changes\n2. Group related changes into logical units (one feature = one commit)\n3. For each unit, generate a commit message in this format:\n\n   type(scope): short description\n\n   - What changed\n   - Why it changed (if not obvious)\n\n4. Stage and commit each unit separately using `git add` then `git commit`\n5. Show summary: \"Created N commits: [list of titles]\"\n\n## Rules\n\n- Type must be: feat, fix, refactor, docs, test, chore\n- Description is under 50 characters, lowercase, present tense\n- Bullets are concise, no fluff\n- Never combine unrelated changes in one commit\n\n## Out of Scope\n\n- Pushing to remote (use /push or git push manually)\n- Creating PRs (use /pr skill)\n- Merging branches\n\n```"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Notice:"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "- Description tells Claude WHEN"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "- Instructions are directive (imperative verbs, numbered steps)"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "- Output format is explicit (the commit message structure)"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "- \"Read first\" step is built in (git status, git diff)"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "- Out of scope is defined"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "- Total length: under 50 lines"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "This skill works on every project, in every language, every time."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "## What kills skills"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "The skills that don't work share these failure patterns:"
+  },
+  {
+   "i": 69,
+   "kind": "markdown",
+   "text": "```\nDESCRIPTION FAILURES:\n- Under 50 characters\n- Inconsistent point of view (\"I help\" vs \"You can use this\")\n- No trigger keywords\n- No use case context\n\nCONTENT FAILURES:\n- Conversational instead of directive\n- No output format specified\n- No \"read first\" step\n- No out-of-scope section\n- Over 1000 lines\n\nDESIGN FAILURES:\n- Trying to do 5 things in one skill\n- Hardcoded to one project's specifics\n- No version control on the skill itself\n- Never updated after first write\n```"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "If your custom skill checks 3+ of these boxes, it's probably not getting invoked or producing bad output."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "## How to fix existing skills"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "Pull up your weakest skill (the one Claude never invokes). Run through this checklist:"
+  },
+  {
+   "i": 73,
+   "kind": "markdown",
+   "text": "```\n1. Description: Does it have at least 3 trigger keywords?\n2. Description: Is the use case in the first 250 characters?\n3. Instructions: Are they imperative verbs in numbered steps?\n4. Output: Is the format specified explicitly?\n5. Project awareness: Does it tell Claude to read existing files first?\n6. Scope: Does it list what the skill does NOT do?\n7. Length: Is the SKILL.md under 500 lines?\n```"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "Fix the failed ones. Test by asking Claude something the skill should handle without invoking it manually."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "If Claude picks the right skill, your description is working. If it picks a different skill or none at all, the description needs more trigger context."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "## The compounding effect"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Bad skills make Claude slower (eating context for nothing), produce inconsistent output (no format), and route incorrectly (vague descriptions)."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "Good skills compound in the opposite direction."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "Each well-written skill makes Claude better at picking the right one for any task. The skills become a system, not a collection."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "The skills folder of someone who's been doing this for 6 months looks completely different from someone who just started."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Same Claude, completely different output quality."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "I share daily notes on AI, finance, and vibe coding in my Telegram channel: https://t.me/zodchixquant"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "Thanks for reading🙏🏼"
+  }
+ ]
+}

@@ -1,0 +1,361 @@
+{
+ "id": "2092283289608294813",
+ "title": "Grok Bot Agents x Whop: Build a 24/7 AI Agent Team to Automate Your Business From One Prompt",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Everyone's talking about GrokBot, but how do you actually make money using it?"
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "The real opportunity is not using it as another chatbot."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "It is turning GrokBot into a 24/7 business operator."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "You provide the outcome. GrokBot creates the product, configures its pricing, generates the checkout, deploys the app, and monitors performance through Whop\n\nevery action is recorded → every irreversible decision requires approval → and the workflow continues running even while your laptop is closed"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "> so stop teaching an agent where to click. Give it a business objective, a command layer, and a proof standard.\n\nbefore the alpha -  subscribe to my substack for more fresh alpha - [https://substack.com/@0xcodila](https://substack.com/@0xcodila)"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "## 1. One Prompt Instead of Ten Dashboards"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Imagine sending this:"
+  },
+  {
+   "i": 8,
+   "kind": "markdown",
+   "text": "```\nBuild a $49 product called Creator Ops Kit. Create its pricing and checkout link, deploy the companion app as a preview, draft a $50 ad campaign, and return a launch report with every ID, URL, cost, and action that still needs my approval.\n```"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "That prompt contains one outcome but several jobs. The [Whop CLI](https://docs.whop.com/developer/cli) can manage products, plans, checkout configurations, hosted apps, stats, exports, and ads. Every command can return JSON, giving the agent machine-readable state."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "The Bot prepares the path, executes reversible steps, and stops before publishing, spending, refunding, or moving money."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "## 2. How the System Works"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "The architecture has three layers:"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "1. Grok Bot is the operator. It interprets the goal, sequences work, handles exceptions, and asks for judgment."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "1. Whop CLI is the action layer. It turns decisions into explicit commands instead of fragile dashboard clicks."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "1. JSON is the business ledger. Product IDs, plan IDs, checkout URLs, campaign states, spend, and errors are stored outside the conversation."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "This separation matters: conversations can lose context, while command results can be checked again."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "Maintain business-state.json with five fields per stage: status, resource_id, artifact, evidence, and next_action. Every command reads it first, preventing duplicate products or campaigns."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Conversation explains the work. State controls the work."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "## 3. Connecting Grok Bot to Whop"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Install the CLI on Grok Bot's cloud computer:"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "curl -fsSL https://whop.com/install.sh | sh\nwhop --version\nwhop"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "The last command opens browser sign-in and lets you select the business. Complete passwords, passkeys, and two-factor authentication through secure takeover. Never paste credentials into chat."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Then give the Bot the CLI's own machine-readable map:"
+  },
+  {
+   "i": 27,
+   "kind": "markdown",
+   "text": "```\nwhop --llms\nwhop skills add\nwhop --help\n```"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "For unattended work, Whop supports WHOP_API_KEY. Store it as a protected secret and grant only the permissions this workflow needs."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Before touching real payments, use the [Whop sandbox](https://docs.whop.com/developer/guides/sandbox) for product and payment tests. Apps are not supported in sandbox, so deploy those as preview builds with --skip_promote and require approval before promotion."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "## 4. Launching a Product"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "Do not hard-code flags that may change. Let the Bot inspect the live command schema first:"
+  },
+  {
+   "i": 33,
+   "kind": "markdown",
+   "text": "```\nwhop products create --help\nwhop plans create --help\nwhop checkout-configurations create --help\n```"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Execute one stage at a time with --format json, writing each returned ID into the ledger."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "The minimum launch chain is:"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Product -> Plan -> Checkout Configuration -> Preview App -> Verification -> Approval -> Production"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Whop documents checkout creation with:"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "whop checkout-configurations create --plan_id plan_xxx --format json"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "For the app, whop apps deploy --skip_promote creates a preview. Grok Bot tests the checkout, inspects the preview, collects evidence, and returns one launch packet for approval."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "## 5. Closing the Revenue Loop"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Once the product sells, the operating system becomes measurable."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Whop can place ad performance beside sales data, and eligible merchants can fund campaigns from their existing Whop balance. That creates a compact loop:"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Sale -> Whop Balance -> Ad Spend -> New Sale -> Updated Decision"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "The important part is not automatic spending. It is automatic reconciliation."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "> Every morning, Grok Bot compares revenue, spend, conversion, refunds, and budget, then recommends: hold, increase, decrease, or pause. The change remains behind approval."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Whop Ads is currently in beta with limited access, so the ads stage should first verify that the selected account can use it. If not, the Bot returns BLOCKED: ADS_ACCESS instead of improvising through another account."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "## 6. Running the Business 24/7"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "After three successful manual runs, save the workflow as a Skill. The Skill should define inputs, commands, expected artifacts, validation rules, failure handling, and approval boundaries."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "Then turn it into a Routine:"
+  },
+  {
+   "i": 53,
+   "kind": "markdown",
+   "text": "```\nEvery weekday at 8:00 AM, read the current business state, pull revenue, members, churn, payments, disputes, and ad performance, compare the last seven days with the previous seven, and post a linked exception report. Do not change budgets, issue refunds, send messages, or move money.\n```"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "Grok Bot [Routines can run while your laptop is closed](https://docs.x.ai/grok-bot/skills-routines-and-automations). The Bot can use whop stats time_series --format json for metrics and exports for structured dashboard data."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "The report stays quiet unless a threshold breaks, data is stale, or approval is required."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "## 7. Approvals and Safety"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "A 24/7 operator needs narrow authority, not unlimited access."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Use five hard rules:"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "- Set a daily and lifetime ad-spend ceiling."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "- Allow no more than two retries before escalation."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "- Check current state before retrying any write command."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "- Log the command, target, result, and evidence for every action."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "- Require approval for ads, payouts, refunds, publishing, deletion, production promotion, permission changes, and legal filings."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "The official [Grok Bot security guidance](https://docs.x.ai/grok-bot/approvals-security-and-privacy) recommends least privilege and explicit approval for purchases, financial transfers, deletion, publishing, and production changes."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "Automation should remove routine work, not remove accountability."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "## 8. The Copy-Paste Operating Prompt"
+  },
+  {
+   "i": 69,
+   "kind": "markdown",
+   "text": "```\nYou are the operator of my Whop business. Use the Whop CLI as the source of action and JSON output as the source of state. First run whop --llms and inspect --help for every command you plan to use. Never invent a flag.Objective: [DESCRIBE THE BUSINESS OUTCOME].Account: [BUSINESS NAME OR BIZ_ID]. Budget: [LIMIT]. Deadline: [DATE AND TIME ZONE].You may read data, create drafts, create products and plans, generate checkout configurations, and deploy preview builds. Require my approval before spending money, activating ads, promoting an app to production, publishing, issuing refunds, moving funds, deleting data, changing permissions, accepting legal terms, or making legal filings.Maintain business-state.json with the status, resource ID, artifact, evidence, and next action for every stage. Before any write, check whether the resource already exists. Use JSON output whenever available. Stop after two failed attempts.Return one report containing: completed actions, created IDs and links, verification evidence, current metrics, blocked steps, proposed next actions, and approvals required. Never mark a stage complete without independent evidence.\n```"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "This is the real advantage of pairing Grok Bot with Whop. You are not replacing dashboards with a longer chat. You are replacing scattered clicks with a verifiable operating system.\n\nOne objective enters. Products, payments, growth, and reporting move through one controlled loop."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "## 9. Conclusion:"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "You stop being the person who carries work from one dashboard to another."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "Until now, AI could tell you what to do, while product setup, payments, deployment, advertising, and reporting still had to be moved forward manually."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "> Grok Bot connected to Whop changes that."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "The Bot coordinates the workflow. Whop executes the business actions. Structured state records every result. You remain responsible for budgets, approvals, and exceptions."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "The leverage is not faster clicking. It is one controlled loop where products launch, sales create data, data informs growth, and every completed action returns with evidence."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "> The skill is no longer which dashboard do I open next?"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "> It becomes what result am I delegating, how will completion be proven, and where must the system stop for me?"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "That is not a prompting question."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "It is the new operating model for your business.\n\n@0xCodila"
+  }
+ ]
+}

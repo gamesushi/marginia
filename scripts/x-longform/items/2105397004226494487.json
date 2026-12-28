@@ -1,0 +1,991 @@
+{
+ "id": "2105397004226494487",
+ "title": "how to build agentic systems for knowledge work",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "the goal is to build software around your agents that gives them the context, tools and methods for a particular kind of work"
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "@garrytan put it like this:"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "but what are people really trying to achieve with this? and do you really need to build your own harness?"
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "if you work with agents over time, whether on a project or in a specific field, i think you need three things"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "## 1. knowledge and work that persist"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "you want the next session to be able to pick up the work with its context"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "e.g. a decision should stay connected to the evidence and assumptions behind it, along with the work that builds on it"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "you and your agent need to be able to follow those connections and reconsider them when something changes"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "## 2. a system that fits the way you work"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "e.g. a researcher needs to follow citations and compare the evidence behind claims"
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "a company might keep their customer history in a crm, delivery plans in a project tool and financial assumptions in a spreadsheet"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "a promise made to a customer can affect all three, but often they live in three separate systems"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "i want to make the case for replacing them with custom apps you and your agent build on top of your own data, all within one workspace"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "you want to shape how agents work with your information and let the system evolve as your practice develops"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "## 3. a reusable foundation"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "you need domain knowledge and established practices, together with the way youve learned to apply them"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "your workflows might include a research protocol or the steps your team follows before promising a delivery date"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "the knowledge system should model those workflows so you and the agent can follow and improve them"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "you also need ways to connect agents and build views over your data, such as an evidence table or a weekly planner for client commitments"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "another researcher or consultant should be able to reuse that foundation and adapt it to their own work"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "@balajis described part of it:"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "but i think there is a lot more to it"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "making the work explicit also gives you a basis for shaping the software around it"
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "## knowledge systems"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "a knowledge system brings together:"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "- domain objects and relationships: what matters in your field, such as a claim and the study behind it"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "- knowledge and evidence: what is known, where it came from and how youve interpreted it"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "- working methods: your processes and best practices, expressed through instructions, skills, tools and checks"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "- ongoing work: the questions and projects youre pursuing, with their decisions and results"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "- interfaces: ways to explore that material, steer the work and review what changes"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "these parts can develop together"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "youre building an environment that embodies both what you know and how you work with that knowledge"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "designing that environment is what i mean by knowledge work engineering"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "## the agent repo"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "an agent repo is a repository that bundles knowledge with the capabilities for working with it"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "in @arsumbrisai (the local-first framework and workspace we are building for knowledge systems), an agent repo can contain:"
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "- knowledge in typed markdown: e.g. a claim can be an object with defined relationships to the passages that assert or dispute it, alongside your own questions and planned experiments"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "- agent capabilities: e.g. skills that describe how to extract and review claims, plus mcp tools that use graph queries to trace shared evidence"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "- interfaces: e.g. a citation graph for exploring the literature or a review panel that opens a claim beside its source"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "the code for tools and interfaces can live in the same repo too"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "so you and the agent can work on the knowledge AND build the environment you use to work with it"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "the beautiful thing is that these repos can depend on each other, like code packages"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "so a research project could combine a methods library with a claim-extraction package and ui components for comparing evidence"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "your own papers and questions stay in your project"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "our type engine lets wikilinks cross those repo boundaries:"
+  },
+  {
+   "i": 47,
+   "kind": "markdown",
+   "text": "```markdown\n[[research methods::method-library]]\n```"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "(how cool is that?!)"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "this addresses the note in the method-library dependency"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "the engine resolves the link and can check typed relationships across repos, so separately maintained knowledge bases become part of one queryable graph"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "you can build on a shared library where it lives, then keep your own interpretations and work in your repo"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "and of course, a package can also be useful on its own, even if it contains only a readable knowledge base"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "combine a methods library with a skill for applying it and an interface for reviewing the results, and someone can put that knowledge to work with their own material"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "## make a knowledge base work like a codebase"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "software has ways to make a growing codebase understandable, maintainable and changeable"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "we want similar patterns for knowledge:"
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "- a custom type system for your domain"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "- diagnostics for missing information and broken references"
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "- packages you can import and compose"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "- an ide to navigate and refactor the work"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "- version history for how your thinking changes"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "ars umbris brings these together through a type engine, an agent framework and a host application (the workspace app)"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "the engine reads your repositories as one typed graph"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "its diagnostics give you and your agent feedback like: this record is missing a required field, or this reference points to the wrong kind of object"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "the agent framework makes tools available over mcp and delivers skills in the format your coding harness uses"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "we currently have adapters for claude code and codex in place"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "everything is extensible, so you can work with your agent to build an adapter for another harness"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "coding agents were built to work with codebases, where they navigate files, make changes and act on diagnostics"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "the hypothesis is that organizing domain knowledge and working methods in a similar way lets those agents bring the same abilities to research or running a company"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "building a separate harness for each field also means maintaining that harness as agent tooling develops"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "we can build on existing harnesses and concentrate the domain-specific work in reusable packages"
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "and custom apps need somewhere to run"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "if you build a crm over your customer notes, you should be able to open it in the env u already work in"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "the host app provides that runtime, with the graph as the shared data layer for your apps"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "(in fact, your apps/views are also part of the same substrate)"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "a planning view can work with the same commitments, without a separate database or hosting setup"
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "the same type system describes your knowledge, tool interfaces and view configurations"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "our included tools and views use those extension mechanisms too"
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "one-off visualizations can help answer a particular question"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "the views you use every week can become lasting parts of the workspace, versioned and improved alongside the methods they support"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "i think this will become one of the biggest changes in knowledge work in 2027"
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "agents can help you make a working method explicit and write the software needed to apply it"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "a shared framework gives that software a place to run and lets other people build on it"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "## connect a decision to the work it creates"
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "say a customer will sign if you deliver a particular feature by december"
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "you want the commitment to stay connected to the feature and the conversation where it was discussed"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "you can describe that in a type:"
+  },
+  {
+   "i": 88,
+   "kind": "markdown",
+   "text": "```yaml\n# commitment.type.yaml\nfields:\n  feature: feature*\n  deadline: Date\n  source: source*\n```"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "feature and source are types you would define or reuse in the workspace"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "the star means a reference to an object of that type"
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "deadline uses the built-in Date type"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "then a markdown note can use the definition:"
+  },
+  {
+   "i": 93,
+   "kind": "markdown",
+   "text": "```markdown\n---\ntype: commitment\nfeature: \"[[account export]]\"\ndeadline: 2026-12-01\nsource: \"[[acme sales call]]\"\n---\n\nacme will sign if account export is available by december\n```"
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "this is similar to defining the shape an object must have in code"
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "the engine can report a missing source or a reference that doesnt match the expected type"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "our custom type language also lets you constrain values and extend existing types as the model develops"
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "now connect the feature to its implementation work and record the decision to accept the commitment with the assumptions behind it"
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "sales can use a pipeline view, a component for seeing and updating deals inside the app"
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "engineering can use a planning view over the related work"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "suppose you later learn that an integration will take much longer than expected"
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "the agent can follow the structure and surface information for you to review"
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "you still have to decide what the delay means and what to tell the customer"
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "perhaps the review reveals that you repeatedly make delivery promises before checking integration work"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "you add that check to the method for reviewing a new commitment and make its result visible before a decision is accepted"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "the next deal benefits from what happened on this one"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "the reason for the check stays connected to the experience that led you to add it"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "## build a research environment that develops with the research"
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "lets look at another specific example"
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "imagine building a workspace with a researcher preparing a literature review"
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "they have ten papers that seem to support the same conclusion, but several reuse the same dataset or repeat the same original result"
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "they need to examine how much independent evidence there actually is"
+  },
+  {
+   "i": 112,
+   "kind": "text",
+   "text": "lets start with how a claim relates to a source"
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "heres a small version of a model ive been exploring in a research testbed:"
+  },
+  {
+   "i": 114,
+   "kind": "markdown",
+   "text": "```yaml\n# claim.type.yaml\nfields:\n  grounds: grounding&[+]\n```"
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "a claim requires at least one grounding record"
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "each grounding records what a source says about the claim and how directly the source knows it:"
+  },
+  {
+   "i": 117,
+   "kind": "markdown",
+   "text": "```yaml\n# grounding.type.yaml\nfields:\n  of: source::au-base-types*\n  stance: [asserts, denies, observes]\n  basis: [observed, reported, inferred]\n```"
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "the source type comes from a shared base package"
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "the lists define the allowed values for stance and basis"
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "basis distinguishes the sources own observation from something it reports or infers"
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "using an invented study as an example, a claim note could look like this:"
+  },
+  {
+   "i": 122,
+   "kind": "markdown",
+   "text": "```markdown\n---\ntype: claim\ngrounds:\n  - ^: g1\n    of: \"[[feedback study^result-1]]\"\n    stance: asserts\n    basis: observed\n---\n\n# the weekly-feedback group had a higher completion rate in this study\n\nthe paper reports a higher completion rate in its weekly-feedback group (see [[^g1]])\nwhether this carries over to our courses remains an open question.\n```"
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "(note: you could create a typed question object and link it there as well)"
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "the of link points to a marked passage in the captured source"
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "the grounding is embedded in this note, but the type also allows a link to a separate grounding record"
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "the ^: g1 entry gives this grounding an id"
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "[[^g1]] lets the prose point to that particular grounding, which is useful when a claim has several"
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "if the agent leaves out the grounding or uses an unknown stance, the engine can report it"
+  },
+  {
+   "i": 129,
+   "kind": "text",
+   "text": "a source might assert a claim or deny it"
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "recording that attribution makes it available for review"
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "IMPORTANT: it doesnt settle whether the claim is true or whether the source really supports it. but it gives you structure you or your agents can follow and check semantically"
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "so these are types we define for this research practice using the engines building blocks"
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "we can develop the model to distinguish papers from underlying studies, then connect studies to their datasets"
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "our own questions and conjectures can have their own types too"
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "an extraction skill can instruct the agent to preserve those distinctions and check each claim against its source passage"
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "a tool can query the recorded relationships to find claims that share a study or dataset"
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "a comparison view can put their methods and results beside each other"
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "a citation graph can provide another way to explore the same material"
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "the researcher can move from an apparent agreement between ten papers to an investigation of the evidence behind it"
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "now imagine the review leaves something unresolved"
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "the researcher records a question, develops a proposed experiment and connects it to the assumptions being tested"
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "when results arrive, they join the same environment"
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "a later review can examine which conclusions those results support or challenge"
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "and the methods can have a knowledge base of their own"
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "a research-methods package could explain sources of bias and why different study designs support different conclusions"
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "the agent can consult it while helping the researcher design a type or revise a review procedure"
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "for example, knowledge about shared evidence can inform which relationships the extraction skill records and which patterns the query tool looks for"
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "the reasoning behind a method can travel with the capabilities for applying it"
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "(btw, i dont have a background in scientific research. this is my first attempt to build something for my own research, used here as a demonstration)"
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "## how id start building a knowledge system"
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "start with a piece of work you actually need to do"
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "say youre reviewing the last quarter to decide what to focus on next"
+  },
+  {
+   "i": 153,
+   "kind": "text",
+   "text": "bring your project notes and results into the workspace, then work through what you expected and what actually happened with the agent"
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "save the decisions with their supporting evidence and the open questions you want to revisit"
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "your context and structure develop as you work through the review"
+  },
+  {
+   "i": 156,
+   "kind": "text",
+   "text": "then look at the distinctions that stay relevant"
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "if a decision rests on an assumption, model that relationship so you can revisit it"
+  },
+  {
+   "i": 158,
+   "kind": "text",
+   "text": "if the review follows a useful sequence of steps, turn those instructions into a skill"
+  },
+  {
+   "i": 159,
+   "kind": "text",
+   "text": "when part of the work needs a repeatable operation, build a tool for it"
+  },
+  {
+   "i": 160,
+   "kind": "text",
+   "text": "when you keep wanting to inspect several related objects together, build a view around that task"
+  },
+  {
+   "i": 161,
+   "kind": "text",
+   "text": "we also have early packages you can build on:"
+  },
+  {
+   "i": 162,
+   "kind": "text",
+   "text": "- au-weave: helps an agent extract knowledge from source material and connect it as typed objects, with links back to the evidence"
+  },
+  {
+   "i": 163,
+   "kind": "text",
+   "text": "- au-competency: helps translate domain methods into workspace changes, from types and relationships to skills, guides and tools"
+  },
+  {
+   "i": 164,
+   "kind": "text",
+   "text": "- au-govern: helps agents check what the type engine cant judge, such as whether a cited passage actually supports a claim"
+  },
+  {
+   "i": 165,
+   "kind": "text",
+   "text": "- some more like au-tree-research, au-agent-guides, au-skills, au-writing-style..."
+  },
+  {
+   "i": 166,
+   "kind": "text",
+   "text": "try the system on another real case"
+  },
+  {
+   "i": 167,
+   "kind": "text",
+   "text": "a later result might challenge an assumption behind an earlier decision"
+  },
+  {
+   "i": 168,
+   "kind": "text",
+   "text": "that gives you a way to check whether the system helps you recover the reasoning and decide what to revisit"
+  },
+  {
+   "i": 169,
+   "kind": "text",
+   "text": "start with enough structure to support the work, then revise it as you learn"
+  },
+  {
+   "i": 170,
+   "kind": "text",
+   "text": "## package the expertise with the means to apply it"
+  },
+  {
+   "i": 171,
+   "kind": "text",
+   "text": "once a way of working proves useful, you can separate the reusable parts from the particular work you used to develop them"
+  },
+  {
+   "i": 172,
+   "kind": "text",
+   "text": "for the research example, that might become an evidence-review package containing:"
+  },
+  {
+   "i": 173,
+   "kind": "text",
+   "text": "- the types and methodological knowledge"
+  },
+  {
+   "i": 174,
+   "kind": "text",
+   "text": "- the skills and tools for extracting claims and investigating shared evidence"
+  },
+  {
+   "i": 175,
+   "kind": "text",
+   "text": "- the interfaces for reviewing claims and comparing studies"
+  },
+  {
+   "i": 176,
+   "kind": "text",
+   "text": "the researchers papers, questions and experimental results stay in their own project"
+  },
+  {
+   "i": 177,
+   "kind": "text",
+   "text": "once that package is available, a research project can declare:"
+  },
+  {
+   "i": 178,
+   "kind": "markdown",
+   "text": "```yaml\n# .arsumbris/repo.yaml\nname: my-research\ndeps:\n  - name: evidence-review\n```"
+  },
+  {
+   "i": 179,
+   "kind": "text",
+   "text": "a claim in the project could then use type: claim::evidence-review"
+  },
+  {
+   "i": 180,
+   "kind": "text",
+   "text": "the qualifier names the package that supplies the type"
+  },
+  {
+   "i": 181,
+   "kind": "text",
+   "text": "the engine infers the embedded grounding type from the packages grounds field"
+  },
+  {
+   "i": 182,
+   "kind": "text",
+   "text": "another researcher can use the same system with their own papers, then extend it for the questions their field needs to ask"
+  },
+  {
+   "i": 183,
+   "kind": "text",
+   "text": "this also gives specialists a way to distribute expertise together with the means to apply it"
+  },
+  {
+   "i": 184,
+   "kind": "text",
+   "text": "a legal specialist could build a package around a particular kind of review"
+  },
+  {
+   "i": 185,
+   "kind": "text",
+   "text": "the package could connect facts and documents from a matter to relevant authorities, interpretations and proposed changes"
+  },
+  {
+   "i": 186,
+   "kind": "text",
+   "text": "its method would guide what to collect and check, while its interface helps someone inspect the reasoning and decide what to accept"
+  },
+  {
+   "i": 187,
+   "kind": "text",
+   "text": "another specialist could use and adapt that setup with their own matters"
+  },
+  {
+   "i": 188,
+   "kind": "text",
+   "text": "a package can also supply just one useful part"
+  },
+  {
+   "i": 189,
+   "kind": "text",
+   "text": "a body of domain knowledge, a review skill or a view over types other packages already use"
+  },
+  {
+   "i": 190,
+   "kind": "text",
+   "text": "you can combine these packages when they use compatible types and relationships"
+  },
+  {
+   "i": 191,
+   "kind": "text",
+   "text": "so improvements to a shared method can become useful across many projects, while each person keeps their own work and extensions"
+  },
+  {
+   "i": 192,
+   "kind": "text",
+   "text": "work leaves behind more than its immediate result"
+  },
+  {
+   "i": 193,
+   "kind": "text",
+   "text": "it can leave useful knowledge, a method that has been tested against another real case and an environment that handles the work better"
+  },
+  {
+   "i": 194,
+   "kind": "text",
+   "text": "a later project can build on that"
+  },
+  {
+   "i": 195,
+   "kind": "text",
+   "text": "and a reusable package lets someone else start from what youve learned, with the knowledge and capabilities they need to apply it"
+  },
+  {
+   "i": 196,
+   "kind": "text",
+   "text": "thats the opportunity i see in knowledge work engineering"
+  },
+  {
+   "i": 197,
+   "kind": "text",
+   "text": "people and agents can develop both the work and the system they use to do it"
+  },
+  {
+   "i": 198,
+   "kind": "text",
+   "text": "heinrich"
+  }
+ ]
+}

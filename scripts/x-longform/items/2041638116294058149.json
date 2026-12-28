@@ -1,0 +1,236 @@
+{
+ "id": "2041638116294058149",
+ "title": "supermemory will make your Hermes-agent crazy powerful",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Today, we are launching supermemory support to your Hermes agent"
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "> TLDR: you can use supermemory now in your Hermes agent, it totally free to get started - [https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers#supermemory](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers#supermemory)"
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "In case you missed it: Hermes Agent is a self-improving AI agent from Nous Research. It meets you where you already work—Telegram, Discord, Slack, WhatsApp, Signal, and the CLI from a single gateway, with everything from voice-memo transcription to scheduled automations."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "We on the Supermemory team started using Hermes a few weeks ago. It really does work great out of the box, and it’s easy to set up. One thing we kept hitting, though: the agent doesn’t reliably know who we are, what we’re working on, and we need a way to keep memory scoped so it doesn’t bleed across contexts."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "You might say: Hermes already has built-in memory. True—and it’s good. But what people expect from “memory” is growing past a single flat file**.** Built-in MEMORY.md and USER.md are a solid baseline; they’re not always enough when you want structure and isolation."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "For example:"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "- “I don’t want work context surfacing when I’m chatting about personal stuff.”"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "- “I want knowledge organized per project, not one giant mix in one file.”"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "…and plenty of cases like that."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "At Supermemory, we build memory infrastructure for AI agents and already power memory for tens of thousands of AI applications. We asked ourselves: what’s the best way to give Hermes a memory layer that actually fits those real-world constraints?"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "So we’re introducing…"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Supermemory plugin for Hermes Agent"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "The integration is a native memory provider in Hermes: it plugs into the same lifecycle hooks the core agent already uses—not a bolt-on script you hope the model remembers to run. You get profiles, search, automatic capture of turns, optional multi-container routing for separate namespaces, and guardrails when the API is unhappy."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Here’s what that actually looks like in practice."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "## It grows. it forgets. it changes. it understands time. It is native."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "We believe the important core concepts of memory are: Knowledge updates, Temporal and multi-session reasoning, as well as forgetfulness(!). Because this infrastructure is built on top of our knowledge graph, graph memory automatically handles these things. [https://supermemory.ai/docs/concepts/graph-memory](https://supermemory.ai/docs/concepts/graph-memory)"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Instead of the agent choosing to remember stuff, supermemory selectively remembers things that may be very important for the user, but it always indexes everything! The reason why we index everything is because memory is inherently lossy and you can never predict what the assistant will need on answering time. If we have a memory, it’s provided to the agent. Otherwise, the raw chunk is sent, and memories are derived out of it in the future."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "Additionally, the engine also forgets things that may not be important in the future."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "## it knows who you are (and what you’re in the middle of)"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Supermemory maintains an evolving user profile → static facts and dynamic context. The Hermes provider refreshes that material and can surface it in the system prompt, so when you open a new session you’re not re-introducing yourself from zero."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "This means that even when you say “Hi”, it already knows your name, and everything. No prompting, no needle-in-haystack."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "## it stays scoped when you need it to"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Hermes profiles already separate config and home directories. The plugin aligns with that: by default your primary Supermemory container tag is scoped like hermes-{profile}, so different Hermes profiles don’t stomp each other."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "If you want to go further work vs personal, project-shaped buckets you can enable multi-container routing: you declare extra container tags and short descriptions in config; the model can pass an optional container_tag on the Supermemory tools for those namespaces."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "Here is an example, where supermemory auto switching the container tags"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "## it remembers the conversation, not just the files"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "So whenever the conversation ends, Supermemory is not going to update files like [memory.md](http://memory.md/) or [user.md](http://user.md/). It actually creates useful information and adds to your user profile so whenever your next session starts, it will automatically load the useful information itself, not just a single large flat file throwing at the agent"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "## it doesn’t throw away the good stuff when context gets squeezed"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Long threads hit context compression. The provider hooks before that window is discarded and can push salient user-side content into Supermemory so it survives the trim. If you’ve ever watched important detail evaporate when the summary rolled in, this is the opposite: compress the window, keep the memories."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "## it plays nice with Hermes’s built-in memory"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "We’re not replacing MEMORY.md / USER.md. When you add to built-in memory, the provider can mirror those writes into Supermemory in the background—local files stay the source you can edit; the cloud layer stays searchable and profile-aware."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "## it fails gracefully"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "If the API misbehaves or the network flakes, a circuit breaker backs off after repeated failures so your agent loop doesn’t thrash. Memory should enhance Hermes, not brick a session."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "The technical piece that makes this work is what we call hybrid memory."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "A lot of “memory” products are really RAG: chunk documents, retrieve similar text, stuff it in the context. That’s fine for a wiki. Actual memory is messier: “that bug” means the one from Tuesday; preferences change; decisions get revisited. Supermemory is built to extract, update, and retrieve in a way that behaves like memory not like a lazy vector search."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "On the wire, Hermes gets concrete tools you can steer: supermemory_profile, supermemory_search (with optional rerank and configurable hybrid vs memories-only search mode), supermemory_remember, supermemory_forget. Prefetch can run ****in the background after a turn so the next turn can open with relevant snippets without you manually running search every time."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "## It is actually interoperable."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "You can use the same memory with your OpenClaw, Claude Code, ChatGPT, and also synchronize it with your Google Drive, Notion, Etc. All your context, in one place, which you can fence and give access to different agents, whenever you need it. No lock-in."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Because we handle the infrastructure for you, the total end to end cost also ends up being cheaper!! While giving you the advantage of owning your very own supermemory."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Install (quick) - free to get started"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "1. pip install supermemory"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "1. `hermes memory setup` -> choose supermemory\nget API key at [https://app.supermemory.ai/?plugins=true](https://app.supermemory.ai/?plugins=true) and paste in terminal"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "you should see something like this"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "PRO TIP: container tag templates (including {identity}), search mode, prefetch limits, rerank, custom containers, base_url for self-hosted—lives in $HERMES_HOME/supermemory.json or the env vars documented in the [plugin README](https://github.com/NousResearch/hermes-agent/tree/main/plugins/memory/supermemory)."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Stuck on the API or product? [Discord](https://supermemory.link/discord) or [support@supermemory.com](mailto:support@supermemory.com)."
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "Useful links: Supermemory Integration Docs: [https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers#supermemory](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers#supermemory)Hermes Agent: [https://github.com/nousresearch/hermes-agent?tab=readme-ov-file](https://github.com/nousresearch/hermes-agent?tab=readme-ov-file)"
+  }
+ ]
+}

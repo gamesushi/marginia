@@ -1,0 +1,721 @@
+{
+ "id": "2067903018931257483",
+ "title": "How To Build AI Agents That Don't Forget (Using Memory Files)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Most AI agents don't fail because the model is bad."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "They fail because they wake up with amnesia every single session."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "You tell Claude: \"we use pnpm, not npm.\""
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "Next session: it tries npm again."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "You tell it: \"no default exports here.\""
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Next session: it writes a default export."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Every correction you make evaporates the moment the session ends."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "There is a one-file fix for this."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "It took me three months of repeating myself to find it."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "Here's everything I learned."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "## Why most AI agents fail"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "It's not the model."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "It's the missing layer underneath the model."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "→ You write a prompt"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "→ Agent does the task"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "→ Session ends"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "→ Memory is gone"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "→ Next session: same mistakes"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "→ You repeat the same instructions"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "→ Forever"
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "This loop is the single biggest source of wasted time in AI coding."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Not bad code. Not hallucinations."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Repetition."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "## The missing layer: memory"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Everyone obsesses over which model is smartest."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "Wrong layer."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "The real upgrade isn't a smarter model."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "It's giving the model somewhere to store what it learns."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "→ Prompts → tells the agent what to do right now"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "→ Agents → execute the task"
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "→ Memory → persists context across sessions"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "→ Persistent context → no more repeated corrections"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "→ Learning system → the agent actually improves over time"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "This is the difference between a tool and a teammate."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "A tool does what you say, every time, from zero."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "A teammate remembers yesterday."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "## The 5 memory files every AI agent needs"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "Once you accept memory is the missing layer, the next question is: where does it live?"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Five files. Each with a different job."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "→ CLAUDE.md — Claude's personal briefing document"
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "→ AGENTS.md — the universal standard, read by every major tool"
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "→ CLAUDE.local.md — your personal preferences, never committed to git"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "→ MEMORY.md — notes the AI writes about itself, automatically"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "→ README.md — for humans, not agents"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "Let's go through each one."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "## CLAUDE.md — the one that started it all"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "Drop this in your project root."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "Claude reads it at the start of every session."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Think of it as a briefing document for a new team member with amnesia."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "A good CLAUDE.md has four sections:"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "→ Project context — one line. \"Next.js e-commerce app with Stripe and Postgres.\""
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "→ Code style — not \"format code properly\" but \"use ES modules, named exports, 2-space indent.\""
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "→ Commands — exact strings. pnpm test:integration, not \"run the tests.\""
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "→ Architecture — \"API routes go in /src/api/[resource]/route.ts. Repository pattern for DB access.\""
+  },
+  {
+   "i": 62,
+   "kind": "markdown",
+   "text": "```plaintext\n# CLAUDE.md\n\n## Project Context\nNext.js 14 e-commerce app. Postgres + Stripe integration.\n\n## Code Style\n- ES modules only\n- Named exports, never default exports\n- 2-space indentation\n- TypeScript strict mode\n\n## Commands\n- Install: pnpm install\n- Dev: pnpm dev\n- Test: pnpm test:integration\n- Lint: pnpm lint:fix\n\n## Architecture\n- API routes: /src/api/[resource]/route.ts\n- DB access: repository pattern only\n- Components: /src/components, one file per component\n```"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "Target: under 300 lines."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Every line competes for attention with the actual work."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Run /init and Claude generates a starter file automatically."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "Then delete most of it."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "The default file includes things Claude already knows from your package.json. Keep only what Claude would get wrong without the file."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "## The @imports system — keep it lean"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "CLAUDE.md doesn't need to hold everything."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "It can import other files:"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "> See @README.md for project overview\nSee @docs/api-patterns.md for API conventions\nSee @package.json for available npm scripts"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "Imports can be recursive — up to 5 levels deep."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "This solves the \"one giant file\" problem."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "For teams: the frontend team owns docs/frontend-rules.md."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "Security owns docs/security.md."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "CLAUDE.md just imports them all."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "One root file. Many specialized sources."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "## AGENTS.md — the universal standard"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "CLAUDE.md only works for Claude."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "If your team also uses Cursor, Copilot, or Gemini CLI — they never read it."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "AGENTS.md fixes this."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "One file. Every major agent reads it."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "Supported by Claude Code, Cursor, GitHub Copilot, Gemini CLI, Windsurf, Aider, Zed, Warp, and more."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "It's standard markdown. No special schema. No YAML required."
+  },
+  {
+   "i": 89,
+   "kind": "markdown",
+   "text": "```plaintext\n# AGENTS.md\n\n## Project Overview\nE-commerce platform built with Next.js 14, Postgres, and Stripe.\n\n## Build & Test\n- Install: pnpm install\n- Dev: pnpm dev\n- Test: pnpm test\n- Lint: pnpm lint:fix\n\n## Code Standards\n- TypeScript strict mode\n- Named exports over default exports\n- API routes follow REST conventions in /src/api/\n\n## Testing Requirements\n- All PRs must include tests\n- vitest for unit tests, playwright for e2e\n```"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "Think of it as a README for AI agents."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "README.md is for humans. AGENTS.md is for every agent, regardless of vendor. CLAUDE.md adds Claude-specific extras on top."
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "They're complementary. Not competing."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "## Auto-memory — the AI that takes its own notes"
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "This is the newest and most interesting layer."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "Claude Code now writes its own memory files during your sessions."
+  },
+  {
+   "i": 98,
+   "kind": "text",
+   "text": "> memory/\n├── MEMORY.md          ← index, loaded every session\n├── debugging.md       ← notes on debugging patterns\n├── api-conventions.md ← API design decisions\n└── ..."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "The key shift:"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "You write CLAUDE.md. You provide the instructions."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "Claude writes MEMORY.md. It captures what it learned."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "→ Human writes rules"
+  },
+  {
+   "i": 103,
+   "kind": "text",
+   "text": "→ Agent discovers patterns while working"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "→ Agent writes its own memory"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "→ Future sessions start smarter"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "You can trigger this directly. End of a productive session, just say:"
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "\"Update your memory files with what you learned about our codebase today.\""
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "The learnings persist. No more re-explaining your custom ORM wrapper for the fifth time."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "Run /memory anytime to review or edit what Claude has saved."
+  },
+  {
+   "i": 111,
+   "kind": "text",
+   "text": "## The /init then delete workflow"
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "Fastest way to bootstrap a memory file on a new project:"
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "1. Run /init in your project directory"
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "1. Claude generates a starter CLAUDE.md based on your codebase"
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "1. Delete what you don't need"
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "Step 3 is where most people go wrong."
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "The generated file is a draft, not a finished product."
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "It often includes filler. \"This project uses JavaScript.\" Thanks — visible from package.json."
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "Editing down from a reasonable draft beats writing from a blank file."
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "After setup, build organically."
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "When Claude makes a wrong assumption — say it keeps importing a deprecated package — don't just correct it once."
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "Tell it: \"add to my CLAUDE.md: always import from @company/utils-v2, not @company/utils.\""
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "The instruction persists for every future session."
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "Every few weeks, ask Claude to review and clean up CLAUDE.md."
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "Instructions accumulate. Some become redundant. Others start conflicting. A quick pass keeps it sharp."
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "## My actual setup"
+  },
+  {
+   "i": 130,
+   "kind": "text",
+   "text": "After testing all of this across multiple production projects, here's what stuck:"
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "→ AGENTS.md in project root — shared instructions any AI tool reads. Build commands, code standards, testing requirements."
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "→ CLAUDE.md with @imports for Claude-specific behavior. Stays under 100 lines, mostly pointing to docs/ files."
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "→ CLAUDE.local.md for personal quirks — my test data, sandbox URLs, shortcut commands. Never committed to git."
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "→ Auto-memory enabled. Claude takes its own notes. I review monthly."
+  },
+  {
+   "i": 135,
+   "kind": "text",
+   "text": "→ Everything else replaced with symlinks pointing back to AGENTS.md. One source of truth."
+  },
+  {
+   "i": 136,
+   "kind": "markdown",
+   "text": "```bash\n# Symlink setup for multi-tool consistency\nln -sfn AGENTS.md .github/copilot-instructions.md\nmkdir -p .cursor/rules && ln -sfn ../../AGENTS.md .cursor/rules/main.mdc\n```"
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "Not elegant."
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "But it kills instruction drift across every tool on the team."
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "## The bigger shift"
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "Most developers think:"
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "Better model = better agent."
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "Wrong."
+  },
+  {
+   "i": 145,
+   "kind": "text",
+   "text": "The real formula:"
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "Model + Memory + Retrieval + Feedback = Useful Agent"
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "A smarter model with no memory still forgets your test command tomorrow."
+  },
+  {
+   "i": 148,
+   "kind": "text",
+   "text": "A modest model with great memory gets sharper every single week."
+  },
+  {
+   "i": 149,
+   "kind": "text",
+   "text": "Memory is the compounding variable."
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "Model intelligence is not."
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "The biggest improvement I made to my AI workflow wasn't switching models."
+  },
+  {
+   "i": 153,
+   "kind": "text",
+   "text": "It was giving the model a memory."
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "The difference between:"
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "\"Claude, we use pnpm\" — every single session"
+  },
+  {
+   "i": 156,
+   "kind": "text",
+   "text": "and:"
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "\"Claude already knows\" — every single session"
+  },
+  {
+   "i": 158,
+   "kind": "text",
+   "text": "Is the difference between a tool and a teammate."
+  },
+  {
+   "i": 160,
+   "kind": "text",
+   "text": "If this was useful:"
+  },
+  {
+   "i": 161,
+   "kind": "text",
+   "text": "→ Repost to share it with every developer still repeating themselves to Claude"
+  },
+  {
+   "i": 162,
+   "kind": "text",
+   "text": "→ Follow @sairahul1 for more systems that compound while you sleep"
+  },
+  {
+   "i": 163,
+   "kind": "text",
+   "text": "→ Bookmark this — set it up tonight, stop correcting tomorrow"
+  },
+  {
+   "i": 164,
+   "kind": "text",
+   "text": "I write about AI, building products, and systems that work without you."
+  }
+ ]
+}

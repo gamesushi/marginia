@@ -1,0 +1,436 @@
+{
+ "id": "2080681984708518330",
+ "title": "Loop Engineering: A Dummies' Guide to /loop",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "TL;DR: how anyone can 10x their Claude productivity with loops - even if you're not technical at all."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "If you've heard people talking about \"loops\" with Claude and had no idea what they meant, this article is for you."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "No coding background needed, and no technical jargon. This is a plain-English walkthrough of what a loop actually is, how to run your very first one, and the mistakes almost everyone makes when they're starting out."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "At the very end of this guide, I've also put together a 15+ page PDF guide that covers loop engineering - a 100% free resource you can download to make sure you never forget the fundamentals of loop engineering."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "With that said, let's get right into things."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "## What Is Loop Engineering? (ELI5)"
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "Let's start with the simplest possible explanation."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "For the last couple of years, using AI worked like this:"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "You send a prompt → AI replies → You read it → You re-prompt"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "This is classic prompt engineering - where you're the one running every step of getting good AI responses."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "Loop engineering automates this entire process."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Instead of typing message after message, you set up a goal once, and the AI keeps working on it by itself."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "The simplest way to think about it"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Old way: you prompt, AI answers, you prompt again (forever)."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "New way: you describe the goal once, it works & checks itself, and only comes back to you when it's finished (or stuck)."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "Real loop use cases"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "/loop research my competitors and return a full brief on things they're implementing that I'm not"
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "'/loop there are some issues with my website. Do some research and eliminate any bugs present"
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Luckily for us, AI harnesses like Claude Code make it extremely easy to set up and use loops (more on this later)."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "## The Anatomy of a Claude Loop"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "Every Claude loop, no matter how simple or complex, is built from the same basic parts. Once you understand these, you can build effective loops."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "1. The Trigger"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "This is what starts the loop without you clicking anything. It could be a timer (\"every morning at 8 am\"), or it could just start immediately when you type your command."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "Either way, the point is that the trigger kicks off a loop workflow."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "2. The Doer"
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "This is Claude actually doing the work."
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "Think: Reading, writing, researching, coding - or whatever the task is."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "3. The Checker"
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "This is what decides whether the work is actually good enough and/or finished."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "Without this, Claude has no way of knowing if it did a good job; it just assumes it's done and stops."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "A good checker might be: does this pass a test? Does this match what I asked for? Is the number correct?"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "4. Stop Rules"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "Every loop needs to know when to stop, both when it succeeds and when it fails."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Success stopping might be \"all tasks are complete,\" and failure stopping might be \"if this fails 5 times in a row, stop and tell me.\""
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "Without stop rules, a loop can either run forever or keep failing the same way over and over without ever telling you."
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "5. Memory"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "This is a simple file where the loop writes down what it did and what it learned. Next time the loop runs, it reads this file first, so it doesn't repeat the same mistakes or forget what it already figured out."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Think of it as the loop's diary."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "6. Instructions"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "This is where you tell the loop the rules it should always follow, your preferences, your constraints, how you want things done."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "This gets read every single time the loop runs, so the loop always \"remembers\" who you are and how you like things."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "A loop is really just this simple structure:"
+  },
+  {
+   "i": 46,
+   "kind": "markdown",
+   "text": "```\nSomething starts it (trigger)\n→ Claude does the work (doer)\n→ Something checks if it's actually right (checker)\n→ It either stops (success) or tries again (failure)\n→ It writes down what happened (memory)\n→ It always follows your basic rules (instructions)\n```"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "## How to Run Your First Loop"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "You have two options for running your first loop:"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "1. Standard Prompting (the easiest way to start)"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "Open Claude Code (or desktop) and type:"
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "/loop"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "If you're on desktop, you should see the loop command pop up:"
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "From here, just go ahead and type your goal."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Example:  /loop do some research on the robotics sector - I'm looking for some potential investment opportunities and basic exposure."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "2.     Scheduled Loops"
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "Standard prompting runs until the goal is met, then stops. But sometimes you want a loop that keeps running on a repeating basis, checking in over and over, not just once."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "That's what scheduled loops are for - you add a time interval to your /loop command, and instead of running once and stopping, it keeps repeating on that schedule until you tell it to stop."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "This is a good way to set up recurring workflows."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "Prompting structure"
+  },
+  {
+   "i": 62,
+   "kind": "markdown",
+   "text": "```\n/ loop [time interval] \n\nExample: /loop everyday at 9am do [x]\n```"
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "/loop Slash Commands Cheat Sheet"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "A quick reference for the core commands you'll actually use once you start running loops regularly."
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "Start a loop = /loop [your goal]"
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "Start a scheduled loop = /loop every [time interval], [your goal]"
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "Stop a specific loop = /loop stop [loop name]"
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "List all active loops = /loop list"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "Check the status of a loop = /loop status [loop name]"
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "Pause a loop = /loop pause [loop name]"
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "Resume a paused loop = /loop resume [loop name]"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "## Common Mistakes to Avoid"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "A few beginner pitfalls to avoid (based on experience):"
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "1. No clear finish line"
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "You need to be able to spell out what your ideal end state actually looks like."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "2. No stop rules"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "Without a limit on how many times a loop can try, or how much it's allowed to spend, a loop can run far longer (and cost far more) than you intended."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "Always set a cap, a maximum number of attempts, or a budget, before you walk away from it."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "3. Verification"
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "Tip: Set up subagents to make sure verification and general quality control are actually high."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "4. Scope creep"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "A loop with no boundaries can wander into places you didn't intend, edit files it shouldn't, and touch things outside the original task."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "Always be specific about what the loop is and isn't allowed to touch (especially if you're running Fable 5 and GPT-5.6 Sol because they are extremely autonomous models)."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "## Closing"
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "I hope you found this breakdown of the basics of loop engineering valuable."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "As a token of appreciation for making it this far, as promised, I put together a free 15+ page loop engineering ultimate guide that you can download now."
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "It covers the principles discussed in this article + more."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "To claim this free guide, just click the link below, and I'll send it to you 100% for free (grab it by signing up for the newsletter):"
+  },
+  {
+   "i": 92,
+   "kind": "text",
+   "text": "https://www.aiedgehq.co/ythti5"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "Lastly, if you enjoy AI articles like this one, be sure to follow me here @aiedge_ - every single week I post various deep dive articles covering the hottest topics in AI."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Thank you for making it this far. 💙"
+  }
+ ]
+}

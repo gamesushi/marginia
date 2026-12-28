@@ -1,0 +1,991 @@
+{
+ "id": "2074063593759227938",
+ "title": "How to Create Loops with Claude Code",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Most Claude workflows are still one-shot."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "You write a prompt. Claude responds. Session ends. Tomorrow you start from zero."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "That's fine for one-off tasks."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "But for repetitive work — daily reviews, CI triage, project monitoring, meeting follow-ups — you're rebuilding the same context every single day."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "That's not a workflow. That's manual labor with AI sprinkles."
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "The better abstraction is a loop."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Save this. You'll use it."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "## What a Claude loop actually is"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "A loop is not \"just ask Claude again.\""
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "A loop is a repeatable workflow structure around the model."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "It defines:"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "→ What triggers the run"
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "→ What context Claude reads before acting"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "→ What Claude is allowed to do → How the output is verified"
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "→ Where the state is stored"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "→ When to stop, repeat, or ask for human review"
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "The model still does the reasoning."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "The loop provides the operating structure."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "The shift matters because Claude sessions are temporary."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "Without a loop, every run starts from zero. With a loop, Claude reads what happened before and continues from there."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "## 6 parts every Claude loop needs"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "A loop without structure is just a prompt that runs twice."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "Here are the 6 parts that make a loop actually work:"
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "→ 1. Trigger"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "What starts the run."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Manual command. Scheduled timer. File change. CI failure. Git event."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "→ 2. Context"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "What Claude reads before acting."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Task definition. Previous progress. Project files. Instructions."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "→ 3. Action"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "What Claude does."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "Write a report. Draft a fix. Classify failures. Update a document."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "→ 4. Verification"
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "How you check the result."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "Checklist. Test suite. Required sections. Safety boundary check."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "→ 5. State update"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "What gets remembered for next time."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "PROGRESS.md updated. Blockers recorded. Next run guided."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "→ 6. Decision"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Stop. Repeat. Or escalate to human."
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "That's the full loop."
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "And every step matters."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Skip verification → the loop trusts itself blindly."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "Skip state → every run starts from zero."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "Skip the decision → the loop never knows when to stop."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "## The 4-file system that makes loops work"
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "You don't need infrastructure."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "You need 4 files and a folder."
+  },
+  {
+   "i": 53,
+   "kind": "markdown",
+   "text": "```plaintext\nmy-loop/\n├── TASK.md\n├── LOOP_INSTRUCTIONS.md\n├── PROGRESS.md\n└── outputs/\n    └── daily-review.md\n```"
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "TASK.md — The goal. What this loop is trying to accomplish."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "LOOP_INSTRUCTIONS.md — The operating procedure. How Claude should run, what it's allowed to do, how to verify."
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "PROGRESS.md — The memory. What happened last time, what's blocked, what the next run should focus on."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "outputs/ — Where Claude writes results. Predictable. Inspectable. Safe."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "That's it."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "Claude reads these files at the start of every run. Updates them at the end. Next run continues from where the last one stopped."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "This is what makes loops different from repeated prompts."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "State lives outside the chat."
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "## TASK.md — Define the goal clearly"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "This file tells Claude what the loop is for."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "Keep it high-level. Don't put operating details here. Those go in LOOP_INSTRUCTIONS.md."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "Copy this template:"
+  },
+  {
+   "i": 68,
+   "kind": "markdown",
+   "text": "```markdown\n# Daily Project Review Loop\n\n## Goal\nReview this project folder, summarize what changed,\nidentify blockers, and produce a short daily review report.\n\n## Expected Output\nEach run should produce or update:\n- `outputs/daily-review.md`\n- `PROGRESS.md`\n\n## Scope\nClaude may inspect files in this workspace and write\nreports to the `outputs/` folder.\n\nClaude should NOT:\n- Modify source files\n- Delete or rename files\n- Send messages or open tickets\n\n```"
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "Notice the last section.\n\nThe first version of any loop should have explicit \"do not\" rules."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "This is not Claude being untrusted."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "This is you being a good engineer."
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "## PROGRESS.md — The loop's memory"
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "This is the most important file in the system."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "Without it, every run starts from scratch. With it, Claude knows what happened and continues from there."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "The structure that actually works:"
+  },
+  {
+   "i": 77,
+   "kind": "markdown",
+   "text": "```markdown\n# Loop Progress\n\n## Current State\n- Status: Active\n- Main objective: Daily project review\n- Current focus: [what matters right now]\n- Last updated: [date]\n\n## Last Run\n- Date:\n- Summary:\n- Files reviewed:\n- Output produced:\n\n## Open Items\n-\n\n## Blockers\n-\n\n## Needs Human Review\n-\n\n## Next Run Should\n-\n\n## Decisions Made\n-\n\n## Do Not Repeat\n-\n```"
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "The \"Do Not Repeat\" section is critical."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "It prevents Claude from retrying things that already failed."
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "The \"Needs Human Review\" section is critical."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "It stops the loop from silently continuing when it shouldn't."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "Two rules for keeping PROGRESS.md useful:"
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "→ If Claude needs it to decide the next action → keep it in PROGRESS.md → If you just want a record → move it to outputs/history/"
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "State files that grow forever become useless."
+  },
+  {
+   "i": 85,
+   "kind": "text",
+   "text": "Keep PROGRESS.md as a control panel, not an archive."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "## LOOP_INSTRUCTIONS.md — The operating procedure"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "This file is the control layer around Claude."
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "It tells Claude exactly what to read, what to write, what not to touch, and how to verify the result before stopping."
+  },
+  {
+   "i": 91,
+   "kind": "text",
+   "text": "The template that works:"
+  },
+  {
+   "i": 92,
+   "kind": "markdown",
+   "text": "```markdown\n# Loop Instructions\n\nYou are running a daily project review loop.\n\n## Before You Start\n1. Read `TASK.md`\n2. Read `PROGRESS.md`\n3. Inspect the project folder\n4. Identify what changed, what's incomplete, what needs human review\n\n## What You Should Do\nWrite a short daily review to `outputs/daily-review.md` including:\n- Summary of current state\n- Files reviewed\n- Meaningful changes\n- Blockers or unresolved questions\n- Recommended next actions\n\nAfter writing, update `PROGRESS.md` with:\n- Date of this run\n- Summary of what happened\n- Files checked\n- What the next run should do\n- Whether human review is needed\n\n## Safety Rules\n- Do not delete files\n- Do not rename or move files\n- Do not modify source files\n- Only write to `outputs/daily-review.md` and `PROGRESS.md`\n- If unsure whether an action is allowed → stop and ask\n\n## Verification Checklist\nBefore ending the run, confirm:\n- `outputs/daily-review.md` exists with all required sections\n- `PROGRESS.md` was updated\n- No files outside allowed paths were modified\n\n## Failure Policy\nIf verification fails:\n1. Missing section in report → fix once\n2. PROGRESS.md not updated → update once\n3. Forbidden file modified → stop immediately\n4. Same check fails twice → mark as needing human review\n```"
+  },
+  {
+   "i": 93,
+   "kind": "text",
+   "text": "Notice the failure policy at the bottom."
+  },
+  {
+   "i": 94,
+   "kind": "text",
+   "text": "Most loops have no failure policy."
+  },
+  {
+   "i": 95,
+   "kind": "text",
+   "text": "So when something goes wrong, Claude improvises."
+  },
+  {
+   "i": 96,
+   "kind": "text",
+   "text": "That's where loops create problems."
+  },
+  {
+   "i": 97,
+   "kind": "text",
+   "text": "Define the failure path explicitly. Always."
+  },
+  {
+   "i": 99,
+   "kind": "text",
+   "text": "## Running your first loop manually"
+  },
+  {
+   "i": 100,
+   "kind": "text",
+   "text": "Don't schedule yet."
+  },
+  {
+   "i": 101,
+   "kind": "text",
+   "text": "Run manually first."
+  },
+  {
+   "i": 102,
+   "kind": "text",
+   "text": "Open the folder in Claude Code or Claude Desktop/Cowork. Use this prompt:"
+  },
+  {
+   "i": 103,
+   "kind": "markdown",
+   "text": "```plaintext\nRun the daily project review loop for this workspace.\n\nFollow `LOOP_INSTRUCTIONS.md` exactly.\n\nBefore acting, read:\n- `TASK.md`\n- `PROGRESS.md`\n- `LOOP_INSTRUCTIONS.md`\n\nThen inspect the workspace, write the daily review to\n`outputs/daily-review.md`, update `PROGRESS.md`,\nrun the verification checklist, and report what changed.\n\nDo not modify any files except\n`outputs/daily-review.md` and `PROGRESS.md`.\n```"
+  },
+  {
+   "i": 104,
+   "kind": "text",
+   "text": "After the run, check two things:"
+  },
+  {
+   "i": 105,
+   "kind": "text",
+   "text": "→ outputs/daily-review.md — structured report with all sections \n→ PROGRESS.md — updated state, next run guidance, human review flags"
+  },
+  {
+   "i": 106,
+   "kind": "text",
+   "text": "If both look right → the loop is working."
+  },
+  {
+   "i": 107,
+   "kind": "text",
+   "text": "Now run it 3-5 more times with small changes."
+  },
+  {
+   "i": 108,
+   "kind": "text",
+   "text": "Add a notes file. Add a blocker to PROGRESS.md. Change something in the workspace."
+  },
+  {
+   "i": 109,
+   "kind": "text",
+   "text": "Each run should pick up the changes without starting from zero."
+  },
+  {
+   "i": 110,
+   "kind": "text",
+   "text": "That continuity is the whole point."
+  },
+  {
+   "i": 113,
+   "kind": "text",
+   "text": "## Verification: the part most people skip"
+  },
+  {
+   "i": 114,
+   "kind": "text",
+   "text": "Here's the failure mode nobody talks about."
+  },
+  {
+   "i": 115,
+   "kind": "text",
+   "text": "Claude runs the loop. Says it's done. Updates the state. Stops."
+  },
+  {
+   "i": 116,
+   "kind": "text",
+   "text": "Everything looks fine."
+  },
+  {
+   "i": 117,
+   "kind": "text",
+   "text": "But the report is missing required sections. Or PROGRESS.md wasn't actually updated. Or Claude quietly edited a file it shouldn't have."
+  },
+  {
+   "i": 118,
+   "kind": "text",
+   "text": "You only find out when something breaks."
+  },
+  {
+   "i": 119,
+   "kind": "text",
+   "text": "That's why verification exists."
+  },
+  {
+   "i": 120,
+   "kind": "text",
+   "text": "The loop should not stop because Claude says it's finished."
+  },
+  {
+   "i": 121,
+   "kind": "text",
+   "text": "It stops because a concrete condition was checked."
+  },
+  {
+   "i": 122,
+   "kind": "text",
+   "text": "Good verification looks like this:"
+  },
+  {
+   "i": 123,
+   "kind": "text",
+   "text": "Run a verification pass for the latest loop execution.\n\nCheck the output against the Verification Checklist\nin `LOOP_INSTRUCTIONS.md`.\n\nReport:\n1. Which checks passed\n2. Which checks failed\n3. Which files were modified\n4. Whether the run is safe to accept\n5. Whether human review is required\n\nDo not modify any files during this verification pass."
+  },
+  {
+   "i": 124,
+   "kind": "text",
+   "text": "Run the worker. Then run the verifier. Separately."
+  },
+  {
+   "i": 125,
+   "kind": "text",
+   "text": "Over time you can merge them. But during early testing, keep them apart."
+  },
+  {
+   "i": 126,
+   "kind": "text",
+   "text": "The verifier needs a pass/fail standard."
+  },
+  {
+   "i": 127,
+   "kind": "text",
+   "text": "\"Review this and tell me if it looks good\" is NOT a verifier."
+  },
+  {
+   "i": 128,
+   "kind": "text",
+   "text": "\"Check these 7 conditions and mark the run accepted only if all 7 pass\" IS a verifier."
+  },
+  {
+   "i": 131,
+   "kind": "text",
+   "text": "## Scheduling with /loop"
+  },
+  {
+   "i": 132,
+   "kind": "text",
+   "text": "The loop is running reliably manually."
+  },
+  {
+   "i": 133,
+   "kind": "text",
+   "text": "Now schedule it."
+  },
+  {
+   "i": 134,
+   "kind": "text",
+   "text": "In Claude Code, use /loop:"
+  },
+  {
+   "i": 135,
+   "kind": "markdown",
+   "text": "```plaintext\n/loop 24h Run the daily project review loop for this workspace.\n\nFollow `LOOP_INSTRUCTIONS.md` exactly.\nRead `TASK.md` and `PROGRESS.md` first.\nWrite the report to `outputs/daily-review.md`.\nUpdate `PROGRESS.md` before stopping.\nRun the verification checklist.\nIf no meaningful changes → keep the report short.\nIf human review needed → mark clearly in `PROGRESS.md`.\nDo not modify any files except `outputs/daily-review.md`\nand `PROGRESS.md`.\n```"
+  },
+  {
+   "i": 136,
+   "kind": "text",
+   "text": "The interval options:"
+  },
+  {
+   "i": 137,
+   "kind": "text",
+   "text": "→ /loop 15m — Testing cadence (use while watching) \n→ /loop 1h — Hourly monitoring \n→ /loop 24h — Daily review \n→ /loop 7d — Weekly cleanup or summary"
+  },
+  {
+   "i": 138,
+   "kind": "text",
+   "text": "Important: /loop is not magic."
+  },
+  {
+   "i": 139,
+   "kind": "text",
+   "text": "It just repeats the prompt."
+  },
+  {
+   "i": 140,
+   "kind": "text",
+   "text": "The quality of the loop comes from the structure around the prompt — the files, the instructions, the verification, the state."
+  },
+  {
+   "i": 141,
+   "kind": "text",
+   "text": "/loop only provides the trigger."
+  },
+  {
+   "i": 142,
+   "kind": "text",
+   "text": "Also know about /goal:"
+  },
+  {
+   "i": 143,
+   "kind": "text",
+   "text": "/loop = run again because time passed."
+  },
+  {
+   "i": 144,
+   "kind": "text",
+   "text": "/goal = keep running until a condition is met."
+  },
+  {
+   "i": 145,
+   "kind": "markdown",
+   "text": "```plaintext\n/goal outputs/daily-review.md exists, PROGRESS.md is updated,\nverification checklist passes, no forbidden files modified.\n```"
+  },
+  {
+   "i": 146,
+   "kind": "text",
+   "text": "Use /loop for time-based work (daily reviews, monitoring)."
+  },
+  {
+   "i": 147,
+   "kind": "text",
+   "text": "Use /goal for completion-based work (fix until tests pass, write until all sections done)."
+  },
+  {
+   "i": 150,
+   "kind": "text",
+   "text": "## The permission ladder"
+  },
+  {
+   "i": 151,
+   "kind": "text",
+   "text": "This is where most loops go wrong."
+  },
+  {
+   "i": 152,
+   "kind": "text",
+   "text": "People build a loop that works. Then immediately give it too much power."
+  },
+  {
+   "i": 153,
+   "kind": "text",
+   "text": "The loop posts to Slack directly. Pushes code without review. Closes tickets automatically."
+  },
+  {
+   "i": 154,
+   "kind": "text",
+   "text": "Then something goes wrong and it's a mess."
+  },
+  {
+   "i": 155,
+   "kind": "text",
+   "text": "Use the permission ladder instead:"
+  },
+  {
+   "i": 156,
+   "kind": "markdown",
+   "text": "```plaintext\nLevel 1 — Read only\nClaude reads files, tickets, logs, issues.\n\nLevel 2 — Draft outputs\nClaude writes to outputs/ only.\nReports, plans, recommendations.\nNothing external.\n\nLevel 3 — Sandbox edits\nClaude modifies files inside a controlled sandbox.\nIsolated branch or worktree.\n\nLevel 4 — Draft external actions\nClaude prepares PR, Slack message, ticket update.\nDoes NOT send or merge.\n\nLevel 5 — Human-approved actions\nClaude applies changes only after explicit approval.\n\nLevel 6 — Automated low-risk actions\nClaude completes narrowly scoped tasks automatically.\nWith logs, limits, and rollback.\n```"
+  },
+  {
+   "i": 157,
+   "kind": "text",
+   "text": "Your first loop should live at Level 1 or Level 2."
+  },
+  {
+   "i": 158,
+   "kind": "text",
+   "text": "That's not weakness. That's engineering."
+  },
+  {
+   "i": 159,
+   "kind": "text",
+   "text": "Level 1 and 2 loops can still be enormously valuable."
+  },
+  {
+   "i": 160,
+   "kind": "text",
+   "text": "Claude can inspect your GitHub issues, read CI failures, review PRDs, and summarize everything — all without touching anything important."
+  },
+  {
+   "i": 161,
+   "kind": "text",
+   "text": "Prove the loop works at Level 2 first."
+  },
+  {
+   "i": 162,
+   "kind": "text",
+   "text": "Then decide whether it deserves Level 3."
+  },
+  {
+   "i": 165,
+   "kind": "text",
+   "text": "## When loops go wrong (and how to prevent it)"
+  },
+  {
+   "i": 166,
+   "kind": "text",
+   "text": "Bad first loop:"
+  },
+  {
+   "i": 167,
+   "kind": "text",
+   "text": "Every day, improve the product strategy until it feels stronger."
+  },
+  {
+   "i": 168,
+   "kind": "text",
+   "text": "→ No stop condition → No verification → No state → \"Feels stronger\" is not a checklist item"
+  },
+  {
+   "i": 169,
+   "kind": "text",
+   "text": "This loop will either do nothing useful or change things it shouldn't."
+  },
+  {
+   "i": 170,
+   "kind": "text",
+   "text": "Good first loop:"
+  },
+  {
+   "i": 171,
+   "kind": "text",
+   "text": "Every Friday, review the product strategy document.\nIdentify sections that changed this week.\nList unresolved assumptions.\nWrite a structured review note to outputs/strategy-review.md.\nDo not edit the strategy document directly."
+  },
+  {
+   "i": 172,
+   "kind": "text",
+   "text": "→ Clear schedule → Limited scope → Predictable output file → Safe permission boundary"
+  },
+  {
+   "i": 173,
+   "kind": "text",
+   "text": "The difference isn't intelligence. It's design."
+  },
+  {
+   "i": 174,
+   "kind": "text",
+   "text": "The 5 things that sink loops:"
+  },
+  {
+   "i": 175,
+   "kind": "text",
+   "text": "→ Scheduling before manual testing \n→ No state file — every run restarts from zero \n→ No verification — the loop trusts itself \n→ No failure policy — bad outcomes improvise \n→ Too many tools too early — blast radius expands"
+  },
+  {
+   "i": 176,
+   "kind": "text",
+   "text": "Fix all five before the first /loop command."
+  },
+  {
+   "i": 178,
+   "kind": "text",
+   "text": "## Adding tools and connectors"
+  },
+  {
+   "i": 179,
+   "kind": "text",
+   "text": "Once the local loop is stable, you can extend it."
+  },
+  {
+   "i": 180,
+   "kind": "text",
+   "text": "GitHub. Slack. Linear. Jira. CI logs."
+  },
+  {
+   "i": 181,
+   "kind": "text",
+   "text": "But every new tool expands the blast radius."
+  },
+  {
+   "i": 182,
+   "kind": "text",
+   "text": "Follow the same principle: read first, draft second, write only after repeated successful runs."
+  },
+  {
+   "i": 183,
+   "kind": "text",
+   "text": "Tool-specific rules go in LOOP_INSTRUCTIONS.md:"
+  },
+  {
+   "i": 184,
+   "kind": "markdown",
+   "text": "```markdown\n## Tool Permissions Policy\n\n### GitHub\nAllowed:\n- Read open issues\n- Read pull request status\n- Read CI status\n- Draft summary in `outputs/github-review.md`\nNOT allowed:\n- Push commits\n- Merge pull requests\n- Close issues\n- Comment publicly without approval\n\n### Slack\nAllowed:\n- Draft message in `outputs/slack-update.md`\nNOT allowed:\n- Send messages\n- Mention users\n- Post to channels\n\n### Linear/Jira\nAllowed:\n- Read assigned tickets\n- Draft suggested updates\nNOT allowed:\n- Change status\n- Close tickets\n- Create tickets without approval\n```"
+  },
+  {
+   "i": 185,
+   "kind": "text",
+   "text": "If the tool isn't listed → stop and ask for human review."
+  },
+  {
+   "i": 186,
+   "kind": "text",
+   "text": "This protects you from the loop doing things you didn't think about."
+  },
+  {
+   "i": 189,
+   "kind": "text",
+   "text": "## What your first complete loop looks like"
+  },
+  {
+   "i": 190,
+   "kind": "text",
+   "text": "Here's the full setup from scratch."
+  },
+  {
+   "i": 191,
+   "kind": "markdown",
+   "text": "```bash\n## Tool Permissions Policy\n\n### GitHub\nAllowed:\n- Read open issues\n- Read pull request status\n- Read CI status\n- Draft summary in `outputs/github-review.md`\nNOT allowed:\n- Push commits\n- Merge pull requests\n- Close issues\n- Comment publicly without approval\n\n### Slack\nAllowed:\n- Draft message in `outputs/slack-update.md`\nNOT allowed:\n- Send messages\n- Mention users\n- Post to channels\n\n### Linear/Jira\nAllowed:\n- Read assigned tickets\n- Draft suggested updates\nNOT allowed:\n- Change status\n- Close tickets\n- Create tickets without approval\n```"
+  },
+  {
+   "i": 192,
+   "kind": "text",
+   "text": "Then fill each file (use the templates from above)."
+  },
+  {
+   "i": 193,
+   "kind": "text",
+   "text": "Then run manually:"
+  },
+  {
+   "i": 194,
+   "kind": "markdown",
+   "text": "```plaintext\nRun the daily project review loop for this workspace.\n\nFollow `LOOP_INSTRUCTIONS.md` exactly.\nBefore acting, read TASK.md, PROGRESS.md,\nand LOOP_INSTRUCTIONS.md.\nWrite the daily review to `outputs/daily-review.md`.\nUpdate `PROGRESS.md` before stopping.\nRun the verification checklist.\nDo not modify any files except\n`outputs/daily-review.md` and `PROGRESS.md`.\n```"
+  },
+  {
+   "i": 195,
+   "kind": "text",
+   "text": "Then verify:"
+  },
+  {
+   "i": 196,
+   "kind": "markdown",
+   "text": "```plaintext\nRun a verification pass.\nCheck against the Verification Checklist in\n`LOOP_INSTRUCTIONS.md`.\nReport which checks passed, which failed,\nwhich files were modified, whether human review is required.\nDo not modify any files.\n```"
+  },
+  {
+   "i": 197,
+   "kind": "text",
+   "text": "Run 3-5 times manually with small workspace changes."
+  },
+  {
+   "i": 198,
+   "kind": "text",
+   "text": "Then schedule:"
+  },
+  {
+   "i": 199,
+   "kind": "markdown",
+   "text": "```plaintext\n/loop 24h Run the daily project review loop...\n[same prompt as manual, prefixed with /loop 24h]\n```"
+  },
+  {
+   "i": 200,
+   "kind": "text",
+   "text": "Review the first week of scheduled outputs before trusting it."
+  },
+  {
+   "i": 201,
+   "kind": "text",
+   "text": "That's the full system."
+  },
+  {
+   "i": 204,
+   "kind": "text",
+   "text": "## The shift that changes everything"
+  },
+  {
+   "i": 205,
+   "kind": "text",
+   "text": "Before loops:"
+  },
+  {
+   "i": 206,
+   "kind": "text",
+   "text": "→ You wrote a prompt \n→ Claude answered \n→ Tomorrow you wrote the same prompt again \n→ Claude had no memory of yesterday \n→ You manually tracked what changed \n→ Everything reset with each session"
+  },
+  {
+   "i": 207,
+   "kind": "text",
+   "text": "After loops:"
+  },
+  {
+   "i": 208,
+   "kind": "text",
+   "text": "→ TASK.md defines the goal once \n→ PROGRESS.md carries memory across runs \n→ LOOP_INSTRUCTIONS.md controls behavior \n→ Claude reads, acts, verifies, updates, stops \n→ Tomorrow it continues from where it left off \n→ You review outputs, not prompts"
+  },
+  {
+   "i": 209,
+   "kind": "text",
+   "text": "The bottleneck shifts from generating work to reviewing work."
+  },
+  {
+   "i": 210,
+   "kind": "text",
+   "text": "That's the real leverage."
+  },
+  {
+   "i": 211,
+   "kind": "text",
+   "text": "You're not asking Claude better questions."
+  },
+  {
+   "i": 212,
+   "kind": "text",
+   "text": "You're designing a system that keeps working without you."
+  },
+  {
+   "i": 214,
+   "kind": "text",
+   "text": "## 10 loops you can build this week"
+  },
+  {
+   "i": 215,
+   "kind": "text",
+   "text": "→ Daily project review — reads workspace, writes summary \n→ Meeting follow-up extractor — turns notes into action items \n→ Folder cleanup planner — organizes, proposes, doesn't touch \n→ CI failure triage — reads logs, classifies failures, drafts investigation \n→ GitHub issue summarizer — reads open issues, groups by theme \n→ PR review assistant — reads diff, flags potential issues \n→ Newsletter research loop — gathers sources, drafts summaries \n→ Documentation gap finder — reads docs, flags missing sections \n→ Daily standup drafter — reads PROGRESS.md, writes standup \n→ Weekly retrospective loop — reviews the week, identifies patterns"
+  },
+  {
+   "i": 216,
+   "kind": "text",
+   "text": "Every one of these starts with the same 4-file system."
+  },
+  {
+   "i": 217,
+   "kind": "text",
+   "text": "The only thing that changes is TASK.md and LOOP_INSTRUCTIONS.md."
+  },
+  {
+   "i": 219,
+   "kind": "text",
+   "text": "## If this was useful:"
+  },
+  {
+   "i": 220,
+   "kind": "text",
+   "text": "→ Repost to share it with every developer using Claude \n→ Follow @sairahul1 for more systems that work without you \n→ Bookmark this — the templates are copy-paste ready"
+  },
+  {
+   "i": 221,
+   "kind": "text",
+   "text": "Subscribe to [theaibuilders.co](https://theaibuilders.co/) for more such interesting articles"
+  },
+  {
+   "i": 222,
+   "kind": "text",
+   "text": "I write about AI, building products, and automation systems."
+  }
+ ]
+}

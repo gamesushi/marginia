@@ -1,0 +1,456 @@
+{
+ "id": "2014327653264744566",
+ "title": "EVERYONE'S running ralph wrong. here's what its creator intended..",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "4 days ago i wrote about ralph, the AI coding loop that builds software while you sleep. zero lines written manually. that post blew up. but here's the thing: after watching dozens of people try to implement it, i realized most are doing it wrong."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "even anthropic's official plugin misses the point. the creator, jeff huntley, has called this out publicly."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "so what's the actual canonical way? and why does getting it wrong turn a $30 build into a $300 mess that still doesn't work?"
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "let me break it down."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "## the one insight that makes ralph work"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "ralph isn't about running AI in a loop. any script can do that."
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "ralph works because it keeps the AI operating in its smartest mode."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "here's what most people don't understand about large language models: they get worse as context grows."
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "think of the context window like a whiteboard. at the start, it's clean. the AI reads your instructions clearly. executes precisely. makes smart decisions."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "but as the conversation continues, that whiteboard fills up. old code. previous attempts. failed approaches. random tangents."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "by the time you're mostly full, the AI is wading through noise to find signal. it forgets things. contradicts itself. makes obvious mistakes."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "ralph solves this by wiping the whiteboard after every single task."
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "fresh start. full brainpower. every time."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "## why anthropic's plugin gets it wrong"
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "the official ralph wiggum plugin from anthropic does something the creator never intended."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "instead of wiping context completely, it compacts."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "compaction means the AI looks at everything that happened and picks out what it thinks is important to carry forward."
+  },
+  {
+   "i": 17,
+   "kind": "text",
+   "text": "sounds reasonable. but there's a fatal flaw."
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "the AI doesn't know what's actually important. it guesses. and when it guesses wrong, critical information disappears. bugs compound. features break in ways that don't make sense."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "the whole point of ralph vanishes."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "the plugin also adds max iterations and completion conditions. but sometimes you want ralph to keep running indefinitely. it finds bugs you didn't know existed. adds improvements you didn't think of. surfaces edge cases that would have broken production."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "when you cap iterations, you cut off that discovery."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "## the growing file problem"
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "another common mistake: letting the AI modify its own instructions on each loop."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "one popular approach has the agent update an agents.md file every iteration. learning from what it did. adding notes for next time."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "sounds smart. breaks everything."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "models are verbose by default. each loop adds tokens. ten iterations in, you've stuffed the context window before the actual task even starts."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "you've pushed the AI into the zone where it starts making mistakes while trying to make it smarter."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "the canonical ralph keeps the prompt static. the only thing that changes is a simple flag marking tasks complete. nothing else grows."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "## what jeff huntley actually intended"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "the original implementation is brutally simple."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "one bash while loop."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "it reads a prompt file. runs claude. waits for it to finish. loops again."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "that's it."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "no compaction. no growing memory files. no clever additions."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "the prompt tells the AI: read the plan, pick the most important incomplete task, implement it, test it, commit it, mark it done. exit when everything passes."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "the key is that the loop lives outside the model's control. the AI can't decide when to stop. it can't modify the loop itself. it just executes tasks until the external script sees everything marked complete."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "this keeps the AI focused on one thing at a time with maximum context available for that one thing."
+  },
+  {
+   "i": 38,
+   "kind": "text",
+   "text": "## the task structure that works"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "your plan file needs specific structure. vague tasks produce vague results."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "each task should have:"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "- a clear category (frontend, backend, database, etc.)"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "- a specific description of what done looks like"
+  },
+  {
+   "i": 43,
+   "kind": "text",
+   "text": "- concrete validation steps the AI can check"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "- a passes flag (true or false)"
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "the AI reads the plan, finds tasks where passes is false, picks the highest priority one, implements it, runs the validation steps, and only marks passes true if everything checks out."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "your exit condition: the loop only stops when every single task shows passes true."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "if you're lazy with task definitions, ralph is lazy with implementation. garbage in, garbage out."
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "## variations that don't break the core"
+  },
+  {
+   "i": 49,
+   "kind": "text",
+   "text": "some people have built on ralph correctly."
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "one approach runs multiple ralphs in parallel. different tasks, different instances, all feeding into the same codebase. dramatically faster for large projects."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "another uses browser automation for validation. instead of just running tests, the AI actually opens the app, clicks through flows, verifies things work like a real user would."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "a third treats tasks as github issues. ralph picks the most important open issue, implements it, closes the issue when done. clean integration with existing workflows."
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "these all work because they add capabilities without breaking the fundamental principle: fresh context every loop."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "the moment you start accumulating state inside the context window, you're back to the original problem."
+  },
+  {
+   "i": 55,
+   "kind": "text",
+   "text": "## when ralph makes sense"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "ralph is a proof of concept machine."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "you have an idea. you want to see if the architecture works. you want to validate your tech stack choices before committing to a full build."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "ralph can build the entire thing overnight. multiple versions if you want. you wake up, review what it created, and know whether your approach is sound."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "this is incredibly valuable. the exploratory phase that used to take weeks now takes hours."
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "but ralph is not production engineering."
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "the code needs review. edge cases need human judgment. architectural decisions need context ralph doesn't have."
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "use ralph to validate. use your actual engineering process to ship."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "## the setup in 10 minutes"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "ralph is free and open source: [https://github.com/snarktank/ralph](https://github.com/snarktank/ralph)"
+  },
+  {
+   "i": 65,
+   "kind": "text",
+   "text": "you need four files."
+  },
+  {
+   "i": 66,
+   "kind": "text",
+   "text": "prompt.md: static instructions that never change. tells the AI how to read the plan, pick tasks, implement, validate, and mark complete."
+  },
+  {
+   "i": 67,
+   "kind": "text",
+   "text": "prd.md: your task list. every feature broken into specific, validatable chunks with passes flags."
+  },
+  {
+   "i": 68,
+   "kind": "text",
+   "text": "activity.md: a log file. each loop appends what happened. this gives you visibility without bloating context (the AI reads it fresh each time)."
+  },
+  {
+   "i": 69,
+   "kind": "text",
+   "text": "settings.json: sandbox configuration. limits what commands the AI can run. you're giving it permissions to act autonomously, so constrain the damage radius."
+  },
+  {
+   "i": 70,
+   "kind": "text",
+   "text": "create the prd by describing your project to claude. have it generate the task breakdown. review and adjust. then run the loop."
+  },
+  {
+   "i": 71,
+   "kind": "text",
+   "text": "most projects need 15-25 iterations. budget accordingly."
+  },
+  {
+   "i": 72,
+   "kind": "text",
+   "text": "## the cost math"
+  },
+  {
+   "i": 73,
+   "kind": "text",
+   "text": "typical ralph run: 10-20 iterations at roughly $2-3 each. call it $30-50 for a complete proof of concept."
+  },
+  {
+   "i": 74,
+   "kind": "text",
+   "text": "one builder shipped an entire app that would have cost $50,000 to hire out. spent under $300."
+  },
+  {
+   "i": 75,
+   "kind": "text",
+   "text": "the economics only work if you're getting clean iterations. if your implementation is wrong and the AI is spinning in circles, you burn tokens accomplishing nothing."
+  },
+  {
+   "i": 76,
+   "kind": "text",
+   "text": "correct setup: $30 and a working proof of concept."
+  },
+  {
+   "i": 77,
+   "kind": "text",
+   "text": "wrong setup: $300 and a broken mess you have to rebuild manually."
+  },
+  {
+   "i": 78,
+   "kind": "text",
+   "text": "the difference is fresh context every loop."
+  },
+  {
+   "i": 79,
+   "kind": "text",
+   "text": "## the bottom line"
+  },
+  {
+   "i": 80,
+   "kind": "text",
+   "text": "ralph works because it respects how AI actually functions. limited context, maximum focus, clean resets."
+  },
+  {
+   "i": 81,
+   "kind": "text",
+   "text": "the moment you add compaction, growing files, or accumulated state, you're fighting against the architecture instead of working with it."
+  },
+  {
+   "i": 82,
+   "kind": "text",
+   "text": "one bash loop. static prompt. clean task list. fresh start every iteration."
+  },
+  {
+   "i": 83,
+   "kind": "text",
+   "text": "that's it. that's the whole thing."
+  },
+  {
+   "i": 84,
+   "kind": "text",
+   "text": "part one showed you what ralph can build. this showed you how to actually build it right."
+  },
+  {
+   "i": 86,
+   "kind": "text",
+   "text": "i put together a one-pager with my exact claude code setup. the interview prompt. the progress file template. the feature testing checklist. everything i covered here in a copy-paste format."
+  },
+  {
+   "i": 87,
+   "kind": "text",
+   "text": "RT + comment \"RALPH\" and i'll send it over."
+  },
+  {
+   "i": 88,
+   "kind": "text",
+   "text": "if you want more breakdowns like this:"
+  },
+  {
+   "i": 89,
+   "kind": "text",
+   "text": "youtube (launching soon): [https://www.youtube.com/@damianplayer](https://www.youtube.com/@damianplayer) (deep dives and tutorials)"
+  },
+  {
+   "i": 90,
+   "kind": "text",
+   "text": "linkedin: [https://www.linkedin.com/in/damianplayer](https://www.linkedin.com/in/damianplayer) (daily posts on AI and business)"
+  }
+ ]
+}

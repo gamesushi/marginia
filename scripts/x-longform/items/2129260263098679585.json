@@ -1,0 +1,191 @@
+{
+ "id": "2129260263098679585",
+ "title": "The unreasonable effectiveness of ticketing systems for agents",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Ticketing systems may sound boring and legacy - but they are actually a fantastic way for human-to-agent and agent-to-agent communication. They solve some of the hardest [agent engineering](https://blog.langchain.com/agent-engineering-a-new-discipline/) problems today - evals/specs, long-horizon state, async human-in-the-loop."
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "Communication is the hardest part of both human companies and working with agents. Ticketing systems were derived to assist with human communication inside of companies, so it stands to reason that they are a good source of inspiration for agent communication."
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "When thinking of using a ticketing system, you can break it down into who is creating the tickets and who is doing the tickets."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "## Humans create tickets, humans do tickets"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Standard ticketing systems today - think [Linear](https://linear.app/), [Jira](https://www.atlassian.com/software/jira), IT help desks, customer support."
+  },
+  {
+   "i": 7,
+   "kind": "text",
+   "text": "These emerged in popularity because they are a great way to organize, communicate, and track work. They provide a clear sense of what needs to be done, and what as been done:"
+  },
+  {
+   "i": 8,
+   "kind": "text",
+   "text": "- You can use this to organize long-running projects."
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "- You can use this to communicate to other what exact pieces of work need to be done."
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "- You can look at the results of done tickets to determine what work has been (and by whom)."
+  },
+  {
+   "i": 11,
+   "kind": "text",
+   "text": "## Humans create tickets, agents do tickets"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "A lot my thoughts in this section are informed from a conversation with [Ali Ghodsi](https://x.com/alighodsi) from [Databricks](https://www.databricks.com/) about how to get enterprises to adopt AI."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Enterprises are powered by many internal process. These processes are often bespoke to that enterprise, and also ripe for agentic disruption. Still, it not obvious how to best drive impact with agents there."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "The key lies in creating a ticketing system. “If you want to automate something, create a ticket for it, and then close it when its done”."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "What type of agents does this work best for? This system of human creating tickets, agents doing tickets works best when you have many similar, independent tasks that are easy for humans to enumerate and verify."
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Customer support is the obvious example of where this working well right now. That is in part because these ticketing systems already existing for customer support, so its easy to just plug agents in there. But you don’t need to have had an existing ticketing system to make this work for agents - you can just create one!"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "This works for some of the same reason human ticketing systems work - it makes it easy to determine what work has been done. This makes it easy to measure outcomes and relate it ROI. It also provides a metric to hill climb your agent against."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "This helps enterprises solve one of the hardest agent engineering problems - [evals](https://blog.langchain.com/how-we-build-evals-for-deep-agents/)/specs."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "## Agents create tickets, humans do tickets"
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "A lot of my thoughts in this section are informed by talking to our internal GTM engineering team."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "We have a [GTM agent](https://blog.langchain.com/how-we-built-langchains-gtm-agent/) internally. It helps sellers do outbound, respond to inbound, stay on top of accounts, and more."
+  },
+  {
+   "i": 23,
+   "kind": "text",
+   "text": "It is a proactive, persistent agents - but not truly autonomous. We still want a human in the loop component for sensitive or important actions like sending emails or sending LinkedIn messages."
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "Since the agent is always on, running in the background - it needs a way to communicate the help or approvals it needs from humans. We use a ticketing system for this! Each rep has a dashboard where they can see all the tasks the agent is blocked on them for."
+  },
+  {
+   "i": 26,
+   "kind": "text",
+   "text": "What type of agents does this work best for? This system of agents creating tickets, humans doing tickets works best when you have a proactive, always-on agent that is doing a bunch of work but needs human help or approval for certain actions."
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "This works for some of the same reason human ticketing systems work - they help communicate the exact pieces of work that need to be done."
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "This solves one of the hardest agent engineering problems - [async human-in-the-loop](https://blog.langchain.com/introducing-ambient-agents/)."
+  },
+  {
+   "i": 29,
+   "kind": "text",
+   "text": "## Agents create tickets, agents do tickets"
+  },
+  {
+   "i": 30,
+   "kind": "text",
+   "text": "A lot of my thoughts in this section are inspired by a fireside chat I did with [Eno Reyes](https://x.com/EnoReyes) of [Factory](https://factory.ai/)."
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Factory recently launched a new feature - [workstreams](https://docs.factory.com/workstreams/overview). In workstreams, agents drive long running, autonomous goals, often by spawning [subagents](https://blog.langchain.com/running-subagents-in-the-background/). They need a way to organize and keep track of all the work they and their subagents are doing - just doing it in context would not work well."
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "To solve this, Factory gave the agents their own ticketing system. As agents progress, they create tickets for themselves - or for their subagents. These are mainly just for the agentic system (not for humans) - to track different pieces of work, to break things down."
+  },
+  {
+   "i": 34,
+   "kind": "text",
+   "text": "What type of agents does this work best for? This system of agents creating tickets, agents doing tickets works best when you have an autonomous, long-horizon agent (that often can spawn its own subagents)."
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "This works for some of the same reason human ticketing systems work - they help the agent and its subagents remain focused and organized on large bodies of work."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "This solves two of the hardest agent engineering problems - long-horizon state and agent-to-agent communication."
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "## Comparison"
+  },
+  {
+   "i": 38,
+   "kind": "markdown",
+   "text": "|   | Human -> Agent | Agent -> Human | Agent -> Agent |\n| --- | --- | --- | --- |\n| Communicates | Task scope and \"done\" | Blockers and approvals | Work breakdown |\n| Best for | Similar, verifiable tasks | Proactive agents needing approval | Long-horizon, autonomous goals |\n| Solves | Evals/specs | Async HITL | Long-horizon state |\n| Example | Customer Support | LangChain GTM Agent | Factory Workstreams |"
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "## Conclusion"
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "Ticketing systems are unreasonably effective as form of communication for agents, and can be used in several different ways. These ways are also not set in stone - they are fluid. For example, our GTM agent teams wants to move towards a world where after the human does the first few tasks for the agent, the agent learns from there and can start completing it’s own tickets, moving it into the agent-to-agent world."
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "The hardest part of agent engineering is just communication, and ticketing systems are a great way to solve it!"
+  }
+ ]
+}

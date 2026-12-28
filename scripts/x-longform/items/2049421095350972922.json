@@ -1,0 +1,316 @@
+{
+ "id": "2049421095350972922",
+ "title": "The settings.json That Made Claude Code 10x Faster (Full File Included)",
+ "items": [
+  {
+   "i": 0,
+   "kind": "text",
+   "text": "Every Claude Code user has the same complaint:"
+  },
+  {
+   "i": 1,
+   "kind": "text",
+   "text": "\"Can I edit this file?\" \"Can I run this test?\""
+  },
+  {
+   "i": 2,
+   "kind": "text",
+   "text": "You click Allow, Allow, Allow, 30 times a session, and lose your flow every single time."
+  },
+  {
+   "i": 3,
+   "kind": "text",
+   "text": "The fix is settings.json."
+  },
+  {
+   "i": 4,
+   "kind": "text",
+   "text": "One file, a few rules, and Claude stops asking permission for the commands you run every day while staying locked out of the commands that could actually break things!"
+  },
+  {
+   "i": 5,
+   "kind": "text",
+   "text": "Most people don't know this file exists. The ones who do have a 3-line version that barely does anything. Here's how to set it up properly👇"
+  },
+  {
+   "i": 6,
+   "kind": "text",
+   "text": "Before we dive in, I share daily notes on AI & vibe coding in my Telegram channel: https://t.me/zodchixquant🧠"
+  },
+  {
+   "i": 9,
+   "kind": "text",
+   "text": "## Where the file lives"
+  },
+  {
+   "i": 10,
+   "kind": "text",
+   "text": "Three levels, just like CLAUDE.md:"
+  },
+  {
+   "i": 11,
+   "kind": "markdown",
+   "text": "```\n~/.claude/settings.json           → Global (every project)\n.claude/settings.json             → Project (shared with team, in git)\n.claude/settings.local.json       → Local (personal, gitignored)\n```"
+  },
+  {
+   "i": 12,
+   "kind": "text",
+   "text": "Global is for permissions you want everywhere. Project is for your team's shared rules. Local is for your personal overrides that shouldn't go into git."
+  },
+  {
+   "i": 13,
+   "kind": "text",
+   "text": "Rules merge across levels. If your global settings allow Bash(npm *) and your project settings deny Bash(npm publish), both apply."
+  },
+  {
+   "i": 14,
+   "kind": "text",
+   "text": "Deny always wins over allow."
+  },
+  {
+   "i": 15,
+   "kind": "text",
+   "text": "## The permission system in 60 seconds"
+  },
+  {
+   "i": 16,
+   "kind": "text",
+   "text": "Three arrays control everything:"
+  },
+  {
+   "i": 17,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"permissions\": {\n    \"allow\": [],\n    \"deny\": [],\n    \"ask\": []\n  }\n}\n```"
+  },
+  {
+   "i": 18,
+   "kind": "text",
+   "text": "allow - Claude uses these tools without asking. No confirmation dialog."
+  },
+  {
+   "i": 19,
+   "kind": "text",
+   "text": "deny - Claude can never use these. Blocked completely."
+  },
+  {
+   "i": 20,
+   "kind": "text",
+   "text": "ask - Claude asks for permission every time."
+  },
+  {
+   "i": 21,
+   "kind": "text",
+   "text": "Evaluation order: deny first, then ask, then allow. First match wins. A deny rule always beats an allow rule for the same tool."
+  },
+  {
+   "i": 22,
+   "kind": "text",
+   "text": "Rule format: ToolName or ToolName(pattern)."
+  },
+  {
+   "i": 23,
+   "kind": "markdown",
+   "text": "```\n\"Bash\"              → all bash commands (dangerous)\n\"Bash(npm install)\"  → only npm install\n\"Bash(npm run *)\"    → any npm run script\n\"Bash(git *)\"        → any git command\n\"Write(src/**)\"      → write files only in src/\n\"Read(.env*)\"        → read any .env file\n```"
+  },
+  {
+   "i": 24,
+   "kind": "text",
+   "text": "The space before * matters. Bash(ls *) matches ls -la but not lsof. Wildcards are glob patterns, not regex."
+  },
+  {
+   "i": 25,
+   "kind": "text",
+   "text": "📸 ФОТО 1:"
+  },
+  {
+   "i": 27,
+   "kind": "text",
+   "text": "## The 5 permission modes"
+  },
+  {
+   "i": 28,
+   "kind": "text",
+   "text": "Instead of setting individual rules, you can also set a default mode:"
+  },
+  {
+   "i": 29,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"permissions\": {\n    \"defaultMode\": \"default\"\n  }\n}\n```"
+  },
+  {
+   "i": 30,
+   "kind": "markdown",
+   "text": "```\ndefault          → asks for everything dangerous\nacceptEdits      → auto-approves file edits, still asks for bash\nplan             → read-only, no changes allowed\ndontAsk          → denies everything not explicitly allowed\nbypassPermissions → approves everything (only use in containers/CI)\n```"
+  },
+  {
+   "i": 31,
+   "kind": "text",
+   "text": "Quick switch during a session: press Shift+Tab to cycle between default, acceptEdits, and plan mode without touching any config."
+  },
+  {
+   "i": 32,
+   "kind": "text",
+   "text": "## What to allow (the safe list)"
+  },
+  {
+   "i": 33,
+   "kind": "text",
+   "text": "These are commands you run dozens of times a day. Letting Claude run them without asking saves 5-10 minutes per session:"
+  },
+  {
+   "i": 34,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"permissions\": {\n    \"allow\": [\n      \"Read\",\n      \"Glob\",\n      \"Grep\",\n      \"LS\",\n      \"Bash(npm run *)\",\n      \"Bash(npm install *)\",\n      \"Bash(npm test *)\",\n      \"Bash(npx tsc *)\",\n      \"Bash(npx vitest *)\",\n      \"Bash(git status)\",\n      \"Bash(git diff *)\",\n      \"Bash(git log *)\",\n      \"Bash(git add *)\",\n      \"Bash(git commit *)\",\n      \"Bash(git checkout *)\",\n      \"Bash(git branch *)\",\n      \"Write(src/**)\",\n      \"Edit\",\n      \"MultiEdit\"\n    ]\n  }\n}\n```"
+  },
+  {
+   "i": 35,
+   "kind": "text",
+   "text": "Notice the pattern: read operations are fully open (Read, Glob, Grep, LS). Bash commands are allowed only for specific tools (npm, git, test runners). Write access is scoped to src/ only."
+  },
+  {
+   "i": 36,
+   "kind": "text",
+   "text": "## What to deny (the safety net)"
+  },
+  {
+   "i": 37,
+   "kind": "text",
+   "text": "These are commands that can cause real damage. Block them no matter what:"
+  },
+  {
+   "i": 38,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"permissions\": {\n    \"deny\": [\n      \"Read(.env*)\",\n      \"Read(**/secrets/**)\",\n      \"Write(.env*)\",\n      \"Write(production.*)\",\n      \"Write(.github/workflows/*)\",\n      \"Bash(rm -rf *)\",\n      \"Bash(sudo *)\",\n      \"Bash(git push *)\",\n      \"Bash(git merge *)\",\n      \"Bash(npm publish *)\",\n      \"Bash(docker *)\",\n      \"Bash(curl * | sh)\",\n      \"Bash(wget *)\"\n    ]\n  }\n}\n```"
+  },
+  {
+   "i": 39,
+   "kind": "text",
+   "text": "Key principle: Claude can read your code, write your code, run your tests, and commit changes. But it can never read secrets, push to remote, delete files recursively, or run anything with sudo."
+  },
+  {
+   "i": 40,
+   "kind": "text",
+   "text": "The dangerous operations stay behind the deny wall."
+  },
+  {
+   "i": 41,
+   "kind": "text",
+   "text": "## Adding hooks to settings.json"
+  },
+  {
+   "i": 42,
+   "kind": "text",
+   "text": "Settings and hooks live in the same file. Auto-format code after every edit, auto-lint before commits:"
+  },
+  {
+   "i": 43,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"hooks\": {\n    \"PostToolUse\": [\n      {\n        \"matcher\": \"Write(*.py)\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"python -m black $file\"\n          }\n        ]\n      },\n      {\n        \"matcher\": \"Write(*.ts)\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"npx prettier --write $file\"\n          }\n        ]\n      }\n    ]\n  }\n}\n```"
+  },
+  {
+   "i": 44,
+   "kind": "text",
+   "text": "Every .py file auto-formats with Black."
+  },
+  {
+   "i": 45,
+   "kind": "text",
+   "text": "Every .ts file auto-formats with Prettier."
+  },
+  {
+   "i": 46,
+   "kind": "text",
+   "text": "No prompts, no manual steps."
+  },
+  {
+   "i": 47,
+   "kind": "text",
+   "text": "## Shared settings for teams"
+  },
+  {
+   "i": 48,
+   "kind": "text",
+   "text": "Put project-level settings in .claude/settings.json and commit to git. Your entire team gets the same permissions:"
+  },
+  {
+   "i": 49,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"permissions\": {\n    \"allow\": [\n      \"Read\",\n      \"Glob\",\n      \"Grep\",\n      \"Bash(npm run *)\",\n      \"Bash(npm test *)\"\n    ],\n    \"deny\": [\n      \"Read(.env*)\",\n      \"Bash(npm publish *)\",\n      \"Bash(rm -rf *)\",\n      \"Write(production.*)\"\n    ],\n    \"defaultMode\": \"acceptEdits\"\n  }\n}\n```"
+  },
+  {
+   "i": 50,
+   "kind": "text",
+   "text": "New team member clones the repo, opens Claude Code, and everything is pre-configured. No setup, no \"which commands should I allow\" questions, no risk of someone accidentally allowing Bash(rm -rf *)."
+  },
+  {
+   "i": 51,
+   "kind": "text",
+   "text": "Boris Cherny at Anthropic does exactly this: shared settings.json across the team with pre-approved routine commands and blocked risky ones."
+  },
+  {
+   "i": 52,
+   "kind": "text",
+   "text": "## The full file (copy-paste ready)"
+  },
+  {
+   "i": 53,
+   "kind": "text",
+   "text": "Complete settings.json for a typical Node.js/TypeScript project."
+  },
+  {
+   "i": 54,
+   "kind": "text",
+   "text": "Copy it to ~/.claude/settings.json for global use or .claude/settings.json for project-specific:"
+  },
+  {
+   "i": 55,
+   "kind": "markdown",
+   "text": "```json\n{\n  \"permissions\": {\n    \"allow\": [\n      \"Read\",\n      \"Glob\",\n      \"Grep\",\n      \"LS\",\n      \"Edit\",\n      \"MultiEdit\",\n      \"Write(src/**)\",\n      \"Write(tests/**)\",\n      \"Write(docs/**)\",\n      \"Bash(npm run *)\",\n      \"Bash(npm install *)\",\n      \"Bash(npm test *)\",\n      \"Bash(npx tsc *)\",\n      \"Bash(npx vitest *)\",\n      \"Bash(npx prettier *)\",\n      \"Bash(npx eslint *)\",\n      \"Bash(git status)\",\n      \"Bash(git diff *)\",\n      \"Bash(git log *)\",\n      \"Bash(git add *)\",\n      \"Bash(git commit *)\",\n      \"Bash(git checkout *)\",\n      \"Bash(git branch *)\",\n      \"Bash(cat *)\",\n      \"Bash(head *)\",\n      \"Bash(tail *)\",\n      \"Bash(wc *)\",\n      \"Bash(find *)\",\n      \"Bash(echo *)\"\n    ],\n    \"deny\": [\n      \"Read(.env*)\",\n      \"Read(**/secrets/**)\",\n      \"Write(.env*)\",\n      \"Write(production.*)\",\n      \"Write(.github/workflows/*)\",\n      \"Write(package-lock.json)\",\n      \"Bash(rm -rf *)\",\n      \"Bash(sudo *)\",\n      \"Bash(git push *)\",\n      \"Bash(git merge *)\",\n      \"Bash(git rebase *)\",\n      \"Bash(npm publish *)\",\n      \"Bash(docker *)\",\n      \"Bash(curl * | sh)\",\n      \"Bash(wget *)\",\n      \"Bash(chmod *)\",\n      \"Bash(chown *)\"\n    ],\n    \"defaultMode\": \"acceptEdits\"\n  },\n  \"hooks\": {\n    \"PostToolUse\": [\n      {\n        \"matcher\": \"Write(*.ts)\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"npx prettier --write $file\"\n          }\n        ]\n      },\n      {\n        \"matcher\": \"Write(*.tsx)\",\n        \"hooks\": [\n          {\n            \"type\": \"command\",\n            \"command\": \"npx prettier --write $file\"\n          }\n        ]\n      }\n    ]\n  }\n}\n```"
+  },
+  {
+   "i": 56,
+   "kind": "text",
+   "text": "Copy it. Adjust the Write scopes for your folder structure."
+  },
+  {
+   "i": 57,
+   "kind": "text",
+   "text": "Add or remove Bash rules for your stack (swap npm for pnpm, add python commands, whatever)."
+  },
+  {
+   "i": 58,
+   "kind": "text",
+   "text": "The deny list stays mostly the same for every project."
+  },
+  {
+   "i": 59,
+   "kind": "text",
+   "text": "## The before and after"
+  },
+  {
+   "i": 60,
+   "kind": "text",
+   "text": "BEFORE settings.json:"
+  },
+  {
+   "i": 61,
+   "kind": "text",
+   "text": "- 30-40 permission prompts per session\n- Click \"Allow\" on npm install every time\n- Accidentally allow rm -rf once and panic\n- New team members configure everything manually\n- Flow state interrupted every 2 minutes\n\nAFTER settings.json:\n- 0-3 permission prompts per session\n- Routine commands run instantly\n- Dangerous commands are blocked at the config level\n- Team shares one file, everyone is pre-configured\n- Flow state stays intact"
+  },
+  {
+   "i": 62,
+   "kind": "text",
+   "text": "Two minutes of setup. Every session after that is faster."
+  },
+  {
+   "i": 63,
+   "kind": "text",
+   "text": "I share daily notes on AI, finance, and vibe coding in my Telegram channel: https://t.me/zodchixquant"
+  },
+  {
+   "i": 64,
+   "kind": "text",
+   "text": "Thanks for reading 🙏🏼"
+  }
+ ]
+}
