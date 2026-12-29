@@ -15,9 +15,19 @@ import type { Annotation, Document, VisibilityType, DocumentStatus } from '@/lib
 import { VisibilityMenu } from '@/components/documents/visibility-menu';
 import { BatchOfflineButton } from '@/components/offline/batch-offline-button';
 import { TAG_GROUPS as DEFAULT_GROUPS, type TagGroup } from '@/lib/tag-taxonomy';
+import { useXStatsMap, type XStats } from '@/lib/x-stats';
 
 type LibraryTab = 'public' | 'mine';
-type PublicSort = 'annotations' | 'readers' | 'recent' | 'time';
+type XSortKey = 'x_views' | 'x_likes' | 'x_retweets' | 'x_bookmarks';
+type PublicSort = 'annotations' | 'readers' | 'recent' | 'time' | XSortKey;
+
+// Sort by the original X post numbers (only X longform imports have them).
+const X_SORTS: Array<{ key: XSortKey; label: string; field: keyof Pick<XStats, 'views' | 'likes' | 'retweets' | 'bookmarks'> }> = [
+  { key: 'x_views', label: '阅读', field: 'views' },
+  { key: 'x_likes', label: '点赞', field: 'likes' },
+  { key: 'x_retweets', label: '转发', field: 'retweets' },
+  { key: 'x_bookmarks', label: '收藏', field: 'bookmarks' },
+];
 
 const PUBLIC_SORTS: Array<{ key: PublicSort; label: string; icon: typeof TrendingUp; column: string }> = [
   { key: 'annotations', label: '讨论最热', icon: TrendingUp, column: 'annotation_count' },
@@ -274,6 +284,7 @@ function PublicLibrary() {
   const [snippets, setSnippets] = useState<Map<string, Annotation>>(new Map());
   const [loading, setLoading] = useState(true);
   const [sort, setSort] = useState<PublicSort>('recent');
+  const [tagQuery, setTagQuery] = useState('');
   const [groups, setGroups] = useState<TagGroup[]>(DEFAULT_GROUPS);
 
   // Load the dynamic tag→dimension grouping (falls back to DEFAULT_GROUPS on error).
@@ -354,8 +365,20 @@ function PublicLibrary() {
     };
   }, []);
 
+  const xSort = X_SORTS.find((s) => s.key === sort);
+  const xStats = useXStatsMap(!!xSort);
+
   // Sort within the grid by the chosen metric.
   const sortDocs = (list: Document[]): Document[] => {
+    if (xSort) {
+      // Docs with X stats first (highest first); the rest keep newest-first order.
+      return [...list].sort((a, b) => {
+        const av = xStats.get(a.id)?.[xSort.field] ?? -1;
+        const bv = xStats.get(b.id)?.[xSort.field] ?? -1;
+        if (bv !== av) return bv - av;
+        return String(b.created_at).localeCompare(String(a.created_at));
+      });
+    }
     const col = PUBLIC_SORTS.find((s) => s.key === sort)?.column ?? 'created_at';
     return [...list].sort((a, b) => {
       if (col === '__time') {
@@ -399,18 +422,30 @@ function PublicLibrary() {
     g.activeTags.filter((t) => selectedTags.has(t))
   );
 
+  // Tags outside every dimension group (authors, niche topics…) are reachable
+  // through the tag search box; each selected one must match (AND).
+  const groupedTags = new Set(activeGroups.flatMap((g) => g.activeTags));
+  const extraSelected = [...selectedTags].filter((t) => !groupedTags.has(t));
+  const tagTerm = tagQuery.trim().toLowerCase();
+  const tagHits = tagTerm
+    ? Object.keys(tagCounts)
+        .filter((t) => t.toLowerCase().includes(tagTerm))
+        .sort((a, b) => tagCounts[b] - tagCounts[a])
+        .slice(0, 40)
+    : [];
+
   const term = filter.trim().toLowerCase();
   // Across groups = AND, within a group = OR. Text search combines with AND.
   const matches = documents.filter((d) => {
     const tags = d.tags || [];
     const groupsOk = selectedByGroup.every(
       (sel) => sel.length === 0 || sel.some((t) => tags.includes(t))
-    );
+    ) && extraSelected.every((t) => tags.includes(t));
     const textOk = !term || [d.title, d.author].some((v) => v?.toLowerCase().includes(term));
     return groupsOk && textOk;
   });
   const hasFilter = selectedTags.size > 0 || term.length > 0;
-  const clearAll = () => { setSelectedTags(new Set()); setFilter(''); };
+  const clearAll = () => { setSelectedTags(new Set()); setFilter(''); setTagQuery(''); };
 
   return (
     <div className="space-y-6">
@@ -436,10 +471,28 @@ function PublicLibrary() {
               {s.label}
             </Button>
           ))}
+          <div role="group" aria-label="按 X 原帖数据排序" className="ml-1 flex items-center gap-0.5 rounded-lg border px-1">
+            <span className="px-1 text-sm font-medium text-muted-foreground" aria-hidden>𝕏</span>
+            {X_SORTS.map((s) => (
+              <Button
+                key={s.key}
+                variant="ghost"
+                size="sm"
+                aria-pressed={sort === s.key} onClick={() => setSort(s.key)}
+                title={`按 X 原帖${s.label}排序`}
+                className={cn('px-2', sort === s.key && 'bg-primary/20 text-primary hover:bg-primary/30')}
+              >
+                {s.label}
+              </Button>
+            ))}
+          </div>
         </div>
       </div>
 
-      <Input type="search" aria-label="筛选公共书库" className="h-11 max-w-lg bg-card" placeholder="按文献标题或作者筛选" value={filter} onChange={event => setFilter(event.target.value)} />
+      <div className="flex flex-wrap gap-3">
+        <Input type="search" aria-label="筛选公共书库" className="h-11 max-w-lg flex-1 bg-card" placeholder="按文献标题或作者筛选" value={filter} onChange={event => setFilter(event.target.value)} />
+        <Input type="search" aria-label="搜索标签" className="h-11 w-56 bg-card" placeholder="搜索标签，如 Claude、育儿" value={tagQuery} onChange={event => setTagQuery(event.target.value)} />
+      </div>
 
       {failed ? <p role="alert">书库加载失败。<button onClick={() => location.reload()} className="underline">重试</button></p>
         : loading ? (
@@ -481,6 +534,23 @@ function PublicLibrary() {
                   </div>
                 );
               })}
+              {(tagTerm || extraSelected.length > 0) && (
+                <div className="flex items-start gap-3 border-t pt-3">
+                  <span className="mt-1.5 w-12 shrink-0 text-xs font-medium text-muted-foreground">标签</span>
+                  <div className="flex flex-wrap gap-2">
+                    {[...new Set([...extraSelected, ...tagHits])].map((t) => (
+                      <TagChip
+                        key={t} label={t} count={tagCounts[t] ?? 0}
+                        active={selectedTags.has(t)} onClick={() => toggleTag(t)}
+                        icon={TAG_ICON[t] || Tag}
+                      />
+                    ))}
+                    {tagTerm && tagHits.length === 0 && (
+                      <span className="mt-1 text-xs text-muted-foreground">没有匹配「{tagQuery.trim()}」的标签</span>
+                    )}
+                  </div>
+                </div>
+              )}
               {hasFilter && (
                 <div className="flex items-center gap-2 border-t pt-3 text-sm">
                   <Tag className="h-4 w-4 text-muted-foreground" />

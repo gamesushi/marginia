@@ -46,6 +46,18 @@ export function isXLongform(fileUrl: string | null | undefined): boolean {
   return !!fileUrl && fileUrl.includes('/insights/X_Longform/');
 }
 
+/** The whole stats map (empty until loaded). Pass enabled=false to skip the fetch. */
+export function useXStatsMap(enabled = true): Map<string, XStats> {
+  const [map, setMap] = useState<Map<string, XStats>>(() => new Map());
+  useEffect(() => {
+    if (!enabled) return;
+    let alive = true;
+    load().then((m) => { if (alive) setMap(m); });
+    return () => { alive = false; };
+  }, [enabled]);
+  return map;
+}
+
 export function useXStats(documentId: string, fileUrl: string | null | undefined): XStats | null {
   const [stats, setStats] = useState<XStats | null>(null);
   const enabled = isXLongform(fileUrl);

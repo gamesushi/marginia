@@ -59,7 +59,11 @@ export function DocumentCard({
               {bookTitle(document.title)}
             </Link>
           </h3>
-          <p className="mt-2 truncate text-sm text-muted-foreground">{document.author}</p>
+          <div className="mt-2 flex min-w-0 items-center gap-2">
+            <p className="min-w-0 truncate text-sm text-muted-foreground">{document.author}</p>
+            {/* Original X post stats (X longform imports only), one line beside the author */}
+            <XStatsRow documentId={document.id} fileUrl={document.file_url} className="ml-auto shrink-0" />
+          </div>
           {document.description && (
             <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
               {document.description}
@@ -82,9 +86,6 @@ export function DocumentCard({
           </p>
         </div>
       )}
-
-      {/* Original X post stats (X longform imports only) */}
-      <XStatsRow documentId={document.id} fileUrl={document.file_url} className="mb-2" />
 
       {/* Stats */}
       <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
