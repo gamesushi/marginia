@@ -50,6 +50,36 @@ function getDefaultCollectionId(userId: string): Promise<string> {
   return task;
 }
 
+// Group buttons mounted together into bounded queries. Do not cache
+// membership across pages or accounts, since a bookmark can change.
+type Check = { id: string; resolve: (saved: boolean) => void };
+const checks = new Map<string, Check[]>();
+
+function checkBookmark(collection: string, id: string) {
+  return new Promise<boolean>(resolve => {
+    const queue = checks.get(collection);
+    if (queue) {
+      queue.push({ id, resolve });
+      return;
+    }
+    const batch = [{ id, resolve }];
+    checks.set(collection, batch);
+    setTimeout(() => {
+      checks.delete(collection);
+      for (let i = 0; i < batch.length; i += 40) {
+        const group = batch.slice(i, i + 40);
+        void createClient().from('collection_items').select('item_id')
+          .eq('collection_id', collection).eq('item_type', 'document')
+          .in('item_id', group.map(item => item.id))
+          .then(({ data }) => {
+            const saved = new Set(data?.map(row => row.item_id));
+            for (const item of group) item.resolve(saved.has(item.id));
+          });
+      }
+    }, 0);
+  });
+}
+
 /**
  * Bookmark a document into the user's default collection. Only shown to
  * signed-in users.
@@ -62,7 +92,6 @@ export function BookmarkButton({ documentId, className }: BookmarkButtonProps) {
 
   useEffect(() => {
     if (!user) return;
-    const supabase = createClient();
     let cancelled = false;
 
     (async () => {
@@ -71,14 +100,8 @@ export function BookmarkButton({ documentId, className }: BookmarkButtonProps) {
         if (cancelled) return;
         setCollectionId(colId);
 
-        const { data: item } = await supabase
-          .from('collection_items')
-          .select('id')
-          .eq('collection_id', colId)
-          .eq('item_type', 'document')
-          .eq('item_id', documentId)
-          .maybeSingle();
-        if (!cancelled) setCollected(!!item);
+        const saved = await checkBookmark(colId, documentId);
+        if (!cancelled) setCollected(saved);
       } catch {
         // Non-critical: bookmark button just stays in the un-collected state.
       }

@@ -2,6 +2,15 @@ import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 
 export async function updateSession(request: NextRequest) {
+  // These static page shells read their data with the browser's Supabase
+  // session. Keep PKCE callbacks and all protected routes on the auth path.
+  const { pathname, searchParams } = request.nextUrl;
+  const publicLibrary = pathname === '/library' && searchParams.get('tab') === 'public';
+  if ((request.method === 'GET' || request.method === 'HEAD') && !searchParams.has('code')
+      && (pathname === '/' || pathname === '/discover' || publicLibrary)) {
+    return NextResponse.next();
+  }
+
   let supabaseResponse = NextResponse.next({
     request,
   });
@@ -42,7 +51,6 @@ export async function updateSession(request: NextRequest) {
   // reliably reads that same-browser verifier cookie and sets the session cookie
   // before the page renders — which is exactly what avoids the
   // "PKCE code verifier not found in storage" error.
-  const { searchParams } = new URL(request.url);
   const code = searchParams.get('code');
   if (code) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
@@ -71,7 +79,6 @@ export async function updateSession(request: NextRequest) {
     request.nextUrl.pathname.startsWith(path)
   );
 
-  const publicLibrary = request.nextUrl.pathname === '/library' && searchParams.get('tab') === 'public';
   if (!user && isProtectedRoute && !publicLibrary) {
     const url = request.nextUrl.clone();
     url.pathname = '/login';

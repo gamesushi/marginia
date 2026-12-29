@@ -14,6 +14,6 @@ export const config = {
      * - favicon.ico (favicon file)
      * - public files
      */
-    '/((?!_next/static|_next/image|favicon.ico|api/auth/resolve-email|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|sw\\.js$|pdf\\.worker\\.min\\.mjs$|x-stats\\.json$|manifest\\.webmanifest$|api/auth/resolve-email|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
   ],
 };

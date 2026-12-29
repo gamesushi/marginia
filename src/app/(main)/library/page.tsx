@@ -7,7 +7,7 @@ import { Plus, BookOpen, Filter, Globe, Lock, TrendingUp, Users, Clock, User, Ch
 import { createClient } from '@/lib/supabase/client';
 import { useAuth } from '@/components/providers/auth-provider';
 import { DocumentCard } from '@/components/documents/document-card';
-import { UploadDialog } from '@/components/documents/upload-dialog';
+import dynamic from 'next/dynamic';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
@@ -16,6 +16,9 @@ import { VisibilityMenu } from '@/components/documents/visibility-menu';
 import { BatchOfflineButton } from '@/components/offline/batch-offline-button';
 import { TAG_GROUPS as DEFAULT_GROUPS, type TagGroup } from '@/lib/tag-taxonomy';
 import { useXStatsMap, type XStats } from '@/lib/x-stats';
+
+const UploadDialog = dynamic(() => import('@/components/documents/upload-dialog').then(m => m.UploadDialog));
+const PAGE_SIZE = 24;
 
 type LibraryTab = 'public' | 'mine';
 type XSortKey = 'x_views' | 'x_likes' | 'x_retweets' | 'x_bookmarks';
@@ -31,7 +34,7 @@ const X_SORTS: Array<{ key: XSortKey; label: string; field: keyof Pick<XStats, '
 
 const PUBLIC_SORTS: Array<{ key: PublicSort; label: string; icon: typeof TrendingUp; column: string }> = [
   { key: 'annotations', label: '讨论最热', icon: TrendingUp, column: 'annotation_count' },
-  { key: 'readers', label: '读者最多', icon: Users, column: 'reader_count' },
+  { key: 'readers', label: '阅读最多', icon: BookOpen, column: 'view_count' },
   { key: 'time', label: '按时间', icon: Calendar, column: '__time' },
   { key: 'recent', label: '最新加入', icon: Clock, column: 'created_at' },
 ];
@@ -281,7 +284,7 @@ function PublicLibrary() {
   const [selectedTags, setSelectedTags] = useState<Set<string>>(new Set());
   const [failed, setFailed] = useState(false);
   const [documents, setDocuments] = useState<Document[]>([]);
-  const [snippets, setSnippets] = useState<Map<string, Annotation>>(new Map());
+  const [complete, setComplete] = useState(false);
   const [loading, setLoading] = useState(true);
   const [sort, setSort] = useState<PublicSort>('recent');
   const [tagQuery, setTagQuery] = useState('');
@@ -298,71 +301,43 @@ function PublicLibrary() {
   }, []);
 
   useEffect(() => {
-    let cancelled = false;
+    const controller = new AbortController();
+    const { signal } = controller;
     async function fetchPublicDocs() {
-      setLoading(true);
       const supabase = createClient();
-
-      const documents: Document[] = [];
-      const pageSize = 250;
-      while (!cancelled) {
+      const catalog = new Map<string, Document>();
+      let offset = 0;
+      // Show a small first page. Load the remaining metadata in larger batches
+      // for global tags, X sorting and offline selection without mounting cards.
+      while (!signal.aborted) {
+        const size = offset === 0 ? PAGE_SIZE : 750;
         const { data, error } = await supabase.from('documents')
-          .select('id,title,author,description,format,annotation_count,reader_count,category,tags,folder,file_url,created_at')
+          .select('id,title,author,description,format,annotation_count,reader_count,view_count,tags,file_url,created_at')
           .eq('visibility', 'public').eq('status', 'published')
           .order('created_at', { ascending: false }).order('id')
-          .range(documents.length, documents.length + pageSize - 1);
-        if (cancelled) return;
+          .range(offset, offset + size - 1)
+          .abortSignal(signal);
+        if (signal.aborted) return;
         if (error) {
           setFailed(true);
           setLoading(false);
           return;
         }
-        documents.push(...(data as Document[]));
-        if (data.length < pageSize) break;
-      }
-      if (cancelled) return;
-      setDocuments(documents);
-      setLoading(false);
-
-      // Latest public annotation per document = discussion snapshot.
-      // Chunk the .in() so each query URL stays under Kong's URI limit.
-      const ids = documents.map((d) => d.id);
-      if (ids.length > 0) {
-        const CHUNK = 50;
-        const anns: Annotation[] = [];
-        await Promise.all(
-          Array.from({ length: Math.ceil(ids.length / CHUNK) }, async (_, i) => {
-            const slice = ids.slice(i * CHUNK, (i + 1) * CHUNK);
-            try {
-              const { data } = await supabase
-                .from('annotations')
-                .select('*, profile:profiles(*)')
-                .in('document_id', slice)
-                .eq('visibility', 'public')
-                .order('created_at', { ascending: false })
-                .limit(200);
-              if (data) anns.push(...(data as Annotation[]));
-            } catch {
-              /* a single chunk failing shouldn't break the whole board */
-            }
-          })
-        );
-
-        if (cancelled) return;
-        anns.sort((a, b) =>
-          String(b.created_at).localeCompare(String(a.created_at))
-        );
-        const map = new Map<string, Annotation>();
-        for (const ann of anns) {
-          if (!map.has(ann.document_id)) map.set(ann.document_id, ann);
+        for (const doc of data as Document[]) catalog.set(doc.id, doc);
+        const finished = data.length < size;
+        if (!offset || finished) {
+          setDocuments([...catalog.values()]);
+          setLoading(false);
         }
-        setSnippets(map);
+        if (finished) {
+          setComplete(true);
+          return;
+        }
+        offset += data.length;
       }
     }
     void fetchPublicDocs();
-    return () => {
-      cancelled = true;
-    };
+    return () => controller.abort();
   }, []);
 
   const xSort = X_SORTS.find((s) => s.key === sort);
@@ -370,6 +345,7 @@ function PublicLibrary() {
 
   // Sort within the grid by the chosen metric.
   const sortDocs = (list: Document[]): Document[] => {
+    if (sort === 'recent') return list;
     if (xSort) {
       // Docs with X stats first (highest first); the rest keep newest-first order.
       return [...list].sort((a, b) => {
@@ -408,7 +384,7 @@ function PublicLibrary() {
   };
 
   // Live tag counts from the loaded public docs (only show tags in use).
-  const tagCounts: Record<string, number> = {};
+  const tagCounts: Record<string, number> = Object.create(null);
   for (const d of documents) {
     for (const t of (d.tags || [])) tagCounts[t] = (tagCounts[t] || 0) + 1;
   }
@@ -453,7 +429,7 @@ function PublicLibrary() {
         <div>
           <h1 className="text-3xl font-bold">公共书库</h1>
           <p className="text-sm text-muted-foreground mt-1">
-            {loading ? '正在整理书目…' : `共 ${documents.length} 篇文献`}
+            {failed ? '书目加载中断' : !complete ? '正在整理书目…' : `共 ${documents.length} 篇文献`}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-1">
@@ -494,14 +470,14 @@ function PublicLibrary() {
         <Input type="search" aria-label="搜索标签" className="h-11 w-56 bg-card" placeholder="搜索标签，如 Claude、育儿" value={tagQuery} onChange={event => setTagQuery(event.target.value)} />
       </div>
 
-      {failed ? <p role="alert">书库加载失败。<button onClick={() => location.reload()} className="underline">重试</button></p>
-        : loading ? (
+      {failed && <p role="alert">书库未能完整加载。<button onClick={() => location.reload()} className="underline">重试</button></p>}
+      {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {Array.from({ length: 6 }).map((_, i) => (
               <Skeleton key={i} className="h-36 rounded-xl" />
             ))}
           </div>
-        ) : documents.length === 0 ? (
+        ) : failed && !documents.length ? null : documents.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 text-center">
             <Globe className="h-16 w-16 text-muted-foreground/30 mb-4" />
             <h3 className="text-lg font-medium mb-2">公共书库还没有书</h3>
@@ -555,7 +531,7 @@ function PublicLibrary() {
                 <div className="flex items-center gap-2 border-t pt-3 text-sm">
                   <Tag className="h-4 w-4 text-muted-foreground" />
                   <span role="status" className="text-muted-foreground">
-                    找到 <span className="font-medium text-foreground">{matches.length}</span> 篇文献
+                    {complete ? '找到' : '当前匹配'} <span className="font-medium text-foreground">{matches.length}</span> 篇文献
                   </span>
                   <button
                     onClick={clearAll}
@@ -567,7 +543,7 @@ function PublicLibrary() {
               )}
             </div>
 
-            {matches.length > 0 && (
+            {complete && matches.length > 0 && (
               <div className="flex justify-end">
                 <BatchOfflineButton
                   ids={matches.map((d) => d.id)}
@@ -576,27 +552,74 @@ function PublicLibrary() {
               </div>
             )}
 
-            {matches.length === 0 ? (
+            {!complete && !matches.length ? null : matches.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-16 text-center">
                 <Tag className="h-12 w-12 text-muted-foreground/30 mb-3" />
                 <p className="text-sm text-muted-foreground">没有符合当前标签的文献</p>
                 <button onClick={clearAll} className="mt-3 text-sm text-primary hover:underline">清除筛选</button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {sortDocs(matches).map((doc) => (
-                  <DocumentCard
-                    key={doc.id}
-                    document={doc}
-                    recentAnnotation={snippets.get(doc.id)}
-                    timestamp={timestampOf(doc)?.label}
-                  />
-                ))}
-              </div>
+              <CatalogGrid key={JSON.stringify([sort,term,...selectedTags])} docs={sortDocs(matches)} />
             )}
           </>
         )}
     </div>
+  );
+}
+
+function CatalogGrid({ docs }: { docs: Document[] }) {
+  const [page, setPage] = useState(0);
+  const [snippets, setSnippets] = useState(new Map<string, Annotation>());
+  const current = docs.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
+  // IDs stay stable when an unrelated filter control or tag count updates.
+  const ids = current.filter(d => d.annotation_count > 0).map(d => d.id).join(',');
+  useEffect(() => {
+    if (!ids) return;
+    const controller = new AbortController();
+    void createClient().from('annotations')
+      .select('document_id,comment,highlighted_text,profile:profiles(username)')
+      .eq('visibility','public')
+      .in('document_id',ids.split(','))
+      .order('created_at',{ascending:false})
+      .limit(200)
+      .abortSignal(controller.signal)
+      .then(({ data }) => {
+        if (controller.signal.aborted) return;
+        const latest = new Map<string, Annotation>();
+        for (const ann of (data ?? []) as unknown as Annotation[]) {
+          if (!latest.has(ann.document_id)) latest.set(ann.document_id,ann);
+        }
+        setSnippets(latest);
+      });
+    return () => controller.abort();
+  }, [ids]);
+
+  const pages = Math.ceil(docs.length / PAGE_SIZE);
+  const go = (next: number) => {
+    setPage(next);
+    const results = document.getElementById('catalog-results');
+    results?.focus({ preventScroll: true });
+    results?.scrollIntoView({ block: 'start', behavior: 'instant' });
+  };
+  return (
+    <section id="catalog-results" tabIndex={-1} aria-label="文献列表" className="scroll-mt-24">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {current.map(doc => (
+          <DocumentCard key={doc.id} document={doc}
+            recentAnnotation={snippets.get(doc.id)} timestamp={timestampOf(doc)?.label} />
+        ))}
+      </div>
+      {pages > 1 && <nav aria-label="书库分页" className="flex items-center justify-center gap-4 py-6">
+        <Button variant="outline" disabled={!page} onClick={() => go(page - 1)}>上一页</Button>
+        <label className="flex items-center gap-1 text-sm">
+          <select aria-label="跳转页码" className="rounded border bg-card px-2 py-1" value={page}
+            onChange={event => go(Number(event.target.value))}>
+            {Array.from({length:pages}, (_,i) => <option key={i} value={i}>{i+1}</option>)}
+          </select> / {pages}
+        </label>
+        <Button variant="outline" disabled={page+1 >= pages} onClick={() => go(page + 1)}>下一页</Button>
+      </nav>}
+    </section>
   );
 }
 
@@ -729,11 +752,11 @@ function MyLibrary() {
         </div>
       )}
 
-      <UploadDialog
+      {uploadOpen && <UploadDialog
         open={uploadOpen}
         onOpenChange={setUploadOpen}
         onUploadComplete={fetchDocuments}
-      />
+      />}
     </div>
   );
 }

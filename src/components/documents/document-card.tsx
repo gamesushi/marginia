@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { BookCover, bookTitle } from './book-cover';
 import { type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
-import { MessageSquare, Users, Quote, Calendar } from 'lucide-react';
+import { MessageSquare, BookOpen, Quote, Calendar } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { BookmarkButton } from '@/components/social/bookmark-button';
 import { OfflineButton } from '@/components/offline/offline-button';
@@ -94,8 +94,8 @@ export function DocumentCard({
           <span>{document.annotation_count} 批注</span>
         </div>
         <div className="flex items-center gap-1">
-          <Users className="h-3 w-3" />
-          <span>{document.reader_count} 读者</span>
+          <BookOpen className="h-3 w-3" />
+          <span>{document.view_count ?? document.reader_count ?? 0} 阅读</span>
         </div>
         {timestamp && (
           <div className="flex items-center gap-1 text-muted-foreground/80">

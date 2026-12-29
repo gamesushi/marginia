@@ -35,6 +35,7 @@ export function Navigation({ mobile = false }: { mobile?: boolean }) {
           return (
             <Link
               key={href}
+              prefetch={false}
               href={href === '/library' ? '/library?tab=public' : href}
               aria-current={active ? 'page' : undefined}
               className={cn(

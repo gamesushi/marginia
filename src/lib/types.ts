@@ -92,6 +92,8 @@ export interface Document {
   chapter_count: number;
   annotation_count: number;
   reader_count: number;
+  /** Total article opens (anonymous included); shown as 阅读. */
+  view_count: number;
   is_parsed: boolean;
   language: string;
   tags: string[];

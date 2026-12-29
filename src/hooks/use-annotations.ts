@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useAuth } from '@/components/providers/auth-provider';
 import { useLinkedAnnotationId } from './use-annotation-link';
 import { createClient } from '@/lib/supabase/client';
 import { notify } from '@/lib/notify';
@@ -35,33 +36,10 @@ export function useAnnotations(documentId: string, offlineBundle?: OfflineDocume
   const linkedId = useLinkedAnnotationId();
   const [annotations, setAnnotations] = useState<Annotation[]>([]);
   const [loading, setLoading] = useState(true);
-  const [currentUserId, setCurrentUserId] = useState<string | null>(null);
-  const [isModerator, setIsModerator] = useState(false);
-
+  const { user, profile } = useAuth();
+  const currentUserId = user?.id ?? null;
+  const isModerator = profile?.id === currentUserId && !!profile?.is_moderator;
   const supabase = useMemo(() => createClient(), []);
-
-  // Fetch current user and creation permission. The write guard below mirrors
-  // the database RLS policy so the UI never relies on hiding buttons alone.
-  useEffect(() => {
-    let active = true;
-    void (async () => {
-      const { data } = await supabase.auth.getUser();
-      const userId = data.user?.id ?? null;
-      if (!active) return;
-      setCurrentUserId(userId);
-      if (!userId) {
-        setIsModerator(false);
-        return;
-      }
-      const { data: profile } = await supabase
-        .from('profiles')
-        .select('is_moderator')
-        .eq('id', userId)
-        .single();
-      if (active) setIsModerator(!!profile?.is_moderator);
-    })();
-    return () => { active = false; };
-  }, [supabase]);
 
   // Fetch annotations for the document
   const fetchAnnotations = useCallback(async (signal: AbortSignal) => {
@@ -80,8 +58,9 @@ export function useAnnotations(documentId: string, offlineBundle?: OfflineDocume
         .from('annotations')
         .select('*, profile:profiles(*), paragraph:paragraphs(chapter_id)')
         .eq('document_id', documentId)
-        .order('start_offset', { ascending: true });
+        .order('start_offset', { ascending: true }).abortSignal(signal);
 
+      if (signal.aborted) return;
       if (error) throw error;
 
       let annotationsWithLikes = (data || []) as Annotation[];

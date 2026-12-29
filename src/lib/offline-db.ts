@@ -126,8 +126,15 @@ export async function getOfflineDocument(id: string): Promise<OfflineDocument | 
 }
 
 export async function hasOfflineDocument(id: string): Promise<boolean> {
-  const doc = await getOfflineDocument(id);
-  return doc !== null;
+  const db = await openDB();
+  const store = db.transaction(STORE_DOCS).objectStore(STORE_DOCS);
+  return (await reqResult(store.getKey(id))) !== undefined;
+}
+
+export async function offlineDocumentIds() {
+  const db = await openDB();
+  const store = db.transaction(STORE_DOCS).objectStore(STORE_DOCS);
+  return new Set(await reqResult(store.getAllKeys()));
 }
 
 export async function deleteOfflineDocument(id: string): Promise<void> {

@@ -44,7 +44,7 @@ function Featured({ docs }: { docs: Document[] }) {
         <p className="mt-3 flex flex-wrap items-center gap-x-3 text-sm">
           {doc.author && <span className="font-medium">{doc.author}</span>}
           <span className="opacity-75">
-            {doc.annotation_count} 条批注 · {doc.reader_count} 位读者
+            {doc.annotation_count} 条批注 · {doc.view_count ?? doc.reader_count} 次阅读
           </span>
         </p>
         {doc.description && (
@@ -88,66 +88,65 @@ function Featured({ docs }: { docs: Document[] }) {
 
 export default function DiscoverPage() {
   const [tab, setTab] = useState<(typeof tabs)[number]>(tabs[0]);
-  const [data, setData] = useState<{
-    hot: Document[];
-    recent: Document[];
-    notes: Note[];
-    failed: boolean;
-  }>();
+  const [hot, setHot] = useState<Document[]>();
+  const [recent, setRecent] = useState<Document[]>();
+  const [notes, setNotes] = useState<Note[]>();
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     const db = createClient();
     const controller = new AbortController();
     const documents = (column: string) =>
       db
         .from('documents')
-        .select('id,title,author,description,reader_count,annotation_count,format')
+        .select('id,title,author,description,reader_count,view_count,annotation_count,format')
         .eq('visibility', 'public')
         .eq('status', 'published')
         .order(column, { ascending: false })
         .order('id')
         .limit(12)
         .abortSignal(controller.signal);
-    Promise.all([
-      documents('annotation_count'),
-      documents('created_at'),
-      db
-        .from('annotations')
-        .select(
-          'id,document_id,highlighted_text,comment,comment_en,views_count,likes_count,replies_count,profile:profiles(display_name,username,avatar_url),document:documents(title),wiki_page:wiki_pages(slug, wiki_spaces:wiki_spaces(slug))',
-        )
-        .eq('visibility', 'public')
-        .order('likes_count', { ascending: false })
-        .limit(80)
-        .abortSignal(controller.signal),
-    ]).then(([hot, recent, annotations]) => {
+    const load = async (column: string, show: (docs: Document[]) => void) => {
+      const result = await documents(column);
       if (controller.signal.aborted) return;
-      const notes = ((annotations.data ?? []) as unknown as Note[])
-        .filter((a) => annotationHref(a))
-        .sort((a, b) => score(b) - score(a))
-        .slice(0, 6);
-      setData({
-        hot: (hot.data ?? []) as Document[],
-        recent: (recent.data ?? []) as Document[],
-        notes,
-        failed: !!(hot.error || recent.error || annotations.error),
+      if (result.error) setFailed(true);
+      show((result.data ?? []) as Document[]);
+    };
+    void load('annotation_count', setHot);
+    void load('created_at', setRecent);
+    void db
+      .from('annotations')
+      .select(
+        'id,document_id,highlighted_text,comment,views_count,likes_count,replies_count,profile:profiles(display_name,username,avatar_url),document:documents(title),wiki_page:wiki_pages(slug, wiki_spaces:wiki_spaces(slug))',
+      )
+      .eq('visibility', 'public')
+      .order('likes_count', { ascending: false })
+      .limit(80)
+      .abortSignal(controller.signal)
+      .then((annotations) => {
+        if (controller.signal.aborted) return;
+        const notes = ((annotations.data ?? []) as unknown as Note[])
+          .filter((a) => annotationHref(a))
+          .sort((a, b) => score(b) - score(a))
+          .slice(0, 6);
+        setNotes(notes);
+        if (annotations.error) setFailed(true);
       });
-    });
     return () => controller.abort();
   }, []);
 
-  if (!data)
+  if (!hot)
     return (
       <div aria-label="正在加载文献" className="space-y-6">
-        <Skeleton className="h-76 rounded-2xl" />
+        <link rel="preload" as="image" href="/reading-lake-sm.webp" fetchPriority="high" />
+        <Skeleton className="lake h-76 rounded-2xl" />
         <Skeleton className="h-40" />
       </div>
     );
-  const { hot, recent, notes } = data;
   const featured = hot.slice(0, 4);
   const docs = tab === tabs[0] ? hot : recent;
   return (
     <div className="space-y-7 pb-10 md:space-y-10">
-      {data.failed && (
+      {failed && (
         <p role="alert">
           部分内容加载失败。
           <button className="underline" onClick={() => location.reload()}>
@@ -183,7 +182,7 @@ export default function DiscoverPage() {
             </Link>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 md:gap-4">
-            {docs.map((doc) => (
+            {docs?.map((doc) => (
               <Link
                 key={doc.id}
                 href={`/document/${doc.id}`}
@@ -202,13 +201,14 @@ export default function DiscoverPage() {
                   <p className="mt-auto flex flex-wrap items-center gap-1.5 pt-2 text-xs text-muted-foreground">
                     <MessageSquareText size={14} />
                     {doc.annotation_count} 批注 <UsersRound className="ml-2" size={14} />
-                    {doc.reader_count} 读者
+                    {doc.view_count ?? doc.reader_count} 阅读
                   </p>
                 </div>
               </Link>
             ))}
           </div>
-          {!docs.length && <p className="py-8 text-muted-foreground">暂无公开文献</p>}
+          {!docs && <Skeleton className="h-36" />}
+          {docs?.length === 0 && <p className="py-8 text-muted-foreground">暂无公开文献</p>}
         </section>
         <aside id="popular-notes" className="min-w-0 scroll-mt-24">
           <h2 className="flex items-center gap-2 border-b pb-3 text-xl font-semibold">
@@ -216,7 +216,7 @@ export default function DiscoverPage() {
             热门批注
           </h2>
           <div className="divide-y">
-            {notes.map((note) => {
+            {notes?.map((note) => {
               const name = note.profile?.display_name || note.profile?.username || '读者';
               return (
                 <Link
@@ -249,7 +249,8 @@ export default function DiscoverPage() {
                 </Link>
               );
             })}
-            {!notes.length && <p className="py-8 text-muted-foreground">暂无公开批注</p>}
+            {!notes && <Skeleton className="mt-4 h-32" />}
+            {notes?.length === 0 && <p className="py-8 text-muted-foreground">暂无公开批注</p>}
           </div>
           <Link
             href="/wiki"

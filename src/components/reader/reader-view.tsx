@@ -236,11 +236,14 @@ export function ReaderView({ document, chapters, offlineBundle }: ReaderViewProp
   useEffect(() => {
     const scroller = contentRef.current;
     if (!scroller) return;
-    // Eagerly kick off loads for EVERY chapter on mount. For small docs (a
-    // handful of chapters) this is cheaper than dealing with multi-screen
-    // "loading…" placeholders when the user scrolls; for large docs the
-    // hook's own in-flight tracking still de-duplicates.
-    for (const ch of chapters) loadChapter(ch.id);
+    // Keep visible chapters and deep links ahead of background requests.
+    // Finish the rest in pairs so search and read-aloud still get the book.
+    let stopped = false;
+    const background = setTimeout(async () => {
+      for (let i = 2; i < chapters.length && !stopped; i += 2) {
+        await Promise.all(chapters.slice(i, i + 2).map(ch => loadChapter(ch.id)));
+      }
+    }, 1200);
     // setTimeout (not rAF) so loading also works when the document is
     // hidden/backgrounded, where rAF callbacks are suspended
     let pending: ReturnType<typeof setTimeout> | null = null;
@@ -254,6 +257,8 @@ export function ReaderView({ document, chapters, offlineBundle }: ReaderViewProp
     scroller.addEventListener('scroll', onScroll, { passive: true });
     checkVisibleChapters();
     return () => {
+      stopped = true;
+      clearTimeout(background);
       scroller.removeEventListener('scroll', onScroll);
       if (pending) clearTimeout(pending);
     };

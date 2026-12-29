@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
+import { useAuth } from '@/components/providers/auth-provider';
 import { getOfflineDocument } from '@/lib/offline-db';
 import type { OfflineDocument } from '@/lib/offline-db';
 import { ReaderView } from '@/components/reader/reader-view';
@@ -13,9 +14,14 @@ import { Button } from '@/components/ui/button';
 import type { Document, Chapter } from '@/lib/types';
 
 export default function DocumentPage() {
-  const params = useParams();
+  const { id } = useParams<{ id: string }>();
+  return <DocumentLoader key={id} documentId={id} />;
+}
+
+function DocumentLoader({ documentId }: { documentId: string }) {
+  const { user } = useAuth();
+  const userId = user?.id;
   const router = useRouter();
-  const documentId = params.id as string;
 
   const [document, setDocument] = useState<Document | null>(null);
   const [chapters, setChapters] = useState<Chapter[]>([]);
@@ -24,51 +30,78 @@ export default function DocumentPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  // Reading history is independent of the first paint. PostgREST builders
+  // are lazy, so consume the returned promise to actually send the upsert.
   useEffect(() => {
-    async function loadDocument() {
-      const online = typeof navigator !== 'undefined' ? navigator.onLine : true;
+    if (!userId || isOffline || document?.id !== documentId) return;
+    void createClient()
+      .from('reading_progress')
+      .upsert(
+        { user_id: userId, document_id: documentId, last_read_at: new Date().toISOString() },
+        { onConflict: 'user_id,document_id' },
+      )
+      .then(({ error }) => {
+        if (error) console.warn('Reading progress unavailable', error.code);
+      });
+  }, [userId, document?.id, documentId, isOffline]);
 
-      // Try the network first when online.
+  // Read count (阅读次数): one per open, anonymous included. A refresh or a quick
+  // re-open in the same browser within 30 minutes is not counted again.
+  useEffect(() => {
+    if (isOffline || document?.id !== documentId) return;
+    const key = `mg_view_${documentId}`;
+    try {
+      const last = Number(localStorage.getItem(key) || 0);
+      if (Date.now() - last < 30 * 60 * 1000) return;
+      localStorage.setItem(key, String(Date.now()));
+    } catch { /* storage blocked: still count */ }
+    void createClient()
+      .rpc('increment_document_view', { doc_id: documentId })
+      .then(({ error }) => {
+        if (error) console.warn('View count unavailable', error.code);
+      });
+  }, [document?.id, documentId, isOffline]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+    async function loadDocument() {
+      const online = navigator.onLine;
       if (online) {
         try {
-          const supabase = createClient();
-          const { data: doc, error: docError } = await supabase
+          const db = createClient();
+          const chapters = db
+            .from('chapters')
+            .select('*')
+            .eq('document_id', documentId)
+            .order('order_index')
+            .abortSignal(signal)
+            .then((result) => result);
+          const { data: doc, error } = await db
             .from('documents')
             .select('*, profile:profiles(*)')
             .eq('id', documentId)
+            .abortSignal(signal)
             .single();
-
-          if (!docError && doc) {
+          if (signal.aborted) return;
+          if (doc && !error) {
+            const result = doc.format === 'pdf' ? null : await chapters;
+            if (signal.aborted) return;
+            if (result?.error) throw result.error;
+            setChapters((result?.data ?? []) as Chapter[]);
             setDocument(doc as Document);
-            if ((doc as Document).format !== 'pdf') {
-              const { data: chaps } = await supabase
-                .from('chapters')
-                .select('*')
-                .eq('document_id', documentId)
-                .order('order_index');
-              setChapters((chaps || []) as Chapter[]);
-            }
-            // Record reading history (first insert per user+document bumps reader_count)
-            const { data: { user } } = await supabase.auth.getUser();
-            if (user) {
-              void supabase
-                .from('reading_progress')
-                .upsert(
-                  { user_id: user.id, document_id: documentId, last_read_at: new Date().toISOString() },
-                  { onConflict: 'user_id,document_id' }
-                );
-            }
             setLoading(false);
             return;
           }
         } catch {
-          // Network failed mid-request — fall through to offline copy.
+          if (signal.aborted) return;
         }
       }
 
       // Offline or network failed: load the saved copy from IndexedDB.
       try {
         const bundle = await getOfflineDocument(documentId);
+        if (signal.aborted) return;
         if (bundle) {
           setDocument(bundle.document);
           setChapters(bundle.chapters);
@@ -81,15 +114,13 @@ export default function DocumentPage() {
         /* no offline copy */
       }
 
-      setError(
-        !online
-          ? '当前处于离线状态，且这篇文档尚未保存到本地'
-          : '文档不存在或无权访问'
-      );
+      if (signal.aborted) return;
+      setError(!online ? '当前处于离线状态，且这篇文档尚未保存到本地' : '文档不存在或无权访问');
       setLoading(false);
     }
 
-    loadDocument();
+    void loadDocument();
+    return () => controller.abort();
   }, [documentId]);
 
   if (loading) {
@@ -127,11 +158,7 @@ export default function DocumentPage() {
         </div>
       )}
       {document.format === 'pdf' ? (
-        <PdfReader
-          key={document.id}
-          document={document}
-          offlineBundle={offlineBundle}
-        />
+        <PdfReader key={document.id} document={document} offlineBundle={offlineBundle} />
       ) : (
         <ReaderView
           key={document.id}

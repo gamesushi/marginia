@@ -18,7 +18,10 @@ export async function generateMetadata({ params }: DocumentLayoutProps): Promise
     .from('documents')
     .select('title, description, author, cover_url')
     .eq('id', id)
-    .maybeSingle();
+    // Sharing metadata is optional. Fall back to the site title on slow links.
+    .abortSignal(AbortSignal.timeout(2000))
+    .maybeSingle()
+    .retry(false);
 
   if (!data) return {};
 

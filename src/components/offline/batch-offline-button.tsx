@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 import { Download, Loader2, Check, X, WifiOff } from 'lucide-react';
 import { toast } from 'sonner';
 import {
-  hasOfflineDocument,
+  offlineDocumentIds,
   OFFLINE_CHANGED_EVENT,
   notifyOfflineChanged,
 } from '@/lib/offline-db';
@@ -45,16 +45,8 @@ export function BatchOfflineButton({ ids, label, className }: BatchOfflineButton
 
   // Recount how many of this group's docs are already saved.
   const recount = useCallback(async () => {
-    let n = 0;
-    for (const id of idsKey.split(',')) {
-      if (!id) continue;
-      try {
-        if (await hasOfflineDocument(id)) n++;
-      } catch {
-        /* ignore */
-      }
-    }
-    setSavedCount(n);
+    const saved = await offlineDocumentIds().catch(() => new Set<string>());
+    setSavedCount(idsKey.split(',').filter(id => saved.has(id)).length);
     setChecking(false);
   }, [idsKey]);
 
@@ -90,10 +82,13 @@ export function BatchOfflineButton({ ids, label, className }: BatchOfflineButton
     setBatchTotal(0);
 
     // Determine which docs still need downloading.
-    const pending: string[] = [];
-    for (const id of ids) {
-      if (!(await hasOfflineDocument(id))) pending.push(id);
+    const saved = await offlineDocumentIds().catch(() => null);
+    if (!saved) {
+      setBusy(false);
+      toast.error('无法读取离线书库，请检查浏览器存储权限');
+      return;
     }
+    const pending = ids.filter(id => !saved.has(id));
     setBatchTotal(pending.length);
 
     if (pending.length === 0) {

@@ -28,6 +28,7 @@ const paths = [
 export default function LandingPage() {
   return (
     <>
+      <link rel="preload" as="image" href="/reading-lake-sm.webp" fetchPriority="high" />
       <Navbar />
       <main className="page-width pb-mobile-nav pt-5 md:pt-8">
         <section className="lake px-6 pt-8 pb-40 md:px-[5%] md:py-20">
